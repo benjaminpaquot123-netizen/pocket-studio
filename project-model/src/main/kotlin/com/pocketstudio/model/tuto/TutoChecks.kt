@@ -1377,6 +1377,7 @@ object TutoChecks {
     fun done(step: TutoStep, p: Project, target: TutoTarget, baseline: Any? = null): Boolean {
         val kind = TutoKind.of(step.check)
         if (kind is DrumFill) return kind.done(step, p, target, baseline) && fillCounted(step, p, target)
+        if (kind is Offset) return kind.done(step, p, target, baseline) && offsetCounted(step, p, target, kind)
         if (kind !is Lane) return kind.done(step, p, target, baseline)
         // TUTOA-51: a line laid on a loop the course already made longer (« Passer à 2 mesures ») wants every bar of
         // that loop, so a one-bar loop holding the first bar right does not tick a step whose words count two.
@@ -1399,6 +1400,23 @@ object TutoChecks {
         val hits = lanes.flatMap { l -> d.lanes.getOrNull(l)?.hits?.filterKeys { it < d.steps }?.values.orEmpty() }
         if (hits.isEmpty()) return false
         return hits.count { if (early) it.offset <= -OFFSET_MS else it.offset >= OFFSET_MS } * 2 >= hits.size
+    }
+
+    /**
+     * T18-14, V2-103 (two snares of four moved ticked « chaque coup »): every hit the words of [step] ask for is off its
+     * cell, in one part: the loud ones alone when they say « coup fort » (the ghosts are free), half of them when they
+     * say « la moitié » (then [offsetDone] is enough).
+     */
+    private fun offsetCounted(step: TutoStep, p: Project, target: TutoTarget, kind: Offset): Boolean {
+        val words = wordsOf(step)
+        if (words.any { "moitié" in it }) return true
+        val loudOnly = words.any { "coup fort" in it }
+        return p.allScenes.any { sc ->
+            val hits = padsPlaying(sc.drums, kind.role, target, p.stepsPerBar)
+                .flatMap { l -> sc.drums.lanes.getOrNull(l)?.hits?.filterKeys { it < sc.drums.steps }?.values.orEmpty() }
+            val asked = if (loudOnly) hits.filter { it.velocity > SOFT_LINE }.ifEmpty { hits } else hits
+            asked.isNotEmpty() && asked.all { if (kind.early) it.offset <= -OFFSET_MS else it.offset >= OFFSET_MS }
+        }
     }
 
     /**

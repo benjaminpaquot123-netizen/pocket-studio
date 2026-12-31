@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.getOrNull
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.settings.SettingsStore
@@ -179,7 +180,7 @@ internal fun TutoFollows(shell: Shell) {
     LaunchedEffect(tutoTabTouched) {
         val u = tuto.ui.value
         // Only a step « Je le fais » does (its control on a screen): a step to hear or to read stays as it was.
-        if (tutoTabTouched > 0 && u != null && u.open && !u.atEnd && !u.finished && u.demo == null && !u.bravo && u.need == null &&
+        if (tutoTabTouched > 0 && u != null && u.open && !u.endShown && u.demo == null && !u.bravo && u.need == null &&
             u.current.spot.isNotEmpty() && u.current.id !in u.progress.done) tuto.foldForScreen()
     }
     // n° 19: a tuto or a control pointed at by the Guide: every card open, the target never folded away.
@@ -202,6 +203,9 @@ internal fun TutoFollows(shell: Shell) {
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.step = tutoUi?.current?.id }
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.swing = tuto.swingAim() }
     TutoGridHints(tuto, tutoUi, rhythmVm)
+    TutoRollOverThePanel(spots)
+    TutoFaderOverThePanel(spots, tutoReveal, tutoUi?.demo != null)
+    TutoDemoFollowsItsBars(tutoUi?.demo == com.pocketstudio.app.tuto.TutoDemoPhase.SHOWING, tutoUi?.demo != null, tutoProject)
     // Testers (lot « tuto 3 »): a new step's control brought into view when it is on the screen shown (the
     // grid was all under the panel), without a ring nor another screen.
     LaunchedEffect(tutoUi?.current?.id) {
@@ -242,3 +246,151 @@ internal fun TutoFollows(shell: Shell) {
         }
     }
 }
+
+/**
+ * T18-14, V2-154 (seat a, G1: a phone lying down): the piano roll's own bringing puts the tutorial's line, the bar numbers
+ * and the rows over the panel, in that order; with no room for the three the line took it all, the dotted notes stayed
+ * under the panel. After it (each step, « Je le fais », the panel's height changed), with fewer than [ROLL_ROWS_LEAST] in
+ * sight, the page goes on up to the bar numbers. Whatever has room for its rows does not move.
+ */
+@Composable
+private fun TutoRollOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry) {
+    val hints = com.pocketstudio.app.tuto.TutoHints
+    val view = androidx.compose.ui.platform.LocalView.current
+    val least = with(androidx.compose.ui.platform.LocalDensity.current) { ROLL_ROWS_LEAST.toPx() }
+    val panelAt = if (hints.panelTop == Float.MAX_VALUE) -1 else (hints.panelTop / 16f).toInt()
+    LaunchedEffect(hints.step, hints.rollInSight, hints.focus, panelAt) {
+        if (!hints.rollInSight || panelAt < 0) return@LaunchedEffect
+        val root = (view as? androidx.compose.ui.node.RootForTest)?.semanticsOwner ?: return@LaunchedEffect
+        delay(ROLL_BROUGHT_MS)
+        fun all(node: androidx.compose.ui.semantics.SemanticsNode): Sequence<androidx.compose.ui.semantics.SemanticsNode> =
+            sequence { yield(node); node.children.forEach { yieldAll(all(it)) } }
+        val nodes = all(root.unmergedRootSemanticsNode).toList()
+        fun tagged(tag: String) = nodes.firstOrNull { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == tag }
+        val rows = tagged("roll_view") ?: return@LaunchedEffect
+        val bars = tagged("roll_bar_0") ?: return@LaunchedEffect
+        if (spots.coverTop - rows.positionInWindow.y >= least) return@LaunchedEffect
+        // The page they scroll in, and what of it is above the bar numbers.
+        val page = generateSequence(bars.parent) { it.parent }.firstOrNull {
+            it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) && it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)
+        } ?: return@LaunchedEffect
+        val up = bars.positionInWindow.y - page.boundsInWindow.top
+        if (up > 1f) page.config[androidx.compose.ui.semantics.SemanticsActions.ScrollBy].action?.invoke(0f, up)
+    }
+}
+
+/**
+ * T18-14, V2-154 (second seat a, G2): after each bringing of the mix step (its start, « Y aller », « Montre-moi », the panel's
+ * height changed), the fader to lower whole over the panel, not its strip's name alone. With room for both nothing moves.
+ * Fresh review: at a change of the panel's height alone, a page the user moved since stays where they put it.
+ */
+@Composable
+private fun TutoFaderOverThePanel(spots: com.pocketstudio.app.learn.SpotRegistry, reveal: RevealAsk?, demo: Boolean) {
+    val hints = com.pocketstudio.app.tuto.TutoHints
+    val view = androidx.compose.ui.platform.LocalView.current
+    val panelAt = if (hints.panelTop == Float.MAX_VALUE) -1 else (hints.panelTop / 16f).toInt()
+    val strip = hints.strip
+    // Where the page was put for this asking (px); a new step, strip, « Y aller » or « Montre-moi » asks anew.
+    val put = remember(hints.step, strip, hints.stripAsked, reveal, demo) { floatArrayOf(Float.NaN) }
+    LaunchedEffect(hints.step, strip, hints.stripAsked, reveal, demo, panelAt) {
+        // A bringing under way: this runs again at its end ([reveal] back to null).
+        if (strip == null || panelAt < 0 || reveal != null) return@LaunchedEffect
+        delay(FADER_BROUGHT_MS)
+        // Third seat a, screens 104 to 121: the ring's own bringing, longer when the strip is far to the side, put the page back up after this.
+        while (spots.revealing > 0) delay(FADER_WAIT_MS)
+        listOf("console_strip_$strip", "mix_strip_$strip").firstNotNullOfOrNull {
+            com.pocketstudio.app.learn.faderOverThePanel(view, spots, it, put[0].takeUnless(Float::isNaN))
+        }?.let { put[0] = it }
+    }
+}
+
+/**
+ * T18-14 (second seat a, screens 92 to 95): « Montre-moi » wrote bars 2 to 4 out of sight, the piano roll left on bar 1. While
+ * it writes, the bar of the first note just written comes when it is not whole in sight; at its end the roll goes back
+ * where it was, unless the user's finger moved it. The rows never move.
+ */
+@Composable
+private fun TutoDemoFollowsItsBars(writing: Boolean, demo: Boolean, project: com.pocketstudio.model.Project) {
+    val view = androidx.compose.ui.platform.LocalView.current
+    val seen = remember { DemoBars() }
+    LaunchedEffect(writing, demo, project) {
+        val before = seen.project
+        seen.project = project
+        // Fresh review: nothing is read, of the song nor of the screen, at each notch of a fader outside a showing.
+        if (!demo && !seen.begun) return@LaunchedEffect
+        val axis = rollAxis(view)
+        if (!demo) {
+            val put = seen.put
+            if (axis != null && put != null && kotlin.math.abs(axis.at - put) <= ROLL_REST_PX) seen.from?.let(axis::to)
+            seen.put = null
+            seen.begun = false
+            return@LaunchedEffect
+        }
+        if (!seen.begun) {
+            seen.begun = true
+            seen.from = axis?.at
+        }
+        if (!writing) return@LaunchedEffect
+        fun lines(p: com.pocketstudio.model.Project) = (listOf(p.track(0)) + p.tracks).map { it.notes }
+        val was = before?.let(::lines).orEmpty()
+        val (clip, note) = lines(project).withIndex().firstNotNullOfOrNull { (i, c) ->
+            val held = was.getOrNull(i)?.notes.orEmpty().toSet()
+            c.notes.filter { it !in held }.minByOrNull { it.start }?.let { c to it }
+        } ?: return@LaunchedEffect
+        // The roll laid out with this frame's notes.
+        androidx.compose.runtime.withFrameNanos { }
+        val roll = tagged(view, "piano_roll") ?: return@LaunchedEffect
+        val shown = rollAxis(view) ?: return@LaunchedEffect
+        val bar = project.stepsPerBar.coerceAtLeast(1) * roll.size.width / clip.steps.coerceAtLeast(1).toFloat()
+        val left = note.start / com.pocketstudio.model.NoteClip.TICKS_PER_STEP / project.stepsPerBar.coerceAtLeast(1) * bar
+        // Asked already, the roll still on its way there.
+        val rest = seen.put ?: shown.at
+        if (left >= rest - ROLL_REST_PX && left + bar <= rest + shown.wide + ROLL_REST_PX) return@LaunchedEffect
+        seen.put = left.coerceAtMost(shown.max)
+        shown.to(left)
+    }
+}
+
+/** The song last seen ([project]: what « Montre-moi » wrote since is what differs), whether it is on ([begun]), where the roll was then ([from], null when it was
+ * not on screen: it stays on the bars just written) and where it was put ([put]). */
+private class DemoBars {
+    var project: com.pocketstudio.model.Project? = null
+    var begun = false
+    var from: Float? = null
+    var put: Float? = null
+}
+
+/** The piano roll's sideways scroll on screen, read and moved by semantics (its state is the roll's own). */
+private class RollAxis(private val node: androidx.compose.ui.semantics.SemanticsNode, range: androidx.compose.ui.semantics.ScrollAxisRange) {
+    val at = range.value()
+    val max = range.maxValue()
+    val wide = node.size.width
+    fun to(px: Float) {
+        node.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)?.action?.invoke(px - at, 0f)
+    }
+}
+
+private fun rollAxis(view: android.view.View): RollAxis? = generateSequence(tagged(view, "piano_roll")) { it.parent }
+    .firstNotNullOfOrNull { n -> n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.HorizontalScrollAxisRange)?.let { RollAxis(n, it) } }
+
+/** The first node [tag] of [view]'s semantics. */
+private fun tagged(view: android.view.View, tag: String): androidx.compose.ui.semantics.SemanticsNode? {
+    fun find(node: androidx.compose.ui.semantics.SemanticsNode): androidx.compose.ui.semantics.SemanticsNode? =
+        if (node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == tag) node else node.children.firstNotNullOfOrNull(::find)
+    return (view as? androidx.compose.ui.node.RootForTest)?.semanticsOwner?.unmergedRootSemanticsNode?.let(::find)
+}
+
+/** A scroll asked by semantics rests this close to where it was asked. */
+private const val ROLL_REST_PX = 2f
+
+/** The ring's own bringing done. */
+private const val FADER_BROUGHT_MS = 500L
+
+/** How often the end of the ring's bringing is looked for. */
+private const val FADER_WAIT_MS = 100L
+
+/** Two rows of the piano roll. */
+private val ROLL_ROWS_LEAST = androidx.compose.ui.unit.Dp(40f)
+
+/** The roll's own bringing asked (200 ms) and done. */
+private const val ROLL_BROUGHT_MS = 700L

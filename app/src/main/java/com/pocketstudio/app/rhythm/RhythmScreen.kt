@@ -884,10 +884,13 @@ private fun StepGrid(
     var allPads by rememberSaveable { mutableStateOf(false) }
     // « Tuto de A à Z »: its dotted cells on this pad still to touch. Testers (lot « tuto 3 »): the bar holding
     // them is the one shown (the second bar was out of sight), and the page does not turn with the music meanwhile.
+    val tutoLoud = com.pocketstudio.app.tuto.tutoLoudHits(project)[lane].orEmpty()
     val tutoLeft = com.pocketstudio.app.tuto.TutoHints.cells?.takeIf { it.first == lane }?.second
         ?.filter { it < project.drums.steps && it !in hits }?.sorted().orEmpty()
             // ... or the hits it asks to take away (crossed out), on their bar too.
             .ifEmpty { com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.filter { it in hits }?.sorted().orEmpty() }
+            // ... or those it wants softer (T18-14, V1-023): the ghosts of bar 2 were left out of sight.
+            .ifEmpty { tutoLoud.sorted() }
     val tutoDemo = com.pocketstudio.app.tuto.TutoHints.demo
     // Testers (lot « tuto 5 »): the page never turns by itself after a touch (it turned under the finger, a
     // banner over the cells): the tutorial's line over the grid says where the cells left are, a touch goes
@@ -1163,6 +1166,8 @@ private fun StepGrid(
                 cells, cells.filter { hits[it] != null || project.drums.lanes[lane].covering(it) != null }.toSet(), bar * per, (bar + 1) * per,
             )
         }
+        // T18-14, V1-023: every cell hit, the first one to soften.
+        val loudRing = com.pocketstudio.model.tuto.TutoPlay.ringed(tutoLoud, emptySet(), bar * per, (bar + 1) * per)
         // Lot RYTHME-3, SONS-18: the name the pad shows, said once for all its cells.
         val padSaid = padName(project, lane)
         for (row in 0 until 2) {
@@ -1281,6 +1286,7 @@ private fun StepGrid(
                                         com.pocketstudio.app.tuto.TutoHints.dottedState(lane, step).orEmpty()
                                     hit != null && com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.contains(step) == true ->
                                         stepState(hit) + ", " + tr("barré : à enlever")
+                                    hit != null && step in tutoLoud -> stepState(hit) + ", " + tr("en pointillé : à adoucir")
                                     else -> stepState(hit)
                                 } + if (unheard) ", " + tr("hors de la boucle, ne joue pas") else ""
                             }
@@ -1357,6 +1363,7 @@ private fun StepGrid(
                             CellNumber(step % per, startMark = rtl && !roomForTheMark, onHit = velocity != null, dotted = tutoLeft.isNotEmpty() && step in tutoLeft, Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).testTag("cell_no_$step"))
                         }
                         if (erasing) com.pocketstudio.app.tuto.TutoEraseCell()
+                        else if (velocity != null && step in tutoLoud) com.pocketstudio.app.tuto.TutoSoftenCell(ring = ringStep == null && step == loudRing)
                         // A triplet begun on the bar before opens its settings here, from the first cell of this page.
                         if (sheetHit != null && (step == rollStep || (rollStep < bar * per && step == bar * per))) {
                             val of = rollStep
@@ -2205,6 +2212,7 @@ internal fun AllPadsGrid(
             steps.count { it / project.stepsPerBar == bar && project.drums.lanes.getOrNull(lane)?.hits?.get(it) != null }
         }
         if (crosses > 0) TutoCrossesSaid(crosses, order = true)
+        val tutoLoud = com.pocketstudio.app.tuto.tutoLoudHits(project)
         project.drums.lanes.forEachIndexed { lane, l ->
             val color = DrumKitInfo.colors[lane]
             // Tour 8 (control seat d, ch.3 in « Tous les pads »): the dotted cell to touch first ringed here too.
@@ -2306,7 +2314,7 @@ internal fun AllPadsGrid(
                         }
                         if (hit != null && com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.contains(step) == true) {
                             com.pocketstudio.app.tuto.TutoEraseCell()
-                        }
+                        } else if (hit != null && step in tutoLoud[lane].orEmpty()) com.pocketstudio.app.tuto.TutoSoftenCell()
                     }
                 }
                 }

@@ -199,6 +199,7 @@ fun StemBoard(
     CompositionLocalProvider(LocalFolding provides false, LocalBoardSongFrame provides song) {
         BoxWithConstraints(modifier.fillMaxSize().padding(12.dp).testTag("board")) {
             val place = remember { AnswerPlace() }
+            val answering by remember(work) { derivedStateOf { work.value.let { it.busy != null || it.message != null } } }
             Spacer(Modifier.fillMaxSize().onGloballyPositioned { place.page = it })
             val board: @Composable (Modifier) -> Unit = { m ->
                 NeonCard(m) {
@@ -240,7 +241,7 @@ fun StemBoard(
                     Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         board(Modifier.weight(1f).fillMaxHeight().onGloballyPositioned { place.zone = place.at(it) })
                         Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                            BoardActionsBar(ui, state, actions, work, null, onCut) {}
+                            BoardActionsBar(ui, state, actions, work, null, onCut, {}) {}
                         }
                     }
                 }
@@ -263,8 +264,9 @@ fun StemBoard(
                             ) {
                                 board(Modifier.height(room.coerceAtLeast(BOARD_MIN_HEIGHT)))
                                 Box(Modifier.onSizeChanged { actionsHeight = it.height }.onGloballyPositioned { place.tools = place.at(it) }) {
-                                    BoardActionsBar(ui, state, actions, work, hint, onCut) { place.places = place.at(it) }
+                                    BoardActionsBar(ui, state, actions, work, hint, onCut, { place.fades = place.at(it) }) { place.places = place.at(it) }
                                 }
+                                if (answering && room < BOARD_MIN_HEIGHT) Spacer(Modifier.height(with(LocalDensity.current) { place.height.toDp() }))
                             }
                         }
                     }
@@ -273,11 +275,11 @@ fun StemBoard(
             val beside = maxWidth > maxHeight && maxWidth >= 600.dp
             val chosen = state.selection(ui.setId) != null
             BoardAnswer(actions, work, answerRoom, onSee, onLive, onDrums, Modifier.layout { m, c ->
-                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt(), false) else place.spot(chosen, 8.dp.roundToPx(), 96.dp.roundToPx())
+                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt()) else place.spot(chosen, 8.dp.roundToPx(), 96.dp.roundToPx())
                 val wide = if (beside && place.zone.width > 0) place.zone.width.toInt() else c.maxWidth
                 val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = (spot.bottom - spot.top).coerceIn(0, c.maxHeight)))
-                layout(c.maxWidth, c.maxHeight) { p.place(if (beside) place.zone.left.toInt() else 0, if (spot.fromTop) spot.top else spot.bottom - p.height) }
-            })
+                layout(c.maxWidth, c.maxHeight) { p.place(if (beside) place.zone.left.toInt() else 0, spot.bottom - p.height) }
+            }.onSizeChanged { place.height = it.height })
         }
     }
 }
@@ -288,33 +290,43 @@ private fun StemSelection.sameStretch(other: StemSelection?): Boolean =
 /** The project's own board behind [beforePlay]'s wrappers (null: a stand-in, that knows no mix). */
 private tailrec fun router(actions: StemBoardActions): StemBoardRouter? = if (actions is PlayFirst) router(actions.base) else actions as? StemBoardRouter
 
-/** V1-077: where the board's answer is laid, over the curves: the actions never move and are never under it. */
+/**
+ * V1-077: where the board's answer is laid, over the curves. On a page too short for that it is over the actions, never
+ * over « Sur un pad »: the page then has room under them ([height]) to slide each one clear of it (S-46-5).
+ */
 private class AnswerPlace {
-    class Spot(val top: Int, val bottom: Int, val fromTop: Boolean)
+    /** The room there; the answer is laid at its bottom. */
+    class Spot(val top: Int, val bottom: Int)
 
     var page: LayoutCoordinates? = null
     /** What the page scrolls in; the actions' card and, in it, « Sur un pad » and its neighbours. */
     var zone by mutableStateOf(Rect.Zero)
     var tools by mutableStateOf(Rect.Zero)
     var places by mutableStateOf(Rect.Zero)
+    /** The fades, just above them. */
+    var fades by mutableStateOf(Rect.Zero)
+    /** How tall the answer is, once laid. */
+    var height by mutableIntStateOf(0)
 
     fun at(c: LayoutCoordinates): Rect = page?.takeIf { it.isAttached && c.isAttached }?.localBoundingBoxOf(c, clipBounds = false) ?: Rect.Zero
 
     /**
-     * Above the actions; with no room there (a short screen, or scrolled), above « Sur un pad » ([chosen]: it is there),
-     * then under it, then over the header: never over it.
+     * Above the actions; with no room there (a short screen, or scrolled), at the bottom under « Sur un pad » ([chosen]:
+     * it is there), then over the header, the actions still clear, the fades at least; then above « Sur un pad »: never over it.
      */
     fun spot(chosen: Boolean, gap: Int, least: Int): Spot {
         val top = zone.top.toInt()
         val bottom = zone.bottom.toInt()
         val overTools = minOf(tools.top.toInt() - gap, bottom)
-        if (overTools - top >= least) return Spot(top, overTools, false)
-        if (!chosen) return Spot(top, maxOf(overTools, top + least), false)
+        if (overTools - top >= least) return Spot(top, overTools)
+        if (!chosen) return Spot(top, maxOf(overTools, top + least))
+        val under = maxOf(places.bottom.toInt() + gap, top)
+        if (bottom - under >= least) return Spot(under, bottom)
+        if (overTools >= least) return Spot(0, overTools)
+        val overFades = minOf(fades.top.toInt() - gap, bottom)
+        if (overFades >= least) return Spot(0, overFades)
         val overPlaces = minOf(places.top.toInt() - gap, bottom)
-        if (overPlaces - top >= least) return Spot(top, overPlaces, false)
-        val under = places.bottom.toInt() + gap
-        if (bottom - under >= least) return Spot(under, bottom, true)
-        return Spot(0, maxOf(overPlaces, least), false)
+        return Spot(if (overPlaces - top >= least) top else 0, maxOf(overPlaces, least))
     }
 }
 
@@ -786,7 +798,8 @@ private fun transform(state: StemBoardView, e: PointerEvent) {
 @Composable
 private fun BoardActionsBar(
     ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>, hint: ScrollHintState?, onCut: ((Int) -> Unit)?,
-    /** Where « Sur un pad » and its neighbours are. */
+    /** Where the fades are; then « Sur un pad » and its neighbours. */
+    onFades: (LayoutCoordinates) -> Unit,
     onPlaces: (LayoutCoordinates) -> Unit,
 ) {
     // Each action is one of the things « ↓ N autres » counts, under the board on a phone.
@@ -826,6 +839,7 @@ private fun BoardActionsBar(
                 }
             }
             FlowRow(
+                Modifier.onGloballyPositioned(onFades),
                 itemVerticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),

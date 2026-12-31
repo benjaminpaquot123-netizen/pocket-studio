@@ -60,6 +60,10 @@ Le marimba : une phrase de deux mesures en question-réponse sur la pentatonique
 
 tests: *P04AssistantTest, *OnboardingUiTest, *SongGuideTest
 fichiers: app/src/main/java/com/pocketstudio/app/library/SongGuide.kt, app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt, app/src/main/java/com/pocketstudio/app/settings/GuideDialog.kt, project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt, project-model/src/main/kotlin/com/pocketstudio/model/StyleRecipes.kt, scripts/packs/recipes/techno_hard.json
+
+Ajouté au paquet 54 : fichiers écrits par ce lot et oubliés de la ligne au-dessus (code inchangé).
+
+fichiers: app/src/test/java/com/pocketstudio/app/library/P04AssistantTest.kt, app/src/test/java/com/pocketstudio/app/library/SongGuideTest.kt, app/src/test/java/com/pocketstudio/app/onboarding/OnboardingUiTest.kt, project-model/src/main/resources/i18n/*/home.json, project-model/src/main/resources/i18n/*/model.json, project-model/src/main/resources/i18n/*/nav.json, project-model/src/main/resources/i18n/*/p_04.json, project-model/src/main/resources/i18n/*/rep_barres.json, project-model/src/main/resources/i18n/*/textes.json, project-model/src/test/kotlin/com/pocketstudio/model/P04ModelTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/SongShapeTest.kt
 chemin: Assistant, étape d'une partie coupée | test: P04AssistantTest#aPartTurnedOffSaysTheSongGoesWithoutIt
 chemin: Assistant, résumé, motif de basse | test: P04AssistantTest#theSummaryNamesTheChosenBassPattern
 chemin: Assistant, résumé, phrase de fin | test: P04AssistantTest#theSummaryAnnouncesWhatOpensNext

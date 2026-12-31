@@ -1,0 +1,22 @@
+fusion: 859380e527d52987091cd3556e39486122671807
+branche: eq/t18-08
+tete: 4df718679bd7328a3415e953dfbefb1731fcdc98
+relecture: docs/audits/ultra/t18-08-relecture.md
+relu: fd7481dee7ef69ab7547145a548f9cac4d100da1
+filtres: *T1808*
+paquet: 07 17 16 08 13
+selftest commun: docs/audits/ultra/portail/2026-12-30-t18-07
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

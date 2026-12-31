@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -186,13 +187,21 @@ class AudioTracksActions(
 
 private val LOOP_BARS = listOf(1, 2, 4, 8, 16)
 
-/** Audio tracks: record your voice or an instrument over the song, or bring a sound file. */
+/**
+ * Audio tracks: record your voice or an instrument over the song, or bring a sound file.
+ * [head]: what stands over the tracks, when it scrolls away with them (very big letters); null when it stays above.
+ */
 @Composable
-fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: Modifier = Modifier) {
-    Column(
-        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp).testTag("audio_tracks"),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
+fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: Modifier = Modifier, head: (@Composable ColumnScope.() -> Unit)? = null) {
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("audio_tracks")) {
+        head?.invoke(this)
+        AudioTracksList(ui, actions)
+    }
+}
+
+@Composable
+private fun AudioTracksList(ui: AudioTracksUi, actions: AudioTracksActions) {
+    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         com.pocketstudio.app.rhythm.HoldAlone(ui.aloneTrack != null, actions.holdAlone)
         // Audit ultra round 3 (n° 24, seat E c): the take's state is in the card of the track that records (below);
         // here only for a track not (yet) in the list.

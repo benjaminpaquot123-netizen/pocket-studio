@@ -2,6 +2,7 @@ package com.pocketstudio.app.rhythm
 
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.AudioEdits
+import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.TAKE_SAVE_RETRY_MS
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
@@ -95,8 +96,10 @@ internal suspend fun RhythmViewModel.placeTake(r: TakeVault.Outcome.Saved, laten
     // V2-067: a track plays one take: the one sung at another place plays no more, and where to find it is said.
     val old = before.audioTracks.firstOrNull { it.id == r.take.track }?.clip
     val new = project.value.audioTracks.firstOrNull { it.id == r.take.track }?.clip
-    if (forgotten == null && old != null && new != null && !samePlace(old, new)) {
-        _done.value = tr("La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.")
+    if (old != null && new != null && !samePlace(old, new)) {
+        val gone = _done.value.takeIf { forgotten != null }
+        val kept = tr("La prise d'avant, à un autre passage, ne joue plus : elle est gardée dans « Prises » de cette piste.")
+        _done.value = listOfNotNull(kept, gone).joinToString(" ")
     }
     AppLog.add("Prise audio : ${"%.1f".format(r.take.seconds)} s, latence compensée ${latencyFrames * 1000 / OfflineExport.SAMPLE_RATE} ms")
     // The waiting note goes only once the project with the take is really on disk.
@@ -149,10 +152,34 @@ internal fun RhythmViewModel.sayForgotten(forgotten: AudioClip?) {
     _done.value = tr("Huit prises gardées : la plus ancienne (« %s ») est oubliée. Annuler la ramène.", forgotten.name)
 }
 
+/** The sound [now] of [voice] is the one of [sung] played backwards, made louder or not (« Normaliser »). */
+private fun RhythmViewModel.reversedSince(voice: AudioClip, now: Pcm, sung: AudioClip): Boolean {
+    if (voice.file == sung.file) return false
+    val then = try {
+        padSamples.read(sung.file)
+    } catch (e: java.io.IOException) {
+        AppLog.add("Prise : la voix d'origine n'a pas pu être relue (${e.message})")
+        return false
+    }
+    if (then.frames != now.frames || then.channels != now.channels) return false
+    val peak = AudioEdits.peak(then)
+    if (peak < 1e-6f) return false
+    val gain = AudioEdits.peak(now) / peak
+    val near = 1e-4f * gain.coerceAtLeast(1f)
+    fun same(at: (Int) -> Int): Boolean {
+        for (f in 0 until now.frames) for (c in 0 until now.channels) {
+            if (kotlin.math.abs(now.data[f * now.channels + c] - gain * then.data[at(f) * now.channels + c]) > near) return false
+        }
+        return true
+    }
+    return !same { it } && same { now.frames - 1 - it }
+}
+
 /**
  * A punch-in's take: its bars replace the clip's in a new sound file (one undo step), the clip
  * as it was kept first in the take picker. What was set on the clip meanwhile stays (C18-remix-112);
- * its sound edited meanwhile, even during the splice, is the one the bars go into (C18-remix-110).
+ * its sound edited meanwhile, even during the splice, is the one the bars go into (C18-remix-110);
+ * reversed meanwhile, the bars are reversed with it (N-02-3).
  */
 internal suspend fun RhythmViewModel.placePunch(r: TakeVault.Outcome.Saved, punch: PunchIn) {
     val folder = store.folder(projectId)
@@ -168,7 +195,11 @@ internal suspend fun RhythmViewModel.placePunch(r: TakeVault.Outcome.Saved, punc
             withContext(Dispatchers.Default) {
                 val old = padSamples.read(voice.file)
                 val raised = level ?: AudioEdits.guessedLevel(old, r.pcm, voice.gain).also { level = it }
-                AudioEdits.passage(old, punch, r.pcm, r.take.start, r.take.bpm, AudioEdits.passageLevel(r.pcm, raised, voice.gain))
+                val louder = AudioEdits.passageLevel(r.pcm, raised, voice.gain)
+                fun sewn(into: Pcm) = AudioEdits.passage(into, punch, r.pcm, r.take.start, r.take.bpm, louder)
+                // What the bars add before the first word is at the end once reversed: the voice starts where it did.
+                if (reversedSince(voice, old, punch.clip)) sewn(AudioEdits.reverse(old))?.let { AudioEdits.Passage(AudioEdits.reverse(it.pcm), leadSeconds = 0.0) }
+                else sewn(old)
             }
         } catch (e: java.io.IOException) {
             AppLog.add("Prise : la voix à compléter n'a pas pu être relue (${e.message})")

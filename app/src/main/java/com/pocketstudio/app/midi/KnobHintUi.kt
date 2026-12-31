@@ -270,6 +270,11 @@ fun AutoKnobsCard(enabled: Boolean, setEnabled: (Boolean) -> Unit, open: () -> U
         OutlinedButton(onClick = open, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("midi_auto_knobs_open")) {
             Text(tr("Voir et changer les potards"))
         }
+        // V2-329 (lot P-06): why the button is grey, and what lights it.
+        if (!enabled) Text(
+            tr("Allume « %s » pour les voir et les changer.", tr("Potards automatiques")),
+            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("midi_auto_knobs_why"),
+        )
     }
 }
 

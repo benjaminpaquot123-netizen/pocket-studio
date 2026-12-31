@@ -96,9 +96,13 @@ object SoundLooks {
         else -> SoundLook(Icons.Filled.MusicNote, KEYS)
     }
 
+    /** V2-180 (lot P-06): the wave the synth's « Onde » button lights for a sound between two waves, the closest of its three. */
+    private fun buttonWave(patch: SynthPatch): com.pocketstudio.ui.WaveShape =
+        com.pocketstudio.ui.WaveShape.ofSynth(listOf(0f, 0.5f, 1f).minBy { kotlin.math.abs(it - patch.get(SynthPatch.OSC1_WAVE)) })
+
     /** The wave a sound is drawn with (a synth's first oscillator, the 303's), null: no wave to draw. */
     fun waveOf(sound: Any?): com.pocketstudio.ui.WaveShape? = when (sound) {
-        is SynthPatch -> com.pocketstudio.ui.WaveShape.ofSynth(sound.get(SynthPatch.OSC1_WAVE))
+        is SynthPatch -> buttonWave(sound)
         is AcidSound -> com.pocketstudio.ui.WaveShape.ofAcid(sound.waveform)
         else -> null
     }
@@ -115,8 +119,7 @@ object SoundLooks {
 
     /** A few words on a synth patch: its wave (an ear word in the Mode simple), its unison, how it sounds over time. */
     fun describe(patch: SynthPatch): String {
-        val wave = patch.get(SynthPatch.OSC1_WAVE)
-        val parts = mutableListOf(waveWord(com.pocketstudio.ui.WaveShape.ofSynth(wave)))
+        val parts = mutableListOf(waveWord(buttonWave(patch)))
         val voices = 1 + (patch.get(SynthPatch.UNISON) * 6).roundToInt()
         if (voices > 1) parts += com.pocketstudio.app.ui.voicesLabel(voices)
         parts += when {
@@ -132,8 +135,7 @@ object SoundLooks {
      * sounds (bright, hollow, soft), then thick when several voices play it, else how it lasts.
      */
     fun describePlain(patch: SynthPatch): String {
-        val wave = patch.get(SynthPatch.OSC1_WAVE)
-        val colour = waveWord(com.pocketstudio.ui.WaveShape.ofSynth(wave), plain = true)
+        val colour = waveWord(buttonWave(patch), plain = true)
         val second = when {
             patch.get(SynthPatch.UNISON) * 6 >= 0.5f -> tr("épais")
             patch.get(SynthPatch.A_ATTACK) > 0.35f -> tr("monte doucement")

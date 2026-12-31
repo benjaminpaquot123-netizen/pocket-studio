@@ -963,7 +963,8 @@ object StarterWizard {
         if (audibleBass) project = WizardMix.withAudibleBass(project, style, partOfTrack)
         // Format v2 (layers): each line's extra sounds on free pads, and the transition's hit on the crash.
         project = withLayers(project, style, sounds, extras, crash.second)
-        return project.sanitized()
+        // S-60-1: these effects are the assistant's: another ambience takes their place without a question.
+        return project.sanitized().withFxMadeMarks()
     }
 
     /**

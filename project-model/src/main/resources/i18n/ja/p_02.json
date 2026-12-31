@@ -2,5 +2,7 @@
   "Cette ambiance remplace les effets en place sur cette piste.": "このアンビエンスは、このトラックで使用中のエフェクトを置き換えます。",
   "Cette ambiance remplace les effets en place, la réverbe et l'écho de cette piste.": "このアンビエンスは、このトラックで使用中のエフェクトとリバーブとエコーを置き換えます。",
   "« %s » (retouché)": "「%s」（調整済み）",
-  "Toute la courbe est lissée. « Annuler » la remet comme avant.": "カーブ全体をなめらかにしました。「元に戻す」で前の状態に戻せます。"
+  "Toute la courbe est lissée. « Annuler » la remet comme avant.": "カーブ全体をなめらかにしました。「元に戻す」で前の状態に戻せます。",
+  "%s, plus fort": "%s、音が大きい",
+  "%s, moins fort": "%s、音が小さい"
 }

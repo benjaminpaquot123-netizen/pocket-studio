@@ -241,7 +241,16 @@ private fun PackPicker(ui: PadLiveUi, actions: PadLiveActions, compact: Boolean 
 }
 
 /** What « Annuler » under the pads gives back: a pack's pads (T17-46: and the takes that left with the old ones), or a pad cleared. */
-internal class UndoOffer(val pads: LivePads, val pack: String? = null, val takes: List<String> = emptyList(), val pad: Int? = null)
+internal class UndoOffer(val pads: LivePads, val pack: String? = null, val takes: List<String> = emptyList(), val pad: Int? = null) {
+    /** S-31-4: how long its line still has to be seen (it does not run while « Gros pads » hides it). */
+    var left = PACK_UNDO_MS
+
+    /** « Annuler » was touched: it leaves at once. */
+    var taken = false
+
+    /** Its line was seen long enough. */
+    var over: () -> Unit = {}
+}
 
 /**
  * Lot F15, LP-46: a pack chosen, then the pads it brought. « Annuler » (one undo step) gives the pads of before back while
@@ -268,7 +277,14 @@ internal class PackUndo {
     var offered by mutableStateOf<UndoOffer?>(null)
         private set
 
+    private fun offer(o: UndoOffer) {
+        o.over = { if (offered === o) offered = null }
+        offered = o
+    }
+
     fun chose(pack: String, pads: LivePads, song: Project? = null) {
+        // S-31-3: a pack touched while another one chosen is being made is not loaded: the first one keeps its offer.
+        if (asked != null && sawBusy) return
         asked = pack to pads
         askedOver = song
         byHand = pads
@@ -293,7 +309,7 @@ internal class PackUndo {
             closed = null
             if (cleared) {
                 asked = null
-                offered = UndoOffer(pads, pad = c.first)
+                offer(UndoOffer(pads, pad = c.first))
                 tempo = tempoBpm
                 since = song?.undoKey()
                 return
@@ -308,7 +324,7 @@ internal class PackUndo {
                 return
             }
             if (pads != a.second && canUndo && laid(a.first, pads, song)) {
-                offered = UndoOffer(pads, pack = a.first, takes = takesGone(a.second, pads))
+                offer(UndoOffer(pads, pack = a.first, takes = takesGone(a.second, pads)))
                 tempo = tempoBpm
                 since = song?.undoKey()
                 asked = null
@@ -336,8 +352,10 @@ internal class PackUndo {
         return named ?: (pads != byHand)
     }
 
+    /** « Annuler » taken, or its time over. S-31-4: an offer hidden meanwhile (« Gros pads ») stays for the time left to it. */
     fun drop() {
         asked = null
+        if (offered?.let { !it.taken && it.left > 2 * UNDO_TICK_MS } == true) return
         offered = null
     }
 
@@ -365,6 +383,20 @@ internal fun Project.undoKey(): Project = switchScene(0).copy(
 internal fun sameStep(before: Project?, now: Project?): Boolean {
     if (before == now) return true
     if (before == null || now == null) return false
+    val same = now.withoutPadsOnEmptyTracks(before)
+    return same == before || padsTracksAdded(before, same)
+}
+
+/** S-91-10: no track could be added: the pads were written on one [before] had empty, given back here as it was. */
+private fun Project.withoutPadsOnEmptyTracks(before: Project): Project = copy(
+    audioTracks = audioTracks.map { t ->
+        val was = before.audioTracks.firstOrNull { it.id == t.id && it.clip == null } ?: return@map t
+        val pads = (t.clip ?: t.previous)?.takeIf { it.name == DefaultNames.PADS_LIVE } ?: return@map t
+        if (t == was.copy(clip = pads) || t == was.copy(previous = pads, older = was.otherTakes)) was else t
+    },
+)
+
+private fun padsTracksAdded(before: Project, now: Project): Boolean {
     val written = now.audioTracks.filter { t -> before.audioTracks.none { it.id == t.id } }.ifEmpty { return false }
     if (written.any { (it.clip ?: it.previous)?.name != DefaultNames.PADS_LIVE }) return false
     val strips = written.map { com.pocketstudio.model.AudioTrack.mixerChannel(it.id) }
@@ -406,11 +438,19 @@ internal fun reservedPages(p: Project): Set<Int> = ReservedPages(
 
 /** Lot F15, LP-46: how long « Pads du pack … · Annuler » stays under the pads. */
 internal const val PACK_UNDO_MS = 12_000L
+private const val UNDO_TICK_MS = 500L
 
 /** Lot F15, LP-46: « Pads du pack Techno · ↶ Annuler », under the pads; T17-45: « Pad A2 vidé · ↶ Annuler ». */
 @Composable
 internal fun PackUndoLine(offer: UndoOffer, close: (() -> Unit)? = null, undo: () -> Unit) {
     val name = if (offer.pad != null) "clear" else "pack"
+    androidx.compose.runtime.LaunchedEffect(offer) {
+        while (offer.left > 0) {
+            kotlinx.coroutines.delay(UNDO_TICK_MS)
+            offer.left -= UNDO_TICK_MS
+        }
+        offer.over()
+    }
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh).padding(start = 12.dp)
             .testTag("padlive_${name}_offer"),
@@ -428,7 +468,7 @@ internal fun PackUndoLine(offer: UndoOffer, close: (() -> Unit)? = null, undo: (
             },
             Modifier.weight(1f), MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 2,
         )
-        androidx.compose.material3.TextButton(onClick = undo, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_${name}_undo")) {
+        androidx.compose.material3.TextButton(onClick = { offer.taken = true; undo() }, modifier = Modifier.heightIn(min = 48.dp).testTag("padlive_${name}_undo")) {
             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(18.dp))
             Text(" " + tr("Annuler"), maxLines = 1, fontWeight = FontWeight.Bold, color = Neon.Amber)
         }
@@ -509,7 +549,8 @@ internal class TakeUndo {
         // The song may be seen written a moment before its performance is said kept: the one before that, then.
         val before = (if (now != null && seen?.parts == now) seenBefore else seen)
             // Pad Live opened again on a performance already kept: the length told then.
-            ?: return lastTold?.takeIf { sameStep(it.first, ui.song?.undoKey()) }?.second ?: ui.perfSeconds
+            // S-50-4: found again after the app was started again, nothing was told yet: its own parts.
+            ?: return lastTold?.takeIf { sameStep(it.first, ui.song?.undoKey()) }?.second ?: ui.takeSeconds.takeIf { it > 0 } ?: ui.perfSeconds
         val parts = before.parts
         val after = parts == null || now == null || now.size > parts.size && now.subList(0, parts.size) == parts
         // Its own parts, counted alone: two lengths each cut to the second would be one second off.

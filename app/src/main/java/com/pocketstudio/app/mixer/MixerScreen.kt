@@ -194,13 +194,15 @@ fun faderDb(v: Float): String {
 
 /**
  * A level in the Mode simple's words (audit « un mot par chose », § 5 « Volume »): « Normal » where the fader rests,
- * « Muet » at the bottom (« Silence » is the musical rest's key), else the move as a whole signed number (« +3 », « −6 »); never « dB ».
+ * « Muet » at the bottom (« Silence » is the musical rest's key), else the move as a whole signed number and in a word
+ * (« +3, plus fort », « −6, moins fort », V2-165); never « dB ».
  */
 fun levelWords(db: Float): String {
     if (db.isNaN() || db <= -60f) return tr("Muet")
     val whole = Math.round(db)
     if (kotlin.math.abs(db) < 0.5f || whole == 0) return tr("Normal")
-    return com.pocketstudio.model.i18n.ltrNumber((if (whole > 0) "+" else "−") + kotlin.math.abs(whole))
+    val figure = com.pocketstudio.model.i18n.ltrNumber((if (whole > 0) "+" else "−") + kotlin.math.abs(whole))
+    return if (whole > 0) tr("%s, plus fort", figure) else tr("%s, moins fort", figure)
 }
 
 /** [faderDb]'s fader position (0.8 = unity) in [levelWords]. */

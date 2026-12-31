@@ -1,0 +1,70 @@
+package com.pocketstudio.app.padlive
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.test.espresso.Espresso
+import com.pocketstudio.app.nav.AppHarness
+import com.pocketstudio.app.nav.Tour6Shell
+import com.pocketstudio.ui.Neon
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Lot REP-DEMO: a Live pad's choice of a sound does as the library does (V1-104, V2-070, V2-142). */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h780dp-xhdpi")
+class RepDemoPadPickTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+    private val h = AppHarness(compose)
+    private val shell = Tour6Shell(compose)
+    private val pad = 1
+
+    @After
+    fun back() {
+        h.finish()
+        com.pocketstudio.engine.NativeEngine.sink = null
+    }
+
+    /** The chooser of pad 2, empty, open on a family's first folder. */
+    private fun choose(kind: String? = null) {
+        val app = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
+        java.io.File(app.filesDir, "mysounds").deleteRecursively()
+        com.pocketstudio.engine.NativeEngine.sink = com.pocketstudio.app.human.BenchEngine()
+        h.start(launchChoice = true) { session.edit { com.pocketstudio.model.PadLive.newProject() } }
+        h.awaitTag("launch_continue")
+        shell.tap("launch_continue")
+        assertTrue("Pad Live opens", shell.reached(30_000) { shell.has("padlive_more") })
+        assertTrue("the pads are ready", shell.reached(30_000) { !h.vm.liveStarting.value })
+        compose.runOnIdle { h.vm.clearLive(pad) }
+        assertTrue("the pad is empty", shell.reached(5_000) { h.vm.project.value.live.at(pad) == null })
+        shell.tap("padlive_pad_$pad")
+        assertTrue("the chooser opens", shell.reached(10_000) { shell.has("padlive_pick") })
+        kind?.let { shell.tap("padlive_pick_kind_$it") }
+        shell.idle(300)
+    }
+
+    /** « Dans le choix d'un son pour un pad du Live, Retour remonte du dossier à la liste des dossiers. » */
+    @Test
+    fun backGoesUpFromTheFolderToTheFolders() {
+        choose("kick")
+        assertTrue("setup: a folder is open", shell.has("padlive_pick_back"))
+        Espresso.pressBackUnconditionally()
+        shell.idle(300)
+        assertTrue("the chooser stays open", shell.has("padlive_pick"))
+        assertTrue("the folders are listed", shell.has("padlive_pick_shelf_mine") && !shell.has("padlive_pick_back"))
+        Espresso.pressBackUnconditionally()
+        shell.idle(300)
+        assertTrue("one more closes it", !shell.has("padlive_pick"))
+    }
+}

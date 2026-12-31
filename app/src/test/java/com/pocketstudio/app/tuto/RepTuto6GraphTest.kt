@@ -51,6 +51,8 @@ class RepTuto6GraphTest {
     private fun nodes(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes()
     private fun has(tag: String) = nodes(tag).isNotEmpty()
     private fun tick() {
+        // The tutorial looks at the song on a thread of its own, in real time: this clock runs ahead of it otherwise.
+        Thread.sleep(20)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
         compose.mainClock.advanceTimeBy(100)
         compose.waitForIdle()

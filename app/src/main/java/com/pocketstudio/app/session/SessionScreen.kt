@@ -480,7 +480,9 @@ private fun LiveSection(live: LivePadsUi?, liveActions: LivePadsActions, actions
 @Composable
 private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boolean = false, rename: (Int) -> Unit = {}) {
     var inserting by rememberSaveable { mutableStateOf<Int?>(null) }
-    NeonCard(accent = Neon.Magenta) {
+    // REP-TUTO-6: how much of this card is on the screen (plain: read only after an add).
+    val seenOfCard = remember { floatArrayOf(Float.MAX_VALUE) }
+    NeonCard(accent = Neon.Magenta, modifier = Modifier.onGloballyPositioned { seenOfCard[0] = it.boundsInRoot().height }) {
         ReadableHelp { SectionLabel(tr("Le morceau"), color = Neon.Magenta, help = Glossary.songFor(simple)) }
         // Tour 10, F106 (8 parts in the Mode avancé, 130 %): the room the tuto keeps over the add buttons is measured
         // from the help sentence's top, so the sentence stays whole under the top bar (72 dp cut its first line).
@@ -536,7 +538,8 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         val lastRow = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
         // How much of the last part is on the screen (Tour 11, G2c, below).
         var lastShown by remember { mutableStateOf(0f) }
-        val lastModifier = Modifier.bringIntoViewRequester(lastRow).onGloballyPositioned { lastShown = it.boundsInRoot().height }
+        val lastTop = remember { floatArrayOf(0f) }
+        val lastModifier = Modifier.bringIntoViewRequester(lastRow).onGloballyPositioned { lastShown = it.boundsInRoot().height; lastTop[0] = it.positionInRoot().y }
         // F41, SEA-34 (seat t9-18, detroit ch. 9 « song_phrases », foldable): at the tuto's lengths step the rows were
         // under its panel, the last one (Fin) out of reach without scrolling. Once the step's own reveal has settled,
         // the last part's row (with its − / +) is brought into the view the panel leaves.
@@ -635,7 +638,13 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         var slack by remember { mutableStateOf(0f) }
         var owed by remember { mutableStateOf(0f) }
         LaunchedEffect(ui.song.isEmpty()) { if (ui.song.isEmpty()) { slack = 0f; owed = 0f } }
-        fun touched() { added = true; compensated = false; owed = 0f; anchor = addRowY to (ui.song.size + 1) }
+        // REP-TUTO-6 (seats of the tutorial on a phone lying down, 8 swipes to lay a song out): the part to add next.
+        val nextPart = if (com.pocketstudio.app.tuto.TutoHints.active) com.pocketstudio.app.tuto.TutoHints.nextPart else null
+        val nextButton = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        val nextBottom = remember { floatArrayOf(0f) }
+        val nextNow by rememberUpdatedState(nextPart)
+        var addedHere by remember { mutableStateOf(false) }
+        fun touched() { addedHere = true; added = true; compensated = false; owed = 0f; anchor = addRowY to (ui.song.size + 1) }
         LaunchedEffect(ui.song.size) {
             if (added) {
                 added = false
@@ -649,9 +658,21 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 // (seat Cb, 161): not when the buttons were kept under the finger and the new part already shows: a tall
                 // new row (its − / + on a second line) brought in whole pushed them 47 px down, the next touch fell in the
                 // void. A part out of sight still wins (Tour 8, R).
-                if (!compensated || lastShown < 1f) runCatching { lastRow.bringIntoView() }
+                // REP-TUTO-6: nor when the view cannot hold it and the button of the tutorial's next part: that one stays.
+                val room = nextNow == null || nextBottom[0] - lastTop[0] <= seenOfCard[0]
+                if ((!compensated || lastShown < 1f) && room) runCatching { lastRow.bringIntoView() }
                 compensated = false
             }
+        }
+        // Once the add's own moves are over: the next part's button whole over the panel. A no-op when it is already.
+        // The first one too, on an empty song, after the way the tutorial brought the page here.
+        val spots = com.pocketstudio.app.learn.LocalSpots.current
+        LaunchedEffect(ui.song.size, nextPart) {
+            if (nextPart == null || (!addedHere && ui.song.isNotEmpty())) return@LaunchedEffect
+            repeat(NEXT_PART_FRAMES) { androidx.compose.runtime.withFrameNanos { } }
+            var left = NEXT_PART_WAIT
+            while ((spots?.revealing ?: 0) > 0 && left-- > 0) androidx.compose.runtime.withFrameNanos { }
+            nextButton.bringIntoView()
         }
         // F100: one title before and after an add (« à la fin » and its change read as a new list).
         Text(tr("Ajouter :"), style = MaterialTheme.typography.bodyMedium)
@@ -675,7 +696,8 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 .spot("song_add", roomAbove = addRoom(helpTop, addRowY, ui.song.isEmpty()), leastShown = ADD_ROWS).testTag("song_add"),
         ) {
             ui.scenes.forEachIndexed { i, s ->
-                if (s != null) AddPartButton(i, ui, enabled = ui.song.size < SongPart.MAX_PARTS, add = { touched(); actions.addPart(i) }, rename = rename, whatPlays = { actions.whatPlays(i) })
+                if (s != null) AddPartButton(i, ui, enabled = ui.song.size < SongPart.MAX_PARTS, add = { touched(); actions.addPart(i) }, rename = rename, whatPlays = { actions.whatPlays(i) },
+                    modifier = if (i == nextPart) Modifier.bringIntoViewRequester(nextButton).onGloballyPositioned { nextBottom[0] = it.positionInRoot().y + it.size.height } else Modifier)
             }
             NewPartButtons(ui, enabled = ui.song.size < SongPart.MAX_PARTS) { copy -> touched(); actions.newPart(copy, null) }
         }
@@ -764,6 +786,12 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
     }
 }
 
+/** The frames an add's own scrolls take before the tutorial's next part is brought in sight (REP-TUTO-6). */
+private const val NEXT_PART_FRAMES = 6
+
+/** The most frames a reveal under way is waited for before it. */
+private const val NEXT_PART_WAIT = 90
+
 /** What an added part's row needs over the add buttons. */
 private val ADDED_ROW = 72.dp
 
@@ -789,10 +817,10 @@ private fun clock(seconds: Int) = "%d:%02d".format(seconds / 60, seconds % 60)
  * (an OutlinedButton took a long press for a touch). Drawn as the outlined buttons beside it.
  */
 @Composable
-private fun AddPartButton(i: Int, ui: SessionScreenUi, enabled: Boolean, add: () -> Unit, rename: (Int) -> Unit, whatPlays: () -> Unit) {
+private fun AddPartButton(i: Int, ui: SessionScreenUi, enabled: Boolean, add: () -> Unit, rename: (Int) -> Unit, whatPlays: () -> Unit, modifier: Modifier = Modifier) {
     var menu by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(50)
-    Box {
+    Box(modifier) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.heightIn(min = 48.dp).padding(vertical = 4.dp).clip(shape)

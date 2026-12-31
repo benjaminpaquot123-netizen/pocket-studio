@@ -489,8 +489,13 @@ fun ProSlider(
                 val r = CornerRadius(size.height / 2)
                 drawRoundRect(color = rail, cornerRadius = r)
                 if (fraction > 0f) {
+                    // V2-309: in Arabic the slider starts at the right, its filled part too.
+                    val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+                    val start = if (rtl) size.width else 0f
+                    val end = if (rtl) size.width * (1f - fraction) else size.width * fraction
                     drawRoundRect(
-                        brush = Brush.horizontalGradient(listOf(lerp(ink, Color.Black, 0.25f), ink), endX = size.width * fraction),
+                        brush = Brush.horizontalGradient(listOf(lerp(ink, Color.Black, 0.25f), ink), startX = start, endX = end),
+                        topLeft = Offset(minOf(start, end), 0f),
                         size = Size(size.width * fraction, size.height),
                         cornerRadius = r,
                     )

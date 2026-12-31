@@ -2409,3 +2409,4 @@
 - 2026-12-31 · La deuxième moitié de l'étage 2 se coupe en deux paquets : 55 = les lots contenus dans les têtes de REP-TUTO-7 et de REP-DEMO ; 56 = T18-09, T18-15, T18-18, P-41, P-08, P-35, P-36, P-10, P-40. Raison : plus de 20 têtes, et beaucoup de refus de pré-vol annoncés viennent des bases pas encore entrées. Retour arrière : un seul paquet, en ajoutant les têtes du 56 à la suite.
 - 2026-12-31 · lot « restes-notes » (rep) : 12 décision(s) dans `docs/decisions/rep-restes-notes.md`
 - 2026-12-31 · lot « restes-mix » (rep) : 7 décision(s) dans `docs/decisions/rep-restes-mix.md`
+- 2026-12-31 · lot « page-audio » (rep) : 5 décision(s) dans `docs/decisions/rep-page-audio.md`

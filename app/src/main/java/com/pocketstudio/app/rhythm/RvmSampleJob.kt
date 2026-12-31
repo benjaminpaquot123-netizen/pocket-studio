@@ -39,7 +39,8 @@ internal fun RhythmViewModel.sampleJob(
                 val seconds = prepared.info.seconds
                 val bpm = liveTempo?.let { tempoOfPlaced(sample.file, seconds, it.known, it.oneShot) } ?: 0.0
                 val before = project.value
-                val lead = com.pocketstudio.model.AutoTempo.leadFor(before, sample.name, bpm)
+                // T18-13, V2-144: the pad stays a « Coup »: played as it is, the sound does not give its tempo to the project.
+                val lead = if (before.live.at(live)?.oneShot == true) null else com.pocketstudio.model.AutoTempo.leadFor(before, sample.name, bpm)
                 val follows = bpm > 0.0 && com.pocketstudio.model.AutoTempo.canFit(bpm, lead?.bpm ?: before.tempoBpm)
                 val clip = when {
                     follows -> LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm, before.beatsPerBar), bpm = bpm)

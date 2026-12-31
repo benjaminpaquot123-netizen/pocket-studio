@@ -1,0 +1,3 @@
+parent: 9b8a466e206fec8f2997ceb7f5a31dc4da39df51
+test: T1816LayersBackTest#backInTheSoundsShowsTheLayers
+rejoué : 2026-12-30, atelier de l'équipe remis sans modification à 9b8a466e2, gradle-file.sh --tests : « java.lang.AssertionError: the sounds are still there » ; vert.xml : le même test sur 1a958fba3

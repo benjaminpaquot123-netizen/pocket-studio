@@ -1,1 +1,6 @@
-{}
+{
+  "Cette ambiance remplace les effets en place sur cette piste.": "这个氛围会替换这条音轨上已放置的效果。",
+  "Cette ambiance remplace les effets en place, la réverbe et l'écho de cette piste.": "这个氛围会替换这条音轨上已放置的效果、混响和回声。",
+  "« %s » (retouché)": "“%s”（已微调）",
+  "Toute la courbe est lissée. « Annuler » la remet comme avant.": "整条曲线已平滑。“撤销”可以恢复原样。"
+}

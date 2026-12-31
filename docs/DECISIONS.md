@@ -2374,6 +2374,24 @@
 - 2026-12-30 · Dette du juge du paquet 53 : payée par de vieux rouges rejoués et prouvés (REP-PREUVES-53), pas par un boost. Retour arrière : aucun besoin.
 - 2026-12-30 · Page Audio : au-dessus de 130 % de lettres, l'en-tête ne garde plus la place de ses phrases (REP-ETAGE-1C) ; un nom lisible en entier passe avant un bouton immobile. Retour arrière : revert de 1C.
 - 2026-12-30 · Fichiers ajoutés en cours de lot, oubliés par les fiches du chef : REP-FILTRE reçoit `SimuCma47EtatsTest.kt`, `SimuConsignesTest.kt` (l.633-635) et `RecetteReprise.kt` (l.18), le geste « · Drop » n'existant plus ; REP-PAGE-AUDIO reçoit `SimpleAudioHead` de `AppRootTabAudio.kt`, avec captures de l'en-tête du Remix à 100, 130 et 200 %. Retour arrière : revert du lot.
+- 2026-12-30 · lot « banc-bases » (rep) : 9 décision(s) dans `docs/decisions/rep-banc-bases.md`
+- 2026-12-30 · lot « restes-pistes » (rep) : 7 décision(s) dans `docs/decisions/rep-restes-pistes.md`
+- 2026-12-30 · lot « restes-fil » (rep) : 10 décision(s) dans `docs/decisions/rep-restes-fil.md`
+- 2026-12-30 · lot « 04 » (p) : 9 décision(s) dans `docs/decisions/p-04.md`
+- 2026-12-30 · lot « 01 » (p) : 8 décision(s) dans `docs/decisions/p-01.md`
+- 2026-12-30 · lot « 03 » (p) : 12 décision(s) dans `docs/decisions/p-03.md`
+- 2026-12-30 · lot « 02 » (p) : 15 décision(s) dans `docs/decisions/p-02.md`
+- 2026-12-30 · lot « 07 » (p) : 21 décision(s) dans `docs/decisions/p-07.md`
+- 2026-12-30 · lot « 05 » (p) : 7 décision(s) dans `docs/decisions/p-05.md`
+- 2026-12-30 · lot « 37 » (p) : 6 décision(s) dans `docs/decisions/p-37.md`
+- 2026-12-30 · lot « 38 » (p) : 20 décision(s) dans `docs/decisions/p-38.md`
+- 2026-12-30 · lot « 33 » (p) : 13 décision(s) dans `docs/decisions/p-33.md`
+- 2026-12-30 · lot « 07 » (t18) : 25 décision(s) dans `docs/decisions/t18-07.md`
+- 2026-12-30 · lot « 17 » (t18) : 10 décision(s) dans `docs/decisions/t18-17.md`
+- 2026-12-30 · lot « 16 » (t18) : 9 décision(s) dans `docs/decisions/t18-16.md`
+- 2026-12-30 · lot « 08 » (t18) : 24 décision(s) dans `docs/decisions/t18-08.md`
+- 2026-12-30 · lot « 13 » (t18) : 6 décision(s) dans `docs/decisions/t18-13.md`
+- 2026-12-30 · lot « 57b » (c18t) : 9 décision(s) dans `docs/decisions/c18t-57b.md`
 - 2026-12-30 · Paquet 54, un rouge (T1816LayersBackTest) : T18-17 et T18-16 se heurtent dans SoundShelfBrowser.kt. Choix (15:56Z, appliqué 17:12Z) : réparer sur place par l'auteur de T18-17, le paquet s'arrête à 70940cd110 et lui laisse sa place, plutôt que décrocher le wagon. Raison : un seul rouge, cause connue, et décrocher déferait un lot déjà passé par la porte. Retour arrière : décrocher T18-17 du paquet.
 - 2026-12-30 · Paquet 54, autorisé à 14:20Z à fusionner la tête du train dans eq/p-39, eq/p-34, eq/t18-09 et eq/t18-14 (lots finis qui partagent des fichiers avec lui). Raison : la porte refuse sinon le fichier commun. Retour arrière : anciennes têtes notées dans docs/lots/PAQUET-54.md.
 - 2026-12-30 · V1-104 reste « partiel » : Retour remonte aux dossiers dans la bibliothèque seulement ; le choix de son du pad du Live (`ui/AppRootPadLivePick.kt`, `backToFolders = true`) part dans un lot suivant avec V2-070 et V2-142, qui touchent le même fichier. Raison : ne pas rouvrir T18-17 ni retarder le paquet 54. Retour arrière : retirer ce point du lot suivant.
@@ -2383,3 +2401,6 @@
 - 2026-12-30 · Forme du compteur : « Fait un pourcentage des 3 types plutôt ». Choix : un pourcentage traité par type. Le partage par type des ≈ 1 400 tentés n'a pas été retrouvé ; le premier compteur partagé est celui du 2026-12-29, 8h16 (≈ 140 moyens, ≈ 950 petits), il sert donc de total. Raison : consigne de Benjamin. Retour arrière : revenir aux nombres.
 - 2026-12-30 · Rouges de la CI 1250 réparés dans le paquet 54 par son équipe (test_portes_bases.py ; CountWordsTest ; L31GuideMelodyInReachTest si la correction est petite), plutôt que de rouvrir les discussions des lots : le plafond de trois discussions est atteint. Les deux classes de l'appli entrent dans `garde-classes.txt`. Retour arrière : annuler les commits de réparation et décrocher le lot fautif.
 - 2026-12-30 · Restes de REP-FILTRE et de REP-RESTES-ECRANS (courbe jugée en points au lieu de mesures, bouton « Aller dans la partie » qui renvoie en haut de page, page Structure sous le panneau, consigne « Résonance » coupée, page « + » trop courte, phrase de CMA-47) confiés à un lot neuf, REP-TUTO-6, plutôt que de rouvrir les deux discussions : zone tuto, une seule équipe à la fois, mémoire neuve. Retour arrière : fermer REP-TUTO-6 et rouvrir REP-FILTRE sur sa tête d59f1528b.
+- 2026-12-31 · Paquet 54 : `test_release_demandee.sh` réparé dans le paquet, en passant par `gradle-file.sh` (la garde refuse un Gradle direct). Retour arrière : annuler ses deux commits, dont 289ff28a39.
+- 2026-12-31 · Paquet 54 : deux phrases de l'énergie entrent dans `never1` de CountWordsTest, car leur nombre est toujours `Scene.MAX` (24), jamais 1. Retour arrière : les passer en `trCount`.
+- 2026-12-31 · Règle de l'outil REP-BANC-BASES écrite dans `docs/REGLES-CHEF.md` (atelier d'où se joue le pré-vol), proposée par l'équipe du lot. Retour arrière : retirer la ligne.

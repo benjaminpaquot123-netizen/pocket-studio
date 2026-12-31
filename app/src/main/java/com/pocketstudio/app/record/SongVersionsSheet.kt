@@ -24,10 +24,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -114,6 +117,17 @@ fun SongVersionsSheet(p: Project, actions: SongVersionsActions) {
 @Composable
 fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersionsActions) {
     var dropped by rememberSaveable { mutableStateOf(false) }
+    // V2-066: « Annuler » touched with this many versions (-1: not touched). None came back (something else changed
+    // since, a take going on for one): said here, its notice waits under the sheet.
+    var askedAt by rememberSaveable { mutableStateOf(-1) }
+    var tooLate by rememberSaveable { mutableStateOf(false) }
+    val count by rememberUpdatedState(p.songVersions.size)
+    LaunchedEffect(askedAt) {
+        if (askedAt < 0) return@LaunchedEffect
+        repeat(2) { withFrameNanos { } }
+        if (count > askedAt) dropped = false else tooLate = true
+        askedAt = -1
+    }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
         Column(
             Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()),
@@ -167,7 +181,7 @@ fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersion
                     }
                     val buttons = @Composable {
                         OutlinedButton(onClick = { dropped = false; actions.restore(i) }, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.heightIn(min = 48.dp).testTag("version_restore_$i")) { Text(ramener, maxLines = 1) }
-                        IconButton(onClick = { actions.drop(i); dropped = true }, modifier = Modifier.testTag("version_drop_$i")) {
+                        IconButton(onClick = { actions.drop(i); dropped = true; tooLate = false }, modifier = Modifier.testTag("version_drop_$i")) {
                             Icon(Icons.Filled.Close, contentDescription = tr("Oublier cette version"))
                         }
                     }
@@ -194,8 +208,12 @@ fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersion
             Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(12.dp)).background(Neon.SurfaceHigh).padding(start = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(tr("Version supprimée."), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
-            TextButton(onClick = { dropped = false; actions.undoDrop() }, modifier = Modifier.heightIn(min = 48.dp).testTag("versions_undo_drop")) {
+            Text(
+                if (tooLate) tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.") else tr("Version supprimée."),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f).padding(vertical = if (tooLate) 12.dp else 0.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            if (!tooLate) TextButton(onClick = { askedAt = p.songVersions.size; actions.undoDrop() }, modifier = Modifier.heightIn(min = 48.dp).testTag("versions_undo_drop")) {
                 Text(tr("Annuler"), color = Neon.TextPrimary)
             }
         }

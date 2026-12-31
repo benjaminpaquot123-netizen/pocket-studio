@@ -59,7 +59,8 @@ object MuteSolo {
      */
     fun muteCaption(muted: Boolean): String =
         // « couper », its own entry: many languages translate « Couper » by the very word of « Muet » (« Stumm », « Muto »).
-        if (muted) tr("Activer") else tr("couper").replaceFirstChar { it.uppercase(com.pocketstudio.model.i18n.I18n.lang.locale) }
+        // « remettre » too (S-mix-4): « Remettre », of the settings, is « Reset » in the other languages.
+        (if (muted) tr("remettre") else tr("couper")).replaceFirstChar { it.uppercase(com.pocketstudio.model.i18n.I18n.lang.locale) }
 
     fun soloCaption(): String = tr("Seule")
 }

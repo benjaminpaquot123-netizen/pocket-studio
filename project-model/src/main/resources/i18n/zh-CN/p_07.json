@@ -1,1 +1,26 @@
-{}
+{
+  "%s : bien plus fort que la partie calme.": "%s：比安静的部分响得多。",
+  "%s : pas plus fort que la partie calme.": "%s：并不比安静的部分响。",
+  "%s : à peine plus fort que la partie calme.": "%s：只比安静的部分响一点点。",
+  "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "最终音量没有参考标准：可能太大或太小。",
+  "Baisser le volume final": "降低最终音量",
+  "Choisis l'un des trois et mets-le dans ton morceau. Un fill, c'est un petit roulement de batterie qui annonce la suite.": "从三个里选一个，放进你的歌曲。加花是一小段鼓的滚奏，预告接下来的部分。",
+  "Il est trop fort : ça craque sur certains lecteurs.": "音量太大：在有些播放器上会有爆音。",
+  "Le grave n'est pas enlevé sur : %s.": "这些音轨没有去掉低音：%s。",
+  "Le morceau sature : il est trop fort et grésille.": "歌曲削波了：音量太大，有杂音。",
+  "Le volume final suit un repère.": "最终音量有参考标准。",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "各音轨正在接近自己的位置。再点一次“%s”即可完成。",
+  "Lui rendre son volume": "恢复它的音量",
+  "On n'entend presque plus « %s ».": "“%s”几乎听不见了。",
+  "Sur un téléphone, la basse ne s'entend presque plus.": "在手机上，贝斯几乎听不见了。",
+  "Sur un téléphone, la basse se devine encore.": "在手机上，还能隐约听到贝斯。",
+  "Sur une seule enceinte (un téléphone, une enceinte Bluetooth), des sons s'effacent.": "只用一个扬声器（手机、蓝牙音箱）时，有些声音会消失。",
+  "Sur une seule enceinte (un téléphone, une enceinte Bluetooth), rien ne disparaît.": "只用一个扬声器（手机、蓝牙音箱）时，什么都不会消失。",
+  "Tape quelques coups de plus à la fin d'une partie.": "在一个段落的结尾多敲几下。",
+  "Tout ce qui agit sur le son : effets, envois, courbes qui bougent.": "所有作用于声音的东西：效果、发送、变化的曲线。",
+  "Tout est au milieu : rien n'est placé à gauche ni à droite.": "所有声音都在中间：左右两边什么都没有。",
+  "Toutes les pistes sont au même volume de départ : leurs volumes restent à régler.": "所有音轨都还是同样的初始音量：音量还没有调整。",
+  "Trop faible : %s.": "太轻：%s。",
+  "Trop fort : %s.": "太响：%s。",
+  "Un petit peu suffit.": "一点点就够了。"
+}

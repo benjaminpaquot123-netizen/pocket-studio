@@ -5,6 +5,7 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.CurveCommand
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.songBars
 import com.pocketstudio.model.songCurveCommands
 import com.pocketstudio.model.songCurvesAt
@@ -33,7 +34,26 @@ internal fun RhythmViewModel.pushAutomation(p: Project = project.value) {
         pushPartCurves(p, waiting, waitingPart(ui))
         NativeEngine.setStaging(false)
     }
+    pushWaitingCellCurves(p)
     sendAgainIfDropped(dropped)
+}
+
+/**
+ * S-88-6: the same for the Live grid's cells waiting on their own: their « Par partie » curves, all their steps, as
+ * [pushSlot] staged them; the master's and the buses' (no cell of theirs) wait with a whole row only.
+ */
+private fun RhythmViewModel.pushWaitingCellCurves(p: Project) {
+    if (somethingWaits() || !_transport.value.playing || NativeEngine.isCapturing) return  // a whole part waits: it was given back its own
+    val grid = _liveGrid.value ?: return
+    val curves = p.automation.withIndex().mapNotNull { (i, lane) ->
+        val slot = laneSlot(lane.target)
+        val scene = (if (slot != null) grid.slot(slot).pending else grid.pendingRow)?.takeIf { it in p.allScenes.indices }
+        if (lane.mode == AutomationLane.PER_SCENE && scene != null) i to lane.valuesFor(scene) else null
+    }
+    if (curves.isEmpty()) return
+    NativeEngine.setStaging(true)
+    for ((i, values) in curves) values.forEachIndexed { step, v -> NativeEngine.setAutomationPoint(i, step, v) }
+    NativeEngine.setStaging(false)
 }
 
 /** A song lane's curve over the bars the screen shows (the song, at least 8 bars). */

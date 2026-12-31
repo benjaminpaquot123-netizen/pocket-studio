@@ -150,5 +150,13 @@
   "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.|few": "W twoim nagraniu brakuje %d padów: ich plików nie da się odczytać.",
   "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.|many": "W twoim nagraniu brakuje %d padów: ich plików nie da się odczytać.",
   "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|few": "Brakuje %d starszych nagrań: ich plików nie ma już w telefonie.",
-  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|many": "Brakuje %d starszych nagrań: ich plików nie ma już w telefonie."
+  "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|many": "Brakuje %d starszych nagrań: ich plików nie ma już w telefonie.",
+  "Tes changements valent pour les %1$d passages de %2$s.|few": "Twoje zmiany dotyczą wszystkich %1$d przejść: %2$s.",
+  "Tes changements valent pour les %1$d passages de %2$s.|many": "Twoje zmiany dotyczą wszystkich %1$d przejść: %2$s.",
+  "%1$d bouts n'ont pas pu suivre : %2$s|few": "%1$d kawałki nie mogły się dostosować: %2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s|many": "%1$d kawałków nie mogło się dostosować: %2$s",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.|few": "Nie ma już miejsca na skopiowanie tych %1$d kawałków: w utworze najwyżej %2$d części. Usuń kilka, żeby kontynuować.",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.|many": "Nie ma już miejsca na skopiowanie tych %1$d kawałków: w utworze najwyżej %2$d części. Usuń kilka, żeby kontynuować.",
+  "%d notes cachées : elles reviennent avec « + ».|few": "%d ukryte nuty: wrócą po dotknięciu „+”.",
+  "%d notes cachées : elles reviennent avec « + ».|many": "%d ukrytych nut: wrócą po dotknięciu „+”."
 }

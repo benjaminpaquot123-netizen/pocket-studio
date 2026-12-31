@@ -2412,3 +2412,4 @@
 - 2026-12-31 · lot « page-audio » (rep) : 5 décision(s) dans `docs/decisions/rep-page-audio.md`
 - 2026-12-31 · lot « filtre » (rep) : 12 décision(s) dans `docs/decisions/rep-filtre.md`
 - 2026-12-31 · lot « restes-ecrans » (rep) : 6 décision(s) dans `docs/decisions/rep-restes-ecrans.md`
+- 2026-12-31 · lot « demo » (rep) : 5 décision(s) dans `docs/decisions/rep-demo.md`

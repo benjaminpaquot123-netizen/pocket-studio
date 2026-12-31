@@ -151,7 +151,11 @@ private fun Project.remixStepsUntil(seconds: Double, end: (Remix) -> Double): In
     if (r.setId == null || !(seconds > 0) || !seconds.isFinite() || tempoBpm <= 0) return 0
     val rate = 48_000
     // Step 5b: as long as its last piece, when one was moved past the song's end (or the end cut away).
-    val left = (end(r).coerceAtMost(Remix.MAX_SECONDS * 2) - r.startFrame(rate).toDouble() / rate) * r.heardStretchFor(tempoBpm)
+    // S-11-1: the start the engine plays has every bar rounded to a frame, a passage's end has not: far in the song the two
+    // part by a hundredth of a step or more. The later of the two starts: a piece told from either never makes one step more.
+    val exact = if (r.songBpm > 0) r.firstBeat + r.startBar * 240.0 / r.songBpm else 0.0
+    val start = maxOf(r.startFrame(rate).toDouble() / rate, exact)
+    val left = (end(r).coerceAtMost(Remix.MAX_SECONDS * 2) - start) * r.heardStretchFor(tempoBpm)
     if (left <= 0) return 0
     // C18-remix-186: the start is rounded to a frame: that crumb (a frame is under 1e-3 step) never makes one step more.
     return kotlin.math.ceil(left * tempoBpm / 15.0 - 1e-3).toInt()  // a sixteenth = 15/bpm s

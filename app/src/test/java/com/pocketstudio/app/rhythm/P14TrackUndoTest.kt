@@ -69,6 +69,19 @@ class P14TrackUndoTest : P14Vm() {
         assertEquals(b, vm.selectedTrack.value)
     }
 
+    /** V2-334: « J'ajoute une piste vide : un message le dit. » */
+    @Test
+    fun anEmptyTrackAddedIsSaid() {
+        val vm = open(Project())
+        vm.addTrack()
+        val name = vm.project.value.track(vm.selectedTrack.value).name
+        assertTrue("nothing said", vm.done.value != null)
+        assertTrue("« ${vm.done.value} » does not name « $name »", name in vm.done.value!!)
+        vm.undoDone()
+        assertEquals(1, vm.project.value.instrumentTracks.size)
+        assertNull(vm.done.value)
+    }
+
     /** Whether the arpeggiator last sent to [track] is on; null: never sent. */
     private fun lastArp(track: Int): Boolean? = synchronized(sink.posted) { sink.posted.toList() }
         .lastOrNull { it[1] == EXPRESSION && (it[3] as Int) == (NativeEngine.EXPR_ARP_ON or (track shl 16)) }?.let { (it[2] as Float) > 0.5f }

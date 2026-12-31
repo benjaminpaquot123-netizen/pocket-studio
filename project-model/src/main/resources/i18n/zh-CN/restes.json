@@ -15,7 +15,6 @@
   "Le son n'a pas pu être rangé sur le téléphone : il manque peut-être de la place.": "声音没能存到手机上：可能空间不够。",
   "La page Live : une case par piste et par brique. Touche une case pour la lancer au prochain départ (« Lancer à » : la mesure, 2 mesures…) ; une case vide te propose d'y mettre un son ou de t'y enregistrer. La colonne Remix joue des passages de ta chanson séparée.": "Live 页面：每条音轨、每个积木各一个格子。点格子会在下一个起点启动（“触发于”：一小节、两小节…）；空格子会让你放一个声音或录音进去。Remix 列播放你分离后歌曲的片段。",
   "Enregistrer ma performance": "录下我的表演",
-  "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "在 Live 里，REC 会录下你弹的一切（格子、打击垫、效果、音符）。停止后，录音就成为你的曲子：作为新版本，或接在后面。“取消”一次撤掉它；旧曲子留在“版本”里。",
   "dès %s": "从 %s 起",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "重击：换一个声音。轻击仍是打击垫自己的声音。",
   "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "打击垫已对齐速度：它的层不会播放。恢复到原速度即可听到。",

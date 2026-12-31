@@ -68,6 +68,10 @@ class C18t49HuitMesuresTest {
         return vm.project.value.song.single().bars!!.also { vm.undo() }
     }
 
+    /** P-10 (S-11-1): further in the song too, « De la mesure 33 ». */
+    @Test
+    fun eightBarsFromBar33At110MakeASongOfEightBars() = assertEquals(8, barsOfEight(110.0, 0.0, fromBar = 32))
+
     @Test
     fun control_eightBarsAt120MakeASongOfEightBars() = assertEquals(8, barsOfEight(120.0, 0.0, fromBar = 8))
 }

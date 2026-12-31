@@ -1,1 +1,5 @@
-{}
+{
+  "Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. Le bouton au nom du style (▾) remplit la page affichée avec les sons d'un autre style. Juste après, « Annuler » apparaît sous les pads quelques secondes et remet la page comme avant. L'étoile « Défi » lance un défi.": "Pad Live hat 4 Seiten mit je 16 Pads, A bis D: Tippe auf einen Buchstaben, um die Seite zu wechseln. Die Taste mit dem Namen des Stils (▾) füllt die gezeigte Seite mit den Sounds eines anderen Stils. Gleich danach erscheint „Abbrechen“ für ein paar Sekunden unter den Pads und stellt die Seite wieder her. Der Stern „Challenge“ startet eine Challenge.",
+  "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Im Live nimmt REC alles auf, was du spielst (Felder, Pads, Effekte, Noten). Beim Stoppen wird deine Aufnahme zu deinem Song: eine neue Version oder dahinter angehängt. „Abbrechen“ nimmt sie auf einmal zurück; der alte Song bleibt unter „Versionen“.",
+  "Le kit est sur ton téléphone. Ses sons remplaceront ceux de tes pads (« Annuler » les remet).": "Das Kit ist auf deinem Handy. Seine Sounds ersetzen die deiner Pads („Abbrechen“ holt sie zurück)."
+}

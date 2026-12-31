@@ -50,6 +50,11 @@ data class Remix(
      * Left out of the file while empty.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val cells: List<RemixCell> = emptyList(),
+    /**
+     * S-n3-1: [atStep] is 0 because the parts before the song went, not because it was placed at the start: a part put
+     * back before it moves it again ([followArrangement]). Left out of the file while false (older projects read the same).
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val anchored: Boolean = false,
 ) {
     fun sanitized(): Remix = copy(
         songBpm = songBpm.takeIf { it.isFinite() }?.coerceIn(0.0, Project.MAX_TEMPO) ?: 0.0,
@@ -65,6 +70,7 @@ data class Remix(
                 )
             },
         cells = cells.mapNotNull { it.sanitized() }.distinctBy { it.scene }.sortedBy { it.scene },
+        anchored = anchored && atStep <= 0,
     )
 
     /** Lot D2: the passage of brick [scene]'s remix cell, or null (the whole song plays there). */
@@ -79,10 +85,11 @@ data class Remix(
 
     /**
      * How much longer the song lasts when it follows [projectBpm] (1 = played as is): songBpm / projectBpm,
-     * or 1 when it does not follow, its tempo is unknown, or the two tempos already match.
+     * or 1 when it does not follow, its tempo is unknown, or the two tempos already match
+     * ([SAME_TEMPO]: nearly the same is not the same, the song would leave the beat over its length, S-28a-4).
      */
     fun stretchFor(projectBpm: Double): Double =
-        if (!followTempo || songBpm <= 0 || projectBpm <= 0 || kotlin.math.abs(songBpm - projectBpm) < 0.05) 1.0 else songBpm / projectBpm
+        if (!followTempo || songBpm <= 0 || projectBpm <= 0 || kotlin.math.abs(songBpm - projectBpm) < SAME_TEMPO) 1.0 else songBpm / projectBpm
 
     /**
      * [stretchFor] as it is heard: 1 too when the two tempos are too far apart for a copy to be made (over twice
@@ -97,6 +104,9 @@ data class Remix(
         copy(stems = stems.mapIndexed { k, s -> if (k == i) transform(s) else s })
 
     companion object {
+        /** Two tempos (BPM) closer than this are one: five minutes apart by under 5 ms. */
+        private const val SAME_TEMPO = 0.001
+
         const val STEMS = 4
         const val MAX_START_BAR = 999
         /** The latest song step the song may come in on: past any song (128 parts of 256 bars of 16 steps). */
@@ -141,7 +151,11 @@ private fun Project.remixStepsUntil(seconds: Double, end: (Remix) -> Double): In
     if (r.setId == null || !(seconds > 0) || !seconds.isFinite() || tempoBpm <= 0) return 0
     val rate = 48_000
     // Step 5b: as long as its last piece, when one was moved past the song's end (or the end cut away).
-    val left = (end(r).coerceAtMost(Remix.MAX_SECONDS * 2) - r.startFrame(rate).toDouble() / rate) * r.heardStretchFor(tempoBpm)
+    // S-11-1: the start the engine plays has every bar rounded to a frame, a passage's end has not: far in the song the two
+    // part by a hundredth of a step or more. The later of the two starts: a piece told from either never makes one step more.
+    val exact = if (r.songBpm > 0) r.firstBeat + r.startBar * 240.0 / r.songBpm else 0.0
+    val start = maxOf(r.startFrame(rate).toDouble() / rate, exact)
+    val left = (end(r).coerceAtMost(Remix.MAX_SECONDS * 2) - start) * r.heardStretchFor(tempoBpm)
     if (left <= 0) return 0
     // C18-remix-186: the start is rounded to a frame: that crumb (a frame is under 1e-3 step) never makes one step more.
     return kotlin.math.ceil(left * tempoBpm / 15.0 - 1e-3).toInt()  // a sixteenth = 15/bpm s

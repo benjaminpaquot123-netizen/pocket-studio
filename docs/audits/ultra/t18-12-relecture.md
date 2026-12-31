@@ -1,8 +1,8 @@
 # T18-12 : relecture
 
-relu : 2ce2062b0387aafd27164c8a7355b4fcdf6503a0
+relu : 0efa58cd3b2489faba63793ea9734d2b96959939
 
-Relu par deux agents neufs qui n'ont pas écrit le code : le premier sur `2b83647f43`, le second sur `afac23d859`, puis le même second sur la correction de son grave (`afac23d859..2ce2062b03`). Après `2ce2062b03`, seuls des textes ont changé.
+Relu par deux agents neufs qui n'ont pas écrit le code : le premier sur `2b83647f43`, le second sur `afac23d859`, puis le même second sur la correction de son grave (`afac23d859..2ce2062b03`), enfin sur la dernière preuve et le rapport (`2ce2062b03..0efa58cd3b`). Après `2ce2062b03`, seuls des textes ont changé.
 Lecture seule : aucun test, compilation ni capture lancé par la relecture.
 
 ## Constats
@@ -12,10 +12,12 @@ Première passe, sur `2b83647f43` : 0 bloquant, 0 grave, 5 moyens, 3 mineurs.
 - Mineurs : V2-017 appui long sur un silence gardé (corrigé ; rien ne dit pourquoi au toucher : laissé, « Points laissés », 3) ; V2-023 distance entre deux touchers et « Densité » (corrigés) ; V2-120 en Simple (laissé, « Points laissés », 2).
 
 Deuxième passe, sur `afac23d859` : 1 grave, 1 mineur.
-- Grave, né d'une correction de la première passe : « Force » gardait l'ancien pad. Corrigé (rouge `7a59cde03b`, vert `2ce2062b03`).
+- Grave, né d'une correction de la première passe : « Force » gardait l'ancien pad. **corrigé** (rouge `7a59cde03b`, vert `2ce2062b03`).
 - Mineur : la venue automatique vers les réglages, arrêtée par un doigt, ne revient pas. Laissé (rapport, « À savoir »).
 
 Troisième passe, sur `afac23d859..2ce2062b03` : le grave est réglé, aucun autre geste de la grille ne garde un ancien pad, aucun défaut neuf.
+
+Quatrième passe, sur `2ce2062b03..0efa58cd3b` : des textes seulement ; la dernière preuve montre bien le rouge puis le vert ; deux nuances demandées au rapport, écrites. La ligne « controle: » du tuto manque, le rapport le dit.
 
 ## Pas vérifié par la relecture
 Les tests, les preuves rouge et vert, les captures et le rendu réel ; les traductions sauf l'anglais ; deux touchers pendant l'enregistrement d'une automation ; la sortie du tuto couché ; V2-100 quand toutes les cases demandées sont déjà posées ; V2-018 pendant le dépliage ; `AllPadsGrid`.

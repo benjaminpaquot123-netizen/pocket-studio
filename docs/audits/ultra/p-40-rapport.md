@@ -1,6 +1,6 @@
 # P-40 : rapport (vingt petits défauts)
 
-Branche `eq/p-40`, base `0730aae95e`, aucune fusion. Dernier code de l'appli : `9ee477c2a9`.
+Branche `eq/p-40`, base `0730aae95e`, aucune fusion. Dernier code de l'appli : `b4475f9fef`.
 État : dix-huit points tentés, dont S-15-1 en partie ; deux « déjà fait ».
 
 ## Phrases d'acceptation et état
@@ -64,6 +64,9 @@ c7389deded vert: a name with hyphens is never cut inside a word (P40HyphenTest)
 f5b011e7de Welcome: say the song opens, not the project (Tour11NoTechWordTest)
 d6d45dfa89 rouge: the cause of a damaged file or library stays in the report (P40NamesTest)
 9ee477c2a9 vert: the cause of a damaged file or library stays in the report (P40NamesTest)
+c1f3fdb828 P-40: report and decisions
+98037696a9 rouge: a cause's words inside a sound's name let nothing through (P40NamesTest)
+b4475f9fef vert: a cause's words inside a sound's name let nothing through (P40NamesTest)
 ```
 - Le code de S-89-5 et de N-t1804-1 est entré dans `3c36395b49`, avec S-89-1 et S-89-2 (mêmes fichiers). Leurs deux commits « vert: » n'ajoutent qu'un témoin chacun : les tests rouges étaient déjà verts depuis `3c36395b49`.
 - Témoins verts d'emblée : les méthodes `control…` des classes `P40*Test`, et tout `P40WindowButtonsTest`.
@@ -89,7 +92,7 @@ d6d45dfa89 rouge: the cause of a damaged file or library stays in the report (P4
 ## Vérifications
 - `*P40*` : 47 tests dans l'appli, puis `P40WindowButtonsTest`, `P40AcidUndoTest` et `P40MelodyEightTracksTest` rejoués : 0 rouge. Anciens tests des fichiers touchés : 249 tests, 0 rouge ; captures (`ScreenshotTest`, `LicensesScreenshotTest`, `ShellFixesTest`, `RepBarresLicensesTest`) : 0 rouge.
 - `:project-model:test` entier : 2606 tests, 1 rouge (`F60bTextsTest`, à cause de ce lot : ancien test resserré, plus haut, puis vert), 1 saut d'avant ce lot (`VoiceNotesFileCheck.voiceNotesOfAGivenVoice`). Il n'a pas été rejoué entier après cette retouche ; les classes de textes l'ont été : 0 rouge.
-- `scripts/bench/garde-transverse.sh`, premier passage : 1 rouge, à cause de ce lot (`Tour11NoTechWordTest` : la bienvenue disait « Ouverture du projet… »). Le texte dit maintenant « Ouverture du morceau… », en 14 langues. Second passage entier : 48 classes, 757 tests, 0 rouge. Pas rejouée après `9ee477c2a9`, qui ne touche que `LogTail.kt` : les 112 tests des rapports et du journal l'ont été, 0 rouge.
+- `scripts/bench/garde-transverse.sh`, premier passage : 1 rouge, à cause de ce lot (`Tour11NoTechWordTest` : la bienvenue disait « Ouverture du projet… »). Le texte dit maintenant « Ouverture du morceau… », en 14 langues. Second passage entier : 48 classes, 757 tests, 0 rouge. Pas rejouée après la relecture, dont les corrections (`9ee477c2a9`, `b4475f9fef`) ne touchent que `LogTail.kt` et son test : les 112 tests des rapports et du journal l'ont été, 0 rouge.
 - `scripts/bench/selftest.sh` : voir la relecture (`p-40-relecture.md`), écrite après lui.
 - Captures regardées, jamais commitées : la bienvenue pendant l'ouverture de Pad Live (400 × 890) ; le rail en français à 290 dp (texte 100 et 200 %) et 760 dp (200 %).
 - Pas essayé sur un téléphone : ni un vrai appel, ni TalkBack. Traductions des trois textes neufs non relues par des locuteurs.

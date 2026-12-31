@@ -75,6 +75,26 @@ class P14KeptLevelTest : P14Vm() {
         assertEquals(0.4f, vm.shown.sampled.gain, 0.0001f)
     }
 
+    /** C18-rythme-153: « Je règle la note d'origine : le message « Note d'origine introuvable » disparaît. » */
+    @Test
+    fun theMessageAboutTheNoteGoesOnceTheNoteIsSet() {
+        val vm = open(Project())
+        vm.onTheKeys("Rampe")
+        vm.editSampled("gain") { it.copy(gain = 0.5f) }
+        assertTrue("another setting: the note is still to be set", vm.trackSoundBusy.value?.startsWith(NOT_FOUND) == true)
+        vm.editSampled(null) { it.copy(root = it.root + 1f) }
+        assertNull(vm.trackSoundBusy.value)
+    }
+
+    @Test
+    fun theMessageAboutTheNoteDoesNotFollowOntoAnotherTrack() {
+        val vm = open(Project())
+        vm.onTheKeys("Rampe")
+        vm.addTrack()
+        assertNotEquals(0, vm.selectedTrack.value)
+        assertNull(vm.trackSoundBusy.value)
+    }
+
     /** V2-249: « La piste porte le nom de mon son enregistré. » (a name the user chose stays). */
     @Test
     fun theTrackTakesTheNameOfMySound() {

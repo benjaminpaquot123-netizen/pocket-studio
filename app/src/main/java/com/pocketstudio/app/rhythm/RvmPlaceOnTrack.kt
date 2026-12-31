@@ -6,6 +6,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.Freeze
+import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.addAudioTrack
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.passageForgets
@@ -37,10 +38,12 @@ private fun RhythmViewModel.thawing(id: Int, emptied: Boolean, edit: (AudioTrack
 }
 
 /**
- * A clip made of [pcm] on audio track [id] (one undo step), its loop the bars it lasts; C18-rythme-44: in place of [keep],
- * a clip of the whole song, it takes its place there, its volume and its fades. A take playing there goes to « Prises » (C18-remix-157).
+ * A clip made of [pcm] on audio track [id] (one undo step), its loop the bars it lasts. [inPlace]: it takes the place of
+ * the clip there (C18-rythme-44; S-91-8: of a loop or a scene too), with its volume, its fades and its scene, as they are
+ * once the sound is ready (S-91-12). A take playing there goes to « Prises » (C18-remix-157). [landing]: told the clip
+ * just before it lands.
  */
-internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, life: Long, keep: AudioClip? = null) {
+internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, life: Long, inPlace: Boolean = false, landing: (AudioClip) -> Unit = {}) {
     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
     // C18-rythme-226: its track deleted meanwhile, or its number given to another: said, nothing lands.
     if (!stillThere(TrackLives.audio(id), life)) {
@@ -48,10 +51,13 @@ internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, li
         throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
     }
     padSamples.register(prepared)
-    val bars = AudioClip.barsFor(pcm.seconds, project.value.tempoBpm, project.value.beatsPerBar)
-    val clip = AudioClip(sample.file, sample.name, loopSteps = bars * project.value.stepsPerBar).copy(seconds = pcm.seconds).let { c ->
-        if (keep?.song != true) c else c.copy(start = keep.start, song = true, gain = keep.gain, fadeIn = keep.fadeIn, fadeOut = keep.fadeOut, scene = keep.scene)
+    endTutoDemoShown()  // read from the project itself, never from « Montre-moi »
+    val old = if (inPlace) project.value.audioTracks.firstOrNull { it.id == id }?.clip else null
+    val clip = clipOf(sample, pcm).let { c ->
+        if (old == null) c
+        else c.copy(start = old.start, song = old.song, once = old.once, gain = old.gain, fadeIn = old.fadeIn, fadeOut = old.fadeOut, scene = old.scene, notIn = old.notIn)
     }
+    landing(clip)
     fun sung(t: AudioTrack) = t.clip?.takeIf { (it.take > 0 || it.bpm > 0.0) && !it.fit && t.frozenFrom == null }
     val forgotten = if (project.value.audioTracks.any { it.id == id && sung(it) != null }) project.value.passageForgets(id) else null
     // Read before the frozen mark goes: a frozen sound is no take to keep.
@@ -64,6 +70,34 @@ internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, li
     // Long clips weigh tens of MB each: older takes and edits leave memory (Annuler reloads them).
     pruneSounds()
 }
+
+/** [sample], made of [pcm], as a clip: its loop the bars it lasts. */
+private fun RhythmViewModel.clipOf(sample: PadSample, pcm: Pcm): AudioClip {
+    val bars = AudioClip.barsFor(pcm.seconds, project.value.tempoBpm, project.value.beatsPerBar)
+    return AudioClip(sample.file, sample.name, loopSteps = bars * project.value.stepsPerBar).copy(seconds = pcm.seconds)
+}
+
+/** C18-rythme-98: [pcm] on an audio track made for it, both in one undo step (on one left empty meanwhile, if any). */
+private suspend fun RhythmViewModel.putClipOnNewTrack(pcm: Pcm, name: String) {
+    val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
+    endTutoDemoShown()  // the project itself, or « Montre-moi » would become it
+    val now = project.value
+    // Not the empty track a take is being recorded on.
+    fun free(t: AudioTrack) = t.clip == null && t.id != _audioRecording.value?.track
+    val next = if (now.audioTracks.any(::free)) now else now.addAudioTrack()
+    if (next == null) {
+        prepared.native.close()
+        throw UserMessage(noTrackLeft())
+    }
+    padSamples.register(prepared)
+    val made = next.audioTracks.first { t -> free(t) && (next === now || now.audioTracks.none { it.id == t.id }) }
+    session.edit { next.withAudioTrack(made.copy(clip = clipOf(sample, pcm))) }
+    pushAudio()
+    pushMixer()
+    pruneSounds()
+}
+
+private fun noTrackLeft() = tr("Les huit pistes audio sont prises : vide-en une ou pose le son sur un pad.")
 
 /**
  * L26 AC-6: a sound shown like another pad (« Kick 2 » from the library while pad 1 is « Kick 2 ») would make
@@ -82,14 +116,15 @@ internal fun RhythmViewModel.nameOfItsOwn(name: String, lane: Int): String {
 internal fun RhythmViewModel.placeOnAudioTrackBody(pcm: Pcm, name: String) {
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording || _audioRecording.value != null) return
     val p = project.value
-    val id = p.audioTracks.firstOrNull { it.clip == null }?.id ?: run {
-        val next = p.addAudioTrack() ?: run {
-            _notice.value = tr("Les huit pistes audio sont prises : vide-en une ou pose le son sur un pad.")
+    val id = p.audioTracks.firstOrNull { it.clip == null }?.id
+    if (id == null) {
+        if (p.addAudioTrack() == null) {
+            _notice.value = noTrackLeft()
             return
         }
-        session.edit { next }
-        pushMixer()
-        next.audioTracks.first { t -> p.audioTracks.none { it.id == t.id } }.id
+        AppLog.add("Son généré « $name » sur une piste audio neuve")
+        audioJob(tr("Pose du son…")) { putClipOnNewTrack(pcm, name) }
+        return
     }
     AppLog.add("Son généré « $name » sur la piste audio ${id + 1}")
     val life = trackLives.of(TrackLives.audio(id))

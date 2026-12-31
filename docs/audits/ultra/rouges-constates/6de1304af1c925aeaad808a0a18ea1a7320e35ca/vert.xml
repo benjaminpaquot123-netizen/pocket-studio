@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.report.P06PastilleTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-30T20:24:32.385Z" hostname="vm" time="5.284">
+  <properties/>
+  <testcase name="simpleAt100" classname="com.pocketstudio.app.report.P06PastilleTest" time="1.792"/>
+  <testcase name="simpleAt130" classname="com.pocketstudio.app.report.P06PastilleTest" time="0.38"/>
+  <testcase name="proAt100" classname="com.pocketstudio.app.report.P06PastilleTest" time="0.308"/>
+  <testcase name="proAt130" classname="com.pocketstudio.app.report.P06PastilleTest" time="0.339"/>
+  <testcase name="proInHugeText" classname="com.pocketstudio.app.report.P06PastilleTest" time="0.718"/>
+  <testcase name="lyingDown" classname="com.pocketstudio.app.report.P06PastilleTest" time="0.388"/>
+  <testcase name="simpleInHugeText" classname="com.pocketstudio.app.report.P06PastilleTest" time="0.73"/>
+  <testcase name="simpleInBigText" classname="com.pocketstudio.app.report.P06PastilleTest" time="0.62"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P06PastilleTest.simpleAt100
+BenchPristine: Compose's state pump revived before P06PastilleTest.simpleAt130
+BenchPristine: Compose's state pump revived before P06PastilleTest.proAt100
+BenchPristine: Compose's state pump revived before P06PastilleTest.proAt130
+BenchPristine: Compose's state pump revived before P06PastilleTest.proInHugeText
+BenchPristine: Compose's state pump revived before P06PastilleTest.lyingDown
+BenchPristine: Compose's state pump revived before P06PastilleTest.simpleInHugeText
+BenchPristine: Compose's state pump revived before P06PastilleTest.simpleInBigText
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

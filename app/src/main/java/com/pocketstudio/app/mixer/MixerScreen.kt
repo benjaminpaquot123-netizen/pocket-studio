@@ -606,14 +606,17 @@ private fun AutomationEntry(lanes: Int, show: () -> Unit, overview: () -> Unit) 
             Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = null, tint = Neon.Amber)
             Column(Modifier.weight(1f).padding(start = 10.dp)) {
                 Text(tr("Courbes et effets"), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    when (lanes) {
-                        0 -> tr("Rien ne bouge encore : fais s'ouvrir un filtre, monter un volume…")
-                        1 -> tr("1 réglage bouge tout seul.")
-                        else -> com.pocketstudio.model.i18n.trCount(lanes, "1 réglage bouge tout seul.", "%d réglages bougent tout seuls.")
-                    },
-                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-                )
+                // Lot REP-FILTRE, S2-2: the first point of a curve changed these words, the card lost a line or two and the graph
+                // under it slid away from the finger. The room of the longest of its words is kept, blank and unsaid.
+                val still = tr("Rien ne bouge encore : fais s'ouvrir un filtre, monter un volume…")
+                val one = tr("1 réglage bouge tout seul.")
+                val shown = if (lanes == 0) still else com.pocketstudio.model.i18n.trCount(lanes, "1 réglage bouge tout seul.", "%d réglages bougent tout seuls.")
+                Box {
+                    for (w in listOf(still, one).filter { it != shown }) {
+                        Text(w, Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {}, style = MaterialTheme.typography.bodySmall)
+                    }
+                    Text(shown, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                }
             }
         }
         // Tour 11, mo22: the two words keep one size (« Automatiseren » no smaller than « Wat speelt »): side by side when
@@ -623,7 +626,8 @@ private fun AutomationEntry(lanes: Int, show: () -> Unit, overview: () -> Unit) 
             val overviewWord = tr("Ce qui joue")
             val style = MaterialTheme.typography.labelLarge
             // Each button: half the row less the gap, less its own side padding (24 dp each side).
-            val side = wordsFit(listOf(openWord, overviewWord), style, (maxWidth - 8.dp) / 2 - 48.dp)
+            // S2-2: both words the first button may say: the first point never puts one button under the other.
+            val side = wordsFit(listOf(tr("Automatiser"), tr("Voir les courbes"), overviewWord), style, (maxWidth - 8.dp) / 2 - 48.dp)
             val open = @Composable { m: Modifier ->
                 androidx.compose.material3.Button(
                     onClick = show, modifier = m.heightIn(min = 48.dp).testTag("automation_entry_open"),

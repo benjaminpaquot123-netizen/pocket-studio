@@ -85,18 +85,43 @@ internal fun RhythmViewModel.cycleRollBody(step: Int) {
     pushLane(lane)
 }
 
+/** No cell yet: a stroke or a button that begins ([paintStepBody]) before it says which cells it touches. */
+internal const val NO_CELL = -1
+
+/** What a stroke begun over « Montre-moi », or « Vider », does on pad [lane], read in the project itself. */
+private class Stroke(val lane: Int, val on: Boolean, val hitsOnly: Boolean)
+
+/** The stroke under way of each view model, when it is not simply what the screen says. */
+private val strokes = java.util.WeakHashMap<RhythmViewModel, Stroke>()
+
 /**
  * A finger drawn across the steps: [step] gets a hit ([on]) or loses it on the selected pad.
  * The stroke is one undo step ([paintEnd]); each cell is heard at once.
+ *
+ * C18-rythme-313: « Montre-moi » is put away before the first cell, so the stroke is drawn on the project itself and
+ * « Annuler » gives that back. The screen, still showing the demonstration, cannot tell whether the finger began on a
+ * hit of the project: the first cell says it here. « Vider » begins with [NO_CELL]: it takes the hits written in the
+ * cells it names, not a triplet of the bar before that runs over them.
  */
 internal fun RhythmViewModel.paintStepBody(step: Int, on: Boolean) {
     val lane = _transport.value.selectedPad
     if (paintBefore == null) {
+        val shown = tutoDemoBefore != null
+        endTutoDemoShown()
         paintBefore = project.value
         paintDepth = session.undoDepth
-    }
+        strokes.remove(this)
+        if (step == NO_CELL) {
+            if (!on) strokes[this] = Stroke(lane, on = false, hitsOnly = true)
+        } else if (shown) {
+            strokes[this] = Stroke(lane, on = project.value.drums.lanes[lane].hits[step] == null, hitsOnly = false)
+        }
+    } else endTutoDemoShown()  // its first picture came under the finger: the project back, with the cells already drawn
+    if (step == NO_CELL) return
     val before = project.value
-    session.editQuietly { it.copy(drums = it.drums.setHit(lane, step, on)) }
+    val stroke = strokes[this]?.takeIf { it.lane == lane }
+    if (stroke?.hitsOnly == true && before.drums.lanes[lane].hits[step] == null) return
+    session.editQuietly { it.copy(drums = it.drums.setHit(lane, step, stroke?.on ?: on)) }
     // Erasing a step a triplet covers takes the triplet away: its own step is sent too.
     if (project.value != before && NativeEngine.isAvailable) {
         val was = before.drums.lanes[lane].hits
@@ -108,7 +133,9 @@ internal fun RhythmViewModel.paintStepBody(step: Int, on: Boolean) {
 /** The finger lifted: the stroke becomes one undo step. */
 internal fun RhythmViewModel.paintEndBody() {
     val before = paintBefore ?: return
+    endTutoDemoShown()  // never the demonstration in « Annuler », when its first picture came during the stroke
     paintBefore = null
+    strokes.remove(this)
     if (project.value != before) session.commitQuietEdits(before, paintDepth)
 }
 

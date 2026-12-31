@@ -238,5 +238,11 @@
   "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.|many": "لا مكان لنسخ هذه القطع (العدد: %1$d): الحد الأقصى للأجزاء في الأغنية %2$d. احذف بعضها للمتابعة.",
   "%d notes cachées : elles reviennent avec « + ».|two": "نوتتان مخفيتان: تعودان بلمس «+».",
   "%d notes cachées : elles reviennent avec « + ».|few": "%d نوتات مخفية: تعود بلمس «+».",
-  "%d notes cachées : elles reviennent avec « + ».|many": "%d نوتة مخفية: تعود بلمس «+»."
+  "%d notes cachées : elles reviennent avec « + ».|many": "%d نوتة مخفية: تعود بلمس «+».",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.|two": "تحتاج الطاقة 4 إلى نسخة خاصة بها، وكل الأجزاء مشغولة (العدد: %d). أفرغ واحدًا للمتابعة.",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.|few": "تحتاج الطاقة 4 إلى نسخة خاصة بها، وكل الأجزاء مشغولة (العدد: %d). أفرغ واحدًا للمتابعة.",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.|many": "تحتاج الطاقة 4 إلى نسخة خاصة بها، وكل الأجزاء مشغولة (العدد: %d). أفرغ واحدًا للمتابعة.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.|two": "تحتاج الطاقة 2 إلى نسخة خاصة بها، وكل الأجزاء مشغولة (العدد: %d). أفرغ واحدًا للمتابعة.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.|few": "تحتاج الطاقة 2 إلى نسخة خاصة بها، وكل الأجزاء مشغولة (العدد: %d). أفرغ واحدًا للمتابعة.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.|many": "تحتاج الطاقة 2 إلى نسخة خاصة بها، وكل الأجزاء مشغولة (العدد: %d). أفرغ واحدًا للمتابعة."
 }

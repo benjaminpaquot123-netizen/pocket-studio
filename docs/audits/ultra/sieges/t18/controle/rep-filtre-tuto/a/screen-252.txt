@@ -1,0 +1,9 @@
+Écran 252 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 9 Comprendre les parties » (rond coché) [coupé] @ 600,110
+bouton « 10 Construis tes parties » (rond coché) @ 600,157
+bouton « 11 Range tes parties » (rond coché) @ 600,238
+bouton « 12 Les transitions : les passages entre les parties » (rond coché) @ 600,319
+bouton « 13 Les effets » (rond coché) @ 600,400
+bouton « 14 Le mix » (rond coché) @ 600,480

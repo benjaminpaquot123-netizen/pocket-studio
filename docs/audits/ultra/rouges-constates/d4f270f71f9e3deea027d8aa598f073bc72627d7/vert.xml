@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.synth.P06ClavierTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T20:24:44.684Z" hostname="vm" time="4.354">
+  <properties/>
+  <testcase name="theFloatingTitleReadsWholeAtEverySizeOfTheInterface" classname="com.pocketstudio.app.synth.P06ClavierTest" time="2.964"/>
+  <testcase name="afterTheFirstNoteInBigTextTheMiddleKeyIsWholeAboveTheTabs" classname="com.pocketstudio.app.synth.P06ClavierTest" time="1.201"/>
+  <testcase name="thePercentAtTheKeysIsTheMixOne" classname="com.pocketstudio.app.synth.P06ClavierTest" time="0.185"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P06ClavierTest.theFloatingTitleReadsWholeAtEverySizeOfTheInterface
+BenchPristine: Compose's state pump revived before P06ClavierTest.afterTheFirstNoteInBigTextTheMiddleKeyIsWholeAboveTheTabs
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

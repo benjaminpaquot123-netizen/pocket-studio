@@ -311,10 +311,12 @@ class ShelfBrowserUi(
     /** T18-17, V2-142: the other families that hold a favourite, by their shown names (empty: none, or not told here). */
     val favoritesElsewhere: List<String> = emptyList(),
     /**
-     * T18-17, V1-104, the library only: back shows the folders again from a pack's folder opened by itself, or from a
+     * T18-17, V1-104, the library and a live pad's choice: back shows the folders again from a pack's folder opened by itself, or from a
      * search filled. Elsewhere (a layer's sounds, V2-096) back gives the page before at once.
      */
     val backToFolders: Boolean = false,
+    /** The card that holds the browser is folded: back is not for folders nobody sees. */
+    val folded: Boolean = false,
 )
 
 /** Remix audit 1215, X2: « Mes bouts », the pieces cut in the workshop: how many, and what the open folder shows. */
@@ -452,9 +454,9 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
     }
     if (gone) go(if (at.startsWith(MINE_FOLDER) && !ui.mine.isNullOrEmpty()) MINE else "")
     val parent = if (at.startsWith(MINE_FOLDER)) MINE else ui.shelves.firstOrNull { s -> s.children.any { it.id == at } }?.id.orEmpty()
-    BackHandler(enabled = at.isNotEmpty() && (moved || (ui.backToFolders && !at.startsWith("@")))) { go(parent) }
+    BackHandler(enabled = !ui.folded && at.isNotEmpty() && (moved || (ui.backToFolders && !at.startsWith("@")))) { go(parent) }
     // T18-17, V1-104: a search filled hides the folders: in the library, back shows them again.
-    BackHandler(enabled = ui.backToFolders && at.isEmpty() && ui.search != null && query.isNotBlank()) { query = "" }
+    BackHandler(enabled = !ui.folded && ui.backToFolders && at.isEmpty() && ui.search != null && query.isNotBlank()) { query = "" }
     Column(modifier.fillMaxWidth().testTag("${ui.tag}_browser"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (at.isEmpty() && ui.search != null) {
             val example = remember(ui.shelves, com.pocketstudio.model.i18n.I18n.lang, com.pocketstudio.model.i18n.I18n.everyday) { searchExample(ui.shelves, ui.search) }

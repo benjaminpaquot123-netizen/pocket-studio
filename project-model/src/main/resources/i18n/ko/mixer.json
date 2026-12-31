@@ -175,7 +175,6 @@
   "Téléchargement du modèle… %d %%": "모델 다운로드 중… %d%%",
   "Télécharger le modèle (%s)": "모델 다운로드 (%s)",
   "Un effet peut ne jouer que dans certaines parties : touche ses lettres.": "이펙트는 일부 파트에서만 재생되게 할 수 있어요: 그 파트 글자를 탭하세요.",
-  "Un export est déjà en cours : attends qu'il finisse.": "이미 내보내기가 진행 중이에요. 끝날 때까지 기다려 주세요.",
   "Un téléchargement de modèle est en cours : réessaie quand il sera fini.": "모델 다운로드가 진행 중이에요. 끝나면 다시 해 보세요.",
   "Une génération de son est en cours : relance quand elle sera finie.": "사운드를 생성하는 중이에요. 끝나면 다시 해 보세요.",
   "Une séparation est en cours : attends qu'elle finisse.": "분리가 진행 중이에요. 끝날 때까지 기다려 주세요.",

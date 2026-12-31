@@ -1,0 +1,22 @@
+fusion: 20e18b1aee442eeb825d21bf047dc388dbd6e35f
+branche: eq/rep-demo
+tete: 6736b978ecff8df3688d6aaa52e5d79041fa96ad
+relecture: docs/audits/ultra/rep-demo-relecture.md
+relu: d3e750442143b3ca33125d47119fcf467b170571
+filtres: *RepDemo* CountWordsTest
+paquet: restes-notes restes-mix page-audio filtre restes-ecrans tuto-7 demo
+selftest commun: docs/audits/ultra/portail/2026-12-31-rep-restes-notes
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

@@ -63,11 +63,20 @@ class C18t40ReportTest {
         ).forEach { assertFalse(LogTail.forPublicIssue(it), LogTail.forPublicIssue(it).contains("Zoulou")) }
     }
 
-    /** A crash report closed without sending it: the bug told later about something else does not carry the old crash. */
+    /**
+     * P-40, S-40-4 (« Je rouvre la fiche d'un plantage par « Signaler un bug », ou je la ferme : le plantage n'est pas
+     * oublié. »), in place of C18-fichiers-11: a crash report closed without sending it still holds its crash, shown with its
+     * cross; taken out there, the report about something else does not carry it.
+     */
     @Test
-    fun anOrdinaryReportDoesNotCarryTheCrashOfAReportClosed() {
+    fun aReportOpenedAgainKeepsTheCrashUntilItIsTakenOut() {
         vm.request("plantage", crash = "java.lang.IllegalStateException: hier", crashJournal = "{}")
         vm.opened(null)
+        vm.close()
+        vm.request("menu")
+        vm.opened(null)
+        assertTrue(vm.reportText().contains("IllegalStateException"))
+        vm.removeCrash()
         vm.close()
         vm.request("menu")
         vm.opened(null)

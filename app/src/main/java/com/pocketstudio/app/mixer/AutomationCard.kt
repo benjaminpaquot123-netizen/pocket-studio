@@ -243,6 +243,9 @@ private fun liveSettingName(param: Int): String = when (param) {
     else -> tr("Tout remettre")
 }
 
+/** The spot of [target]'s curve, its graph itself (« Automatiser un réglage »). */
+fun curveSpot(target: AutoTarget): String = "auto_curve_${target.pack()}"
+
 /** A 303 knob's name, as the Acide screen shows it ([com.pocketstudio.model.AcidSound.values] order). */
 fun acidKnobName(param: Int): String = when (param) {
     0 -> tr("Coupure")
@@ -516,7 +519,15 @@ internal fun LaneBlock(
     // Lot REP-T17-MIX, T17-32: a lane taller than the screen left the grid « Nouvelle courbe : dessine-la » speaks of under
     // the edge: the grid itself comes last, on screen whatever the lane's height.
     val grid = remember { BringIntoViewRequester() }
-    LaunchedEffect(ui.focusLane, asked) { if (ui.focusLane == i) { focus.bringIntoView(); grid.bringIntoView() } }
+    // Lot REP-FILTRE, S2-1 (CMA-47): « Morceau » is the next touch after the setting chosen: its row comes last, whole on screen
+    // over as much of the grid as the page holds. Already along the song: the grid itself.
+    val modes = remember { BringIntoViewRequester() }
+    LaunchedEffect(ui.focusLane, asked) {
+        if (ui.focusLane == i) { focus.bringIntoView(); grid.bringIntoView(); if (lane.mode != AutomationLane.SONG) modes.bringIntoView() }
+    }
+    // « Morceau » touched: the grid to draw on comes whole on screen.
+    var modeSeen by remember(lane.target) { mutableStateOf(lane.mode) }
+    LaunchedEffect(lane.mode, lane.target) { if (modeSeen != lane.mode) { modeSeen = lane.mode; grid.bringIntoView() } }
     val lit = ui.focusLane == i
     val shape = RoundedCornerShape(12.dp)
     val song = lane.mode == AutomationLane.SONG
@@ -596,7 +607,7 @@ internal fun LaneBlock(
                 Text(" " + if (lane.target.kind == AutoTarget.ACID) tr("Voir le potard") else tr("Voir le réglage"))
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(Modifier.bringIntoViewRequester(modes), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             MODES.forEach { (mode, label) ->
                 FilterChip(
                     selected = lane.mode == mode, onClick = { actions.setMode(i, mode) }, label = { Text(label) },
@@ -604,55 +615,6 @@ internal fun LaneBlock(
                 )
             }
         }
-        // Audit 06: a loop curve over the drum loop or over the whole part, when the part is longer.
-        val loopSteps = actions.setLoopSteps
-        val part = ui.partSteps.coerceAtMost(AutomationLane.STEPS)
-        if (!song && loopSteps != null && (part > ui.steps || own)) {
-            fun length(steps: Int) = if (ui.stepsPerBar > 0 && steps % ui.stepsPerBar == 0) com.pocketstudio.app.ui.barsShort(steps / ui.stepsPerBar) else com.pocketstudio.model.i18n.trCount(steps, "1 pas", "%d pas")
-            // F130: the options say whose curve they shape (« Pour : Rhodes »); « Sur la batterie » only for the drums' own
-            // curves, another track's says the loop's length (« Sur 1 mesure. »).
-            val ch = lane.target.ch
-            val drums = ch == 0 || com.pocketstudio.model.Mixer.isPad(ch)
-            val bars = if (ui.stepsPerBar > 0 && ui.steps % ui.stepsPerBar == 0) ui.steps / ui.stepsPerBar else 0
-            val drumLoop = when {
-                drums || bars == 0 -> tr("Sur la batterie · %s", length(ui.steps))
-                else -> com.pocketstudio.model.i18n.trCount(bars, "Sur 1 mesure.", "Sur %d mesures.")
-            }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
-                itemVerticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(tr("Pour : %s", laneOwner(lane.target, strips).first), Modifier.testTag("auto_len_for_$i"),
-                    style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
-                FilterChip(selected = !own, onClick = { loopSteps(i, 0) }, label = { Text(drumLoop) },
-                    modifier = Modifier.testTag("auto_len_drums_$i"))
-                FilterChip(selected = own, onClick = { loopSteps(i, maxOf(part, ui.steps)) }, label = { Text(tr("Sur toute la partie · %s", length(if (own) lane.loopSteps else maxOf(part, ui.steps)))) },
-                    modifier = Modifier.testTag("auto_len_part_$i"))
-            }
-        }
-        // Phase 37: along the song, a point a bar or a point a beat (a quarter of a bar in 4/4).
-        // C18-morceau-36: in 3/4 a beat is a third of the bar: the fraction is said in 4/4 only.
-        val quarter = ui.stepsPerBar == 16
-        val resolution = actions.setResolution
-        if (song && resolution != null) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilterChip(selected = !lane.songPerBeat, onClick = { resolution(i, false) }, label = { Text(tr("1 point par mesure")) },
-                    modifier = Modifier.testTag("auto_res_bar_$i"))
-                FilterChip(selected = lane.songPerBeat, onClick = { resolution(i, true) }, label = { Text(if (quarter) tr("1 point par temps (¼ de mesure)") else tr("1 point par temps")) },
-                    modifier = Modifier.testTag("auto_res_beat_$i"))
-            }
-        }
-        Text(
-            when {
-                !song && lane.mode == AutomationLane.PER_SCENE -> tr("Pas de la partie %s (chaque partie a les siens).", com.pocketstudio.model.Scene.NAMES.getOrElse(ui.scene) { "?" })
-                !song -> tr("La même courbe à chaque tour de boucle (%d pas).", count)
-                ui.songBars == 0 -> tr("Morceau vide : la courbe suit les mesures depuis le début de la lecture.")
-                lane.songPerBeat && !quarter -> tr("Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.")
-                lane.songPerBeat -> tr("Une valeur par temps (¼ de mesure) sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre.", bars)
-                else -> tr("Une valeur par mesure sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre.", bars)
-            },
-            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-        )
         var chosenTool by rememberSaveable(i) { mutableIntStateOf(TOOL_DRAW) }
         val tool = if (!song && chosenTool == TOOL_ZONE) TOOL_DRAW else chosenTool
         var zoom by rememberSaveable(i, song) { mutableIntStateOf(if (song && count > 32) 2 else 1) }
@@ -689,7 +651,8 @@ internal fun LaneBlock(
                 }
             },
         )
-        Column(Modifier.bringIntoViewRequester(grid), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        // REP-TUTO-6: where the tutorial's « Aller dans la partie » brings the page, not the card's top (the graph was out of sight).
+        Column(Modifier.bringIntoViewRequester(grid).spot(curveSpot(lane.target)), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row {
                 CurveEditor(
                     lead = { ValueAxis(lane.target, channels, master) },
@@ -749,6 +712,57 @@ internal fun LaneBlock(
                 modifier = if (tip) Modifier.testTag("auto_song_tip_$i") else Modifier.alpha(0f).clearAndSetSemantics {},
             )
         }
+        // Lot REP-FILTRE, S2-1: what the kind of curve chosen asks (its length, its points) and does, under the grid: above it,
+        // these lines pushed « Morceau » and the grid apart, and moved the grid each time the kind changed.
+        // Audit 06: a loop curve over the drum loop or over the whole part, when the part is longer.
+        val loopSteps = actions.setLoopSteps
+        val part = ui.partSteps.coerceAtMost(AutomationLane.STEPS)
+        if (!song && loopSteps != null && (part > ui.steps || own)) {
+            fun length(steps: Int) = if (ui.stepsPerBar > 0 && steps % ui.stepsPerBar == 0) com.pocketstudio.app.ui.barsShort(steps / ui.stepsPerBar) else com.pocketstudio.model.i18n.trCount(steps, "1 pas", "%d pas")
+            // F130: the options say whose curve they shape (« Pour : Rhodes »); « Sur la batterie » only for the drums' own
+            // curves, another track's says the loop's length (« Sur 1 mesure. »).
+            val ch = lane.target.ch
+            val drums = ch == 0 || com.pocketstudio.model.Mixer.isPad(ch)
+            val bars = if (ui.stepsPerBar > 0 && ui.steps % ui.stepsPerBar == 0) ui.steps / ui.stepsPerBar else 0
+            val drumLoop = when {
+                drums || bars == 0 -> tr("Sur la batterie · %s", length(ui.steps))
+                else -> com.pocketstudio.model.i18n.trCount(bars, "Sur 1 mesure.", "Sur %d mesures.")
+            }
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(tr("Pour : %s", laneOwner(lane.target, strips).first), Modifier.testTag("auto_len_for_$i"),
+                    style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
+                FilterChip(selected = !own, onClick = { loopSteps(i, 0) }, label = { Text(drumLoop) },
+                    modifier = Modifier.testTag("auto_len_drums_$i"))
+                FilterChip(selected = own, onClick = { loopSteps(i, maxOf(part, ui.steps)) }, label = { Text(tr("Sur toute la partie · %s", length(if (own) lane.loopSteps else maxOf(part, ui.steps)))) },
+                    modifier = Modifier.testTag("auto_len_part_$i"))
+            }
+        }
+        // Phase 37: along the song, a point a bar or a point a beat (a quarter of a bar in 4/4).
+        // C18-morceau-36: in 3/4 a beat is a third of the bar: the fraction is said in 4/4 only.
+        val quarter = ui.stepsPerBar == 16
+        val resolution = actions.setResolution
+        if (song && resolution != null) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                FilterChip(selected = !lane.songPerBeat, onClick = { resolution(i, false) }, label = { Text(tr("1 point par mesure")) },
+                    modifier = Modifier.testTag("auto_res_bar_$i"))
+                FilterChip(selected = lane.songPerBeat, onClick = { resolution(i, true) }, label = { Text(if (quarter) tr("1 point par temps (¼ de mesure)") else tr("1 point par temps")) },
+                    modifier = Modifier.testTag("auto_res_beat_$i"))
+            }
+        }
+        Text(
+            when {
+                !song && lane.mode == AutomationLane.PER_SCENE -> tr("Pas de la partie %s (chaque partie a les siens).", com.pocketstudio.model.Scene.NAMES.getOrElse(ui.scene) { "?" })
+                !song -> tr("La même courbe à chaque tour de boucle (%d pas).", count)
+                ui.songBars == 0 -> tr("Morceau vide : la courbe suit les mesures depuis le début de la lecture.")
+                lane.songPerBeat && !quarter -> tr("Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.")
+                lane.songPerBeat -> tr("Une valeur par temps (¼ de mesure) sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre.", bars)
+                else -> tr("Une valeur par mesure sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre.", bars)
+            },
+            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+        )
     }
 }
 

@@ -19,7 +19,9 @@ import android.media.AudioManager
 import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -279,8 +281,18 @@ class PlaybackService : Service() {
             status.value = next
         }
 
+        /**
+         * The song started. During a phone call (or while the phone rings) no service starts: the stop goes out at once,
+         * without waiting for the service to ask for the sound and be refused (S-40-2). Posted: who starts the song
+         * finishes starting it first. An internet call (MODE_IN_COMMUNICATION) is left to the sound focus.
+         */
         fun start(context: Context) {
             starts++
+            val mode = context.getSystemService(AudioManager::class.java)?.mode
+            if (mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_RINGTONE) {
+                Handler(Looper.getMainLooper()).post { _stopRequests.tryEmit(SOUND_TAKEN) }
+                return
+            }
             runCatching { ContextCompat.startForegroundService(context, Intent(context, PlaybackService::class.java)) }
         }
 

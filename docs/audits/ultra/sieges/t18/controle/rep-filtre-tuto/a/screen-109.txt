@@ -1,0 +1,18 @@
+Écran 109 (1200x540)
+texte « Effets · Basse » @ 287,60
+texte « Distorsion & couleur » @ 276,128
+bouton + « Égaliseur » @ 256,188
+bouton + « Saturation » @ 440,188
+bouton + « Bitcrusher » @ 629,188
+bouton + « EQ paramétrique » @ 850,188
+bouton + « Vieux vinyle » @ 270,263
+bouton + « Talkie-walkie » @ 485,263
+bouton + « Distorsion » @ 690,263
+bouton + « Basse audible » @ 897,263
+texte « Filtres & mouvement » @ 276,323
+bouton + « Chorus » [coupé] @ 245,377
+bouton + « Filtre » [coupé] @ 390,377
+bouton + « Flanger » [coupé] @ 537,377
+bouton + « Phaser » [coupé] @ 693,377
+bouton + « Trémolo » [coupé] @ 854,377
+texte « Fermer » @ 974,468

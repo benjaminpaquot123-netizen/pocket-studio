@@ -1,1 +1,6 @@
-{}
+{
+  "Les notes autour desquelles tourne le morceau : une note « maison » et sa gamme, par exemple Do majeur. Écoute : la même mélodie dans une tonalité, puis dans une autre, plus haute.": "歌曲围绕的那些音：一个“家”音和它的音阶，例如 C 大调。听：同一段旋律先用一个调，再用另一个更高的调。",
+  "Première tonalité": "第一个调",
+  "Deuxième tonalité": "第二个调",
+  "Allume « %s » pour les voir et les changer.": "打开“%s”即可查看和更改。"
+}

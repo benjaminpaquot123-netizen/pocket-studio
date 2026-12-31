@@ -1,0 +1,16 @@
+Écran 25 (1200x540)
+image ▾ @ 0,0
+texte « Le clap Chapitre 3/16 · Étape 1/1 · Pro » @ 513,63
+icône (liste) « Chapitres » @ 1056,63
+icône ⌄ @ 1143,63
+texte « À toi : sur le pad « Clap », pose les temps 2 et 4, puis un fantôme : appui long sur la dernière case, puis « Force », « Doux ». » [coupé] @ 600,144
+icône « Lire la suite » ⌄ @ 600,195
+bouton (doigt qui touche) «   Y aller » @ 600,267
+bouton ▶ «  Écouter l'exemple » @ 307,351
+bouton (œil) «  Montre-moi » @ 892,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

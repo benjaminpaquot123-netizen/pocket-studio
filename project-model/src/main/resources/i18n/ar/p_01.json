@@ -1,4 +1,8 @@
 {
   "1 note cachée : elle revient avec « + ».": "نوتة واحدة مخفية: تعود بلمس «+».",
-  "%d notes cachées : elles reviennent avec « + ».": "نوتات مخفية: %d. تعود بلمس «+»."
+  "%d notes cachées : elles reviennent avec « + ».": "نوتات مخفية: %d. تعود بلمس «+».",
+  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s ليست في السلّم: وُضعت نوتتك على %2$s. عند إيقاف «قفل السلّم» تبقى حيث تلمس.",
+  "Il y avait déjà des notes ici : la copie s'y ajoute.": "كانت هنا نوتات من قبل: أُضيفت النسخة إليها.",
+  "Rien à poser ici : touche les notes en pointillé.": "لا شيء يوضع هنا: المس النوتات المنقّطة.",
+  "Force de cette note": "قوة هذه النوتة"
 }

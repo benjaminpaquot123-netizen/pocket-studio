@@ -102,6 +102,10 @@ Joué sur 0d3907f71 :
 - `selftest.sh` (dossier des sièges) : 349 verts, 0 rouge, 0 en quarantaine, 116 sautés.
 - Deux sièges « controle: », joués après la dernière modification du code ; missions « réussie » dans `mesures.json`, aucune panne du banc. Écarts des testeurs, écrits dans leurs rapports : deux gestes envoyés dans un même bloc (deux fois en a, quatre fois en b), répondus dans l'ordre.
 
+## Pré-vol
+
+Trois refus, dus aux seules bases pas encore entrées (la branche est comparée à l'intégration 63c012a) : décisions d'autres lots, fichiers hors de la liste « fichiers: », `engine/` sans « mesure avant: ». Depuis la fusion des deux bases (9a8678bd63), ce lot ne touche ni `engine/` ni `docs/decisions/`, et aucun fichier hors de sa liste (`git diff --name-only 9a8678bd63`).
+
 ## Clés orphelines
 
 Aucun texte neuf ni retiré par ce lot ; `:project-model:test` est vert en entier.

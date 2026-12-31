@@ -1,0 +1,9 @@
+com.pocketstudio.app.remix.P49BoardTest#aShortMessageHasNoArrow : VERT
+
+com.pocketstudio.app.remix.P49BoardTest#aMessageLongerThanItsRoomSaysItGoesOn : ROUGE
+java.lang.AssertionError: an arrow in the message's card expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49BoardTest.aMessageLongerThanItsRoomSaysItGoesOn(P49BoardTest.kt:264)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)

@@ -184,7 +184,7 @@ Barre des pistes, menu d'une piste en Simple et en Pro, onglet d'un son gardé m
 
 ## Vérifications de fin
 Toutes jouées sur `2a12382bc76e382a7214385a7eb3be4186824146` (le code est celui de `45147f64b36f5f62742e0a1ddb4bc9b335868e6f`, le commit suivant n'ajoute que des textes).
-controle: tuto-sweep | code testé: 2a12382bc76e382a7214385a7eb3be4186824146 | bloqués: 0 | graves neufs: 0
+controle: tuto-sweep-14-lot | code testé: 2a12382bc76e382a7214385a7eb3be4186824146 | bloqués: 0 | graves neufs: 0
 - `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés.
 - `scripts/bench/garde-transverse.sh` : partie appli verte (48 classes, 757 tests) ; partie langues rouge pour les deux seuls tests de `I18nCatalogTest` du point laissé 1.
 - `:project-model:test` en entier : 2661 tests, 1 sauté, 2 rouges, les mêmes deux.

@@ -1,0 +1,3 @@
+parent: 9e87663007ce6b7118d131838b5689301e101bb2
+test: T1814PaysageTest#theNextVolumeIsOverTheFoldedPanel
+rejoué : 2026-12-31, worktree jetable détaché à 9e87663007ce6b7118d131838b5689301e101bb2, gradle-file.sh, la classe entière : 36 tests, 4 rouge(s) : « java.lang.AssertionError: letters 1.0, the next volume after « Y aller »: every volume_6 whole over the panel (top 568.0) expected:<[]> but was:<[Rect.fromLTRB(672.0, 488.0, 784.0, 568.0)]> » ; vert.xml : la même classe sur d45062cd43ce8f7de236df104bd78119740e0c71

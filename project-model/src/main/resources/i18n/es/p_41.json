@@ -1,1 +1,6 @@
-{}
+{
+  "Annulation…": "Cancelando…",
+  "Sons du pack qui ne sont pas sur les pads : %d.": "Sonidos del pack que no están en los pads: %d.",
+  "Plus de %1$d minutes : seul le début est gardé (%2$s).": "Más de %1$d minutos: solo se guarda el principio (%2$s).",
+  "Une pièce de Remix ou une prise n'avait pas fini de se poser : la copie part sans elle.": "Una pieza de Remix o una toma no había terminado de colocarse: la copia sale sin ella."
+}

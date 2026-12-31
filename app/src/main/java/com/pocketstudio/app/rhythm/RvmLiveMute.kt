@@ -8,6 +8,7 @@ import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.instrumentTracks
 import kotlinx.coroutines.flow.map
 
 // Live columns: mute, 303 and return. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -70,7 +71,7 @@ internal fun RhythmViewModel.liveColumnName(p: Project, key: String): String = w
     LiveSlots.ACID -> "Acid 303"
     null -> key
     else -> (LiveSlots.audioOf(slot)?.let { id -> p.audioTracks.firstOrNull { it.id == id }?.name }
-        ?: p.tracks.firstOrNull { it.id == slot - LiveSlots.INST }?.name)?.let(com.pocketstudio.model.DefaultNames::shown) ?: key
+        ?: p.instrumentTracks.firstOrNull { it.id == slot - LiveSlots.INST }?.name)?.let(com.pocketstudio.model.DefaultNames::shown) ?: key
 }
 
 /** The mixer channel of a grid column. */

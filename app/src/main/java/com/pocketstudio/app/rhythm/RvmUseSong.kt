@@ -57,7 +57,7 @@ internal fun RhythmViewModel.useSongBody(
         else if (place == com.pocketstudio.model.SongPlace.VoiceOnly) p.remix.copy(stems = p.remix.stems.zip(stems) { mine, asked -> mine.copy(mute = asked.mute) })
         else p.remix
         if (place == com.pocketstudio.model.SongPlace.Passage && choice != null) remix = remix.onlyPassage(choice.fromBar, choice.bars)
-        val keyed = if (setKey) info.root?.let { p.copy(harmony = Harmony(it, if (info.minor) Scale.Minor else Scale.Major)) } ?: p else p
+        val keyed = if (setKey) info.root?.let { inKey(p, Harmony(it, if (info.minor) Scale.Minor else Scale.Major)) } ?: p else p
         val put = if (!adopts) keyed.copy(remix = remix.copy(followTempo = info.bpm > 0))
         else (lead?.let { com.pocketstudio.model.AutoTempo.led(keyed, it) } ?: keyed).copy(
             // A loop set the tempo already (a live pad): it stays, the song is stretched to it (unless asked).
@@ -70,7 +70,10 @@ internal fun RhythmViewModel.useSongBody(
         // Relecture tour 1, M2: « Découper ce que je veux » only keeps the song as a store of sounds,
         // a project in a loop stays a loop (no 90-bar part made for it).
         val placed = if (asSource) put.copy(remix = put.remix.copy(placed = true)) else put.withRemixPlaced()
-        if (choice?.bricks == true && place != com.pocketstudio.model.SongPlace.Passage) placed.withSongSections(sections) ?: placed else placed
+        if (choice?.bricks == true && place != com.pocketstudio.model.SongPlace.Passage) {
+            // The bricks place the song at the start themselves.
+            placed.copy(remix = placed.remix.copy(anchored = false)).withSongSections(sections) ?: placed
+        } else placed
     }
     if (lead != null && kotlin.math.abs(lead.bpm - before.tempoBpm) >= 0.05) _tempoSet.value = TempoSet(lead.name, lead.bpm, before.tempoBpm)
     // Lot 6, R4 (seats B a #38, G a #12): a song longer than the project is said when it is chosen, not only in
@@ -85,6 +88,7 @@ internal fun RhythmViewModel.useSongBody(
     StemStore.pin(getApplication(), set.id)
     if (!NativeEngine.isAvailable) return adopts
     NativeEngine.setTempo(project.value.tempoBpm)
+    NativeEngine.setAcidRoot(project.value.acid.root)
     // C18-rythme-105: the loops that follow the tempo take the song's, as after « − BPM + » (pushTempo).
     val now = project.value
     if (now.tempoBpm != before.tempoBpm && (now.audioTracks.any { it.clip?.follows == true || it.clip?.once == true } || now.live.all.any { it?.follows == true })) {

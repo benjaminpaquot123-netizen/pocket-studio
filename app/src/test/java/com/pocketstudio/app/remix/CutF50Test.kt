@@ -62,7 +62,11 @@ class CutF50Test {
         return model
     }
 
-    /** CMA-14 (garde): a touch on a phrase's block in the waveform chooses it and « Sur les pads » comes on. */
+    /**
+     * CMA-14 (garde): a touch on a phrase's number in the waveform chooses it and « Sur les pads » comes on. On the curve
+     * itself it chooses nothing any more (lot P-10, V1-158: « Je touche la courbe : seule la ligne orange bouge, aucun bout
+     * n'est coché. »).
+     */
     @Test
     fun aTouchOnAPhraseChoosesItAndLightsThePads() {
         val model = show(800, AutoCut.Phrases)
@@ -74,6 +78,11 @@ class CutF50Test {
             // The middle of piece 3, on the curve's body (under the numbers' band).
             val x = ((start + end) / 2.0 / frames * width).toFloat()
             click(Offset(x, height * 0.7f))
+        }
+        compose.waitForIdle()
+        assertEquals("the curve only moves the line", emptyList<Int>(), model.chosen.toList())
+        compose.onNodeWithTag("cut_wave").performTouchInput {
+            click(Offset(((start + end) / 2.0 / frames * width).toFloat(), 12.dp.toPx()))
         }
         compose.waitForIdle()
         assertEquals("the phrase touched is chosen", listOf(2), model.chosen.toList())

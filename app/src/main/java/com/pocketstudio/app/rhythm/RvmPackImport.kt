@@ -64,6 +64,7 @@ internal fun RhythmViewModel.importPack(busy: String, empty: String, list: (Appl
             if (files.isEmpty()) throw UserMessage(empty)
             val added = ArrayList<Pair<Int, PadSample>>()
             var unreadable = 0
+            val cut = ArrayList<String>()
             // C18-rythme-6: the phone or its memory is full. What went in stays on its pads, and that reason is said.
             var stopped: String? = null
             for ((i, file) in files.withIndex()) {
@@ -84,6 +85,7 @@ internal fun RhythmViewModel.importPack(busy: String, empty: String, list: (Appl
                     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, PadSamples.nameFrom(name)) }
                     padSamples.register(prepared)
                     added += (first + i) to sample
+                    if (isFileCut(pcm)) cut += sample.name
                 } catch (e: java.io.IOException) {
                     stopped = failedWords(e)
                     break
@@ -102,10 +104,13 @@ internal fun RhythmViewModel.importPack(busy: String, empty: String, list: (Appl
             }
             AppLog.add("Pack : ${added.size}/${files.size} sons sur les pads ${first + 1}…")
             val left = total - files.size
+            val missed = total - added.size - unreadable
             val said = listOfNotNull(
                 stopped,
+                if (stopped != null && missed > 0) tr("Sons du pack qui ne sont pas sur les pads : %d.", missed) else null,
                 if (unreadable > 0) tr("%d fichier(s) illisible(s) ignoré(s).", unreadable) else null,
                 if (stopped == null && left > 0) tr("Pas assez de pads pour tout le pack. Sons laissés de côté : %d.", left) else null,
+                if (cut.isNotEmpty()) tr("Plus de %1\$d minutes : seul le début est gardé (%2\$s).", (AudioDecoder.MAX_SECONDS / 60).toInt(), cut.joinToString(", ")) else null,
             )
             _sampleTask.value = if (said.isEmpty()) SampleTask.Idle else SampleTask.Failed(said.joinToString(" "))
         } catch (e: UserMessage) {

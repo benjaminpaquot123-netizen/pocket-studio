@@ -1,1 +1,5 @@
-{}
+{
+  "Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. Le bouton au nom du style (▾) remplit la page affichée avec les sons d'un autre style. Juste après, « Annuler » apparaît sous les pads quelques secondes et remet la page comme avant. L'étoile « Défi » lance un défi.": "Pad Live'da A'dan D'ye 16 pad'lik 4 sayfa var: sayfa değiştirmek için bir harfe dokun. Tarzın adını taşıyan düğme (▾) gösterilen sayfayı başka bir tarzın sesleriyle doldurur. Hemen ardından padlerin altında birkaç saniye “İptal” görünür ve sayfayı eski haline getirir. “Meydan okuma” yıldızı bir meydan okuma başlatır.",
+  "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "Live'da REC çaldığın her şeyi kaydeder (kutular, pad'ler, efektler, notalar). Durunca kaydın şarkın olur: yeni bir sürüm ya da arkasına eklenmiş. “İptal” onu bir seferde geri alır; eski şarkı “Sürümler”de kalır.",
+  "Le kit est sur ton téléphone. Ses sons remplaceront ceux de tes pads (« Annuler » les remet).": "Kit telefonunda. Sesleri pad'lerinin seslerinin yerini alacak (“Geri al” eskilerini geri getirir)."
+}

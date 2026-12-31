@@ -321,7 +321,14 @@ private fun SectionTitle(text: String, color: Color, folded: Boolean?, subtle: B
         // Audit ultra round 1, n° 38 (200 %: « PAS : KICK DE MA V/OIX » beside « Tous les pads »): past 130 %, a little
         // smaller rather than a word split.
         if (androidx.compose.ui.platform.LocalDensity.current.fontScale > BIG_FONT_FROM) {
-            WholeWordsText(if (asWritten) text else text.upperShown(), Modifier.weight(1f, fill = false).semantics { heading() }, style = titleStyle, color = titleColor, maxLines = Int.MAX_VALUE)
+            val shown = if (asWritten) text else text.upperShown()
+            val merged = androidx.compose.material3.LocalTextStyle.current.merge(titleStyle)
+            // As WholeWordsText past 130 %: the line height as a share of the size, shrinking with it.
+            val fitted = if (merged.lineHeight.isSp && merged.fontSize.isSp) merged.copy(lineHeight = androidx.compose.ui.unit.TextUnit(merged.lineHeight.value / merged.fontSize.value, androidx.compose.ui.unit.TextUnitType.Em)) else merged
+            Text(
+                shown, Modifier.weight(1f, fill = false).semantics { heading() }, color = titleColor, style = fitted,
+                autoSize = if (fitted.fontSize.isSp) OneLineFirst(fitted.fontSize) else null,
+            )
         } else Text(if (asWritten) text else text.upperShown(), style = titleStyle, color = titleColor, modifier = Modifier.weight(1f, fill = false).semantics { heading() })
         if (folded != null) {
             // A small open "v", turned to ">" when folded: there, not shouting.
@@ -334,6 +341,29 @@ private fun SectionTitle(text: String, color: Color, folded: Boolean?, subtle: B
         }
     }
 }
+
+/**
+ * S-acid-1 (200 %: « LIGNE DE / BASSE » on two lines of a small phone): the largest size that keeps a title on one line,
+ * down to [ONE_LINE_FROM] of its own; a longer one goes on several lines as [WholeWords] does, no word cut.
+ */
+private class OneLineFirst(private val maxFontSize: androidx.compose.ui.unit.TextUnit) : androidx.compose.foundation.text.TextAutoSize {
+    override fun androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope.getFontSize(
+        constraints: androidx.compose.ui.unit.Constraints, text: androidx.compose.ui.text.AnnotatedString,
+    ): androidx.compose.ui.unit.TextUnit {
+        val max = maxFontSize.value
+        largestFitting(max, max * ONE_LINE_FROM, 0.5f) { size ->
+            val layout = performLayout(constraints, text, size.sp)
+            !layout.hasVisualOverflow && layout.lineCount == 1
+        }?.let { return it.sp }
+        return with(WholeWords(maxFontSize, 0.72f)) { getFontSize(constraints, text) }
+    }
+
+    override fun equals(other: Any?) = other is OneLineFirst && other.maxFontSize == maxFontSize
+    override fun hashCode() = maxFontSize.hashCode()
+}
+
+/** How far a title shrinks to stay on one line. */
+private const val ONE_LINE_FROM = 0.72f
 
 /**
  * Section titles in small capitals: semi-bold and spaced a little wider, as engraved on a console

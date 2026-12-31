@@ -963,9 +963,9 @@ private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: Sound
  */
 @Composable
 internal fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
-    // Keyed by the track's family: another track starts afresh (never the folder left open for the previous one).
+    // Keyed by the track and its family (N-76b-1: two tracks of one family are two): another track starts afresh (never the folder left open for the previous one).
     // [0] the family of the last preset shown, [1] the last favorite shown (RESTES-3: « Favoris » stays open too).
-    val last = androidx.compose.runtime.remember(ui.family) { arrayOfNulls<String>(2) } // a plain box: written while composing, read alone
+    val last = androidx.compose.runtime.remember(ui.family, ui.owner) { arrayOfNulls<String>(2) } // a plain box: written while composing, read alone
     val preset = ui.sounds.firstOrNull { it.name == ui.current }
     val favorite = ui.favorites.firstOrNull { it.name == ui.current }
     if (preset != null) { last[0] = preset.category; last[1] = null }
@@ -978,7 +978,7 @@ internal fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
     return SoundBrowserUi(
         ui.categories, ui.sounds, ui.favorites, ui.current ?: kept, ui.pick, ui.pickFavorite, ui.deleteFavorite, ui.random, ui.save,
         ui.tag, ui.describe, ui.extras, family = keep ?: ui.family, saveNamed = ui.saveNamed, nextName = ui.nextName, keptAs = ui.keptAs,
-        rename = ui.rename,
+        rename = ui.rename, owner = ui.owner,
     )
 }
 

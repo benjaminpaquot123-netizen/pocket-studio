@@ -52,8 +52,48 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
     /** The cut in hand: one the user gave up ([clear]) finds another here (or none) and touches nothing more. */
     private var cut: Any? = null
 
+    /**
+     * S-n6-2: the passages the takes of this session launched over another brick, by take ([Project.liveTake]). Nothing in a
+     * part tells them from the passage a « Variation » kept, so they are noted when the take is written; the project does not
+     * keep them: once the app is closed, [songHearing] is back to the look of the two bricks.
+     */
+    private val launchedBy = HashMap<String, Set<Launched>>()
+    private var takesFollowed: Job? = null
+
+    /** The passage of brick [from] launched over brick [scene], with the names they had (a brick moved since is not mistaken for another). */
+    private data class Launched(val scene: Int, val from: Int, val sceneName: String, val fromName: String)
+
+    /** Started from the first [push] and not at birth: the fields of [vm] are not all there yet when this one is made. */
+    private fun followTakes() {
+        if (takesFollowed != null) return
+        takesFollowed = vm.viewModelScope.launch(Dispatchers.Main) {
+            var before = ""  // the take the song held when this one began: not always the last one written (a new version undone)
+            vm.take.collect { take ->
+                val p = vm.project.value
+                if (take.running) before = p.liveTake
+                if (take !is TakeUi.Done) return@collect
+                if (p.liveTake.isEmpty()) return@collect
+                val names = p.allScenes.map { it.label }
+                val written = p.song.drop(take.firstPart).take(take.parts).mapNotNull { part ->
+                    val from = part.play[SongPart.REMIX]?.takeIf { it != part.scene && it in names.indices && part.scene in names.indices } ?: return@mapNotNull null
+                    Launched(part.scene, from, names[part.scene], names[from])
+                }.toSet()
+                // A take put after the song: the parts of the one before are still there.
+                launchedBy[p.liveTake] = if (take.firstPart > 0) written + launchedBy[before].orEmpty() else written
+            }
+        }
+    }
+
+    private fun launchedInTake(p: Project): Set<Pair<Int, Int>> {
+        val names = p.allScenes.map { it.label }
+        return launchedBy[p.liveTake].orEmpty()
+            .filter { names.getOrNull(it.scene) == it.sceneName && names.getOrNull(it.from) == it.fromName }
+            .mapTo(HashSet()) { it.scene to it.from }
+    }
+
     /** Every cell's passage to the engine (the live one, or an export's while capturing), then the copies at the tempo. */
     internal fun push(p: Project) {
+        followTakes()
         if (!NativeEngine.isAvailable) return
         val capturing = NativeEngine.isCapturing
         for (scene in 0 until minOf(Scene.MAX, NativeEngine.REMIX_CELLS)) {
@@ -190,7 +230,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         vm.session.edit { q ->
             // Remix audit 1215, X7: the workshop piece's colour, kept by the cell.
             val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds, color = color, beats = RemixCell.beatsOf(p.beatsPerBar))
-            withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell), song = songHearing(q, scene))
+            withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell), song = songHearing(q, scene, launchedInTake(q)))
         }
         push(vm.project.value)
         vm.liveRemixPushed()
@@ -223,12 +263,13 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
          * C18T-N6: the song once brick [scene] gets a cell, its first one or another (C18T-N12: a project saved before
          * that repair has its cell already, and still played the old one). « Variation » keeps the passage of the brick a part came
          * from (`play["remix"]`): that old cell went on playing, unlit, under the one just put here. A passage launched from a
-         * brick of another kind in a take is the user's choice: it stays.
+         * brick of another kind in a take is the user's choice: it stays. S-n6-2: so does one of the same kind, when the
+         * take is known to have [launched] it (brick played to brick of the passage).
          */
-        internal fun songHearing(p: Project, scene: Int): List<SongPart> {
+        internal fun songHearing(p: Project, scene: Int, launched: Set<Pair<Int, Int>> = emptySet()): List<SongPart> {
             return p.song.map { part ->
                 val old = part.play[SongPart.REMIX]
-                if (part.scene != scene || old == null || !p.variedFrom(scene, old)) part else part.withScene(SongPart.REMIX, scene)
+                if (part.scene != scene || old == null || (scene to old) in launched || !p.variedFrom(scene, old)) part else part.withScene(SongPart.REMIX, scene)
             }
         }
 
@@ -238,7 +279,8 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
          * unnamed brick at the end is tidied away on every edit, which left the cell « vide » and
          * unlaunchable (the 2nd piece sent from « Découper »).
          * C18-live-42: a brick that had only the name of its last passage (or the song's, see [withSongFor]) takes the
-         * new one's; a name written by hand never moves.
+         * new one's; a name written by hand never moves. S-51-2: given notes meanwhile too, a passage's name says what it plays
+         * (in a name the song alone gave it as well: the brick has a passage of its own now).
          */
         fun withBrickFor(p: Project, scene: Int, name: String): Project {
             if (scene !in 0 until Scene.MAX) return p
@@ -250,7 +292,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
             val toName = (scene > 0 || scene != p.scene) && brick.isEmpty && brick.label.isBlank()
             val before = p.remix.cell(scene)
             val given = labelOf(before?.name ?: p.remix.name.ifBlank { tr("Chanson") })
-            val toRename = brick.label.isNotBlank() && brick.label == given && brick.label != label && (before != null || brick.isEmpty)
+            val toRename = brick.label.isNotBlank() && brick.label == given && brick.label != label
             if (grown.size == all.size && !toName && !toRename) return p
             val named = if (toName || toRename) grown.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s } else grown
             return p.copy(scenes = named)

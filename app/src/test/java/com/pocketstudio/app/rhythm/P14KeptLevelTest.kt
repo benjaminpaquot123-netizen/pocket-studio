@@ -120,6 +120,18 @@ class P14KeptLevelTest : P14Vm() {
         assertNull(vm.trackSoundBusy.value)
     }
 
+    /** C18-rythme-153: the track shown goes away with « Annuler »: the message about its note goes too. */
+    @Test
+    fun theMessageAboutTheNoteGoesWithItsTrack() {
+        val vm = open(Project())
+        vm.addTrack()
+        assertNotEquals(0, vm.selectedTrack.value)
+        vm.onTheKeys("Rampe")
+        repeat(8) { if (vm.selectedTrack.value != 0) vm.undo() }
+        assertEquals("setup: back on the first track", 0, vm.selectedTrack.value)
+        assertNull(vm.trackSoundBusy.value)
+    }
+
     /** V2-249: « La piste porte le nom de mon son enregistré. » (a name the user chose stays). */
     @Test
     fun theTrackTakesTheNameOfMySound() {

@@ -8,6 +8,7 @@ import com.pocketstudio.model.addTrackOrFirst
 import com.pocketstudio.model.duplicateTrackInSong
 import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.intoFirstTrack
 import com.pocketstudio.model.removeFirstTrack
 import com.pocketstudio.model.removeTrack
@@ -53,12 +54,26 @@ internal fun RhythmViewModel.duplicateTrackBody(id: Int) {
 /** The track this project has and [before] had not: the first one (0) when it took the place of the deleted one (C18-rythme-137). */
 private fun Project.newTrackSince(before: Project): Int = tracks.firstOrNull { t -> before.tracks.none { it.id == t.id } }?.id ?: 0
 
+/** The instrument tracks on the lists, in their order: a first one deleted is only hidden. */
+private fun Project.listed(): List<Int> = instrumentTracks.map { it.id }.filter { it != 0 || !firstTrackDeleted }
+
+/** V2-192: the track listed after [id], else the one before it; the first one when it is alone. */
+private fun Project.listedBeside(id: Int): Int = listed().let { ids ->
+    val at = ids.indexOf(id)
+    ids.getOrNull(at + 1) ?: ids.getOrNull(at - 1) ?: 0
+}
+
+/** V2-192: an undo that brought one track back since [before] shows it; of several, none is chosen. */
+internal fun RhythmViewModel.chooseTrackBack(before: Project) {
+    (project.value.listed() - before.listed().toSet()).singleOrNull()?.let { selectTrack(it) }
+}
+
 /** Deletes an added track (Annuler brings it back); the first track stays. */
 internal fun RhythmViewModel.removeTrackBody(id: Int) {
     if (id == 0) return
     val name = project.value.track(id).name
-    // C18-rythme-72: the next track listed, never a first one that was deleted.
-    if (track == id) selectTrack(if (project.value.firstTrackDeleted) project.value.tracks.firstOrNull { it.id != id }?.id ?: 0 else 0)
+    // C18-rythme-72: never a first track that was deleted. V2-192: the one listed next, not the first.
+    if (track == id) selectTrack(project.value.listedBeside(id))
     forgetPlayedOn(id)
     session.edit { it.removeTrack(id) }
     trackLives.removed(TrackLives.instrument(id))

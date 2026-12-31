@@ -2872,6 +2872,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // The scenes alone moved: the song's parts name them anew, and stay where they are.
         followPlaybackAfterHistory(if (back != null) heard?.let(back) else heard, if (back != null) null else before)
         warnLongFxOverLimit(before)
+        chooseTrackBack(before)
         loadTrackFonts()
         reloadMissingSamples()
         followCutsBack(before)

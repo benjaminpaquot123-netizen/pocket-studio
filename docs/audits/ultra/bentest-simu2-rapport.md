@@ -2,6 +2,12 @@
 
 tests: *SimuCma47EtatsTest
 fichiers: app/src/test/java/com/pocketstudio/bentest/SimuCma47EtatsTest.kt
+chemin: Mixeur, « Morceau » visible après le choix du réglage | test: SimuCma47EtatsTest#songButtonShownAfterTheSetting
+chemin: Mixeur, le graphe reste sous le doigt | test: SimuCma47EtatsTest#theGraphStaysUnderTheFinger
+chemin: Tuto, « Chapitres » en 360×640 à 200 % | test: SimuCma47EtatsTest#veryLargeTextChaptersAtTheStepSmall
+chemin: Consigne CMA-47, cours fini | test: SimuCma47EtatsTest#aCourseFinished
+chemin: Consigne CMA-47, cours quitté | test: SimuCma47EtatsTest#aCourseLeft
+chemin: Consigne CMA-47, autre cours en route | test: SimuCma47EtatsTest#anotherCourseUnderWay
 
 Code testé : b31bed85e7a23e69080682028918eb2f23b5c109 (tête finie d'eq/bentest-cma47). Aucun code de l'appli ni de BenStudio Test n'a été touché.
 Tout ce qui suit est « constaté en simulation » (Robolectric, sans émulateur, sans son) : **le vrai téléphone n'a pas été joué**.

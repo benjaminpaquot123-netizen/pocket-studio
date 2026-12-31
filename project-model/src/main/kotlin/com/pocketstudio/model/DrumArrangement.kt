@@ -103,18 +103,26 @@ object DrumArrangement {
                 val loopBars = (source.steps / spb).coerceAtLeast(1)
                 val k = m.bar - starts[pi]
                 val inLoop = (part.fromBars(SongPart.DRUMS) + k) % loopBars
+                // Each pad as that bar plays it: a loop of its own, or a beat shorter than the bar, written out over the bar.
+                val played = (part.fromBars(SongPart.DRUMS) + k) * spb
                 val lanes = source.lanes.map { lane ->
-                    lane.copy(hits = lane.hits.filterKeys { it in inLoop * spb until (inLoop + 1) * spb }.mapKeys { it.key - inLoop * spb }, sample = null, pan = 0f)
+                    val loop = lane.loopSteps(source.steps).coerceAtLeast(1)
+                    val hits = (0 until spb).mapNotNull { s -> ((played + s) % loop).let { at -> lane.hits[at]?.let { s to it.within(at, loop) } } }.toMap()
+                    lane.copy(hits = hits, sample = null, pan = 0f, length = 0)
                 }
                 if (lanes.all { it.hits.isEmpty() }) continue
                 val dice = DrumHumanizer.Dice(seed + 104729L * m.bar)
-                val written = when (m.kind) {
+                val marked = when (m.kind) {
                     Kind.Crash -> lanes.toMutableList().also { l ->
                         val c = crashLane ?: return@also
                         l[c] = l[c].copy(hits = l[c].hits + (0 to Hit(StarterWizard.CRASH_VELOCITY)))
                     }
                     Kind.Fill16 -> DrumHumanizer.ending(lanes, spb, if (sung) DrumHumanizer.Ending.Hats else DrumHumanizer.Ending.Toms, beats = 2, sung = sung, tomLine = tomLine)
                     Kind.Fill8 -> DrumHumanizer.ending(lanes, spb, DrumHumanizer.endingOf(feel, seed, m.bar / 8), beats = 2, sung = sung, tomLine = tomLine)
+                }
+                // A roll spread over a step the fill (or the crash) now plays stops there: not heard on top of it.
+                val written = marked.map { l ->
+                    l.copy(hits = l.hits.mapValues { (at, h) -> (at + 1 until at + h.span).firstOrNull { it in l.hits }?.let { h.within(at, it) } ?: h })
                 }
                 val key = DrumPattern(steps = spb, lanes = written)
                 val drums = if (m.kind == Kind.Crash) key else DrumPattern(steps = spb, lanes = timed(written, spb - 8, feel, dice))

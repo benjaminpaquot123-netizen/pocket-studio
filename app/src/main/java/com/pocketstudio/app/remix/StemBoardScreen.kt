@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ContentCut
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
@@ -102,6 +103,7 @@ import com.pocketstudio.ui.ScrollHintState
 import com.pocketstudio.ui.pillColors
 import com.pocketstudio.ui.rememberScrollHint
 import com.pocketstudio.ui.scrollHintItem
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.abs
@@ -901,7 +903,8 @@ private fun BoardActionsBar(
 /**
  * T12-51, T12-57: what is being prepared, then what was done (or why not), until « OK ». Over the page that scrolls,
  * never in it: it was the last line under a dozen actions, out of sight on every phone (V1-077: where, [AnswerPlace]). « Voir » goes where the
- * piece went: the song's timeline ([onSee]) the Live ([onLive]) or the kit's pads ([onDrums]). A text over [room] scrolls; its buttons never leave.
+ * piece went: the song's timeline ([onSee]) the Live ([onLive]) or the kit's pads ([onDrums]). A text over [room] scrolls, and
+ * « ↓ » beside its buttons says it goes on and takes one there (S-planche-2); its buttons never leave.
  */
 @Composable
 private fun BoardAnswer(
@@ -917,8 +920,20 @@ private fun BoardAnswer(
     NeonCard(accent = Neon.Cyan, modifier = modifier.testTag("board_answer").pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } }) {
         busy?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("board_busy")) }
         message?.let { said ->
+            val scroll = remember(said) { androidx.compose.foundation.ScrollState(0) }
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            val overflows by remember(scroll) { derivedStateOf { scroll.maxValue in 1 until Int.MAX_VALUE } }
+            // Its place stays once the end is read: the words do not wrap anew under the eye.
+            val more: @Composable () -> Unit = {
+                if (overflows) Box(Modifier.width(40.dp)) {
+                    if (scroll.canScrollForward) IconButton(
+                        onClick = { scope.launch { scroll.animateScrollTo(scroll.value + (scroll.viewportSize * 3 / 4).coerceAtLeast(1)) } },
+                        modifier = Modifier.testTag("board_message_more"),
+                    ) { Icon(Icons.Filled.KeyboardArrowDown, contentDescription = tr("La suite"), tint = Neon.Cyan) }
+                }
+            }
             val text: @Composable (Modifier) -> Unit = { m ->
-                Box(m.heightIn(max = room).verticalScroll(remember(said) { androidx.compose.foundation.ScrollState(0) })) {
+                Box(m.heightIn(max = room).verticalScroll(scroll)) {
                     Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("board_message"))
                 }
             }
@@ -929,6 +944,7 @@ private fun BoardAnswer(
             if (see == null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     text(Modifier.weight(1f))
+                    more()
                     ok()
                 }
             } else {
@@ -936,6 +952,7 @@ private fun BoardAnswer(
                 // The weight measures the buttons first: at 200 % on a short board the text gives way, not « Voir » and « OK ».
                 text(Modifier.fillMaxWidth().weight(1f, fill = false))
                 Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    more()
                     TextButton(onClick = { actions.dismissMessage(); see() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
                     ok()
                 }

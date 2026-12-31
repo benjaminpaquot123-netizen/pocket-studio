@@ -1,1 +1,6 @@
-{}
+{
+  "Le morceau est vide : c'est la partie « %s » qui joue.": "الأغنية فارغة: ما يعزف الآن هو الجزء « %s ».",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : « Mon morceau ».": "« %s » جاهز وفارغ. لإضافته إلى الأغنية: « أغنيتي ».",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : Structure › Parties.": "« %s » جاهز وفارغ. لإضافته إلى الأغنية: البنية › الأجزاء.",
+  "Toujours avec les anciens accords : %s.": "ما زالت على الكوردات القديمة: %s."
+}

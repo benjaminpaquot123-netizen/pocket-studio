@@ -7,19 +7,32 @@ import androidx.lifecycle.viewModelScope
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.sceneSteps
+import com.pocketstudio.model.sceneTitle
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 // Whole song or the loop, and one pass alone. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
+/** What « ▶ le morceau » itself started without a song, until it stops: a second touch stops it (main thread only). */
+private val startedWithoutSong = java.util.WeakHashMap<RhythmViewModel, kotlinx.coroutines.Job>()
+
 /**
  * « ▶ le morceau »: the song, from where ▶ starts it (« Jouer depuis… »; « ⟳ Partie » off). Playing it, a touch
- * stops; a part looping, the song starts again from there. No song yet: the part open, as ▶ always did.
+ * stops; a part looping, the song starts again from there. No song yet: the part open, as ▶ always did, and said;
+ * another ▶ playing it goes on (V2-105).
  */
 internal fun RhythmViewModel.toggleWholeSongBody() {
     if (_transport.value.playing) {
         // During a take (notes or microphone) it stops, as « ▶ cette partie » does: both show ■ (C18-rythme-398).
         val takeOn = _recording.value || _audioRecording.value != null
+        // V2-105: a part plays and there is no song to go to: the part goes on, how to make a song is said.
+        if (!takeOn && project.value.song.isEmpty() && startedWithoutSong[this]?.isActive != true) {
+            _notice.value = if (simpleMode()) tr("Le morceau est vide : ajoute des parties dans « Mon morceau ».")
+            else tr("Le morceau est vide : ajoute des parties dans Structure.")
+            return
+        }
         if (takeOn || !_loopPart.value || project.value.song.isEmpty()) {
             togglePlay()
             return
@@ -47,6 +60,12 @@ internal var partPlaysOnce by mutableStateOf(false)
  */
 internal fun RhythmViewModel.endPartAloneAfterOnePass() {
     val p = project.value
+    if (p.song.isEmpty() && _transport.value.playing) {
+        startedWithoutSong.remove(this)?.cancel()
+        startedWithoutSong[this] = viewModelScope.launch { _transport.first { !it.playing } }
+        // V2-086: it is not the song that is heard.
+        _notice.value = tr("Le morceau est vide : c'est la partie « %s » qui joue.", p.sceneTitle(p.scene))
+    }
     if (p.song.isEmpty() && !p.songLoops && _transport.value.playing && NativeEngine.isAvailable) endAloneAfterOnePass(p.sceneSteps(p.scene))
 }
 

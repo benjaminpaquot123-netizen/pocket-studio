@@ -2,6 +2,7 @@
 
 package com.pocketstudio.app.session
 
+import com.pocketstudio.app.rhythm.partIntentRefused
 import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.ScaledDropdownMenu
 
@@ -20,6 +21,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.foundation.gestures.drag
@@ -121,6 +123,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -263,6 +266,15 @@ internal fun editAllOf(ui: TimelineUi, i: Int, actions: TimelineActions, key: St
     actions.openEditor(i, track)
 }
 
+/** V2-147: a block of the grid was slid: where a part is moved is said over the grid. */
+internal val LocalTimelineSlid = androidx.compose.runtime.staticCompositionLocalOf<() -> Unit> { {} }
+
+/** V2-147: sliding a block of a long song scrolls it, as it should: where to move a part is said the first time only. */
+internal var timelineScrollSaid = false
+
+/** How long the line about the timeline's two gestures stays. */
+private const val GESTURE_SAID_MS = 8_000L
+
 /** F38-B, TL-DUP: part (index) is being duplicated on the timeline: its copy is said over the grid. */
 internal val LocalTimelineCopied = androidx.compose.runtime.staticCompositionLocalOf<(Int) -> Unit> { {} }
 
@@ -289,6 +301,8 @@ private val BAND_H = 30.dp
 private val BARS_H = 24.dp
 private val RULER_H = BAND_H + BARS_H
 internal val ROW_MIN = 56.dp
+/** The floating zoom, lying along the grid's bottom, with its margins. */
+private val ZOOM_ROOM = 74.dp
 internal val ROW_MAX = 132.dp
 internal val ROW_TALL_MIN = 96.dp
 internal val ROW_TALL_MAX = 200.dp
@@ -324,6 +338,12 @@ internal fun timelineLines(rows: List<TimelineRow>, lanes: List<TimelineLane>, s
     }
     if (showLanes) lanes.filter { l -> l.key == null || rows.none { it.key == l.key } }.forEach { out += TimelineLine(null, it) }
     return out
+}
+
+/** How many curves are open above the third track's end (under the first two, V2-153). */
+private fun curvesInFirstTracks(lines: List<TimelineLine>): Int {
+    val third = lines.indices.filter { lines[it].row != null }.getOrNull(2) ?: lines.size
+    return lines.take(third).count { it.lane != null }
 }
 
 /**
@@ -644,7 +664,10 @@ fun TimelineScreen(
     LaunchedEffect(p.song.size) { if (copySaid?.first != p.song.size) copySaid = null }
     // A copy the app refused never grows the song: drop its message so a later add cannot show it.
     LaunchedEffect(copySaid) { if (copySaid != null && copySaid?.first != songNow.song.size) { kotlinx.coroutines.delay(1500); if (copySaid?.first != songNow.song.size) copySaid = null } }
-    androidx.compose.runtime.CompositionLocalProvider(LocalTimelineCopied provides copied) {
+    // V2-031, V2-147: how the bars to loop are chosen and how a part is moved, said over the grid for a while.
+    var gestureSaid by remember { mutableStateOf(0) }
+    LaunchedEffect(gestureSaid) { if (gestureSaid > 0) { kotlinx.coroutines.delay(GESTURE_SAID_MS); gestureSaid = 0 } }
+    androidx.compose.runtime.CompositionLocalProvider(LocalTimelineCopied provides copied, LocalTimelineSlid provides { gestureSaid++ }) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Neon.Background).testTag("timeline_screen")) {
         val density = LocalDensity.current
         val landscape = maxWidth > maxHeight && maxWidth >= 600.dp
@@ -705,14 +728,26 @@ fun TimelineScreen(
             val x = s * view.barPx / view.stepsPerBar - view.scrollX
             if (s >= 0 && x in 0f..view.viewport) x else view.viewport / 2f
         }
+        // V2-153: upright, the zoom lies along the grid's bottom; a grid cut short (the Guide open) has no line to
+        // spare for it, so it goes on the tool line.
+        val floatingRoom = com.pocketstudio.app.remix.LocalFloatingRoom.current
+        var underH by remember { mutableStateOf(0.dp) }
+        val chrome = if (embedded) 52.dp else 108.dp + (if (immersive) 0.dp else underH)
+        val firstTracksMin = remember(ui.rows, ui.lanes, showLanes, tallRows) {
+            (if (tallRows) ROW_TALL_MIN else ROW_MIN) * 3 + LANE_H * curvesInFirstTracks(timelineLines(ui.rows, ui.lanes, showLanes))
+        }
+        val zoomOnLine = !landscape && maxHeight < chrome + RULER_H + firstTracksMin + ZOOM_ROOM + floatingRoom
+        val zoomFloats = !landscape && !zoomOnLine
+        val setLoop: (IntRange?) -> Unit = { gestureSaid = if (it != null) gestureSaid + 1 else 0; actions.setLoop(it) }
+        val zoom: @Composable () -> Unit = { ZoomIcons(view, scroller, p.songBars, minPx, maxPx, zoomAnchor) }
         val tools: @Composable (Modifier, Boolean) -> Unit = { m, withHelp ->
             TimelineTools(
                 ui, view, follow.value, setFollow = { follow.value = it }, showLanes, setLanes = { showLanes = it },
-                tallRows, setTall = { tallRows = it }, openHelp = if (withHelp) ({ help = true }) else null, setLoop = actions.setLoop, modifier = m,
+                tallRows, setTall = { tallRows = it }, openHelp = if (withHelp) ({ help = true }) else null, setLoop = setLoop, modifier = m,
+                zoom = if (zoomOnLine) zoom else null,
             )
         }
         Column(Modifier.fillMaxSize()) {
-            val zoom: @Composable () -> Unit = { ZoomIcons(view, scroller, p.songBars, minPx, maxPx, zoomAnchor) }
             if (embedded) {
                 // One line: the switch, the tools (Suivre, Boucle, courbes, hauteur), the zoom when wide, ⛶.
                 Row(
@@ -739,13 +774,21 @@ fun TimelineScreen(
                 tools(Modifier.fillMaxWidth().background(lerp(Neon.Surface, Color.Black, 0.18f)), true)
             }
             // Full screen is for the clips: the strip gives way there.
-            if (under != null && !immersive && !embedded) under()
+            if (under != null && !immersive && !embedded) {
+                val density = LocalDensity.current
+                Column(Modifier.onSizeChanged { underH = with(density) { it.height.toDp() } }) { under() }
+            }
             copySaid?.takeIf { it.first == p.song.size }?.let { (_, text) ->
                 Text(
                     text, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).testTag("tl_copy_said"),
                 )
             }
+            if (gestureSaid > 0 && p.song.isNotEmpty()) Text(
+                tr("Appui long puis glisser : sur un drapeau, déplacer la partie ; sur les mesures, boucler."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).testTag("tl_gesture_said"),
+            )
             if (p.song.isEmpty()) {
                 Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
@@ -758,17 +801,18 @@ fun TimelineScreen(
                 return@Column
             }
             Box(Modifier.fillMaxWidth().weight(1f)) {
-                TimelineBody(ui, actions, view, scroller, showLanes, tallRows, headerW, minPx, maxPx, roomy, Modifier.fillMaxSize())
-                if (!landscape) {
+                TimelineBody(ui, actions, view, scroller, showLanes, tallRows, headerW, minPx, maxPx, roomy, if (zoomFloats) ZOOM_ROOM + floatingRoom else 0.dp, Modifier.fillMaxSize())
+                if (zoomFloats) {
                     // Narrow: the zoom floats over the grid's corner, always in reach (on its right in
-                    // Arabic too: the grid stays left to right, its track names on the left).
-                    Column(
+                    // Arabic too: the grid stays left to right, its track names on the left), lying down over
+                    // one line (upright it hid three tracks, V2-153).
+                    Row(
                         // X3: above « Mes bouts » when the song shows it in this corner.
                         Modifier.align(androidx.compose.ui.AbsoluteAlignment.BottomRight)
-                            .padding(start = 12.dp, top = 12.dp, end = 12.dp, bottom = 12.dp + com.pocketstudio.app.remix.LocalFloatingRoom.current)
+                            .padding(start = 12.dp, top = 12.dp, end = 12.dp, bottom = 12.dp + floatingRoom)
                             .clip(RoundedCornerShape(24.dp))
-                            .background(Neon.Surface.copy(alpha = 0.92f)).padding(vertical = 2.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
+                            .background(Neon.Surface.copy(alpha = 0.92f)).padding(horizontal = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) { zoom() }
                 }
             }
@@ -855,7 +899,7 @@ private fun TimelineClock(ui: TimelineUi, modifier: Modifier) {
 private fun TimelineTools(
     ui: TimelineUi, view: TimelineView, follow: Boolean, setFollow: (Boolean) -> Unit,
     showLanes: Boolean, setLanes: (Boolean) -> Unit, tall: Boolean, setTall: (Boolean) -> Unit, openHelp: (() -> Unit)?,
-    setLoop: (IntRange?) -> Unit, modifier: Modifier,
+    setLoop: (IntRange?) -> Unit, modifier: Modifier, zoom: (@Composable () -> Unit)? = null,
 ) {
     val p = ui.project
     val loop = ui.loop
@@ -876,8 +920,9 @@ private fun TimelineTools(
             val longestLoop = tr("Boucle %1\$d–%2\$d", p.song.size.coerceAtLeast(1), p.song.size.coerceAtLeast(1))
             listOf(followLabel, longestLoop).sumOf { measurer.measure(it, style, maxLines = 1).size.width.toDp().value.toDouble() + 44.0 }
         }
-        val icons = 48.0 * (1 + (if (ui.lanes.isNotEmpty()) 1 else 0) + (if (openHelp != null) 1 else 0))
-        val gaps = 4.0 * (1 + (if (ui.lanes.isNotEmpty()) 1 else 0) + (if (openHelp != null) 1 else 0) + 1)
+        val count = 1 + (if (ui.lanes.isNotEmpty()) 1 else 0) + (if (openHelp != null) 1 else 0) + (if (zoom != null) 3 else 0)
+        val icons = 48.0 * count
+        val gaps = 4.0 * (count + 1)
         val compact = words + icons + gaps + 8.0 > maxWidth.value
         Row(
             Modifier.fillMaxWidth().height(52.dp).fadingHorizontalScroll().padding(horizontal = 4.dp),
@@ -895,6 +940,7 @@ private fun TimelineTools(
                     setLoop(songLoopOf(part, part, p.song.size))
                 }
             }
+            zoom?.invoke()
             if (ui.lanes.isNotEmpty()) {
                 ToolIcon(
                     Icons.AutoMirrored.Filled.ShowChart, if (showLanes) tr("Cacher les courbes") else tr("Montrer les courbes"), "timeline_lanes", on = showLanes,
@@ -1028,7 +1074,7 @@ private fun timelinePalette(): TimelinePalette {
 @Composable
 private fun TimelineBody(
     ui: TimelineUi, actions: TimelineActions, view: TimelineView, scroller: TimelineScroller, showLanes: Boolean, tall: Boolean,
-    headerW: Dp, minPx: Float, maxPx: Float, roomy: Boolean, modifier: Modifier,
+    headerW: Dp, minPx: Float, maxPx: Float, roomy: Boolean, zoomRoom: Dp, modifier: Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val p = ui.project
     val spans = remember(p) { p.partSpans }
@@ -1045,7 +1091,12 @@ private fun TimelineBody(
     val colors = timelinePalette()
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
-        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp, lines.count { it.row != null }, lines.count { it.lane != null }, tall, roomy)
+        val tracks = lines.count { it.row != null }
+        val available = maxHeight - RULER_H - 2.dp
+        // V2-153: the first three tracks stop above the floating zoom, they do not stretch under it.
+        val clear = (available - zoomRoom - LANE_H * curvesInFirstTracks(lines)) / tracks.coerceIn(1, 3)
+        val rowH = timelineRowHeight(available, tracks, lines.count { it.lane != null }, tall, roomy)
+            .let { if (zoomRoom > 0.dp) it.coerceAtMost(maxOf(clear, if (tall) ROW_TALL_MIN else ROW_MIN)) else it }
         val lineHeights = remember(lines, rowH, density) { FloatArray(lines.size) { with(density) { lines[it].height(rowH).toPx() } } }
         val lineTops = remember(lineHeights) { FloatArray(lineHeights.size).also { t -> for (i in 1 until t.size) t[i] = t[i - 1] + lineHeights[i - 1] } }
         val totalHeight = lines.fold(0.dp) { a, l -> a + l.height(rowH) }
@@ -1079,7 +1130,7 @@ private fun TimelineBody(
                 RulerCorner(headerW, colors)
                 TimelineRuler(ui, actions, view, spans, colors, Modifier.weight(1f).fillMaxHeight().clipToBounds().then(scrolls), pinch)
             }
-            Row(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())) {
+            Row(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(bottom = zoomRoom)) {
                 Column(Modifier.width(headerW).zIndex(1f).background(colors.header)) {
                     lines.forEach { line ->
                         when {
@@ -1468,7 +1519,7 @@ private fun TimelineRuler(
             LaunchedEffect(Unit) { sheetFor = null }
         } else {
             PartSheet(
-                sheet, onIntent = { val next = it.sheetIndexAfter(p, i); actions.partIntent(i, it); sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
+                sheet, onIntent = { val after = it.sheetIndexAfter(p, i); actions.partIntent(i, it); val next = if (partIntentRefused == null) after else i; sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
                 more = timelinePartMore(
                     p, i, actions, rename = { renaming = p.song.getOrNull(i)?.scene }, copied = LocalTimelineCopied.current,
                     insertAfter = { sheetFor = null; insertingAfter = i }, moved = { sheetFor = it },
@@ -1641,6 +1692,7 @@ private fun TimelineGrid(
     val latestHeights by rememberUpdatedState(lineHeights)
     var menu by remember { mutableStateOf<ClipMenu?>(null) }
     val haptic = LocalHapticFeedback.current
+    val slid by rememberUpdatedState(LocalTimelineSlid.current)
     fun hit(at: Offset): TimelineHit? {
         val pr = latestUi.project
         return timelineHit(at.x, at.y, view.scrollX, view.barPx / view.stepsPerBar, view.stepsPerBar, pr.partSpans, latestLines, latestTops, latestHeights)
@@ -1650,6 +1702,36 @@ private fun TimelineGrid(
             Modifier.matchParentSize()
                 // Its own layer: the playhead moving over it never redraws the clips.
                 .graphicsLayer {}
+                // V2-147: a block held then slid, or slid with nothing to scroll, does not move: said where it does.
+                // Only watched: the touches, the scroll and the pinch keep the finger.
+                .pointerInput(Unit) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        if (hit(down.position)?.key == null) return@awaitEachGesture
+                        var last = down
+                        var heldAt: Offset? = null
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            if (event.changes.size > 1) return@awaitEachGesture
+                            last = event.changes.first()
+                            // Still under the finger past the long press: what comes next slides a block held.
+                            if (heldAt == null && last.uptimeMillis - down.uptimeMillis >= viewConfiguration.longPressTimeoutMillis &&
+                                (last.previousPosition - down.position).getDistance() < viewConfiguration.touchSlop
+                            ) heldAt = down.position
+                            if (!last.pressed) break
+                        }
+                        val by = last.position - down.position
+                        if (heldAt != null) {
+                            if (by.getDistance() > 24.dp.toPx()) {
+                                menu = null
+                                slid()
+                            }
+                        } else if (abs(by.x) > viewConfiguration.touchSlop * 2 && abs(by.x) > abs(by.y)) {
+                            if (view.maxScroll() <= 0f || !timelineScrollSaid) slid()
+                            timelineScrollSaid = true
+                        }
+                    }
+                }
                 .pointerInput(Unit) {
                     // A stem's line: the song in that part (its four stems go together).
                     fun track(h: TimelineHit?): String? = h?.key?.let { if (Remix.stemOfKey(it) != null) SongPart.REMIX else it }

@@ -127,7 +127,8 @@ class T1808AddPartTest {
         val vm = screens.t1808Model(t1808Project(emptyList()).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Boucle", clip = clip))).sanitized())
         vm.newSongPart(copy = true)
         val q = vm.project.value
-        assertEquals("the part shown, then its copy", listOf(3, 3), q.song.indices.map { q.partBars(it) })
+        // T18-09, V2-014: « Le morceau est vide, je copie B : le morceau joue A, B et C. » (every part written comes, was the one shown alone)
+        assertEquals("every part written, then the copy", listOf(3, 1, 1, 3), q.song.indices.map { q.partBars(it) })
     }
 
     /** V2-033: notes being recorded hold back neither the copy of a simple part nor that of a folded one. */
@@ -171,7 +172,8 @@ class T1808AddPartTest {
         val vm = screens.t1808Model(t1808Project(emptyList()).copy(tempoBpm = 120.0, audioTracks = listOf(AudioTrack(0, "Boucle", clip = clip))).sanitized())
         vm.newSongPart(copy = true)
         val q = vm.project.value
-        assertEquals(listOf(20, 20), q.song.indices.map { q.partBars(it) })
+        // T18-09, V2-014: « Le morceau est vide, je copie B : le morceau joue A, B et C. » (every part written comes, was the one shown alone)
+        assertEquals(listOf(20, 1, 1, 20), q.song.indices.map { q.partBars(it) })
     }
 
     /** V2-055, a first part longer than sixteen passes, its voice silent: one part as long, not two. */

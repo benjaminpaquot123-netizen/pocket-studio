@@ -95,3 +95,9 @@ filtre: rep restes-ecrans *RemixNoticeOverBarsTest
 filtre: rep restes-ecrans *Tour11RemixNoticeTest
 filtre: rep restes-ecrans *T1811BarsTest
 filtre: rep restes-ecrans *T1811CutTest
+zone: rep tuto-7 a6d8797ce85bb89527d3e38c36d50f322ecee9dd
+filtre: rep tuto-7 *L31PlusTilesSeenTest
+filtre: rep tuto-7 *RepTuto6*
+filtre: rep tuto-7 *RepTuto7*
+filtre: rep tuto-7 *SimuConsignesTest
+filtre: rep tuto-7 *SimuCma47EtatsTest

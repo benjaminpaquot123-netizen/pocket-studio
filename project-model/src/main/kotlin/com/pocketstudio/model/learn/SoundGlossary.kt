@@ -90,6 +90,9 @@ object SoundGlossary {
             listOf("Accord")) { one(majorMinor()) },
         SoundWord("scale", tr("Gamme"), tr("Les notes qui vont bien ensemble dans un morceau, rangées de la plus grave à la plus aiguë. Écoute : une gamme jouée note après note, en montant."),
             listOf("Gamme", "Gamme et accords")) { one(scaleRun()) },
+        // V2-168 (lot P-06): « Tonalité » alone, in the catalogues, is a sound's tone: the word here is the song's.
+        SoundWord("key", tr("Tonalité du morceau"), tr("Les notes autour desquelles tourne le morceau : une note « maison » et sa gamme, par exemple Do majeur. Écoute : la même mélodie dans une tonalité, puis dans une autre, plus haute."),
+            listOf("Tonalité")) { twoKeys() },
         SoundWord("tonic", tr("Note tonique"), tr("La note « maison » de la gamme : une mélodie qui finit dessus sonne terminée. Écoute : la première phrase reste en l'air, la deuxième rentre à la maison."),
             listOf("Note d'origine")) { tonic() },
         SoundWord("tempo", tr("Tempo (BPM)"), tr("La vitesse du morceau, en battements par minute. Le même rythme à 90, puis à 140."),
@@ -154,7 +157,7 @@ object SoundGlossary {
     val GROUPS: List<Pair<String, List<String>>> get() = listOf(
         tr("La batterie") to listOf("kick", "snare", "hat", "clap", "808"),
         tr("Les instruments") to listOf("bass", "acid", "accent", "slide", "pad", "lead", "arp"),
-        tr("Les notes et le temps") to listOf("chord", "scale", "tonic", "tempo", "swing", "quantize", "bar"),
+        tr("Les notes et le temps") to listOf("chord", "scale", "key", "tonic", "tempo", "swing", "quantize", "bar"),
         tr("Les parties d'un morceau") to listOf("part", "intro", "verse", "chorus", "buildup", "drop", "break", "fill"),
         tr("Les effets et le mix") to listOf("sidechain", "reverb", "echo", "filter", "compressor", "ott", "saturation", "automation", "mix", "pan", "master", "loudness"),
     )
@@ -315,6 +318,17 @@ object SoundGlossary {
             return Project(tempoBpm = 110.0, harmony = Harmony(0, Scale.Major)).asStart().firstTrack("Piano électrique", NoteClip(steps = 32, notes = notes).sanitized())
         }
         return SoundExample(listOf(phrase(62), phrase(60)), labels = listOf(tr("En l'air"), tr("À la maison")))
+    }
+
+    /** One tune in C major, then the same five half-tones higher, in F major. */
+    private fun twoKeys(): SoundExample {
+        val t = NoteClip.TICKS_PER_STEP
+        fun tune(root: Int): Project {
+            val line = listOf(60, 64, 67, 64, 65, 62, 60)
+            val notes = line.mapIndexed { i, p -> Note(i * 4 * t, if (i == line.lastIndex) 8 * t else 3 * t, p + root, 0.8f) }
+            return Project(tempoBpm = 110.0, harmony = Harmony(root, Scale.Major)).asStart().firstTrack("Piano électrique", NoteClip(steps = 32, notes = notes).sanitized())
+        }
+        return before(tune(0), tune(5), tr("Première tonalité"), tr("Deuxième tonalité"))
     }
 
     private fun bars(): Project = Project(tempoBpm = 120.0, drums = drums(0 to "X...X...X...X...", 5 to "..x...x...x...x.", 12 to "X...............")).asStart()

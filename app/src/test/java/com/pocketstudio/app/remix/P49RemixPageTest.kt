@@ -112,6 +112,17 @@ class P49RemixPageTest {
         assertTrue("and no mobile plan either", !says("forfait mobile"))
     }
 
+    /** A Wi-Fi that counts its data (another phone's hotspot): neither free, nor « pas en Wi-Fi ». */
+    @Suppress("DEPRECATION")
+    @Test
+    fun aMeteredWifiIsSaidToBeOne() {
+        // Robolectric reads « metered » off the old network type alone.
+        network(ConnectivityManager.TYPE_MOBILE, NetworkCapabilities.TRANSPORT_WIFI, metered = true)
+        ask()
+        assertTrue("a Wi-Fi, and counted", says("Ton Wi-Fi est compté"))
+        assertTrue("not « pas en Wi-Fi »", !says("Tu n'es pas en Wi-Fi") && !says("Tu es en Wi-Fi"))
+    }
+
     // --- S-33-5 ----------------------------------------------------------------------------------
 
     private val plan = SongPlan(

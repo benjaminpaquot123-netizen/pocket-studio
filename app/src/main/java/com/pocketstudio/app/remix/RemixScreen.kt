@@ -511,7 +511,7 @@ fun RemixScreen(
     }
     modelAsk?.let { asked ->
         ModelAskDialog(
-            pick = asked == MODEL_ASK_PICK, mobileData = onMobileData(context), online = isOnline(context),
+            pick = asked == MODEL_ASK_PICK,
             confirm = { modelAsk = null; if (asked == MODEL_ASK_PICK) actions.pickSong() else downloadThenPick() },
             dismiss = { modelAsk = null },
         )
@@ -870,9 +870,28 @@ private fun onMobileData(context: android.content.Context): Boolean {
 private fun isOnline(context: android.content.Context): Boolean =
     context.getSystemService(android.net.ConnectivityManager::class.java)?.activeNetwork != null
 
+/** The network in use is a Wi-Fi one: not everything unmetered is (a cable), and a Wi-Fi can be metered (S-33-3). */
+private fun isOnWifi(context: android.content.Context): Boolean {
+    val cm = context.getSystemService(android.net.ConnectivityManager::class.java) ?: return false
+    return cm.getNetworkCapabilities(cm.activeNetwork ?: return false)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+}
+
+/** What the model's window says of the connection (S-33-3). */
+private data class Connection(val online: Boolean, val metered: Boolean, val wifi: Boolean)
+
+private fun connection(context: android.content.Context) = Connection(isOnline(context), onMobileData(context), isOnWifi(context))
+
 /** « D'abord le modèle de séparation »: its size, Wi-Fi or mobile data, then the download (and the song's choice). */
 @Composable
-private fun ModelAskDialog(pick: Boolean, mobileData: Boolean, online: Boolean, confirm: () -> Unit, dismiss: () -> Unit) {
+private fun ModelAskDialog(pick: Boolean, confirm: () -> Unit, dismiss: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    // S-33-3: the Wi-Fi may come or go while the window is open: looked at again.
+    val net by androidx.compose.runtime.produceState(connection(context)) {
+        while (true) {
+            kotlinx.coroutines.delay(500)
+            value = connection(context)
+        }
+    }
     val size = SeparationModel.SPEC.sizeLabel
     ScaledAlertDialog(
         onDismissRequest = dismiss,
@@ -882,8 +901,9 @@ private fun ModelAskDialog(pick: Boolean, mobileData: Boolean, online: Boolean, 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("Pour séparer une chanson, l'appli télécharge d'abord son modèle : %s, une seule fois.", size))
                 Text(tr("Ensuite, l'appli sépare ta chanson en batterie, basse, voix et le reste : de quoi faire ton remix."))
-                if (mobileData) Text(tr("Tu n'es pas en Wi-Fi : ces %s seront pris sur ton forfait mobile.", size), color = Neon.Amber)
-                else if (online) Text(tr("Tu es en Wi-Fi."), color = Neon.TextSecondary)
+                if (net.metered && net.wifi) Text(tr("Ton Wi-Fi est compté : ces %s seront pris sur un forfait.", size), color = Neon.Amber)
+                else if (net.metered) Text(tr("Tu n'es pas en Wi-Fi : ces %s seront pris sur ton forfait mobile.", size), color = Neon.Amber)
+                else if (net.online) Text(if (net.wifi) tr("Tu es en Wi-Fi.") else tr("Ta connexion est illimitée."), color = Neon.TextSecondary)
                 else Text(tr("Tu n'as pas de réseau : connecte-toi avant de télécharger."), color = Neon.Amber)
             }
         },

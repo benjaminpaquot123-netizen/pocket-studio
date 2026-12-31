@@ -402,24 +402,35 @@ internal fun RhythmViewModel.restoreSongVersionBody(index: Int) {
     _done.value = tr("Fait : version remise. L'autre est gardée dans les versions.")
 }
 
-/** Version [index] forgotten (one undo step). */
+/** Version [index] forgotten (one undo step); [com.pocketstudio.app.record.UNDO_DROP]: the last one forgotten comes back. */
 internal fun RhythmViewModel.dropSongVersionBody(index: Int) {
     if (index == com.pocketstudio.app.record.UNDO_DROP) {
-        // V2-066: « Annuler » in the sheet: only while the version dropped is still the last change.
         val step = versionDropStep
-        val gone = versionDropped
+        // S-t1804-4: forgotten before the app was closed, it is on the phone.
+        val gone = versionDropped ?: com.pocketstudio.app.record.DroppedVersion.read(store.folder(projectId))
         versionDropStep = null
         versionDropped = null
         val top = step != null && step === session.undoTop
-        // A take being sung or written holds ↶ back: the version comes back by a step of its own.
-        if (top && gone != null && (_recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking)) {
-            session.edit { p -> p.copy(songVersions = p.songVersions.toMutableList().apply { add(gone.first.coerceAtMost(size), gone.second) }) }
-        } else if (top) undo() else _notice.value = tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.")
+        val taking = _recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking
+        val now = project.value.songVersions
+        val full = now.size >= com.pocketstudio.model.SongVersion.MAX
+        val oldest = gone != null && full && (gone.first >= now.lastIndex || now.none { it.at < gone.second.at })
+        when {
+            top && !(taking && gone != null) -> undo()
+            // V2-066, S-t1804-4: a take holds ↶ back, or other changes followed: it comes back by a step of its own. On a full
+            // list the oldest makes room for it, unless it is the oldest itself; ↶ may have brought it back already.
+            gone != null && !oldest && gone.second !in now ->
+                session.edit { p -> p.copy(songVersions = p.songVersions.toMutableList().apply { add(gone.first.coerceAtMost(size), gone.second) }.take(com.pocketstudio.model.SongVersion.MAX)) }
+            else -> _notice.value = tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.")
+        }
+        com.pocketstudio.app.record.DroppedVersion.forget(store.folder(projectId))
         return
     }
     if (index !in project.value.songVersions.indices) return
     val since = versionsDroppedSinceTake()
-    versionDropped = index to project.value.songVersions[index]
+    val gone = index to project.value.songVersions[index]
+    versionDropped = gone
+    com.pocketstudio.app.record.DroppedVersion.keep(store.folder(projectId), gone) { versionDropped === gone }
     session.edit { it.dropVersion(index) }
     versionDropStep = session.undoTop
     if (since != null) {

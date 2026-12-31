@@ -82,4 +82,18 @@ class P14BoardTest {
         assertEquals("Annulé, bouts retirés : 1. Bouts encore en place : 2.", router.state.value.message)
     }
 
+    /** S-42-4: the pads are full: the phrases left are the shortest ones, not « les dernières ». */
+    @Test
+    fun aVoiceOnFullPadsSpeaksOfThePhrasesReallyLeft() {
+        val phrases = object : StemEdits {
+            override fun cut(stem: Pcm, sel: StemSelection): Pcm = WorkshopTestKit.Edits().cut(stem, sel)
+            // The first is the shortest: the two others take the two free pads.
+            override fun phrases(stem: Pcm, beatFrames: Long?, max: Int) = listOf(0L until 1_000L, 2_000L until 9_000L, 10_000L until 14_000L)
+        }
+        val p = WorkshopTestKit.project()
+        val taken = (0 until 16).filter { it !in listOf(11, 13) }.fold(p.drums) { d, i -> d.withSample(i, PadSample("s$i.wav", "Son $i")) }
+        val r = StemBoardRouter(scope, WorkshopTestKit.RouterHost(p.copy(drums = taken), store), phrases, WorkshopTestKit.Player())
+        r.chop("a", VOCALS_STEM, 3)
+        assertEquals("2 phrases sur les pads 12 et 14. À jouer dans Sons › Batterie. 1 phrase plus courte est restée de côté.", r.state.value.message)
+    }
 }

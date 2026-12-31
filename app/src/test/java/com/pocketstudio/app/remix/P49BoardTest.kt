@@ -84,6 +84,20 @@ class P49BoardTest {
 
     // --- S-42-6 ----------------------------------------------------------------------------------
 
+    @Test
+    fun slidingUpFromTheRulerMovesThePage() {
+        show(BoardTestKit.PRO_GUIDE_HEIGHT_DP)
+        choose(4, 40)
+        touch("board_ruler") {
+            down(center)
+            repeat(4) { moveBy(Offset(0f, -30.dp.toPx())) }
+            up()
+        }
+        val dp = page("board_ruler").config[SemanticsProperties.VerticalScrollAxisRange].value() / compose.density.density
+        assertTrue("the page moved $dp dp for a finger that moved 120 dp", dp >= 60f)
+        assertEquals(Triple(3, 4L, 40L), chosen())
+    }
+
     // --- S-42-7 ----------------------------------------------------------------------------------
 
     @Test

@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
@@ -9,6 +10,7 @@ import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.audioPlays
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.partView
+import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.songBars
 import com.pocketstudio.model.songCurvesAt
 import com.pocketstudio.model.takeWhole
@@ -66,7 +68,19 @@ internal fun stripSounds(p: Project, song: Boolean): List<Pair<Pair<String, Int>
     } + p.audioTracks.map { t ->
         named(t.name, "audio${t.id + 1}") to AudioTrack.mixerChannel(t.id) to
             // C18-rythme-210: heard there, as the engine plays it: a take belongs to its scene, or to the song.
-            (t.clip != null && if (inSong) p.song.any { p.audioPlays(t.id, it) } else p.audioPlays(t.id, null))
+            (t.clip?.let { heardAt(p, t.id, it, inSong) } == true)
+    }
+}
+
+/** Audio track [id]'s [clip] gives a sound: turned up, in a part that plays it, and begun before the end (S-72-3). */
+private fun heardAt(p: Project, id: Int, clip: AudioClip, inSong: Boolean): Boolean {
+    if (clip.gain <= 0f) return false
+    if (!inSong) return p.audioPlays(id, null) && clip.start < p.sceneSteps(p.scene)
+    if (clip.song) return p.song.any { p.audioPlays(id, it) } && clip.start < p.song.sumOf { p.partSteps(it) }
+    val key = SongPart.audio(id)
+    return p.song.any { part ->
+        val round = maxOf(p.sceneSteps(part.scene), p.sceneSteps(part.sceneFor(key)))
+        p.audioPlays(id, part) && clip.start < if (part.fromBars(key) > 0) round else minOf(round, p.partSteps(part))
     }
 }
 

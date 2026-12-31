@@ -1,10 +1,10 @@
 # Relecture P-14
-relu : 9604a23d86786fcd242586a5d7c22ecbf5253be9
+relu : fd4d0c9d3acb5dea51159ad88e8238e0fe832f7c
 
 ## Méthode
 Deux relecteurs neufs, en lecture seule, qui n'ont écrit ni le code ni les tests et n'ont lancé aucun test.
 1. Le premier a relu tout le code, les textes et les tests en plusieurs passes : `adb417107f`, puis `3fda44dc0c`, puis chaque correction qui en est sortie, jusqu'à `2a12382bc7`. Aucun code n'a changé depuis.
-2. Le second a relu le rapport, les décisions et les 25 dossiers de preuves sur `55a3b93363`. Depuis, seuls ses constats 2 et 3 ci-dessous ont été repris dans le rapport ; ces retouches n'ont pas été relues.
+2. Le second a relu le rapport, les décisions et les 25 dossiers de preuves sur `55a3b93363`. Depuis, seuls ses constats 2 et 3 ci-dessous ont été repris dans le rapport ; ces retouches n'ont pas été relues, ni le dossier du balayage du tuto (`sieges/petites/controle/tuto-sweep/`), ajouté ensuite à la demande du pré-vol.
 
 ## Constats sur le code
 1. **Moyen, corrigé** (`3452ec740e`), `RvmUseInstrument.kt` : le volume réglé se perdait en passant par un instrument de pack.

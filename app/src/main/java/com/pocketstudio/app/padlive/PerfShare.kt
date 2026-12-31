@@ -53,6 +53,7 @@ import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePadTake
+import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.PadSpanRecord
 import com.pocketstudio.model.PadTakeRecord
@@ -122,12 +123,12 @@ object PerfExport {
     fun padSound(r: PadTakeRecord, pad: Int, sounds: Map<Int, Pcm>, rate: Int = ResampleSource.RATE): Pcm? =
         PadBounce.render(r.spans.filter { it.pad == pad }.map { it.span() }, r.clipList(), sounds, r.start, r.end, r.bpm, rate)
 
-    /** A pad's file name: « a1-kick » (its page and place, then its sound). */
+    /** A pad's file name: « a1-kick » (its page and place, then its sound). [pad] past the last: a further sound of the same pad ([LivePadTake.settled]). */
     fun label(pad: Int, clip: LiveClip?): String {
         val name = clip?.let { DefaultNames.shownSample(it.name) }.orEmpty().lowercase()
             // \p{M}: Hindi's or Arabic's vowel signs are part of their letter (C18-live-86).
             .replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), "-").trim('-').takeWhole(20).trim('-')
-        val where = padName(pad).lowercase()
+        val where = padName(pad % LivePads.ALL).lowercase()
         return if (name.isEmpty()) "pad-$where" else "$where-$name"
     }
 }
@@ -244,6 +245,7 @@ class PerfShare(private val vm: RhythmViewModel) {
             val made = ArrayList<File>()
             // C18-live-81: the pads whose sound is gone, said by their names.
             val missing = ArrayList<Int>()
+            val named = HashMap<String, Int>()
             var ending: String? = null
             try {
                 var music = true
@@ -261,10 +263,12 @@ class PerfShare(private val vm: RhythmViewModel) {
                         missing += pad
                         continue
                     }
+                    // S-20-1: two sounds of one name on one pad: the second says « 2 ».
+                    val label = PerfExport.label(pad, clip).let { l -> (named.merge(l, 1, Int::plus) ?: 1).let { n -> if (n == 1) l else "$l-$n" } }
                     val file = withContext(Dispatchers.IO) {
                         val pcm = PerfExport.padSound(record, pad, mapOf(pad to src))?.let { PerfExport.placed(it, gain, pan) } ?: return@withContext null
                         if (!isActive) return@withContext null
-                        val out = WavExporter.newFile(app, "${DefaultNames.shown(p.name).take(24)}-${PerfExport.label(pad, clip)}")
+                        val out = WavExporter.newFile(app, "${DefaultNames.shown(p.name).take(24)}-$label")
                         FloatWav.write(out, pcm)
                         out
                     } ?: continue
@@ -276,7 +280,7 @@ class PerfShare(private val vm: RhythmViewModel) {
                     say(PerfStemsUi.Done(made.toList(), music), p, record)
                     ending = tr("Pistes prêtes (fichiers : %d)", made.size)
                 } else {
-                    val said = tr("Pads sans leur son : %s. Les autres pistes sont prêtes.", missing.joinToString(", ") { padName(it) })
+                    val said = tr("Pads sans leur son : %s. Les autres pistes sont prêtes.", missing.map { it % LivePads.ALL }.distinct().joinToString(", ") { padName(it) })
                     say(PerfStemsUi.Failed(said), p, record)
                     ending = said
                 }

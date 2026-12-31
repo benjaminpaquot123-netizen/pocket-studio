@@ -172,18 +172,27 @@ object LivePadTake {
     /**
      * [spans] with the sounds they played, by pad: a pad's present clip of [now] when it still holds the
      * sound played, else the clip it held then (C18-live-02: the pad emptied or refilled since). A pad
-     * that played several sounds: each one past the first takes a number after the last pad.
+     * that played several sounds: each one past the first takes a
+     * place of its own, on pages past the last: the pad's number is that place modulo [LivePads.ALL].
      */
     fun settled(spans: List<Span>, now: List<LiveClip?>): Pair<List<Span>, List<LiveClip?>> {
         val clips = ArrayList<LiveClip?>(List(maxOf(LivePads.ALL, now.size)) { now.getOrNull(it) })
-        fun asNow(s: Span) = s.clip == null || s.clip.file == now.getOrNull(s.pad)?.file
+        fun asNow(s: Span): Boolean {
+            val played = s.clip ?: return true
+            val held = now.getOrNull(s.pad) ?: return false
+            return played.file == held.file
+        }
         val taken = spans.filter(::asNow).mapTo(HashSet()) { it.pad }
-        val places = HashMap<Pair<Int, String>, Int>()
+        val places = HashMap<List<Any>, Int>()
         val out = spans.map { s ->
             val clip = s.clip
             if (clip == null || asNow(s)) return@map s.copy(clip = null)
-            val place = places.getOrPut(s.pad to clip.file) {
-                if (taken.add(s.pad)) s.pad.also { clips[it] = clip } else clips.size.also { clips += clip }
+            val place = places.getOrPut(listOf(s.pad, clip.file)) {
+                val at = generateSequence(s.pad) { it + LivePads.ALL }.first { it !in taken }
+                taken += at
+                while (clips.size <= at) clips += null
+                clips[at] = clip
+                at
             }
             s.copy(pad = place, clip = null)
         }

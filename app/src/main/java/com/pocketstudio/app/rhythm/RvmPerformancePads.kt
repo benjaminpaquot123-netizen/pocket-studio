@@ -45,14 +45,14 @@ internal fun RhythmViewModel.followPadsWriting() {
 }
 
 /**
- * The live pads the take played, as one sound on a new audio track « Pads live », or an empty one, a song clip
+ * The live pads the take played, as one sound on an audio track « Pads live » ([padsHome]), a song clip
  * where the take begins in the song ([songStart]), in every undo and redo step the take is in:
  * they come and go with it. No track left: returned to be said, the take keeps the rest.
  */
 internal fun RhythmViewModel.bouncePerformancePads(spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>, start: Int, end: Int, songStart: Int): String? {
     if (spans.isEmpty()) return null
     val p = project.value
-    if (p.audioTracks.size >= AudioTrack.MAX && p.emptyAudioTrack() == null) {
+    if (p.audioTracks.size >= AudioTrack.MAX && p.padsHome(heard = true) == null && p.emptyAudioTrack() == null) {
         return tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")
     }
     val bpm = p.tempoBpm
@@ -90,8 +90,9 @@ private suspend fun RhythmViewModel.padsSound(spans: List<com.pocketstudio.model
     val sounds = withContext(Dispatchers.IO) { padSoundsOf(spans.map { it.pad }, clips) { padSamples.read(it) } }
     val pcm = withContext(Dispatchers.Default) { com.pocketstudio.app.audio.PadBounce.render(spans, clips, sounds, start, end, bpm) } ?: return null
     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, DefaultNames.PADS_LIVE) }
-    // Pad Live B3: with how each pad played, for « Pistes séparées » (one file per pad).
+    // Pad Live B3: with how each pad played, for « Pistes séparées » (one file per pad), and the sound they make together.
     val record = com.pocketstudio.app.padlive.PerfExport.record(-1, spans, clips, start, end, bpm)
+        .let { it.copy(clips = it.clips + (com.pocketstudio.model.LivePadTake.WHOLE to LiveClip(sample.file, DefaultNames.PADS_LIVE))) }
     return PadsSound(AudioClip(sample.file, DefaultNames.PADS_LIVE, pcm.seconds, start = songStart, song = true, bpm = bpm), record, prepared)
 }
 
@@ -99,7 +100,8 @@ private suspend fun RhythmViewModel.padsSound(spans: List<com.pocketstudio.model
 private fun PadsWriting.added(q: Project, made: PadsSound): Project? = replacedIn(q.liveTake)?.let { replaced ->
     val latest = q.liveTake == takeId
     val clip = made.clip
-    q.withPadsTrack(clip.file, clip.seconds, clip.start, made.record, heard = !replaced, latest = latest)
+    q.padsHome(heard = !replaced)?.let { q.withPadsOn(it, clip, made.record, heard = !replaced, latest = latest) }
+        ?: q.withPadsTrack(clip.file, clip.seconds, clip.start, made.record, heard = !replaced, latest = latest)
         ?: q.emptyAudioTrack()?.let { q.withPadsOn(it, clip, made.record, heard = !replaced, latest = latest) }
 }
 
@@ -162,6 +164,15 @@ private fun RhythmViewModel.writePadsAtClose(
 
 /** The pads of a long take are rendered away from the screen at most this long. */
 private const val PADS_CLOSE_MS = 60_000L
+
+/**
+ * S-20-8: the audio track that holds the pads of takes before and nothing else, with room for one more: the versions
+ * of the song share it. [heard]: nothing plays on it.
+ */
+private fun Project.padsHome(heard: Boolean): AudioTrack? = audioTracks.firstOrNull { t ->
+    val takes = listOfNotNull(t.clip) + t.otherTakes
+    t.frozenFrom == null && (t.clip == null || !heard) && takes.size in 1 until AudioTrack.MAX_TAKES && takes.all { it.song && it.name == DefaultNames.PADS_LIVE }
+}
 
 /** C18-rythme-79: an audio track with nothing on it, one without kept takes first. Null: every track holds a sound. */
 private fun Project.emptyAudioTrack(): AudioTrack? =

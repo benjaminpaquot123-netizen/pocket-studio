@@ -51,6 +51,9 @@ object LivePadTake {
      */
     data class Held(val from: Double, val velocity: Float = 1f, val clip: LiveClip? = null, val origin: Double? = null)
 
+    /** Where [PadTakeRecord.clips] names the sound the take's pads make together (no pad: which of a track's takes the record tells). */
+    const val WHOLE = -1
+
     /** The transport steps one pass of loop [clip] lasts. */
     private fun passOf(clip: LiveClip) = clip.beats.coerceAtLeast(1) * 4.0
 

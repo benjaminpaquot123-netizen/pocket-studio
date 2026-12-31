@@ -390,11 +390,16 @@ internal fun sameStep(before: Project?, now: Project?): Boolean {
 /** S-91-10: no track could be added: the pads were written on one [before] had empty, given back here as it was. */
 private fun Project.withoutPadsOnEmptyTracks(before: Project): Project = copy(
     audioTracks = audioTracks.map { t ->
-        val was = before.audioTracks.firstOrNull { it.id == t.id && it.clip == null } ?: return@map t
-        val pads = (t.clip ?: t.previous)?.takeIf { it.name == DefaultNames.PADS_LIVE } ?: return@map t
-        if (t == was.copy(clip = pads) || t == was.copy(previous = pads, older = was.otherTakes)) was else t
+        before.audioTracks.firstOrNull { it.id == t.id && t.isWithPadsOf(it) } ?: t
     },
 )
+
+/** This track is [was] with a take's pads added: playing on it, or waiting in « Prises » (S-20-8, over the pads of the take after); its eighth take gone, if any. */
+private fun com.pocketstudio.model.AudioTrack.isWithPadsOf(was: com.pocketstudio.model.AudioTrack): Boolean {
+    val heard = was.clip == null && clip != null
+    val pads = (if (heard) clip else previous)?.takeIf { it.name == DefaultNames.PADS_LIVE } ?: return false
+    return this == (if (heard) was.copy(clip = pads) else was.copy(previous = pads, older = was.otherTakes)).sanitized()
+}
 
 private fun padsTracksAdded(before: Project, now: Project): Boolean {
     val written = now.audioTracks.filter { t -> before.audioTracks.none { it.id == t.id } }.ifEmpty { return false }

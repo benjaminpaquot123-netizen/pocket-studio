@@ -96,7 +96,10 @@ object PerfExport {
 
     /** The take of [p] that can be split into pads (its track still there, still playing the pads: C18-live-84), or null. */
     fun takeOf(p: Project): PadTakeRecord? =
-        p.padLive.take?.takeIf { r -> r.spans.isNotEmpty() && p.audioTracks.any { it.id == r.track && it.clip?.name == DefaultNames.PADS_LIVE } }
+        p.padLive.take?.takeIf { r -> r.spans.isNotEmpty() && p.audioTracks.any { t ->
+            // S-20-8: a track holds the pads of several takes: those playing are the ones told.
+            t.id == r.track && t.clip?.name == DefaultNames.PADS_LIVE && r.clips[LivePadTake.WHOLE].let { it == null || it.file == t.clip?.file }
+        } }
 
     /**
      * [pcm] at [gain] and placed at [pan] (-1 left, 1 right), as the mixer's strip plays it

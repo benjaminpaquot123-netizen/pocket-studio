@@ -43,6 +43,7 @@ PRÊT : REP-RESTES-NOTES, P-34. Les 16 autres sont refusés ; un refus n'est dit
 | 2 | P-34 | 51c0a116c0 | aucun | 1193 (rangs 1 et 2 ensemble) |
 | 3 | P-06 | 4689da4783 | aucun | voir rang 4 |
 | 4 | P-09 | 994f0a0314 | aucun | 1196 (rangs 3 et 4 ensemble) |
+| 5 | T18-11 | 213aa40cc6 | 700ed1fdaf (paquet fusionné dans le lot), relu ea107109a6 (0 bloquant, 0 grave) ; 126 classes, 581 tests, 0 rouge | à mesurer |
 
 Ordre changé : la colonne B d'abord, car T18-11 demandait un relais et P-39 est retenu.
 Refus dus aux bases, constatés (disparus au pré-vol rejoué après la base) : les 12 preuves de rouge absentes et les fichiers hors liste de P-09, une fois P-06 entré.
@@ -54,4 +55,12 @@ Refus dus aux bases, constatés (disparus au pré-vol rejoué après la base) : 
 
 ## Retenus
 - P-39, refus de la porte à cause de `eq/p-40` seul (au travail) : « deux lots ouverts touchent « project-model/src/test/kotlin/com/pocketstudio/model/i18n/F60bTextsTest.kt » : eq/p-39 et eq/p-40 ; un fichier = un seul lot ouvert, le second attend l'entrée du premier ». Dit au chef ; remède proposé : `eq/p-40` fusionne la tête de `eq/p-39` (essai à blanc sans conflit). Retient aussi T18-14, REP-FILTRE, REP-RESTES-ECRANS, REP-TUTO-6, REP-TUTO-7, REP-DEMO.
-- BENTEST-NEUF, refus à cause de `eq/bentest-v37` (et v374 à v377, anciennes versions de BenStudio Test) : demandé au chef si elles sont abandonnées.
+- BENTEST-NEUF était refusé à cause de `eq/bentest-v37` (et v374 à v377, versions livrées). Décision du chef (intégration c401ae05ef, `docs/DECISIONS.md`) : les cinq sont des lots clos ; contenu vérifié ici commit par commit (numéros, changelogs, épingles de test, une ligne d'INSTABLES).
+
+## Corrections directes dans le paquet
+correction: 748f2c8256284c78fd74ccc865610b80beddfe08 cinq branches de versions livrées de BenStudio Test déclarées closes dans scripts/bench/lots-abandonnes.txt, sur décision du chef
+
+## Notes des relectures
+- P-39 : ligne « fichiers: » complétée (code inchangé), relecture neuve ea1a59f3ea ; le chef a demandé à P-40 de fusionner cette tête.
+- REP-RESTES-MIX : relecture neuve fd00b942bf sur a3c3aae48c (0 bloquant, 0 grave). Mineur : son rapport ne parle pas de la fusion a3c3aae48c ; les tests joués sur la tête du paquet sont notés ici.
+- T18-11, mineur : `CutScreen.kt:732`, téléphone couché, « Mettre à jour aussi » pourrait se montrer en « Phrases » après un bout déplacé.

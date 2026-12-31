@@ -2420,3 +2420,4 @@
 - 2026-12-31 · lot « 11 » (t18) : 9 décision(s) dans `docs/decisions/t18-11.md`
 - 2026-12-31 · lot « 14 » (t18) : 19 décision(s) dans `docs/decisions/t18-14.md`
 - 2026-12-31 · lot « neuf » (bentest) : 21 décision(s) dans `docs/decisions/bentest-neuf.md`
+- 2026-12-31 · lot « cma47 » (bentest) : 6 décision(s) dans `docs/decisions/bentest-cma47.md`

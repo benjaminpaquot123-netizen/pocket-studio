@@ -234,4 +234,35 @@ class P49CutAskTest {
 
     // --- N-77-1 ----------------------------------------------------------------------------------
 
+    /** Song b's cut is open, « Accueil », then « Découper » b again from the library: b's cut, not the project's song. */
+    @Test
+    fun theSameSongCutAgainAfterHomeIsTheOneThatOpens() {
+        val page = Page()
+        compose.setContent { page.Show() }
+        ask(page, "b")
+        assertEquals("b", page.apart)
+        compose.runOnIdle {
+            CutLeft.say()
+            page.asked = "b"
+            page.round++
+        }
+        compose.waitForIdle()
+        assertTrue("a cut is open", there("cut_screen"))
+        assertEquals("it is the song asked for", "b", page.apart)
+    }
+
+    /** « Accueil », then the page itself: the project's own song is back on the board. */
+    @Test
+    fun controlAfterHomeThePageShowsTheProjectsSong() {
+        val page = Page()
+        compose.setContent { page.Show() }
+        ask(page, "b")
+        compose.runOnIdle {
+            CutLeft.say()
+            page.round++
+        }
+        compose.waitForIdle()
+        assertEquals("the project's song", null, page.apart)
+        assertTrue(!there("cut_screen"))
+    }
 }

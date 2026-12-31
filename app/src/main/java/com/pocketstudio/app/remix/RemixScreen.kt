@@ -1275,14 +1275,19 @@ private fun pageCovered(root: android.view.View): Boolean {
     return !shown(owner.rootSemanticsNode)  // the unmerged tree keeps what the cover clears
 }
 
-/** What to do for each project playing [song]: [users] by saved name (the bin's say so), plus the open one when [open]. */
-private fun songInUse(song: String, users: List<String>, open: Boolean): String {
+/**
+ * What to do for each project playing [song]: [users] by saved name (the bin's say so), plus the open one when [open]
+ * ([openName], as its file names it: its own copy from before is it again, not named a second time, S-24-2).
+ */
+private fun songInUse(song: String, users: List<String>, open: Boolean, openName: String? = null): String {
     // C18-remix-89: the version kept from before the last session holds the song after « Retirer du morceau »: not asked again.
     val before = tr("Copie d'avant la dernière séance")
     val held = users.count { before in it }
     val binned = users.count { before !in it && it.endsWith(tr(" (corbeille)")) }
     val alive = users.size - held - binned + if (open) 1 else 0
-    val names = (listOfNotNull(tr("le morceau ouvert").takeIf { open }) + users.map { tr("« %s »", com.pocketstudio.model.DefaultNames.shown(it)) })
+    val ownCopy = openName.takeIf { open }?.let { "${com.pocketstudio.model.DefaultNames.shown(it)} ($before)" }
+    val named = if (ownCopy == null) users else users - ownCopy
+    val names = (listOfNotNull(tr("le morceau ouvert").takeIf { open }) + named.map { tr("« %s »", com.pocketstudio.model.DefaultNames.shown(it)) })
         .distinct().joinToString(", ")
     if (alive == 1 && binned == 0 && held == 0) {
         return tr("« %s » joue dans %s. Retire-le d'abord de ce morceau (« Retirer du morceau ») pour pouvoir le supprimer.", song, names)
@@ -1335,7 +1340,7 @@ private fun DeleteStemsDialog(set: StemSet, inProject: Boolean, pieces: Int?, on
             onDismissRequest = onDismiss,
             title = { Text(tr("Morceau utilisé")) },
             text = {
-                Text(songInUse(set.name, others, open = inProject))
+                Text(songInUse(set.name, others, open = inProject, openName = openName))
             },
             confirmButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("delete_stems_ok")) { Text(tr("OK")) } },
             modifier = Modifier.testTag("delete_stems_dialog"),

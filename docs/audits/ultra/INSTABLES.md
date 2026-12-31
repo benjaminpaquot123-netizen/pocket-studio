@@ -63,3 +63,4 @@ Un test de ce registre qui retombe se relance ; il ne devient jamais un « vrai 
 - 2026-12-23, t17_59 : cause dans le banc (écouteur réveillé hors du fil principal, AppHarness), guéri par REP-T17-LISTE (40 sur 40), pas encore entré.
 - 2026-12-23, `RemixSongEverywhereTest` : rouge une fois sous charge (Toast), vert seul.
 - 2026-12-24, paquet 50, `C18t07CreationsTest#controlTheCrossOfTheAssistantOverMyProjectsGivesThemBack` : « home: not in time » (ligne 264), rouge une fois sur 3de25fe7f5 pendant un « git fetch --unshallow » sur la même machine (cause probable, pas prouvée), puis vert trois fois sur la même tête (seul, classe entière, morceau « filtres » entier au calme).
+- 2026-12-30, CI 1250 (paquet 54, a39fd48461), `ProjectsListWhileSavesCloseTest#aProjectWrittenAfterTheListOpenedIsListedWhileTheFirstProjectWaits` : rouge puis vert dans le même job, même code ; pas retombé en CI 1251 (a3827f10f8). Cause pas cherchée. Lot banc à ouvrir.

@@ -191,6 +191,10 @@ index c0979bc3a1..ee3f10e0fd 100644
 - Juge sur `c5c4ce1528` : **1189**.
 - Les sept morceaux du § 7 sont périmés : rejoués sur la tête réparée (résultats sur `eq/paquet-54-notes` et dans les tampons `eq/porte/paquet-54/…`).
 
+- **Écart à la consigne du chef** : son message de 22:06Z (lu après la CI 1251) disait « Rien dans never1 » et `trCount` dans `PartSheet.kt:173` et `:175`.
+  Le paquet a l'inverse : deux entrées `never1`, `PartSheet.kt` pas touché. Le complément 6 le permettait si le nombre ne vaut jamais 1 :
+  c'est la constante `Scene.MAX` = 24. Rien ne change à l'écran. À trancher par le chef : garder, ou passer par `trCount` dans le lot suivant.
+
 ## 11. Pré-vol final et CI 1251 : VERTS (`a3827f10f8`)
 | Morceau | Durée |
 |---|---|

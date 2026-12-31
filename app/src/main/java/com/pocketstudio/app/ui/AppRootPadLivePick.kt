@@ -98,7 +98,8 @@ internal fun LivePadSoundPick(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(padSoundTitle(now == null), style = MaterialTheme.typography.titleMedium)
-                        Text(com.pocketstudio.app.padlive.libraryTarget(pad), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                        // V2-070: where the sound will go, as in the library.
+                        com.pocketstudio.ui.WholeWordsText(tr("Pour %s", com.pocketstudio.app.padlive.libraryTarget(pad)), style = MaterialTheme.typography.titleMedium, color = Neon.Cyan, modifier = Modifier.testTag("padlive_pick_target"))
                     }
                     TextButton(onClick = close, modifier = Modifier.testTag("padlive_pick_close")) { Text(tr("Fermer")) }
                 }

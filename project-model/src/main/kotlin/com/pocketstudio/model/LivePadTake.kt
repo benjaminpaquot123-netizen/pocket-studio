@@ -15,6 +15,7 @@ object LivePadTake {
      * [bar] (Pad Live B2): its row was launched: it starts on the next bar line (one already waiting moves there, one
      * playing goes on). [clip]: what the pad held then (null: what it holds when the take ends). [cut]: not a finger, the
      * pad is silenced (another of its group was struck, it was emptied). [line]: it starts there, whatever its grid says; [origin]: see [Held].
+     * [gone]: cut because its sound left the pad: at once, no « Fin » (ClipLauncher::install).
      */
     data class Tap(
         val pad: Int,
@@ -25,13 +26,14 @@ object LivePadTake {
         val cut: Boolean = false,
         val line: Double? = null,
         val origin: Double? = null,
+        val gone: Boolean = false,
     )
 
     /**
      * Pad [pad] sounding from transport step [from] until [until] (a one-shot: [oneShot], it plays
      * its whole sound once from [from], unless cut at [until]). A loop starts again every [LiveClip.beats] beats.
      * [velocity]: the strength of the tap that started it (as the engine plays it, see ClipLauncher).
-     * [clip]: what it played, when its tap said it.
+     * [clip]: what it played, when its tap said it. [cutShort]: a loop whose sound left the pad: no « Fin » was heard.
      */
     data class Span(
         val pad: Int,
@@ -40,6 +42,7 @@ object LivePadTake {
         val oneShot: Boolean = false,
         val velocity: Float = 1f,
         val clip: LiveClip? = null,
+        val cutShort: Boolean = false,
     )
 
     /**
@@ -116,13 +119,13 @@ object LivePadTake {
     ): List<Span> {
         val on = HashMap<Int, Held>()  // the loops on (their start may be ahead: waiting)
         val out = ArrayList<Span>()
-        fun stop(pad: Int, at: Double) {
+        fun stop(pad: Int, at: Double, gone: Boolean = false) {
             val h = on.remove(pad) ?: return
             // Refilled in the middle of a pass: that pass's end, then the passes from their own line.
             val next = if (h.origin != null && h.clip != null) h.origin + passOf(h.clip) else h.from
-            if (next > h.from && h.from > h.origin!! && minOf(at, next) > maxOf(h.from, start.toDouble())) out += Span(pad, h.from, minOf(at, next, end.toDouble()), velocity = h.velocity, clip = h.clip)
+            if (next > h.from && h.from > h.origin!! && minOf(at, next) > maxOf(h.from, start.toDouble())) out += Span(pad, h.from, minOf(at, next, end.toDouble()), velocity = h.velocity, clip = h.clip, cutShort = gone && at <= next)
             val from = if (h.origin != null && h.from > h.origin) maxOf(h.from, next) else h.from
-            if (at > from && at > start && from < end) out += Span(pad, from, minOf(at, end.toDouble()), velocity = h.velocity, clip = h.clip)
+            if (at > from && at > start && from < end) out += Span(pad, from, minOf(at, end.toDouble()), velocity = h.velocity, clip = h.clip, cutShort = gone)
         }
         fun begin(pad: Int, clip: LiveClip, h: Held) {
             if (h.from >= end) return
@@ -141,7 +144,7 @@ object LivePadTake {
                 continue
             }
             if (tap.cut) {
-                if (tap.pad in on) stop(tap.pad, tap.at) else {
+                if (tap.pad in on) stop(tap.pad, tap.at, tap.gone) else {
                     // A hit cut short (« un seul à la fois »): heard up to there, never heard when it still waited.
                     val i = out.indexOfLast { it.pad == tap.pad && it.oneShot && !it.until.isFinite() }
                     if (i >= 0) { if (out[i].from >= tap.at) out.removeAt(i) else out[i] = out[i].copy(until = tap.at) }
@@ -172,29 +175,31 @@ object LivePadTake {
     /**
      * [spans] with the sounds they played, by pad: a pad's present clip of [now] when it still holds the
      * sound played, else the clip it held then (C18-live-02: the pad emptied or refilled since). A pad
-     * that played several sounds: each one past the first takes a
+     * that played several sounds (or one cut short of its « Fin »): each one past the first takes a
      * place of its own, on pages past the last: the pad's number is that place modulo [LivePads.ALL].
      */
     fun settled(spans: List<Span>, now: List<LiveClip?>): Pair<List<Span>, List<LiveClip?>> {
         val clips = ArrayList<LiveClip?>(List(maxOf(LivePads.ALL, now.size)) { now.getOrNull(it) })
+        /** Its « Fin » was not heard: the clip played is not the pad's. */
+        fun short(s: Span) = s.cutShort && (s.clip?.release ?: 0f) > 0f
         fun asNow(s: Span): Boolean {
             val played = s.clip ?: return true
             val held = now.getOrNull(s.pad) ?: return false
-            return played.file == held.file
+            return played.file == held.file && !short(s)
         }
         val taken = spans.filter(::asNow).mapTo(HashSet()) { it.pad }
         val places = HashMap<List<Any>, Int>()
         val out = spans.map { s ->
             val clip = s.clip
-            if (clip == null || asNow(s)) return@map s.copy(clip = null)
-            val place = places.getOrPut(listOf(s.pad, clip.file)) {
+            if (clip == null || asNow(s)) return@map s.copy(clip = null, cutShort = false)
+            val place = places.getOrPut(listOf(s.pad, clip.file, short(s))) {
                 val at = generateSequence(s.pad) { it + LivePads.ALL }.first { it !in taken }
                 taken += at
                 while (clips.size <= at) clips += null
-                clips[at] = clip
+                clips[at] = if (short(s)) clip.copy(release = 0f) else clip
                 at
             }
-            s.copy(pad = place, clip = null)
+            s.copy(pad = place, clip = null, cutShort = false)
         }
         return out to clips
     }

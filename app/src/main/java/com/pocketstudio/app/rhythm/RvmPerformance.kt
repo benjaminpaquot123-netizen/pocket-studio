@@ -132,7 +132,8 @@ internal fun RhythmViewModel.followHeldPads(p: Project) {
         val now = p.live.at(pad)
         if (now?.file == old.file) continue
         val at = takePosition()
-        livePadTapped(pad, cut = true)
+        // S-20-6: cut at once, its « Fin » not heard.
+        keepPadTap(com.pocketstudio.model.LivePadTake.Tap(pad, at, clip = old, cut = true, gone = true))
         if (now == null || now.oneShot || old.oneShot) continue
         keepPadTap(com.pocketstudio.model.LivePadTake.refilled(pad, h, old, now, at))
     }

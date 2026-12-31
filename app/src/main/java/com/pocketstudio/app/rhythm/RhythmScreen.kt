@@ -903,6 +903,8 @@ private fun StepGrid(
     var picked by rememberSaveable { mutableIntStateOf(-1) }
     // The bar shown when it was picked: its sliders leave with that bar (C18T-63).
     var pickedBar by rememberSaveable { mutableIntStateOf(-1) }
+    // The pad it was picked on: another pad's hit on that step was never touched (V2-113).
+    var pickedPad by rememberSaveable { mutableIntStateOf(-1) }
     // How many times a hit was picked: the same one touched again shows its slider too.
     var picks by remember { mutableIntStateOf(0) }
     // A hit held: its force and roll menu, on the part, the pad and the bar it was opened on, never on others (C18T-63).
@@ -1252,7 +1254,7 @@ private fun StepGrid(
                     val pastLoop = ownLoop && step >= padLoop
                     // The hit (or the triplet) here never plays, wherever the cell is.
                     val unheard = (hit != null || ownerHit != null) && at >= padLoop
-                    val isPicked = tool >= 2 && step == picked && pickedBar == bar && hit != null
+                    val isPicked = tool >= 2 && step == picked && pickedBar == bar && pickedPad == lane && hit != null
                     // Empty cells are hollowed into the panel; the beats a little lighter.
                     val fill = Color.Black.copy(alpha = if (isBeat) 0.16f else 0.28f)
                     val cell = RoundedCornerShape(7.dp)
@@ -1286,6 +1288,7 @@ private fun StepGrid(
                                             if ((hit ?: ownerHit) != null && step < project.drums.steps) {
                                                 picked = at
                                                 pickedBar = barNow
+                                                pickedPad = lane
                                                 picks++
                                                 actions.setHitVelocity(at, (1f - touch.y / size.height).coerceIn(0f, 1f))
                                             }
@@ -1302,10 +1305,13 @@ private fun StepGrid(
                                                 // turned with the playhead and the hit just put went out of sight.
                                                 holdBar()
                                                 // V2-113: the last hit touched is the one « Place », « Hauteur » and « Force » then set,
-                                                // whatever the tool it was touched with.
-                                                picked = at
-                                                pickedBar = barNow
-                                                picks++
+                                                // whatever the tool it was touched with. An empty cell these tools leave empty keeps it.
+                                                if (tool < 2 || hit != null || ownerHit != null) {
+                                                    picked = at
+                                                    pickedBar = barNow
+                                                    pickedPad = lane
+                                                    picks++
+                                                }
                                                 when (tool) {
                                                     0 -> actions.toggleStep(step)
                                                     1 -> actions.cycleRoll(at)
@@ -1323,6 +1329,7 @@ private fun StepGrid(
                                                 rollStep = of
                                                 picked = of
                                                 pickedBar = barNow
+                                                pickedPad = lane
                                             }
                                             // A hit: its force and its roll; a step a triplet covers: the triplet's. Tour 6 (H3, decided): an
                                             // empty cell gets its hit AND the menu at once (« Doux » one long press away, as the tutorial says).
@@ -1525,7 +1532,7 @@ private fun StepGrid(
             Text(tr("%s coupé", padName(project, lane)), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
                 modifier = Modifier.testTag("fill_muted"))
         }
-        val pickedHit = hits[picked]?.takeIf { tool >= 2 && pickedBar == bar }
+        val pickedHit = hits[picked]?.takeIf { tool >= 2 && pickedBar == bar && pickedPad == lane }
         // Audit ultra round 3, n° 34 (seat D d): the hit's slider came under the Guide's bar, out of sight: a hit
         // touched brings it into view.
         val hitSlider = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }

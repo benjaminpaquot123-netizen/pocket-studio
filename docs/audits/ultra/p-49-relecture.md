@@ -1,10 +1,10 @@
 # Relecture P-49
-relu : 99ceff4d4c0d25b8a02c1997f950815db70d9cfc
+relu : ddbcaae03ff6cce3fd5ade4ebfa4628600665fcd
 
 ## Méthode
 Un relecteur neuf, en lecture seule, qui n'a écrit ni le code ni les tests et n'a lancé aucun test.
 1. Il a relu tout le code et les tests du lot, `fea7a045a..ba38e1f10`. Aucun code n'a changé depuis : seuls des fichiers de `docs/` ont suivi.
-2. Il a relu ensuite le rapport, les décisions et les seize dossiers de preuves sur `97a9372e8`. Ses deux corrections de texte sont dans la tête relue ci-dessus.
+2. Il a relu ensuite le rapport, les décisions et les seize dossiers de preuves sur `97a9372e8`. Depuis, seuls ses deux corrections de texte et le mot de gravité des lignes « corrige: » (« mineur », demandé par le pré-vol) ont changé ; ce mot n'a pas été relu.
 
 ## Constats sur le code
 1. **Mineur**, `CutScreen.kt` (S-39-2) : si l'écoute d'un bout finit d'elle-même juste avant l'appui, le bouton est redevenu « Enlever » et suit la règle hors écoute. ↶ le rattrape. Laissé, au rapport.

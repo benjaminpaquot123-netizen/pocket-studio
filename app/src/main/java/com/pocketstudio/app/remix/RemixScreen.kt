@@ -71,6 +71,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.geometry.Offset
@@ -385,6 +386,7 @@ fun RemixScreen(
                 cutAgain = null
             },
             first = asked.ifEmpty { null }, projectSong = project,
+            openSong = if (ui.home) null else actions.board.router()?.openSong(),
             onCut = {
                 workshopOpen = null
                 cutAgain = null
@@ -424,7 +426,7 @@ fun RemixScreen(
                 cutTicks.filter { it in pieces }.forEach { cut.choosePieceAt(it.first) }
                 cutTicks = emptyList()
             }
-            CutScreen(
+            androidx.compose.runtime.CompositionLocalProvider(LocalPlayedPads provides remember(actions.board) { { actions.board.router()?.playedPads().orEmpty() } }) { CutScreen(
                 board, actions.board,
                 model = cut,
                 onClose = { cutOpen = false; actions.cutClosed(); cutBack?.let { workshopOpen = it }; cutBack = null },
@@ -439,7 +441,7 @@ fun RemixScreen(
                     cutAgain = board.setId
                     workshopOpen = board.setId
                 },
-            )
+            ) }
         } }
         return
     }
@@ -691,6 +693,7 @@ private fun RemixPanes(
                 cut = { cutSong(set) }.takeIf { !ui.home && !thumbCuts && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
                 cutWaiting = cutFor == set.id && ui.remix.setId == set.id,
                 cutAtThumb = set.id == thumbSong,
+                songPlaying = !ui.home && ui.remix.setId == set.id && ui.transportPlaying,
                 buildAtThumb = set.id == thumbBuild,
                 workshop = shelf.song(set.id)?.pieces?.size ?: 0,
                 openWorkshop = { openWorkshop(set.id) },
@@ -910,6 +913,12 @@ private fun StemDot(i: Int) {
 @Composable
 private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit) {
     val r = ui.remix
+    // V2-051, V2-058: the part whose « → Pad » or « → Live » was touched last: the answer is under its buttons (null: at the end).
+    var sent by rememberSaveable(r.setId) { mutableStateOf<Int?>(null) }
+    // « → Pad » asks which pad first: the answer moves under this part once a pad is picked, not before.
+    var asking by rememberSaveable(r.setId) { mutableStateOf<Int?>(null) }
+    // Brought into sight only when it answers a touch, never when the page opens on an old one.
+    var asked by remember { mutableStateOf(false) }
     NeonCard(modifier = Modifier.testTag("remix_project")) {
         // Lot CODE-REMIX (v36), D3: the panel took three lines (the title, then « Jouer », the time, « Effets »). One row
         // now: the title on one line (cut with « … » when long) over the time, the actions on its right. The title is no
@@ -1034,9 +1043,10 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StemDot(i)
                 Text(StemStore.label(Demucs.STEMS[i]), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
-                TextButton(onClick = { actions.stemToPad(i, ui.padBars) }, modifier = Modifier.testTag("stem_pad_$i")) { Text("→ Pad") }
-                TextButton(onClick = { actions.stemToLive(i, ui.padBars) }, modifier = Modifier.testTag("stem_live_$i")) { Text("→ Live") }
+                TextButton(onClick = { asking = i; actions.stemToPad(i, ui.padBars) }, modifier = Modifier.testTag("stem_pad_$i")) { Text("→ Pad") }
+                TextButton(onClick = { sent = i; asked = true; actions.stemToLive(i, ui.padBars) }, modifier = Modifier.testTag("stem_live_$i")) { Text("→ Live") }
             }
+            if (sent == i) PadAnswer(ui, actions, follow = asked)
             ui.overview?.let { ov ->
                 Waveform(
                     peaks = ov.peaks[i],
@@ -1053,22 +1063,21 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         // song's stems turned into pads, a kit, notes, one touch each; each button says what it does.
         Text(tr("Piocher dans la chanson"), style = MaterialTheme.typography.titleSmall, color = Neon.Cyan, modifier = Modifier.padding(top = 8.dp).testTag("remix_matter"))
         Text(tr("Ses phrases de voix sur tes pads, sa batterie en kit, sa basse et sa voix en notes"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-        OutlinedButton(onClick = actions.splitVoice, modifier = Modifier.fillMaxWidth().testTag("remix_split_voice")) {
+        OutlinedButton(onClick = { sent = null; actions.splitVoice() }, modifier = Modifier.fillMaxWidth().testTag("remix_split_voice")) {
             Icon(Icons.Filled.ContentCut, contentDescription = null)
             Text(" " + tr("Mettre la voix sur les pads"))
         }
-        OutlinedButton(onClick = actions.drumsToKit, modifier = Modifier.fillMaxWidth().testTag("remix_drum_kit")) {
+        OutlinedButton(onClick = { sent = null; actions.drumsToKit() }, modifier = Modifier.fillMaxWidth().testTag("remix_drum_kit")) {
             Text(tr("Faire un kit avec la batterie"))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { actions.bassToNotes(false) }, modifier = Modifier.weight(1f).testTag("remix_bass_notes")) { Text(tr("Rejouer la basse en notes")) }
-            OutlinedButton(onClick = { actions.bassToNotes(true) }, modifier = Modifier.weight(1f).testTag("remix_bass_acid")) { Text(tr("Rejouer la basse sur l'Acid 303")) }
+            OutlinedButton(onClick = { sent = null; actions.bassToNotes(false) }, modifier = Modifier.weight(1f).testTag("remix_bass_notes")) { Text(tr("Rejouer la basse en notes")) }
+            OutlinedButton(onClick = { sent = null; actions.bassToNotes(true) }, modifier = Modifier.weight(1f).testTag("remix_bass_acid")) { Text(tr("Rejouer la basse sur l'Acid 303")) }
         }
         // Step 7f: the sung melody too, on a melody track.
-        OutlinedButton(onClick = actions.voiceToNotes, modifier = Modifier.fillMaxWidth().testTag("remix_voice_notes")) { Text(tr("Rejouer la voix en notes")) }
+        OutlinedButton(onClick = { sent = null; actions.voiceToNotes() }, modifier = Modifier.fillMaxWidth().testTag("remix_voice_notes")) { Text(tr("Rejouer la voix en notes")) }
         // Said where the user just touched: the cut's progress, its pad, or why it failed.
-        ui.padTask?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("remix_pad_task")) }
-        ui.cut?.let { CutCard(it, actions) }
+        if (sent == null) PadAnswer(ui, actions, follow = false)
         Text(
             tr("La chanson part de la mesure choisie (trait vert) : touche une forme d'onde pour partir de là.") + " " +
                 tr("« → Pad » copie les mesures choisies sur un pad libre (jamais sur un son que ton rythme joue), « → Live » sur un pad live libre (Live › Pads) pour lancer et couper chaque partie en rythme."),
@@ -1077,7 +1086,9 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
     }
     // Audit ultra round 1, n° 2: no pad free: the user picks it (never « replace the selected pad? »).
     ui.padAsk?.let { ask ->
-        PadPickDialog(ask.names.ifEmpty { List(16) { if (it == ask.lane) ask.name else "" } }, actions.confirmPad, actions.dismissPadAsk)
+        androidx.compose.runtime.CompositionLocalProvider(LocalPlayedPads provides { actions.board.router()?.playedPads().orEmpty() }) {
+            PadPickDialog(ask.names.ifEmpty { List(16) { if (it == ask.lane) ask.name else "" } }, { sent = asking; asked = true; actions.confirmPad(it) }, actions.dismissPadAsk)
+        }
     }
 }
 
@@ -1183,10 +1194,23 @@ private fun SongStrip(plan: SongPlan, atStep: Int, songSteps: Int, setAt: (Int) 
     }
 }
 
+/**
+ * What the last sound sent became: its progress, why it failed, the pad it is on and the sound it replaced (V2-051,
+ * V2-058). [follow]: just asked for, its words are brought into sight.
+ */
+@Composable
+private fun PadAnswer(ui: RemixUi, actions: RemixActions, follow: Boolean) {
+    val words = ui.padTask ?: ui.cut?.message ?: return
+    val sight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    androidx.compose.runtime.LaunchedEffect(words) { if (follow) sight.bringIntoView() }
+    ui.padTask?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.bringIntoViewRequester(sight).testTag("remix_pad_task")) }
+    ui.cut?.let { CutCard(it, actions, if (ui.padTask == null) Modifier.bringIntoViewRequester(sight) else Modifier) }
+}
+
 /** The last cut on a pad: its start, its end and a fade, heard with ▶. */
 @Composable
-private fun CutCard(cut: RemixCutUi, actions: RemixActions) {
-    Text(cut.message, style = MaterialTheme.typography.bodyMedium, color = Neon.Acid, modifier = Modifier.testTag("remix_cut_message"))
+private fun CutCard(cut: RemixCutUi, actions: RemixActions, words: Modifier = Modifier) {
+    Text(cut.message, style = MaterialTheme.typography.bodyMedium, color = Neon.Acid, modifier = words.testTag("remix_cut_message"))
     val s = cut.sample ?: return
     if (cut.seconds <= 0) return
     if (cut.peaks.isNotEmpty()) com.pocketstudio.app.rhythm.Waveform(cut.peaks, Neon.Magenta, Modifier.testTag("remix_cut_wave"), region = s.start to s.end)
@@ -1337,6 +1361,8 @@ private fun StemCard(
     cutWaiting: Boolean = false,
     /** F53-C, SONS-60: [cut]'s button is the thumb row's; the card keeps the line saying what it does. */
     cutAtThumb: Boolean = false,
+    /** V2-042: the project plays, this song in it: the card stops it, as the song's own panel does. */
+    songPlaying: Boolean = false,
     /** DIALOG-55: the home's « Faire un morceau avec cette chanson » is the thumb row's; the card keeps « Autres choix… ». */
     buildAtThumb: Boolean = false,
     /** Remix audit 1215, W1: how many of this song's pieces wait in the workshop (0: no door). */
@@ -1404,14 +1430,15 @@ private fun StemCard(
             else Button(onClick = { actions.useSong(set) }, modifier = Modifier.fillMaxWidth().testTag("use_${set.id}")) { use() }
         }
         val playing = preview?.playing == true
+        val heard = playing || songPlaying
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
-                onClick = { if (playing) actions.pause() else actions.playAll(set) },
-                enabled = preview?.loading != true,
+                onClick = { if (playing) actions.pause() else if (songPlaying) actions.togglePlay() else actions.playAll(set) },
+                enabled = heard || preview?.loading != true,
                 modifier = Modifier.testTag("listen_${set.id}"),
             ) {
-                Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = if (playing) Neon.Acid else Neon.Cyan)
-                Text(" " + if (playing) tr("Arrêter") else tr("Écouter"), color = if (playing) Neon.Acid else Neon.Cyan)
+                Icon(if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = if (heard) Neon.Acid else Neon.Cyan)
+                Text(" " + if (heard) tr("Arrêter") else tr("Écouter"), color = if (heard) Neon.Acid else Neon.Cyan)
             }
             val clockText = when {
                 preview?.loading == true -> tr("Chargement…")

@@ -35,7 +35,7 @@ internal fun notePieceOnPad(rhythmVm: RhythmViewModel, sel: com.pocketstudio.app
     rhythmVm.viewModelScope.launch {
         if (rhythmVm.sampleTask.first { it !is com.pocketstudio.app.rhythm.SampleTask.Busy } is com.pocketstudio.app.rhythm.SampleTask.Failed) return@launch
         val file = rhythmVm.project.value.live.at(pad)?.file ?: return@launch
-        val use = com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad).of(file, listOf(sel.startFrame, sel.endFrame))
+        val use = com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad).of(file, listOf(sel.startFrame, sel.endFrame)).inSong(rhythmVm.stemBoard.openSong())
         rhythmVm.stemBoard.cutShelf()?.use(sel.setId, sel.stem, sel.startFrame, sel.endFrame, use)
     }
 }

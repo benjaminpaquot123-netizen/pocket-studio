@@ -1090,11 +1090,6 @@ private fun StepGrid(
                 copy = com.pocketstudio.app.tuto.TutoHints.copy.takeIf { com.pocketstudio.app.tuto.TutoHints.copyOnGrid },
                 toPad = askedPad(project)?.takeIf { it != lane }?.let { asked -> padName(project, asked) to { actions.selectPad(asked) } },
             )
-            // Tour 11, lot R, N3: a hit to take away on this bar while the line speaks of dotted cells (both on this
-            // pad) is said too, never a cross with no word.
-            val erasingLine = tutoLeft.isNotEmpty() && com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.containsAll(tutoLeft) == true
-            val crossesHere = com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.count { it / per == bar && it in hits } ?: 0
-            if (crossesHere > 0 && !erasingLine) TutoCrossesSaid(crossesHere)
         }
         if (allPads) {
             // Its own scope: the step read here composes this grid alone again.
@@ -1393,6 +1388,14 @@ private fun StepGrid(
             }
         }
         }
+        }
+        if (tutoActive) {
+            // Tour 11, lot R, N3: a hit to take away on this bar while the line speaks of dotted cells (both on this
+            // pad) is said too, never a cross with no word. V2-100: under the cells, never over them (a cell put by
+            // mistake pushed the grid down, and the touch that takes it back fell elsewhere).
+            val erasingLine = tutoLeft.isNotEmpty() && com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.containsAll(tutoLeft) == true
+            val crossesHere = com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.count { it / per == bar && it in hits } ?: 0
+            if (crossesHere > 0 && !erasingLine) TutoCrossesSaid(crossesHere)
         }
         if (!simple) Row(Modifier.fadingHorizontalScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             FilterChip(selected = tool == 0, onClick = { tool = 0 }, label = { Text(tr("Coups")) }, colors = chipColors)
@@ -2240,7 +2243,6 @@ internal fun AllPadsGrid(
         val crosses = com.pocketstudio.app.tuto.TutoHints.erase.orEmpty().entries.sumOf { (lane, steps) ->
             steps.count { it / project.stepsPerBar == bar && project.drums.lanes.getOrNull(lane)?.hits?.get(it) != null }
         }
-        if (crosses > 0) TutoCrossesSaid(crosses, order = true)
         val tutoLoud = com.pocketstudio.app.tuto.tutoLoudHits(project)
         project.drums.lanes.forEachIndexed { lane, l ->
             val color = DrumKitInfo.colors[lane]
@@ -2348,6 +2350,8 @@ internal fun AllPadsGrid(
                 }
             }
         }
+        // V2-100: under the rows: a cell put by mistake never moves them.
+        if (crosses > 0) TutoCrossesSaid(crosses, order = true)
     }
 }
 

@@ -82,6 +82,23 @@ class P14TrackUndoTest : P14Vm() {
         assertNull(vm.done.value)
     }
 
+    /** V2-195: « Je vide une piste : un message dit combien de notes sont parties, avec Annuler. » */
+    @Test
+    fun emptyingATrackSaysHowManyNotesWent() {
+        val p = Project().addTrack("Piste")!!
+        val id = p.tracks.single().id
+        val vm = open(p.withTrack(p.track(id).let { it.copy(notes = it.notes.copy(notes = listOf(Note(0, 2, 60), Note(4, 2, 62), Note(8, 2, 64)))) }))
+        assertEquals(0, vm.selectedTrack.value)
+        vm.clearTrackNotes(id)
+        assertEquals(0, vm.project.value.track(id).notes.notes.size)
+        assertEquals("Notes effacées : 3", vm.done.value)
+        vm.undoDone()
+        assertEquals(3, vm.project.value.track(id).notes.notes.size)
+        // An empty one: nothing went, nothing is said.
+        vm.clearTrackNotes(0)
+        assertNull(vm.done.value)
+    }
+
     /** Whether the arpeggiator last sent to [track] is on; null: never sent. */
     private fun lastArp(track: Int): Boolean? = synchronized(sink.posted) { sink.posted.toList() }
         .lastOrNull { it[1] == EXPRESSION && (it[3] as Int) == (NativeEngine.EXPR_ARP_ON or (track shl 16)) }?.let { (it[2] as Float) > 0.5f }

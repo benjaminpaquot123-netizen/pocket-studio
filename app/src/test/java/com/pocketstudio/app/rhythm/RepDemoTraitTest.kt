@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.TouchInjectionScope
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -79,7 +80,7 @@ class RepDemoTraitTest {
     }
 
     private fun pad(vm: RhythmViewModel) {
-        val actions = RhythmActions(selectPad = vm::selectPad, paintStep = vm::paintStep, paintEnd = vm::paintEnd, fill = vm::fillPad)
+        val actions = RhythmActions(selectPad = vm::selectPad, paintStep = vm::paintStep, paintEnd = vm::paintEnd, fill = vm::fillPad, toggleStep = vm::toggleStep)
         compose.setContent {
             PocketStudioTheme {
                 val p by vm.project.collectAsState()
@@ -174,6 +175,39 @@ class RepDemoTraitTest {
         stroke("all_pads_cells_0", 0, 3, cols = 16, rows = 1)
         vm.holds(setOf(16, 17, 18, 19, 24), before)
     }
+
+    @Test
+    fun aCellTouchedOnTheSecondBarKeepsItsPage() {
+        val (vm, before) = demoOfTheFirstBar()
+        pad(vm)
+        tap("drum_page_1")
+        fun touch(cell: Int) {
+            compose.onNodeWithTag("step_cells", useUnmergedTree = true).performTouchInput { click(Offset(width / 8f * (cell + 0.5f), height / 4f)) }
+            compose.waitForIdle()
+        }
+        touch(0)
+        touch(1)
+        assertEquals("both cells on the page I was on", setOf(16, 17, 24), vm.project.value.drums.lanes[0].hits.keys)
+        assertEquals("the demonstration is over", before.tempoBpm, vm.project.value.tempoBpm, 0.0)
+    }
+
+    /** « Montre-moi » waits a moment before its first picture: the finger is already drawing when it comes. */
+    private fun firstPictureUnderTheFinger(then: (RhythmViewModel) -> Unit, cells: Set<Int>) {
+        val (vm, before) = demo(mine = hits(8), shown = hits(5))
+        vm.tutoDemo(null)
+        vm.paintStep(0, true)
+        vm.paintStep(1, true)
+        vm.tutoDemo(before.copy(drums = drums(16, hits(5)), tempoBpm = 77.0))
+        then(vm)
+        vm.paintEnd()
+        vm.holds(cells, before)
+    }
+
+    @Test
+    fun aStrokeGoesOnOverTheFirstPicture() = firstPictureUnderTheFinger({ it.paintStep(2, true) }, setOf(0, 1, 2, 8))
+
+    @Test
+    fun aStrokeEndsOverTheFirstPicture() = firstPictureUnderTheFinger({}, setOf(0, 1, 8))
 
     /** The bar shown is empty in the demonstration, mine is not: « Vider » is there to be touched. */
     @Test

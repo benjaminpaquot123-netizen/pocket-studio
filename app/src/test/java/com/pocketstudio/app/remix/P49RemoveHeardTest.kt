@@ -1,5 +1,6 @@
 package com.pocketstudio.app.remix
 
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -75,5 +76,25 @@ class P49RemoveHeardTest {
         val before = model.pieces
         remove()
         assertEquals(listOf(before[1], before[2]), model.pieces)
+    }
+
+    /** Listening to a piece must not push the page: the button that names it stays as tall as its neighbours. */
+    @Test
+    fun listeningToAPieceMovesNothingOnThePage() {
+        screen(ticked = listOf(0, 3), heard = null)
+        val watched = listOf("cut_start", "cut_remove", "cut_count")
+        fun places() = watched.map { compose.onNodeWithTag(it, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot }
+        val quiet = places()
+        val piece = 192_000L
+        compose.runOnIdle { board.state.value = StemBoardState(playing = StemSelection("song", VOCALS_STEM, piece, 2 * piece), playFrame = piece + 9_000) }
+        compose.waitForIdle()
+        assertEquals("the page while piece 2 is heard", quiet, places())
+    }
+
+    /** The short name on the screen, the whole sentence for the screen reader. */
+    @Test
+    fun theButtonIsSpokenInFull() {
+        screen(ticked = listOf(0, 3), heard = 1)
+        compose.onNodeWithTag("cut_remove").assertContentDescriptionEquals("Enlever le bout 2")
     }
 }

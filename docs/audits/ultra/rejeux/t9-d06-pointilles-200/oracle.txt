@@ -1,3 +1,0 @@
-source=docs/audits/ultra/sieges/tour-9/controle/t9-29/a
-rejeu.n=3
-rejeu.attendu=dessin

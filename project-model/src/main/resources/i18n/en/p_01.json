@@ -1,8 +1,0 @@
-{
-  "1 note cachée : elle revient avec « + ».": "1 note hidden: it comes back with “+”.",
-  "%d notes cachées : elles reviennent avec « + ».": "%d notes hidden: they come back with “+”.",
-  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s is not in the scale: your note is on %2$s. With “Lock the scale” off, it stays where you tap.",
-  "Il y avait déjà des notes ici : la copie s'y ajoute.": "There were already notes here: the copy is added to them.",
-  "Rien à poser ici : touche les notes en pointillé.": "Nothing to place here: tap the dotted notes.",
-  "Force de cette note": "This note's velocity"
-}

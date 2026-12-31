@@ -1,9 +1,0 @@
-Écran 269 (1200x540)
-texte « Jouer depuis… » @ 244,33
-icône ▶ « Tout le morceau, du début » @ 328,90
-texte « 1 · Intro » @ 328,162
-texte « 2 · Intro 2 » @ 328,234
-texte « 3 · Drop » @ 328,306
-texte « 4 · Break » @ 328,378
-texte « 5 · Montée » @ 328,450
-texte « 6 · Drop 2 » [coupé] @ 328,507

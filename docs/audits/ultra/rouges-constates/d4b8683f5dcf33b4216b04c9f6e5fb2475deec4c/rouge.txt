@@ -1,0 +1,71 @@
+parent: 766a904f983908ecb591a5d67e16fecb31f61f92
+test: p36_throw_given_play_again_with_swing_lasts_its_beat, p36_throw_goes_on_over_stop_and_a_count_in, p36_throw_restarted_at_a_new_tempo_lasts_its_beat
+rejoué : 2026-12-30, worktree jetable détaché à 766a904f98, test du moteur (C++) : sa sortie, telle quelle
+
+engine_tests (scripts/host-tests.sh), commit 766a904f983908ecb591a5d67e16fecb31f61f92
+$ engine_tests p36_throw_given_play_again_with_swing_lasts_its_beat
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:137: std::abs(again - alone) <= 64
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:137: std::abs(again - alone) <= 64
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:137: std::abs(again - alone) <= 64
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:137: std::abs(again - alone) <= 64
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:137: std::abs(again - alone) <= 64
+  pressed at 1600, play again after 1600: 0.932 beat, alone 0.933
+  pressed at 1600, play again after 4800: 0.932 beat, alone 0.933
+  pressed at 1600, play again after 8000: 0.932 beat, alone 0.933
+  pressed at 1600, play again after 12800: 0.932 beat, alone 0.933
+  pressed at 6400, play again after 1600: 0.732 beat, alone 0.733
+  pressed at 6400, play again after 4800: 0.883 beat, alone 0.733
+  pressed at 6400, play again after 8000: 0.732 beat, alone 0.733
+  pressed at 6400, play again after 12800: 0.732 beat, alone 0.733
+  pressed at 9728, play again after 1600: 0.993 beat, alone 0.995
+  pressed at 9728, play again after 4800: 0.844 beat, alone 0.995
+  pressed at 9728, play again after 8000: 0.844 beat, alone 0.995
+  pressed at 9728, play again after 12800: 0.993 beat, alone 0.995
+  pressed at 13600, play again after 1600: 0.932 beat, alone 0.933
+  pressed at 13600, play again after 4800: 0.932 beat, alone 0.933
+  pressed at 13600, play again after 8000: 0.932 beat, alone 0.933
+  pressed at 13600, play again after 12800: 0.932 beat, alone 0.933
+  pressed at 22400, play again after 1600: 0.965 beat, alone 0.967
+  pressed at 22400, play again after 4800: 0.816 beat, alone 0.967
+  pressed at 22400, play again after 8000: 0.816 beat, alone 0.967
+  pressed at 22400, play again after 12800: 0.965 beat, alone 0.967
+[FAIL] p36_throw_given_play_again_with_swing_lasts_its_beat
+FAILURES (5 failures)
+exit code 1
+$ engine_tests p36_throw_goes_on_over_stop_and_a_count_in
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:163: std::abs(again - alone) <= 96
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:163: std::abs(again - alone) <= 96
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:163: std::abs(again - alone) <= 96
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:163: std::abs(again - alone) <= 96
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:163: std::abs(again - alone) <= 96
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:163: std::abs(again - alone) <= 96
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:163: std::abs(again - alone) <= 96
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:163: std::abs(again - alone) <= 96
+  stopped 0 frames, 0 bar(s) counted in: 22368 frames, alone 22400
+  stopped 0 frames, 1 bar(s) counted in: 4864 frames, alone 22400
+  stopped 0 frames, 2 bar(s) counted in: 4864 frames, alone 22400
+  stopped 320 frames, 0 bar(s) counted in: 5184 frames, alone 22400
+  stopped 320 frames, 1 bar(s) counted in: 5184 frames, alone 22400
+  stopped 320 frames, 2 bar(s) counted in: 5184 frames, alone 22400
+  stopped 4800 frames, 0 bar(s) counted in: 9664 frames, alone 22400
+  stopped 4800 frames, 1 bar(s) counted in: 9664 frames, alone 22400
+  stopped 4800 frames, 2 bar(s) counted in: 9664 frames, alone 22400
+[FAIL] p36_throw_goes_on_over_stop_and_a_count_in
+FAILURES (8 failures)
+exit code 1
+$ engine_tests p36_throw_restarted_at_a_new_tempo_lasts_its_beat
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:151: std::fabs(again - due) <= 96.0
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:151: std::fabs(again - due) <= 96.0
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:151: std::fabs(again - due) <= 96.0
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:151: std::fabs(again - due) <= 96.0
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:151: std::fabs(again - due) <= 96.0
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:151: std::fabs(again - due) <= 96.0
+  60 BPM after 1600 frames: 46368 frames, due 43200
+  60 BPM after 8000 frames: 40384 frames, due 36800
+  60 BPM after 12800 frames: 34368 frames, due 32000
+  240 BPM after 1600 frames: 10368 frames, due 12000
+  240 BPM after 8000 frames: 13376 frames, due 15200
+  240 BPM after 12800 frames: 16384 frames, due 17600
+[FAIL] p36_throw_restarted_at_a_new_tempo_lasts_its_beat
+FAILURES (6 failures)
+exit code 1

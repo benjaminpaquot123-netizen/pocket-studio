@@ -1,1 +1,6 @@
-{}
+{
+  "Le morceau est vide : c'est la partie « %s » qui joue.": "곡이 비어 있어서 “%s” 파트를 재생해요.",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : « Mon morceau ».": "“%s” 파트가 준비됐어요. 아직 비어 있어요. 곡에 추가하려면: “내 곡”.",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : Structure › Parties.": "“%s” 파트가 준비됐어요. 아직 비어 있어요. 곡에 추가하려면: 구성 › 파트.",
+  "Toujours avec les anciens accords : %s.": "아직 이전 코드 그대로: %s."
+}

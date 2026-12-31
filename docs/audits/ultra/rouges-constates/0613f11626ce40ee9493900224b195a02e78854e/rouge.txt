@@ -1,0 +1,3 @@
+parent: b5fe6a209a40afb3a3ae51e138b4b4d346f3a995
+test: T1812DrumsLyingTest#smallPhone
+rejoué : 2026-12-31, sur b5fe6a209a même, gradle-file.sh : « java.lang.AssertionError: step_0 is not whole on the screen: Rect.fromLTRB(0.0, 0.0, 0.0, 0.0) (119 x 149) » ; rouges aussi : T1812DrumsLyingTest#phone, T1812DrumsLyingTest#smallPhoneBigText, T1812DrumsLyingTest#smallPhoneSimple ; vert.xml : la classe au rejeu suivant (sur 83274a1298, qui contient ce vert)

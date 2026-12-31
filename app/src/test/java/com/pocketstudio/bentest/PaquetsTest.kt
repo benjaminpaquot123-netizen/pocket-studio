@@ -64,7 +64,7 @@ class PaquetsTest {
         val controles = RecetteReprise.CONTROLES.map { if (RecetteRobot.automatique(it)) RecetteRobot.scenarioId(it.id) else it.id }.toSet()
         val connus = etapes + controles
         val offerts = PaquetsListe.TOUS.flatMap { it.ids }.toSet()
-        val retires = listOf("../docs", "docs").map { File(it, "audits/ultra/bentest-neuf-retires.tsv") }.first { it.exists() }
+        val retires = listOf("../docs/audits/ultra/bentest-neuf-retires.tsv", "docs/audits/ultra/bentest-neuf-retires.tsv").map(::File).first { it.exists() }
             .readLines().filter { it.isNotBlank() && !it.startsWith("#") }.drop(1).map { it.split('\t') }
         assertTrue("each exit has its reason and its proof", retires.all { it.size == 4 && it[1].isNotBlank() && it[3].isNotBlank() })
         val prealables = setOf("ouverture", "micro_ouverture", "oreille_ouverture")

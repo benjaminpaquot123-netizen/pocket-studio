@@ -121,11 +121,7 @@ internal fun ControllerPage(shell: Shell) {
     com.pocketstudio.app.midi.KnobScreenFollower(knobsVm, controllerScreen)
     LaunchedEffect(controllerScreen) { midiVm.padsToDrums = !controllerScreen.isLive }
     // Lot D: a physical keyboard's shortcuts on every screen (space = ▶/■, Ctrl+Z, Ctrl+Maj+Z), as the top bar's buttons.
-    KeyShortcuts.Handler(
-        play = rhythmVm.padLive::space,
-        undo = { undoAndSay(rhythmVm, context, "↶ Annuler (clavier)") },
-        redo = { com.pocketstudio.app.report.Journal.action("↷ Rétablir (clavier)"); rhythmVm.redo() },
-    )
+    KeysOfTheComputer(rhythmVm, context)
     // n° 9: an Acid 303 cell recording on the Live: the keyboard plays the 303 into it.
     LaunchedEffect(Unit) {
         rhythmVm.cellRecording.collect { midiVm.keysToAcid = it?.key == com.pocketstudio.model.SongPart.ACID }
@@ -167,3 +163,13 @@ internal fun controllerMoved(rhythmVm: RhythmViewModel, knobsVm: KnobsViewModel,
 /** Whether « Apprendre » gave control [cc] of [device] to a knob, a fader or a button. */
 private fun KnobSettings.hasLearnt(device: String, cc: Int): Boolean =
     devices[device]?.containsValue(cc) == true || faders[device]?.containsValue(cc) == true || buttons[device]?.containsValue(cc) == true
+
+/**
+ * T18-18: Ctrl+Z and Ctrl+Maj+Z are the bars' ↶ and ↷, the cut screen's while the last thing done was a cut there (they
+ * undid the song under it). Its own restartable scope: the history read here does not recompose the app.
+ */
+@Composable
+private fun KeysOfTheComputer(vm: com.pocketstudio.app.rhythm.RhythmViewModel, context: android.content.Context) {
+    val history = barHistory(vm, context)
+    KeyShortcuts.Handler(play = vm.padLive::space, undo = history.undo, redo = history.redo)
+}

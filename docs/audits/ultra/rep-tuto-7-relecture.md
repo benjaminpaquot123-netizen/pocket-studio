@@ -1,5 +1,7 @@
 # Relecture REP-TUTO-7
-relu : a9adac605954d6a5ccc1a5b27f294d6a34cfdbfd
+relu : 7a0bb034dc4afd65615dc874bc3d237f44f58ea1
+
+Le passage précédent portait sur a9adac605954d6a5ccc1a5b27f294d6a34cfdbfd ; tout ce qui suit jusqu'à la section « Relecture neuve de la fusion » vient de lui.
 
 ## Méthode
 - Relecteur neuf, lecture seule. Rien n'a été compilé ni lancé : tout ce qui suit est **lu**, jamais joué par moi.
@@ -64,5 +66,39 @@ La section Pré-vol cite huit preuves de rouge sans ligne de constat. Les huit c
 - L'ancienneté de 230 et 202 à l'écran : il faudrait les rejouer sur 9a8678bd63.
 - Le constat 4 à l'écran : il faudrait la page « + » couchée, à 200 %, hors tuto.
 - L'effet de 0,7 s sous un vrai doigt, sur un téléphone.
+
+Le passage précédent concluait à aucun bloquant et aucun grave.
+
+## Relecture neuve de la fusion avec le paquet 55 (2026-12-31)
+Relecteur neuf, lecture seule : rien n'a été compilé ni lancé, tout est **lu**. Fusion 7a0bb034dc, parents 767d357ecb (le lot) et 4cb6fbbcb2 (le paquet).
+
+### Contrôlé
+- Un seul fichier diffère des deux parents à la fois : `scripts/bench/garde-classes.txt`. Les quatre lignes `RepTuto7*` et les quatre lignes du paquet y sont. Tout autre fichier est identique à l'un des deux parents.
+- Fichiers du lot : aucun n'a été changé par le paquet depuis les bases communes (d59f1528b7 et 8d251b2a97). `AppRootTracks.kt` est identique chez les deux parents. Le lot n'ajoute ni ne change aucun texte i18n.
+- Dépendances : le code du lot n'appelle rien des principaux écrans changés par le paquet (barre de prise, bibliothèque, clavier flottant, potards), et les fichiers changés par le paquet ne citent aucun des noms du tuto ou des barres cherchés. Pas de déclaration en double parmi les fonctions neuves du lot. Les trois phrases retirées des catalogues par le paquet ne sont plus dans le code Kotlin.
+- Tests : aucun fichier supprimé face à l'un ou l'autre parent, aucun `@Ignore`, `assume` ni saut ajouté. Les cinq tests existants que le paquet a changés suivent un comportement voulu, écrit dans le test, ou deviennent plus précis ; `CountWordsTest` y gagne deux phrases permises. `CountWordsTest.kt` et `scripts/bench/test_portes_bases.py` sont ceux du paquet, à l'identique.
+- Aucun lien symbolique ni fichier audio ajouté ; aucun secret trouvé par recherche de mots.
+- Entre a9adac6059 et 767d357ecb : un seul commit, qui ne touche que ce fichier de relecture.
+
+### Pas contrôlé
+- Compilation, tests, captures et sièges sur la tête fusionnée.
+- Le code du paquet n'a pas été relu pour lui-même : seulement ce qui pouvait toucher le lot. Une partie de ses différences a été parcourue, pas lue ligne à ligne.
+- L'effet à l'écran des deux côtés réunis, par exemple l'en-tête du clavier flottant (`synth/FloatingKeyboard.kt:134`, changé par le paquet à toutes les tailles) sous l'étape des boutons du tuto.
+
+### REP-TUTO-6
+Son code a été lu dans son état final, tel qu'il est dans la fusion, pas commit par commit : règles du tuto (`TutoChecks.kt`, `TutoKind.kt`), ajout des parties, courbe, page « + », onglet Audio, panneau. Pas de défaut bloquant ni grave. Un défaut mineur que la relecture de REP-TUTO-7 n'avait pas relevé (constat 1 ci-dessous). Ses autres limites sont déjà aux constats 1 à 4, 7 et 9 à 11 du passage précédent, ou avouées dans son rapport.
+
+### Constats
+- **Bloquant** : aucun.
+- **Grave** : aucun.
+- **Moyen** : aucun neuf. Les moyens du passage précédent restent, la fusion n'y change rien.
+- **Mineur**
+  1. `app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt:662` (REP-TUTO-6). À l'étape du tuto qui pose les parties, si l'écran ne peut pas montrer à la fois la partie ajoutée et le bouton de la suivante, la page ne va plus à la partie ajoutée. Sur un écran bas, on peut donc toucher « + » sans voir la ligne qui vient d'arriver. L'ancienne règle « une partie hors de vue passe d'abord » (Tour 8, R) cède ici. C'est voulu et écrit dans le code, mais absent du rapport. Hors de cette étape, rien ne change.
+  2. `scripts/bench/garde-classes.txt:42` : seules les classes `RepTuto7*` y sont. Les classes `RepTuto6*` n'y sont pas : le pré-vol par cette liste ne les joue pas, il faut les demander.
+
+### Tests à jouer en plus, sur la tête fusionnée
+- `*RepTuto6*` (application et project-model), `*RepTuto7*`, `*L31PlusTilesSeenTest`, `*SimuCma47EtatsTest`, `*SimuConsignesTest`.
+- Mêmes écrans vus par les deux côtés : `*RepEtage1cAudioBigTextTest`, `*Cma89RecordStaysPutTest`, `*RepRestesEcransNotice*`, `*T1811BarsTest`, `*P06ClavierTest`, `*T1817KitTest`, `*L31GuideMelodyInReachTest`.
+- `*Tour9AddKeepsPlaceTest`, `*T9S4AddButtonsStayTest`, `*F14AddPartsInARowTest` pour le constat 1.
 
 Verdict : 0 bloquant, 0 grave

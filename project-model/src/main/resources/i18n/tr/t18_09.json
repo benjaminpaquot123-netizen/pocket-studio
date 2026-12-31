@@ -1,1 +1,6 @@
-{}
+{
+  "Le morceau est vide : c'est la partie « %s » qui joue.": "Şarkı boş: “%s” bölümü çalıyor.",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : « Mon morceau ».": "“%s” hazır, boş. Şarkıya eklemek için: “Şarkım”.",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : Structure › Parties.": "“%s” hazır, boş. Şarkıya eklemek için: Yapı › Bölümler.",
+  "Toujours avec les anciens accords : %s.": "Hâlâ eski akorlarla: %s."
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.T1812StrayCellTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:39:25.818Z" hostname="vm" time="7.746">
+  <properties/>
+  <testcase name="aStrayTouchedAgainGoesWhereItWas" classname="com.pocketstudio.app.rhythm.T1812StrayCellTest" time="6.939"/>
+  <testcase name="allPadsHoldStillToo" classname="com.pocketstudio.app.rhythm.T1812StrayCellTest" time="0.232"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812StrayCellTest.allPadsHoldStillToo
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

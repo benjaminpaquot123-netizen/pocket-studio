@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.T1812FillTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-31T11:18:34.764Z" hostname="vm" time="0.408">
+  <properties/>
+  <testcase name="theTutorialKeepsItsWord" classname="com.pocketstudio.app.rhythm.T1812FillTest" time="0.105"/>
+  <testcase name="theFillSaysItFillsEveryBar" classname="com.pocketstudio.app.rhythm.T1812FillTest" time="0.08"/>
+  <testcase name="oneBarSaysNoMoreThanBefore" classname="com.pocketstudio.app.rhythm.T1812FillTest" time="0.068"/>
+  <testcase name="onAnotherPadTheTutorialsFillSaysEveryBar" classname="com.pocketstudio.app.rhythm.T1812FillTest" time="0.079"/>
+  <testcase name="thePadsAskedForWinOverTheGrid" classname="com.pocketstudio.app.rhythm.T1812FillTest" time="0.072"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812FillTest.theTutorialKeepsItsWord
+BenchPristine: Compose's state pump revived before T1812FillTest.theFillSaysItFillsEveryBar
+BenchPristine: Compose's state pump revived before T1812FillTest.oneBarSaysNoMoreThanBefore
+BenchPristine: Compose's state pump revived before T1812FillTest.onAnotherPadTheTutorialsFillSaysEveryBar
+BenchPristine: Compose's state pump revived before T1812FillTest.thePadsAskedForWinOverTheGrid
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

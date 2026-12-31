@@ -57,7 +57,8 @@ internal fun RhythmViewModel.setLoopPartBody(on: Boolean) {
 internal fun RhythmViewModel.loopOnEdit(now: Project) {
     val before = lastEdited
     lastEdited = now
-    if (before === now || chordsMoving || _loopPart.value || !_followSong.value || !songPlaying()) return
+    if (before === now || chordsMoving || _loopPart.value || !songPlaying()) return
+    if (!_followSong.value && !(followOffForNewPart && openedToEdit)) return
     if (_recording.value || _audioRecording.value != null || _take.value.running) return
     // C18-rythme-389: a stroke on a « Par partie » curve is such an edit; a knob's gesture being recorded is not.
     if (!editedShownScene(before, now, curves = !gestureOn)) return

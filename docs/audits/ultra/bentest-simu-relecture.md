@@ -1,8 +1,8 @@
 # Lot BENTEST-SIMU : relecture neuve
 
-relu : b45cc714b41f872ab0845dbd58b39ead93230f06
+relu : 0137c73f419c7835d577c74171b54e4d61e85137
 
-Relecteur : un sous-agent qui n'a pas écrit le lot, en lecture seule. Relu : les deux commits propres depuis 35ee03cf86ca45ec4b627dbeea0211e55b81566a. **Aucun test lancé** : les résultats restent ceux de l'équipe.
+Relecteur : un sous-agent qui n'a pas écrit le lot, en lecture seule. Relu : les deux commits du lot jusqu'à b45cc714b4, puis le complément jusqu'à la tête, depuis 35ee03cf86ca45ec4b627dbeea0211e55b81566a. **Aucun test lancé** : les résultats restent ceux de l'équipe.
 
 ## Vérifié
 
@@ -19,7 +19,12 @@ Relecteur : un sous-agent qui n'a pas écrit le lot, en lecture seule. Relu : le
 - `cma47_fromHomeAcrossTheGraph` : tuto déjà avancé, rien ne dit où sont les mesures du Drop. Le rapport le dit rouge, en tête.
 - Ce lot seul est donc rouge : **il ne peut entrer qu'avec BENTEST-CMA47** (commit 09638a327d), dont la branche contient déjà cette tête. Ce lot-là change la consigne et réécrit ce test ; sa réparation n'est pas jugée ici.
 
-## Défauts du lot : 5 détails
+## Complément : sept lignes « chemin: »
+
+- Depuis b45cc714b4, seuls le rapport (7 lignes) et cette relecture ont bougé. Les sept tests nommés existent, avec `@Test`, dans la classe dite, et chacun joue l'écran annoncé. Aucune ligne fausse.
+- Une précision (détail) : la ligne CMA-47 nomme le test vert, qui dessine déjà sur les bonnes mesures ; elle ne montre pas le rouge `cma47_fromHomeAcrossTheGraph`, dit juste dessous.
+
+## Défauts du lot : 6 détails (celui du complément et ces cinq)
 
 - `cma47_fromHomeAcrossTheGraph` passerait aussi au vert si l'écran ou la consigne citait seulement des mesures (`ok || situe`), sans que l'étape se valide.
 - `cma47_fromHomeOnTheDropBars` : son commentaire dit les mesures « lues là où l'appli les dit » ; elles sont écrites en dur (0,515 à 0,97).

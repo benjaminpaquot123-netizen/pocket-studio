@@ -48,7 +48,6 @@ import com.pocketstudio.model.tuto.TutoTarget
 import com.pocketstudio.ui.PocketStudioTheme
 import java.io.File
 import org.junit.After
-import com.pocketstudio.model.sceneLabel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -600,6 +599,13 @@ class SimuConsignesTest {
         return morceau()
     }
 
+    /** What says [dit] on the row of the part [n] of the song. */
+    private fun memeLigne(n: Int, quoi: String, dit: (String) -> Boolean): androidx.compose.ui.test.SemanticsNodeInteractionCollection {
+        val menu = compose.onNodeWithTag("part_menu_$n").fetchSemanticsNode()
+        val y = menu.positionInRoot.y; val h = menu.size.height
+        return compose.onAllNodes(SemanticsMatcher(quoi) { mots(it).any(dit) && it.positionInRoot.y < y + h && it.positionInRoot.y + it.size.height > y })
+    }
+
     /** CMA-47 from its first word to its last, the same touches whatever song the course was in: someone who only reads. */
     private fun consigne(nom: String, repris: Boolean = false) {
         val recommencer = "Recommencer le tuto (nouveau morceau vide)"
@@ -634,12 +640,11 @@ class SimuConsignesTest {
         touche("Parties")
         photo("e-CMA-47-$nom-drop-range")
         assertTrue("la consigne dit le geste avec son verbe", "touche trois fois le « + » de la ligne du Drop, pour lire « × 4 »" in texteDe("CMA-47"))
-        // The Drop's own row, and each touch counted: a « + » of another row, or a touch lost, says so at once.
-        val ligne = h.vm.project.value.song.lastIndex
-        assertEquals("la dernière ligne est celle du Drop", "Drop", h.vm.project.value.let { it.sceneLabel(it.song[ligne].scene) })
+        // The Drop's own row, read on the screen, and each touch counted: a « + » of another row, or a touch lost, says so at once.
+        val ligne = (0 until 32).first { n -> compose.onAllNodesWithTag("part_menu_$n").fetchSemanticsNodes().isNotEmpty() && memeLigne(n, "drop") { "· Drop" in it }.fetchSemanticsNodes().isNotEmpty() }
         for (fois in 2..4) {
-            val menu = compose.onNodeWithTag("part_menu_$ligne").performScrollTo().fetchSemanticsNode().boundsInRoot
-            val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) && kotlin.math.abs(it.boundsInRoot.center.y - menu.center.y) < menu.height / 2 })
+            compose.onNodeWithTag("part_menu_$ligne").performScrollTo()
+            val plus = memeLigne(ligne, "plus") { it == "Une fois de plus" }
             plus.assertCountEquals(1)
             plus[0].performClick()
             poser()

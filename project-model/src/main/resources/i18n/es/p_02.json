@@ -2,5 +2,7 @@
   "Cette ambiance remplace les effets en place sur cette piste.": "Este ambiente reemplaza los efectos en uso en esta pista.",
   "Cette ambiance remplace les effets en place, la réverbe et l'écho de cette piste.": "Este ambiente reemplaza los efectos en uso, la reverb y el eco de esta pista.",
   "« %s » (retouché)": "“%s” (retocado)",
-  "Toute la courbe est lissée. « Annuler » la remet comme avant.": "Toda la curva está suavizada. “Deshacer” la deja como antes."
+  "Toute la courbe est lissée. « Annuler » la remet comme avant.": "Toda la curva está suavizada. “Deshacer” la deja como antes.",
+  "%s, plus fort": "%s, más fuerte",
+  "%s, moins fort": "%s, más bajo"
 }

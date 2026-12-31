@@ -61,6 +61,9 @@ import com.pocketstudio.app.help.Glossary
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.Channel
 import com.pocketstudio.model.FxPresets
+import com.pocketstudio.model.fxByAssistant
+import com.pocketstudio.model.curvesByAssistant
+import com.pocketstudio.model.FxPreset
 import com.pocketstudio.model.Macros
 import com.pocketstudio.model.SoundKind
 import com.pocketstudio.model.i18n.tr
@@ -93,6 +96,18 @@ class QuickFxActions(
 )
 
 /**
+ * The open song, for the curves an ambience takes with it: the panel also opens where no mixer shows (under a sound,
+ * the « Effets » window), and [PlayedCurves] is empty there. Left by the open song's view model, taken back when it goes.
+ */
+internal object SongCurves {
+    @Volatile var song: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.model.Project>? = null
+
+    /** The curves of the song strip [ch] is in, as [channel]: the mixer's when it shows, else the open song's. */
+    fun of(ch: Int, channel: Channel): List<com.pocketstudio.model.AutomationLane> =
+        PlayedCurves.ui?.lanes ?: song?.value?.takeIf { it.mixer.channels.getOrNull(ch) == channel }?.automation.orEmpty()
+}
+
+/**
  * Sound play for one track, no technical knobs: ready-made effects named after what they sound
  * like (those that suit [kind] first), then, unless [compact], a pad XY to sweep two of the
  * track's macros at once and the four macros as big knobs.
@@ -101,11 +116,9 @@ class QuickFxActions(
 @Composable
 fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: SoundKind? = null, compact: Boolean = false) {
     val chipColors = pillColors()
-    val current = channel.matchingFx()
-    // P-02 (V2-381): the ambience the settings came from, still named once some of them moved.
-    var lastSeen by rememberSaveable(ch) { mutableStateOf<String?>(null) }
-    androidx.compose.runtime.SideEffect { if (current != null) lastSeen = current.id }
-    val retouched = remember(channel, lastSeen) { if (current != null) null else channel.retouchedFx(lastSeen?.let(FxPresets::byId)) }
+    val ambience = rememberAmbience(ch, channel)
+    val current = ambience.current
+    val retouched = ambience.retouched
     // P-02 (V2-380): the effects of the ambience just chosen take their place above the chips: its chip is brought back.
     var chosen by remember(ch) { mutableStateOf<String?>(null) }
     val bring = remember(ch) { androidx.compose.foundation.relocation.BringIntoViewRequester() }
@@ -130,19 +143,20 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
     // L02 (DIALOG-85): over a chain set by hand (no ready-made ambience matches it), an ambience asks before it overwrites.
     var pending by remember(ch) { mutableStateOf<String?>(null) }
     val effectsSet = channel.activeFx() > 0
-    // C18-rythme-390: an ambience puts its own reverb and echo too, so a send above zero asks as well. Nothing in the
-    // project tells a send set by hand from one the assistant put: the question is asked for both, its words fit both.
+    // C18-rythme-390: an ambience puts its own reverb and echo too, so a send above zero asks as well.
     val sendsSet = channel.sends.any { it > 0f }
     // V2-030: the curves drawn on an effect the ambience [id] replaces leave with it (Project.withoutStaleInsertLanes): said before.
     val curvesGone: (String) -> Int = { id ->
         val after = FxPresets.byId(id)?.let(channel::withFx)
-        if (after == null) 0 else PlayedCurves.ui?.lanes.orEmpty().count { (t) ->
+        if (after == null) 0 else SongCurves.of(ch, channel).count { (t) ->
             t.kind == AutoTarget.INSERT_PARAM && t.ch == ch && channel.inserts.getOrNull(t.slot)?.type != after.inserts.getOrNull(t.slot)?.type
         }
     }
+    // S-60-1: what the assistant put and nobody touched since goes without a question, its curves too (Channel.fxMade).
+    val byHand = remember(channel) { !channel.fxByAssistant }
     // C18-rythme-391: the ambience already lit, touched again, is left as it is (put again, it lost the parts ticked for it).
     val choose: (String) -> Unit = { id ->
-        if (id != current?.id) { if ((current == null && (effectsSet || sendsSet)) || curvesGone(id) > 0) pending = id else put(id) }
+        if (id != current?.id) { if ((current == null && byHand && (effectsSet || sendsSet)) || (curvesGone(id) > 0 && !channel.curvesByAssistant(ch, SongCurves.of(ch, channel)))) pending = id else put(id) }
     }
     pending?.let { id ->
         com.pocketstudio.ui.ScaledAlertDialog(
@@ -245,11 +259,26 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
         Text(tr("Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         if (!compact) {
-            XyPad(ch, channel.macros, actions, tapSets = false)
+            XyPad(ch, channel.macros, actions, tapSets = false, defaults = ambience.defaults)
             // P-02 (V2-382): two quick touches give the ambience's own value back, not the bare rest.
-            MacroKnobs(ch, channel.macros, actions, defaults = Macros.sanitized((current ?: retouched)?.macros ?: Macros.DEFAULTS))
+            MacroKnobs(ch, channel.macros, actions, defaults = ambience.defaults)
         }
     }
+}
+
+/** The ambience of a strip: the [current] one it matches exactly, or the one it was made from ([retouched]). */
+internal class Ambience(val current: FxPreset?, val retouched: FxPreset?) {
+    /** Where two quick touches put a quick control back: this ambience's own value, the bare rest without one. */
+    val defaults: List<Float> = Macros.sanitized((current ?: retouched)?.macros ?: Macros.DEFAULTS)
+}
+
+/** [Ambience] of strip [ch]; P-02 (V2-381): the ambience the settings came from is still known once some of them moved. */
+@Composable
+internal fun rememberAmbience(ch: Int, channel: Channel): Ambience {
+    val current = remember(channel) { channel.matchingFx() }
+    var lastSeen by rememberSaveable(ch) { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.SideEffect { if (current != null) lastSeen = current.id }
+    return remember(channel, lastSeen) { Ambience(current, if (current != null) null else channel.retouchedFx(lastSeen?.let(FxPresets::byId))) }
 }
 
 private fun Modifier.bringIfChosen(chosen: Boolean, bring: androidx.compose.foundation.relocation.BringIntoViewRequester): Modifier =
@@ -322,6 +351,8 @@ internal fun XyPad(
     yFixed: Int? = null,
     /** L02 (DIALOG-89): false in a page that scrolls, where a touch that lifts at once is a scroll's start, not a setting. */
     tapSets: Boolean = true,
+    /** Where two quick touches put the dot back ([Ambience.defaults]). */
+    defaults: List<Float> = Macros.DEFAULTS,
 ) {
     var chosenY by rememberSaveable(ch) { mutableIntStateOf(Macros.SPACE) }
     val yMacro = yFixed ?: chosenY
@@ -331,6 +362,7 @@ internal fun XyPad(
     val dotX by rememberUpdatedState(x)
     val dotY by rememberUpdatedState(y)
     val set by rememberUpdatedState(actions.setMacroPair)
+    val rest by rememberUpdatedState(defaults)
     if (yFixed == null) {
         // The label on its own line: never cut at the left of the chips (a small phone, big text).
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -375,7 +407,7 @@ internal fun XyPad(
                         onTap = if (!tapSets) null else { at ->
                             set(ch, Macros.COLOR, (at.x / size.width).coerceIn(0f, 1f), currentY, xyValue(at.y, size.height.toFloat(), XY_INSET.toPx()))
                         },
-                        onDoubleTap = { set(ch, Macros.COLOR, Macros.DEFAULTS[Macros.COLOR], currentY, Macros.DEFAULTS[currentY]) },
+                        onDoubleTap = { set(ch, Macros.COLOR, rest[Macros.COLOR], currentY, rest[currentY]) },
                     )
                 }
                 .testTag("xy_pad_$ch"),

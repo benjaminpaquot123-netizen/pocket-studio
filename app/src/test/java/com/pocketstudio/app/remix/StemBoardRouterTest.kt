@@ -420,7 +420,9 @@ class StemBoardRouterTest {
         // The two longest, in song order, on pads 12 and 14.
         assertEquals(listOf(11, 13), host.pads.single().map { it.lane })
         assertEquals(listOf(56_000, 32_000), host.pads.single().map { it.pcm.frames })
-        assertEquals("2 phrases sur les pads 12 et 14. À jouer dans Sons › Batterie. Plus de pad libre pour la dernière.", r.state.value.message)
+        // S-42-4 (P-14), « Il n'y a plus de pad libre : le message parle des bouts qui restent vraiment, pas des « dernières ». »:
+        // replaces this test's « Plus de pad libre pour la … » ending (the one left is the first of the song, and the shortest).
+        assertEquals("2 phrases sur les pads 12 et 14. À jouer dans Sons › Batterie. 1 phrase plus courte est restée de côté.", r.state.value.message)
         // None found: said.
         val none = Host(beat())
         router(none, Edits()).let {

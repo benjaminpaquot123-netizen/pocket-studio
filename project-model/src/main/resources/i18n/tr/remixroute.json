@@ -16,8 +16,6 @@
   "Déplier %s": "%s genişlet",
   "Les 4 pistes de %s": "%s şarkısının 4 kanalı",
   "Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.": "Bu şarkının kanalları artık cihazda değil: yeniden ayrıştır.",
-  "Plus de pad libre pour la dernière.": "Sonuncusu için boş pad kalmadı.",
-  "Plus de pad libre pour les %d dernières.": "Son %d tanesi için boş pad kalmadı.",
   "Replier %s": "%s daralt",
   "Trop long pour un pad : %d secondes au plus. Choisis un morceau plus court.": "Bir pad için fazla uzun: en fazla %d saniye. Daha kısa bir parça seç.",
   "Trop long pour une piste : %d minutes au plus. Choisis un morceau plus court.": "Bir kanal için fazla uzun: en fazla %d dakika. Daha kısa bir parça seç.",

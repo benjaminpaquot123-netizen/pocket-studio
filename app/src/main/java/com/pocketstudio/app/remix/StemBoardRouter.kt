@@ -1132,7 +1132,7 @@ class StemBoardRouter(
             trCount(cuts.size, "1 phrase sur le pad %2\$s.", "%1\$d phrases sur les pads %2\$s.", cuts.size, pads) +
                 onDrums() + when {
                     found.left <= 0 -> ""
-                    cuts.size == free.size -> " " + trCount(found.left, "Plus de pad libre pour la dernière.", "Plus de pad libre pour les %d dernières.", found.left)
+                    // S-42-4: the longest are put, so those left are the shorter ones, wherever they come in the song.
                     else -> " " + if (found.left == 1) tr("1 phrase plus courte est restée de côté.") else tr("Phrases plus courtes laissées de côté : %d.", found.left)
                 }
         }

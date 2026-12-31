@@ -95,3 +95,10 @@ correction: 748f2c8256284c78fd74ccc865610b80beddfe08 cinq branches de versions l
 - REP-TUTO-7 et REP-TUTO-6 (fusion 7a0bb034dc), mineurs : `SessionScreen.kt:662`, sur un écran bas, la partie ajoutée peut rester hors de vue (voulu, absent du rapport) ; les classes `RepTuto6*` manquaient à `garde-classes.txt`, ajoutées à l'assemblage.
 - Piège des ateliers neufs : sans `local.properties`, Gradle s'arrête en 9 s et le lanceur rend quand même 0. Compter les tests dans les XML, jamais croire le code de sortie.
 - Preuves : relecture neuve 0 bloquant, 0 grave, quatre réserves mineures (`docs/audits/ultra/paquet-55-preuves-relecture.md`).
+
+## Assemblage (code de la tête réunissant les deux colonnes)
+- Tests d'assemblage : 86 classes, 438 tests, 0 rouge, 35 sautés (34 « drive » de BenchAmeneesProfilesTest, réservés aux sièges ; 1 de T9S4AddButtonsStayTest). Dedans : P-34 (pads, prises, contrôleurs, micro), P-06, P-09, P-39, T18-11, vidéo, MIDI, TutoLot4/5.
+- Rouge annoncé chez REP-DEMO : `BenchAmeneesProfilesTest#theAmeneeIsReady[tuto:jersey_club:8 lang=zh-CN device=foldable font=200 mode=pro]` joué et VERT.
+- Tests de BenStudio Test (`com.pocketstudio.bentest`) en entier : verts avec la pile (677 classes, 3572 tests, 0 rouge) ; depuis, seuls des papiers et `garde-classes.txt` ont bougé.
+- Balayage du tuto : 0 bloqué, 0 grave. Finitions : 8 `deja-fait-faux`, 5 `nom-cite-absent`, 14 `texte-coupe` (techno chapitre 3).
+- `python3 scripts/ci/shards.py selftest` : vert.

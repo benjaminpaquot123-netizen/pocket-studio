@@ -116,4 +116,40 @@ class P40ModelTest {
         assertEquals(listOf(knob(20)), there.midiMap)
         assertEquals(listOf(knob(20)), GuideActions.revert(there, there.guide.history.last().id, 2L).midiMap)
     }
+
+    // --- S-15-1: the hit forgotten ---
+
+    private fun touchesWithout(c: PadChallenge.Challenge, skipped: Int, shake: () -> Long = { 0L }) =
+        c.hits.withIndex().filter { it.index != skipped }.map { (_, h) -> PadChallenge.Tap(h.pad, Math.round(h.beat * c.beatMs) + shake()) }
+
+    /**
+     * Any hit of any level, at any tempo, played by a hand that shakes (up to 25 ms) and rushes or drags (4 %). A touch too
+     * far from its place may be shown as well; the hit forgotten always is. « Boum boum » without its first hit apart (below).
+     */
+    @Test
+    fun theHitForgottenIsTheOneShownWhateverTheHand() {
+        val wrong = ArrayList<String>()
+        var tries = 0
+        for (level in 1..PadChallenge.LEVELS.size) for (bpm in listOf(80.0, 100.0, 120.0)) for (skipped in PadChallenge.LEVELS[level - 1].notes.indices) {
+            if (level == 1 && skipped == 0) continue
+            for (drift in listOf(0.96, 1.0, 1.04)) for (seed in 0 until 40) {
+                val rnd = kotlin.random.Random(seed)
+                val c = PadChallenge.make(level, listOf(8, 9, 10), bpm)!!
+                val taps = c.hits.withIndex().filter { it.index != skipped }
+                    .map { (_, h) -> PadChallenge.Tap(h.pad, Math.round(h.beat * c.beatMs * drift) + rnd.nextLong(-25, 26)) }
+                val matched = PadChallenge.score(c, taps).matched
+                tries++
+                if (matched[skipped]) wrong += "level $level at $bpm, drift $drift, hit $skipped: ${matched.indices.filter { !matched[it] }}"
+            }
+        }
+        assertTrue("${wrong.size} of $tries: ${wrong.groupingBy { it }.eachCount()}", wrong.isEmpty())
+    }
+
+    /** Why the first and the last hit of « Boum boum » cannot be told apart: only the gaps count, and they are the same. */
+    @Test
+    fun controlBoumBoumWithoutItsFirstHitIsPlayedLikeWithoutItsLast() {
+        val c = PadChallenge.make(1, listOf(8, 9, 10), 120.0)!!
+        fun played(skipped: Int) = touchesWithout(c, skipped).let { t -> t.map { it.pad to it.ms - t.first().ms } }
+        assertEquals(played(0), played(3))
+    }
 }

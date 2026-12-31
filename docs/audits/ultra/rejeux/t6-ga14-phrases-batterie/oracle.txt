@@ -1,3 +1,0 @@
-source=docs/audits/ultra/sieges/tour-6/lotG/a
-rejeu.n=18
-rejeu.attendu=Sesler › Davul'da çal.

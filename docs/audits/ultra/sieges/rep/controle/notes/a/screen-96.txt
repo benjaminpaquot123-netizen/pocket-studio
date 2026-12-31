@@ -1,7 +1,0 @@
-Écran 96 (588x1278)
-texte « Force de cette note » @ 325,788
-texte « 59 % » @ 490,785
-curseur [état « 59 % », à 56 %, poignée @ 374,839] @ 353,839
-texte « Copier ces 2 notes » @ 353,911
-texte « Dupliquer » @ 353,983
-texte « Supprimer ces 2 notes » @ 353,1055

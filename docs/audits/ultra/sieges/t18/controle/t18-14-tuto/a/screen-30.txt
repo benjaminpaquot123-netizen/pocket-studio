@@ -1,9 +1,0 @@
-Écran 30 (1200x540)
-icône ✕ @ 1140,60
-texte « Tuto de A à Z » @ 564,60
-bouton « 13 Les effets 0/2 » [coupé] @ 600,121
-bouton « 14 Le mix 0/3 » @ 600,180
-bouton « 15 Le mastering 0/1 » @ 600,261
-bouton « 16 Partage ton morceau 0/2 » @ 600,342
-bouton « Revenir en Simple » @ 600,423
-bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » [coupé] @ 600,492

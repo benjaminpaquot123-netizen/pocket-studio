@@ -1,3 +1,0 @@
-parent: d1a4c8cca8907afb4e54c1ceb1aa3b3164ce940b
-test: RepDemoTraitTest#aStrokeGoesOnOverTheFirstPicture
-rejoué : 2026-12-31T03:12:29.730Z, dans l'arbre de travail au contenu exact de d1a4c8cca8907afb4e54c1ceb1aa3b3164ce940b (commité juste après), gradle-file.sh : « the demonstration is over expected:<120.0> but was:<77.0> » ; vert.xml : le même test, vert, sur le contenu de a4846c31b3567231b7ed7c2d795597cd268566ea

@@ -1,9 +1,0 @@
-Écran 220 (1200x540)
-icône ✕ @ 1140,60
-texte « Tuto de A à Z » @ 564,60
-bouton « 14 Le mix » (rond coché) [coupé] @ 600,112
-bouton « 15 Le mastering » (rond coché) @ 600,162
-bouton « 16 Partage ton morceau En cours · il reste l'étape 2 1/2 » @ 600,256
-bouton « Revenir en Simple » @ 600,351
-bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 600,432
-texte « Quitter le tuto (tu pourras le reprendre) » [coupé] @ 600,496

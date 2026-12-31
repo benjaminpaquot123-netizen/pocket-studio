@@ -1,3 +1,0 @@
-parent: b509664e2e5e5eb724483e019c4e5b58c4df7d53
-test: P06ClavierTest#theFloatingTitleReadsWholeAtEverySizeOfTheInterface
-rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: 116: FR × 1.05, 320 dp: « Clavier » takes 2 lines FR × 1.05, 320 dp: « Pads d'accords » takes 3 lines EN × 1.05, 320 dp: « Keyboard » takes 3 lines EN × 1.05, 320 dp: « Chord pads » takes 2 lines NL × 1.0 » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot

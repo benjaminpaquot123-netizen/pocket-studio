@@ -1,2 +1,0 @@
-route=dialogue:effects_box_16
-nouvelle=0

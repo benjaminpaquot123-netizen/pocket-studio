@@ -1,8 +1,0 @@
-{
-  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "Opslag vol: maak %d MB vrij voor het model en probeer opnieuw.",
-  "le serveur ne répond pas comme prévu": "de server antwoordt niet zoals verwacht",
-  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "Download mislukt: %s. Controleer je internetverbinding en probeer opnieuw.",
-  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "Je nummers zijn beschadigd en gaan niet meer open: dit nummer kan er niet in.",
-  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "Dit nummer is beschadigd en gaat niet meer open: het jouwe kan er niet in.",
-  "« %s » est prête : touche pour l'ouvrir.": "‘%s’ is klaar: tik om het te openen."
-}

@@ -1,3 +1,0 @@
-parent: 82c2c6bed6521404c1d12ea75c2e996c60a3c413
-test: P06NoteTest#inTheSimpleModeTheNoteSaysTheTabsWord
-rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de 8d2ec06ab), test au contenu exact du commit rouge : « java.lang.AssertionError: 45: / FR: « Mon morceau » is not there for Morceau / FR: « Clavier » is not there for Clavier » ; vert.xml : la même classe, dans l'arbre qui porte toutes les corrections du lot

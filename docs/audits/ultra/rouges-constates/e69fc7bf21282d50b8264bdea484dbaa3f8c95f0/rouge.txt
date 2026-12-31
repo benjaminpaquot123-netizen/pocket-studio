@@ -1,3 +1,0 @@
-parent: bad52d10e21c7cd69bc19fc9971a13c199b061ac
-test: RepT17MixCurveTest#theGridStaysUnderMyFingerFromTheFirstPoint
-rejoué : 2026-12-30, worktree jetable détaché à bad52d10e, gradlew --rerun : « java.lang.AssertionError: the grid moved under the finger expected:<DpRect(left=72.0.dp, top=504.0.dp, right=344.0.dp, bottom=640.0.dp)> but was:<DpRect(left=72.0.dp, top=462.0.dp, right=344.0.dp, bottom=598.0.dp)> » ; vert.xml : le même test sur e69fc7bf2

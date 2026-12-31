@@ -1,3 +1,0 @@
-parent: e69fc7bf21282d50b8264bdea484dbaa3f8c95f0
-test: RepT17MixSimpleTest#thePlayOfEachTrackIsInSightOrSaid
-rejoué : 2026-12-30, worktree jetable détaché à e69fc7bf2, gradlew --rerun : « java.lang.AssertionError: ▶ at 634.5.dp is under the fold (624.0) and nothing says the page goes on » ; vert.xml : le même test sur c45c254f5

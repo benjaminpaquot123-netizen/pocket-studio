@@ -280,17 +280,11 @@ internal fun CutZoom(
                             onTouched()
                             val at = view.frameAt(down.position.x)
                             // A touch on a piece's number (the band on top of the curve) ticks it or unticks it and leaves
-                            // the play head (round 3, zone 1, n° 9). A touch on the curve's body places the play head and,
-                            // since tour 6 (control Ba-2, A7), also chooses the piece under it; « Enlever » takes it like
-                            // any other piece shown ticked (C18-remix-107, CutModel.remove). Near a line too, the number wins
+                            // the play head (round 3, zone 1, n° 9). A touch on the curve's body places the play head and
+                            // ticks nothing (V1-158, C18-remix-107). Near a line too, the number wins
                             // over the line it is beside (C18-remix-156); « Un bout » has no numbers.
                             val onNumber = (!grabbing || !model.single) && down.position.y < PIECE_NUMBER_ZONE.toPx()
-                            // Tour 6, control Ba-2 (A7, a left thumb that cannot reach the numbers on top): a touch on a
-                            // piece's body places the play head AND chooses that piece (never unticks it).
-                            if (!onNumber || !model.touchPiece(at)) {
-                                model.cursor = at
-                                if (!grabbing) model.choosePieceAt(at)
-                            }
+                            if (!onNumber || !model.touchPiece(at)) model.cursor = at
                         }
                     }
                 }

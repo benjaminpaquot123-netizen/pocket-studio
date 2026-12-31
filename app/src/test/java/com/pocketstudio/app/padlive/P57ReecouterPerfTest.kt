@@ -5,6 +5,7 @@ import android.os.Looper
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -15,6 +16,7 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.model.addAudioTrack
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -110,6 +112,32 @@ class P57ReecouterPerfTest {
         until("the song plays") { vm.transport.value.playing }
         compose.waitForIdle()
         assertTrue("the sheet stays over the pads", !there("perf_share"))
+    }
+
+    /** The track the pads of a take are on. */
+    private fun com.pocketstudio.model.Project.withAudioTrackAdded(): com.pocketstudio.model.Project {
+        val name = com.pocketstudio.model.DefaultNames.PADS_LIVE
+        val p = addAudioTrack(name)!!
+        val clip = com.pocketstudio.model.AudioClip("pads.wav", name, 2.0, song = true)
+        return p.copy(audioTracks = p.audioTracks.dropLast(1) + p.audioTracks.last().copy(clip = clip))
+    }
+
+    /** One pad whose sound changed during the take: two files, one pad (S-20-1). */
+    @Test
+    fun aPadReloadedCountsOnce() {
+        val vm = messageGone()
+        val spans = listOf(0, 64).map { com.pocketstudio.model.LivePadTake.Span(it, 0.0, 16.0) }
+        val sounds = List<LiveClip?>(65) { LiveClip("a.wav", "Avant", 4) }
+        val record = PerfExport.record(-1, spans, sounds, 0, 16, 120.0)
+        vm.session.edit { p0 ->
+            val p = p0.withAudioTrackAdded()
+            p.copy(padLive = p.padLive.copy(take = record.copy(track = p.audioTracks.last().id)))
+        }
+        compose.waitForIdle()
+        assertEquals("control: two sounds", 2, PerfExport.takeOf(vm.project.value)?.pads?.size)
+        openShare()
+        compose.onNodeWithTag("perf_share").assertExists()
+        assertEquals("pads joués : 1", 1, compose.onAllNodesWithText("pads joués : 1", substring = true).fetchSemanticsNodes().size)
     }
 
     @Test

@@ -29,21 +29,21 @@ fichiers: app/src/main/java/com/pocketstudio/app/remix/CutModel.kt, app/src/main
 | N-77-1 | Je redécoupe la même chanson de la bibliothèque après « Accueil » et un retour par un autre onglet : c'est elle qui s'ouvre, pas celle du projet. | tenté |
 | S-24-1 | Seule la version d'avant tient ma chanson : l'appli me dit quoi faire pour la supprimer. | déjà fait, preuve : `P49BinTest#aSongOnlyTheVersionFromBeforeHoldsSaysHowToFreeIt` |
 
-corrige: S-24-2 | gravité: petit
-corrige: S-33-3 | gravité: petit
-corrige: S-33-4 | gravité: petit
-corrige: S-33-5 | gravité: petit
-corrige: S-33-6 | gravité: petit
-corrige: S-42-6 | gravité: petit
-corrige: S-42-7 | gravité: petit
-corrige: S-42-8 | gravité: petit
-corrige: S-46-5 | gravité: petit
-corrige: S-planche-2 | gravité: petit
-corrige: S-46-4 | gravité: petit
-corrige: S-coupe-2 | gravité: petit
-corrige: S-09-6 | gravité: petit
-corrige: S-39-2 | gravité: petit
-corrige: N-77-1 | gravité: petit
+corrige: S-24-2 | gravité: mineur
+corrige: S-33-3 | gravité: mineur
+corrige: S-33-4 | gravité: mineur
+corrige: S-33-5 | gravité: mineur
+corrige: S-33-6 | gravité: mineur
+corrige: S-42-6 | gravité: mineur
+corrige: S-42-7 | gravité: mineur
+corrige: S-42-8 | gravité: mineur
+corrige: S-46-5 | gravité: mineur
+corrige: S-planche-2 | gravité: mineur
+corrige: S-46-4 | gravité: mineur
+corrige: S-coupe-2 | gravité: mineur
+corrige: S-09-6 | gravité: mineur
+corrige: S-39-2 | gravité: mineur
+corrige: N-77-1 | gravité: mineur
 
 ## Chemins
 chemin: Remix, téléphone tourné pendant la demande de coupe | test: P49CutAskTest#turnedInTheWorkshopTheCutComesBackWithItsTicks

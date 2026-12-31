@@ -266,12 +266,13 @@ data class ExportSummary(
 ) {
     /** Over −1 dBTP: a phone or a platform may crackle on it. */
     val saturates: Boolean get() = (truePeakDb ?: -120.0) > M4aGuard.MAX_DECODED_DBTP + 0.05
-    val tooQuiet: Boolean get() = lufs != null && lufs < -23.0
+    val tooQuiet: Boolean get() = lufs != null && lufs < SOFT_LUFS
     val ready: Boolean get() = lufs != null && !saturates && !tooQuiet
 
     fun durationLine(): String? = seconds?.let { tr("Durée : %s", durationLabel(it)) }
 
-    fun levelLine(): String? = lufs?.let { tr("Niveau : %s", Loudness.describe(it)) }
+    /** V2-215: a file to lower for its peaks is never also told to go up (« très doux : monte un peu le volume »). */
+    fun levelLine(): String? = lufs?.let { tr("Niveau : %s", if (saturates && it <= SOFT_LUFS) tr("assez doux") else Loudness.describe(it)) }
 
     fun peakLine(): String? = truePeakDb?.takeIf { it > -100.0 }?.let { tp ->
         when {
@@ -308,6 +309,9 @@ data class ExportSummary(
     }
 
     companion object {
+        /** Under this a file is very soft ([Loudness.describe]'s last step). */
+        private const val SOFT_LUFS = -23.0
+
         fun durationLabel(seconds: Double): String {
             val total = seconds.roundToInt()
             return if (total >= 60) tr("%d min %d s", total / 60, total % 60) else tr("%d s", total)

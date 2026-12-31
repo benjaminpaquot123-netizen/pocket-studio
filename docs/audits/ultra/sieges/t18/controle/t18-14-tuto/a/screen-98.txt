@@ -1,0 +1,13 @@
+Écran 98 (1200x540)
+texte « Repères pour équilibrer : le kick devant tout, le rumble et la basse juste dessous, le clap présent, le stab et le riff quelques dB derrière. Compare au morceau d'exemple. » @ 600,87
+texte « ▸ Pourquoi ? » @ 600,147
+icône « Réduire » ⌃ @ 600,195
+bouton ✓ «   J'ai compris » @ 600,267
+bouton ▶ «  Écouter l'exemple » @ 600,351
+icône ← «  Précédent » @ 107,432
+icône (liste) « Chapitres » @ 613,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

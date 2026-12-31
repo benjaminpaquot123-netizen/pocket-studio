@@ -1,0 +1,3 @@
+parent: 2f1515c5cf06978db7398dbad31de94c5eef2de8
+test: T1812AcidVmTest#aReadyMadeSoundIsNamed
+rejoué : 2026-12-31, sur 2f1515c5cf même, gradle-file.sh : « java.lang.AssertionError: expected:<Nouveau son : Squelchy> but was:<null> » ; rouges aussi : T1812AcidVmTest#aRandomSoundIsSaid ; vert.xml : la classe au rejeu suivant (sur fb06b5253a, qui contient ce vert)

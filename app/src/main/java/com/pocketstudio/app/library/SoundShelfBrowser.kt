@@ -68,6 +68,7 @@ import com.pocketstudio.model.SoundCharacter
 import com.pocketstudio.model.SoundMarks
 import com.pocketstudio.model.SoundShelves
 import com.pocketstudio.model.StarterWizard
+import com.pocketstudio.model.i18n.listComma
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.ui.Neon
@@ -290,6 +291,8 @@ class ShelfBrowserUi(
     val mineContentOf: (@Composable (List<SoundOption>) -> Unit)? = null,
     /** Audit ultra round 1, n° 11: under the search's sounds, what else answers the words (packs to download). */
     val searchMore: (@Composable (String) -> Unit)? = null,
+    /** T18-17, V2-064: packs asked for under a search (id → its words): in that search their sounds go under [searchMore]. */
+    val searchLate: Map<String, String> = emptyMap(),
     /** T17-117: whether packs are still to come under the search: a search with no hit speaks of them only then. */
     val morePacks: Boolean = false,
     /** Audit ultra round 1, n° 12: words put in the search from outside (a pack's « Voir ses sons »), each new one once. */
@@ -301,6 +304,19 @@ class ShelfBrowserUi(
      * its tile; null for the sounds that take none. The starred ones are the caller's [mine] (one « Favoris », not two).
      */
     val starred: ((SoundOption) -> Boolean?)? = null,
+    /** T18-17, V2-141: what the words typed are remembered by (the library: the same for every family, so they stay). */
+    val searchKey: String = stateKey,
+    /** T18-17, V2-065: turns at each « Voir ses sons », so that the same pack asked for again answers again. */
+    val searchTurn: Int = 0,
+    /** T18-17, V2-142: the other families that hold a favourite, by their shown names (empty: none, or not told here). */
+    val favoritesElsewhere: List<String> = emptyList(),
+    /**
+     * T18-17, V1-104, the library and a live pad's choice: back shows the folders again from a pack's folder opened by itself, or from a
+     * search filled. Elsewhere (a layer's sounds, V2-096) back gives the page before at once.
+     */
+    val backToFolders: Boolean = false,
+    /** The card that holds the browser is folded: back is not for folders nobody sees. */
+    val folded: Boolean = false,
 )
 
 /** Remix audit 1215, X2: « Mes bouts », the pieces cut in the workshop: how many, and what the open folder shows. */
@@ -398,12 +414,14 @@ private const val PAGE = 30
  */
 @Composable
 fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Modifier = Modifier) {
-    var at by rememberSaveable(ui.stateKey) { mutableStateOf(ui.start.orEmpty()) }
-    // T17-21: whether the user moved in the folders: the back gesture goes up only then. On the folder the browser
-    // opened in by itself, it leaves the page, as everywhere else (the « ‹ » still goes up).
+    var query by rememberSaveable(ui.searchKey) { mutableStateOf("") }
+    // T18-17, V2-141: words typed are answered, whatever folder this family opens on.
+    var at by rememberSaveable(ui.stateKey) { mutableStateOf(if (query.isBlank()) ui.start.orEmpty() else "") }
+    // T17-21: whether the user moved in the folders. From a folder opened by itself the back gesture leaves the page (the
+    // « ‹ » still goes up). T18-17, V1-104: in the library ([ShelfBrowserUi.backToFolders]), a pack's or a style's folder
+    // goes up to the families even so; « Favoris », « Récents » and « Ma bibliothèque » still leave.
     var moved by rememberSaveable(ui.stateKey) { mutableStateOf(false) }
     val go: (String) -> Unit = { at = it; moved = true }
-    var query by rememberSaveable(ui.stateKey) { mutableStateOf("") }
     // Lot SONS-1, V26-16 (a live pad's chooser only): a start that comes later (the packs read after opening) is
     // followed while the folder shown is still the first one and nothing is searched; a folder the user opened stays.
     var opened by rememberSaveable(ui.stateKey) { mutableStateOf(ui.start.orEmpty()) }
@@ -411,7 +429,7 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
         if (at == opened && query.isBlank()) at = ui.start.orEmpty()
         opened = ui.start.orEmpty()
     }
-    androidx.compose.runtime.LaunchedEffect(ui.searchAsked) {
+    androidx.compose.runtime.LaunchedEffect(ui.searchAsked, ui.searchTurn) {
         ui.searchAsked?.let { query = it.take(60); go("") }
     }
     val all = remember(ui.shelves, ui.mine) {
@@ -436,7 +454,9 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
     }
     if (gone) go(if (at.startsWith(MINE_FOLDER) && !ui.mine.isNullOrEmpty()) MINE else "")
     val parent = if (at.startsWith(MINE_FOLDER)) MINE else ui.shelves.firstOrNull { s -> s.children.any { it.id == at } }?.id.orEmpty()
-    BackHandler(enabled = at.isNotEmpty() && moved) { go(parent) }
+    BackHandler(enabled = !ui.folded && at.isNotEmpty() && (moved || (ui.backToFolders && !at.startsWith("@")))) { go(parent) }
+    // T18-17, V1-104: a search filled hides the folders: in the library, back shows them again.
+    BackHandler(enabled = !ui.folded && ui.backToFolders && at.isEmpty() && ui.search != null && query.isNotBlank()) { query = "" }
     Column(modifier.fillMaxWidth().testTag("${ui.tag}_browser"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (at.isEmpty() && ui.search != null) {
             val example = remember(ui.shelves, com.pocketstudio.model.i18n.I18n.lang, com.pocketstudio.model.i18n.I18n.everyday) { searchExample(ui.shelves, ui.search) }
@@ -452,12 +472,16 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when {
                     here.isEmpty() && searching && ui.search != null -> {
-                        val hits = remember(query, ui.search) { ui.search.invoke(query.trim()).take(60) }
-                        if (hits.isEmpty()) Text(if (ui.morePacks) tr("Aucun son trouvé : essaie un autre mot, ou télécharge d'autres packs ci-dessous.") else tr("Aucun son trouvé : essaie un autre mot."),
+                        val (late, hits) = remember(query, ui.search, ui.searchLate) {
+                            ui.search.invoke(query.trim()).partition { o -> (o.ref as? SoundRef.Pack)?.let { ui.searchLate[it.packId] } == query.trim() }
+                                .let { (late, now) -> late.take(60) to now.take(60) }
+                        }
+                        if (hits.isEmpty() && late.isEmpty()) Text(if (ui.morePacks) tr("Aucun son trouvé : essaie un autre mot, ou télécharge d'autres packs ci-dessous.") else tr("Aucun son trouvé : essaie un autre mot."),
                             style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                         val fromSearch = ShelfBrowserActions(actions.preview, actions.chooseResult ?: actions.choose, actions.toggleFavorite, actions.remove)
                         Sounds(hits, ui, fromSearch, favoriteKeys, "${ui.tag}_result")
                         ui.searchMore?.invoke(query.trim())
+                        if (late.isNotEmpty()) Sounds(late, ui, fromSearch, favoriteKeys, "${ui.tag}_late")
                     }
                     here.isEmpty() -> {
                         // Remix audit 1215, X2: the pieces cut in the workshop first, before « Récents ».
@@ -467,11 +491,13 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                         }
                         if (recents.isNotEmpty()) FolderRow(RECENTS, tr("Récents"), recents.size, "${ui.tag}_recents") { go(RECENTS) }
                         if (favorites.isNotEmpty()) FolderRow(FAVORITES, tr("Favoris"), favorites.size, "${ui.tag}_favorites") { go(FAVORITES) }
+                        // T18-17, V2-142: a favourite of another family is not lost, it is there.
+                        FavoritesElsewhere(ui)
                         if (!ui.mine.isNullOrEmpty()) FolderRow(MINE, ui.mineTitle ?: tr("Ma bibliothèque"), ui.mine.size, "${ui.tag}_shelf_mine") { go(MINE) }
                         ui.shelves.forEach { s -> FolderRow(s.title, shelfTitle(s.title), s.count, "${ui.tag}_folder_${s.id}") { go(s.id) } }
                         // DIALOG-84 (lot BIBLIO-2): said only where the tiles have a ☆ (T12-35: the ready-made synth sounds too).
                         val starsToCome = ui.starred != null && ui.mine.isNullOrEmpty()
-                        if (favorites.isEmpty() && (all.isNotEmpty() || starsToCome)) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
+                        if (favorites.isEmpty() && ui.favoritesElsewhere.isEmpty() && (all.isNotEmpty() || starsToCome)) Text(tr("Touche ☆ sur un son pour le retrouver dans « Favoris »."),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
                     else -> {
@@ -487,6 +513,7 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                             ).joinToString(" › ")
                         }
                         Header(title, "${ui.tag}_back") { go(parent) }
+                        if (here == FAVORITES || here == MINE) FavoritesElsewhere(ui)
                         val filed = mineFiled
                         when {
                             here == RECENTS -> Sounds(recents, ui, actions, favoriteKeys, "${ui.tag}_sound")
@@ -511,6 +538,17 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
             }
         }
     }
+}
+
+/** T18-17, V2-142: the other families that hold a favourite, if any. */
+@Composable
+private fun FavoritesElsewhere(ui: ShelfBrowserUi) {
+    if (ui.favoritesElsewhere.isEmpty()) return
+    Text(
+        tr("Favoris dans d'autres familles : %s.", ui.favoritesElsewhere.joinToString(listComma())),
+        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+        modifier = Modifier.testTag("${ui.tag}_favorites_elsewhere"),
+    )
 }
 
 /** Some of « Ma bibliothèque »'s sounds: as its caller shows them ([ShelfBrowserUi.mineContentOf]), else as tiles. */

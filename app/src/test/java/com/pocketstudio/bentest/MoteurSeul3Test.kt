@@ -13,7 +13,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.io.File
-import java.util.zip.ZipFile
 
 /**
  * Lot « Moteur seul 3 » (docs/audits/ultra/tri-moteur-seul-v28/VERDICT.md). MS28-03: each song plays to the end of
@@ -117,23 +116,21 @@ class MoteurSeul3Test {
         assertEquals("À REVOIR (charge 99 % de 150 % ou plus, il faut ≤ 50 %)", resultat(5).verdict())
     }
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « quand on clique en bas sur générer rapport il prend uniquement les vert »): the run stays in the app's own journal; alone, it makes no report. */
     @Test
     fun ms28_08_aMoteurSeulRunAloneIsInTheJournalWithoutZeroPlayed() {
         val app = RuntimeEnvironment.getApplication()
         val fichier = File(app.filesDir, MoteurSeul.RAPPORT)
         fichier.delete()
+        Robot.dir(app).deleteRecursively()
         Journal.clear()
         passer(Faux(), fichier)
-        ZipFile(Robot.writeReport(app).zip).use { z ->
-            fun texte(n: String) = z.getInputStream(z.getEntry(n)).readBytes().toString(Charsets.UTF_8)
-            val journal = texte("journal.json")
-            assertTrue(journal, journal.contains("Moteur seul : début"))
-            assertTrue(journal, journal.contains("Moteur seul : fin"))
-            assertTrue(journal, journal.indexOf("Moteur seul : début") < journal.indexOf("Moteur seul : fin"))
-            assertFalse(journal, journal.contains("joué sur"))
-            val mesures = texte("mesures.json")
-            assertFalse(mesures, mesures.contains("joué sur"))
-        }
+        assertTrue(Robot.writeReport(app) == null)
+        val journal = Journal.events.snapshot().joinToString("\n") { it.text }
+        assertTrue(journal, journal.contains("Moteur seul : début"))
+        assertTrue(journal, journal.contains("Moteur seul : fin"))
+        assertTrue(journal, journal.indexOf("Moteur seul : début") < journal.indexOf("Moteur seul : fin"))
+        assertFalse(journal, journal.contains("joué sur"))
         fichier.delete()
     }
 }

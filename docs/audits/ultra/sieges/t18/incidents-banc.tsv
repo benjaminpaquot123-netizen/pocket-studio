@@ -1,0 +1,19 @@
+siege	geste	attente	vu
+controle/rep-filtre-tuto-2/b	65	0	mon erreur : deux gestes envoyés ensemble (écrans 65-66), le second à côté du curseur ; refait seul (67). « Un geste par commande » non respecté non plus au début : plusieurs appels dans un même envoi aux écrans 2, 3, 5, 8-10, 32, 35
+controle/rep-filtre-tuto-2/b	-	0	autres outils : cat, ls, head, tail, grep sur la sortie de l'outil et les fichiers de mon siège (journal, mesures, textes d'écrans, après `fin`) ; un ls du dossier parent (noms seulement) ; Read sur les images
+controle/rep-filtre-tuto/a	244	32	préparation du M4A lente au banc
+controle/rep-filtre-tuto/a			9 à 12 (quatre touches), 89, 184 (geste puis image), 251-252 (deux glissés) ; ordre respecté, résultats normaux
+controle/rep-filtre-tuto/a			lecture des images de l'écran (Read) ; rapport écrit au shell
+controle/rep-filtre-tuto/b			lecture des images (bien plus que 1 par 5 gestes) et du brief, filtres sed/grep/tail sur les écrans, ls/cat du siège, journal.txt et mesures.json relus après `fin`
+controle/rep-filtre-tuto/b			BrokenPipe d'affichage, sans effet
+controle/t1810c/a	1	60	« le banc démarre encore » au premier regarde, puis écran 1
+controle/t1810c/a	60	0	« Plafond d'images atteint » (aussi 66) : écrans lus en texte
+controle/t1810c/a	60	0	ÉCART : plusieurs commandes (une par geste) envoyées d'un coup dans des séries évidentes (cases, tempo, pointillés 60-86, 101-110, 116-125, 130-133, 138-143, 180-182, 190-192) : geste suivant parti sans avoir lu l'écran d'avant
+controle/t1810c/a	5	0	ÉCART : sorties souvent filtrées (haut, lignes du clavier ou bas omis), donc beaucoup d'écrans non lus en entier (5-7, 26-50 en partie, 60-192 en grande partie)
+controle/rep-filtre-tuto-2 (lot)	-	-	fichier écrit hors des sièges : dépôt : docs/audits/ultra/rep-filtre-rapport.md
+controle/t1810c (lot)	160	-	controle/t1810c/a : 2 gestes en un seul appel : cmd-160.txt, cmd-161.txt
+controle/t1810c (lot)	166	-	controle/t1810c/a : 2 gestes en un seul appel : cmd-166.txt, cmd-167.txt
+controle/t1810c (lot)	169	-	controle/t1810c/a : 2 gestes en un seul appel : cmd-169.txt, cmd-170.txt
+controle/t1810c (lot)	179	-	controle/t1810c/a : 3 gestes en un seul appel : cmd-179.txt, cmd-180.txt, cmd-181.txt
+controle/t1810c (lot)	186	-	controle/t1810c/a : 2 gestes en un seul appel : cmd-186.txt, cmd-187.txt
+controle/t1810c (lot)	189	-	controle/t1810c/a : 3 gestes en un seul appel : cmd-189.txt, cmd-190.txt, cmd-191.txt

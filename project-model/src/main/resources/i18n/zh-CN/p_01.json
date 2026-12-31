@@ -1,1 +1,8 @@
-{}
+{
+  "1 note cachée : elle revient avec « + ».": "隐藏了 1 个音符：点“+”就会回来。",
+  "%d notes cachées : elles reviennent avec « + ».": "隐藏了 %d 个音符：点“+”就会回来。",
+  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s 不在音阶里：你的音符放在了 %2$s。关闭“锁定音阶”后，它会留在你点的位置。",
+  "Il y avait déjà des notes ici : la copie s'y ajoute.": "这里已经有音符：副本加在了上面。",
+  "Rien à poser ici : touche les notes en pointillé.": "这里不用放：点虚线音符。",
+  "Force de cette note": "这个音符的力度"
+}

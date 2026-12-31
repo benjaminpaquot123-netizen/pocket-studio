@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.lotb.Cma89RecordStaysPutTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-29T20:54:19.719Z" hostname="vm" time="9.839">
+  <properties/>
+  <testcase name="recordStaysUnderTheFingerAsTheMusicStarts" classname="com.pocketstudio.app.lotb.Cma89RecordStaysPutTest" time="9.231"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

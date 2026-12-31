@@ -46,6 +46,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.i18n.tr
@@ -76,6 +77,9 @@ class SpotRegistry {
      * panel); [Float.MAX_VALUE]: nothing. A control revealed is scrolled above it, never under it.
      */
     var coverTop: Float = Float.MAX_VALUE
+
+    /** T18-14, V2-154: how many [revealTargets] and [SpotNode.reveal] are still scrolling: whoever places the page after one waits for it. */
+    internal var revealing: Int = 0
 
     /** The window's height in pixels (0: not known yet). */
     var windowHeight: Float = 0f
@@ -235,6 +239,8 @@ internal class SpotNode(
      */
     fun reveal(below: Float = 0f, above: Float = 0f, near: Float = above) {
         if (isAttached) coroutineScope.launch {
+            val counted = registry
+            counted?.let { it.revealing++ }
             runCatching {
                 if (width > 0f && height > 0f) {
                     // Audit ultra round 1, n° 34 (seat A b, 200 %): the room asked for (what is above, the tuto's panel
@@ -292,6 +298,7 @@ internal class SpotNode(
                     }
                 } else bringIntoView()
             }
+            counted?.let { it.revealing-- }
         }
     }
 
@@ -729,19 +736,73 @@ suspend fun revealAndCheck(registry: SpotRegistry, targets: List<String>) {
  * lands on the knobs a step names this way.
  */
 suspend fun revealTargets(registry: SpotRegistry, targets: List<String>): Boolean {
-    var found = false
-    for (i in 0 until REVEAL_TRIES) {
-        if (registry.revealOrder(targets).any { registry.reveal(it) }) { found = true; break }
-        kotlinx.coroutines.delay(REVEAL_WAIT_MS)
+    registry.revealing++
+    try {
+        var found = false
+        for (i in 0 until REVEAL_TRIES) {
+            if (registry.revealOrder(targets).any { registry.reveal(it) }) { found = true; break }
+            kotlinx.coroutines.delay(REVEAL_WAIT_MS)
+        }
+        kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
+        // A screen too short for what is over the target too (the cells' line, the tuto's panel unfolded): the target alone, it comes first.
+        if (found && registry.hidden(targets) != null && registry.revealOrder(targets).any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
+        return found
+    } finally {
+        registry.revealing--
     }
-    kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
-    // A screen too short for what is over the target too (the cells' line, the tuto's panel unfolded): the target alone, it comes first.
-    if (found && registry.hidden(targets) != null && registry.revealOrder(targets).any { registry.reveal(it, withHead = false) }) kotlinx.coroutines.delay(REVEAL_SETTLE_MS)
-    return found
 }
 
 /** A scroll into view takes this long at most. */
 private const val REVEAL_SETTLE_MS = 400L
+/** T18-14: a page this near (px) where it was put has not been moved since. */
+private const val PAGE_REST_PX = 2f
+
+/**
+ * T18-14, V2-154: what the finger may point at in [rect], the tuto's panel covering all from [coverTop] down: the part over
+ * the panel, or null when the place (its cell [cell]) is under it. On the panel, the finger showed the wrong button.
+ */
+internal fun overThePanel(rect: Rect, coverTop: Float, cell: Int?, perBar: Int): Rect? = when {
+    rect.bottom <= coverTop -> rect
+    cell != null -> rect.takeIf { com.pocketstudio.app.tuto.fingerAt(rect, cell, perBar).y < coverTop }
+    else -> Rect(rect.left, rect.top, rect.right, coverTop).takeIf { it.height >= rect.height / 3f }
+}
+
+/**
+ * T18-14, V2-154 (second seat a, G2): the fader of the mixer's strip [spot] rings (« console_strip_5 »), in [view]'s semantics.
+ * The strip is taller than the room over the tutorial's panel on a phone lying down: its name showed, its fader did not.
+ */
+internal fun stripFader(view: android.view.View, spot: String): androidx.compose.ui.semantics.SemanticsNode? {
+    val ch = spot.substringAfterLast('_').toIntOrNull() ?: return null
+    val tag = when {
+        spot.startsWith("console_strip_") -> "volume_$ch"
+        // The Mode simple's drums, opened: a pad's row has a fader of its own.
+        spot.startsWith("mix_strip_") -> if (com.pocketstudio.model.Mixer.isPad(ch)) "mix_pad_fader_${ch - com.pocketstudio.model.Mixer.FIRST_PAD}" else "mix_fader_$ch"
+        else -> return null
+    }
+    fun find(node: androidx.compose.ui.semantics.SemanticsNode): androidx.compose.ui.semantics.SemanticsNode? =
+        if (node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == tag) node else node.children.firstNotNullOfOrNull(::find)
+    return (view as? androidx.compose.ui.node.RootForTest)?.semanticsOwner?.unmergedRootSemanticsNode?.let(::find)
+}
+
+/**
+ * [stripFader] brought whole over the tutorial's panel, its foot on the panel's top, by what is missing only (taller than the
+ * room, its top at the page's). [put]: where this left the page the last time, null when it is asked for anew: moved since
+ * by the user, the page stays where they put it. Gives where the page is left; null: no such fader here.
+ */
+internal fun faderOverThePanel(view: android.view.View, registry: SpotRegistry, spot: String, put: Float?): Float? {
+    val fader = stripFader(view, spot) ?: return null
+    val page = generateSequence(fader.parent) { it.parent }.firstOrNull {
+        it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) && it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)
+    } ?: return null
+    val range = page.config[androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange]
+    val at = range.value()
+    // The room changed may have pushed the page back from its own end: not the user's doing.
+    if (put != null && kotlin.math.abs(at - minOf(put, range.maxValue())) > PAGE_REST_PX) return put
+    val missing = (fader.positionInWindow.y + fader.size.height - registry.coverTop).coerceAtMost(fader.positionInWindow.y - page.boundsInWindow.top)
+    if (missing <= 0f) return at
+    page.config[androidx.compose.ui.semantics.SemanticsActions.ScrollBy].action?.invoke(0f, missing)
+    return minOf(at + missing, range.maxValue())
+}
 
 /**
  * n° 20: « Montre-moi »'s finger over the first of [targets] on the screen ([com.pocketstudio.app.tuto.TutoFinger]),
@@ -756,7 +817,8 @@ fun SpotFingerOverlay(registry: SpotRegistry, targets: List<String>, gesture: In
     var origin by remember { mutableStateOf(Offset.Zero) }
     androidx.compose.runtime.LaunchedEffect(gesture, targets) { if (gesture > 0) SpotChecks.record(registry, targets) }
     registry.version.intValue
-    val target = targets.firstNotNullOfOrNull { registry.find(it) }?.translate(-origin.x, -origin.y)
+    val view = androidx.compose.ui.platform.LocalView.current
+    val target = targets.firstNotNullOfOrNull { id -> registry.find(id)?.let { stripFader(view, id)?.boundsInWindow?.takeIf { f -> f.height > 0f } ?: it } }?.let { overThePanel(it, registry.coverTop, cell, perBar) }?.translate(-origin.x, -origin.y)
     Box(Modifier.fillMaxSize().onGloballyPositioned { origin = it.boundsInWindow().topLeft }) {
         com.pocketstudio.app.tuto.TutoFinger(target, gesture, cell, perBar, drag = drag)
     }

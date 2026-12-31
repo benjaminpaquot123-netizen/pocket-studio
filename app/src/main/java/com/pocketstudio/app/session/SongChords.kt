@@ -69,7 +69,10 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.pillColors
 
 /** One scene of the song in « Accords du morceau »: its title and its chords, one a bar. */
-class ChordPartUi(val scene: Int, val title: String, val chords: List<String>, val guessed: Boolean)
+class ChordPartUi(val scene: Int, val title: String, val chords: List<String>, val guessed: Boolean,
+    /** V2-077: this part's chords just changed; the song's other parts that still play their old ones. */
+    val kept: List<String> = emptyList(),
+)
 
 /**
  * « Accords du morceau » (phase 37): the key, the ready-made progressions (named in the key), each
@@ -104,13 +107,18 @@ fun songChordsUi(p: Project, tried: RhythmViewModel.ChordTry?, english: Boolean)
     val plain = (0..6).filter { base.harmony.progressionDegree(it) == it }
     fun names(degrees: List<Int>) = degrees.map { ChordTrack.name(base, it, english) }
     val frozen = Freeze.frozenIds(base)
+    // V2-077: one part's chords changed by hand: the song's other parts, still on theirs, are named under it.
+    val scenes = ChordTrack.songScenes(base)
+    val changed = if (tried == null || tried.progression != null) emptyList() else scenes.filter { s -> tried.chords[s].let { !it.isNullOrEmpty() && it != ChordTrack.chordsOf(base, s) } }
+    val others = scenes.filter { it !in changed && ChordTrack.chordsOf(base, it).isNotEmpty() }.map { base.sceneTitle(it) }
     return SongChordsUi(
         key = "${base.harmony.keyName(english)} ${tr(base.harmony.chordKey.scale.label).inSentence()}",
         progressions = Progression.entries.map { pr -> pr to "${pr.labelIn(base.harmony)}  ·  ${names(ChordTrack.degreesOf(base, pr)).joinToString(" ")}" },
         chosen = tried?.progression,
-        parts = ChordTrack.songScenes(base).map { s ->
+        parts = scenes.map { s ->
             val chords = tried?.chords?.get(s)?.takeIf { it.isNotEmpty() }?.let { c -> List(ChordTrack.bars(base, s)) { c[it % c.size] } } ?: ChordTrack.chordsOf(base, s)
-            ChordPartUi(s, base.sceneTitle(s), names(chords), guessed = tried?.chords?.get(s) == null && ChordTrack.isGuessed(base, s))
+            ChordPartUi(s, base.sceneTitle(s), names(chords), guessed = tried?.chords?.get(s) == null && ChordTrack.isGuessed(base, s),
+                kept = if (s in changed) others else emptyList())
         },
         choices = plain.map { it to pads[it].name(english) },
         tracks = base.instrumentTracks.map { t ->
@@ -266,6 +274,10 @@ private fun PartChords(part: ChordPartUi, choices: List<Pair<Int, String>>, acti
                 }
             }
         }
+        if (part.kept.isNotEmpty()) Text(
+            tr("Toujours avec les anciens accords : %s.", part.kept.joinToString(", ")),
+            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_chords_kept_${part.scene}"),
+        )
     }
 }
 

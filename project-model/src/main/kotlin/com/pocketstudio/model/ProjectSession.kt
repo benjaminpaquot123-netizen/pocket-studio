@@ -46,6 +46,14 @@ class ProjectSession(
     private val _lastSaveError = MutableStateFlow<Throwable?>(null)
     val lastSaveError: StateFlow<Throwable?> = _lastSaveError.asStateFlow()
 
+    /**
+     * Held while the project is read, changed and published: a change made on a worker (the cut screen's first cuts) and
+     * one made by a finger at the same moment each keep the other (REP-ETAGE-1, point 4: the second one written put back
+     * the project it had read before, and the piece just sent to a live pad was gone without a word). Taken again by the
+     * same thread freely (a change made inside another); never held while something is waited for, nor by the audio thread.
+     */
+    private val changing = Any()
+
     private val saveLock = Mutex()
     private var pendingSave: Job? = null
     private var dirty = false
@@ -79,16 +87,20 @@ class ProjectSession(
      */
     fun edit(coalesceKey: String? = null, tag: Any? = null, transform: (Project) -> Project) {
         beforeChange?.invoke()
-        val next = apply(transform)
-        if (history.push(next, coalesceKey, clock(), tag)) publish()
+        synchronized(changing) {
+            val next = apply(transform)
+            if (history.push(next, coalesceKey, clock(), tag)) publish()
+        }
     }
 
     /** Like [edit] but not undoable: for changes the app makes on its own, like following the song. */
     fun editQuietly(transform: (Project) -> Project) {
-        val next = apply(transform)
-        if (next == history.current) return
-        history.replace(next)
-        publish()
+        synchronized(changing) {
+            val next = apply(transform)
+            if (next == history.current) return
+            history.replace(next)
+            publish()
+        }
     }
 
     /**
@@ -97,10 +109,12 @@ class ProjectSession(
      * step it does not apply to as it is (the page there already has sounds).
      */
     fun editEverywhere(transform: (Project) -> Project) {
-        val before = history.current
-        history.rebase { clean(transform(it)) }
-        if (history.current == before) return
-        publish()
+        synchronized(changing) {
+            val before = history.current
+            history.rebase { clean(transform(it)) }
+            if (history.current == before) return
+            publish()
+        }
     }
 
     /**
@@ -109,11 +123,13 @@ class ProjectSession(
      * round); the next save, or [flush] (the app in the background), takes it with it.
      */
     fun showQuietly(transform: (Project) -> Project) {
-        val next = apply(transform)
-        if (next == history.current) return
-        history.replace(next)
-        _project.value = history.current
-        viewPending = true
+        synchronized(changing) {
+            val next = apply(transform)
+            if (next == history.current) return
+            history.replace(next)
+            _project.value = history.current
+            viewPending = true
+        }
     }
 
     /**
@@ -132,18 +148,21 @@ class ProjectSession(
     var beforeChange: (() -> Unit)? = null
 
     /** How many undo steps there are (to note when a live recording starts). */
-    val undoDepth: Int get() = history.undoDepth
+    val undoDepth: Int get() = synchronized(changing) { history.undoDepth }
 
     /** Remix code 1215, R2: the step [undo] would take back, as an identity ([History.top]). */
-    val undoTop: Any? get() = history.top
+    val undoTop: Any? get() = synchronized(changing) { history.top }
 
     /**
      * Turns the quiet edits made since [before] into one undo step (end of a live recording);
      * [depth]: [undoDepth] when it started, so edits made during it fold into the same step.
      */
-    fun commitQuietEdits(before: Project, depth: Int = history.undoDepth) {
-        history.commitFrom(before.sanitized(), depth)
-        publish()
+    fun commitQuietEdits(before: Project, depth: Int = undoDepth) {
+        val from = before.sanitized()
+        synchronized(changing) {
+            history.commitFrom(from, depth)
+            publish()
+        }
     }
 
     /**
@@ -169,29 +188,36 @@ class ProjectSession(
     /** Goes one step back; returns that step's tag (see [edit]), null when untagged or none. */
     fun undo(): Any? {
         beforeChange?.invoke()
-        if (history.undo() == null) return null
-        publish()
-        return history.lastTag
+        synchronized(changing) {
+            if (history.undo() == null) return null
+            publish()
+            return history.lastTag
+        }
     }
 
     /** Goes one step forward again; returns that step's tag, null when untagged or none. */
     fun redo(): Any? {
         beforeChange?.invoke()
-        if (history.redo() == null) return null
-        publish()
-        return history.lastTag
+        synchronized(changing) {
+            if (history.redo() == null) return null
+            publish()
+            return history.lastTag
+        }
     }
 
     /** Writes any pending change now; false when the save failed (the change is still waiting). */
     suspend fun flush(): Boolean {
         pendingSave?.cancel()
-        if (viewPending && !dirty) {
-            dirtySince = clock()
-            dirty = true
+        synchronized(changing) {
+            if (viewPending && !dirty) {
+                dirtySince = clock()
+                dirty = true
+            }
         }
         return saveNow()
     }
 
+    /** Under [changing]. */
     private fun publish() {
         _project.value = history.current
         _canUndo.value = history.canUndo
@@ -212,15 +238,14 @@ class ProjectSession(
 
     /** True when everything up to now is on disk. */
     private suspend fun saveNow(): Boolean = saveLock.withLock {
-        if (!dirty) return@withLock true
-        if (!persist) {
+        // The project taken and « nothing waits any more » said in one go: a change made in between was never written.
+        val snapshot = synchronized(changing) {
+            if (!dirty) return@withLock true
+            val taken = if (persist) history.current.let { p -> saveAs?.invoke(p) ?: p } else null
             dirty = false
             viewPending = false
-            return@withLock true
+            taken ?: return@withLock true
         }
-        val snapshot = history.current.let { p -> saveAs?.invoke(p) ?: p }
-        dirty = false
-        viewPending = false
         try {
             withContext(io) {
                 if (!openingKept) {
@@ -232,11 +257,13 @@ class ProjectSession(
             _lastSaveError.value = null
             true
         } catch (e: CancellationException) {
-            dirty = true  // superseded by a newer save (flush): not an error
+            synchronized(changing) { dirty = true }  // superseded by a newer save (flush): not an error
             throw e
         } catch (e: Exception) {
-            dirty = true
-            dirtySince = clock()  // a full phone: try again later, not at every gesture
+            synchronized(changing) {
+                dirty = true
+                dirtySince = clock()  // a full phone: try again later, not at every gesture
+            }
             _lastSaveError.value = e
             false
         }

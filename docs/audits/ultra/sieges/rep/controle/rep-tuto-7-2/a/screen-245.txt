@@ -1,0 +1,9 @@
+Écran 245 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 12 Les transitions : les passages entre les parties » (rond coché) [coupé] @ 600,139
+bouton « 13 Les effets » (rond coché) @ 600,216
+bouton « 14 Le mix » (rond coché) @ 600,297
+bouton « 15 Le mastering » (rond coché) @ 600,378
+bouton « 16 Partage ton morceau 1/2 » @ 600,459
+bouton « Revenir en Simple » [coupé] @ 600,510

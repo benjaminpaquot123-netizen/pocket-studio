@@ -1,0 +1,17 @@
+parent: 3935d7137cb4af6c522f23165e04d51e6b75c53a
+test: p36_unison_curve_is_the_same_whatever_the_block
+rejoué : 2026-12-30, worktree jetable détaché à 3935d7137c, test du moteur (C++) : sa sortie, telle quelle
+
+engine_tests (scripts/host-tests.sh), commit 3935d7137cb4af6c522f23165e04d51e6b75c53a
+$ engine_tests p36_unison_curve_is_the_same_whatever_the_block
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:543: db < -50.0
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:543: db < -50.0
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:543: db < -50.0
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:543: db < -50.0
+  blocks of 96 against 64: difference -1.4 dB
+  blocks of 192 against 64: difference 2.6 dB
+  blocks of 256 against 64: difference 3.2 dB
+  blocks of 480 against 64: difference 2.0 dB
+[FAIL] p36_unison_curve_is_the_same_whatever_the_block
+FAILURES (4 failures)
+exit code 1

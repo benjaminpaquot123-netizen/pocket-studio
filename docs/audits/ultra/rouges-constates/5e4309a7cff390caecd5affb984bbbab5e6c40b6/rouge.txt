@@ -1,0 +1,3 @@
+parent: 669b9c58554139a769f93470f08f974f364d326d
+test: C18tN6PartsModelTest#theFirstPartMadeItsOwnThenMovedKeepsItsFill
+rejoué : 2026-12-30, atelier jetable détaché à 669b9c585, gradle-file.sh --rerun : « java.lang.AssertionError: its fill is no longer known » ; vert.xml : le même test sur 5e4309a7c

@@ -174,11 +174,14 @@ internal fun RhythmViewModel.onLaunched(slot: Int, scene: Int, step: Int) {
     if (stopAllArmed && !g.hasPending) {
         stopAllArmed = false
         // V1-112: the music is cut, the pads and the effects that sound on their own with it, and the take goes on (« ■ Fin » ends it).
-        if (_take.value.running) {
+        // S-41-4: only a take that already has music in it; one still armed, or starting on this very line, would write silence: it is cancelled.
+        val take = _take.value
+        if (take is com.pocketstudio.app.live.TakeUi.Recording && take.start < step) {
             stopLive()
             liveEffectsToRest()
             return
         }
+        if (take.running) cancelPerformance()
         AppLog.add("■ Tout : tout est arrêté, la lecture aussi")
         toggleTransport(songStep = aloneSongStep())
     }

@@ -1,1 +1,17 @@
-{}
+{
+  "Tes changements valent pour un seul passage de %2$s.": "Deine Änderungen gelten für einen einzigen Durchgang von %2$s.",
+  "Tes changements valent pour les %1$d passages de %2$s.": "Deine Änderungen gelten für alle %1$d Durchgänge von %2$s.",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "Energie 4 braucht eine eigene Variante, und alle %d Teile sind belegt. Leere einen, um weiterzumachen.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "Energie 2 braucht eine eigene Variante, und alle %d Teile sind belegt. Leere einen, um weiterzumachen.",
+  "l'énergie 3 demande une batterie, en plus de la 808 seule.": "Energie 3 braucht ein Schlagzeug, mehr als nur die 808.",
+  "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "Energie 2 behält den Bass, und dieser Teil hat keinen Bass.",
+  "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "Energie 2 schaltet das Schlagzeug stumm, und sonst spielt nichts in diesem Teil.",
+  "l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.": "Energie 1 schaltet Schlagzeug und Bass stumm, und sonst spielt nichts in diesem Teil.",
+  "1 bout n'a pas pu suivre : %2$s": "1 Stück konnte nicht folgen: %2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s": "%1$d Stücke konnten nicht folgen: %2$s",
+  "Rien n'a changé : %s": "Nichts geändert: %s",
+  "Il n'y a plus la place de copier ce bout : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "Kein Platz mehr, um dieses Stück zu kopieren: höchstens %2$d Teile im Song. Entfern welche, um weiterzumachen.",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "Kein Platz mehr, um diese %1$d Stücke zu kopieren: höchstens %2$d Teile im Song. Entfern welche, um weiterzumachen.",
+  "Tu règles le bout %1$d sur %2$d : %3$s.": "Du stellst Stück %1$d von %2$d ein: %3$s.",
+  "« Monter », « Descendre » et « Dupliquer » prennent toute la partie.": "„Nach oben“, „Nach unten“ und „Duplizieren“ nehmen den ganzen Teil."
+}

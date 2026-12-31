@@ -175,7 +175,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 3 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Basse (« 808 », au piano roll). Mesure 1 : Sol1, puis Sol1 qui glisse vers Sol2. Mesure 2 : Mi♭1 qui glisse vers Si♭1 (la quinte), puis Mi♭1 qui glisse vers la mesure 3. « Copier » : la mesure 3 en Do. Mesure 4 : Ré2 tenu, puis le long glissé descendant vers Sol1. « Copier ».",
+          "textPro": "À toi : crée la piste Basse (« 808 », au piano roll). Mesure 1 : Sol0, puis Sol0 qui glisse vers Sol1. Mesure 2 : Mi♭0 qui glisse vers Si♭0 (la quinte), puis Mi♭0 qui glisse vers la mesure 3. « Copier » : la mesure 3 en Do. Mesure 4 : Ré1 tenu, puis le long glissé descendant vers Sol0. « Copier ».",
           "why": "Deux notes qui se chevauchent glissent : en drill, c'est la signature, plusieurs fois par mesure.",
           "check": "notes:bass",
           "length": 16,

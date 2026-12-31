@@ -101,9 +101,17 @@ class RepT17MotsTextsTest {
         }
     }
 
-    /** T17-152: « En coréen, le partage en .zip porte un seul nom. » */
+    /**
+     * T17-152: « En coréen, le partage en .zip porte un seul nom. » Until lot P-42 that name was the one of « Sauvegarder ».
+     * Replaced by N-t17-mots-2: « En coréen, le bouton « Partager le morceau (.zip) » et son aide disent « partager », pas
+     * « enregistrer ». » One name still, on the button and in the help.
+     */
     @Test
     fun koreanZipHasOneName() {
-        assertEquals(text(Lang.KO, "Sauvegarder le morceau en .zip"), text(Lang.KO, "Partager le morceau (.zip)"))
+        val name = text(Lang.KO, "Partager le morceau (.zip)")
+        assertEquals("곡 공유 (.zip)", name)
+        val help = every(Lang.KO).filter { "« Partager le morceau (.zip) »" in it.first }
+        assertTrue("the help names the button", help.isNotEmpty())
+        help.forEach { (fr, ko) -> assertTrue("$fr: $ko", name in ko) }
     }
 }

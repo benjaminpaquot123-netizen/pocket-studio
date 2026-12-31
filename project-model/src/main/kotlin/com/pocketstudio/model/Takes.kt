@@ -166,16 +166,30 @@ fun Project.withPassage(take: PendingTake, base: AudioClip, file: String, second
     val track = audioTracks.firstOrNull { it.id == take.track } ?: return this
     val kept = listOfNotNull(track.clip) + track.otherTakes
     // Round 2, n° 18: the passage sung again is a take of its own, numbered after the others.
-    // V1-231: named as sung again, not as the take it completes.
-    val clip = base.copy(file = file, name = take.name, seconds = seconds, take = track.nextTake()).startedEarlier(leadSeconds, take.bpm, stepsPerBar)
+    // V1-231: named as sung again, not as the take it completes. S-74-9: a voice keeps its speed, in a loop
+    // that followed the tempo too (as a whole take put in its place, [withTake]).
+    val clip = base.placedFor(take, leadSeconds).copy(file = file, name = take.name, seconds = seconds, take = track.nextTake(), fit = false)
+        .startedEarlier(leadSeconds, take.bpm, stepsPerBar, take.punch)
     return withAudioTrack(track.copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1)))
+}
+
+/**
+ * The voice where its bars sung again can go: moved during [take] so near the start that what was put before
+ * it ([leadSeconds]) has no room (« Commence à la mesure 1 »), it is where it was when they were sung, else
+ * the whole would be heard late (S-02-1). Moved anywhere else, it keeps its new place.
+ */
+private fun AudioClip.placedFor(take: PendingTake, leadSeconds: Double): AudioClip {
+    val sung = take.punch?.clip ?: return this
+    if (leadSeconds <= 0.0 || take.bpm <= 0.0 || song != sung.song) return this
+    val begins = start * 15_000.0 / take.bpm + offsetMs - leadSeconds * 1000.0
+    return if (begins >= -AudioClip.MAX_OFFSET_MS) this else copy(start = sung.start, offsetMs = sung.offsetMs, nudgeMs = sung.nudgeMs)
 }
 
 /**
  * The clip once its sound begins [leadSeconds] earlier (a bar sung again before its first word): what
  * it held stays where it was heard. As [AudioClip.afterCutStart]: whole eighths, then the offset.
  */
-private fun AudioClip.startedEarlier(leadSeconds: Double, bpm: Double, stepsPerBar: Int): AudioClip {
+private fun AudioClip.startedEarlier(leadSeconds: Double, bpm: Double, stepsPerBar: Int, punch: PunchIn?): AudioClip {
     if (leadSeconds <= 0.0 || bpm <= 0.0) return this
     val stepMs = 15_000.0 / bpm
     val total = offsetMs - leadSeconds * 1000.0
@@ -184,10 +198,12 @@ private fun AudioClip.startedEarlier(leadSeconds: Double, bpm: Double, stepsPerB
     // Slow songs: the offset does not reach half an eighth, a sixteenth then.
     val at = startBy(2).takeIf { kotlin.math.abs(rest(it)) <= AudioClip.MAX_OFFSET_MS } ?: startBy(1)
     val before = start - at
+    // N-02-1: a loop begun inside the bar sung again keeps its length, its turns come back at the same distance.
+    val sameLoop = !once && punch != null && start < punch.until
     return copy(
         start = at, offsetMs = rest(at).toFloat(), nudgeMs = manualOffsetMs,
-        // The loop holds the steps added, in whole bars; an offset taken up adds none.
-        loopSteps = if (song || before <= 0) loopSteps else (loopSteps + before + stepsPerBar - 1) / stepsPerBar * stepsPerBar,
+        // Else the loop holds the steps added, in whole bars; an offset taken up adds none.
+        loopSteps = if (song || before <= 0 || sameLoop) loopSteps else (loopSteps + before + stepsPerBar - 1) / stepsPerBar * stepsPerBar,
     )
 }
 
@@ -276,11 +292,8 @@ object PendingTakes {
     }
 }
 
-/** [takes] put on their tracks, in order; one a newer take came before is kept in the track's takes, never lost. */
-fun Project.withTakes(takes: List<PendingTake>): Project = takes.fold(this) { p, t -> p.withWaitingTake(t) }
-
 /**
- * [take], read again as the project opens, on its track or in its takes. A few bars sung again
+ * [take], read again as the project opens, on its track or in its takes (a newer take came before it: never lost). A few bars sung again
  * ([PendingTake.punch]) never take the whole voice's place: on their own, they go to its takes.
  */
 fun Project.withWaitingTake(take: PendingTake): Project = (if (take.punch == null) withTake(take) else this).withKeptTake(take)

@@ -1,0 +1,6 @@
+tuto_panel/tab_Sons
+tab_Sons
+dialogue:tuto_chapter_list
+tuto_panel
+tuto_panel/tab_Mix
+tab_Mix

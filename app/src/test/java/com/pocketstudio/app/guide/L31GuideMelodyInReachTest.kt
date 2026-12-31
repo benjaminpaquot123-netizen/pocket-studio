@@ -1,6 +1,7 @@
 package com.pocketstudio.app.guide
 
 import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.human.BenchWindows
@@ -46,11 +47,11 @@ class L31GuideMelodyInReachTest : HumanTester("l31-guide-melody") {
     private fun node(tag: String): SemanticsNode? =
         compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()
 
-    /** The button a card's « À toi : touche « … » » names: it opens a screen (« guide_open_… »). */
+    /** The button a card's « À toi : touche « … » » names: it opens a screen (« guide_open_… ») and stands in the step's own block. */
     private fun opened(): SemanticsNode? =
         compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("opens") { n ->
             n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { null }?.startsWith("guide_open_") == true
-        }, useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()
+        }.and(hasAnyAncestor(hasTestTag("guide_step_block"))), useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()
 
     private fun namedButton(lang: Lang, device: String, font: Int) {
         begin(SeatOptions(lang = lang, device = device, font = font, simple = true))
@@ -63,12 +64,22 @@ class L31GuideMelodyInReachTest : HumanTester("l31-guide-melody") {
         if (centerOf("wizard_create_now") != null) tap("wizard_create_now")
         waitFor("the Guide") { centerOf("guide_bar") != null }
         if (node("guide_panel") == null) tap("guide_bar")
+        // The real Techno song opens on « Ton morceau est prêt ! », which names no button: its first choice leads to the melody's sound.
+        waitFor("the ready card") { node("guide_option_drop") != null }
+        repeat(6) {
+            val more = listOf("guide_card_below", "guide_more_below").firstOrNull { centerOf(it) != null }
+            if (node("guide_option_drop")?.let(::shownWhole) == false && more != null) tap(more)
+        }
+        assertTrue("the first choice not in view\n" + screenLines().joinToString("\n"), node("guide_option_drop")?.let(::shownWhole) == true)
+        tap("guide_option_drop")
+        waitFor("the sound card") { node("guide_card_start.sound") != null }
         waitFor("a card naming a button") { opened() != null }
         act("attends 1")
         val m = ApplicationProvider.getApplicationContext<android.app.Application>().resources.displayMetrics
         val target = opened()
         assertNotNull("no named button\n" + screenLines().joinToString("\n"), target)
-        val b = BenchWindows.drawnBounds(target!!, m)
+        assertTrue("the card does not name the melody's sound", target!!.config[androidx.compose.ui.semantics.SemanticsProperties.TestTag] == "guide_open_melody")
+        val b = BenchWindows.drawnBounds(target, m)
         val floor = node("guide_more_below")?.let { BenchWindows.drawnBounds(it, m).top }
             ?: BenchWindows.drawnBounds(node("guide_panel")!!, m).bottom
         assertTrue(

@@ -1,1 +1,17 @@
-{}
+{
+  "Tes changements valent pour un seul passage de %2$s.": "Tus cambios valen para un solo pase de %2$s.",
+  "Tes changements valent pour les %1$d passages de %2$s.": "Tus cambios valen para los %1$d pases de %2$s.",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "la energía 4 necesita una variante propia, y las %d partes están ocupadas. Vacía una para continuar.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "la energía 2 necesita una variante propia, y las %d partes están ocupadas. Vacía una para continuar.",
+  "l'énergie 3 demande une batterie, en plus de la 808 seule.": "la energía 3 necesita una batería, además de la 808 sola.",
+  "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "la energía 2 conserva el bajo, y esta parte no tiene bajo.",
+  "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "la energía 2 silencia la batería, y no suena nada más en esta parte.",
+  "l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.": "la energía 1 silencia la batería y el bajo, y no suena nada más en esta parte.",
+  "1 bout n'a pas pu suivre : %2$s": "1 trozo no ha podido seguir: %2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s": "%1$d trozos no han podido seguir: %2$s",
+  "Rien n'a changé : %s": "No ha cambiado nada: %s",
+  "Il n'y a plus la place de copier ce bout : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "No queda sitio para copiar este trozo: %2$d partes como máximo en la canción. Quita alguna para continuar.",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "No queda sitio para copiar estos %1$d trozos: %2$d partes como máximo en la canción. Quita alguna para continuar.",
+  "Tu règles le bout %1$d sur %2$d : %3$s.": "Estás ajustando el trozo %1$d de %2$d: %3$s.",
+  "« Monter », « Descendre » et « Dupliquer » prennent toute la partie.": "“Subir”, “Bajar” y “Duplicar” se llevan toda la parte."
+}

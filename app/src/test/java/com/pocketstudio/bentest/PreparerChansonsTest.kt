@@ -1,14 +1,10 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
@@ -74,31 +70,31 @@ class PreparerChansonsTest {
         assertTrue(ChansonsRemix.noms(app).toString(), ChansonsRemix.pretes(ChansonsRemix.noms(app)))
     }
 
-    /** (1)(2) The home's button: its words, its status, and a touch opens the Remix. */
+    /** (1)(2) Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): the button to prepare the songs is in the pack that needs them, with their status; a touch opens the Remix. */
     @Test
-    fun theHomeButtonOpensTheRemixAndSaysTheStatus() {
+    fun thePackOpensTheRemixAndSaysTheStatus() {
         var ouvert = 0
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(preparerRemix = { ouvert++ }), chansonsRemix = deux) }
-        compose.onNodeWithTag("bentest_remix_preparer").performScrollTo()
-        compose.onNodeWithText("Préparer mes 2 chansons").assertExists()
-        compose.onNodeWithText("2 chansons prêtes ✓").assertExists()
-        compose.onNodeWithTag("bentest_remix_preparer").performClick()
+        val remix = listOf(EssaiPaquets.paquet(1, ScenariosRemix.LISTE.take(3).map { it.id }))
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(preparerRemix = { ouvert++ }), chansonsRemix = deux.take(1), paquets = remix) }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        compose.onNodeWithTag("bentest_remix_etat").assertTextContains(ChansonsRemix.etat(deux.take(1)), substring = true)
+        compose.onNodeWithTag("bentest_preparer_remix").performScrollTo().performClick()
         assertEquals(1, ouvert)
     }
 
-    /** (3) Without both songs the run does not start and points to the button; with them it starts. */
+    /** (3) Without both songs the Remix checks do not start and the pack says so; with them they start. */
     @Test
     fun theRemixRunWaitsForTheSongs() {
-        var lance = 0
-        var chansons by mutableStateOf(listOf("remix-exemple-1"))
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRemix = { lance++ }), chansonsRemix = chansons) }
-        compose.onNodeWithTag("bentest_remix").performScrollTo().performClick()
-        assertEquals(0, lance)
-        compose.onNodeWithTag("bentest_remix_manque").assertTextContains("Préparer mes 2 chansons", substring = true)
-        chansons = deux
+        val ids = ScenariosRemix.LISTE.take(3).map { it.id }
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids)), chansons = deux.take(1))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        assertTrue(e.joues.toString(), e.joues.isEmpty())
+        compose.onNodeWithTag("bentest_preparer_remix").assertExists()
+        e.chansons = deux
         compose.waitForIdle()
-        compose.onNodeWithTag("bentest_remix").performScrollTo().performClick()
-        assertEquals(1, lance)
+        compose.onNodeWithTag("bentest_lancer").performScrollTo().performClick()
+        assertEquals(listOf(1 to ids), e.joues)
     }
 
     /** (3) No step asks to import any more: the first one finds the two songs already there and plays one. */

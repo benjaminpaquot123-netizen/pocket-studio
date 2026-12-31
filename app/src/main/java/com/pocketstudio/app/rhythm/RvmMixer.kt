@@ -34,6 +34,7 @@ internal fun RhythmViewModel.clearSolosBody() {
         mixerPushesForTest?.add("strip $ch")
         if (NativeEngine.isAvailable && ch < NativeEngine.MIXER_CHANNELS) NativeEngine.setChannelSolo(ch, false)
     }
+    applyAlone()  // C18-rythme-243: « Écouter seul » still lit keeps its own solos
 }
 
 /** « Tout réentendre » (Prêt à partager ?): strips [chs] no longer muted, in one undo step. */

@@ -633,7 +633,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // REV-L680: nor over a project that could be neither read nor moved aside.
         persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
     ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value) } }
-    val project: StateFlow<Project> = session.project
+    val project: StateFlow<Project> = session.project.also { com.pocketstudio.app.mixer.SongCurves.song = it }
 
     /**
      * The Guide (docs/PLAN-GUIDE.md): its analysis follows the project (debounced, off the main
@@ -1247,6 +1247,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** DIALOG-35: « Suivre » turned off by a new empty part, on again when ▶ stops (Simple mode has no switch for it). */
     internal var followOffForNewPart = false
+
+    /** V2-032: with [followOffForNewPart], « Suivre » was put off by a part opened to edit it: a touch on it still loops it ([loopOnEdit]). */
+    internal var openedToEdit = false
+
+    /** V2-078: the part a try of its chords last called for (-1: none). */
+    internal var chordPartCalled = -1
 
     fun setFollowSong(follow: Boolean) { setFollowSongBody(follow) }
 
@@ -3158,6 +3164,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun cancelExport() { cancelExportBody() }
 
     override fun onCleared() {
+        if (com.pocketstudio.app.mixer.SongCurves.song === project) com.pocketstudio.app.mixer.SongCurves.song = null
         sharePrefs.unregisterOnSharedPreferenceChangeListener(sharedFormatListener)
         liveRemix.close()
         stemBoardMade?.stop()  // the stretch heard alone goes with the screen

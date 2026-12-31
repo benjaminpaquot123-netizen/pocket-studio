@@ -317,7 +317,6 @@
   "une fois": "uma vez",
   "verrouillé": "travado",
   "vide": "vazio",
-  "À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.": "Neste andamento, uma faixa de áudio faz loop depois de 64 compassos: escolha “A música inteira” para que “%s” toque do começo ao fim.",
   "À la double croche": "Na semicolcheia",
   "À la fin :": "No fim:",
   "Ça n'a pas marché : %s": "Não deu certo: %s",
@@ -398,6 +397,5 @@
   "Le micro ne répond pas : réessaie.": "O microfone não responde: tente de novo.",
   "Vider la case": "Limpar a casa",
   "Annuler possible": "Dá para desfazer",
-  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "A música escrita pela tomada e sua faixa “Pads live” serão apagadas.",
   "Touche ● pour enregistrer ta prise.": "Toque em ● para gravar sua tomada."
 }

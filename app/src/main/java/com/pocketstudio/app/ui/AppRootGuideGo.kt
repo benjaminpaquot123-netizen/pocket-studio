@@ -98,6 +98,7 @@ internal fun GuideGoes(shell: Shell) {
             is com.pocketstudio.app.guide.GuideGo.Record -> {
                 melodyShownFor = rhythmVm.projectId
                 rhythmVm.selectTrack(g.track)
+                keysInTheSongsKey(rhythmVm)
                 go(AppTab.Synthe)
                 guideOpen = false
                 guideSpot = listOf("record_start")
@@ -110,4 +111,13 @@ internal fun GuideGoes(shell: Shell) {
         if (tab != from.tab) trail.leave(from, tab)  // T17: « Voir le réglage » is a link, Retour comes back
     }
     shell.guideGo = guideGo
+}
+
+/**
+ * T18-16, V2-114: « Ouvrir le clavier » of the Guide's card shows the notes of the song's key only (« Gamme »), when the
+ * song has one. The chips above the keys still choose the full piano.
+ */
+private fun keysInTheSongsKey(vm: com.pocketstudio.app.rhythm.RhythmViewModel) {
+    if (vm.project.value.harmony.scale == com.pocketstudio.model.Scale.Off) return
+    com.pocketstudio.app.settings.SettingsStore.update(vm.getApplication()) { it.copy(keyLayout = com.pocketstudio.app.settings.KeyLayout.Scale) }
 }

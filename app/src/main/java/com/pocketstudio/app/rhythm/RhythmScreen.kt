@@ -5,6 +5,7 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.ScaledDropdownMenu
 
+import com.pocketstudio.app.acid.restWatched
 import com.pocketstudio.app.learn.spot
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
@@ -74,10 +75,12 @@ import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.ui.input.pointer.PointerEventPass
+import com.pocketstudio.ui.fadingTopEdge
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Remove
@@ -113,6 +116,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -335,18 +339,31 @@ fun RhythmScreen(
     if (kitSheet) KitSheet(kit, kits, actions.chooseKit, close = { kitSheet = false }, chosenId = remember(project) { chosenKitId(project) })
     // The steps' card brought into view on demand (the next-step card's "Voir la grille").
     val gridRequester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // V2-024: « Enregistrer › Les pads »: the pads whole on the screen, whatever the page was left scrolled to.
+    val padsRequester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    var padsSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+    // With the room of the fade above them: the top row stood under it, whole but dimmed.
+    val padsFade = with(androidx.compose.ui.platform.LocalDensity.current) { PADS_FADE.toPx() }
+    LaunchedEffect(PadsInView.asked) {
+        if (!PadsInView.take()) return@LaunchedEffect
+        val size = androidx.compose.runtime.snapshotFlow { padsSize }.first { it.height > 0 }
+        padsRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, -padsFade, size.width.toFloat(), size.height.toFloat()))
+    }
+    // The page came for its pads: the grid does not take their place (V2-149).
+    val forPads = remember { PadsInView.waiting }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val rest = remember(scope) { com.pocketstudio.app.acid.FingerRest(scope, 1_000L) }
     val showGrid: () -> Unit = { scope.launch { gridRequester.bringIntoView() } }
     // Lot F22 (SONS-19): a pad played holds the grid's page (it turned with the playhead under the finger).
     var padPlayed by remember { mutableIntStateOf(0) }
     val playPad: (Int) -> Unit = { lane -> actions.hitPad(lane); padPlayed++ }
     val steps: @Composable (cellMax: androidx.compose.ui.unit.Dp, lying: Boolean) -> Unit = { cellMax, lying ->
         Box(Modifier.bringIntoViewRequester(gridRequester)) {
-            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed, lying = lying)
+            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed, lying = lying, rest = rest, openOnCells = !forPads)
         }
     }
     // On a tablet the pads stay on the left and the steps of the chosen pad on the right.
-    androidx.compose.foundation.layout.BoxWithConstraints(modifier.testTag("rhythm")) {
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.testTag("rhythm").restWatched(rest)) {
     // Lot 2 (audit 35): a tablet lying down (the A11: 528 dp high) cut the fourth row of pads;
     // there the pads are as high as the screen lets four rows and the kit's line fit.
     // A tablet by the device (not by the dp left at 130 %, where the A11 lying down gets one column).
@@ -355,7 +372,13 @@ fun RhythmScreen(
     // Lying down: a tablet whatever its columns (one at 130 %), or a screen wide enough for two.
     // SONS-84 (tour 4, phone lying down): beside the rail the page is 720 dp wide, two panes already (TWO_PANES_LYING_FROM)
     // but under TWO_PANES_FROM, so the pads kept their upright height and the third row went under the fold.
-    val lying = landscape && maxWidth > maxHeight && (tablet || com.pocketstudio.ui.twoPanes(maxWidth, maxHeight))
+    // V2-149: a small phone lying down (640 dp less the rail) is under it too: its own two columns, the grid the wider.
+    // Not in a tutorial, whose panel is laid out on the single column.
+    val narrowLying = landscape && !tablet && !tutoOn && maxWidth > maxHeight && !com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
+    val smallLying = narrowLying && maxWidth >= SMALL_LYING_FROM
+    // The same phone in big text has no width left for two columns: one, whose two rows of cells hold in the page together.
+    val lowCells = if (narrowLying && !smallLying) ((maxHeight - LOW_CELLS_ROOM) / 2).coerceIn(24.dp, 110.dp) else null
+    val lying = smallLying || landscape && maxWidth > maxHeight && (tablet || com.pocketstudio.ui.twoPanes(maxWidth, maxHeight))
     // At least 48 dp on the glass: at 130 % that is 37 dp of the interface.
     val minPad = 48.dp / com.pocketstudio.ui.LocalUiScale.current
     val fitPad = if (lying) ((maxHeight - LYING_ROOM) / 4).coerceIn(minPad, 150.dp) else null
@@ -363,7 +386,7 @@ fun RhythmScreen(
     // second row of steps under the fold: the pads give up height down to 48 dp on the glass, and
     // the cells keep a phone's height.
     val upright = tablet && !landscape && !com.pocketstudio.ui.twoPanes(maxWidth, maxHeight)
-    val cellMax = if (upright) UPRIGHT_CELL else 110.dp
+    val cellMax = lowCells ?: if (upright) UPRIGHT_CELL else 110.dp
     val uprightPad = if (upright) ((maxHeight - UPRIGHT_ROOM) / 4).coerceIn(minPad, TABLET_COLUMN_PAD_HEIGHT) else null
     // Lot C02-R: since lot C01 the pads' record bar is always there; upright on a tablet its own line
     // pushed the second row of steps under the fold (the pads were already at 48 dp on the glass).
@@ -377,32 +400,82 @@ fun RhythmScreen(
             }
         }
     } else kitBar
-    com.pocketstudio.ui.AdaptivePanes(
+    val padsPane: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
+        header(showGrid)
+        Box(Modifier.onSizeChanged { padsSize = it }.bringIntoViewRequester(padsRequester)) {
+            PadGrid(project, transport.selectedPad, live, playPad, onHold = hold, kitBar = kitBar, fitHeight = fitPad)
+        }
+        record?.invoke()
+        GrooveCard(project, transport, actions, simple)
+    }
+    val stepsPane: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
+        steps(cellMax, lying)
+        PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
+    }
+    if (smallLying) SmallLyingPanes(padsPane, stepsPane)
+    else com.pocketstudio.ui.AdaptivePanes(
         Modifier,
         spacing = 8.dp,
         // Owner (2026-11-04): scrolled, the pads and cells fade under « Partie : A » (no row cut in half against it).
         fadeTop = true,
-        first = {
-            header(showGrid)
-            PadGrid(project, transport.selectedPad, live, playPad, onHold = hold, kitBar = kitBar, fitHeight = fitPad)
-            record?.invoke()
-            GrooveCard(project, transport, actions, simple)
-        },
-        second = {
-            steps(cellMax, lying)
-            PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
-        },
+        first = padsPane,
+        second = stepsPane,
         // The phone keeps its order: the steps right under lower pads, the first row of cells on screen.
         phone = {
             header(showGrid)
-            PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
+            Box(Modifier.onSizeChanged { padsSize = it }.bringIntoViewRequester(padsRequester)) {
+                PadGrid(project, transport.selectedPad, live, playPad, compact = true, onHold = hold, kitBar = phoneKitBar, fitHeight = fitPad ?: uprightPad)
+            }
             if (!recordBesideKit) record?.invoke()
-            steps(cellMax, false)
+            steps(cellMax, lowCells != null)
             PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
             GrooveCard(project, transport, actions, simple)
         },
     )
     }
+}
+
+/** The page's width from which a small phone lying down gets its two columns (V2-149). */
+private val SMALL_LYING_FROM = 480.dp
+
+/** What the page keeps over and between two rows of low cells (its fade at the top, their gap). */
+private val LOW_CELLS_ROOM = 20.dp
+
+/** V2-149: [com.pocketstudio.ui.AdaptivePanes]' two columns on a page too narrow for it, the steps the wider (its cells stay touchable). */
+@Composable
+private fun SmallLyingPanes(
+    pads: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+    steps: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) {
+    Row(Modifier.fillMaxSize().padding(horizontal = 6.dp)) {
+        listOf(0.42f to pads, 0.58f to steps).forEach { (share, content) ->
+            val state = rememberScrollState()
+            Column(
+                Modifier.weight(share).fillMaxHeight().fadingTopEdge(state).verticalScroll(state).padding(6.dp, 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp), content = content,
+            )
+        }
+    }
+}
+
+/** The page's fade at its top once scrolled (fadingTopEdge's height): the pads shown on demand stand clear of it. */
+private val PADS_FADE = 28.dp
+
+/** V2-024: « Enregistrer › Les pads » asks the page to show its pads whole; done once, as the page comes (or at once, already there). */
+internal object PadsInView {
+    var asked by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+    private var done = 0
+
+    /** Whether the pads are still to show. */
+    val waiting get() = asked != done
+
+    fun ask() {
+        asked++
+    }
+
+    /** Whether the pads are still to show, answered once. */
+    fun take(): Boolean = waiting.also { done = asked }
 }
 
 /**
@@ -795,6 +868,10 @@ private fun StepGrid(
     padPlayed: Int = 0,
     /** A phone lying down: the grid's pane is short (SONS-84). */
     lying: Boolean = false,
+    /** What the page brings in sight once the finger rests (V2-112). */
+    rest: com.pocketstudio.app.acid.FingerRest,
+    /** Lying down, the page opens on the cells (V2-149). */
+    openOnCells: Boolean = true,
     /** The interface reads right to left (Arabic): the grid, kept left to right, says where it starts (tour 9, F051). */
     rtl: Boolean = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl,
 ) = com.pocketstudio.ui.LeftToRight {
@@ -828,10 +905,15 @@ private fun StepGrid(
     val tutoActive = com.pocketstudio.app.tuto.TutoHints.active
     LaunchedEffect(tutoActive) { if (tutoActive) follow = false }
     // 0 hits, 1 rolls, 2 pan, 3 pitch.
+    val folds = com.pocketstudio.ui.LocalFoldStore.current
     var tool by rememberSaveable { mutableIntStateOf(0) }
     var picked by rememberSaveable { mutableIntStateOf(-1) }
     // The bar shown when it was picked: its sliders leave with that bar (C18T-63).
     var pickedBar by rememberSaveable { mutableIntStateOf(-1) }
+    // The pad it was picked on: another pad's hit on that step was never touched (V2-113).
+    var pickedPad by rememberSaveable { mutableIntStateOf(-1) }
+    // How many times a hit was picked: the same one touched again shows its slider too.
+    var picks by remember { mutableIntStateOf(0) }
     // A hit held: its force and roll menu, on the part, the pad and the bar it was opened on, never on others (C18T-63).
     var rollStep by rememberSaveable { mutableIntStateOf(-1) }
     var rollScene by rememberSaveable { mutableIntStateOf(-1) }
@@ -851,11 +933,18 @@ private fun StepGrid(
     var allPads by rememberSaveable { mutableStateOf(false) }
     // « Tuto de A à Z »: its dotted cells on this pad still to touch. Testers (lot « tuto 3 »): the bar holding
     // them is the one shown (the second bar was out of sight), and the page does not turn with the music meanwhile.
+    val tutoLoud = com.pocketstudio.app.tuto.tutoLoudHits(project)[lane].orEmpty()
     val tutoLeft = com.pocketstudio.app.tuto.TutoHints.cells?.takeIf { it.first == lane }?.second
         ?.filter { it < project.drums.steps && it !in hits }?.sorted().orEmpty()
             // ... or the hits it asks to take away (crossed out), on their bar too.
             .ifEmpty { com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.filter { it in hits }?.sorted().orEmpty() }
-    val tutoDemo = com.pocketstudio.app.tuto.TutoHints.demo
+            // ... or those it wants softer (T18-14, V1-023): the ghosts of bar 2 were left out of sight.
+            .ifEmpty { tutoLoud.sorted() }
+    // C18-rythme-313: a gesture of the user's puts « Montre-moi » away while the tutorial's panel still says it shown: from
+    // then on the page is theirs (it turned under the finger, to the first cell left, and cut the stroke).
+    var demoPutAway by remember { mutableStateOf(false) }
+    LaunchedEffect(com.pocketstudio.app.tuto.TutoHints.step, com.pocketstudio.app.tuto.TutoHints.demo) { demoPutAway = false }
+    val tutoDemo = com.pocketstudio.app.tuto.TutoHints.demo && !demoPutAway
     // Testers (lot « tuto 5 »): the page never turns by itself after a touch (it turned under the finger, a
     // banner over the cells): the tutorial's line over the grid says where the cells left are, a touch goes
     // there. It is placed once when a step begins (the user's « Étape suivante »), and follows « Montre-moi ».
@@ -868,6 +957,11 @@ private fun StepGrid(
     // not in the Mode simple (no tool chips there), nor into a new tutorial step (a touch to erase set the hit to 55 %).
     LaunchedEffect(simple) { if (simple) tool = 0 }
     LaunchedEffect(tutoStep) { if (tutoActive) tool = 0 }
+    fun putDemoAway() {
+        if (!com.pocketstudio.app.tuto.TutoHints.demo) return
+        demoPutAway = true
+        tutoPlacedFor = com.pocketstudio.app.tuto.TutoHints.step
+    }
     LaunchedEffect(tutoStep, tutoLeft.isNotEmpty(), tutoDemo) {
         if (tutoLeft.isEmpty()) return@LaunchedEffect
         if (!tutoDemo && tutoPlacedFor == tutoStep) return@LaunchedEffect
@@ -901,6 +995,7 @@ private fun StepGrid(
     val barNow by rememberUpdatedState(bar)
     // A touch on the cells keeps the bar it was made on in sight (« Suivre » off), whatever the tool (C18T-63).
     fun holdBar() {
+        putDemoAway()
         // … or held under the finger after the music stopped.
         if (followedBar >= 0 || barNow != chosenBar) {
             chosenBar = barNow
@@ -984,7 +1079,12 @@ private fun StepGrid(
                 )
             } },
             chip = {
-                FilterChip(selected = allPads, onClick = { allPads = !allPads; toTop = allPads && !tutoActive }, label = { Text(tr("Tous les pads"), maxLines = 1, softWrap = false) }, colors = chipColors,
+                FilterChip(selected = allPads, onClick = {
+                    allPads = !allPads
+                    toTop = allPads && !tutoActive
+                    // V2-018: the grid asked for shows, though the card was folded.
+                    folds.setFolded("Pas", false)
+                }, label = { Text(tr("Tous les pads"), maxLines = 1, softWrap = false) }, colors = chipColors,
                     modifier = Modifier.testTag("all_pads"))
             },
         )
@@ -1044,11 +1144,6 @@ private fun StepGrid(
                 copy = com.pocketstudio.app.tuto.TutoHints.copy.takeIf { com.pocketstudio.app.tuto.TutoHints.copyOnGrid },
                 toPad = askedPad(project)?.takeIf { it != lane }?.let { asked -> padName(project, asked) to { actions.selectPad(asked) } },
             )
-            // Tour 11, lot R, N3: a hit to take away on this bar while the line speaks of dotted cells (both on this
-            // pad) is said too, never a cross with no word.
-            val erasingLine = tutoLeft.isNotEmpty() && com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.containsAll(tutoLeft) == true
-            val crossesHere = com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.count { it / per == bar && it in hits } ?: 0
-            if (crossesHere > 0 && !erasingLine) TutoCrossesSaid(crossesHere)
         }
         if (allPads) {
             // Its own scope: the step read here composes this grid alone again.
@@ -1062,7 +1157,8 @@ private fun StepGrid(
         // A finger drawn across the cells paints hits (or erases them, when the first cell had one).
         val latestHits by rememberUpdatedState(hits)
         val latestActions by rememberUpdatedState(actions)
-        val loopSteps = project.drums.steps
+        // Read live, not a key of the gesture: « Montre-moi » put away by the stroke may loop on another length.
+        val loopSteps by rememberUpdatedState(project.drums.steps)
         // T14-TUTO-4, N26: one text « 1 → » in a right-to-left line is drawn « → 1 » (the bidi order): the grid reads
         // left to right, so its mark is laid out left to right too, cell 1 first and the arrow after it.
         // Lot TUTO-3, TUTOB-29 (RhythmHeadTutoTest, ar at 200 %): with the tutorial's panel folded over the screen, this
@@ -1074,12 +1170,20 @@ private fun StepGrid(
                 Text("→", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, modifier = Modifier.testTag("grid_reading_arrow"))
             }
         }
-        Box { Column(
+        // V2-149: lying down on a phone, whatever stands over the cells (a long pad name, big text), the page opens on both rows.
+        val cellsBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        LaunchedEffect(lying) {
+            if (lying && openOnCells && !tutoActive && !folds.isFolded("Pas")) {
+                repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+                runCatching { cellsBring.bringIntoView() }
+            }
+        }
+        Box(Modifier.bringIntoViewRequester(cellsBring)) { Column(
             verticalArrangement = Arrangement.spacedBy(4.dp),
             // Revealed with the bar pages and the tuto's line over it (where the cells left are, a touch away).
             modifier = Modifier.spot("step_cells", tr("Glisse pour poser"), revealFrom = STEP_CELLS_HEAD).testTag("step_cells").then(pageHeld).then(
                 if (tool != 0) Modifier
-                else Modifier.pointerInput(bar, per, loopSteps) {
+                else Modifier.pointerInput(bar, per) {
                     val cols = (per / 2).coerceAtLeast(1)
                     fun cellAt(at: androidx.compose.ui.geometry.Offset): Int? {
                         if (size.width <= 0 || size.height <= 0) return null
@@ -1094,6 +1198,7 @@ private fun StepGrid(
                             ?: return@awaitEachGesture
                         val first = cellAt(down.position)
                         val on = first == null || first !in latestHits
+                        putDemoAway()
                         // Tour 6 lot 1 (U6): painted cells keep their bar in sight too.
                         if (follow) {
                             chosenBar = bar
@@ -1103,7 +1208,7 @@ private fun StepGrid(
                         // The stroke always ends as one undo step, even cut short (the screen left
                         // mid-stroke cancels this gesture: review m9).
                         try {
-                            first?.let { latestActions.paintStep(it, on) }
+                            latestActions.paintStep(first ?: NO_CELL, on)
                             fun paint(at: androidx.compose.ui.geometry.Offset) {
                                 val step = cellAt(at)
                                 if (step != null && step != last) {
@@ -1130,6 +1235,8 @@ private fun StepGrid(
                 cells, cells.filter { hits[it] != null || project.drums.lanes[lane].covering(it) != null }.toSet(), bar * per, (bar + 1) * per,
             )
         }
+        // T18-14, V1-023: every cell hit, the first one to soften.
+        val loudRing = com.pocketstudio.model.tuto.TutoPlay.ringed(tutoLoud, emptySet(), bar * per, (bar + 1) * per)
         // Lot RYTHME-3, SONS-18: the name the pad shows, said once for all its cells.
         val padSaid = padName(project, lane)
         for (row in 0 until 2) {
@@ -1154,7 +1261,7 @@ private fun StepGrid(
                     val pastLoop = ownLoop && step >= padLoop
                     // The hit (or the triplet) here never plays, wherever the cell is.
                     val unheard = (hit != null || ownerHit != null) && at >= padLoop
-                    val isPicked = tool >= 2 && step == picked && pickedBar == bar && hit != null
+                    val isPicked = tool >= 2 && step == picked && pickedBar == bar && pickedPad == lane && hit != null
                     // Empty cells are hollowed into the panel; the beats a little lighter.
                     val fill = Color.Black.copy(alpha = if (isBeat) 0.16f else 0.28f)
                     val cell = RoundedCornerShape(7.dp)
@@ -1182,12 +1289,14 @@ private fun StepGrid(
                                 if (tool == 4) {
                                     // « Force »: a touch on a hit sets its strength by where it lands
                                     // (top = full); the slider below then fine-tunes it.
-                                    Modifier.pointerInput(at, (hit ?: ownerHit) != null, project.drums.steps) {
+                                    Modifier.pointerInput(at, lane, (hit ?: ownerHit) != null, project.drums.steps) {
                                         detectTapGestures { touch ->
                                             if (step < project.drums.steps) holdBar()
                                             if ((hit ?: ownerHit) != null && step < project.drums.steps) {
                                                 picked = at
                                                 pickedBar = barNow
+                                                pickedPad = lane
+                                                picks++
                                                 actions.setHitVelocity(at, (1f - touch.y / size.height).coerceIn(0f, 1f))
                                             }
                                         }
@@ -1202,13 +1311,17 @@ private fun StepGrid(
                                                 // Tour 6 lot 1 (U6): a cell touched keeps its bar in sight (« Suivre » off): the page
                                                 // turned with the playhead and the hit just put went out of sight.
                                                 holdBar()
+                                                // V2-113: the last hit touched is the one « Place », « Hauteur » and « Force » then set,
+                                                // whatever the tool it was touched with. An empty cell these tools leave empty keeps it.
+                                                if (tool < 2 || hit != null || ownerHit != null) {
+                                                    picked = at
+                                                    pickedBar = barNow
+                                                    pickedPad = lane
+                                                    picks++
+                                                }
                                                 when (tool) {
                                                     0 -> actions.toggleStep(step)
                                                     1 -> actions.cycleRoll(at)
-                                                    else -> if ((hit ?: ownerHit) != null) {
-                                                        picked = at
-                                                        pickedBar = barNow
-                                                    }
                                                 }
                                             }
                                         },
@@ -1221,6 +1334,9 @@ private fun StepGrid(
                                                 rollPad = lane
                                                 rollBar = barNow
                                                 rollStep = of
+                                                picked = of
+                                                pickedBar = barNow
+                                                pickedPad = lane
                                             }
                                             // A hit: its force and its roll; a step a triplet covers: the triplet's. Tour 6 (H3, decided): an
                                             // empty cell gets its hit AND the menu at once (« Doux » one long press away, as the tutorial says).
@@ -1248,6 +1364,7 @@ private fun StepGrid(
                                         com.pocketstudio.app.tuto.TutoHints.dottedState(lane, step).orEmpty()
                                     hit != null && com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.contains(step) == true ->
                                         stepState(hit) + ", " + tr("barré : à enlever")
+                                    hit != null && step in tutoLoud -> stepState(hit) + ", " + tr("en pointillé : à adoucir")
                                     else -> stepState(hit)
                                 } + if (unheard) ", " + tr("hors de la boucle, ne joue pas") else ""
                             }
@@ -1324,6 +1441,7 @@ private fun StepGrid(
                             CellNumber(step % per, startMark = rtl && !roomForTheMark, onHit = velocity != null, dotted = tutoLeft.isNotEmpty() && step in tutoLeft, Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).testTag("cell_no_$step"))
                         }
                         if (erasing) com.pocketstudio.app.tuto.TutoEraseCell()
+                        else if (velocity != null && step in tutoLoud) com.pocketstudio.app.tuto.TutoSoftenCell(ring = ringStep == null && step == loudRing)
                         // A triplet begun on the bar before opens its settings here, from the first cell of this page.
                         if (sheetHit != null && (step == rollStep || (rollStep < bar * per && step == bar * per))) {
                             val of = rollStep
@@ -1341,6 +1459,14 @@ private fun StepGrid(
             }
         }
         }
+        }
+        if (tutoActive) {
+            // Tour 11, lot R, N3: a hit to take away on this bar while the line speaks of dotted cells (both on this
+            // pad) is said too, never a cross with no word. V2-100: under the cells, never over them (a cell put by
+            // mistake pushed the grid down, and the touch that takes it back fell elsewhere).
+            val erasingLine = tutoLeft.isNotEmpty() && com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.containsAll(tutoLeft) == true
+            val crossesHere = com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.count { it / per == bar && it in hits } ?: 0
+            if (crossesHere > 0 && !erasingLine) TutoCrossesSaid(crossesHere)
         }
         if (!simple) Row(Modifier.fadingHorizontalScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             FilterChip(selected = tool == 0, onClick = { tool = 0 }, label = { Text(tr("Coups")) }, colors = chipColors)
@@ -1360,16 +1486,24 @@ private fun StepGrid(
         var filled by remember(lane) { mutableStateOf(false) }
         val padMuted = project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(lane))?.mute == true
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(tr("Remplir"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.wholeInTuto(tutoActive))
             // Tour 9, S56: during a tutorial step asking for cells on this pad, a fill places those cells (on its grid,
             // else all of them) and keeps the hits there: the pad's fill wiped them and added cells the step's check refused.
             val dotted = com.pocketstudio.app.tuto.TutoHints.cells?.takeIf { tutoActive && it.first == lane }?.second
                 ?.filter { it < project.drums.steps }.orEmpty()
+            // V2-150: a fill writes every bar of the loop, not the one shown: it says so (the tutorial's fills its dotted cells only).
+            Text(
+                if (dotted.isNotEmpty() || bars <= 1) tr("Remplir") else tr("Remplir") + " · " + trCount(bars, "1 mesure", "%d mesures"),
+                style = MaterialTheme.typography.bodySmall, modifier = Modifier.wholeInTuto(tutoActive).testTag("fill_label"),
+            )
             listOf(1 to tr("tout"), 2 to "1/2", 4 to "1/4").forEach { (every, label) ->
                 TextButton(onClick = {
+                    putDemoAway()
                     if (dotted.isEmpty()) actions.fill(every)
                     else {
-                        dotted.filter { it % every == 0 }.ifEmpty { dotted }.filter { it !in hits }.forEach { actions.paintStep(it, true) }
+                        // C18-rythme-313: « Montre-moi » is put away first; every dotted cell is then asked for, the
+                        // cells lit here being the demonstration's (one already on stays as it is).
+                        actions.paintStep(NO_CELL, true)
+                        dotted.filter { it % every == 0 }.ifEmpty { dotted }.forEach { actions.paintStep(it, true) }
                         actions.paintEnd()
                     }
                     filled = true
@@ -1381,17 +1515,23 @@ private fun StepGrid(
             // The word and its two arrows wrap together (an arrow alone on the next line read as another tool).
             Row(Modifier.wholeInTuto(tutoActive), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(tr("Décalage"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 6.dp))
-                TextButton(onClick = { actions.rotate(-1) }, enabled = anyShown, contentPadding = tight,
+                TextButton(onClick = { putDemoAway(); actions.rotate(-1) }, enabled = anyShown, contentPadding = tight,
                     modifier = small.semantics { contentDescription = tr("Décalage") + " −1" }.testTag("rotate_left")) { Text("⇠") }
-                TextButton(onClick = { actions.rotate(1) }, enabled = anyShown, contentPadding = tight,
+                TextButton(onClick = { putDemoAway(); actions.rotate(1) }, enabled = anyShown, contentPadding = tight,
                     modifier = small.semantics { contentDescription = tr("Décalage") + " +1" }.testTag("rotate_right")) { Text("⇢") }
             }
-            TextButton(onClick = actions.clearPad, enabled = anyShown, contentPadding = tight, modifier = small.testTag("clear_pad").wholeInTuto(tutoActive)) { Text(tr("Effacer"), maxLines = 1, softWrap = false) }
+            TextButton(onClick = { putDemoAway(); actions.clearPad() }, enabled = anyShown, contentPadding = tight, modifier = small.testTag("clear_pad").wholeInTuto(tutoActive)) { Text(tr("Effacer"), maxLines = 1, softWrap = false) }
             // Tour 9, S76: the bar shown emptied in one touch (this pad; the other bars keep theirs; one undo step).
             if (bars > 1) {
                 val inBar = hits.keys.filter { it / per == bar }
                 // C18T-65, S15: the bar read under the finger stays there until it is let go, though the music goes on.
-                TextButton(onClick = { inBar.forEach { actions.paintStep(it, false) }; actions.paintEnd() }, enabled = inBar.isNotEmpty(), contentPadding = tight,
+                // C18-rythme-313: « Montre-moi » is put away first, then the whole bar is asked for: the cells lit here are the demonstration's.
+                TextButton(onClick = {
+                    putDemoAway()
+                    actions.paintStep(NO_CELL, false)
+                    (bar * per until (bar + 1) * per).forEach { actions.paintStep(it, false) }
+                    actions.paintEnd()
+                }, enabled = inBar.isNotEmpty() || tutoDemo, contentPadding = tight,
                     modifier = small.then(pageHeld).testTag("clear_bar").wholeInTuto(tutoActive)) { Text(tr("Vider") + " · " + tr("Mesure %d", bar + 1), maxLines = 1, softWrap = false) }
             }
         }
@@ -1399,12 +1539,17 @@ private fun StepGrid(
             Text(tr("%s coupé", padName(project, lane)), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
                 modifier = Modifier.testTag("fill_muted"))
         }
-        val pickedHit = hits[picked]?.takeIf { tool >= 2 && pickedBar == bar }
+        val pickedHit = hits[picked]?.takeIf { tool >= 2 && pickedBar == bar && pickedPad == lane }
         // Audit ultra round 3, n° 34 (seat D d): the hit's slider came under the Guide's bar, out of sight: a hit
         // touched brings it into view.
         val hitSlider = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-        LaunchedEffect(picked, tool, pickedHit != null) {
-            if (pickedHit != null) { kotlinx.coroutines.delay(60); runCatching { hitSlider.bringIntoView() } }
+        // V2-112: once the finger rests, and once for each tool: the grid never moves between two touches.
+        var sliderShown by remember(tool) { mutableStateOf(false) }
+        LaunchedEffect(picked, tool, pickedHit != null, picks) {
+            rest.then(if (pickedHit == null || sliderShown) null else ({
+                sliderShown = true
+                hitSlider.bringIntoView()
+            }))
         }
         if (pickedHit != null && tool == 2) Box(Modifier.bringIntoViewRequester(hitSlider)) {
             PanRow(tr("Place du coup %d", picked % per + 1), pickedHit.pan, onChange = { actions.setHitPan(picked, it) }, tag = "hit_pan")
@@ -1869,6 +2014,13 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
                         style = MaterialTheme.typography.bodySmall,
                         color = Neon.TextSecondary,
                     )
+                    // V2-120: this setting is on some pads only: the others say why.
+                    Text(
+                        tr("Pas de « Groupe d'étouffement » ici : ce réglage vient avec ton propre son."),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Neon.TextSecondary,
+                        modifier = Modifier.testTag("choke_why"),
+                    )
                 }
             }
         }
@@ -2165,13 +2317,14 @@ internal fun AllPadsGrid(
     // Fingers painting now, all rows together: their strokes end as one undo step, when the last one lifts.
     val strokes = remember { IntArray(1) }
     val latestLanes by rememberUpdatedState(project.drums.lanes)
+    val loopSteps by rememberUpdatedState(project.drums.steps)
     // C18T-36, V1-253: the rows touch, each cell taking its share of the gaps: no spot between two cells does nothing.
     Column(modifier = modifier.testTag("all_pads_grid")) {
         // Tour 11, lot R, N3: the tutorial's crosses on this bar said over all the pads (the pad's own line is not here).
         val crosses = com.pocketstudio.app.tuto.TutoHints.erase.orEmpty().entries.sumOf { (lane, steps) ->
             steps.count { it / project.stepsPerBar == bar && project.drums.lanes.getOrNull(lane)?.hits?.get(it) != null }
         }
-        if (crosses > 0) TutoCrossesSaid(crosses, order = true)
+        val tutoLoud = com.pocketstudio.app.tuto.tutoLoudHits(project)
         project.drums.lanes.forEachIndexed { lane, l ->
             val color = DrumKitInfo.colors[lane]
             // Tour 8 (control seat d, ch.3 in « Tous les pads »): the dotted cell to touch first ringed here too.
@@ -2194,9 +2347,8 @@ internal fun AllPadsGrid(
                 // AC-7 (tour 14 acidcore, gêne 7): a finger drawn along a row paints its pad's cells (or erases them,
                 // when the first cell had a hit), as on the pad's own grid; one undo step per stroke.
                 Row(Modifier.weight(1f).testTag("all_pads_cells_$lane")
-                    .pointerInput(lane, bar, project.stepsPerBar, project.drums.steps) {
+                    .pointerInput(lane, bar, project.stepsPerBar) {
                         val per = project.stepsPerBar
-                        val loopSteps = project.drums.steps
                         fun cellAt(at: androidx.compose.ui.geometry.Offset): Int? {
                             if (size.width <= 0) return null
                             val col = (at.x / size.width * per).toInt().coerceIn(0, per - 1)
@@ -2218,7 +2370,7 @@ internal fun AllPadsGrid(
                             var last = first
                             strokes[0]++
                             try {
-                                first?.let { paintHere(it) }
+                                paintHere(first ?: NO_CELL)
                                 fun paint(at: androidx.compose.ui.geometry.Offset) {
                                     val step = cellAt(at)
                                     if (step != null && step != last) {
@@ -2273,12 +2425,14 @@ internal fun AllPadsGrid(
                         }
                         if (hit != null && com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.contains(step) == true) {
                             com.pocketstudio.app.tuto.TutoEraseCell()
-                        }
+                        } else if (hit != null && step in tutoLoud[lane].orEmpty()) com.pocketstudio.app.tuto.TutoSoftenCell()
                     }
                 }
                 }
             }
         }
+        // V2-100: under the rows: a cell put by mistake never moves them.
+        if (crosses > 0) TutoCrossesSaid(crosses, order = true)
     }
 }
 

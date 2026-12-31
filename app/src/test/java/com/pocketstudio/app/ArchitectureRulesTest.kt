@@ -72,7 +72,11 @@ class ArchitectureRulesTest {
         assertEquals(setOf("RhythmViewModel.kt"), sessionUndo)
         // The only other undo: the cut screen's own (its cuts are not in the project until « Poser »).
         val otherUndos = where(Regex("""fun undo\(""")).map { it.substringBefore(':') }.toSet()
-        assertEquals(setOf("RhythmViewModel.kt", "CutModel.kt"), otherUndos)
+        // T18-11, V2-020 (« Je touche « Annuler » après une coupe : cette coupe est défaite, et « Rétablir » la remet. »):
+        // CutHand, in CutScreen.kt, keeps no step of its own: it gives the bars' ↶ to one of these two, whose turn it is.
+        assertEquals(setOf("RhythmViewModel.kt", "CutModel.kt", "CutScreen.kt"), otherUndos)
+        val hand = sources.single { it.name == "CutScreen.kt" }.readText()
+        assertTrue("CutHand keeps steps of its own", Regex("""ArrayDeque|mutableListOf|mutableStateListOf""").find(hand.substringAfter("object CutHand").substringBefore("rememberCutHandSong")) == null)
     }
 
     /** Numbers are formatted in the interface's language, never the phone's (lint NonObservableLocale). */

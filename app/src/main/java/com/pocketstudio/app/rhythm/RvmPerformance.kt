@@ -385,6 +385,8 @@ internal fun RhythmViewModel.restoreSongVersionBody(index: Int) {
     if (_take.value is com.pocketstudio.app.live.TakeUi.Done) _take.value = com.pocketstudio.app.live.TakeUi.Ready
     dropTakeCard()
     val before = project.value
+    // S-t1804-4: deleted, brought back by ↶, then made the song: it is no longer to be brought back.
+    if (before.songVersions[index] == (versionDropped ?: com.pocketstudio.app.record.DroppedVersion.read(store.folder(projectId)))?.second) forgetDroppedVersion()
     session.edit { it.restoreVersion(index, System.currentTimeMillis()) }
     forgetGoneTracks(before)
     // The places are those of the other version (Annuler brings them back with it).
@@ -402,14 +404,19 @@ internal fun RhythmViewModel.restoreSongVersionBody(index: Int) {
     _done.value = tr("Fait : version remise. L'autre est gardée dans les versions.")
 }
 
+/** The last version deleted is back, or is the song: nothing left to bring back. */
+private fun RhythmViewModel.forgetDroppedVersion() {
+    versionDropStep = null
+    versionDropped = null
+    com.pocketstudio.app.record.DroppedVersion.forget(store.folder(projectId))
+}
+
 /** Version [index] forgotten (one undo step); [com.pocketstudio.app.record.UNDO_DROP]: the last one forgotten comes back. */
 internal fun RhythmViewModel.dropSongVersionBody(index: Int) {
     if (index == com.pocketstudio.app.record.UNDO_DROP) {
         val step = versionDropStep
         // S-t1804-4: forgotten before the app was closed, it is on the phone.
         val gone = versionDropped ?: com.pocketstudio.app.record.DroppedVersion.read(store.folder(projectId))
-        versionDropStep = null
-        versionDropped = null
         val top = step != null && step === session.undoTop
         val taking = _recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking
         val now = project.value.songVersions
@@ -421,9 +428,13 @@ internal fun RhythmViewModel.dropSongVersionBody(index: Int) {
             // list the oldest makes room for it, unless it is the oldest itself; ↶ may have brought it back already.
             gone != null && !oldest && gone.second !in now ->
                 session.edit { p -> p.copy(songVersions = p.songVersions.toMutableList().apply { add(gone.first.coerceAtMost(size), gone.second) }.take(com.pocketstudio.model.SongVersion.MAX)) }
-            else -> _notice.value = tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.")
+            else -> {
+                _notice.value = tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.")
+                // No room for it now: it waits for some.
+                if (gone != null && gone.second !in now) return
+            }
         }
-        com.pocketstudio.app.record.DroppedVersion.forget(store.folder(projectId))
+        forgetDroppedVersion()
         return
     }
     if (index !in project.value.songVersions.indices) return

@@ -54,6 +54,14 @@ class RepDemoPadPickTest {
         shell.idle(300)
     }
 
+    /** How many folders the chooser lists. */
+    private fun folders(): Int = compose.onAllNodes(
+        androidx.compose.ui.test.SemanticsMatcher("a folder") { n ->
+            n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag).orEmpty().startsWith("padlive_pick_folder_")
+        },
+        useUnmergedTree = true,
+    ).fetchSemanticsNodes().size
+
     /** « Dans le choix d'un son pour un pad du Live, Retour remonte du dossier à la liste des dossiers. » */
     @Test
     fun backGoesUpFromTheFolderToTheFolders() {
@@ -62,7 +70,7 @@ class RepDemoPadPickTest {
         Espresso.pressBackUnconditionally()
         shell.idle(300)
         assertTrue("the chooser stays open", shell.has("padlive_pick"))
-        assertTrue("the folders are listed", shell.has("padlive_pick_shelf_mine") && !shell.has("padlive_pick_back"))
+        assertTrue("the folders are listed", folders() > 0 && !shell.has("padlive_pick_back"))
         Espresso.pressBackUnconditionally()
         shell.idle(300)
         assertTrue("one more closes it", !shell.has("padlive_pick"))

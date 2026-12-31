@@ -101,3 +101,6 @@ filtre: rep tuto-7 *RepTuto6*
 filtre: rep tuto-7 *RepTuto7*
 filtre: rep tuto-7 *SimuConsignesTest
 filtre: rep tuto-7 *SimuCma47EtatsTest
+zone: rep demo 20e18b1aee442eeb825d21bf047dc388dbd6e35f
+filtre: rep demo *RepDemo*
+filtre: rep demo CountWordsTest

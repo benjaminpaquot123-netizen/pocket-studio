@@ -39,6 +39,21 @@ class P68PhrasesTest {
         P68Zones.none("hi", P68Zones.refused(Lang.HI) { zone, _, said -> zone.startsWith("tuto_") && direct.containsMatchIn(said) })
     }
 
+    /**
+     * The fresh review's findings. N-tuto-3-1: « « de chaque couplet » est bien accordé »: the verse and the chorus take the
+     * oblique (« अंतरे », « मुखड़े ») before a postposition, « वाला » too. S-mots-2, « les mêmes partout »: the Mode simple's
+     * « Fill » and « Fills » are one word in Arabic, and the intro's nappe is named like every other one.
+     */
+    @Test
+    fun theHindiVerseAndTheArabicFillReadWell() {
+        val direct = Regex("(अंतरा|मुखड़ा)[”\"]? (से|में|के|को|पर|की|का|ने|तक|वाला|वाले|वाली)(?!\\p{L}|\\p{M})")
+        P68Zones.none("hi", P68Zones.refused(Lang.HI) { zone, _, said -> zone.startsWith("tuto_") && direct.containsMatchIn(said) })
+        val simple = I18n.area(Lang.AR, "mots_simples")
+        assertEquals("حشوة طبول", simple["Fill"])
+        assertEquals("حشوات طبول", simple["Fills"])
+        assertEquals("الخلفية الهادئة للمقدمة", I18n.table(Lang.AR)["La nappe d'intro"])
+    }
+
     /** S-91-13: « En turc, « Canaux sans piste libre » dit bien le mot « piste ». » A track is « kanal » in Turkish here. */
     @Test
     fun theTurkishChannelsLackAFreeTrack() =

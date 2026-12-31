@@ -46,17 +46,20 @@ PRÊT : REP-RESTES-NOTES, P-34. Les 16 autres sont refusés ; un refus n'est dit
 | 5 | T18-11 | 213aa40cc6 | 700ed1fdaf (paquet fusionné dans le lot), relu ea107109a6 (0 bloquant, 0 grave) ; 126 classes, 581 tests, 0 rouge (141 sautés, dont 137 captures de CutScreenshotTest) | 1199 |
 | 6 | BENTEST-NEUF | c80c4c8455 | aucun | voir rang 8 |
 | 7 | BENTEST-SIMU et BENTEST-CMA47, ensemble | 1e614976fb | rapports complétés (tests:, fichiers:, chemin:), relectures neuves (0 bloquant, 0 grave) ; la tête de SIMU est fusionnée dans CMA47 | voir rang 8 |
-| 8 | BENTEST-SIMU2 | d46cca26af | rapport complété, tête de CMA47 fusionnée, relecture neuve (0 bloquant, 0 grave) | à mesurer |
+| 8 | BENTEST-SIMU2 | d46cca26af | rapport complété, tête de CMA47 fusionnée, relecture neuve (0 bloquant, 0 grave) | 1208 |
 
 Ordre changé : la colonne B d'abord, car T18-11 demandait un relais et P-39 est retenu.
 BENTEST-SIMU2 porte 10 tests rouges exprès (S2-1, S2-2, S2-3 ; `SimuCma47EtatsTest`) : ils attendent les réparations annoncées par REP-FILTRE. **Sans REP-FILTRE, la CI de ce paquet serait rouge.**
 Refus dus aux bases, constatés (disparus au pré-vol rejoué après la base) : les 12 preuves de rouge absentes et les fichiers hors liste de P-09, une fois P-06 entré ; les fichiers hors liste de BENTEST-SIMU2, une fois SIMU et CMA47 entrés.
 
-## Juge : ce qui a monté (1189, 1193, 1196, 1199)
-- 4 « fusion sans trace du portail » : une par entrée ; à revérifier après le morceau `traces`.
-- `d3ea97e3dd` et `e723c11c5b` (P-34) : vert sans rouge du même test avant lui.
-- `e6286fa899` (P-06) : rouge sans vert du même test après lui. Rouge réécrit de bef4dc307d : le vert 74a6d4b1eb ne ferme que le premier, et les paires nommées (`juge-paires-nommees.tsv`) sont fermées aux verts neufs.
-- `24e06fd703` et `01d2cf79f0` (T18-11) : vert sans rouge du même test avant lui ; rouges en cours de rejeu.
+## Juge : ce qui a monté (1189, 1193, 1196, 1199, 1208)
+Écarts neufs après le rang 8 : 19.
+- 9 « fusion sans trace du portail » : 505613bd65, f8aa963d9c, 914b42b0cb, 227b538305, 5f31c1c20d, 0f1373792a, dbf7f9dc21, 5b35baf1bf, 4fa8b75fbe ; à revérifier après le morceau `traces`.
+- P-34 : `d3ea97e3dd` (vert sans rouge ; course rare), `e723c11c5b` (vert sans rouge, rejeu en file).
+- P-06 : `e6286fa899`, rouge sans vert du même test après lui. Rouge réécrit de bef4dc307d : le vert 74a6d4b1eb ne ferme que le premier, et les paires nommées sont fermées aux verts neufs. Impayable tel quel.
+- T18-11 : `01d2cf79f0` (rejoué : rouge sur le parent, vert sur lui ; preuve écrite), `24e06fd703` (rouge vu sur le parent, vert en cours).
+- BENTEST : `41c334bc08`, `1f0359a498` (le vert change le test qu'il nomme : le juge refuse la preuve) ; `eaa9c259d8`, `40c8502a4f` (rouges sans vert) ; `811d6d7aad` (rouge que REP-FILTRE doit fermer).
+- Compensation : de vieilles dettes payées par de vrais rejeux, en file.
 
 ## Retenus
 - P-39, refus de la porte à cause de `eq/p-40` seul (au travail) : « deux lots ouverts touchent « project-model/src/test/kotlin/com/pocketstudio/model/i18n/F60bTextsTest.kt » : eq/p-39 et eq/p-40 ; un fichier = un seul lot ouvert, le second attend l'entrée du premier ». Dit au chef ; remède proposé : `eq/p-40` fusionne la tête de `eq/p-39` (essai à blanc sans conflit). Retient aussi T18-14, REP-FILTRE, REP-RESTES-ECRANS, REP-TUTO-6, REP-TUTO-7, REP-DEMO.
@@ -67,5 +70,6 @@ correction: 748f2c8256284c78fd74ccc865610b80beddfe08 cinq branches de versions l
 
 ## Notes des relectures
 - P-39 : ligne « fichiers: » complétée (code inchangé), relecture neuve ea1a59f3ea ; le chef a demandé à P-40 de fusionner cette tête.
-- REP-RESTES-MIX : relecture neuve fd00b942bf sur a3c3aae48c (0 bloquant, 0 grave). Mineur : son rapport ne parle pas de la fusion a3c3aae48c ; les tests joués sur la tête du paquet sont notés ici. Joués sur ad982fa7df (sa tête, intégration fusionnée) : 15 classes, 548 tests, 0 rouge, 1 sauté (siège seulement), dont les six `CaptureMatrix*` (510 tests, aucun sauté).
+- REP-RESTES-MIX : relecture neuve fd00b942bf sur a3c3aae48c (0 bloquant, 0 grave). Mineur : son rapport ne parle pas de la fusion a3c3aae48c ; les tests joués sur la tête du paquet sont notés ici. Joués sur ad982fa7df (sa tête, intégration fusionnée) : 15 classes, 508 tests, 0 rouge, 1 sauté (`Tour7MixEntryAboveGuideTest`), dont les six `CaptureMatrix*` (470 tests, aucun sauté).
 - T18-11, mineur : `CutScreen.kt:732`, téléphone couché, « Mettre à jour aussi » pourrait se montrer en « Phrases » après un bout déplacé.
+- BENTEST-SIMU, mineur : `ok || situe` est indulgent. BENTEST-CMA47, mineurs : le rapport ne dit pas que `song.isEmpty()` est devenu « Chapitre 1/12 », ni que `devant()` réessaie 5 fois. BENTEST-SIMU2, mineurs : les tests S2-2 ne comparent pas les valeurs de la courbe ; « Chapitres » de 5 dp accepté à 200 %.

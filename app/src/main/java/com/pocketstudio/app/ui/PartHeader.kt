@@ -55,17 +55,25 @@ fun partHeader(p: Project, playing: Boolean, songPlaying: Boolean, loopPart: Boo
 private fun headerOf(p: Project, playing: Boolean, songPlaying: Boolean, loopPart: Boolean, armedBySelf: Boolean, waiting: Int?): PartHeaderUi {
     val title = tr("Partie : %s", p.sceneTitle(p.scene))
     val hasSong = p.song.isNotEmpty()
+    val waits = waitingNote(p, playing, songPlaying, waiting)
     return when {
-        // Only a part someone picked: while the song plays (song mode), what waits is the song's own next part, staged
-        // ahead for the whole part (review G1, lot « bloquants »); a part picked then leaves the song mode first.
-        playing && !songPlaying && waiting != null && waiting != p.scene && waiting in p.allScenes.indices ->
-            PartHeaderUi(title, tr("%s arrive à la prochaine mesure…", p.sceneTitle(waiting)), loop = loopPart)
+        waits != null -> PartHeaderUi(title, waits, loop = loopPart)
         armedBySelf && playing -> PartHeaderUi(title, loopingItselfNote(), loop = true)
         loopPart && hasSong -> PartHeaderUi(title, loopingNote(), loop = true)
         songPlaying -> PartHeaderUi(title, songPlaysNote())
         else -> PartHeaderUi(title)
     }
 }
+
+/**
+ * « Drop arrive à la prochaine mesure… », or null. Only a part someone picked: while the song plays (song mode), what
+ * waits is the song's own next part, staged ahead for the whole part (review G1, lot « bloquants »); a part picked then
+ * leaves the song mode first.
+ */
+internal fun waitingNote(p: Project, playing: Boolean, songPlaying: Boolean, waiting: Int?): String? =
+    if (playing && !songPlaying && waiting != null && waiting != p.scene && waiting in p.allScenes.indices) {
+        tr("%s arrive à la prochaine mesure…", p.sceneTitle(waiting))
+    } else null
 
 private fun loopingItselfNote() = tr("Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau.")
 private fun loopingNote() = tr("En boucle (⟳ Boucler). ▶ joue cette partie seule.")

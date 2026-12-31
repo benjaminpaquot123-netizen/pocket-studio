@@ -61,7 +61,7 @@ internal fun RhythmViewModel.loadTrackFonts() {
         if (!InstrumentLibrary.isInstalled(app, bank)) return@forEach
         InstrumentLibrary.memoryShortfall(app, bank)?.let { needed ->
             AppLog.add("Banque ${bank.name} non ouverte : mémoire libre insuffisante")
-            _notice.value = bankMemoryMessage(needed)
+            sayBankRefused(id, bankMemoryMessage(needed))
             return@forEach
         }
         readBank(bank)
@@ -76,10 +76,17 @@ internal fun RhythmViewModel.readBank(bank: com.pocketstudio.app.instruments.Ban
     bankState(id, LibraryState.Loading)
     viewModelScope.launch {
         var damaged = false
-        val font = withContext(Dispatchers.IO) {
-            if (InstrumentLibrary.verify(app, bank)) SoundFont.load(InstrumentLibrary.file(app, bank))
-            else null.also { damaged = true; InstrumentLibrary.file(app, bank).delete() }
+        var opened: SoundFont? = null
+        try {
+            withContext(Dispatchers.IO) {
+                if (InstrumentLibrary.verify(app, bank)) opened = SoundFont.load(InstrumentLibrary.file(app, bank))
+                else { damaged = true; InstrumentLibrary.file(app, bank).delete() }
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            opened?.close()  // S-81-5: the song closed while the bank opened: nobody else has it
+            throw e
         }
+        val font = opened
         loadingBanks -= id
         if (font == null) {
             // The file is sound but would not open: the memory went short meanwhile, downloading it again changes nothing.
@@ -88,10 +95,11 @@ internal fun RhythmViewModel.readBank(bank: com.pocketstudio.app.instruments.Ban
             AppLog.add("Banque ${bank.name} non ouverte : ${if (damaged) "fichier abîmé" else "ouverture refusée"}")
             bankState(id, LibraryState.Failed(why))
             if (!damaged) refusedBanks += id
-            if (project.value.allTrackSounds.any { it.instrument?.bankId == id }) _notice.value = why
+            if (project.value.allTrackSounds.any { it.instrument?.bankId == id }) { if (damaged) _notice.value = why else sayBankRefused(id, why) }
             return@launch
         }
         refusedBanks -= id
+        synchronized(refusalsSaid) { refusalsSaid[this@readBank]?.remove("$projectId|$id") }
         if (fonts.containsKey(id)) font.close() else fonts[id] = font
         bankState(id, LibraryState.Ready(fonts[id]!!.presets))
         AppLog.add("Bibliothèque ${bank.name} : ${fonts[id]!!.presets.size} sons")
@@ -100,19 +108,42 @@ internal fun RhythmViewModel.readBank(bank: com.pocketstudio.app.instruments.Ban
     }
 }
 
+/** The banks said to be too big for the memory, by project; one that opens later may be said again. */
+private val refusalsSaid = java.util.WeakHashMap<RhythmViewModel, HashSet<String>>()
+
+/** S-82-4: a bank refused is said once each time the project is opened, however often the app looks at it again. */
+private fun RhythmViewModel.sayBankRefused(id: String, why: String) {
+    if (synchronized(refusalsSaid) { refusalsSaid.getOrPut(this) { HashSet() }.add("$projectId|$id") }) _notice.value = why
+}
+
 internal fun RhythmViewModel.bankMemoryMessage(needed: Long) =
     tr("Pas assez de mémoire libre pour ouvrir cette banque de sons (il faut environ %d Mo). Ferme des applis, ou choisis une banque plus légère.", (needed / 1_000_000).toInt())
 
 /** Closes banks nobody plays or browses any more (the engine keeps its own instances). */
 internal fun RhythmViewModel.releaseUnusedFonts() {
     // An export may be copying a font on its worker (TinySoundFont's count is not atomic).
-    if (running != null || exportJobLive) return
+    if (running != null || exportJobLive) return releaseFontsAfterExport()
     val used = project.value.allTrackSounds.mapNotNull { it.instrument?.bankId }.toSet() + _bankId.value + setOfNotNull(kitBank)
     fonts.keys.filter { it !in used }.forEach {
         bankState(it, LibraryState.Missing)  // looked at again when it is shown
         fonts.remove(it)?.close()
     }
 }
+
+/** S-81-5: looked at again once the export is over, or the banks left meanwhile would keep their memory. */
+private fun RhythmViewModel.releaseFontsAfterExport() {
+    if (!synchronized(releaseWaits) { releaseWaits.add(this) }) return
+    viewModelScope.launch {
+        try {
+            exportJob?.join()
+        } finally {
+            synchronized(releaseWaits) { releaseWaits.remove(this@releaseFontsAfterExport) }
+        }
+        if (running == null || exportJobLive) releaseUnusedFonts()
+    }
+}
+
+private val releaseWaits = java.util.Collections.newSetFromMap(java.util.WeakHashMap<RhythmViewModel, Boolean>())
 
 /** Shows another bank in the browser, opening it if it is on the phone. */
 internal fun RhythmViewModel.selectBankBody(id: String) {

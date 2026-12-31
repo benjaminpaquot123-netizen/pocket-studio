@@ -19,6 +19,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicBoolean
@@ -31,9 +32,14 @@ class Generated(val pcm: Pcm, val prompt: String, val seed: Long) {
 }
 
 sealed interface GenerateState {
+    /** A sound is being made, checked or stopped: nothing else starts. */
+    val busy: Boolean get() = this is Checking || this is Running || this is Cancelling
+
     data object Idle : GenerateState
     data object Checking : GenerateState
     data class Running(val progress: Float) : GenerateState
+    /** « Annuler » was heard; the work stops at its next look (S-10-2). */
+    data object Cancelling : GenerateState
     data class Failed(val message: String) : GenerateState
 }
 
@@ -112,7 +118,7 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Each call is a new take (a new random seed), even with the same words. */
     fun generate(prompt: String, seconds: Float) {
-        if (_state.value is GenerateState.Running || _state.value is GenerateState.Checking) return
+        if (_state.value.busy) return
         val text = prompt.trim()
         if (text.isEmpty()) {
             _state.value = GenerateState.Failed(tr("Écris d'abord ce que tu veux entendre."))
@@ -147,10 +153,10 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
                     }
                     val tokens = tokenizerFor(app).encode(text)
                     if (cancelled.get()) return@runCatching null
-                    _state.value = GenerateState.Running(0f)
+                    progress(0f)
                     val started = System.nanoTime()
                     val audio = StableAudio.generate(GenerationModel.dir(app), tokens, seconds, seed) { p ->
-                        _state.value = GenerateState.Running(p)
+                        progress(p)
                         !cancelled.get()
                     }
                     if (audio == null) return@runCatching if (cancelled.get()) null else tr("Le modèle a échoué (mémoire ou fichiers) : réessaie.")
@@ -170,7 +176,14 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun cancel() = cancelled.set(true)
+    /** « Annuler », seen at once: the check and the model only stop at their next look. */
+    fun cancel() {
+        cancelled.set(true)
+        _state.update { if (it.busy) GenerateState.Cancelling else it }
+    }
+
+    /** How far the sound is, unless « Annuler » was touched. */
+    private fun progress(p: Float) = _state.update { if (it is GenerateState.Cancelling) it else GenerateState.Running(p) }
 
     fun dismissError() {
         if (_state.value is GenerateState.Failed) _state.value = GenerateState.Idle

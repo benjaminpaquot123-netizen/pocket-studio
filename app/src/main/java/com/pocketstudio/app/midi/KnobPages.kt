@@ -212,9 +212,31 @@ object KnobPages {
         val base = slots(screen, p, track, strips, faders)
         if (overrides.isEmpty()) return base
         val all = candidates(screen, p, track, strips, faders)
+        // A choice made for another track's sound is not on this page.
+        val standIns = standIns(screen, p, track, base, overrides.filterValues { key -> all.any { it.target.key == key } }, all)
         return List(maxOf(base.size, (overrides.keys.maxOrNull() ?: -1) + 1).coerceAtMost(SLOTS)) { i ->
-            overrides[i]?.let { key -> all.firstOrNull { it.target.key == key } } ?: base.getOrNull(i) ?: KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, 0)), tr("Volume"))
+            overrides[i]?.let { key -> all.firstOrNull { it.target.key == key } } ?: standIns[i] ?: base.getOrNull(i) ?: KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, 0)), tr("Volume"))
         }
+    }
+
+    /**
+     * S-n8-6: a pan or a send the user put on another knob is not on its own knob as well. On a Plaits model's page,
+     * where they stand in for the two settings it does not hear ([plaits]): the first setting of the track's strip no
+     * knob has. Elsewhere: the setting the user's choice took the place of, else the first of [all] no knob has.
+     */
+    private fun standIns(screen: KnobScreen, p: Project, track: Int, base: List<KnobSlot>, overrides: Map<Int, Long>, all: List<KnobSlot>): Map<Int, KnobSlot> {
+        val t = p.track(track)
+        val model = screen == KnobScreen.Synthe && t.engine == 1
+        val taken = overrides.values + base.map { it.target.key }
+        val displaced = base.filterIndexed { i, s -> i in overrides && s.target.key !in overrides.values }
+        val free = (if (model) strip(InstrumentTrack.mixerChannel(track)).filter { it.target.key !in taken } else displaced + all.filter { it.target.key !in taken }).iterator()
+        val out = HashMap<Int, KnobSlot>()
+        for ((i, s) in base.withIndex()) {
+            if (s.target.target.kind != AutoTarget.PAN && s.target.target.kind != AutoTarget.SEND) continue
+            if (i in overrides || s.target.key !in overrides.values || !free.hasNext()) continue
+            out[i] = free.next()
+        }
+        return out
     }
 
     /** Where [t]'s setting is now, 0..1, as its knob on screen shows it. */

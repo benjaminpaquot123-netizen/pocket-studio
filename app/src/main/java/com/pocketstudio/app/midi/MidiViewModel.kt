@@ -475,6 +475,9 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
     private val listener = object : MidiListener {
         override fun noteOn(channel: Int, note: Int, velocity: Int) {
             if (padLearning) {
+                // Its own release says nothing either, even once the learning is over (S-40-3).
+                // Already down (another keyboard): it stays what it was, its release still has to end it.
+                synchronized(held) { downIndex(channel, note).let { if (downAs[it] == UP) downAs[it] = LEARNT } }
                 _commands.tryEmit(MidiCommand.PadLearnt(com.pocketstudio.model.midi.Controllers.packPad(channel, note)))
                 monitor(tr("Note %1\$s · canal %2\$d", noteLabel(note), channel + 1))
                 return
@@ -534,7 +537,7 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
                 downAs[i].also { downAs[i] = UP }
             }
             // Learning: what was pressed to be learnt played nothing; what was down before still has to end.
-            if (padLearning && was == UP) return
+            if (was == LEARNT || padLearning && was == UP) return
             // Pad Live: a pad let go (a « tenir » pad stops); the drums ignore it. What it was when pressed wins: the pads may have been learnt since.
             val pad = when (was) {
                 KEY -> null
@@ -650,9 +653,10 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
-        /** [downAs]: nothing down; a key (a pad is its number, 0 and up). */
+        /** [downAs]: nothing down; a key (a pad is its number, 0 and up); a pad or key pressed to be learnt. */
         private const val UP = -1
         private const val KEY = -2
+        private const val LEARNT = -3
         private fun downIndex(channel: Int, note: Int) = (channel and 15) * 128 + (note and 127)
 
         /**

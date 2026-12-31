@@ -173,6 +173,7 @@ internal fun guidePanelActions(
         stopListen = { guideListen.stop() },
         apply = { card, option -> guideListen.stop(); guideNotice = null; guideVm.apply(card, option); if (guideSelected == card) guideSelected = null },
         open = { card, option -> guideListen.stop(); guideVm.apply(card, option) },
+        toggleEffect = { card, option -> guideListen.stop(); guideNotice = null; guideVm.apply(card, option); guideSelected = card },
         listen = listenOrPick,
         later = { card -> guideListen.stop(); guideVm.later(card); guideSelected = null },
         skip = { card -> guideListen.stop(); guideVm.skip(card); guideSelected = null },

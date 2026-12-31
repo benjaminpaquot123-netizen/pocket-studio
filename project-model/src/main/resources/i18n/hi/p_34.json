@@ -1,1 +1,9 @@
-{}
+{
+  "Ta prise s'est arrêtée avec le projet « %s » : elle t'y attend dans Pad Live.": "तुम्हारी टेक प्रोजेक्ट “%s” के साथ रुक गई: वो वहीं Pad Live में तुम्हारा इंतज़ार कर रही है।",
+  "Ta prise s'est arrêtée avec le projet « %s » : trop courte, elle n'est pas gardée.": "तुम्हारी टेक प्रोजेक्ट “%s” के साथ रुक गई: बहुत छोटी थी, इसलिए रखी नहीं गई।",
+  "La prise qui attendait s'est arrêtée avec le projet « %s ».": "जो टेक इंतज़ार कर रही थी वह प्रोजेक्ट “%s” के साथ रुक गई।",
+  "Ton défi s'est arrêté avec le projet « %s ».": "तुम्हारी चुनौती प्रोजेक्ट “%s” के साथ रुक गई।",
+  "Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée.": "तुम्हारा परफ़ॉर्मेंस प्रोजेक्ट “%s” के साथ रुक गया: वो वहीं रखा है।",
+  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "तुम्हारी टेक खोई नहीं है: वो Pad Live में तुम्हारा इंतज़ार कर रही है, प्रोजेक्ट “%s”।",
+  "Touche encore : tout revient": "फिर छुओ: सब वापस"
+}

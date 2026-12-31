@@ -3,13 +3,11 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
-import com.pocketstudio.model.Insert
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.partAtStep
-import com.pocketstudio.model.insertAt
 import com.pocketstudio.model.partSpans
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.settingOf
@@ -25,13 +23,10 @@ internal class CurveMemory {
     var was: Project? = null
     /** Each setting's last move written along the song (its step): the next one soon after goes on with the same gesture. */
     val lastMoves = HashMap<AutoTarget, Int>()
-    /** The filters « Filtre (balayage) » put, as it left them, by strip and slot (C18-rythme-420). */
-    val sweptFilters = HashMap<Pair<Int, Int>, Insert>()
 
-    /** [p] is about to change. A swept filter gone since is forgotten: one put there by hand later is not it. */
+    /** [p] is about to change. */
     fun seen(p: Project) {
         before = p
-        sweptFilters.keys.removeAll { (ch, slot) -> p.mixer.insertAt(ch, slot)?.effect != com.pocketstudio.model.EffectType.FILTER }
     }
 }
 

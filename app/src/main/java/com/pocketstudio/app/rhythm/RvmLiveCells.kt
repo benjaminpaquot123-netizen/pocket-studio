@@ -130,8 +130,17 @@ internal fun RhythmViewModel.placeMicTake(key: String, scene: Int, take: Pcm, st
         // C18-live-92: on another track when this one was taken meanwhile: that is the one heard.
         val landed = audioLandedIn(before, key, scene)
         cellChanged(landed, scene)
+        sayWhereItLanded(key, landed)
         if (launch && _transport.value.playing && _audioRecording.value == null) launchPad(landed, scene)
     }
+}
+
+/** V2-011: a sound that could not stay in cell ([key]) says in which column it is ([landed], see [audioLandedIn]). */
+private fun RhythmViewModel.sayWhereItLanded(key: String, landed: String) {
+    // audio(-1): any free track was asked for (a pads' take put in a brick), no cell was touched.
+    if (landed == key || key == SongPart.audio(-1)) return
+    val name = com.pocketstudio.app.live.liveColumnsOf(project.value).firstOrNull { it.key == landed }?.name ?: return
+    _notice.value = tr("Cette case ne peut pas garder ce son : il est dans la colonne « %s ».", name)
 }
 
 /** The audio track that got a sound for cell ([key], [scene]) since [before] (see [withAudioInCell]: maybe not the one touched). */
@@ -231,17 +240,24 @@ internal fun RhythmViewModel.copyCellBody(fromKey: String, fromScene: Int, toKey
     AppLog.add("Live : case $fromKey ${Scene.NAMES.getOrElse(fromScene) { "?" }} copiée sur $toKey ${Scene.NAMES.getOrElse(toScene) { "?" }}")
     val audio = LiveCells.kindOf(toKey) == LiveCells.Kind.AUDIO
     if (audio) { pushMixer(); pushAudio() }
-    cellChanged(if (audio) audioLandedIn(before, toKey, toScene) else toKey, toScene)
+    val landed = if (audio) audioLandedIn(before, toKey, toScene) else toKey
+    cellChanged(landed, toScene)
+    sayWhereItLanded(toKey, landed)
     return true
 }
 
 /** Owner (2026-11-04): « Vider la case » of a full cell of the Live grid (one undo step). */
 internal fun RhythmViewModel.clearCellBody(key: String, scene: Int) {
     if (project.value.withClearedCell(key, scene) == null) return
+    val before = session.undoTop
+    // Its column's name now: an audio track left empty may lose it.
+    val column = com.pocketstudio.app.live.liveColumnsOf(project.value).firstOrNull { it.key == key }?.name.orEmpty()
     session.edit { q -> q.withClearedCell(key, scene) ?: q }
     AppLog.add("Live : case $key ${Scene.NAMES.getOrElse(scene) { "?" }} vidée")
     if (LiveCells.kindOf(key) == LiveCells.Kind.AUDIO) { pushMixer(); pushAudio() }
     cellChanged(key, scene)
+    // V2-005: said on the Live itself, with its « Annuler ».
+    sayDone(tr("Fait : case vidée (%1\$s, brique %2\$s).", column, Scene.NAMES.getOrElse(scene) { "?" }), before)
 }
 
 /**
@@ -283,7 +299,9 @@ internal fun RhythmViewModel.placeInCellBody(key: String, scene: Int, pcm: Pcm, 
         if (lead != null) tempoLed(lead, p.tempoBpm)
         pushMixer()
         pushAudio()
-        restageCell(audioLandedIn(p, key, scene), scene)
+        val landed = audioLandedIn(p, key, scene)
+        restageCell(landed, scene)
+        sayWhereItLanded(key, landed)
         pruneSounds()
     }
     return true

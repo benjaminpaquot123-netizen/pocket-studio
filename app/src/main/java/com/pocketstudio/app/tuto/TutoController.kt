@@ -122,6 +122,8 @@ data class TutoGo(
     val knobs: List<Int> = emptyList(),
     /** The drum grid's page (bar, from 0) to show with [pad] (« Je le fais » of the Montée's roll: its last bar). */
     val bar: Int? = null,
+    /** REP-TUTO-6: the spot inside the [open] card the gesture is made on (the curve's graph), shown first when it is there. */
+    val within: String? = null,
 )
 
 /** « Montre-moi » under way: the target appears ([SHOWING]), stays with its caption ([HOLDING]), then fades and is undone ([FADING]). */
@@ -170,6 +172,8 @@ data class TutoUi(
     val atEnd: Boolean = false,
     /** What the step's main button just made, in words (« Créer la partie Intro »: what it took out). */
     val made: String? = null,
+    /** Lot REP-FILTRE: the [made] line that only reports (« Posé : … », « Exemple passé sans l'écouter. »): said after the step's words, never in their place. */
+    val reported: String? = null,
     /** C18T-53, V1-199: the tempo « Montre-moi » has shown and left to set (its step's id), said until it is set; null: none. */
     val handed: String? = null,
     /** T14-TUTO-4, T14 N3: the loop cells (from 0) [made]'s [TutoController.SOFT_CELLS_LEFT] names, and the cells of a bar. */
@@ -187,6 +191,8 @@ data class TutoUi(
      * step: a new project's own tempo, « 100 » under « House 122 BPM »); shown under them, null: nothing.
      */
     val note: String? = null,
+    /** REP-TUTO-6: one of the step's knobs is turned, another is not: [note] (what is left) comes first on the folded line. */
+    val noteFirst: Boolean = false,
     /** C18T-53, V1-263: the part too many at the song's start [note] speaks of (its label), named on the folded line too. */
     val tooMany: String? = null,
     /** C18T-53, V1-259: the song has no « Fin » part, no button makes one: the step's words end on the Intro played again. */
@@ -200,6 +206,8 @@ data class TutoUi(
     val byUser: Boolean = false,
     /** C18T-N11: the warning [made] says when « Suivant » came too soon ([tooSoon]), whatever the language since. */
     val soon: TutoSoon? = null,
+    /** T18-14, V2-159: the course is finished and a chapter of it was opened from « Chapitres »: its steps show, not the end's card. */
+    val rereading: Boolean = false,
 ) {
     val current: TutoStep get() = chapters[chapter].steps[step]
     val total: Int get() = chapters.sumOf { it.steps.size }
@@ -228,6 +236,9 @@ data class TutoUi(
     val chapterEndEarly: Boolean get() = bravo && chapterOver && step < chapters[chapter].steps.lastIndex && chapter < chapters.lastIndex &&
         chapters[chapter].steps.drop(step + 1).all { it.id in progress.done }
     val finished: Boolean get() = left.isEmpty()
+
+    /** The end's card is on the panel: past the last step, or a finished course opened (not one being read again). */
+    val endShown: Boolean get() = atEnd || (finished && !rereading)
 
     /** Where step [s] is: (chapter, step) indices. */
     fun placeOf(s: TutoStep): Pair<Int, Int> = chapters.indexOfFirst { s in it.steps }.let { c -> c to (chapters.getOrNull(c)?.steps?.indexOf(s) ?: 0) }
@@ -426,6 +437,7 @@ class TutoController(
         _ui.value?.let { store.save(projectId, remembering(it.progress.copy(active = false))) }
         _ui.value = null
         TutoHints.partLength = false
+        TutoHints.nextPart = null
         if (TutoPadEar.heard === padEar) TutoPadEar.heard = null
     }
 
@@ -487,7 +499,7 @@ class TutoController(
             edit { switchScene(part) }
         }
         save(u.progress.copy(current = s.id))
-        _ui.value = _ui.value?.copy(atEnd = false)
+        _ui.value = _ui.value?.let { it.copy(atEnd = false, rereading = it.finished, already = it.already && !it.finished) }
         nextShown = null
         TutoHints.arrivals++
         // Tour 11, B2 (seat Bd, « ir até lá »): the step chosen became current and the screen stayed where it was (on
@@ -531,7 +543,7 @@ class TutoController(
             // Tour 9, T1: not when it plays, is being made, or began to play (« Suivant » while listening said it was skipped).
             // L29-TUTO-1, TUTOA-34 (t9-23, t9-33): the user's own music heard on a « ta boucle, puis l'exemple » step counts too.
             val heardSome = u.playing || u.preparing || listenedStep == u.current.id || player.heard() > 0 || heard?.first == u.current.id
-            if (u.current.listening && !heardSome) _ui.value = _ui.value?.copy(made = skippedLine())
+            if (u.current.listening && !heardSome) _ui.value = _ui.value?.copy(made = skippedLine(), reported = skippedLine())
             return
         }
         // N23: the chapter's « Bravo » on a step before its last one (done before): « Chapitre suivant » is the next chapter.
@@ -551,7 +563,7 @@ class TutoController(
         }
         // « Suivant » on the last step: the end (what is left to do, or « Bravo »), never back to the start.
         if (by > 0 && at == flat.lastIndex) {
-            _ui.value = u.copy(atEnd = true, open = true, bravo = false)
+            _ui.value = u.copy(atEnd = true, open = true, bravo = false, rereading = false)
             return
         }
         val i = (at + by).coerceIn(0, flat.lastIndex)
@@ -638,8 +650,15 @@ class TutoController(
             else -> hint(p.drums.steps)?.let { (lane, cells) ->
                 val hits = p.drums.lanes.getOrNull(lane)?.hits?.keys.orEmpty()
                 cells.filter { it < p.drums.steps && it !in hits }.minOrNull()?.let { plain.copy(pad = lane, bar = it / p.stepsPerBar.coerceAtLeast(1)) }
-            } ?: if (c.startsWith("changed:drums:")) plain.copy(bar = namedBar(s, p)) else plain
+            } ?: toSoften(s, p, plain) ?: if (c.startsWith("changed:drums:")) plain.copy(bar = namedBar(s, p)) else plain
         }
+    }
+
+    /** T18-14, V1-023: every cell hit but some too loud: the pad and the bar of the first one to soften; null: none. */
+    private fun toSoften(s: TutoStep, p: Project, plain: TutoGo): TutoGo? {
+        val loud = target?.let { TutoChecks.loudToSoften(s, p, it) }.orEmpty()
+        val (pad, cells) = (loud.entries.firstOrNull { it.key == plain.pad } ?: loud.entries.minByOrNull { it.key }) ?: return null
+        return plain.copy(pad = pad, bar = cells.min() / p.stepsPerBar.coerceAtLeast(1))
     }
 
     /**
@@ -725,6 +744,9 @@ class TutoController(
         return orderLine(wanted, have, p.allScenes.mapNotNull { it?.label?.trim() })
     }
 
+    /** Whether [noteFor]'s words go before the step's on the folded line ([TutoUi.noteFirst]). */
+    private fun noteFirst(s: TutoStep, p: Project): Boolean = s.check.startsWith("changed:synth:") && TutoChecks.knobsStarted(s, p, base())
+
     /**
      * Lot « tuto-flèches » (seats D a, H a: « House 122 BPM » chosen, « 100 Tempo » on the screen): the tempo step says
      * the tempo a new song starts at while the project's is not the style's (tour 6 review: the tempo the project had
@@ -753,8 +775,17 @@ class TutoController(
             com.pocketstudio.model.i18n.tr("« %1\$s » est en trop au début du morceau : touche son ⋮, puis « %2\$s ».",
                 com.pocketstudio.model.Scene.shownLabel(it), com.pocketstudio.model.i18n.tr("Retirer la partie du morceau"))
         }
+        if (s.check.startsWith("automation")) return curveNote(s, p, t)
         if (s.check != "tempo" || TutoChecks.done(s, p, t)) return null
         return com.pocketstudio.model.i18n.tr("Un morceau neuf démarre à %d BPM : c'est toi qui lui donnes la vitesse du style.", kotlin.math.round(t.startTempo).toInt())
+    }
+
+    /** Lot REP-FILTRE: a curve drawn beside the step's part: which bars are that part's (the graph is over the whole song). */
+    private fun curveNote(s: TutoStep, p: Project, t: TutoTarget): String? {
+        val part = com.pocketstudio.model.Scene.shownLabel(s.part)
+        TutoChecks.curveAway(s, p, t)?.let { return com.pocketstudio.model.i18n.tr("Dessine la courbe entière sur « %1\$s » : mesures %2\$d à %3\$d.", part, it.first, it.last) }
+        if (TutoChecks.curveOverSong(s, p, t)) return com.pocketstudio.model.i18n.tr("Touche « %1\$s », puis dessine la courbe dans « %2\$s ».", com.pocketstudio.model.i18n.tr("Par partie"), part)
+        return if (TutoChecks.curveInOtherPart(s, p, t)) com.pocketstudio.model.i18n.tr(OTHER_PART, part) else null
     }
 
     /** [TutoUi.tooMany] of step [s] in the project [p]. */
@@ -925,9 +956,12 @@ class TutoController(
         // The track it made is shown below: the next look does not show it again (tour 9, F043).
         tracksSeen = rolesOf(p)
         // Testers (lot « tuto 4 »): « Créer la partie » six times and nothing seen changing: what it made, in words.
-        if (need is TutoNeed.Part && p !== before) _ui.value = _ui.value?.copy(made = partMade(before, p, need.label, step))
+        if (need is TutoNeed.Part && p !== before) partMade(before, p, need.label, step).let { said ->
+            // REP-TUTO-7: a report, said after the instruction: folded, it hid what to do until « Lire ».
+            _ui.value = _ui.value?.copy(made = said, reported = said)
+        }
         // Fresh review of « fable-repar » (M2): « Poser ce qui manque » says what it laid too, by name.
-        else if (need is TutoNeed.Course && p !== before) _ui.value = _ui.value?.copy(made = laid(before, p))
+        else if (need is TutoNeed.Course && p !== before) _ui.value = laid(before, p).let { said -> _ui.value?.copy(made = said, reported = said) }
         // L29, SONS-78: in a 303 style, the « Basse » track made sits next to « Acid 303 »; which bass the steps mean, in words.
         else if (need is TutoNeed.Track && need.role == "bass" && p !== before && t.acid != null) _ui.value = _ui.value?.copy(
             made = com.pocketstudio.model.i18n.tr("Piste Basse créée. « Acid 303 » est une autre machine, à part : les étapes du tuto parlent de cette piste Basse."),
@@ -940,6 +974,8 @@ class TutoController(
             ),
         )
         val go = made?.let { TutoGo(notes = it, spot = false) } ?: goFor(step, p, spot = false)
+            // The curve already there: its graph is where the step goes on, the card's top left it under the panel.
+            ?.copy(within = TutoChecks.curveOf(step, p)?.let { com.pocketstudio.app.mixer.curveSpot(it) })
         go?.let { _goes.tryEmit(it) }
         // Lot « tuto-flèches » (seat H a): « Copier » done and notes still to write (the last bar): the roll goes to
         // the next one (it stayed on bar 1, « plus loin → » three swipes long, 8 gestures lost).
@@ -1137,6 +1173,33 @@ class TutoController(
         TutoHints.acid = acidHints(p)
         TutoHints.erase = toErase(p)
         TutoHints.sendNote = sendNote(p)
+        nextStrip(p)
+    }
+
+    private var nextStripJob: Job? = null
+
+    /**
+     * T18-14 (second seat a): « Accords » lowered, the line still asked for « Accords ». Once the fader rests
+     * ([STRIP_NEXT_MS]), it goes on to the next one the step asks for. The words only: the page, the tab and the ring stay
+     * where they are (fresh review: the page left under the finger, the Mix came back over another tab); « Y aller » goes there.
+     */
+    private fun nextStrip(p: Project) {
+        nextStripJob?.cancel()
+        val (was, name) = TutoHints.stripNamed ?: return
+        fun next(q: Project): TutoGo? = _ui.value?.takeIf { it.demo == null && it.current.id !in it.progress.done }
+            ?.let { goFor(it.current, q, spot = true) }?.takeIf { it.strip != null && it.strip != was }
+        if (next(p) == null) return
+        nextStripJob = own.launch {
+            delay(STRIP_NEXT_MS)
+            val go = next(project.value) ?: return@launch
+            val ch = go.strip ?: return@launch
+            val named = stripName(project.value, ch).takeIf { it != "?" } ?: return@launch
+            val u = _ui.value ?: return@launch
+            // The user has not asked for that fader (another line shows): nothing moves.
+            if (u.made != com.pocketstudio.model.i18n.tr(LOWER_STRIP, name)) return@launch
+            TutoHints.stripNamed = ch to named
+            _ui.value = u.copy(made = com.pocketstudio.model.i18n.tr(LOWER_STRIP, named))
+        }
     }
 
     /** C18T-N11: the 303 line the current step asks for, written at once (one « Annuler »): the step ticks. */
@@ -1309,21 +1372,27 @@ class TutoController(
         val kept = _ui.value
         val same = kept != null && !moved
         val need = target?.let { TutoPlay.button(step, project.value, it, base(), saved.level) }
+        // T18-14 (fresh review): read again as long as it is finished; at the other level, with steps left, it is a course to do.
+        val rereading = !atEnd && kept?.rereading == true && list.all { c -> c.steps.all { saved.settled(it, c) } }
         _ui.value = TutoUi(
             saved, list, chapter, list[chapter].steps.indexOf(step), open = if (same && !atEnd) kept!!.open else !userFolded || atEnd, bravo = bravo || (same && kept!!.bravo),
             preparing = same && kept!!.preparing, playing = same && kept!!.playing, failed = same && kept!!.failed,
             need = need, partEmpty = TutoPlay.emptyPart(project.value, need), firstPart = need != null || (same && kept!!.firstPart),
             demo = if (same) kept!!.demo else null, demoCells = if (same) kept!!.demoCells else null, fade = if (same) kept!!.fade else 0f,
             atEnd = atEnd || (same && kept!!.atEnd), made = if (same) kept!!.made.takeUnless { kept.tooSoon && kept.progress.level != saved.level } else null,
+            reported = if (same) kept!!.reported else null,
             soon = if (same) kept!!.soon else null,
             // N20: a step reached done (ticked earlier, by the project or by the user) is said « Déjà fait ».
-            already = if (same) kept!!.already else step.id in saved.done,
-            note = noteFor(step, project.value), tooMany = tooManyFor(step, project.value), noEnding = noEndingFor(step, project.value),
+            // T18-14, V2-159: in a finished course read again, the step's words, not « Déjà fait » in their place.
+            already = if (same) kept!!.already else step.id in saved.done && !rereading,
+            note = noteFor(step, project.value), noteFirst = noteFirst(step, project.value), tooMany = tooManyFor(step, project.value), noEnding = noEndingFor(step, project.value),
             shown = if (same) kept!!.shown else null, handed = if (same) kept!!.handed else null,
             byUser = step.id !in heldBySong,
+            rereading = rereading,
         )
         // L28 (SEA-09): « Touche une partie, puis sous « Longueur » »: the song's frame goes on the part, not on its ▶.
         TutoHints.partLength = step.check == "song:phrases"
+        TutoHints.nextPart = TutoChecks.nextPartOf(step, project.value)
         // A step already done when it is reached (the key already right) is ticked at once.
         if (moved && before != null) look()
     }
@@ -1512,7 +1581,9 @@ class TutoController(
         // The step's note follows the project (the tempo once set: nothing more to say).
         if (_ui.value?.current?.id == u.current.id) {
             val (n, many, end) = Triple(noteFor(u.current, p), tooManyFor(u.current, p), noEndingFor(u.current, p))
-            _ui.value?.let { if (it.note != n || it.tooMany != many || it.noEnding != end) _ui.value = it.copy(note = n, tooMany = many, noEnding = end) }
+            TutoHints.nextPart = TutoChecks.nextPartOf(u.current, p)
+            val first = noteFirst(u.current, p)
+            _ui.value?.let { if (it.note != n || it.noteFirst != first || it.tooMany != many || it.noEnding != end) _ui.value = it.copy(note = n, noteFirst = first, tooMany = many, noEnding = end) }
         }
         // Testers (lot « tuto 5 »: seven parts in a wrong order, not a word): what is missing, or where the order goes wrong.
         // The durations too: they are not ticked while the order is wrong.
@@ -1640,6 +1711,9 @@ class TutoController(
         /** The hints [TutoPanel] translates when shown (MIN-5): kept in French in [TutoUi.made]. */
         internal val SOFT_HINTS = setOf(SOFT_LEFT, SOFT_NOTES_LEFT, SOFT_CELLS_LEFT, SOFT_CHORD_LEFT)
 
+        /** The fader at rest before the line goes on to the next one. */
+        private const val STRIP_NEXT_MS = 800L
+
         /** « Je le fais » on a volumes step: the ringed fader, named, and the gesture to make. */
         internal const val LOWER_STRIP = "Glisse vers le bas le curseur entouré : « %s »."
         /** REP-TUTO-4, DIALOG-61: where « Je le fais » works when that is not the part shown. */
@@ -1647,6 +1721,9 @@ class TutoController(
 
         /** [made] as shown: a soft hint in the app's language of the moment, any other text as made. */
         fun shownMade(made: String?): String? = made?.let { if (it in SOFT_HINTS) com.pocketstudio.model.i18n.tr(it) else it }
+
+        /** Lot REP-FILTRE: [shownMade] only reports what was done: the step's words come first. */
+        fun onlyReports(ui: TutoUi): Boolean = !ui.tooSoon && ui.made != null && ui.made == ui.reported
 
         /** [TutoUi.made] as shown, with the cells [SOFT_CELLS_LEFT] names. */
         fun shownMade(ui: TutoUi): String? =

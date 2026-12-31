@@ -1,1 +1,17 @@
-{}
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "ピークがもう高すぎて、目標まで上げられません。",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "近づけるには：低音を少し下げて、ファイルを作り直してね。",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "M4A は音割れしないよう少し下げてあります。目標に近づけるなら WAV を選んでね。",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "ミックスが小さすぎて目標に届きません。マスター音量を上げて、ファイルを作り直してね。",
+  "Volume visé : %1$s, %2$s": "目標ラウドネス：%1$s、%2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "最後の小節のあと、音が消えるまでファイルが続きます（最大で 10 秒長くなります）。",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "フェードで最後の音が小さくなるので、ループがつながりません。くり返すなら「なし」を選んでね。",
+  "Piste par piste, il n'y a pas de fondu de fin.": "トラックごとのファイルにはフェードアウトがありません。",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "レポートは曲全体を測ります。トラックごとのレポートはありません。",
+  "Créer le fichier des mesures %1$d à %2$d": "%1$d〜%2$d 小節目のファイルを作る",
+  "Créer le fichier de la mesure %d": "%d 小節目のファイルを作る",
+  "Créer le fichier de la partie %d": "パート %d のファイルを作る",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "通話か別のアプリが音を使っています。あとでもう一度試してね。",
+  "Ce fichier n'est plus sur le téléphone.": "このファイルはもうスマホにありません。",
+  "Pour t'en approcher : baisse un peu les graves.": "近づけるには：低音を少し下げてね。"
+}

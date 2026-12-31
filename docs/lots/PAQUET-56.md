@@ -1,0 +1,37 @@
+# Paquet 56
+
+Branche `eq/paquet-56`, départ b83ea458bee0c79d4fc3f63b1be56fdafc7a8f71 (paquet 55 entré, CI 1253 verte). Tenu au fil de l'eau.
+
+## Départ
+- Les 14 têtes de la fiche sont celles des branches distantes (vérifié une par une).
+- Juge sur la base, sans résumé de self-test : **1180 écarts** (l'outil recopie 1179 de la dernière trace ; écart expliqué dans `PAQUET-55.md`).
+
+| Lot | Tête reçue |
+|---|---|
+| T18-09 | `c30aa921f56c0da4a50a1736cc6cbd99d09d4e8b` |
+| T18-15 | `193aefc1ba73336ec58cfc85e34718e795c0a1eb` |
+| T18-18 | `9e6764945e93fe45a5b51a21384928ed7c3ce6b6` |
+| P-35 | `a8e6c471de484ee72f8089d70f22479b987f5c33` |
+| P-40 | `f56ae578ab0b4c995007b082878feecd4eb0a3bf` |
+| P-68 | `8bfd47063e40255abf5f100594360fb2de2b3fe3` |
+| T18-12 | `6d9808656a4c7f11a2a2f8ccd893194c45e86718` |
+| P-49 | `f8503a6a5917775fe30c6fe3636df96c6c62299a` |
+| P-14 | `354100433e6834c7a7086910c37f0f9fca5e9bd0` |
+| P-41 | `4b9459dcd72836fc8da9a5b977d904f430ade752` |
+| P-08 | `125cc367261f4375f27fe7f2d0507d4e94e6f756` |
+| P-36 | `2c4baa84b13286b81d32bca958ea6587d1b7ee34` |
+| P-10 | `d5923decd4adfc41341074df5a66ae52b5dc9643` |
+| P-42 | `b33834fcb6e2e84def02a9682945b6b513b89d2e` |
+
+## Ascendance constatée
+T18-12 contient T18-09 ; P-49 contient T18-15 et P-68 ; P-14 contient les huit autres lots de la pile. Les cinq lots à part n'en contiennent aucun.
+
+## Pré-vol de chaque lot seul sur la base de départ
+PRÊT : P-40, P-36, P-42. Les 11 autres sont refusés ; un refus n'est dit « dû aux bases » que s'il disparaît une fois les bases entrées.
+
+## Ordre
+Changé : P-40, P-36 et P-42 d'abord (PRÊTS sans relais). P-42 avant P-68 et P-41 : ces deux lots ont de toute façon besoin d'un relais, P-42 non.
+
+## Entrées
+| Rang | Lot | Entrée | Relais | Juge après |
+|---|---|---|---|---|

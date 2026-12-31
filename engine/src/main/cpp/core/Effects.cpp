@@ -1270,6 +1270,9 @@ std::array<float, InsertSlot::kParams> longDefaults(int type) {
 constexpr int kGlideParams = InsertSlot::kParams / 2;
 // A gliding setting moves every so many frames (its steps are then too small and too close to be heard).
 constexpr int kGlideFrames = 8;
+constexpr int kFastGlideFrames = 2;  // a setting that crosses a good part of its range within a few ms
+// The shortest time it takes for its whole way (10 ms: in 5, a low cut thrown open still snapped).
+constexpr float kGlideFullFrames = 480.0f;
 
 // The place of a setting in those halves (-1: it never slides). The compressor's mix, past them, takes
 // the place of its « auto » switch.
@@ -1280,10 +1283,10 @@ int glidePlace(int type, int p) {
 int glideParam(int type, int place) { return type == InsertSlot::Comp && place == kGlideParams - 1 ? 8 : place; }
 
 // The equaliser's low cut, `frames` nearer to `to`: a curve that jumps would switch it in or out at once and
-// click. It takes 5 ms to come in or to go out, and no less for its whole way in between.
+// click. It takes 10 ms to come in or to go out, and no less for its whole way in between.
 constexpr size_t kLowCutPlace = 3;
 float lowCutToward(float now, float to, int frames) {
-    constexpr float kFrames = 240.0f;
+    constexpr float kFrames = 480.0f;
     if (now > kLowCutOpen) to = std::max(to, kLowCutOpen);
     const float most = (now < kLowCutOpen || to < kLowCutOpen ? kLowCutOpen : 1.0f) * static_cast<float>(frames) / kFrames;
     return now + std::clamp(to - now, -most, most);
@@ -1464,8 +1467,19 @@ void InsertSlot::process(float* l, float* r, int n) {
         gliding = gliding || to[k] >= 0.0f;
     }
     if (gliding && n > 0) {
+        // Never faster than their whole way in 10 ms: the rest over the next blocks (a finger, play, a scene).
+        std::array<float, kGlideParams> later{};
+        bool fast = false;
+        for (size_t k = 0; k < to.size(); ++k) {
+            later[k] = -1.0f;
+            const float most = static_cast<float>(n) / kGlideFullFrames;
+            fast = fast || (to[k] >= 0.0f && std::fabs(to[k] - from[k]) > 0.25f * most);
+            if (to[k] < 0.0f || std::fabs(to[k] - from[k]) <= most * 1.02f) continue;
+            later[k] = to[k];
+            to[k] = std::clamp(to[k], from[k] - most, from[k] + most);
+        }
         const float* key = key_;
-        const int piece = wholeBlocks(type_) ? n : kGlideFrames;
+        const int piece = wholeBlocks(type_) ? n : fast ? kFastGlideFrames : kGlideFrames;
         for (int at = 0; at < n; at += piece) {
             const int m = std::min(piece, n - at);
             const bool last = at + m >= n;
@@ -1480,8 +1494,11 @@ void InsertSlot::process(float* l, float* r, int n) {
             process(l + at, r + at, m);  // nothing glides any more: one level deep
         }
         key_ = key;
+        for (size_t k = 0; k < later.size(); ++k) {
+            if (later[k] >= 0.0f) longParams_[kGlideParams + k] = later[k];
+        }
         // Not there yet: the rest of its way over the next block.
-        if (type_ == ParamEqFx && to[kLowCutPlace] >= 0.0f && longParams_[kLowCutPlace] != to[kLowCutPlace]) {
+        if (later[kLowCutPlace] < 0.0f && type_ == ParamEqFx && to[kLowCutPlace] >= 0.0f && longParams_[kLowCutPlace] != to[kLowCutPlace]) {
             longParams_[kGlideParams + kLowCutPlace] = to[kLowCutPlace];
         }
         return;
@@ -1548,6 +1565,9 @@ void Reverb::prepare(float rate) {
     reset();
 }
 
+// A knob of the shared effects turned at once crosses its whole range in 5 ms: this much a frame.
+constexpr float kKnobStep = 1.0f / 240.0f;
+
 void Reverb::setParam(int p, float v) {
     if (p < 0 || p >= kParams || !clampSetting(p_[static_cast<size_t>(p)], v, 0.0f, 1.0f)) return;
     update();
@@ -1595,6 +1615,27 @@ void Reverb::reset() {
     weightsSet_ = false;  // the next block starts on its type, no crossfade
     feedbackNow_ = feedback_;
     damp1Now_ = damp1_;
+}
+
+float Reverb::preDelayed(float x) {
+    const auto at = [&](size_t length) { return length <= 1 ? x : pre_[(preIdx_ + pre_.size() - length) % pre_.size()]; };
+    if (preFade_ >= 1.0f) {
+        if (preNow_ == preLen_) return at(preNow_);
+        preFrom_ = preNow_;
+        preNow_ = preLen_;
+        preFade_ = 0.0f;
+    }
+    preFade_ = std::min(1.0f, preFade_ + typeStep_);
+    const float was = at(preFrom_), share = preFade_ * preFade_ * (3.0f - 2.0f * preFade_);
+    return was + share * (at(preNow_) - was);
+}
+
+void Reverb::glideWidth() {
+    if (wet1Now_ == wet1_ && wet2Now_ == wet2_) return;
+    // Its whole way (1.5 each) in 5 ms at the shortest; the two shares keep the same sum.
+    const float most = 1.5f * kKnobStep;
+    wet1Now_ += std::clamp(wet1_ - wet1Now_, -most, most);
+    wet2Now_ += std::clamp(wet2_ - wet2Now_, -most, most);
 }
 
 void Reverb::tankFrame(float in, float room, float& l, float& r) {
@@ -1654,8 +1695,7 @@ void Reverb::processBlend(const float* inL, const float* inR, float* outL, float
             glide(roomW_, roomTarget);
             freezeMix_ = std::clamp(freezeMix_ + (freeze_ ? freezeStep_ : -freezeStep_), 0.0f, 1.0f);
             const float x = inL[from + i] + inR[from + i];
-            const size_t readIdx = (preIdx_ + pre_.size() - preLen_) % pre_.size();
-            const float in = preLen_ <= 1 ? x : pre_[readIdx];
+            const float in = preDelayed(x);
             pre_[preIdx_] = x;
             preIdx_ = (preIdx_ + 1) % pre_.size();
             plateIn_[static_cast<size_t>(i)] = in * (1.0f - freezeMix_);
@@ -1664,14 +1704,15 @@ void Reverb::processBlend(const float* inL, const float* inR, float* outL, float
             float l = 0.0f, r = 0.0f;
             tankFrame(in, roomW_, l, r);
             const float t = 1.0f - plateW_;
-            outL[from + i] += t * (l * wet1_ + r * wet2_);
-            outR[from + i] += t * (r * wet1_ + l * wet2_);
+            glideWidth();
+            outL[from + i] += t * (l * wet1Now_ + r * wet2Now_);
+            outR[from + i] += t * (r * wet1Now_ + l * wet2Now_);
         }
         if (!plateHeard || plate_ == nullptr) continue;
         if (freezeMix_ != frozenBefore || freezeMix_ > 0.0f) plateSet(p_[0], p_[1], freezeMix_);
         std::array<float, 256> wl{}, wr{};
         plate_->process(plateIn_.data(), wl.data(), wr.data(), m);
-        const float w1 = wet1_ / 3.0f, w2 = wet2_ / 3.0f;
+        const float w1 = wet1Now_ / 3.0f, w2 = wet2Now_ / 3.0f;
         for (int i = 0; i < m; ++i) {
             const auto k = static_cast<size_t>(i);
             outL[from + i] += share[k] * (wl[k] * w1 + wr[k] * w2);
@@ -1687,6 +1728,10 @@ void Reverb::process(const float* inL, const float* inR, float* outL, float* out
     if (!weightsSet_) {
         plateW_ = plateTarget;
         roomW_ = roomTarget;
+        preNow_ = preLen_;
+        preFade_ = 1.0f;
+        wet1Now_ = wet1_;
+        wet2Now_ = wet2_;
         weightsSet_ = true;
     }
     if (plateW_ != plateTarget || roomW_ != roomTarget) {
@@ -1703,8 +1748,7 @@ void Reverb::process(const float* inL, const float* inR, float* outL, float* out
             for (int i = 0; i < m; ++i) {
                 freezeMix_ = std::clamp(freezeMix_ + (freeze_ ? freezeStep_ : -freezeStep_), 0.0f, 1.0f);
                 const float x = inL[from + i] + inR[from + i];
-                const size_t readIdx = (preIdx_ + pre_.size() - preLen_) % pre_.size();
-                plateIn_[static_cast<size_t>(i)] = (preLen_ <= 1 ? x : pre_[readIdx]) * (1.0f - freezeMix_);
+                plateIn_[static_cast<size_t>(i)] = preDelayed(x) * (1.0f - freezeMix_);
                 pre_[preIdx_] = x;
                 preIdx_ = (preIdx_ + 1) % pre_.size();
             }
@@ -1714,8 +1758,9 @@ void Reverb::process(const float* inL, const float* inR, float* outL, float* out
             float* r = outR + from;
             std::array<float, 256> wl{}, wr{};
             plate_->process(plateIn_.data(), wl.data(), wr.data(), m);
-            const float w1 = wet1_ / 3.0f, w2 = wet2_ / 3.0f;
             for (int i = 0; i < m; ++i) {
+                glideWidth();
+                const float w1 = wet1Now_ / 3.0f, w2 = wet2Now_ / 3.0f;
                 l[i] += wl[static_cast<size_t>(i)] * w1 + wr[static_cast<size_t>(i)] * w2;
                 r[i] += wr[static_cast<size_t>(i)] * w1 + wl[static_cast<size_t>(i)] * w2;
             }
@@ -1726,14 +1771,14 @@ void Reverb::process(const float* inL, const float* inR, float* outL, float* out
         freezeMix_ = std::clamp(freezeMix_ + (freeze_ ? freezeStep_ : -freezeStep_), 0.0f, 1.0f);
         // Pre-delay on the mono sum (kept unscaled: the plate reads the same line), then the tank.
         const float x = inL[i] + inR[i];
-        const size_t readIdx = (preIdx_ + pre_.size() - preLen_) % pre_.size();
-        const float in = preLen_ <= 1 ? x : pre_[readIdx];
+        const float in = preDelayed(x);
         pre_[preIdx_] = x;
         preIdx_ = (preIdx_ + 1) % pre_.size();
         float l = 0.0f, r = 0.0f;
         tankFrame(in, roomTarget, l, r);
-        outL[i] += l * wet1_ + r * wet2_;
-        outR[i] += r * wet1_ + l * wet2_;
+        glideWidth();
+        outL[i] += l * wet1Now_ + r * wet2Now_;
+        outR[i] += r * wet1Now_ + l * wet2Now_;
     }
 }
 
@@ -1769,7 +1814,11 @@ void TempoDelay::update() {
     feedback_ = 0.9f * p_[1];
     pingPong_ = p_[2];
     toneCoef_ = onePoleCoef(rate_, expMap(p_[3], 800.0f, 16000.0f));
-    if (fresh_) current_ = target_;
+    if (fresh_) {
+        current_ = target_;
+        feedbackNow_ = feedback_;
+        pingPongNow_ = pingPong_;
+    }
 }
 
 void TempoDelay::reset() {
@@ -1777,6 +1826,8 @@ void TempoDelay::reset() {
     write_ = 0;
     filled_ = 0;
     fresh_ = true;
+    feedbackNow_ = feedback_;
+    pingPongNow_ = pingPong_;
     current_ = target_;  // nothing to glide from: the time is right from the first repeat
     lpL_ = lpR_ = 0.0f;
 }
@@ -1802,15 +1853,17 @@ void TempoDelay::process(const float* inL, const float* inR, float* outL, float*
     if (n > 0) fresh_ = false;
     for (int i = 0; i < n; ++i) {
         current_ += smooth_ * (target_ - current_);
+        feedbackNow_ += std::clamp(feedback_ - feedbackNow_, -kKnobStep, kKnobStep);
+        pingPongNow_ += std::clamp(pingPong_ - pingPongNow_, -kKnobStep, kKnobStep);
         const float dl = read(bufL_, current_), dr = read(bufR_, current_);
         lpL_ += toneCoef_ * (dl - lpL_);
         lpR_ += toneCoef_ * (dr - lpR_);
         // Ping-pong: the input enters on the left only and the repeats cross sides.
         const float mono = 0.5f * (inL[i] + inR[i]);
-        const float feedL = pingPong_ * lpR_ + (1.0f - pingPong_) * lpL_;
-        const float feedR = pingPong_ * lpL_ + (1.0f - pingPong_) * lpR_;
-        bufL_[write_] = pingPong_ * mono + (1.0f - pingPong_) * inL[i] + feedback_ * feedL;
-        bufR_[write_] = (1.0f - pingPong_) * inR[i] + feedback_ * feedR;
+        const float feedL = pingPongNow_ * lpR_ + (1.0f - pingPongNow_) * lpL_;
+        const float feedR = pingPongNow_ * lpL_ + (1.0f - pingPongNow_) * lpR_;
+        bufL_[write_] = pingPongNow_ * mono + (1.0f - pingPongNow_) * inL[i] + feedbackNow_ * feedL;
+        bufR_[write_] = (1.0f - pingPongNow_) * inR[i] + feedbackNow_ * feedR;
         if (++write_ >= bufL_.size()) write_ = 0;
         if (filled_ < bufL_.size()) ++filled_;
         outL[i] += dl;

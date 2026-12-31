@@ -1,0 +1,17 @@
+Écran 96 (1200x540)
+texte « Effets · Basse » @ 287,60
+texte « Filtres & mouvement » [coupé] @ 276,119
+bouton + « Chorus » @ 245,175
+bouton + « Filtre » @ 390,175
+bouton + « Flanger » @ 537,175
+bouton + « Phaser » @ 693,175
+bouton + « Trémolo » @ 854,175
+bouton + « Wah-wah » @ 257,250
+bouton + « Auto-pan » @ 437,250
+bouton + « Wobble » @ 607,250
+texte « Espace » @ 209,310
+bouton + « Élargisseur » @ 266,370
+bouton + « Écho » @ 432,370
+bouton + « Écho ping-pong » @ 623,370
+bouton + « Réverbe » @ 829,370
+texte « Fermer » @ 974,468

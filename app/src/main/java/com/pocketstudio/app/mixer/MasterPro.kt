@@ -76,8 +76,10 @@ data class MasterProLive(
     val compare: Boolean = false,
     /** NativeEngine.LISTEN_*: what is heard. */
     val listen: Int = NativeEngine.LISTEN_MASTER,
-    /** The reference song is being read. */
+    /** A song is being imported as the reference. */
     val busy: Boolean = false,
+    /** The project's reference is on its way to the engine: until then « Référence » is silent (S-n8-3). */
+    val reading: Boolean = false,
     val error: String? = null,
 )
 
@@ -269,7 +271,7 @@ class MasterProController(
                 throw e
             } catch (e: Exception) {
                 AppLog.add("Référence : lecture impossible (${e.message})")
-                _live.update { it.copy(error = tr("Impossible de lire ce morceau.")) }
+                _live.update { it.copy(error = tr("Impossible de lire ce fichier de référence.")) }
             } finally {
                 // Closed meanwhile, or not written whole: nobody names it, it does not stay.
                 made?.delete()
@@ -283,6 +285,7 @@ class MasterProController(
         bands = null
         sayReadable()
         installedFor = null
+        sayReading(false)
         if (installedBy === token) installedBy = null
         if (NativeEngine.isAvailable) NativeEngine.setReference(null, Float.NaN)
         if (_live.value.listen == NativeEngine.LISTEN_REFERENCE) setListen(NativeEngine.LISTEN_MASTER)
@@ -300,6 +303,7 @@ class MasterProController(
         val file = refFile()
         if (lufs == null || file == null || !file.isFile) {
             installedFor = null
+            sayReading(false)
             if (installedBy != null) {
                 installedBy = null
                 NativeEngine.setReference(null, Float.NaN)
@@ -309,15 +313,18 @@ class MasterProController(
         }
         if (installedFor == file.path && installedBy === token) return
         // Out before the next one is read: a big file takes a moment, never heard with the one before under its name.
-        if (installedBy === token) NativeEngine.setReference(null, Float.NaN)
+        // Another project's too (S-n8-3): its own may still be open while this one's panel shows.
+        if (installedBy != null) NativeEngine.setReference(null, Float.NaN)
         installedFor = file.path
         installedBy = token
+        sayReading(true)
         scope.launch {
             val sample = withContext(Dispatchers.IO) {
                 runCatching { FloatWav.read(file) }.getOrNull()?.let { NativeSample.create(it.data, it.channels, it.sampleRate) }
             }
             // Read meanwhile, but no longer the one wanted (« Retirer », « Annuler », another project): not installed.
             val wanted = installedFor == file.path && installedBy === token
+            if (installedFor == file.path) sayReading(false)  // else another one is being read, or none: said there
             if (sample == null) {
                 if (!wanted) return@launch
                 installedFor = null
@@ -334,6 +341,8 @@ class MasterProController(
         }
     }
 
+    private fun sayReading(on: Boolean) = _live.update { it.copy(reading = on) }
+
     /** The error shown is the reference's file, not a song that could not be imported. */
     private var saidUnreadable = false
 
@@ -342,7 +351,7 @@ class MasterProController(
         saidUnreadable = true
         // Nothing to hear there: back to the master, not a silence.
         if (_live.value.listen == NativeEngine.LISTEN_REFERENCE) setListen(NativeEngine.LISTEN_MASTER)
-        _live.update { it.copy(error = tr("Impossible de lire ce morceau.")) }
+        _live.update { it.copy(error = tr("Impossible de lire ce fichier de référence.")) }
     }
 
     /** Another reference is there, or none: what was said of the one before goes. */
@@ -364,6 +373,7 @@ class MasterProController(
             NativeEngine.setReference(null, Float.NaN)
         }
         installedFor = null
+        sayReading(false)
         if (_live.value.listen == NativeEngine.LISTEN_REFERENCE) NativeEngine.setMasterListen(NativeEngine.LISTEN_MASTER)
     }
 
@@ -529,14 +539,17 @@ internal fun MasterProPanel(pro: MasterPro?, master: List<Insert>, monoBassHz: F
         ProSlider(value = p.attack, onValueChange = { c.setAttack((it * 20).roundToInt() / 20f) }, valueRange = 0.2f..1f, label = tr("Attaque"), valueText = tr("Attaque : %d %% du look-ahead", (p.attack * 100).roundToInt()), modifier = Modifier.testTag("pro_attack"))
         Text(releaseText(p.release), style = small)
         ProSlider(value = p.release, onValueChange = { c.setRelease((it * 4).roundToInt() / 4f) }, valueRange = 0.25f..4f, label = tr("Relâchement"), valueText = releaseText(p.release), modifier = Modifier.testTag("pro_release"))
-        OutlinedButton(onClick = { c.putChain(actions.wake, actions.move) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pro_chain")) {
+        val noRoom = MasterProController.noRoom(master)
+        var asked by rememberSaveable(c) { mutableStateOf(false) }
+        LaunchedEffect(noRoom) { if (!noRoom) asked = false }  // room made: a master filled again later was not asked about
+        OutlinedButton(onClick = { c.putChain(actions.wake, actions.move); asked = MasterProController.noRoom(c.project.value.mixer.master) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pro_chain")) {
             Text(tr("Mettre la chaîne pro (réglages dans « Effets »)"))
         }
         // V1-045: the touch is answered beside the button (the stages' lines stand higher, often off screen).
         if (shown == MasterProController.CHAIN && shown.all { MasterProController.inPlace(master, it) }) {
             Text(tr("La chaîne pro est en place."), style = small, color = Neon.Acid,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("pro_chain_state"))
-        } else if (MasterProController.noRoom(master)) {
+        } else if (asked && noRoom) {  // S-16-6: no warning about a chain nobody asked for
             Text(tr("Toutes les places sont prises : retire un effet dans « Effets » pour mettre la chaîne entière."), style = small, color = Neon.Amber,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("pro_chain_full"))
         }
@@ -566,9 +579,10 @@ internal fun MasterProPanel(pro: MasterPro?, master: List<Insert>, monoBassHz: F
             style = small, color = Neon.TextSecondary,
         )
         val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(c::importReference) }
+        val reading = live.busy || live.reading
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            OutlinedButton(onClick = { pick.launch(arrayOf("audio/*")) }, enabled = !live.busy, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("pro_reference")) {
-                Text(if (live.busy) tr("Lecture…") else if (p.reference == null) tr("Importer une référence") else tr("Changer la référence"), maxLines = 2)
+            OutlinedButton(onClick = { pick.launch(arrayOf("audio/*")) }, enabled = !reading, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("pro_reference")) {
+                Text(if (reading) tr("Lecture…") else if (p.reference == null) tr("Importer une référence") else tr("Changer la référence"), maxLines = 2)
             }
             if (p.reference != null) TextButton(onClick = c::clearReference, modifier = Modifier.heightIn(min = 48.dp).testTag("pro_reference_clear")) { Text(tr("Retirer")) }
         }

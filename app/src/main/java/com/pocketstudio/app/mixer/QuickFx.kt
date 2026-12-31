@@ -1,5 +1,8 @@
 package com.pocketstudio.app.mixer
 
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import com.pocketstudio.model.retouchedFx
+import com.pocketstudio.model.activeFx
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -52,11 +55,15 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.analysis.drawSpectrumBackdrop
 import com.pocketstudio.app.help.Glossary
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.Channel
 import com.pocketstudio.model.FxPresets
+import com.pocketstudio.model.fxByAssistant
+import com.pocketstudio.model.curvesByAssistant
+import com.pocketstudio.model.FxPreset
 import com.pocketstudio.model.Macros
 import com.pocketstudio.model.SoundKind
 import com.pocketstudio.model.i18n.tr
@@ -89,6 +96,18 @@ class QuickFxActions(
 )
 
 /**
+ * The open song, for the curves an ambience takes with it: the panel also opens where no mixer shows (under a sound,
+ * the « Effets » window), and [PlayedCurves] is empty there. Left by the open song's view model, taken back when it goes.
+ */
+internal object SongCurves {
+    @Volatile var song: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.model.Project>? = null
+
+    /** The curves of the song strip [ch] is in, as [channel]: the mixer's when it shows, else the open song's. */
+    fun of(ch: Int, channel: Channel): List<com.pocketstudio.model.AutomationLane> =
+        PlayedCurves.ui?.lanes ?: song?.value?.takeIf { it.mixer.channels.getOrNull(ch) == channel }?.automation.orEmpty()
+}
+
+/**
  * Sound play for one track, no technical knobs: ready-made effects named after what they sound
  * like (those that suit [kind] first), then, unless [compact], a pad XY to sweep two of the
  * track's macros at once and the four macros as big knobs.
@@ -97,7 +116,20 @@ class QuickFxActions(
 @Composable
 fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: SoundKind? = null, compact: Boolean = false) {
     val chipColors = pillColors()
-    val current = channel.matchingFx()
+    val ambience = rememberAmbience(ch, channel)
+    val current = ambience.current
+    val retouched = ambience.retouched
+    // P-02 (V2-380): the effects of the ambience just chosen take their place above the chips: its chip is brought back.
+    var chosen by remember(ch) { mutableStateOf<String?>(null) }
+    val bring = remember(ch) { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    androidx.compose.runtime.LaunchedEffect(chosen) {
+        if (chosen != null) {
+            repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+            bring.bringIntoView()
+            chosen = null
+        }
+    }
+    val put: (String) -> Unit = { id -> actions.applyFx(ch, id); chosen = id }
     val suggested = kind?.let { FxPresets.suggestedFor(it, ch) }.orEmpty()
     val favourites by actions.favourites.collectAsState()
     val trackName = LocalFxTrackName.current
@@ -110,21 +142,21 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
     var auditioning by remember(ch) { mutableStateOf<String?>(null) }
     // L02 (DIALOG-85): over a chain set by hand (no ready-made ambience matches it), an ambience asks before it overwrites.
     var pending by remember(ch) { mutableStateOf<String?>(null) }
-    val effectsSet = current == null && (channel.inserts.any { it.effect != com.pocketstudio.model.EffectType.NONE } ||
-        Macros.sanitized(channel.macros).withIndex().any { (i, v) -> kotlin.math.abs(v - Macros.DEFAULTS[i]) > 0.01f })
-    // C18-rythme-390: an ambience puts its own reverb and echo too, so a send above zero asks as well. Nothing in the
-    // project tells a send set by hand from one the assistant put: the question is asked for both, its words fit both.
-    val sendsSet = current == null && channel.sends.any { it > 0f }
+    val effectsSet = channel.activeFx() > 0
+    // C18-rythme-390: an ambience puts its own reverb and echo too, so a send above zero asks as well.
+    val sendsSet = channel.sends.any { it > 0f }
     // V2-030: the curves drawn on an effect the ambience [id] replaces leave with it (Project.withoutStaleInsertLanes): said before.
     val curvesGone: (String) -> Int = { id ->
         val after = FxPresets.byId(id)?.let(channel::withFx)
-        if (after == null) 0 else PlayedCurves.ui?.lanes.orEmpty().count { (t) ->
+        if (after == null) 0 else SongCurves.of(ch, channel).count { (t) ->
             t.kind == AutoTarget.INSERT_PARAM && t.ch == ch && channel.inserts.getOrNull(t.slot)?.type != after.inserts.getOrNull(t.slot)?.type
         }
     }
+    // S-60-1: what the assistant put and nobody touched since goes without a question, its curves too (Channel.fxMade).
+    val byHand = remember(channel) { !channel.fxByAssistant }
     // C18-rythme-391: the ambience already lit, touched again, is left as it is (put again, it lost the parts ticked for it).
     val choose: (String) -> Unit = { id ->
-        if (id != current?.id) { if (effectsSet || sendsSet || curvesGone(id) > 0) pending = id else actions.applyFx(ch, id) }
+        if (id != current?.id) { if ((current == null && byHand && (effectsSet || sendsSet)) || (curvesGone(id) > 0 && !channel.curvesByAssistant(ch, SongCurves.of(ch, channel)))) pending = id else put(id) }
     }
     pending?.let { id ->
         com.pocketstudio.ui.ScaledAlertDialog(
@@ -133,8 +165,13 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
             title = { Text(tr("Remplacer tes effets ?")) },
             text = {
                 Text(listOfNotNull(
-                    if (effectsSet) tr("Cette ambiance remplace les effets que tu as réglés sur cette piste.")
-                    else if (sendsSet) tr("Cette ambiance remplace la réverbe et l'écho de cette piste.") else null,
+                    // P-02 (V2-279, V2-379): what leaves, all of it, without saying who put it there.
+                    when {
+                        effectsSet && sendsSet -> tr("Cette ambiance remplace les effets en place, la réverbe et l'écho de cette piste.")
+                        effectsSet -> tr("Cette ambiance remplace les effets en place sur cette piste.")
+                        sendsSet -> tr("Cette ambiance remplace la réverbe et l'écho de cette piste.")
+                        else -> null
+                    },
                     when (curvesGone(id)) {
                         0 -> null
                         1 -> tr("La courbe de l'effet remplacé part aussi (Annuler la rend).")
@@ -143,7 +180,7 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
                 ).joinToString(" "))
             },
             confirmButton = {
-                TextButton(onClick = { pending = null; actions.applyFx(ch, id) }, modifier = Modifier.testTag("fx_overwrite_ok")) { Text(tr("Remplacer")) }
+                TextButton(onClick = { pending = null; put(id) }, modifier = Modifier.testTag("fx_overwrite_ok")) { Text(tr("Remplacer")) }
             },
             dismissButton = { TextButton(onClick = { pending = null }, modifier = Modifier.testTag("fx_overwrite_cancel")) { Text(tr("Annuler")) } },
         )
@@ -188,13 +225,14 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
                 FilterChip(selected = current?.id == p.id || auditioning == p.id, onClick = { choose(p.id) },
                     label = { Text((if (p.id in favourites) "★ " else "") + tr(p.name)) },
                     colors = chipColors,
-                    modifier = Modifier.holdToListen { on ->
+                    modifier = Modifier.bringIfChosen(p.id == chosen, bring).holdToListen { on ->
                         auditioning = if (on) p.id else null
                         actions.audition(ch, if (on) p.id else null)
                     }.testTag("fx_preset_${p.id}"))
             }
             FilterChip(selected = current?.id == FxPresets.NONE.id, onClick = { choose(FxPresets.NONE.id) },
-                label = { Text(tr(FxPresets.NONE.name)) }, colors = chipColors, modifier = Modifier.testTag("fx_preset_none"))
+                label = { Text(tr(FxPresets.NONE.name)) }, colors = chipColors,
+                modifier = Modifier.bringIfChosen(chosen == FxPresets.NONE.id, bring).testTag("fx_preset_none"))
         }
         val heldName = auditioning?.let(FxPresets::byId)?.let { tr(it.name) }
         if (heldName != null) {
@@ -203,7 +241,8 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // Two lines whatever it says (testers, lot « tuto 4 »: a knob moved changed it, the box slid under the finger).
-                Text(current?.description?.let { tr(it) } ?: tr("Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler."),
+                Text(current?.description?.let { tr(it) } ?: retouched?.let { tr("« %s » (retouché)", tr(it.name)) }
+                    ?: tr("Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler."),
                     Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, minLines = 2)
                 if (current != null && current.id != FxPresets.NONE.id) {
                     val starred = current.id in favourites
@@ -220,11 +259,30 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
         Text(tr("Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         if (!compact) {
-            XyPad(ch, channel.macros, actions, tapSets = false)
-            MacroKnobs(ch, channel.macros, actions)
+            XyPad(ch, channel.macros, actions, tapSets = false, defaults = ambience.defaults)
+            // P-02 (V2-382): two quick touches give the ambience's own value back, not the bare rest.
+            MacroKnobs(ch, channel.macros, actions, defaults = ambience.defaults)
         }
     }
 }
+
+/** The ambience of a strip: the [current] one it matches exactly, or the one it was made from ([retouched]). */
+internal class Ambience(val current: FxPreset?, val retouched: FxPreset?) {
+    /** Where two quick touches put a quick control back: this ambience's own value, the bare rest without one. */
+    val defaults: List<Float> = Macros.sanitized((current ?: retouched)?.macros ?: Macros.DEFAULTS)
+}
+
+/** [Ambience] of strip [ch]; P-02 (V2-381): the ambience the settings came from is still known once some of them moved. */
+@Composable
+internal fun rememberAmbience(ch: Int, channel: Channel): Ambience {
+    val current = remember(channel) { channel.matchingFx() }
+    var lastSeen by rememberSaveable(ch) { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.SideEffect { if (current != null) lastSeen = current.id }
+    return remember(channel, lastSeen) { Ambience(current, if (current != null) null else channel.retouchedFx(lastSeen?.let(FxPresets::byId))) }
+}
+
+private fun Modifier.bringIfChosen(chosen: Boolean, bring: androidx.compose.foundation.relocation.BringIntoViewRequester): Modifier =
+    if (chosen) this.bringIntoViewRequester(bring) else this
 
 /**
  * Hold-to-listen on a chip: a finger kept still on it longer than a long press calls [onHold]
@@ -293,6 +351,8 @@ internal fun XyPad(
     yFixed: Int? = null,
     /** L02 (DIALOG-89): false in a page that scrolls, where a touch that lifts at once is a scroll's start, not a setting. */
     tapSets: Boolean = true,
+    /** Where two quick touches put the dot back ([Ambience.defaults]). */
+    defaults: List<Float> = Macros.DEFAULTS,
 ) {
     var chosenY by rememberSaveable(ch) { mutableIntStateOf(Macros.SPACE) }
     val yMacro = yFixed ?: chosenY
@@ -302,6 +362,7 @@ internal fun XyPad(
     val dotX by rememberUpdatedState(x)
     val dotY by rememberUpdatedState(y)
     val set by rememberUpdatedState(actions.setMacroPair)
+    val rest by rememberUpdatedState(defaults)
     if (yFixed == null) {
         // The label on its own line: never cut at the left of the chips (a small phone, big text).
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -346,7 +407,7 @@ internal fun XyPad(
                         onTap = if (!tapSets) null else { at ->
                             set(ch, Macros.COLOR, (at.x / size.width).coerceIn(0f, 1f), currentY, xyValue(at.y, size.height.toFloat(), XY_INSET.toPx()))
                         },
-                        onDoubleTap = { set(ch, Macros.COLOR, Macros.DEFAULTS[Macros.COLOR], currentY, Macros.DEFAULTS[currentY]) },
+                        onDoubleTap = { set(ch, Macros.COLOR, rest[Macros.COLOR], currentY, rest[currentY]) },
                     )
                 }
                 .testTag("xy_pad_$ch"),
@@ -383,38 +444,43 @@ internal fun XyLabelled(top: String, left: String, bottom: String, right: String
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (topEnd == null) {
-                Text(top, Modifier.weight(1f), style = style, color = color, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(top, Modifier.weight(1f), style = style, color = color, textAlign = TextAlign.Center)
             } else {
                 // The hint gives way first on a narrow pad (it is cut, never glued to the end's name).
-                Text(top, Modifier.padding(end = 12.dp), style = style, color = color, maxLines = 1)
+                Text(top, Modifier.padding(end = 12.dp), style = style, color = color)
                 // On two lines rather than cut (a narrow pad: the 303's beside the effects on a tablet).
                 Text(topEnd, Modifier.weight(1f), style = style, color = color, textAlign = TextAlign.End, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         pad()
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(left, Modifier.weight(1f), style = style, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(bottom, Modifier.padding(horizontal = 6.dp), style = style, color = color, maxLines = 1)
-            Text(right, Modifier.weight(1f), style = style, color = color, textAlign = TextAlign.End, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.Top) {
+            // P-02 (V2-383): each end whole in big text, on several lines rather than cut, a word never split.
+            com.pocketstudio.ui.FitText(left, Modifier.weight(1f), style, color, maxLines = 3, min = 7.sp)
+            com.pocketstudio.ui.FitText(bottom, Modifier.weight(1f).padding(horizontal = 6.dp), style, color, maxLines = 3, min = 7.sp, textAlign = TextAlign.Center)
+            com.pocketstudio.ui.FitText(right, Modifier.weight(1f), style, color, maxLines = 3, min = 7.sp, textAlign = TextAlign.End)
         }
     }
 }
 
 @Composable
-internal fun MacroKnobs(ch: Int, macros: List<Float>, actions: QuickFxActions, size: androidx.compose.ui.unit.Dp = 52.dp) {
+internal fun MacroKnobs(
+    ch: Int, macros: List<Float>, actions: QuickFxActions, size: androidx.compose.ui.unit.Dp = 52.dp,
+    /** Where two quick touches put each knob back: the ambience's own values when there is one. */
+    defaults: List<Float> = Macros.DEFAULTS,
+) {
     // Chantier 8: « Voir le réglage » on a macro: the row of knobs framed, that knob's name said.
     val spot = LocalControlSpot.current?.takeIf { it.kind == com.pocketstudio.model.AutoTarget.MACRO && it.ch == ch && it.param < Macros.COUNT }?.param
     if (spot != null) {
         val m = spot
         SpotFrame("spot_macro_${ch}_$m") {
             Text(tr("Bouton « %s »", tr(Macros.NAMES[m])), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary)
-            MacroKnobRow(ch, macros, actions, size)
+            MacroKnobRow(ch, macros, actions, size, defaults)
         }
-    } else MacroKnobRow(ch, macros, actions, size)
+    } else MacroKnobRow(ch, macros, actions, size, defaults)
 }
 
 @Composable
-private fun MacroKnobRow(ch: Int, macros: List<Float>, actions: QuickFxActions, size: androidx.compose.ui.unit.Dp) {
+private fun MacroKnobRow(ch: Int, macros: List<Float>, actions: QuickFxActions, size: androidx.compose.ui.unit.Dp, defaults: List<Float>) {
     val colors = KnobColors(
         cap = Neon.SurfaceHigh, capEdge = Neon.Outline, pointer = Neon.TextPrimary,
         track = Neon.Outline, value = Neon.Cyan, label = Neon.TextSecondary,
@@ -422,16 +488,21 @@ private fun MacroKnobRow(ch: Int, macros: List<Float>, actions: QuickFxActions, 
     Row(Modifier.fillMaxWidth()) {
         Macros.NAMES.forEachIndexed { m, name ->
             val v = macros[m]
-            Knob(
+            // The knob keeps the value it goes back to from its first frame: a new one makes it anew, never under the finger.
+            var held by remember { mutableStateOf(false) }
+            var back by remember { mutableStateOf(defaults[m]) }
+            if (!held && back != defaults[m]) back = defaults[m]
+            androidx.compose.runtime.key(back) { Knob(
                 value = v,
                 onValueChange = { actions.setMacro(ch, m, it) },
                 label = tr(name),
-                default = Macros.DEFAULTS[m],
+                default = back,
                 size = size,
                 colors = colors,
                 valueText = macroText(m, v),
                 modifier = Modifier.weight(1f).testTag("macro_${ch}_$m"),
-            )
+                onHold = { held = it },
+            ) }
         }
     }
 }

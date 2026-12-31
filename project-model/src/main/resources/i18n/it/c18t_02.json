@@ -1,1 +1,6 @@
-{}
+{
+  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "Il loop è pieno (%s): cancella delle note per aggiungerne altre.",
+  "Mesure %1$d : copiée dans la mesure %2$d.": "Battuta %1$d copiata nella battuta %2$d.",
+  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "La battuta %1$d era piena: è sostituita dalla battuta %2$d.",
+  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "Le battute %1$d e %2$d sono già uguali: non è cambiato nulla."
+}

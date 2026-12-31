@@ -83,6 +83,9 @@ class Carnet(val file: File, private val clock: () -> Long = System::currentTime
         /** A run's beginning: its text is the version it is played with (robot R1). */
         const val PASSAGE = "passage"
 
+        /** « Refaire ce paquet »: what the ids in the text (one space between) wrote before this line is their first try. */
+        const val REFAIT = "refait"
+
         /** The logbook of the version before an update, kept apart (it goes in the report zip under this name too). */
         const val AVANT = "carnet-avant.tsv"
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.padlive.P06PriseCoreenTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T20:24:30.362Z" hostname="vm" time="2.015">
+  <properties/>
+  <testcase name="inBigText" classname="com.pocketstudio.app.padlive.P06PriseCoreenTest" time="0.699"/>
+  <testcase name="inHugeTextAndABigInterface" classname="com.pocketstudio.app.padlive.P06PriseCoreenTest" time="0.504"/>
+  <testcase name="inHugeText" classname="com.pocketstudio.app.padlive.P06PriseCoreenTest" time="0.452"/>
+  <testcase name="at100" classname="com.pocketstudio.app.padlive.P06PriseCoreenTest" time="0.193"/>
+  <testcase name="at130" classname="com.pocketstudio.app.padlive.P06PriseCoreenTest" time="0.161"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P06PriseCoreenTest.inBigText
+BenchPristine: Compose's state pump revived before P06PriseCoreenTest.inHugeTextAndABigInterface
+BenchPristine: Compose's state pump revived before P06PriseCoreenTest.inHugeText
+BenchPristine: Compose's state pump revived before P06PriseCoreenTest.at100
+BenchPristine: Compose's state pump revived before P06PriseCoreenTest.at130
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

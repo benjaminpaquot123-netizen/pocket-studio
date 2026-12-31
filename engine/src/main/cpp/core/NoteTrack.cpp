@@ -9,26 +9,25 @@ namespace ps {
 namespace {
 
 // C18T-19: a tempo change applies from the next step on (Sequencer.h), and what waits is counted in
-// frames: on the first step of the new length, all that comes after it moves with the grid. The step's
+// frames: on the first step of the new length, all that comes after it moves with the grid. (P-36: at once from
+// the place without the swing of an odd step still to come, see onOddStepWaiting.) The step's
 // last length is kept in the queue's last place, which push() leaves free.
 template <typename Queue>
-void followTempo(Queue& queue, int count, int offset, int step, double stepFrames, double swing) {
+void followTempo(Queue& queue, int count, double offset, double stepFrames) {
     if (!(stepFrames > 0.0) || !std::isfinite(stepFrames)) return;
     const double before = std::bit_cast<double>(queue.back().at);  // 0 before the first step
     queue.back().at = std::bit_cast<int64_t>(stepFrames);
     if (!(before > 0.0) || before == stepFrames) return;
-    const double late = (step & 1) != 0 && std::isfinite(swing) ? std::clamp(swing, 0.0, 1.0) * stepFrames : 0.0;
-    const double grid = offset - late;  // the step's place without the swing: it does not move
     for (int i = 0; i < count; ++i) {
         auto& p = queue[static_cast<size_t>(i)];
-        if (p.at <= offset) continue;
-        const double at = grid + (static_cast<double>(p.at) - grid) * (stepFrames / before);
+        if (static_cast<double>(p.at) <= offset) continue;
+        const double at = offset + (static_cast<double>(p.at) - offset) * (stepFrames / before);
         if (p.velocity != 0.0f) {
-            p.at = std::llround(at);
+            p.at = std::max<int64_t>(0, std::llround(at));
             continue;
         }
         // Rounded down: after many changes a note still ends before the one it touches, no slide.
-        p.at = std::max<int64_t>(offset, static_cast<int64_t>(std::floor(at)));
+        p.at = std::max<int64_t>(0, static_cast<int64_t>(std::floor(at)));
         // Never on its own start, which goes after the note-offs of its frame: it would hang.
         for (int k = i - 1; k >= 0; --k) {
             const auto& on = queue[static_cast<size_t>(k)];
@@ -60,8 +59,12 @@ void NoteTrack::push(int64_t at, int pitch, float velocity) {
     pending_[static_cast<size_t>(pendingCount_++)] = {at, pitch, velocity};
 }
 
+void NoteTrack::onOddStepWaiting(double toGrid, double samplesPerStep) {
+    followTempo(pending_, pendingCount_, toGrid, samplesPerStep);
+}
+
 void NoteTrack::onStep(int offset, int step, double samplesPerStep, double swing) {
-    followTempo(pending_, pendingCount_, offset, step, samplesPerStep, swing);
+    followTempo(pending_, pendingCount_, offset, samplesPerStep);
     if (step < 0 || count_ == 0) return;
     const int first = (step % steps_) * kTicksPerStep;
     const double perTick = samplesPerStep / kTicksPerStep;

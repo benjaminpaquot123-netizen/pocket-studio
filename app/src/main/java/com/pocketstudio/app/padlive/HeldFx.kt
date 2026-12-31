@@ -78,6 +78,14 @@ class HeldFx {
     /** The effects under a finger now, oldest first (C18-live-66: each is let go on its own). */
     private val fingers = ArrayList<HeldKind>(HeldKind.entries.size)
 
+    /**
+     * S-31-5: the effects a screen reader's action turned on: no finger holds them, the same action turns them off. The button
+     * tells it as [SPOKEN_ACROSS] and then never moves; a finger landing right there is known at its first move.
+     */
+    private val spoken = androidx.compose.runtime.mutableStateListOf<HeldKind>()
+    /** The effect shown stays on without a finger. */
+    val stays: Boolean get() = kind in spoken
+
     /** « Montée » under way: here, so that folding « Plus » or the big pads do not forget it. */
     internal val riser = RiserRun()
 
@@ -88,6 +96,7 @@ class HeldFx {
     fun move(kind: HeldKind, window: Offset?, across: Float): Change? {
         if (window == null) {
             fingers.remove(kind)
+            spoken.remove(kind)
             filtering = HeldKind.FILTER in fingers
             this.kind = fingers.firstOrNull()
             if (kind == HeldKind.ROLL) return Change.RollOff
@@ -98,6 +107,7 @@ class HeldFx {
         }
         val started = kind !in fingers
         if (started) fingers += kind
+        if (started && across == SPOKEN_ACROSS) spoken += kind else spoken.remove(kind)
         this.kind = fingers.first()
         filtering = HeldKind.FILTER in fingers
         // The panel is the shown effect's: the other finger only holds its button.
@@ -137,6 +147,8 @@ class HeldFx {
 
     companion object {
         const val REST_RESONANCE = 0.3f
+        /** Where PadLiveScreen's HeldEffect puts a screen reader's action across its button. */
+        private const val SPOKEN_ACROSS = 0.25f
         /** The roll's divisions across the panel, slowest first (the triplets between their neighbours). */
         val ROLLS = listOf(
             LiveDivision.QUARTER, LiveDivision.EIGHTH, LiveDivision.EIGHTH_TRIPLET,
@@ -197,7 +209,10 @@ internal fun HeldFxPanel(fx: HeldFx, modifier: Modifier = Modifier) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val style = MaterialTheme.typography.labelMedium
             val fit = com.pocketstudio.ui.WholeWordsAutoSize(9.sp, style.fontSize)
-            val title = if (kind == HeldKind.FILTER) tr("FILTRE DJ · TANT QUE TU APPUIES") else tr("ROULEMENT · GLISSE POUR CHANGER")
+            val title = when (kind) {
+                HeldKind.FILTER -> if (fx.stays) tr("Filtre DJ") else tr("FILTRE DJ · TANT QUE TU APPUIES")
+                HeldKind.ROLL -> if (fx.stays) tr("Roulement") else tr("ROULEMENT · GLISSE POUR CHANGER")
+            }
             // F15-B, LP-32: one line while it fits at the smallest size (the panel keeps its height over the pads);
             // only a title too long even then goes over two lines, words whole, rather than being cut.
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
@@ -210,7 +225,7 @@ internal fun HeldFxPanel(fx: HeldFx, modifier: Modifier = Modifier) {
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.testTag("padlive_held_title"),
                 )
             }
-            Text(tr("Lâche : tout revient"), style = style, color = Neon.TextPrimary, maxLines = 1, softWrap = false)
+            Text(if (fx.stays) tr("Touche encore : tout revient") else tr("Lâche : tout revient"), style = style, color = Neon.TextPrimary, maxLines = 1, softWrap = false)
         }
         Box(
             Modifier.fillMaxWidth().height(PANEL_HEIGHT).clip(RoundedCornerShape(12.dp))

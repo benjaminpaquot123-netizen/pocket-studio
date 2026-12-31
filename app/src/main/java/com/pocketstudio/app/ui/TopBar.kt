@@ -28,11 +28,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.widthIn
@@ -71,6 +73,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.zIndex
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.pocketstudio.model.PartIntents
@@ -132,6 +136,10 @@ class TopBarUi(
     val songButton: Boolean = false,
     /** The song plays (not one part looped): « ▶ le morceau » shows ■. */
     val songPlaying: Boolean = playing,
+    /** T18-11, V2-028: files being made (« Partager », left for another tab): how far, in %; null: none. */
+    val exporting: Int? = null,
+    /** What is being made (« Vidéo de « … » »), for a screen reader; null: the sound. */
+    val exportingWhat: String? = null,
 )
 
 class TopBarActions(
@@ -448,7 +456,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                 )
                 if (ui.recordInto != null) {
                     Text(tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText, maxLines = 1, modifier = Modifier.testTag("top_record_into"))
-                } else if (ui.saved) SavedWord()
+                } else if (ui.exporting != null) ExportWord(ui.exporting) else if (ui.saved) SavedWord()
                 if (chipUnder) ModeChip(ui.mode!!, actions.mode, max = chipMax!!)
             }
             if (chipHere && !chipUnder) ModeChip(ui.mode!!, actions.mode, max = chipMax!!)
@@ -540,6 +548,8 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                         tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("top_record_into"),
                     )
+                } else if (ui.exporting != null) {
+                    ExportWord(ui.exporting)
                 } else if (ui.saved) {
                     // Nothing to save by hand: said where the project is named, quietly.
                     // Audit ultra round 1, n° 26 (seat B b: « une minuscule coche »): the tick and its word larger, in the accent.
@@ -622,6 +632,49 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
         }
     }
     }
+    // Over the bar's foot: the page under it does not move as it comes and goes.
+    if (ui.exporting != null) ExportLine(ui.exporting, ui.exportingWhat, Modifier.align(Alignment.BottomCenter))
+}
+
+/** T18-11, V2-028: « Je change d'onglet pendant la création des fichiers : un signe en haut montre qu'elle avance. » */
+@Composable
+private fun ExportLine(percent: Int, what: String?, modifier: Modifier) {
+    val words = if (what == null) tr("Création du son… %d %%", percent) else "$what · $percent %"
+    val fill = Neon.Cyan
+    val track = Neon.SurfaceHigh
+    Box(
+        modifier.fillMaxWidth().height(3.dp)
+            .drawBehind {
+                drawRect(track)
+                drawRect(fill, size = size.copy(width = size.width * percent / 100f))
+            }
+            .semantics { contentDescription = words }.testTag("top_export"),
+    )
+}
+
+/** V2-028: the same line over the pages whose top bar is away: the Live, the timeline, the pads full screen, the cut, Pad Live. */
+@Composable
+@NonRestartableComposable
+internal fun BoxScope.ExportOver(shell: Shell) {
+    val barAway = shell.showLive || shell.showTimelineState.value || shell.showLivePadsState.value ||
+        com.pocketstudio.app.remix.cutOnScreen.value || shell.showPadLiveState.value
+    if (!barAway) return
+    val making = com.pocketstudio.app.export.ExportRun.state.collectAsStateWithLifecycle().value ?: return
+    ExportLine(
+        (making.fraction * 100).toInt().coerceIn(0, 100), making.title,
+        // Pad Live is drawn at 3.
+        Modifier.zIndex(4f).align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)),
+    )
+}
+
+/** V2-028: how far the files are, in the place of « ✓ Sauvegardé » under the song's name while they are made. */
+@Composable
+private fun ExportWord(percent: Int) = Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("top_export_word")) {
+    Icon(Icons.Filled.Share, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(14.dp))
+    Text(
+        "$percent %", style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Bold), color = Neon.Cyan,
+        maxLines = 1, softWrap = false, modifier = Modifier.padding(start = 2.dp),
+    )
 }
 
 /**

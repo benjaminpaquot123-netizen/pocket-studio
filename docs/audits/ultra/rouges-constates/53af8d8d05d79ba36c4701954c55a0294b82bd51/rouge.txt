@@ -1,0 +1,3 @@
+parent: d84fdcb9605035d1172eb3bb3844ec635b90005f
+test: RepT17MixExportTest#advancedClosedSaysTheFormatChosen
+rejoué : 2026-12-30, worktree jetable détaché à d84fdcb96, gradlew --rerun : « java.lang.AssertionError: Wav expected:<[WAV]> but was:<[FLAC]> » ; vert.xml : le même test sur 53af8d8d0

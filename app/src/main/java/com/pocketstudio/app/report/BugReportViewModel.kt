@@ -82,10 +82,14 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Opens the sheet from [from] (a word for the journal): the screen is captured first. Only a [crash] given here is in the report. */
+    /** Opens the sheet from [from] (a word for the journal): the screen is captured first. A [crash] given here takes the place of the one before (with its journal);
+     * without one, the crash of a report closed or opened again stays in it until it is sent or taken out ([removeCrash], S-40-4). */
     fun request(from: String, crash: String? = null, crashJournal: String? = null) {
         Journal.action("Signaler un bug ($from)")
-        _state.update { it.copy(requested = from, crash = crash, crashJournal = crashJournal, attachAuto = crash == null) }
+        _state.update {
+            if (crash != null) it.copy(requested = from, crash = crash, crashJournal = crashJournal, attachAuto = false)
+            else it.copy(requested = from, attachAuto = it.crash == null)
+        }
     }
 
     /** The screen behind, captured on the main thread ([screen] null: could not), then the sheet. */

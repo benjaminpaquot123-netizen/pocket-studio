@@ -105,6 +105,7 @@ internal fun RhythmViewModel.toggleLiveBody(pad: Int, velocity: Float) {
     // Started with the transport stopped (their clock runs on its own): the music plays all the same.
     val starts = !_transport.value.playing && pad !in padsSoundingNow()
     val v = velocity.takeIf { it.isFinite() && it > 0f }?.coerceAtMost(1f) ?: 1f
+    padOrders(pad)
     if (NativeEngine.isAvailable) NativeEngine.toggleClip(pad, v)
     livePadTapped(pad, v)
     liveToggledForTest?.invoke(pad)
@@ -119,6 +120,7 @@ internal fun RhythmViewModel.toggleLiveBody(pad: Int, velocity: Float) {
 internal fun RhythmViewModel.launchLiveRowBody(first: Int, count: Int, starting: List<Int>, stopping: List<Int>) {
     if (starting.isEmpty() && stopping.isEmpty()) return
     val starts = !_transport.value.playing && starting.isNotEmpty() && padsSoundingNow().isEmpty()
+    (first until first + count).forEach { padOrders(it) }
     dropAloneEnd(); if (NativeEngine.isAvailable) NativeEngine.launchClipRow(first, count)
     stopping.forEach { livePadTapped(it) }
     starting.forEach { livePadTapped(it, bar = true) }
@@ -156,17 +158,49 @@ internal fun RhythmViewModel.setPadsAlone(on: Boolean) {
 /**
  * C18-live-47: pad [pad] silenced, not struck (another of its group is): a loop stops, and so does a hit still sounding
  * (a plain touch would strike it again). The engine only stops loops: the hit is one for that instant.
+ * S-20-4: the hit may end before the order reaches the engine, which then starts it: too quiet to be heard, and it is
+ * taken back at once.
  */
 internal fun RhythmViewModel.cutLiveBody(pad: Int) {
     val clip = project.value.live.at(pad) ?: return
     if (!clip.oneShot) return toggleLive(pad)
     if (NativeEngine.isAvailable && pad in padsSoundingNow()) {
-        NativeEngine.setClipParams(pad, clip.beats, false, clip.gain)
-        NativeEngine.toggleClip(pad, 1f)
-        NativeEngine.setClipParams(pad, clip.beats, true, clip.gain)
+        val order = padOrders(pad)
+        silenceHit(pad, clip)
+        viewModelScope.launch {
+            repeat(CUT_CHECKS) {
+                kotlinx.coroutines.delay(CUT_CHECK_MS)
+                // Touched again since: that touch decides.
+                if (!NativeEngine.isAvailable || padOrders[this@cutLiveBody]?.get(pad) != order) return@launch
+                val states = IntArray(NativeEngine.LIVE_PADS).also(NativeEngine::clipStatesNow)
+                if (states[pad] == 0) return@launch
+                project.value.live.at(pad)?.takeIf { it.oneShot && it.file == clip.file }?.let { silenceHit(pad, it) } ?: return@launch
+            }
+        }
     }
     livePadTapped(pad, cut = true)
     liveToggledForTest?.invoke(pad)
+}
+
+private fun silenceHit(pad: Int, clip: LiveClip) {
+    NativeEngine.setClipParams(pad, clip.beats, false, clip.gain)
+    NativeEngine.toggleClip(pad, UNHEARD)
+    NativeEngine.setClipParams(pad, clip.beats, true, clip.gain)
+}
+
+/** S-20-4: a strength nobody hears (the engine takes 0 for « full »), and when a hit cut is looked at again. */
+private const val UNHEARD = 0.000001f
+private const val CUT_CHECK_MS = 40L
+private const val CUT_CHECKS = 3
+
+/** S-20-4: how many orders each pad got (main thread): a pad touched since it was cut is left alone. */
+private val padOrders = java.util.WeakHashMap<RhythmViewModel, IntArray>()
+
+/** One more order for pad [pad]; its number. */
+private fun RhythmViewModel.padOrders(pad: Int): Int {
+    val orders = padOrders.getOrPut(this) { IntArray(NativeEngine.LIVE_PADS) }
+    if (pad !in orders.indices) return 0
+    return ++orders[pad]
 }
 
 internal fun RhythmViewModel.stopLiveBody() {

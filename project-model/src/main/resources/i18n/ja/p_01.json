@@ -1,1 +1,8 @@
-{}
+{
+  "1 note cachée : elle revient avec « + ».": "1ノートが隠れています。「+」で戻ります。",
+  "%d notes cachées : elles reviennent avec « + ».": "%d ノートが隠れています。「+」で戻ります。",
+  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s はスケールにない音です：ノートは %2$s に置いたよ。「スケールをロック」をオフにすると、タップした場所に置けるよ。",
+  "Il y avait déjà des notes ici : la copie s'y ajoute.": "ここにはもうノートがあったよ：コピーはそこに追加されたよ。",
+  "Rien à poser ici : touche les notes en pointillé.": "ここには何も置かないよ：点線のノートをタップしてね。",
+  "Force de cette note": "このノートのベロシティ"
+}

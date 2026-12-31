@@ -1,5 +1,6 @@
 package com.pocketstudio.bentest
 
+import androidx.compose.ui.test.performClick
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -22,12 +23,14 @@ class ScenariosRemixDureeTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): said where the songs are prepared. */
     @Test
-    fun theRemixButtonSaysTheRunsRealLength() {
-        val secondes = Scenarios.liste(ScenariosRemix.PAQUET).sumOf { it.estimeS }
-        val minutes = (secondes + 30) / 60
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
-        compose.onNodeWithTag("bentest_remix").performScrollTo()
+    fun thePackSaysTheRemixRunsRealLength() {
+        val remix = Scenarios.liste(ScenariosRemix.PAQUET)
+        val minutes = (remix.sumOf { it.estimeS } + 30) / 60
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, remix.map { it.id })))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
         compose.onNodeWithText("environ $minutes minutes", substring = true).assertExists()
     }
 }

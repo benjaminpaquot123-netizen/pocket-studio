@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.RepDemoTraitTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-31T03:13:53.580Z" hostname="vm" time="20.394">
+  <properties/>
+  <testcase name="aStrokeOnARowOfTheSecondBarKeepsItsPage" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="8.564"/>
+  <testcase name="aClearEmptiesTheBar" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.925"/>
+  <testcase name="aClearLeavesTheTripletOfTheBarBefore" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.892"/>
+  <testcase name="aStrokeOnARowFromAnEmptyCellPaints" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.8"/>
+  <testcase name="aStrokeOverALongerDemonstrationIsWhole" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.912"/>
+  <testcase name="aStrokeGoesOnOverTheFirstPicture" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.648"/>
+  <testcase name="aStrokeOnARowFromAFullCellErases" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.728"/>
+  <testcase name="aStrokeOnTheSecondBarKeepsItsPage" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.895"/>
+  <testcase name="aFillPlacesTheDottedCells" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.8"/>
+  <testcase name="aStrokeEndsOverTheFirstPicture" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.63"/>
+  <testcase name="aStrokeFromAFullCellErases" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.803"/>
+  <testcase name="control_aStrokeWithoutADemonstration" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.829"/>
+  <testcase name="aCellTouchedOnTheSecondBarKeepsItsPage" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.766"/>
+  <testcase name="aStrokeFromAnEmptyCellPaints" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.771"/>
+  <testcase name="aClearIsOfferedOverAnEmptyDemonstrationBar" classname="com.pocketstudio.app.rhythm.RepDemoTraitTest" time="0.791"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

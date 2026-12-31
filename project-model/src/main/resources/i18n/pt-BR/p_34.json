@@ -1,1 +1,9 @@
-{}
+{
+  "Ta prise s'est arrêtée avec le projet « %s » : elle t'y attend dans Pad Live.": "Sua gravação parou com o projeto “%s”: ela espera por você lá, no Pad Live.",
+  "Ta prise s'est arrêtée avec le projet « %s » : trop courte, elle n'est pas gardée.": "Sua gravação parou com o projeto “%s”: curta demais, não foi guardada.",
+  "La prise qui attendait s'est arrêtée avec le projet « %s ».": "A gravação que esperava parou com o projeto “%s”.",
+  "Ton défi s'est arrêté avec le projet « %s ».": "Seu desafio parou com o projeto “%s”.",
+  "Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée.": "Sua performance parou com o projeto “%s”: ela está guardada lá.",
+  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "Sua gravação não se perdeu: ela espera por você no Pad Live, projeto “%s”.",
+  "Touche encore : tout revient": "Toque de novo: tudo volta"
+}

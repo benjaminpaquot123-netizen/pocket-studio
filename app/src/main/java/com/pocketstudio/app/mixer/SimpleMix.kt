@@ -1,5 +1,6 @@
 package com.pocketstudio.app.mixer
 
+import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -271,8 +272,13 @@ fun SimpleMixScreen(
         // Not while the tutorial runs: its own reveal brings in the control a step names (two requests cancel each other).
         // V2-133: lying down the page is a strip's height: it opens on the tracks' names with their faders, and comes back
         // to them. Upright too when a shorter page has the room for both; else the faders alone, as before.
-        androidx.compose.runtime.LaunchedEffect(shrunk, lying) {
-            if ((shrunk > 0 || lying) && !com.pocketstudio.app.tuto.TutoHints.active) with(density) {
+        // P-02 (V2-286): a step that names no strip reveals nothing here: the names come with their faders then too, as the
+        // Mix opens on that step (its page is short from the first frame, nothing shrank).
+        val tutorial = com.pocketstudio.app.tuto.TutoHints.active
+        val unnamed = tutorial && asked == null
+        androidx.compose.runtime.LaunchedEffect(shrunk, lying, unnamed) {
+            if (unnamed) androidx.compose.runtime.snapshotFlow { lastHeight }.first { it > 0 }
+            if (if (tutorial) unnamed else shrunk > 0 || lying) with(density) {
                 val foot = 12.dp + headH + FADER_H + 4.dp
                 val page = lastHeight.toDp()
                 // The names under the fade of the page's top edge, not in it.
@@ -301,6 +307,13 @@ fun SimpleMixScreen(
         // Tour 9 (S34): more strips (the output's) wait on the right: said, a touch brings them in.
         MoreTracksTab(strips, "mix_more_right")
         }
+        }
+        // S23: said once, under the volumes (they keep their place and size): which tracks move by themselves.
+        ui.tracks.filter { it.volumeCurve }.takeIf { it.isNotEmpty() }?.let { moved ->
+            Text(
+                tr("%1\$s : %2\$s", moved.joinToString(", ") { it.name }, tr("Une courbe fait bouger ce réglage pendant la lecture.")),
+                style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.fillMaxWidth().testTag("mix_curve_note"),
+            )
         }
         TipCard(ui.tip, actions.applyTip)
         // V2-073: the ready-made vibes are only on the Pro's Mix: said here, where one looks for them.
@@ -450,10 +463,23 @@ private fun StripBody(t: SimpleTrack, alone: Boolean, meters: () -> FloatArray, 
         tr("Volume de %s", t.name), faderWords(t.volume), "mix_fader_${t.ch}", top = null, bottom = null, height = FADER_H,
     )
     // R1 (« Normalnie » in Polish at 130 %): smaller before it is cut.
-    com.pocketstudio.ui.FitText(faderWords(t.volume), Modifier.testTag("mix_db_${t.ch}"), style = MonoStyle.copy(fontSize = 12.sp), color = Neon.TextPrimary, min = 7.sp)
+    LevelText(faderWords(t.volume), "mix_db_${t.ch}")
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         com.pocketstudio.app.ui.MuteToggle(t.mute, t.name, "mix_mute_${t.ch}", size = androidx.compose.ui.unit.DpSize(30.dp, 40.dp)) { actions.toggleMute(t.ch) }
         PlayAlone(alone, t.name, "mix_alone_${t.key}") { actions.listenAlone(t.key) }
+    }
+}
+
+/** A level under its fader, on two lines at most: their room is always kept, so nothing moves under the finger (V2-165). */
+@Composable
+private fun LevelText(words: String, tag: String? = null, size: Float = 12f, color: androidx.compose.ui.graphics.Color = Neon.TextPrimary) {
+    val line = (size + 2f).sp
+    val room = with(LocalDensity.current) { line.toDp() } * 2 + 2.dp // the two lines, each rounded up to whole pixels
+    Box(Modifier.heightIn(min = room), contentAlignment = Alignment.Center) {
+        com.pocketstudio.ui.FitText(
+            words, if (tag == null) Modifier else Modifier.testTag(tag), style = MonoStyle.copy(fontSize = size.sp, lineHeight = line),
+            color = color, maxLines = 2, min = 7.sp, textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -502,7 +528,7 @@ private fun DrumsGroup(
                         v, { actions.setVolume(ch, it) }, { actions.resetVolume(ch) }, meterOf(ch, t.mute || cut, meters),
                         tr("Volume de %s", pad.name), if (cut) faderWords(v) + ", " + words else words, "mix_pad_fader_${pad.lane}", top = null, bottom = null, height = MINI_FADER_H, mini = true,
                     )
-                    com.pocketstudio.ui.FitText(words, style = MonoStyle.copy(fontSize = 11.sp), color = if (cut) Neon.Amber else Neon.TextSecondary, min = 7.sp)
+                    LevelText(words, size = 11f, color = if (cut) Neon.Amber else Neon.TextSecondary)
                     PlayAlone(on, pad.name, "mix_pad_alone_${pad.lane}") { actions.listenPadAlone(pad.lane) }
                 }
             }
@@ -554,6 +580,8 @@ private fun OutputStrip(masterDb: Float, meters: () -> FloatArray, words: () -> 
             masterPosition(masterDb), { setDb((masterDbAt(it) * 2f).let(Math::round) / 2f) }, { setDb(0f) }, { meters().getOrElse(Mixer.MASTER) { 0f } },
             tr("Volume de sortie"), db, "mix_out_fader", top = null, bottom = null, height = FADER_H,
         )
+        // P-02 (V2-417): its level is read as the tracks' are; how loud it plays stays said under it.
+        LevelText(db, "mix_out_db")
         OutputWordsText(words)
     }
 }

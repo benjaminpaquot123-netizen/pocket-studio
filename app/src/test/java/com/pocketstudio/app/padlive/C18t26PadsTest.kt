@@ -212,13 +212,17 @@ class C18t26PadsTest {
         assertNotNull("page B's failure", vm.padLive.said.value)
     }
 
-    /** Page B left and shown again while its own pack is made: that pack fails, it is not made again by itself. */
+    /**
+     * Page B left and shown again while its own pack is made: that pack fails, it is not made again by itself.
+     * Page C, left too, now gets its own (lot P-34, S-26-4: « Je quitte une page de pads avant qu'elle soit prête : elle se
+     * remplit quand même. »; it was one pack made in all).
+     */
     @Test
     fun aPageLeftAndBackIsNotFilledTwice() {
         val vm = live()
         val gate = CompletableDeferred<Unit>()
-        var made = 0
-        vm.padLive.makerForTest = PackMaker { _, _, _ -> made++; gate.await(); error("no space left") }
+        val made = mutableListOf<String>()
+        vm.padLive.makerForTest = PackMaker { pack, _, _ -> made += pack.id; gate.await(); error("no space left") }
         for (page in listOf(1, 2, 1)) {
             vm.padLive.setPage(page)
             vm.padLive.fillShownPage { emptyMap() }
@@ -226,6 +230,6 @@ class C18t26PadsTest {
         }
         gate.complete(Unit)
         settle()
-        assertEquals("packs made", 1, made)
+        assertEquals("packs made", listOf(PadLive.FIRST_PACKS[1], PadLive.FIRST_PACKS[2]), made)
     }
 }

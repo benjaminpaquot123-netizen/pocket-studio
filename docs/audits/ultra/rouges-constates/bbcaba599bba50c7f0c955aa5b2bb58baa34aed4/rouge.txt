@@ -1,0 +1,3 @@
+parent: d2950c551c99f32fed6fb286d67132493260ca1d
+test: RepRestesEcransNoticeTest#fullAt200InFrench
+rejoué : 2026-12-30, sur l'appli de d2950c551c99f32fed6fb286d67132493260ca1d (CutScreen.kt corrigé, AppRootNotices.kt et AppRootTopBar.kt d'avant), gradle-file.sh : 12 tests, 10 rouges, « The component with TestTag = 'audio_record_0' is not displayed! » ; vert.xml : les mêmes tests avec la correction (12 verts).

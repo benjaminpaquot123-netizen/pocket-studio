@@ -97,7 +97,7 @@ internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActio
     ScaledBottomSheet(onDismissRequest = { asking = true }, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("padlive_take_sheet"), scrolls = true) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
-                com.pocketstudio.model.i18n.trCount(bars, "Ta prise : 1 mesure", "Ta prise : %d mesures"),
+                whole(com.pocketstudio.model.i18n.trCount(bars, "Ta prise : 1 mesure", "Ta prise : %d mesures")),
                 style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
             )
             if (asking) {
@@ -106,17 +106,17 @@ internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActio
             }
             // Over the page's own messages, the sheet hides them: said here too.
             LocalTakeUnwritten.current?.let {
-                Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("padlive_take_unwritten"))
+                Text(whole(it), style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("padlive_take_unwritten"))
             }
-            Text(tr("Où la mettre ? Elle tourne en boucle au tempo du morceau."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+            Text(whole(tr("Où la mettre ? Elle tourne en boucle au tempo du morceau.")), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
             Button(onClick = actions.placeOnPad, enabled = emptyPad != null, modifier = Modifier.fillMaxWidth().testTag("padlive_take_pad")) {
-                Text(if (emptyPad != null) tr("Sur le pad vide %s", emptyPad) else tr("Aucun pad vide"))
+                Text(whole(if (emptyPad != null) tr("Sur le pad vide %s", emptyPad) else tr("Aucun pad vide")))
             }
             OutlinedButton(onClick = actions.placeInBrick, modifier = Modifier.fillMaxWidth().testTag("padlive_take_brick")) {
-                Text(tr("Dans une brique du Live"))
+                Text(whole(tr("Dans une brique du Live")))
             }
             TextButton(onClick = { asking = true }, modifier = Modifier.fillMaxWidth().testTag("padlive_take_drop")) {
-                Text(tr("Jeter la prise"), color = Neon.TextSecondary)
+                Text(whole(tr("Jeter la prise")), color = Neon.TextSecondary)
             }
         }
     }
@@ -126,13 +126,27 @@ internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActio
 @Composable
 private fun KeepTheTake(stay: () -> Unit, drop: () -> Unit) {
     Text(
-        tr("Garder ta prise ?"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary,
+        whole(tr("Garder ta prise ?")), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary,
         modifier = Modifier.testTag("padlive_take_ask"),
     )
-    Text(tr("Elle n'est encore nulle part : sans place, elle est perdue."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
-    Button(onClick = stay, modifier = Modifier.fillMaxWidth().testTag("padlive_take_stay")) { Text(tr("Garder la prise")) }
+    Text(whole(tr("Elle n'est encore nulle part : sans place, elle est perdue.")), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
+    Button(onClick = stay, modifier = Modifier.fillMaxWidth().testTag("padlive_take_stay")) { Text(whole(tr("Garder la prise"))) }
     TextButton(onClick = drop, modifier = Modifier.fillMaxWidth().testTag("padlive_take_drop")) {
-        Text(tr("Jeter la prise"), color = Neon.TextSecondary)
+        Text(whole(tr("Jeter la prise")), color = Neon.TextSecondary)
+    }
+}
+
+/**
+ * V2-167 (lot P-06): Korean words are written with spaces between them, yet a line may break between any two of their
+ * syllables: a word joiner between the letters of a word keeps each one in one piece. Other languages: [text] as it is.
+ */
+private fun whole(text: String): String {
+    fun hangul(c: Char) = c in '\uAC00'..'\uD7A3'
+    return buildString {
+        text.forEachIndexed { i, c ->
+            if (i > 0 && !c.isWhitespace() && !text[i - 1].isWhitespace() && (hangul(c) || hangul(text[i - 1]))) append('\u2060')
+            append(c)
+        }
     }
 }
 

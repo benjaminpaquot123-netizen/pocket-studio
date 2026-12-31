@@ -82,6 +82,19 @@ class P14TrackUndoTest : P14Vm() {
         assertNull(vm.done.value)
     }
 
+    /** V2-334, « + Piste » with a kind chosen and no melody: an empty track too. */
+    @Test
+    fun anEmptyTrackOfAKindIsSaid() {
+        com.pocketstudio.model.TrackKind.entries.forEach { kind ->
+            val vm = open(Project())
+            vm.addTrackOf(kind, write = false)
+            val name = vm.project.value.track(vm.selectedTrack.value).name
+            assertEquals("$kind", "Piste « ${com.pocketstudio.model.DefaultNames.shown(name)} » ajoutée.", vm.done.value)
+            vm.undoDone()
+            assertEquals("$kind", 1, vm.project.value.instrumentTracks.size)
+        }
+    }
+
     /** V2-195: « Je vide une piste : un message dit combien de notes sont parties, avec Annuler. » */
     @Test
     fun emptyingATrackSaysHowManyNotesWent() {

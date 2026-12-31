@@ -73,18 +73,19 @@ internal fun RhythmViewModel.detectSlices() {
     val maxSlices = DrumPattern.PAD_COUNT - _transport.value.selectedPad
     sliceJob = viewModelScope.launch {
         kotlinx.coroutines.delay(150)  // a slider drag computes once, at the end
-        val onsets = withContext(Dispatchers.Default) { Slicer.attacksBeside(s.placed, maxSlices) { native.onsets(s.sensitivity, it).toList() } }
+        val same = Slicer.sameFor(native.frames / 48_000.0)
+        val onsets = withContext(Dispatchers.Default) { Slicer.attacksBeside(s.placed, maxSlices, same) { native.onsets(s.sensitivity, it).toList() } }
         val now = _slicer.value
         if (now != null && now.file == s.file && now.mode == SliceMode.Attacks) {
-            _slicer.value = now.copy(markers = cutsAfterSearch(onsets, s, now, maxSlices), busy = false)
+            _slicer.value = now.copy(markers = cutsAfterSearch(onsets, s, now, maxSlices, same), busy = false)
         }
     }
 }
 
-/** The cuts once a search has found the attacks [found]: [was] when it began, [now] as it ends, [max] at most. A cut taken away meanwhile stays away. */
-internal fun cutsAfterSearch(found: List<Float>, was: SlicerUi, now: SlicerUi, max: Int): List<Float> {
+/** The cuts once a search has found the attacks [found]: [was] when it began, [now] as it ends, [max] at most. A cut taken away meanwhile stays away. [same]: two cuts nearer than this are the same one ([Slicer.sameFor]). */
+internal fun cutsAfterSearch(found: List<Float>, was: SlicerUi, now: SlicerUi, max: Int, same: Float = SAME_CUT): List<Float> {
     val gone = was.markers.filter { it !in now.markers }
-    return Slicer.withPlaced(found.filter { f -> gone.none { kotlin.math.abs(it - f) < SAME_CUT } }, now.placed, max)
+    return Slicer.withPlaced(found.filter { f -> gone.none { kotlin.math.abs(it - f) < same } }, now.placed, max, same)
 }
 
 /** Two cuts nearer than this are the same one, as in [Slicer]. */

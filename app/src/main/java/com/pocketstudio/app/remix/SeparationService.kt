@@ -29,8 +29,11 @@ import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.separation.Demucs
 import com.pocketstudio.separation.SeparationResult
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -53,13 +56,12 @@ import com.pocketstudio.app.report.isStorageFull
  */
 class SeparationService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private val cancelled = AtomicBoolean(false)
     private var running = false
     /** What [running] is, whatever is asked for next ([currentJob] already names that one). */
     private var runningJob: String? = null
     private var wakeLock: PowerManager.WakeLock? = null
-    /** Why Android itself stopped the job ([onTimeout]); null: it did not. Its pass, still winding down, ends with it. */
-    @Volatile private var stoppedByAndroid: String? = null
+    /** The last pass this service started. */
+    @Volatile private var pass: Pass? = null
     private var lastPercent = -1
     private var lastTitle: String? = null
     /** The job this service runs ([JOB_SEPARATION] or [JOB_GENERATION]): its « Annuler » names it. */
@@ -77,23 +79,31 @@ class SeparationService : Service() {
         startForeground(NOTIFICATION_ID, notification(tr("Préparation…"), null), foregroundType())
         when (intent?.action) {
             ACTION_CANCEL -> if (cancelApplies(if (running) currentJob else null, intent.getStringExtra(EXTRA_JOB))) {
-                cancelled.set(true)
-                dropNext()
+                pass?.cancelled?.set(true)
+                // The pass ending is the generator's: it says nothing of the song that waited behind it.
+                if (dropNext() && runningJob == JOB_GENERATION) SeparationJob.set(SeparationState.Idle)
                 if (!running) finish()
             }
             ACTION_DOWNLOAD_GENERATION -> if (!running) {
                 running = true
                 runningJob = JOB_GENERATION
-                cancelled.set(false)
-                stoppedByAndroid = null
                 wakeLock = getSystemService(PowerManager::class.java)
                     .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PocketStudio:separation")
                     .apply { acquire(4 * 60 * 60 * 1000L) }
-                scope.launch {
+                launchPass(Pass(JOB_GENERATION)) { pass, before ->
                     val end = try {
-                        downloadGeneration()
+                        if (before != null) {
+                            // Shown on its way from now on, so it can be cancelled while it waits.
+                            GenerationJob.set(ModelDownload.Running(0f))
+                            notifyWait(before.kind == JOB_SEPARATION, intent)
+                            before.join()
+                            if (pass.cancelled.get()) throw CancellationException()
+                        }
+                        downloadGeneration(pass)
                         ModelDownload.Idle
                     } catch (_: VerifiedDownload.CancelledException) {
+                        ModelDownload.Idle
+                    } catch (_: CancellationException) {
                         ModelDownload.Idle
                     } catch (e: VerifiedDownload.NoRoomException) {
                         ModelDownload.Failed(e.forUser())
@@ -107,16 +117,16 @@ class SeparationService : Service() {
                         ModelDownload.Failed(tr("Échec du téléchargement (%s).", e.javaClass.simpleName))
                     }
                     // Stopped by Android: its reason stays on screen, whatever the pass says while it winds down.
-                    val stopped = stoppedByAndroid?.takeIf { !GenerationModel.isInstalled(this@SeparationService) }
-                    GenerationJob.set(stopped?.let { ModelDownload.Failed(it) } ?: end)
-                    withContext(Dispatchers.Main) { ended() }
+                    val stopped = pass.stopped?.takeIf { !GenerationModel.isInstalled(this@SeparationService) }
+                    if (pass === current) GenerationJob.set(stopped?.let { ModelDownload.Failed(it) } ?: end)
+                    withContext(Dispatchers.Main) { ended(pass) }
                 }
             } else {
                 GenerationJob.set(ModelDownload.Failed(tr("Une séparation est en cours : attends qu'elle finisse.")))
             }
             ACTION_DOWNLOAD_MODEL, ACTION_SEPARATE -> if (!running) {
                 begin(intent)
-            } else if (cancelled.get() && stoppedByAndroid == null) {
+            } else if (pass?.let { it.cancelled.get() && it.stopped == null } == true) {
                 // C18-remix-15: the job on its way out was cancelled: this one waits for its end, and the screen says so.
                 dropNext()
                 next = intent
@@ -129,6 +139,7 @@ class SeparationService : Service() {
                     if (intent.data == null) SeparationState.DownloadingModel(0f)
                     else SeparationState.Decoding(intent.getStringExtra(EXTRA_NAME) ?: tr("Morceau")),
                 )
+                notifyWait(separation, intent)
             } else {
                 // Another job (the generation model download) holds the service: say so, keep nothing.
                 intent.data?.let { runCatching { contentResolver.releasePersistableUriPermission(it, Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
@@ -145,15 +156,13 @@ class SeparationService : Service() {
     private fun begin(intent: Intent) {
         running = true
         runningJob = JOB_SEPARATION
-        cancelled.set(false)
-        stoppedByAndroid = null
         SeparationJob.begin()
         val uri = intent.data
         val name = intent.getStringExtra(EXTRA_NAME) ?: tr("Morceau")
         wakeLock = getSystemService(PowerManager::class.java)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PocketStudio:separation")
             .apply { acquire(4 * 60 * 60 * 1000L) }
-        scope.launch {
+        launchPass(Pass(JOB_SEPARATION, uri)) { pass, before ->
             val ended = try {
                 // REMIX-PLANTAGE: marked before the model download too, so a song whose 174 MB
                 // model was still coming when Android closed the app is said on the next start.
@@ -165,12 +174,22 @@ class SeparationService : Service() {
                     )
                     SeparationJob.markRunning(this@SeparationService, name, uri.toString())
                 }
+                if (before != null) {
+                    if (intent.action != ACTION_SEPARATE) SeparationJob.set(SeparationState.DownloadingModel(0f))
+                    // S-30-1: the pass Android stopped still winds down: one model at a time in memory, and the wait is said.
+                    _waiting.value = before.kind == JOB_SEPARATION
+                    notifyWait(before.kind == JOB_SEPARATION, intent)
+                    try { before.join() } finally { if (next == null && pass === current) _waiting.value = false }
+                    if (pass.cancelled.get()) throw CancellationException()
+                }
                 // Lot F52, DIALOG-57: the model's progress names the song waiting for it.
-                ensureModel(if (intent.action == ACTION_SEPARATE && uri != null) name else null)
-                if (intent.action == ACTION_SEPARATE && uri != null) separate(uri, name) else SeparationState.Idle
+                ensureModel(pass, if (intent.action == ACTION_SEPARATE && uri != null) name else null)
+                if (intent.action == ACTION_SEPARATE && uri != null) separate(pass, uri, name) else SeparationState.Idle
             } catch (_: VerifiedDownload.CancelledException) {
                 SeparationState.Idle
             } catch (_: AudioDecoder.CancelledException) {
+                SeparationState.Idle
+            } catch (_: CancellationException) {
                 SeparationState.Idle
             } catch (e: AudioDecoder.TooLongException) {
                 SeparationState.Failed(tooLong(e.seconds))
@@ -187,31 +206,66 @@ class SeparationService : Service() {
                 AppLog.add("Séparation : ${e.javaClass.simpleName} ${e.message}")
                 SeparationState.Failed(tr("Ce fichier n'a pas pu être lu (%s).", e.javaClass.simpleName))
             } finally {
-                SeparationJob.clearRunning(this@SeparationService)
+                // The marker is the running separation's: only another one started since keeps it.
+                if (pass === current || current?.kind != JOB_SEPARATION) SeparationJob.clearRunning(this@SeparationService)
                 // The same song asked for again keeps its access.
-                if (uri != null && uri != next?.data) {
+                if (uri != null && uri != next?.data && (pass === current || uri != current?.uri)) {
                     runCatching { contentResolver.releasePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
                 }
             }
             // Stopped by Android: its reason stays on screen, whatever the pass says while it winds down.
-            val end = stoppedByAndroid?.takeIf { ended !is SeparationState.Done }?.let { SeparationState.Failed(it) } ?: ended
-            // Another song waits: the screen already speaks of that one.
-            if (next == null) SeparationJob.set(end)
-            if (end is SeparationState.Failed) AppLog.add("Séparation : échec affiché « ${end.message} »")
-            if (next == null) notifyEnd(end)
-            withContext(Dispatchers.Main) { ended() }
+            val end = pass.stopped?.takeIf { ended !is SeparationState.Done }?.let { SeparationState.Failed(it) } ?: ended
+            // Another song waits, or has started since (S-30-1): the screen already speaks of that one.
+            val heard = next == null && pass === current
+            if (heard) SeparationJob.set(end)
+            if (heard && end is SeparationState.Failed) AppLog.add("Séparation : échec affiché « ${end.message} »")
+            if (heard) notifyEnd(end)
+            withContext(Dispatchers.Main) { ended(pass) }
         }
     }
 
-    /** The song waiting for its turn is given up (« Annuler », or Android stops the service). */
-    private fun dropNext() {
+    /**
+     * One run of a job, with its own stop: a run Android stopped winds down for a while after the next one started,
+     * maybe in a service made anew, and must neither start again nor speak for it (S-30-1).
+     */
+    private class Pass(val kind: String, val uri: Uri? = null) {
+        val cancelled = AtomicBoolean()
+        /** Why Android itself stopped it ([onTimeout]); null: it did not. Winding down, it ends with it. */
+        @Volatile var stopped: String? = null
+        @Volatile private var job: Job? = null
+        /** Its work is over, though it may still be handing over to the next one. */
+        @Volatile var over = false
+        val ended get() = over || job?.isCompleted ?: true
+
+        /** Waits for its end even when the service of the one waiting is destroyed: the next one must not start beside it. */
+        suspend fun join() = withContext(NonCancellable) { job?.join() }
+
+        fun run(scope: CoroutineScope, block: suspend () -> Unit) {
+            job = scope.launch { block() }.also { it.invokeOnCompletion { job = null } }
+        }
+    }
+
+    /** Starts [next] as the current pass; [block] also gets the one before while it still winds down. */
+    private fun launchPass(next: Pass, block: suspend (Pass, before: Pass?) -> Unit) {
+        val before = current?.takeIf { !it.ended }
+        pass = next
+        current = next
+        next.run(scope) { block(next, before) }
+    }
+
+    /** The song waiting for its turn is given up (« Annuler », or Android stops the service). True when there was one. */
+    private fun dropNext(): Boolean {
+        val dropped = next != null
         next?.data?.let { runCatching { contentResolver.releasePersistableUriPermission(it, Intent.FLAG_GRANT_READ_URI_PERMISSION) } }
         next = null
         _waiting.value = false
+        return dropped
     }
 
     /** A job ended: the one asked for meanwhile starts, or the service stops. */
-    private fun ended() {
+    private fun ended(done: Pass) {
+        done.over = true
+        if (done !== pass) return
         val waiting = next ?: return finish()
         next = null
         _waiting.value = false
@@ -229,15 +283,16 @@ class SeparationService : Service() {
             tr("Android a arrêté la séparation (temps maximum par jour atteint).")
         }
         // Before the stop itself: the pass reads it to know what came is to be kept, and what to say.
-        stoppedByAndroid = why
-        cancelled.set(true)
-        dropNext()
-        if (generation) GenerationJob.set(ModelDownload.Failed(why)) else SeparationJob.set(SeparationState.Failed(why))
+        pass?.stopped = why
+        pass?.cancelled?.set(true)
+        val dropped = dropNext()
+        if (generation) GenerationJob.set(ModelDownload.Failed(why))
+        if (!generation || dropped) SeparationJob.set(SeparationState.Failed(why))
         finish()
     }
 
     override fun onDestroy() {
-        cancelled.set(true)
+        pass?.cancelled?.set(true)
         dropNext()
         scope.cancel()
         wakeLock?.let { if (it.isHeld) it.release() }
@@ -253,58 +308,61 @@ class SeparationService : Service() {
         stopSelf()
     }
 
-    /** A pass's own progress, silent once another song waits for its end. */
-    private fun tell(state: SeparationState) {
-        if (next == null) SeparationJob.set(state)
+    /** Whether [pass] still speaks: not once Android stopped it, another song waits for its end, or another pass started. */
+    private fun speaks(pass: Pass) = next == null && pass === current && pass.stopped == null
+
+    /** A pass's own progress. */
+    private fun tell(pass: Pass, state: SeparationState) {
+        if (speaks(pass)) SeparationJob.set(state)
     }
 
-    private fun ensureModel(song: String? = null) {
+    private fun ensureModel(pass: Pass, song: String? = null) {
         if (SeparationModel.isInstalled(this)) return
         VerifiedDownload.checkRoom(listOf(SeparationModel.SPEC to SeparationModel.file(this)), filesDir.usableSpace)
-        tell(SeparationState.DownloadingModel(0f, song))
+        tell(pass, SeparationState.DownloadingModel(0f, song))
         // A cut connection keeps what came: the next try asks for the rest only (174 MB).
         VerifiedDownload.fetch(SeparationModel.SPEC, SeparationModel.file(this), { p ->
-            tell(SeparationState.DownloadingModel(p, song))
-            progress(tr("Téléchargement du modèle"), p)
-        }, cancelled::get, resume = true, keepWhenStopped = { stoppedByAndroid != null })
+            tell(pass, SeparationState.DownloadingModel(p, song))
+            progress(pass, tr("Téléchargement du modèle"), p)
+        }, pass.cancelled::get, resume = true, keepWhenStopped = { pass.stopped != null })
     }
 
     /** Files already there (checked by size) are kept, and a cut file resumes where it stopped. */
-    private fun downloadGeneration() {
+    private fun downloadGeneration(pass: Pass) {
         val specs = GenerationModel.SPECS
         VerifiedDownload.checkRoom(specs.map { it to GenerationModel.file(this, it) }, filesDir.usableSpace)
         var done = 0L
-        GenerationJob.set(ModelDownload.Running(0f))
+        if (speaks(pass)) GenerationJob.set(ModelDownload.Running(0f))
         for (spec in specs) {
             val target = GenerationModel.file(this, spec)
             if (target.length() != spec.sizeBytes) {
                 VerifiedDownload.fetch(spec, target, { p ->
                     val total = (done + p * spec.sizeBytes) / GenerationModel.TOTAL_BYTES
-                    GenerationJob.set(ModelDownload.Running(total))
-                    progress(tr("Téléchargement du modèle de génération"), total)
-                }, cancelled::get, resume = true, keepWhenStopped = { stoppedByAndroid != null })
+                    if (speaks(pass)) GenerationJob.set(ModelDownload.Running(total))
+                    progress(pass, tr("Téléchargement du modèle de génération"), total)
+                }, pass.cancelled::get, resume = true, keepWhenStopped = { pass.stopped != null })
             }
             done += spec.sizeBytes
         }
     }
 
-    private fun separate(uri: Uri, name: String): SeparationState {
+    private fun separate(pass: Pass, uri: Uri, name: String): SeparationState {
         if (!work.available) return SeparationState.Failed(tr("La séparation n'est pas disponible sur cet appareil."))
         if (GenerationJob.generating.get()) return SeparationState.Failed(tr("Une génération de son est en cours : relance quand elle sera finie."))
-        tell(SeparationState.Decoding(name))
+        tell(pass, SeparationState.Decoding(name))
         // Found on the next start if Android stops the app meanwhile (cleared when the job ends).
         SeparationJob.markRunning(this, name, uri.toString())
-        progress(tr("Lecture de « %s »", name), null)
+        progress(pass, tr("Lecture de « %s »", name), null)
         val dir = File(cacheDir, "separation").apply { deleteRecursively(); mkdirs() }
         try {
-            val raw = read(uri, File(dir, "input.raw"))
+            val raw = read(pass, uri, name, File(dir, "input.raw"))
             if (raw.seconds < 1.0) return SeparationState.Failed(tr("Son trop court (1 seconde au minimum)."))
             val key = (VerifiedDownload.sha256(raw.file) + "|${raw.channels}|${raw.sampleRate}|${SeparationModel.VERSION}")
                 .let { VerifiedDownload.sha256Of(it) }.take(24)
             val final = StemStore.dirFor(this, key)
             // Looked for before the clean-up: a song still in the list is never separated a second time. Chosen again
             // under another name, it takes that name.
-            val known = StemStore.read(final)?.let { StemStore.touch(it.copy(name = name)) }
+            val known = StemStore.read(final)?.let { StemStore.touch(StemStore.withFinerTempo(it).copy(name = name)) }
             StemStore.prune(this)
             if (known != null) return SeparationState.Done(known)
             // Four stereo float stems at 44.1 kHz, plus margin.
@@ -330,7 +388,7 @@ class SeparationService : Service() {
             // Audit stage 3: whatever fails from here (the analysis, a full phone at the rename or the
             // meta file), no half-made song stays behind (hundreds of MB until the next separation).
             try {
-                return separateInto(part, final, raw, name)
+                return separateInto(pass, part, final, raw, name)
             } catch (e: Throwable) {
                 part.deleteRecursively()
                 if (StemStore.read(final) == null) final.deleteRecursively()
@@ -341,32 +399,37 @@ class SeparationService : Service() {
         }
     }
 
-    /** The song's sound; a phone too full to hold it gets the room of the old songs first (the usual clean-up). */
-    private fun read(uri: Uri, target: File): AudioDecoder.RawAudio {
-        fun decode() = work.decode(this, uri, target, MAX_SECONDS.toDouble(), cancelled::get)
-        return try {
-            decode()
-        } catch (e: IOException) {
-            if (!e.isStorageFull()) throw e
-            target.delete()
-            StemStore.prune(this)
-            decode()
+    /**
+     * The song's sound; a phone too full to hold it gets the room of the old songs first (the usual clean-up). Those of
+     * its [name] go last (S-30-3): one of them may be this very song, already separated.
+     */
+    private fun read(pass: Pass, uri: Uri, name: String, target: File): AudioDecoder.RawAudio {
+        fun decode() = work.decode(this, uri, target, MAX_SECONDS.toDouble(), pass.cancelled::get)
+        for (spared in listOf(name, null)) {
+            try {
+                return decode()
+            } catch (e: IOException) {
+                if (!e.isStorageFull()) throw e
+                target.delete()
+                StemStore.prune(this, spared)
+            }
         }
+        return decode()
     }
 
     /** No network, or cut in the middle: said in the interface's words, with what to do (what came is kept). */
     private fun networkLost(e: IOException) =
         tr("Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.", e.forUser())
 
-    private fun separateInto(part: File, final: File, raw: AudioDecoder.RawAudio, name: String): SeparationState {
+    private fun separateInto(pass: Pass, part: File, final: File, raw: AudioDecoder.RawAudio, name: String): SeparationState {
         // REMIX-R, CMA-19: the Remix tells the time left from when the model started.
         val startedAt = android.os.SystemClock.elapsedRealtime()
-        tell(SeparationState.Separating(name, 0f, startedAt))
+        tell(pass, SeparationState.Separating(name, 0f, startedAt))
         AppLog.add("Séparation : modèle lancé (${raw.seconds.roundToInt()} s, ${raw.channels} canaux, ${raw.sampleRate} Hz)")
         val (result, why) = work.separate(SeparationModel.file(this), raw, part) { p ->
-            tell(SeparationState.Separating(name, p, startedAt))
-            progress(tr("Séparation de « %s »", name), p)
-            !cancelled.get()
+            tell(pass, SeparationState.Separating(name, p, startedAt))
+            progress(pass, tr("Séparation de « %s »", name), p)
+            !pass.cancelled.get()
         }
         if (result != SeparationResult.Ok) {
             part.deleteRecursively()
@@ -381,14 +444,14 @@ class SeparationService : Service() {
             }
         }
         // « Annuler » touched once the model was done: nothing is kept (audit 02 M12).
-        if (cancelled.get()) {
+        if (pass.cancelled.get()) {
             part.deleteRecursively()
             return SeparationState.Idle
         }
-        tell(SeparationState.Analysing(name))
-        progress(tr("Tempo et tonalité de « %s »", name), null)
+        tell(pass, SeparationState.Analysing(name))
+        progress(pass, tr("Tempo et tonalité de « %s »", name), null)
         val info = work.analyse(part)
-        if (cancelled.get()) {
+        if (pass.cancelled.get()) {
             part.deleteRecursively()
             return SeparationState.Idle
         }
@@ -401,13 +464,22 @@ class SeparationService : Service() {
     }
 
 
-    private fun progress(title: String, fraction: Float?) {
+    private fun progress(pass: Pass, title: String, fraction: Float?) {
         val percent = fraction?.let { (it * 100).roundToInt() } ?: -1
         // A service Android stopped posts nothing more: its notification would stay there for good.
-        if (stoppedByAndroid != null || next != null || (percent == lastPercent && title == lastTitle)) return
+        if (!speaks(pass) || (percent == lastPercent && title == lastTitle)) return
         lastPercent = percent
         lastTitle = title
         post(NOTIFICATION_ID, notification(title, fraction))
+    }
+
+    /** S-49-4: the song asked for waits for the job before to stop: the notification says which one, and that it comes right after. */
+    private fun notifyWait(separation: Boolean, asked: Intent) {
+        val name = if (asked.data == null) tr("Téléchargement du modèle") else asked.getStringExtra(EXTRA_NAME) ?: tr("Morceau")
+        val why = if (separation) tr("La séparation annulée finit de s'arrêter : « %s » passe juste après.", name)
+        else tr("Le téléchargement annulé finit de s'arrêter : « %s » passe juste après.", name)
+        lastTitle = null
+        post(NOTIFICATION_ID, notification(tr("Préparation…"), null, why))
     }
 
     private fun notifyEnd(state: SeparationState) {
@@ -446,7 +518,7 @@ class SeparationService : Service() {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun notification(title: String, fraction: Float?): Notification {
+    private fun notification(title: String, fraction: Float?, why: String? = null): Notification {
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(CHANNEL_ID, tr("Séparation"), NotificationManager.IMPORTANCE_LOW).apply {
                 description = tr("Progression de la séparation des pistes")
@@ -463,7 +535,8 @@ class SeparationService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
-            .setContentText(fraction?.let { com.pocketstudio.model.i18n.percent((it * 100).roundToInt()) } ?: tr("Patiente un peu…"))
+            .setContentText(fraction?.let { com.pocketstudio.model.i18n.percent((it * 100).roundToInt()) } ?: why ?: tr("Patiente un peu…"))
+            .apply { if (why != null) setStyle(NotificationCompat.BigTextStyle().bigText(why)) }
             .setProgress(100, fraction?.let { (it * 100).roundToInt() } ?: 0, fraction == null)
             .setContentIntent(openApp(job))
             .setOngoing(true)
@@ -520,6 +593,9 @@ class SeparationService : Service() {
     }
 
     companion object {
+        /** The pass that speaks for the whole app: the last one started, in this service or the one before it. */
+        @Volatile private var current: Pass? = null
+
         private val _waiting = MutableStateFlow(false)
         /** The song asked for waits for the job just cancelled to stop: the Remix page says so. */
         val waiting: StateFlow<Boolean> = _waiting.asStateFlow()

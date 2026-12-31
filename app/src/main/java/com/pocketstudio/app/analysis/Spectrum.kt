@@ -1,6 +1,7 @@
 package com.pocketstudio.app.analysis
 
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.ln
 import kotlin.math.log10
@@ -109,10 +110,13 @@ object PitchDetector {
         if (best < 0) return null
         // C18T-N2, point 60f: a loud second partial makes a first dip at half the period, but not a full one; the real
         // period's is far deeper. A plain note's first dip is deep already, a little hum or noise included: it stays.
+        // S-n2-2: nearly as deep a dip at twice the period also comes from a stray sound under the note; what is left
+        // once the note is taken away tells them apart: its own low partial is at half its frequency exactly.
         while (true) {
             val twice = deepest(cmnd, 2 * best) ?: break
             val here = bottom(cmnd, best)
-            if (here < 0.05 || bottom(cmnd, twice) > here / 4) break
+            if (here < 0.004 || bottom(cmnd, twice) > here / 4) break
+            if (!isOwnLowPartial(samples, from, best, sampleRate)) break
             best = twice
         }
         // Parabolic refinement.
@@ -121,9 +125,59 @@ object PitchDetector {
         val c = cmnd.getOrElse(best + 1) { cmnd[best] }
         val shift = if (a - 2 * b + c != 0.0) 0.5 * (a - c) / (a - 2 * b + c) else 0.0
         val hz = sampleRate / (best + shift)
+        // S-10-3: a faint sound right on the mains or its double is a hum in the room, not a G or a B.
+        if (sqrt(energy / window) < HUM_RMS && MAINS.any { abs(hz - it) < it * 0.005 }) return null
         val note = 69 + 12 * ln(hz / a4) / ln(2.0)
         val midi = kotlin.math.round(note).toInt()
         return TunerReading(hz, midi, (note - midi) * 100)
+    }
+
+    /** The mains of Europe and America, and what their rectifiers sing. */
+    private val MAINS = listOf(50.0, 60.0, 100.0, 120.0)
+
+    /** A note played near the microphone is louder than this; a hum in the room is not. */
+    private const val HUM_RMS = 0.02
+
+    /**
+     * Whether what is under the note of period [lag] is its own first partial, the note being an octave lower: the sound
+     * less itself one period later keeps only what is not the note, and that is loudest at half its frequency exactly.
+     * On the mains' frequency it is a hum, unless its own third partial is there too.
+     */
+    private fun isOwnLowPartial(samples: FloatArray, from: Int, lag: Int, sampleRate: Int): Boolean {
+        val rest = DoubleArray(samples.size - from - lag) { (samples[from + it] - samples[from + it + lag]).toDouble() }
+        val half = sampleRate / 2.0 / lag
+        // From well under the half to well over it, then closer: a stray sound elsewhere is the loudest there, not at the half.
+        val near = (0..24).map { half * (0.5 + it * 0.05) }.maxByOrNull { levelAt(rest, it, sampleRate) } ?: return false
+        val hz = (-20..20).map { near + it * half * 0.0025 }.maxByOrNull { levelAt(rest, it, sampleRate) } ?: return false
+        if (abs(hz - half) > half * 0.02 + 0.3) return false
+        return MAINS.none { abs(hz - it) < 0.4 } || levelAt(rest, 3 * half, sampleRate) > levelAt(rest, hz, sampleRate) / 10
+    }
+
+    /** How loud [x] is at [hz] (one bin of a Hann-windowed Fourier transform). */
+    private fun levelAt(x: DoubleArray, hz: Double, sampleRate: Int): Double {
+        // Both turn by a fixed angle at each sample: no sine worked out per sample.
+        val c = cos(2 * PI * hz / sampleRate)
+        val s = sin(2 * PI * hz / sampleRate)
+        val wc = cos(2 * PI / (x.size - 1))
+        val ws = sin(2 * PI / (x.size - 1))
+        var a = 1.0
+        var b = 0.0
+        var wa = 1.0
+        var wb = 0.0
+        var re = 0.0
+        var im = 0.0
+        for (value in x) {
+            val v = value * (0.5 - 0.5 * wa)
+            re += v * a
+            im += v * b
+            val na = a * c - b * s
+            b = a * s + b * c
+            a = na
+            val nwa = wa * wc - wb * ws
+            wb = wa * ws + wb * wc
+            wa = nwa
+        }
+        return sqrt(re * re + im * im)
     }
 
     /** The lowest lag next to [lag], null when it runs past the end of what is measured. */

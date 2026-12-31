@@ -1002,23 +1002,6 @@ eaa9c259d8 « rouge: BenStudio Test played as its user (simulated run, black box
 220b441e0f « rouge: after the part is made, the folded panel says what to draw (Rep » : rouge sans vert du même test après lui
 f5be74df7b « rouge: back goes up from a folder to the folders in a pad's choice of  » : rouge sans vert du même test après lui
 ec98973734 « rouge: a pad's choice of a sound tells the favourites of other familie » : rouge sans vert du même test après lui
-20e18b1aee « Merge team demo of rep (audit ultra) » : fusion sans trace du portail
-a6d8797ce8 « Merge team tuto-7 of rep (audit ultra) » : fusion sans trace du portail
-0412e3ed2a « Merge team restes-ecrans of rep (audit ultra) » : fusion sans trace du portail
-e18cbc081e « Merge team filtre of rep (audit ultra) » : fusion sans trace du portail
-61e50313ab « Merge team 14 of t18 (audit ultra) » : fusion sans trace du portail
-ea28d29211 « Merge team 39 of p (audit ultra) » : fusion sans trace du portail
-f47432e856 « Merge team page-audio of rep (audit ultra) » : fusion sans trace du portail
-f0573e3573 « Merge team restes-mix of rep (audit ultra) » : fusion sans trace du portail
-4fa8b75fbe « Merge team simu2 of bentest (audit ultra) » : fusion sans trace du portail
-5b35baf1bf « Merge team cma47 of bentest (audit ultra) » : fusion sans trace du portail
-dbf7f9dc21 « Merge team simu of bentest (audit ultra) » : fusion sans trace du portail
-0f1373792a « Merge team neuf of bentest (audit ultra) » : fusion sans trace du portail
-5f31c1c20d « Merge team 11 of t18 (audit ultra) » : fusion sans trace du portail
-227b538305 « Merge team 09 of p (audit ultra) » : fusion sans trace du portail
-914b42b0cb « Merge team 06 of p (audit ultra) » : fusion sans trace du portail
-505613bd65 « Merge team 34 of p (audit ultra) » : fusion sans trace du portail
-f8aa963d9c « Merge team restes-notes of rep (audit ultra) » : fusion sans trace du portail
 5f27c2c54b « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
 8681637250 « Merge team paquet 26 (REMIX-CODE, MODE-1215, MENU-TEST-1215) [skip ci] » : fusion sans trace du portail
 0a4d97fb2d « Merge team paquet 25 (BANC-FILE-LENTE-1215) [skip ci] » : fusion sans trace du portail
@@ -1195,4 +1178,4 @@ d656ce34a4 « Merge team paquet-t2 (tutorial T2, CI 46781144780 green) » : fusi
 9fee269afd « Merge team paquet-p2c (L4 shell, tour 10) » : fusion sans trace du portail
 e57e378037 « Merge team paquet-projets (project stability, tour 10) » : fusion sans trace du portail
 270 écarts écrits comme voulus dans scripts/bench/juge-ecarts-voulus.tsv (134 bouchés à la main, 136 gardés avec leur raison)
-chantier : 1196 écarts
+chantier : 1179 écarts

@@ -35,6 +35,7 @@ internal fun RhythmViewModel.addTrackBody() {
     pushAutomation()
     selectTrack(id)
     AppLog.add("Piste ajoutée : ${project.value.track(id).name}")
+    saidDone(tr("Piste « %s » ajoutée.", com.pocketstudio.model.DefaultNames.shown(project.value.track(id).name)))  // V2-334
 }
 
 internal fun RhythmViewModel.duplicateTrackBody(id: Int) {

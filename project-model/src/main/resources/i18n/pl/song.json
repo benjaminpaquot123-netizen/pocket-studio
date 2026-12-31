@@ -317,7 +317,6 @@
   "une fois": "raz",
   "verrouillé": "zablokowane",
   "vide": "pusty",
-  "À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.": "Przy tym tempie ścieżka audio zapętla się po 64 taktach: wybierz „Cały utwór”, żeby „%s” grało do samego końca.",
   "À la double croche": "Na szesnastkę",
   "À la fin :": "Na końcu:",
   "Ça n'a pas marché : %s": "Nie wyszło: %s",
@@ -398,6 +397,5 @@
   "Le micro ne répond pas : réessaie.": "Mikrofon nie odpowiada: spróbuj jeszcze raz.",
   "Vider la case": "Wyczyść pole",
   "Annuler possible": "Można cofnąć",
-  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "Utwór zapisany przez nagranie i jego ścieżka „Pady live” zostaną usunięte.",
   "Touche ● pour enregistrer ta prise.": "Dotknij ●, aby nagrać swoje ujęcie."
 }

@@ -206,7 +206,9 @@ private fun NoMidiGreyed(available: Boolean, tag: String, content: @Composable (
                 }
             }
         },
-    ) { Box(Modifier.clearAndSetSemantics { }) { content() } }
+    ) { Box(Modifier.clearAndSetSemantics { }) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalNoMidi provides true) { content() }
+    } }
 }
 
 @Composable

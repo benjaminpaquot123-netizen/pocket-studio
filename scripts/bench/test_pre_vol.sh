@@ -15,6 +15,8 @@ git init -q -b fx-int .
 # An Android SDK on the disk for the toy (G15): an empty folder with platforms/, outside the toy's repository.
 mkdir -p "$t/sdk/platforms"
 export ANDROID_HOME="$t/sdk" ANDROID_SDK_ROOT=""
+# (The toy integration has its own name: the pre-flight asks it before it says « déjà dans l'intégration ».)
+export PS_INTEGRATION=fx-int
 git config user.name essai
 git config user.email essai@localhost
 mkdir -p scripts/bench docs/audits/ultra/rejeux/r1

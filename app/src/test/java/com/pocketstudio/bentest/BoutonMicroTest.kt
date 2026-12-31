@@ -1,9 +1,6 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -24,30 +21,31 @@ class BoutonMicroTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): « Écoute au micro » left the home, its checks are in the packs; what is said before the microphone stays. */
     @Test
     fun theButtonSaysWhatWillHappenBeforeTheMicrophoneIsAskedFor() {
-        var started = 0
-        var etat by mutableStateOf(Robot.Etat())
-        compose.setContent {
-            BenTestScreen(etat, listOf(Triple("android.permission.RECORD_AUDIO", "Autoriser le micro", false)), BenTestActions(startMicro = { started++ }))
-        }
+        val micro = PaquetsListe.TOUS.flatMap { it.ids }.filter { Paquets.besoin(it) == Paquets.Besoin.MICRO }
+        assertTrue("the packs hold the microphone's checks", micro.isNotEmpty())
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, micro)))
+        compose.setContent { e.Ecran() }
         val j = Journey(ComposeRuleDriver(compose))
-        // MENUS-V19: « Écoute au micro » is under the folded « Autres tests ».
-        j.tap("bentest_autres")
-        assertTrue("« Écoute au micro » on the screen", j.exists("bentest_micro"))
-        j.tap("bentest_micro")
+        j.tap("bentest_paquet_1")
         j.await("bentest_micro_phrase")
-        assertEquals("nothing started before « Commencer »", 0, started)
+        assertTrue("nothing started before « Commencer »", e.micro.isEmpty() && e.joues.isEmpty())
         compose.onNodeWithTag("bentest_micro_phrase").assertTextContains("micro", substring = true)
         compose.onNodeWithTag("bentest_micro_phrase").assertTextContains("Rien n'est enregistré", substring = true)
         compose.onNodeWithTag("bentest_micro_phrase").assertTextContains("au plus 4", substring = true)
-        j.tap("bentest_micro_go")
-        assertEquals(1, started)
+        j.tap("bentest_lancer")
+        assertEquals(listOf(micro), e.micro)
+    }
 
-        etat = Robot.Etat(verdict = "5 verts, 0 orange, 0 rouge", passage = Robot.MICRO, extraits = 1)
+    /** The extracts of the microphone are said before sending. */
+    @Test
+    fun theReportSaysTheMicrophonesExtractsBeforeSending() {
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(annonce = { Robot.Annonce("1 paquet vert, 50 contrôles", "50 ✅", 1) })) }
+        val j = Journey(ComposeRuleDriver(compose))
+        j.tap("bentest_generer_rapport")
         j.await("bentest_extraits")
         compose.onNodeWithTag("bentest_extraits").assertTextContains("2 s", substring = true)
-        // Lot C: « Générer le rapport » replaces « Envoyer le rapport » (was assertTrue(j.exists("bentest_envoyer"))).
-        assertTrue(j.exists("bentest_generer_rapport"))
     }
 }

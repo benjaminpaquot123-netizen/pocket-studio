@@ -1,1 +1,26 @@
-{}
+{
+  "%s : bien plus fort que la partie calme.": "%s: أعلى بكثير من الجزء الهادئ.",
+  "%s : pas plus fort que la partie calme.": "%s: ليس أعلى من الجزء الهادئ.",
+  "%s : à peine plus fort que la partie calme.": "%s: بالكاد أعلى من الجزء الهادئ.",
+  "Aucun repère pour le volume final : il peut être trop fort ou trop faible.": "لا مرجع لمستوى الصوت النهائي: قد يكون عاليًا جدًا أو منخفضًا جدًا.",
+  "Baisser le volume final": "خفض مستوى الصوت النهائي",
+  "Choisis l'un des trois et mets-le dans ton morceau. Un fill, c'est un petit roulement de batterie qui annonce la suite.": "اختر واحدًا من الثلاثة وضعه في أغنيتك. حشوة الطبول لفّة قصيرة تعلن ما سيأتي.",
+  "Il est trop fort : ça craque sur certains lecteurs.": "صوتها عالٍ جدًا: تطقطق على بعض المشغّلات.",
+  "Le grave n'est pas enlevé sur : %s.": "لم تُزَل الترددات المنخفضة من: %s.",
+  "Le morceau sature : il est trop fort et grésille.": "الأغنية مشوّشة: صوتها عالٍ جدًا ويطقطق.",
+  "Le volume final suit un repère.": "مستوى الصوت النهائي يتبع مرجعًا.",
+  "Les pistes se rapprochent de leur place. Touche encore « %s » pour finir.": "المسارات تقترب من مكانها. المس «%s» مرة أخرى للإنهاء.",
+  "Lui rendre son volume": "أعد إليه مستوى صوته",
+  "On n'entend presque plus « %s ».": "بالكاد يُسمع «%s».",
+  "Sur un téléphone, la basse ne s'entend presque plus.": "على الهاتف، بالكاد يُسمع الباص.",
+  "Sur un téléphone, la basse se devine encore.": "على الهاتف، ما زال الباص مسموعًا قليلًا.",
+  "Sur une seule enceinte (un téléphone, une enceinte Bluetooth), des sons s'effacent.": "على مكبّر صوت واحد (هاتف أو مكبّر Bluetooth)، تختفي بعض الأصوات.",
+  "Sur une seule enceinte (un téléphone, une enceinte Bluetooth), rien ne disparaît.": "على مكبّر صوت واحد (هاتف أو مكبّر Bluetooth)، لا يختفي شيء.",
+  "Tape quelques coups de plus à la fin d'une partie.": "انقر بضع ضربات إضافية في نهاية جزء.",
+  "Tout ce qui agit sur le son : effets, envois, courbes qui bougent.": "كل ما يؤثر على الصوت: المؤثرات، الإرسالات، المنحنيات المتحركة.",
+  "Tout est au milieu : rien n'est placé à gauche ni à droite.": "كل شيء في الوسط: لا شيء موضوع يسارًا أو يمينًا.",
+  "Toutes les pistes sont au même volume de départ : leurs volumes restent à régler.": "كل المسارات ما زالت على مستوى الصوت الأولي نفسه: لم تُضبط مستوياتها بعد.",
+  "Trop faible : %s.": "منخفض جدًا: %s.",
+  "Trop fort : %s.": "عالٍ جدًا: %s.",
+  "Un petit peu suffit.": "يكفي القليل."
+}

@@ -1,0 +1,62 @@
+Écran 66 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  BPM » @ 73,114
+bouton « ? » @ 543,114
+icône ← @ 18,186
+bouton « Accords Piano électrique » [coupé] @ 92,186
+bouton « Basse ronde » @ 211,186
+bouton « Mélodie Pluck » ⋮ @ 357,186
+icône ♪ « Son » @ 501,186
+icône → @ 570,186
+texte « Partie : A » @ 67,249
+texte « Régler le son de la piste ↓ » [coupé] @ 170,287
+bouton ● «  Enregistrer ma mélodie » @ 174,368
+icône (chronomètre) «  1 » @ 386,368
+icône (horloge et flèche) @ 478,368
+bouton « ? » @ 548,368
+bouton « ⬚ Sélectionner » [coupé] @ 96,485
+bouton « Tout voir » @ 230,485
+texte « − » @ 415,485
+texte « + » @ 502,485
+texte «   Zoom » @ 340,485
+bouton « 1/16 » @ 86,566
+bouton « 1/8 » [sélectionné] @ 179,566
+bouton « 1/4 » @ 268,566
+bouton « 1/2 » @ 358,566
+texte «   Grille » @ 437,566
+bouton « 1/8 » [coupé] @ 511,566
+bouton « Basse en fantôme » [coupé] @ 61,647
+texte « En rythme 50 % » @ 183,647
+texte « 100 % » @ 336,647
+bouton « ? » @ 411,647
+texte « Effacer » @ 491,647
+texte « mes. » @ 69,704
+bouton « 1 » @ 321,716
+dessin « Ré4 » @ 69,764
+dessin « Do♯4 » @ 69,794
+texte « Do4 » @ 69,824
+dessin « Si3 » @ 69,854
+dessin « La♯3 » [coupé] @ 69,875
+dessin « Grille des notes : 37 notes » [coupé] @ 321,815
+texte « Gamme et accords ↓ » @ 294,918
+texte « Reprendre le tuto » @ 147,990
+texte « Recommencer le tuto » @ 441,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 116 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

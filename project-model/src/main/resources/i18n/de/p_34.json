@@ -1,1 +1,9 @@
-{}
+{
+  "Ta prise s'est arrêtée avec le projet « %s » : elle t'y attend dans Pad Live.": "Deine Aufnahme endete mit dem Projekt „%s“: Sie wartet dort in Pad Live auf dich.",
+  "Ta prise s'est arrêtée avec le projet « %s » : trop courte, elle n'est pas gardée.": "Deine Aufnahme endete mit dem Projekt „%s“: Sie war zu kurz und wurde nicht behalten.",
+  "La prise qui attendait s'est arrêtée avec le projet « %s ».": "Die wartende Aufnahme endete mit dem Projekt „%s“.",
+  "Ton défi s'est arrêté avec le projet « %s ».": "Deine Challenge endete mit dem Projekt „%s“.",
+  "Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée.": "Deine Performance endete mit dem Projekt „%s“: Sie ist dort gespeichert.",
+  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "Deine Aufnahme ist nicht verloren: Sie wartet in Pad Live auf dich, Projekt „%s“.",
+  "Touche encore : tout revient": "Nochmal tippen: alles kommt zurück"
+}

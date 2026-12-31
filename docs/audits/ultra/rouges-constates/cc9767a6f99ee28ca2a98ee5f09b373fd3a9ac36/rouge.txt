@@ -1,0 +1,3 @@
+parent: a26d155ea6dab0e197cc182db0d3f220e646c86a
+test: P09KitsTest#noRoomForALayerIsSaidOverThePadSheet
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet, test au contenu exact du commit rouge : java.lang.AssertionError: said over the windows: «  » ; vert.xml : la même classe, dans l'arbre du commit vert

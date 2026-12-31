@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.synth.RepSyntheScreenTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-30T07:50:06.462Z" hostname="vm" time="4.365">
+  <properties/>
+  <testcase name="theOctaveIsWholeOnTheCard" classname="com.pocketstudio.app.synth.RepSyntheScreenTest" time="0.71"/>
+  <testcase name="theOctaveIsWholeOnTheFloatingKeyboard" classname="com.pocketstudio.app.synth.RepSyntheScreenTest" time="0.158"/>
+  <testcase name="notesShowHalfAScreenOfGrid" classname="com.pocketstudio.app.synth.RepSyntheScreenTest" time="0.996"/>
+  <testcase name="theKeysAreNamedInTheirKey" classname="com.pocketstudio.app.synth.RepSyntheScreenTest" time="0.162"/>
+  <testcase name="eachBackChangesWhatIsShown" classname="com.pocketstudio.app.synth.RepSyntheScreenTest" time="1.578"/>
+  <testcase name="theSoundButtonShowsTheSettings" classname="com.pocketstudio.app.synth.RepSyntheScreenTest" time="0.75"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepSyntheScreenTest.theOctaveIsWholeOnTheCard
+BenchPristine: Compose's state pump revived before RepSyntheScreenTest.theOctaveIsWholeOnTheFloatingKeyboard
+BenchPristine: Compose's state pump revived before RepSyntheScreenTest.notesShowHalfAScreenOfGrid
+BenchPristine: Compose's state pump revived before RepSyntheScreenTest.theKeysAreNamedInTheirKey
+BenchPristine: Compose's state pump revived before RepSyntheScreenTest.eachBackChangesWhatIsShown
+BenchPristine: Compose's state pump revived before RepSyntheScreenTest.theSoundButtonShowsTheSettings
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -175,7 +175,6 @@
   "Téléchargement du modèle… %d %%": "تنزيل النموذج… %d%%",
   "Télécharger le modèle (%s)": "تنزيل النموذج (%s)",
   "Un effet peut ne jouer que dans certaines parties : touche ses lettres.": "يمكن أن يُعزف مؤثر في بعض الأجزاء فقط: اضغط على حروفها.",
-  "Un export est déjà en cours : attends qu'il finisse.": "يجري تصدير بالفعل: انتظر انتهاءه.",
   "Un téléchargement de modèle est en cours : réessaie quand il sera fini.": "يجري تنزيل نموذج: حاول مجددًا عند انتهائه.",
   "Une génération de son est en cours : relance quand elle sera finie.": "يجري توليد صوت: حاول مجددًا عند انتهائه.",
   "Une séparation est en cours : attends qu'elle finisse.": "يجري تقسيم: انتظر انتهاءه.",

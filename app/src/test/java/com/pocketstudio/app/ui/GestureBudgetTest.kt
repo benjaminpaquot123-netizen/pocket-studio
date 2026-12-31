@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -183,10 +184,11 @@ class GestureBudgetTest {
         vm.toggleSolo(0)
         vm.toggleSolo(1)
         show(vm)
-        compose.onNodeWithTag("solo_banner").assertIsDisplayed().assertTextContains("Batterie", substring = true)
-        compose.withinGestures("Désactiver le solo", 1) { tap("solo_banner") }
+        // T18-11, V2-009 replaces the banner: « Je mets un solo : les boutons des pistes restent en place. » The strip's chip says it.
+        compose.onNodeWithTag("solo_chip").assertIsDisplayed().assertContentDescriptionContains("Batterie", substring = true)
+        compose.withinGestures("Désactiver le solo", 1) { tap("solo_chip") }
         assertTrue(vm.project.value.mixer.channels.none { it.solo })
-        compose.onNodeWithTag("solo_banner").assertDoesNotExist()
+        compose.onNodeWithTag("solo_chip").assertDoesNotExist()
         // One undo step brings both back.
         vm.undo()
         assertEquals(2, vm.project.value.mixer.channels.count { it.solo })

@@ -349,6 +349,8 @@ fun RhythmScreen(
         val size = androidx.compose.runtime.snapshotFlow { padsSize }.first { it.height > 0 }
         padsRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, -padsFade, size.width.toFloat(), size.height.toFloat()))
     }
+    // The page came for its pads: the grid does not take their place (V2-149).
+    val forPads = remember { PadsInView.waiting }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val rest = remember(scope) { com.pocketstudio.app.acid.FingerRest(scope, 1_000L) }
     val showGrid: () -> Unit = { scope.launch { gridRequester.bringIntoView() } }
@@ -357,7 +359,7 @@ fun RhythmScreen(
     val playPad: (Int) -> Unit = { lane -> actions.hitPad(lane); padPlayed++ }
     val steps: @Composable (cellMax: androidx.compose.ui.unit.Dp, lying: Boolean) -> Unit = { cellMax, lying ->
         Box(Modifier.bringIntoViewRequester(gridRequester)) {
-            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed, lying = lying, rest = rest)
+            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed, lying = lying, rest = rest, openOnCells = !forPads)
         }
     }
     // On a tablet the pads stay on the left and the steps of the chosen pad on the right.
@@ -465,12 +467,15 @@ internal object PadsInView {
         private set
     private var done = 0
 
+    /** Whether the pads are still to show. */
+    val waiting get() = asked != done
+
     fun ask() {
         asked++
     }
 
     /** Whether the pads are still to show, answered once. */
-    fun take(): Boolean = (asked != done).also { done = asked }
+    fun take(): Boolean = waiting.also { done = asked }
 }
 
 /**
@@ -865,6 +870,8 @@ private fun StepGrid(
     lying: Boolean = false,
     /** What the page brings in sight once the finger rests (V2-112). */
     rest: com.pocketstudio.app.acid.FingerRest,
+    /** Lying down, the page opens on the cells (V2-149). */
+    openOnCells: Boolean = true,
     /** The interface reads right to left (Arabic): the grid, kept left to right, says where it starts (tour 9, F051). */
     rtl: Boolean = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl,
 ) = com.pocketstudio.ui.LeftToRight {
@@ -1166,7 +1173,7 @@ private fun StepGrid(
         // V2-149: lying down on a phone, whatever stands over the cells (a long pad name, big text), the page opens on both rows.
         val cellsBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
         LaunchedEffect(lying) {
-            if (lying && !tutoActive && !folds.isFolded("Pas")) {
+            if (lying && openOnCells && !tutoActive && !folds.isFolded("Pas")) {
                 repeat(2) { androidx.compose.runtime.withFrameNanos { } }
                 runCatching { cellsBring.bringIntoView() }
             }

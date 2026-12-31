@@ -4,7 +4,7 @@ Branche `eq/p-49`, base `8bfd47063e40255abf5f100594360fb2de2b3fe3` (tête de P-6
 État : 15 points tentés, 4 déjà faits (un test chacun), 0 non pris.
 
 tests: P49BinTest, P49BoardTest, P49CutAskTest, P49CutModelTest, P49RemixPageTest, P49RemoveHeardTest
-fichiers: app/src/main/java/com/pocketstudio/app/remix/CutModel.kt, app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt, app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/remix/StemBoardScreen.kt, project-model/src/main/resources/i18n/*/p_49.json
+fichiers: app/src/main/java/com/pocketstudio/app/remix/CutModel.kt, app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt, app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/remix/StemBoardScreen.kt, project-model/src/main/resources/i18n/*/p_49.json, app/src/test/java/com/pocketstudio/app/remix/P49BinTest.kt, app/src/test/java/com/pocketstudio/app/remix/P49BoardTest.kt, app/src/test/java/com/pocketstudio/app/remix/P49CutAskTest.kt, app/src/test/java/com/pocketstudio/app/remix/P49CutModelTest.kt, app/src/test/java/com/pocketstudio/app/remix/P49RemixPageTest.kt, app/src/test/java/com/pocketstudio/app/remix/P49RemoveHeardTest.kt
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |

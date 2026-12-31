@@ -1417,7 +1417,11 @@ private fun StepGrid(
         var filled by remember(lane) { mutableStateOf(false) }
         val padMuted = project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(lane))?.mute == true
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(tr("Remplir"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.wholeInTuto(tutoActive))
+            // V2-150: a fill writes every bar of the loop, not the one shown: it says so (the tutorial's fills its dotted cells only).
+            Text(
+                if (tutoActive || bars <= 1) tr("Remplir") else tr("Remplir") + " · " + trCount(bars, "1 mesure", "%d mesures"),
+                style = MaterialTheme.typography.bodySmall, modifier = Modifier.wholeInTuto(tutoActive).testTag("fill_label"),
+            )
             // Tour 9, S56: during a tutorial step asking for cells on this pad, a fill places those cells (on its grid,
             // else all of them) and keeps the hits there: the pad's fill wiped them and added cells the step's check refused.
             val dotted = com.pocketstudio.app.tuto.TutoHints.cells?.takeIf { tutoActive && it.first == lane }?.second

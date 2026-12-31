@@ -891,7 +891,11 @@ private fun StepGrid(
             .ifEmpty { com.pocketstudio.app.tuto.TutoHints.erase?.get(lane)?.filter { it in hits }?.sorted().orEmpty() }
             // ... or those it wants softer (T18-14, V1-023): the ghosts of bar 2 were left out of sight.
             .ifEmpty { tutoLoud.sorted() }
-    val tutoDemo = com.pocketstudio.app.tuto.TutoHints.demo
+    // C18-rythme-313: a gesture of the user's puts « Montre-moi » away while the tutorial's panel still says it shown: from
+    // then on the page is theirs (it turned under the finger, to the first cell left, and cut the stroke).
+    var demoPutAway by remember { mutableStateOf(false) }
+    LaunchedEffect(com.pocketstudio.app.tuto.TutoHints.step, com.pocketstudio.app.tuto.TutoHints.demo) { demoPutAway = false }
+    val tutoDemo = com.pocketstudio.app.tuto.TutoHints.demo && !demoPutAway
     // Testers (lot « tuto 5 »): the page never turns by itself after a touch (it turned under the finger, a
     // banner over the cells): the tutorial's line over the grid says where the cells left are, a touch goes
     // there. It is placed once when a step begins (the user's « Étape suivante »), and follows « Montre-moi ».
@@ -904,6 +908,11 @@ private fun StepGrid(
     // not in the Mode simple (no tool chips there), nor into a new tutorial step (a touch to erase set the hit to 55 %).
     LaunchedEffect(simple) { if (simple) tool = 0 }
     LaunchedEffect(tutoStep) { if (tutoActive) tool = 0 }
+    fun putDemoAway() {
+        if (!com.pocketstudio.app.tuto.TutoHints.demo) return
+        demoPutAway = true
+        tutoPlacedFor = com.pocketstudio.app.tuto.TutoHints.step
+    }
     LaunchedEffect(tutoStep, tutoLeft.isNotEmpty(), tutoDemo) {
         if (tutoLeft.isEmpty()) return@LaunchedEffect
         if (!tutoDemo && tutoPlacedFor == tutoStep) return@LaunchedEffect
@@ -1090,7 +1099,7 @@ private fun StepGrid(
             // Its own scope: the step read here composes this grid alone again.
             ReadsAlone {
                 val l = liveNow()
-                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = drumsStep.value, hold = ::holdBar, modifier = pageHeld)
+                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = drumsStep.value, hold = { putDemoAway(); holdBar() }, modifier = pageHeld)
             }
             lengths()
             return@NeonCard
@@ -1098,7 +1107,8 @@ private fun StepGrid(
         // A finger drawn across the cells paints hits (or erases them, when the first cell had one).
         val latestHits by rememberUpdatedState(hits)
         val latestActions by rememberUpdatedState(actions)
-        val loopSteps = project.drums.steps
+        // Read live, not a key of the gesture: « Montre-moi » put away by the stroke may loop on another length.
+        val loopSteps by rememberUpdatedState(project.drums.steps)
         // T14-TUTO-4, N26: one text « 1 → » in a right-to-left line is drawn « → 1 » (the bidi order): the grid reads
         // left to right, so its mark is laid out left to right too, cell 1 first and the arrow after it.
         // Lot TUTO-3, TUTOB-29 (RhythmHeadTutoTest, ar at 200 %): with the tutorial's panel folded over the screen, this
@@ -1115,7 +1125,7 @@ private fun StepGrid(
             // Revealed with the bar pages and the tuto's line over it (where the cells left are, a touch away).
             modifier = Modifier.spot("step_cells", tr("Glisse pour poser"), revealFrom = STEP_CELLS_HEAD).testTag("step_cells").then(pageHeld).then(
                 if (tool != 0) Modifier
-                else Modifier.pointerInput(bar, per, loopSteps) {
+                else Modifier.pointerInput(bar, per) {
                     val cols = (per / 2).coerceAtLeast(1)
                     fun cellAt(at: androidx.compose.ui.geometry.Offset): Int? {
                         if (size.width <= 0 || size.height <= 0) return null
@@ -1130,6 +1140,7 @@ private fun StepGrid(
                             ?: return@awaitEachGesture
                         val first = cellAt(down.position)
                         val on = first == null || first !in latestHits
+                        putDemoAway()
                         // Tour 6 lot 1 (U6): painted cells keep their bar in sight too.
                         if (follow) {
                             chosenBar = bar
@@ -1411,6 +1422,7 @@ private fun StepGrid(
                     else {
                         // C18-rythme-313: « Montre-moi » is put away first; every dotted cell is then asked for, the
                         // cells lit here being the demonstration's (one already on stays as it is).
+                        putDemoAway()
                         actions.paintStep(NO_CELL, true)
                         dotted.filter { it % every == 0 }.ifEmpty { dotted }.forEach { actions.paintStep(it, true) }
                         actions.paintEnd()
@@ -1436,10 +1448,11 @@ private fun StepGrid(
                 // C18T-65, S15: the bar read under the finger stays there until it is let go, though the music goes on.
                 // C18-rythme-313: « Montre-moi » is put away first, then the whole bar is asked for: the cells lit here are the demonstration's.
                 TextButton(onClick = {
+                    putDemoAway()
                     actions.paintStep(NO_CELL, false)
                     (bar * per until (bar + 1) * per).forEach { actions.paintStep(it, false) }
                     actions.paintEnd()
-                }, enabled = inBar.isNotEmpty(), contentPadding = tight,
+                }, enabled = inBar.isNotEmpty() || tutoDemo, contentPadding = tight,
                     modifier = small.then(pageHeld).testTag("clear_bar").wholeInTuto(tutoActive)) { Text(tr("Vider") + " · " + tr("Mesure %d", bar + 1), maxLines = 1, softWrap = false) }
             }
         }
@@ -2213,6 +2226,7 @@ internal fun AllPadsGrid(
     // Fingers painting now, all rows together: their strokes end as one undo step, when the last one lifts.
     val strokes = remember { IntArray(1) }
     val latestLanes by rememberUpdatedState(project.drums.lanes)
+    val loopSteps by rememberUpdatedState(project.drums.steps)
     // C18T-36, V1-253: the rows touch, each cell taking its share of the gaps: no spot between two cells does nothing.
     Column(modifier = modifier.testTag("all_pads_grid")) {
         // Tour 11, lot R, N3: the tutorial's crosses on this bar said over all the pads (the pad's own line is not here).
@@ -2243,9 +2257,8 @@ internal fun AllPadsGrid(
                 // AC-7 (tour 14 acidcore, gêne 7): a finger drawn along a row paints its pad's cells (or erases them,
                 // when the first cell had a hit), as on the pad's own grid; one undo step per stroke.
                 Row(Modifier.weight(1f).testTag("all_pads_cells_$lane")
-                    .pointerInput(lane, bar, project.stepsPerBar, project.drums.steps) {
+                    .pointerInput(lane, bar, project.stepsPerBar) {
                         val per = project.stepsPerBar
-                        val loopSteps = project.drums.steps
                         fun cellAt(at: androidx.compose.ui.geometry.Offset): Int? {
                             if (size.width <= 0) return null
                             val col = (at.x / size.width * per).toInt().coerceIn(0, per - 1)

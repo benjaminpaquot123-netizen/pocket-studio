@@ -30,9 +30,9 @@ class P14KeptNameTest : P14Vm() {
     fun aSettingTurnedKeepsTheNameWithAMark() {
         val vm = mine()
         vm.setSynthParam(SynthPatch.OSC_MIX, 0.27f)
-        assertEquals("Ma basse · modifié", vm.keptSoundName(0))
+        assertEquals("✎ Ma basse", vm.keptSoundName(0))
         vm.setSynthParam(SynthPatch.SUB, 0.4f)
-        assertEquals("two of them", "Ma basse · modifié", vm.keptSoundName(0))
+        assertEquals("two of them", "✎ Ma basse", vm.keptSoundName(0))
         assertNull("it is no longer the kept sound itself: « Garder ce son » still keeps it", vm.keptSynthName(0))
     }
 
@@ -43,7 +43,7 @@ class P14KeptNameTest : P14Vm() {
         vm.keepPlaitsSound(0, "Ma cloche")
         assertEquals("Ma cloche", vm.keptSoundName(0))
         vm.session.edit { p -> p.withTrack(p.track(0).copy(plaits = p.track(0).plaits.copy(timbre = 0.35f))) }
-        assertEquals("Ma cloche · modifié", vm.keptSoundName(0))
+        assertEquals("✎ Ma cloche", vm.keptSoundName(0))
     }
 
     /** Its effects changed: the same sound, changed. */
@@ -56,7 +56,7 @@ class P14KeptNameTest : P14Vm() {
                 if (i == strip) c.copy(inserts = c.inserts.mapIndexed { k, s -> if (k == 0) Insert(type = 1) else s }) else c
             }))
         }
-        assertEquals("Ma basse · modifié", vm.keptSoundName(0))
+        assertEquals("✎ Ma basse", vm.keptSoundName(0))
     }
 
     /** Controls: put back it is the kept sound again; another sound, a fresh track's or the library's, never takes its name. */

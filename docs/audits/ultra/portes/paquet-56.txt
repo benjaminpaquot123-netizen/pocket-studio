@@ -18,3 +18,5 @@ zone: t18 18 b6f82cc93829b4e734ad249f12c3d801e949c8df
 filtre: t18 18 T1818ClavierTest
 filtre: t18 18 T1818NotesPageTest
 filtre: t18 18 T1818CutKeysTest
+zone: t18 15 3bb91b7e175167c35ad9dafa9d4b436b27ef3abf
+filtre: t18 15 *T1815*

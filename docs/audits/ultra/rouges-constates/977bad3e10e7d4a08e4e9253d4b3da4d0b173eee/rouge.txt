@@ -1,0 +1,4 @@
+com.pocketstudio.app.rhythm.P57ChronoTest#control_theClockGoesOnAtOneTempo : VERT
+com.pocketstudio.app.rhythm.P57ChronoTest#aFasterTempoDoesNotTurnTheClockBack : ROUGE
+    java.lang.AssertionError: the clock went back from 20 s to 10 s
+    at com.pocketstudio.app.rhythm.P57ChronoTest.aFasterTempoDoesNotTurnTheClockBack(P57ChronoTest.kt:59)

@@ -1,0 +1,5 @@
+com.pocketstudio.app.padlive.P57DeuxPosesTest#twoTakesPlacedThenLeftAreBothKept : VERT
+com.pocketstudio.app.padlive.P57DeuxPosesTest#aPerfEndedOnTheLivePageIsOffered : VERT
+com.pocketstudio.app.padlive.P57DeuxPosesTest#twoTakesPlacedInARowTakeTwoPadsAndTwoNames : ROUGE
+    java.lang.AssertionError: pads with a take expected:<2> but was:<1>
+    at com.pocketstudio.app.padlive.P57DeuxPosesTest.twoTakesPlacedInARowTakeTwoPadsAndTwoNames(P57DeuxPosesTest.kt:153)

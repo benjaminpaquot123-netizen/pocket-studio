@@ -1,0 +1,4 @@
+com.pocketstudio.app.padlive.P57ArmeeEcouterTest#control_nothingArmedNothingSaid : VERT
+com.pocketstudio.app.padlive.P57ArmeeEcouterTest#theTakeArmedWithRecIsSaidToBeOff : ROUGE
+    java.lang.AssertionError: not a word of the take: «  »
+    at com.pocketstudio.app.padlive.P57ArmeeEcouterTest.theTakeArmedWithRecIsSaidToBeOff(P57ArmeeEcouterTest.kt:113)

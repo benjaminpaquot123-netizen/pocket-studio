@@ -1,0 +1,4 @@
+com.pocketstudio.app.padlive.P57ReecouterPerfTest#itIsHeardFromThePerfsSheet : ROUGE
+    java.lang.AssertionError: no « Écouter » left anywhere in Pad Live
+    at com.pocketstudio.app.padlive.P57ReecouterPerfTest.itIsHeardFromThePerfsSheet(P57ReecouterPerfTest.kt:103)
+com.pocketstudio.app.padlive.P57ReecouterPerfTest#control_noPerfNoListen : VERT

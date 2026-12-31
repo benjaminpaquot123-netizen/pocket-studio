@@ -1,0 +1,4 @@
+com.pocketstudio.app.rhythm.P57TropCourteTest#notesWrittenAreNotSaidToBeNothing : ROUGE
+    java.lang.AssertionError: « Prise trop courte : rien n'a été écrit. », and my note is there
+    at com.pocketstudio.app.rhythm.P57TropCourteTest.notesWrittenAreNotSaidToBeNothing(P57TropCourteTest.kt:120)
+com.pocketstudio.app.rhythm.P57TropCourteTest#control_nothingWrittenIsSaidSo : VERT

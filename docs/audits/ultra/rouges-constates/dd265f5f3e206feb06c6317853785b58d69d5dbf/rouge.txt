@@ -1,0 +1,3 @@
+com.pocketstudio.app.padlive.P57AnnulerDitTest#undoSaysWhatItTookBack : ROUGE
+    java.lang.AssertionError: not a word
+    at com.pocketstudio.app.padlive.P57AnnulerDitTest.undoSaysWhatItTookBack(P57AnnulerDitTest.kt:95)

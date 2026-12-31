@@ -1,3 +1,4 @@
 {
-  "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "待機中のテイクを取り消しました：もう一度始めるには ● REC をタップしてください。"
+  "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "待機中のテイクを取り消しました：もう一度始めるには ● REC をタップしてください。",
+  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "テイクが短すぎます：パートは追加されませんでしたが、弾いたノートは残っています（↶ で消せます）。"
 }

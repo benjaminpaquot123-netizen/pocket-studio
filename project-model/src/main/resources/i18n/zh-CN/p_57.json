@@ -1,3 +1,4 @@
 {
-  "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "等待中的录音已取消：再点一次 ● REC 即可重新开始。"
+  "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "等待中的录音已取消：再点一次 ● REC 即可重新开始。",
+  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "录音太短：没有添加段落，但你弹的音符已保留（↶ 可将其移除）。"
 }

@@ -1,3 +1,4 @@
 {
-  "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "기다리던 테이크가 취소됐어요: 다시 시작하려면 ● REC을 다시 누르세요."
+  "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "기다리던 테이크가 취소됐어요: 다시 시작하려면 ● REC을 다시 누르세요.",
+  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "테이크가 너무 짧아요: 파트는 추가되지 않았지만 연주한 노트는 남아 있어요(↶로 지울 수 있어요)."
 }

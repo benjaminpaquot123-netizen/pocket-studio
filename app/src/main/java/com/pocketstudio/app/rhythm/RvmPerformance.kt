@@ -200,10 +200,17 @@ internal fun RhythmViewModel.finishPerformance(end: Int) {
     }
     if (written.parts == 0) {
         // C18T-80: the notes played meanwhile are in the scenes: one undo step of their own.
-        session.commitQuietEdits(project.value.takeUndoTarget(before, t.gestureTargets), performanceDepth)
+        val undoTo = project.value.takeUndoTarget(before, t.gestureTargets)
+        // S-80-8: « rien n'a été écrit » only when nothing was.
+        val nothing = project.value == undoTo
+        session.commitQuietEdits(undoTo, performanceDepth)
         dropTakeJournal(t)
         _take.value = com.pocketstudio.app.live.TakeUi.Ready
-        _notice.value = if (written.cut) tr("Le morceau est plein : choisis « Nouvelle version » pour enregistrer.") else tr("Prise trop courte : rien n'a été écrit.")
+        _notice.value = when {
+            written.cut -> tr("Le morceau est plein : choisis « Nouvelle version » pour enregistrer.")
+            nothing -> tr("Prise trop courte : rien n'a été écrit.")
+            else -> tr("Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).")
+        }
         return
     }
     // Its undo step takes the take back, not the tempo, mixer or effects changed meanwhile.

@@ -81,10 +81,27 @@ class P57FermeSansMemoireTest : P57PadBench() {
         assertTrue("said again: « ${later.notice.value} »", refused !in later.notice.value.orEmpty())
     }
 
+    /** The phone full, or the app swept away in the middle of the mark: its words are not there, the loss is. */
+    @Test
+    fun aMarkCutShortStillSaysIt() {
+        val (_, said) = closedOn(300_000, shut = {
+            killedAtClose()
+            assertEquals("control: one mark", 1, marks().onEach { it.writeText("") }.size)
+        })
+        assertTrue("not a word: « $said »", refused in said)
+        assertEquals("said, the mark goes", 0, marks().size)
+    }
+
+    private fun marks(): List<java.io.File> =
+        java.io.File(app.filesDir, "projects").walk().filter { it.name.startsWith("pads-closing-") }.toList()
+
     /** Control: written in time, then the app starts again: nothing to say. */
     @Test
     fun control_writtenThenTheAppStartedAgainNothingIsSaid() {
-        val (again, said) = closedOn(16) { KeptTake.lastWord("nobody", emptySet()) }
+        val (again, said) = closedOn(16) {
+            assertEquals("written: no mark is left", 0, marks().size)
+            KeptTake.lastWord("nobody", emptySet())
+        }
         assertEquals("the pads are there", 1, padTracks(again.project.value).size)
         assertTrue("yet: « $said »", refused !in said)
     }

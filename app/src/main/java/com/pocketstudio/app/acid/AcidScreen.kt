@@ -336,7 +336,8 @@ private fun StepGrid(
                         ) {
                             actions.selectStep(i)
                             if (crossed) actions.editStep { it.copy(gate = false) }
-                            else acidCellTap(acid.steps[i], hint)?.let { now -> actions.editStep { now } }
+                            // V2-017: a step kept (« Verrou ») is only chosen by a touch; the tutorial's own step still gets its note.
+                            else if (hint != null || i !in acid.locked) acidCellTap(acid.steps[i], hint)?.let { now -> actions.editStep { now } }
                         }.testTag("acid_step_$i"),
                     )
                 }

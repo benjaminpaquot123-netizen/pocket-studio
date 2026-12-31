@@ -37,4 +37,44 @@ class P57FermePendantPadsTest : P57PadBench() {
         settle { again.project.value.liveTake.isNotEmpty() }
         assertEquals(1, padTracks(again.project.value).size)
     }
+
+    /** The project was read again just before its pads reached the phone: what is open does not hold them, and it is said. */
+    @Test
+    fun readAgainBeforeTheyWereWrittenItIsSaid() {
+        val vm = ready()
+        begin(vm)
+        touch(vm, 17, 0)
+        end(vm)
+        // Away from the main thread, which both need.
+        val read = kotlin.concurrent.thread {
+            kotlinx.coroutines.runBlocking {
+                vm.session.flush()
+                com.pocketstudio.app.rhythm.ProjectOpening.prepare(app)
+            }
+        }
+        settle { !read.isAlive }
+        assertTrue("control: read", !read.isAlive)
+        close()
+        val again = open()
+        settle { again.project.value.liveTake.isNotEmpty() }
+        val said = again.notice.value.orEmpty()
+        assertTrue("lost without a word: « $said »", padTracks(again.project.value).any { it.clip != null } || "pads live" in said)
+    }
+
+    /** Control: opened a second time, nothing more is said. */
+    @Test
+    fun control_writtenAndReadNothingIsSaid() {
+        val vm = ready()
+        begin(vm)
+        touch(vm, 17, 0)
+        end(vm)
+        close()
+        repeat(2) {
+            val again = open()
+            settle { again.project.value.liveTake.isNotEmpty() }
+            val said = again.notice.value.orEmpty()
+            assertTrue("said: « $said »", "pads live" !in said)
+            close()
+        }
+    }
 }

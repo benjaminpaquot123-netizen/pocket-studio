@@ -269,6 +269,25 @@ class P09KitsTest {
         assertEquals("heard", 120f, sink.live(CMD_SET_TEMPO).last().value, 0.01f)
     }
 
+    /** The next pictures of the same demonstration do not bring it back; the next demonstration is shown and heard. */
+    @Test
+    fun theNextPicturesOfADemonstrationTouchedStayAway() {
+        val vm = open(Project(tempoBpm = 120.0))
+        vm.tutoDemo(vm.project.value.copy(tempoBpm = 77.0))
+        vm.selectPad(0)
+        vm.toggleStep(1)
+        val mine = vm.project.value
+        vm.tutoDemo(mine.copy(tempoBpm = 78.0))
+        assertEquals("shown", 120.0, vm.project.value.tempoBpm, 0.0)
+        assertEquals("heard", 120f, sink.live(CMD_SET_TEMPO).last().value, 0.01f)
+        vm.tutoDemo(null)
+        assertEquals("the project after it", mine, vm.project.value)
+        vm.tutoDemo(mine.copy(tempoBpm = 79.0))
+        assertEquals("control: the next demonstration is heard", 79f, sink.live(CMD_SET_TEMPO).last().value, 0.01f)
+        vm.tutoDemo(null)
+        assertEquals("heard after it", 120f, sink.live(CMD_SET_TEMPO).last().value, 0.01f)
+    }
+
     /** C18-rythme-441: « Je capture le morceau : la capture attend que l'instrument soit chargé. » */
     @Test
     fun theCaptureWaitsForTheInstrument() {

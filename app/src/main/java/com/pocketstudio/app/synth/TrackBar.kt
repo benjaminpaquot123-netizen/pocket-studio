@@ -166,6 +166,10 @@ fun TrackBar(
     var menuFor by remember { mutableStateOf<InstrumentTrack?>(null) }
     // The dialogs stay open when the screen turns: kept by track id, then looked up.
     var renamingId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
+    // V2-360: a name typed then left with Retour (or a touch beside) is there again; « Annuler » and « OK » leave none.
+    // [draftOf]: the track and the name it had, so that a draft never shows on another track, nor over a name given since.
+    var draft by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var draftOf by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var colouringId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
     val renaming = renamingId?.let { id -> ui.tracks.firstOrNull { it.id == id } }
     val colouring = colouringId?.let { id -> ui.tracks.firstOrNull { it.id == id } }
@@ -311,16 +315,18 @@ fun TrackBar(
         }
     }
     renaming?.let { t ->
-        var name by androidx.compose.runtime.saveable.rememberSaveable(t.id) { mutableStateOf(com.pocketstudio.model.DefaultNames.shown(t.name)) }
+        val was = "${t.id} ${t.name}"
+        val name = if (draftOf == was) draft else com.pocketstudio.model.DefaultNames.shown(t.name)
+        val leave = { draftOf = null; renamingId = null }
         ScaledAlertDialog(
             onDismissRequest = { renamingId = null },
             title = { Text(tr("Renommer la piste")) },
             text = {
                 // n° 26 (seat E b): the name selected, so what is typed replaces it; its limit said before it cuts.
-                com.pocketstudio.app.ui.NameField(name, { name = it }, InstrumentTrack.MAX_NAME, tr("Nom"), modifier = Modifier.testTag("track_name_field"), autoFocus = true)
+                com.pocketstudio.app.ui.NameField(name, { draft = it; draftOf = was }, InstrumentTrack.MAX_NAME, tr("Nom"), modifier = Modifier.testTag("track_name_field"), autoFocus = true)
             },
-            confirmButton = { TextButton(onClick = { ui.rename(t.id, name); renamingId = null }, enabled = name.isNotBlank()) { Text(tr("OK")) } },
-            dismissButton = { TextButton(onClick = { renamingId = null }) { Text(tr("Annuler")) } },
+            confirmButton = { TextButton(onClick = { ui.rename(t.id, name); leave() }, enabled = name.isNotBlank()) { Text(tr("OK")) } },
+            dismissButton = { TextButton(onClick = leave) { Text(tr("Annuler")) } },
         )
     }
     colouring?.let { t ->

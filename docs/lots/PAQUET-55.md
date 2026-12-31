@@ -39,5 +39,19 @@ PRÊT : REP-RESTES-NOTES, P-34. Les 16 autres sont refusés ; un refus n'est dit
 ## Entrées
 | Rang | Lot | Entrée | Relais | Juge après |
 |---|---|---|---|---|
-| 1 | REP-RESTES-NOTES | ed39ba8fa0 | aucun | à mesurer |
-| 2 | P-34 | 51c0a116c0 | aucun | à mesurer |
+| 1 | REP-RESTES-NOTES | ed39ba8fa0 | aucun | voir rang 2 |
+| 2 | P-34 | 51c0a116c0 | aucun | 1193 (rangs 1 et 2 ensemble) |
+| 3 | P-06 | 4689da4783 | aucun | voir rang 4 |
+| 4 | P-09 | 994f0a0314 | aucun | 1196 (rangs 3 et 4 ensemble) |
+
+Ordre changé : la colonne B d'abord, car T18-11 demandait un relais et P-39 est retenu.
+Refus dus aux bases, constatés (disparus au pré-vol rejoué après la base) : les 12 preuves de rouge absentes et les fichiers hors liste de P-09, une fois P-06 entré.
+
+## Juge : ce qui a monté (1189, puis 1196)
+- 4 « fusion sans trace du portail » : une par entrée ; à revérifier après le morceau `traces`.
+- `d3ea97e3dd` et `e723c11c5b` (P-34) : vert sans rouge du même test avant lui.
+- `e6286fa899` (P-06) : rouge sans vert du même test après lui.
+
+## Retenus
+- P-39, refus de la porte à cause de `eq/p-40` seul (au travail) : « deux lots ouverts touchent « project-model/src/test/kotlin/com/pocketstudio/model/i18n/F60bTextsTest.kt » : eq/p-39 et eq/p-40 ; un fichier = un seul lot ouvert, le second attend l'entrée du premier ». Dit au chef ; remède proposé : `eq/p-40` fusionne la tête de `eq/p-39` (essai à blanc sans conflit). Retient aussi T18-14, REP-FILTRE, REP-RESTES-ECRANS, REP-TUTO-6, REP-TUTO-7, REP-DEMO.
+- BENTEST-NEUF, refus à cause de `eq/bentest-v37` (et v374 à v377, anciennes versions de BenStudio Test) : demandé au chef si elles sont abandonnées.

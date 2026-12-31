@@ -67,8 +67,8 @@ abstract class P57PadBench {
     protected fun close() {
         store.clear()
         opened = null
-        ClosingSaves.awaitIdleBlocking(15_000)
-        shadowOf(Looper.getMainLooper()).idle()
+        // The main thread goes on as on a phone: a save under way at the close ends on it.
+        settle { kotlinx.coroutines.runBlocking { ClosingSaves.awaitIdle(1) } }
     }
 
     protected fun idle() = shadowOf(Looper.getMainLooper()).idle()

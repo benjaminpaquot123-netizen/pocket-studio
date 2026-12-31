@@ -44,6 +44,8 @@ class P57FermePendantPadsTest : P57PadBench() {
         val vm = ready()
         begin(vm)
         touch(vm, 17, 0)
+        // Another sound is being made: the pads wait, still not written when the project closes.
+        vm._sampleTask.value = com.pocketstudio.app.rhythm.SampleTask.Busy("autre")
         end(vm)
         // Away from the main thread, which both need.
         val read = kotlin.concurrent.thread {
@@ -54,6 +56,7 @@ class P57FermePendantPadsTest : P57PadBench() {
         }
         settle { !read.isAlive }
         assertTrue("control: read", !read.isAlive)
+        assertTrue("control: not written yet", vm.padsWritings.any { it.job?.isActive == true })
         close()
         val again = open()
         settle { again.project.value.liveTake.isNotEmpty() }

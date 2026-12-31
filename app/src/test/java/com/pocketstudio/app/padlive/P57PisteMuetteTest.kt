@@ -92,19 +92,24 @@ class P57PisteMuetteTest : P57PadBench() {
         assertTrue("gone without a word: $said", kept || said.any { "Prise 6" in it && "oubliée" in it })
     }
 
-    /** The same, the project closed before the pads were written: said on the next opening. */
+    /** The same, two takes in a row and the project closed before their pads were written: said on the next opening. */
     @Test
     fun anOldTakePushedOutAtCloseIsSaid() {
         val vm = ready()
-        full(vm, others = 8)
-        begin(vm)
-        touch(vm, 17, 0)
-        end(vm)
+        full(vm, others = 7)
+        repeat(2) {
+            begin(vm)
+            touch(vm, 17, 0)
+            end(vm)
+        }
+        assertEquals("control: none is written yet", 0, vm.project.value.audioTracks.last().otherTakes.count { it.name == "Pads live" })
+        assertTrue("control: all are there", vm.project.value.audioTracks.last().otherTakes.any { it.name == "Prise 6" })
         close()
         val again = open()
         settle { again.project.value.liveTake.isNotEmpty() }
-        val kept = again.project.value.audioTracks.last().otherTakes.any { it.name == "Prise 7" }
+        assertEquals("both takes are written", 2, again.project.value.audioTracks.last().let { listOfNotNull(it.clip) + it.otherTakes }.count { it.name == "Pads live" })
+        val kept = again.project.value.audioTracks.last().otherTakes.any { it.name == "Prise 6" }
         val said = again.notice.value.orEmpty()
-        assertTrue("gone without a word: « $said »", kept || ("Prise 7" in said && "oubliée" in said))
+        assertTrue("gone without a word: « $said »", kept || ("Prise 6" in said && "oubliée" in said))
     }
 }

@@ -1199,6 +1199,7 @@ private fun refusalText(why: CutRefusal?): String? = when (why) {
         "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.",
     )
     CutRefusal.Edge -> tr("La ligne orange est trop près du bord du bout : éloigne-la un peu.")
+    CutRefusal.TooShort -> tr("Ce bout est trop court pour être coupé.")
     CutRefusal.NoRoom -> tr("Pas la place pour une boucle d'un temps entre les bouts voisins.")
 }
 

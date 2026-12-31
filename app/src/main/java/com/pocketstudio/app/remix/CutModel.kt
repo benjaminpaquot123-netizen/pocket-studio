@@ -551,6 +551,7 @@ class CutModel(
         refused = null
         val p = pieces.getOrNull(Cuts.pieceAt(pieces, at)) ?: return refuse(CutRefusal.Gap)
         if (pieces.size >= Cuts.MAX_PIECES) return refuse(CutRefusal.Full)
+        if (p.frames < 2 * Cuts.MIN_FRAMES) return refuse(CutRefusal.TooShort)
         val f = inside(at, p.start + crumb(p), p.end - crumb(p)) ?: return refuse(CutRefusal.Edge)
         return edit { s -> withPieces(s, Cuts.split(s.pieces, f)) }
     }
@@ -561,6 +562,7 @@ class CutModel(
         if (single) return setSpanEdge(end = false, at = cursor)
         val i = current.takeIf { it >= 0 } ?: return refuse(CutRefusal.Gap)
         val p = pieces[i]
+        if (p.frames <= Cuts.MIN_FRAMES) return refuse(CutRefusal.TooShort)
         val f = inside(cursor, p.start + 1, p.end - crumb(p)) ?: return refuse(CutRefusal.Edge)
         return edit { s -> withPieces(s, Cuts.setStart(s.pieces, i, f)) } || refuse(CutRefusal.Edge)
     }
@@ -571,6 +573,7 @@ class CutModel(
         if (single) return setSpanEdge(end = true, at = cursor)
         val i = current.takeIf { it >= 0 } ?: return refuse(CutRefusal.Gap)
         val p = pieces[i]
+        if (p.frames <= Cuts.MIN_FRAMES) return refuse(CutRefusal.TooShort)
         val f = inside(cursor, p.start + crumb(p), p.end - 1) ?: return refuse(CutRefusal.Edge)
         return edit { s -> withPieces(s, Cuts.setEnd(s.pieces, i, f, frames)) } || refuse(CutRefusal.Edge)
     }
@@ -639,7 +642,10 @@ class CutModel(
         // The grid's line before the file's start was brought back to 0, which is no beat: the song's first one is.
         val start = (firstBeat - floor(firstBeat / beat) * beat).roundToLong()
         val end = max(placed.end, (start + 4 * beat).roundToLong())
-        return if (end <= frames) placed.copy(start = start, end = end) else placed
+        if (end <= frames) return placed.copy(start = start, end = end)
+        // S-09-6: a song shorter than a bar: the whole beats it holds from there.
+        val beats = floor((frames - start) / beat)
+        return if (beats >= 1) placed.copy(start = start, end = (start + beats * beat).roundToLong().coerceAtMost(frames)) else placed
     }
 
     /**
@@ -991,6 +997,9 @@ class CutModel(
 enum class CutRefusal {
     /** No piece under the play head. */
     Gap,
+
+    /** The piece leaves no room for two of [Cuts.MIN_FRAMES] (« Début », « Fin »: it is as short as one gets), S-09-6. */
+    TooShort,
 
     /** The stem has its [Cuts.MAX_PIECES] pieces. */
     Full,

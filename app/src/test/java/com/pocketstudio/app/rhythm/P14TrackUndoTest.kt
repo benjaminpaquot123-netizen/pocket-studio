@@ -1,0 +1,77 @@
+package com.pocketstudio.app.rhythm
+
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.Note
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.firstTrackDeleted
+import com.pocketstudio.model.instrumentTracks
+import com.pocketstudio.model.track
+import com.pocketstudio.model.withTrack
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+/** P-14: adding, deleting and emptying a track says it, and « Annuler » comes back to the right one. */
+@RunWith(RobolectricTestRunner::class)
+class P14TrackUndoTest : P14Vm() {
+    private fun four(): Project = generateSequence(Project()) { it.addTrack("Piste") }.elementAt(3)
+
+    /** V2-192: « Je supprime une piste : la voisine est choisie ; Annuler choisit la piste revenue. » */
+    @Test
+    fun deletingATrackChoosesItsNeighbourAndUndoChoosesItAgain() {
+        val vm = open(four())
+        val (a, b, c) = vm.project.value.tracks.map { it.id }
+        vm.selectTrack(b)
+        vm.removeTrack(b)
+        assertEquals("the neighbour", c, vm.selectedTrack.value)
+        vm.undo()
+        assertEquals("the track that came back", b, vm.selectedTrack.value)
+        vm.selectTrack(c)
+        vm.removeTrack(c)
+        assertEquals("the last one: the one before it", b, vm.selectedTrack.value)
+        vm.undoDone()
+        assertEquals("« Annuler » of the message too", c, vm.selectedTrack.value)
+        // Another one than the track shown: the choice stays, then the one that comes back is shown.
+        vm.selectTrack(c)
+        vm.removeTrack(a)
+        assertEquals(c, vm.selectedTrack.value)
+        vm.undo()
+        assertEquals(a, vm.selectedTrack.value)
+    }
+
+    /** V2-192, the first track: it is only hidden, the next one listed is chosen. */
+    @Test
+    fun deletingTheFirstTrackChoosesTheNextOneAndUndoChoosesItAgain() {
+        val vm = open(four())
+        val a = vm.project.value.tracks.first().id
+        vm.selectTrack(0)
+        vm.deleteTrack(0)
+        assertTrue(vm.project.value.firstTrackDeleted)
+        assertEquals(a, vm.selectedTrack.value)
+        vm.undo()
+        assertFalse(vm.project.value.firstTrackDeleted)
+        assertEquals(0, vm.selectedTrack.value)
+    }
+
+    /** Control: an undo that brings no track back leaves the choice alone. */
+    @Test
+    fun anUndoThatBringsNoTrackBackLeavesTheChoiceAlone() {
+        val vm = open(four())
+        val (a, b) = vm.project.value.tracks.map { it.id }
+        vm.renameTrack(a, "Autre")
+        vm.selectTrack(b)
+        vm.undo()
+        assertEquals(b, vm.selectedTrack.value)
+    }
+
+    /** Whether the arpeggiator last sent to [track] is on; null: never sent. */
+    private fun lastArp(track: Int): Boolean? = synchronized(sink.posted) { sink.posted.toList() }
+        .lastOrNull { it[1] == EXPRESSION && (it[3] as Int) == (NativeEngine.EXPR_ARP_ON or (track shl 16)) }?.let { (it[2] as Float) > 0.5f }
+
+    private companion object { const val EXPRESSION = 60 }
+}

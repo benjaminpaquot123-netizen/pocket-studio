@@ -142,6 +142,26 @@ class P49BinTest {
 
     private fun kept() = has("song_kept_$SET")
 
+    /** S-33-6: the project that kept the song is gone for good: the refusal goes by itself, the bin untouched. */
+    @Test
+    fun aRefusalGoesOnceItsReasonHasGone() {
+        page()
+        saved("Morceau un")
+        val catalog = projectCatalog(h.app)
+        val id = catalog.list().single { it.name == "Morceau un" }.id
+        compose.runOnIdle { KeptSongs.said.value = SET to Kept.Used(StemStore.usersOf(h.app, SET)!!) }
+        compose.waitForIdle()
+        assertTrue("the refusal is on the card", kept())
+        Thread.sleep(700)
+        compose.mainClock.advanceTimeBy(1_500)
+        compose.waitForIdle()
+        assertTrue("it stays while the project plays the song", kept())
+        catalog.delete(id)
+        catalog.emptyTrash()
+        assertEquals("nothing holds it any more", emptyList<String>(), StemStore.usersOf(h.app, SET))
+        until("the refusal gone by itself") { compose.mainClock.advanceTimeBy(500); !kept() }
+    }
+
     private companion object {
         const val SET = "song-held-p49"
         const val COPY = "Copie d'avant la dernière séance"

@@ -1073,7 +1073,7 @@ tuto_panel/tab_simple_Rythme|tuto_show|incompris	nouveau	tour-9
 tuto_panel/tab_simple_Rythme|tuto_show|mauvais-ecran	nouveau	tour-9	
 tuto_panel/tab_simple_Rythme|tuto_show|rien	nouveau	tour-9	
 tab_simple_Morceau|add_part_2|affichage	nouveau	tour-9	
-dialogue:roll_menu|roll_close|incompris	nouveau	tour-9	
+dialogue:roll_menu|roll_close|incompris	nouveau	tour-9,rep	
 simple_mix/tab_simple_Mix|mix_fader_7|lent	nouveau	tour-9	
 tab_Mix|loudness_details|perdu	nouveau	tour-9	
 tab_Mix|texte サフ @ 444 380 tranches de la ミックス|affichage	nouveau	tour-9	
@@ -1090,7 +1090,7 @@ tab_simple_Morceau|bouton + b · مقدمة|affichage	nouveau	tour-9
 tab_simple_Morceau|bouton + c · montee @ 166 327|perdu	nouveau	tour-9	
 tab_simple_Rythme|step_0|affichage	nouveau	tour-9	
 tab_simple_Rythme|step_63|texte-faux	nouveau	tour-9	
-tuto_panel/tab_Sons|tuto_do|affichage	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_do|affichage	nouveau	tour-9,rep	
 tuto_panel/tab_Sons|tuto_do|mauvais-ecran	nouveau	tour-9	
 tuto_panel/tab_Sons|tuto_do|perdu	nouveau	tour-9	
 tab_Sons|tuto_roll_copy|rien	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
@@ -1162,7 +1162,7 @@ tab_simple_Rythme|tuto_do|texte-faux	corrigé	tour-9	TRI-BASE TUTOA-07 : correct
 tab_simple_Rythme|tuto_listen|affichage	nouveau	tour-9	
 tab_simple_Rythme|tuto_next_big|incompris	corrigé	tour-9	TRI-BASE TUTOB-09 : Tour9L13TutoOneWayOnTest#neverTwoWaysOnAndEachButtonSaysWhatItDoes (F005)
 tuto_panel/tab_Sons|tuto_do|incompris	corrigé	tour-9	TRI-BASE TUTOA-02 : corrections.tsv F033 dfcb7741 Tour9TutoDoItLeavesTheGestureTest
-tuto_panel/tab_Sons|tuto_do|texte-faux	nouveau	tour-9	
+tuto_panel/tab_Sons|tuto_do|texte-faux	nouveau	tour-9,rep	
 tuto_panel/tab_Sons|tuto_play_mine|affichage	nouveau	tour-9	
 tuto_panel/tab_simple_Rythme|tuto_do|affichage	nouveau	tour-9,c18t	
 tuto_panel/tab_simple_Rythme|tuto_kit_download|affichage	nouveau	tour-9	
@@ -1215,7 +1215,7 @@ tab_Sons|tuto_listen|?doublon de boutons	nouveau	tour-9
 tab_Sons|tuto_listen|affichage	nouveau	tour-9	
 tab_Sons|tuto_mark|incompris	corrigé	tour-9	TRI-BASE TUTOA-06 : corrections.tsv F067 87f0c1c5
 tab_Sons|tuto_mark|texte-faux	nouveau	tour-9	
-tab_Sons|tuto_next_folded|incompris	corrigé	tour-9	TRI-BASE TUTOB-21 : corrections tour-9 F091
+tab_Sons|tuto_next_folded|incompris	corrigé	tour-9,rep	TRI-BASE TUTOB-21 : corrections tour-9 F091
 tab_Sons|tuto_next_folded|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-03 : corrections tour-9 F032 76d693c0 ; T9L17WholeStepTest#aCymbalOnTheDropAndTheDrop2WantsBoth
 tab_Sons|tuto_roll_copy|affichage	nouveau	tour-9	
 tab_Sons|tuto_show|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-04 : corrections tour-9 F034 e50d28b0 ; T9L17DemoShowsTheGestureTest#aFillAskingForARollShowsARoll
@@ -1283,7 +1283,7 @@ tuto_panel/tab_Structure|tuto_fold|affichage	corrigé	tour-9	TRI-BASE TUTOB-13 :
 tuto_panel/tab_Structure|tuto_kit_later|affichage	nouveau	tour-9	
 tuto_panel/tab_Structure|tuto_next_big|?finition	nouveau	tour-9	
 tuto_panel/tab_Structure|tuto_next_big|affichage	corrigé	tour-9	TRI-BASE TUTOB-13 : Tour9L13TutoFoldKeptTest (F001, t9-04) ; Tour9L13TutoNeverFullScreenTest
-tuto_panel/tab_Structure|tuto_next|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-01 : TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tuto_panel/tab_Structure|tuto_next|texte-faux	corrigé	tour-9,rep	TRI-BASE TUTOB-01 : TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
 tuto_panel/tab_Structure|tuto_text_more|affichage	nouveau	tour-9	
 tuto_panel/tab_simple_Clavier|tuto_next_big|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-06 : corrections tour-9 F058 7f63beaa ; Tour9TutoL5aQuotesTest
 tuto_panel/tab_simple_Clavier|tuto_show|affichage	nouveau	tour-9	
@@ -1354,3 +1354,30 @@ synth/tab_simple_Clavier|roll_bar_1|affichage	nouveau	t18
 tab_simple_Mix|mix_fader_6|texte-faux	nouveau	t18	
 tab_simple_Clavier|tuto_roll_copy|affichage	nouveau	t18	
 tab_simple_Rythme|step_12|incompris	nouveau	t18	
+?|coupure|incompris	nouveau	rep	
+tuto_panel|tuto_do|affichage	nouveau	rep	
+?|cree la piste accords|affichage	nouveau	rep	
+?|cree la piste basse avec sa pompe deja posee|texte-faux	nouveau	rep	
+?|glisse vers le bas le curseur entoure melodie|texte-faux	nouveau	rep	
+?|la courbe montre l energie|texte-faux	nouveau	rep	
+?|riff de 2 mesures|affichage	nouveau	rep	
+?|y aller|affichage	nouveau	rep	
+console/tab_Mix|volume_5|affichage	nouveau	rep	
+dialogue:effects_box_16|fx_close|incompris	nouveau	rep	
+dialogue:tuto_key_sheet|fa|affichage	nouveau	rep	
+tab_Mix|y aller chapitre 15|affichage	nouveau	rep	
+tab_Mix|y aller|affichage	nouveau	rep	
+tab_Sons|creer la piste accords|affichage	nouveau	rep	
+tab_Sons|step_29|affichage	nouveau	rep	
+tab_Sons|tuto_folded_text|perdu	nouveau	rep	
+tuto_panel|tuto_need|affichage	nouveau	rep	
+tab_Mix|loudness_target_CLUB|texte-faux	nouveau	rep	
+?|club −8 lufs|texte-faux	nouveau	rep	
+dialogue:effects_box_18|send_18_0|affichage	nouveau	rep	
+dialogue:roll_menu|roll_close|sans-aide	nouveau	rep	
+tab_Mix|tuto_folded_text|affichage	nouveau	rep	
+tab_Mix|tuto_fold|incompris	nouveau	rep	
+tab_Sons|tuto_roll_copy|texte-faux	nouveau	rep	
+tuto_panel|la courbe montre l energie|affichage	nouveau	rep	
+tuto_panel|tuto_next_big|affichage	nouveau	rep	
+tab_Mix|volume_5|rien	nouveau	rep	

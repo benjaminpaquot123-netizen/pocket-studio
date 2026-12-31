@@ -2404,3 +2404,4 @@
 - 2026-12-31 · Paquet 54 : `test_release_demandee.sh` réparé dans le paquet, en passant par `gradle-file.sh` (la garde refuse un Gradle direct). Retour arrière : annuler ses deux commits, dont 289ff28a39.
 - 2026-12-31 · Paquet 54 : deux phrases de l'énergie entrent dans `never1` de CountWordsTest, car leur nombre est toujours `Scene.MAX` (24), jamais 1. Retour arrière : les passer en `trCount`.
 - 2026-12-31 · Règle de l'outil REP-BANC-BASES écrite dans `docs/REGLES-CHEF.md` (atelier d'où se joue le pré-vol), proposée par l'équipe du lot. Retour arrière : retirer la ligne.
+- 2026-12-31 · Paquet 54, écart signalé par l'équipe : les deux entrées `never1` restent (nombre toujours 24) ; `trCount` dans `PartSheet.kt:173` et `:175` se fera dans le prochain lot qui touche ce fichier. Raison : rien ne change à l'écran, une CI de plus pour rien. Retour arrière : le faire tout de suite dans un petit lot.

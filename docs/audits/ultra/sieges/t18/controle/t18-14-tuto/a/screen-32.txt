@@ -1,0 +1,9 @@
+Écran 32 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 9 Comprendre les parties 0/9 » [coupé] @ 600,111
+bouton « 10 Construis tes parties 0/7 » @ 600,159
+bouton « 11 Range tes parties 0/2 » @ 600,240
+bouton « 12 Les transitions : les passages entre les parties 0/3 » @ 600,321
+bouton « 13 Les effets 0/2 » @ 600,402
+bouton « 14 Le mix 0/3 » @ 600,481

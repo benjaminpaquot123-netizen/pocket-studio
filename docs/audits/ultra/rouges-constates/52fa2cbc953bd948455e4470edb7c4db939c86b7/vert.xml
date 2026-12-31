@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.ui.RepPageAudioReachTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-30T11:03:44.273Z" hostname="vm" time="6.891">
+  <properties/>
+  <testcase name="recordReachedUnderTheMessageWithTheInterfaceAt130InGerman" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.376"/>
+  <testcase name="trackReachedWithTheInterfaceAt130AndTheTextAt200InGerman" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.684"/>
+  <testcase name="trackReachedWithTheInterfaceAt130AndTheTextAt200InDutch" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.68"/>
+  <testcase name="recordReachedUnderTheMessageWithTheInterfaceAt115" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.279"/>
+  <testcase name="recordReachedUnderTheMessageWithTheInterfaceAt130" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.254"/>
+  <testcase name="recordReachedUnderTheMessageWithBothAt130" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.748"/>
+  <testcase name="recordReachedUnderTheMessageInFrench" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.749"/>
+  <testcase name="recordReachedUnderTheMessageInGerman" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.564"/>
+  <testcase name="trackReachedWithTheInterfaceAt130AndTheTextAt150" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.548"/>
+  <testcase name="trackReachedWithTheInterfaceAt130AndTheTextAt200" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.611"/>
+  <testcase name="recordReachedUnderTheMessageWithTheInterfaceAt130InDutch" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.257"/>
+  <testcase name="recordReachedUnderTheMessageInDutch" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.58"/>
+  <testcase name="recordReachedUnderTheMessageWithTheInterfaceAt130AndTheTextAt150" classname="com.pocketstudio.app.ui.RepPageAudioReachTest" time="0.554"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepPageAudioReachTest.recordReachedUnderTheMessageWithTheInterfaceAt130InGerman
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.trackReachedWithTheInterfaceAt130AndTheTextAt200InGerman
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.trackReachedWithTheInterfaceAt130AndTheTextAt200InDutch
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.recordReachedUnderTheMessageWithTheInterfaceAt115
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.recordReachedUnderTheMessageWithTheInterfaceAt130
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.recordReachedUnderTheMessageWithBothAt130
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.trackReachedWithTheInterfaceAt130AndTheTextAt150
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.trackReachedWithTheInterfaceAt130AndTheTextAt200
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.recordReachedUnderTheMessageWithTheInterfaceAt130InDutch
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.recordReachedUnderTheMessageInDutch
+BenchPristine: Compose's state pump revived before RepPageAudioReachTest.recordReachedUnderTheMessageWithTheInterfaceAt130AndTheTextAt150
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

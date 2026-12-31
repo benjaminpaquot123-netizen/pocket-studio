@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.synth.RepDemoTrackBarTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T02:27:50.508Z" hostname="vm" time="8.386">
+  <properties/>
+  <testcase name="aLongPressOnAnotherTrackLeavesMineChosen" classname="com.pocketstudio.app.synth.RepDemoTrackBarTest" time="7.028"/>
+  <testcase name="everyEntryActsOnTheTrackHeld" classname="com.pocketstudio.app.synth.RepDemoTrackBarTest" time="0.826"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepDemoTrackBarTest.everyEntryActsOnTheTrackHeld
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

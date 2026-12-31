@@ -47,8 +47,12 @@ object Pastille {
         "Partie ${index + 1}/${tailles.size} · Test ${tailles.take(index).sum() + n} / ${tailles.sum()}"
 
     /** What the robot's run shows: only while it works and counts; only « Tout tester » is cut in parts. */
-    fun duRobot(e: Robot.Etat): String? =
-        if (e.running) texte(e.numero, e.total, if (e.passage == Robot.TOUT) Robot.PARTIE else 0) else null
+    fun duRobot(e: Robot.Etat): String? = when {
+        !e.running -> null
+        // Lot BENTEST-NEUF: a pack is the « part ».
+        e.paquet != null -> if (e.numero > 0 && e.total > 0) "Paquet ${e.paquet} · Test ${e.numero} / ${e.total}" else null
+        else -> texte(e.numero, e.total, if (e.passage == Robot.TOUT) Robot.PARTIE else 0)
+    }
 
     /** [activity]'s window gets the pill (once), at the top, in the status bar's band. */
     fun attacher(activity: Activity) {

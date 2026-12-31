@@ -25,14 +25,14 @@ internal fun RhythmViewModel.importAudioBody(id: Int, uri: Uri) {
         if (!stillThere(TrackLives.audio(id), life)) throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
         AppLog.add("Piste audio ${id + 1} : « $name », ${"%.1f".format(pcm.seconds)} s")
         val loopSeconds = maxLoopSteps() * 15.0 / project.value.tempoBpm
-        val clip = project.value.audioTracks.firstOrNull { it.id == id }?.clip
-        when {
-            pcm.seconds >= AudioDecoder.TRACK_MAX_SECONDS - 0.5 ->
-                _notice.value = tr("Ce fichier dure plus de %d minutes : seul le début est gardé.", AudioDecoder.TRACK_MAX_SECONDS / 60)
-            // A song clip plays once from its bar, whatever its length; a scene clip loops.
-            clip?.song != true && pcm.seconds > loopSeconds ->
-                _notice.value = tr("À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.", name)
+        putClip(id, pcm, name, life, inPlace = true) { clip ->
+            when {
+                pcm.frames >= AudioDecoder.TRACK_MAX_SECONDS.toLong() * pcm.sampleRate ->
+                    _notice.value = tr("Ce fichier dure plus de %d minutes : seul le début est gardé.", AudioDecoder.TRACK_MAX_SECONDS / 60)
+                // A song clip plays once from its bar, whatever its length; a scene clip loops, unless set to play once.
+                !clip.song && !clip.once && pcm.seconds > loopSeconds ->
+                    _notice.value = tr("À ce tempo, « %1\$s » est trop long pour une boucle (mesures au plus : %2\$d) : choisis « Tout le morceau » pour qu'il joue en entier.", name, maxLoopSteps() / project.value.stepsPerBar)
+            }
         }
-        putClip(id, pcm, name, life, keep = clip)
     }
 }

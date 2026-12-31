@@ -1,0 +1,5 @@
+parent: c44605fa5ed51ee327e9bd9160c6e1aa57bf7656
+test: P06MidiTest#withoutMidiNothingAsksToPlugAKeyboard
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: still said without MIDI expected:<[]> but was:<[Aucun contrôleur branché. Branche ton clavier en USB : il est reconnu tout seul.]> » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06MidiTest#theGreyButtonSaysWhyAndTheLitOneDoesNot
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: FR: the reason is there expected:<1> but was:<0> » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot

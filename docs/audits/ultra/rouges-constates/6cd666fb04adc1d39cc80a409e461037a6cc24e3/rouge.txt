@@ -1,0 +1,3 @@
+parent: ec989737341e3ad37fda0f7c106837e89733de6e
+test: RepDemoPadPickTest#favouritesOfOtherFamiliesAreTold
+rejoué : 2026-12-31T02:22:33.072Z, dans l'arbre de travail au contenu exact de ec989737341e3ad37fda0f7c106837e89733de6e (commité juste après), gradle-file.sh : « the other families are told » ; vert.xml : le même test, vert, sur le contenu de 6cd666fb04adc1d39cc80a409e461037a6cc24e3

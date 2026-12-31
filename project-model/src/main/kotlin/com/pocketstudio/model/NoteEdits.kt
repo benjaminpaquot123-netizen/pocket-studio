@@ -88,13 +88,17 @@ object NoteEdits {
 
     /**
      * Small random nudges of timing (±[ticks]) and strength (±[velocity]): a human feel. Notes that start
-     * together move together: a chord stays one for the arpeggio and the strum (lot C18T-61, C18-rythme-208).
+     * together move together: a chord stays one for the arpeggio and the strum (lot C18T-61, C18-rythme-208), its notes
+     * not chosen included: moved with it, their strength and the choice left as they are (lot REP-RESTES-NOTES, S-61-5).
      */
     fun humanize(clip: NoteClip, selection: Set<Note>, random: Random = Random.Default, ticks: Int = 3, velocity: Float = 0.08f): Result {
         val nudges = HashMap<Int, Int>()
-        return replace(clip, selection) { n ->
+        fun nudged(n: Note) = (n.start + nudges.getOrPut(n.start) { random.nextInt(-ticks, ticks + 1) }).coerceIn(0, clip.ticks - 1)
+        val starts = selection.mapTo(HashSet()) { it.start }
+        val together = clip.copy(notes = clip.notes.map { if (it !in selection && it.start in starts) it.copy(start = nudged(it), played = null) else it })
+        return replace(together, selection) { n ->
             n.copy(
-                start = (n.start + nudges.getOrPut(n.start) { random.nextInt(-ticks, ticks + 1) }).coerceIn(0, clip.ticks - 1),
+                start = nudged(n),
                 played = null,
                 velocity = (n.velocity + (random.nextFloat() * 2 - 1) * velocity).coerceIn(0.05f, 1f),
             )

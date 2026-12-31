@@ -1,4 +1,8 @@
 {
   "1 note cachée : elle revient avec « + ».": "1 nota nascosta: torna con “+”.",
-  "%d notes cachées : elles reviennent avec « + ».": "%d note nascoste: tornano con “+”."
+  "%d notes cachées : elles reviennent avec « + ».": "%d note nascoste: tornano con “+”.",
+  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s non è nella scala: la tua nota è su %2$s. Con “Blocca la scala” spento, resta dove tocchi.",
+  "Il y avait déjà des notes ici : la copie s'y ajoute.": "Qui c'erano già delle note: la copia si aggiunge.",
+  "Rien à poser ici : touche les notes en pointillé.": "Qui non va niente: tocca le note tratteggiate.",
+  "Force de cette note": "Velocity di questa nota"
 }

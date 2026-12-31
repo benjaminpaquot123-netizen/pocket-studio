@@ -233,7 +233,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             }
                     }
                 }
-                val elsewhere = remember(shelves, ui.mine, ui.favorites, ui.packs.installed) { favoriteFamiliesElsewhere(kind, ui, shelves) }
+                val elsewhere = remember(shelves, ui.mine, ui.favorites, ui.packs.installed) { favoriteFamiliesElsewhere(kind, ui.mine, ui.favorites, ui.packs.installed, shelves) }
                 NeonCard(modifier = Modifier.testTag("library_sounds").onGloballyPositioned { soundsAt = it.positionInParent().y.toInt() }) {
                     SectionLabel(tr("Sons"), foldKey = SOUNDS_FOLD)
                     ShelfBrowser(
@@ -256,7 +256,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             searchMore = { q -> PackOffers(q, ui, actions, arrived) { asked[it] = q } },
                             searchLate = asked.toMap(), morePacks = ui.packs.toDownload.isNotEmpty(),
                             searchAsked = searchAsked, searchKey = "library", searchTurn = searchTurn,
-                            favoritesElsewhere = elsewhere, backToFolders = true,
+                            favoritesElsewhere = elsewhere, folded = folds.isFolded(SOUNDS_FOLD), backToFolders = true,
                             kindOf = { o -> soundKind(o.ref, ui.mine) },
                             pieces = ui.pieces,
                         ),
@@ -325,12 +325,14 @@ private fun PackReadyLine(name: String, tag: String) =
  * T18-17, V2-142: the other families that hold a favourite this one cannot show, by their shown names. A favourite whose
  * pack is gone from the phone is in no family.
  */
-private fun favoriteFamiliesElsewhere(kind: String, ui: LibraryUi, shelves: List<SoundShelf>): List<String> {
-    val shown = (shelves.flatMap { it.all }.map { keyOf(it.ref) } + ui.mine.map { keyOf(SoundRef.Mine(it.id)) }).toSet()
-    val families = ui.favorites.filter { it !in shown }.mapNotNull { key ->
+internal fun favoriteFamiliesElsewhere(
+    kind: String, mine: List<com.pocketstudio.model.MySound>, favorites: List<String>, installed: List<PackManifest>, shelves: List<SoundShelf>,
+): List<String> {
+    val shown = (shelves.flatMap { it.all }.map { keyOf(it.ref) } + mine.map { keyOf(SoundRef.Mine(it.id)) }).toSet()
+    val families = favorites.filter { it !in shown }.mapNotNull { key ->
         val id = key.substringAfter(':')
         when (key.substringBefore(':')) {
-            "pack" -> ui.packs.installed.firstOrNull { it.id == id.substringBefore('/') }
+            "pack" -> installed.firstOrNull { it.id == id.substringBefore('/') }
                 ?.sounds?.firstOrNull { it.file == id.substringAfter('/') }?.kind
             "party" -> com.pocketstudio.model.PartySounds.byId(id)?.kind
             "kit" -> StarterWizard.Role.entries.firstOrNull { id.toIntOrNull() in it.builtIn }?.packKind

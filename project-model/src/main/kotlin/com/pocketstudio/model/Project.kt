@@ -1070,6 +1070,7 @@ fun Channel.hasOwnFx(): Boolean =
 /** A pad plays through its own strip: it changes the sound ([hasOwnFx]), it is muted (« Couper ce pad ») or soloed. */
 fun Channel.routesPad(): Boolean = hasOwnFx() || mute || solo
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class Channel(
     val volume: Float = 0.8f,
@@ -1081,6 +1082,8 @@ data class Channel(
     val sends: List<Float> = List(Buses.COUNT) { 0f },
     /** The quick controls ([Macros]: colour, dirt, motion, space), after the inserts. */
     val macros: List<Float> = Macros.DEFAULTS,
+    /** S-60-1: the print of the effects the assistant put here ([fxPrint]); 0: it put none, or nobody knows. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val fxMade: Long = 0L,
 ) {
     fun sanitized(): Channel = copy(
         volume = volume.finite(0.8f).coerceIn(0f, 1f),
@@ -1090,4 +1093,8 @@ data class Channel(
             .map { v -> v.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 0f },
         macros = Macros.sanitized(macros),
     )
+
+    // Without [fxMade], which changes nothing heard: a track frozen before it stays up to date (Freeze.signature reads this text).
+    override fun toString(): String =
+        "Channel(volume=$volume, pan=$pan, mute=$mute, solo=$solo, inserts=$inserts, sends=$sends, macros=$macros)"
 }

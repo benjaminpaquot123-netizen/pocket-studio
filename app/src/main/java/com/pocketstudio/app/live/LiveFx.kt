@@ -859,6 +859,8 @@ private val PILL_TEXT = 26.sp
 private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state: LiveFxState, clock: () -> Int) {
     val channel = ui.project.mixer.channels.getOrNull(c.channel) ?: return
     val wobble = channel.inserts.indexOfFirst { it.effect == EffectType.WOBBLE && !it.bypass }
+    // V2-382: two quick touches give the ambience's own values back here too, as in the Mix.
+    val rest = com.pocketstudio.app.mixer.rememberAmbience(c.channel, channel).defaults
     // Its mode is chosen in « L'effet », above.
     val modes = trackModes(ui, c)
     val mode = state.trackMode.takeIf { it in modes } ?: XyMode.COLOUR
@@ -875,7 +877,7 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
                 at = { Offset(dirt, colour) }, spectrum = ui.spectrum,
                 hold = {},
                 move = { x, y -> actions.fx.setMacroPair(c.channel, Macros.DIRT, x, Macros.COLOR, y) },
-                doubleTap = { actions.fx.setMacroPair(c.channel, Macros.DIRT, Macros.DEFAULTS[Macros.DIRT], Macros.COLOR, Macros.DEFAULTS[Macros.COLOR]) },
+                doubleTap = { actions.fx.setMacroPair(c.channel, Macros.DIRT, rest[Macros.DIRT], Macros.COLOR, rest[Macros.COLOR]) },
             )
         }
         XyMode.SPACE -> {
@@ -931,7 +933,7 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
             XyPad(
                 c.channel, channel.macros, actions.fx, height = PAD_HEIGHT, hint = false, background = Neon.Background, backdrop = ui.spectrum,
                 // Saleté and Espace have their own modes: here the colour × the movement.
-                yFixed = Macros.MOTION,
+                yFixed = Macros.MOTION, defaults = rest,
             )
         }
     }
@@ -950,7 +952,7 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
         TapButton(tr("Lancer dans la réverbe"), "live_track_throw_${c.key}_0", clock, beat, Modifier.weight(1f)) { actions.throwFx(0, c.channel) }
         TapButton(tr("Lancer dans l'écho"), "live_track_throw_${c.key}_1", clock, beat, Modifier.weight(1f)) { actions.throwFx(1, c.channel) }
     }
-    MacroKnobs(c.channel, channel.macros, actions.fx, size = 56.dp)
+    MacroKnobs(c.channel, channel.macros, actions.fx, size = 56.dp, defaults = rest)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         listOf(tr("Envoi réverbe"), tr("Envoi écho")).forEachIndexed { bus, label ->
             val v = channel.sends.getOrElse(bus) { 0f }

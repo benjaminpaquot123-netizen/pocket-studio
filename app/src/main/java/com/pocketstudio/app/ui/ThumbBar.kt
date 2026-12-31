@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -98,67 +99,78 @@ fun ThumbBar(
     var guideWidth by remember { mutableIntStateOf(0) }
   BoxWithConstraints(Modifier.fillMaxWidth()) {
     // ↷'s word counts even while its room is empty: the words never change size when it comes.
-    val word = thumbWordStyle(constraints.maxWidth - (if (guide != null) guideWidth else 0), listOf(undoWord, redoWord, lastWord), songWord, tempoWord, "${ui.tempoBpm}")
+    val alone = thumbWordStyle(constraints.maxWidth, listOf(undoWord, redoWord, lastWord), songWord, tempoWord, "${ui.tempoBpm}")
+    // V2-004: the last button as wide as without the Guide's pill, so it is the same button at the same place in every tab.
+    val endPx = rememberTextMeasurer(cacheSize = 0).measure(lastWord, alone, softWrap = false, maxLines = 1).size.width
+    val endWidth = with(LocalDensity.current) { maxOf(56.dp, endPx.toDp() + 9.dp) }
+    val word = if (guide == null || guideWidth == 0) alone else {
+        val room = constraints.maxWidth - guideWidth - with(LocalDensity.current) { endWidth.roundToPx() }
+        thumbWordStyle(room, listOf(undoWord, redoWord), songWord, tempoWord, "${ui.tempoBpm}")
+    }
     Row(
         Modifier.fillMaxWidth().background(lerp(Neon.Background, Color.Black, 0.06f)).padding(horizontal = 4.dp).testTag("thumb_bar"),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
-        // ▶ and the tempo are measured first, whole; the other buttons share what is left (their words end in « … » before
-        // the bar runs off the screen: a small phone at 130 % in German). All the words at one size: [thumbWordStyle].
-        val share = Modifier.weight(1f, fill = false)
-        ThumbButton(Icons.AutoMirrored.Filled.Undo, undoWord, tr("Annuler la dernière action"), ui.canUndo, "thumb_undo", word, share, actions.undo)
-        if (redoShown) {
-            ThumbButton(Icons.AutoMirrored.Filled.Redo, redoWord, redoWord, ui.canRedo, "thumb_redo", word, share, actions.redo)
-        } else {
-            // Tour 5, lot « langues » (t5-Bd-3: « إعادة » came where « تراجع » was, the 2nd touch redid): ↷'s room kept, empty
-            // and silent, so ↶ never moves under the finger when ↷ comes.
-            Box(share.alpha(0f).clearAndSetSemantics {}) {
-                ThumbButton(Icons.AutoMirrored.Filled.Redo, redoWord, redoWord, false, "thumb_redo_room", word, onClick = {})
+        // V2-004: « Plus » is the bar's end in every tab, at one width; the Guide's pill, shown in some tabs only, takes its
+        // room from the others (it stood after « Plus » and pushed it 58 dp aside).
+        val end = Modifier.width(endWidth)
+        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
+            // ▶ and the tempo are measured first, whole; the other buttons share what is left (their words end in « … » before
+            // the bar runs off the screen: a small phone at 130 % in German). All the words at one size: [thumbWordStyle].
+            val share = Modifier.weight(1f, fill = false)
+            ThumbButton(Icons.AutoMirrored.Filled.Undo, undoWord, tr("Annuler la dernière action"), ui.canUndo, "thumb_undo", word, share, actions.undo)
+            if (redoShown) {
+                ThumbButton(Icons.AutoMirrored.Filled.Redo, redoWord, redoWord, ui.canRedo, "thumb_redo", word, share, actions.redo)
+            } else {
+                // Tour 5, lot « langues » (t5-Bd-3: « إعادة » came where « تراجع » was, the 2nd touch redid): ↷'s room kept, empty
+                // and silent, so ↶ never moves under the finger when ↷ comes.
+                Box(share.alpha(0f).clearAndSetSemantics {}) {
+                    ThumbButton(Icons.AutoMirrored.Filled.Redo, redoWord, redoWord, false, "thumb_redo_room", word, onClick = {})
+                }
             }
-        }
-        // « ▶ le morceau » in the middle (tour 5, chantier 4, Benjamin's 2B): the whole song; the top bar's is « ▶ cette partie ».
-        val playing = ui.songPlaying
-        val playColor = if (playing) Neon.Acid else Neon.Cyan
-        val said = if (playing) tr("Arrêter") else tr("Jouer le morceau")
-        Column(
-            Modifier.widthIn(min = 56.dp).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
-                .clickable(role = Role.Button, onClickLabel = said, onClick = actions.togglePlay)
-                .semantics { contentDescription = said }
-                .padding(horizontal = 4.dp)
-                .testTag("thumb_play"),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Box(Modifier.requiredSize(32.dp).clip(CircleShape).background(playColor), contentAlignment = Alignment.Center) {
-                Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = Neon.OnAccent, modifier = Modifier.size(22.dp))
+            // « ▶ le morceau » in the middle (tour 5, chantier 4, Benjamin's 2B): the whole song; the top bar's is « ▶ cette partie ».
+            val playing = ui.songPlaying
+            val playColor = if (playing) Neon.Acid else Neon.Cyan
+            val said = if (playing) tr("Arrêter") else tr("Jouer le morceau")
+            Column(
+                Modifier.widthIn(min = 56.dp).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button, onClickLabel = said, onClick = actions.togglePlay)
+                    .semantics { contentDescription = said }
+                    .padding(horizontal = 4.dp)
+                    .testTag("thumb_play"),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Box(Modifier.requiredSize(32.dp).clip(CircleShape).background(playColor), contentAlignment = Alignment.Center) {
+                    Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = Neon.OnAccent, modifier = Modifier.size(22.dp))
+                }
+                // Whole at any size and in any language (« der Song », « la canción »): never « le mor… ».
+                Text(
+                    songWord, style = word, fontWeight = FontWeight.Bold, color = if (playing) Neon.Acid else Neon.TextPrimary,
+                    maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
+                )
             }
-            // Whole at any size and in any language (« der Song », « la canción »): never « le mor… ».
-            Text(
-                songWord, style = word, fontWeight = FontWeight.Bold, color = if (playing) Neon.Acid else Neon.TextPrimary,
-                maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
-            )
-        }
-        Column(
-            Modifier.widthIn(min = 64.dp).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
-                .clickable(role = Role.Button, onClickLabel = tr("Changer le tempo"), onClick = actions.tempo)
-                .semantics { contentDescription = tr("Tempo : %d BPM", ui.tempoBpm) }
-                .padding(horizontal = 6.dp)
-                .testTag("thumb_tempo"),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Text("${ui.tempoBpm}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, maxLines = 1)
-            Text(tempoWord, style = word, color = Neon.TextSecondary, maxLines = 1, softWrap = false)
+            Column(
+                Modifier.widthIn(min = 64.dp).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                    .clickable(role = Role.Button, onClickLabel = tr("Changer le tempo"), onClick = actions.tempo)
+                    .semantics { contentDescription = tr("Tempo : %d BPM", ui.tempoBpm) }
+                    .padding(horizontal = 6.dp)
+                    .testTag("thumb_tempo"),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Text("${ui.tempoBpm}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, maxLines = 1)
+                Text(tempoWord, style = word, color = Neon.TextSecondary, maxLines = 1, softWrap = false)
+            }
+            // Measured first, whole, as ▶ and the tempo.
+            guide?.invoke(Modifier.onSizeChanged { guideWidth = it.width })
         }
         val more = actions.more
         if (more != null) {
-            ThumbButton(Icons.Filled.MoreVert, lastWord, tr("Plus de choix"), true, "thumb_more", word, share, more)
+            ThumbButton(Icons.Filled.MoreVert, lastWord, tr("Plus de choix"), true, "thumb_more", word, end, more)
         } else {
-            ThumbButton(Icons.Filled.Share, lastWord, tr("Partager mon morceau"), true, "thumb_share", word, share, actions.share)
+            ThumbButton(Icons.Filled.Share, lastWord, tr("Partager mon morceau"), true, "thumb_share", word, end, actions.share)
         }
-        // Measured first, whole, as ▶ and the tempo.
-        guide?.invoke(Modifier.onSizeChanged { guideWidth = it.width })
     }
   }
 }

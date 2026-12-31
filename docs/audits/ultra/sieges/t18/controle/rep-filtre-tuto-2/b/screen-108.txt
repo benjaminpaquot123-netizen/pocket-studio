@@ -1,0 +1,46 @@
+Écran 108 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 543,114
+icône ← @ 18,186
+onglet « Voix Micro » @ 91,186
+onglet « Remix Séparer » @ 220,186
+bouton « Basse sub » ⋮ @ 368,186
+icône ♪ « Son » @ 501,186
+icône → @ 570,186
+texte « Partie : A » @ 67,249
+bouton « Accords » @ 109,321
+bouton « Basse en fantôme » @ 296,321
+texte « En rythme 50 % » [coupé] @ 480,321
+texte « mes. » @ 69,378
+bouton « 4 » [coupé] @ 321,381
+icône (liste) « Chapitres » @ 444,444
+texte « La boucle Chapitre 4/14 · Étape 2/3 · 1/2 · Pro » @ 207,444
+icône ⌄ @ 531,444
+texte « À toi : crée la piste Accords. Mesure 1 : Ré m9 sans sa fondamentale (Fa, La, Do, Mi), 3 fois, le dernier en avance sur le temps. « Copier » : la mesure 2 en Si♭ maj9 (Ré, Fa, La, Do), puis la boucle de 2 mesures se répète. » @ 294,597
+texte « Exemple passé sans l'écouter. » @ 170,711
+texte « ▸ Pourquoi ? » @ 294,750
+bouton ⊕ «   Créer la piste Accords » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 148,1062
+icône ↷ « Rétablir » [désactivé] @ 239,1062
+bouton ▶ « le morceau » @ 338,1062
+texte « 92 Tempo » @ 443,1062
+icône (trois points reliés) « Partager » @ 540,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

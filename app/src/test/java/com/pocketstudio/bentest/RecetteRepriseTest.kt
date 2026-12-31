@@ -101,8 +101,10 @@ class RecetteRepriseTest {
         assertTrue(r.contains(parties[1][4].id) && r.contains("rien ne se passe"))
         assertTrue(r.contains("Parties pas commencées : 3"))
         assertTrue(r.contains("1 ✅, 1 ❌"))
-        // The robot's report carries it.
-        assertTrue(File(app, "src/benTest/java/com/pocketstudio/bentest/Robot.kt").readText().contains("part(\"recette.md\")"))
+        // Lot BENTEST-NEUF (Benjamin, 2026-12-29: « quand on clique en bas sur générer rapport il prend uniquement les vert »)
+        // replaces « the robot's report carries recette.md »: a part begun never leaves by itself any more.
+        val robot = File(app, "src/benTest/java/com/pocketstudio/bentest/Robot.kt").readText()
+        assertTrue(robot.contains("Paquets.rapport(verts") && !robot.contains("recette.md"))
     }
 
     /**

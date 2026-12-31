@@ -66,7 +66,12 @@ fun UnderTopBar(
     Column {
         // SEA-63: in the app the rename bar is at the bottom (AppRoot's RenameAtThumb, renaming = false here); shown alone, here.
         if (renaming) RenameAtThumb(project.name, closeRename, rename)
-        PlayStrip(
+        val tempoSet by vm.tempoSet.collectAsStateWithLifecycle()
+        // REP-TUTO-7: in the biggest letters both lines together left « Enregistrer » no height: for its few seconds the tempo's
+        // line stands in the strip's place, its letters capped as the bars'. Not under a notice, which lies over the strip.
+        val notice by vm.notice.collectAsStateWithLifecycle()
+        val tight = controls && barsTakeThePage()
+        if (tempoSet == null || notice != null || !tight) PlayStrip(
             PlayStripUi(
                 project.tempoBpm, hasSong = controls && project.song.isNotEmpty(), loopPart = loopPart, playing = playing, position = position, parts = parts,
                 soloed = soloed, helpOn = helpOn,
@@ -75,8 +80,7 @@ fun UnderTopBar(
             PlayStripActions(stopPads = vm::stopLive, openTempo = { setTempoOpen(true) }, nudgeTempo = if (tempoSteps) vm::nudgeTempo else null, setLoopPart = vm::setLoopPart, playFrom = vm::playSongPart, playWholeSong = vm::listenFromStart, clearSolos = vm::clearSolos, toggleHelp = toggleHelp, reportBug = reportBug),
         )
         // V2-009: a solo is said by the strip's own chip, lying down or upright: a banner here pushed the page's buttons down.
-        val tempoSet by vm.tempoSet.collectAsStateWithLifecycle()
-        TempoBanner(tempoSet, vm::undoTempoSet, vm::dismissTempoSet)
+        BarLetters(cap = tight) { TempoBanner(tempoSet, vm::undoTempoSet, vm::dismissTempoSet) }
     }
     if (tempoOpen) TempoSheetOf(vm, setTempoOpen)
 }

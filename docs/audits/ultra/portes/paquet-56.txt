@@ -12,3 +12,9 @@ filtre: p 42 *C18t27WordsTest
 zone: t18 09 0f5bac59671af8249ae5708d28a09f3484417726
 filtre: t18 09 *T1809*
 filtre: t18 09 *T1808AddPart*
+zone: t18 12 3ce4687357d8d56b3a6bc53d3358f356ee0735f2
+filtre: t18 12 *T1812*
+zone: t18 18 b6f82cc93829b4e734ad249f12c3d801e949c8df
+filtre: t18 18 T1818ClavierTest
+filtre: t18 18 T1818NotesPageTest
+filtre: t18 18 T1818CutKeysTest

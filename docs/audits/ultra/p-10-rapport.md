@@ -3,16 +3,13 @@
 Base : c943e4e56713bdbf69a083fbfeef4f74ef4463d9, puis fusion de l'intégration 62a333367d18f3fe90681ff3a1665cf8578b4b8f (76ee92958cb1c6f826325857e40f105a3df76a7c). Branche : `eq/p-10`. Code testé : da2083b6be1588a033bdf13657d1a7df89cd392c (le code de l'appli est celui de 83b89701823c8d847231624119fe1dd610a43d3b ; seuls des papiers ont changé depuis). La base contient le paquet 52 (78733ee77a). Tout est « tenté » (pas encore constaté par un testeur neuf).
 
 tests: *P10SongPlaceTest *P10SongKeyTest *P10CutTouchTest *P10SlantTest *P10FileNamesTest *P10SilentTakeTest *P10FrozenOffTest *P10GlossaryTest *P10PartHeaderTest *P10SliderRtlTest *P10AcidTitleTest *P10ModeChipTest *CutF50Test *CutZoomGestureTest *RemixLeftThumbSeatTest *C18t46FingerTest *C18t72StemFilesTest *C18t25RemixPlaceTest *C18t49HuitMesuresTest
-fichiers: app/src/main/java/com/pocketstudio/app/learn/GlossaryPage.kt app/src/main/java/com/pocketstudio/app/remix/CutWave.kt app/src/main/java/com/pocketstudio/app/remix/RemixFromHome.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmHarmony.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmRemixStart.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmUseSong.kt app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt project-model/src/main/kotlin/com/pocketstudio/model/Arrangement.kt project-model/src/main/kotlin/com/pocketstudio/model/ChordTrack.kt project-model/src/main/kotlin/com/pocketstudio/model/Remix.kt project-model/src/main/kotlin/com/pocketstudio/model/TrackRoles.kt project-model/src/main/resources/i18n/ar/aide1.json project-model/src/main/resources/i18n/ar/p_10.json project-model/src/main/resources/i18n/ar/restes.json project-model/src/main/resources/i18n/ar/tuto.json project-model/src/main/resources/i18n/de/aide1.json project-model/src/main/resources/i18n/de/p_10.json project-model/src/main/resources/i18n/de/restes.json project-model/src/main/resources/i18n/de/tuto.json project-model/src/main/resources/i18n/en/aide1.json project-model/src/main/resources/i18n/en/p_10.json project-model/src/main/resources/i18n/en/restes.json project-model/src/main/resources/i18n/en/tuto.json project-model/src/main/resources/i18n/es/aide1.json project-model/src/main/resources/i18n/es/p_10.json project-model/src/main/resources/i18n/es/restes.json project-model/src/main/resources/i18n/es/tuto.json project-model/src/main/resources/i18n/hi/aide1.json project-model/src/main/resources/i18n/hi/p_10.json project-model/src/main/resources/i18n/hi/restes.json project-model/src/main/resources/i18n/hi/tuto.json project-model/src/main/resources/i18n/id/aide1.json project-model/src/main/resources/i18n/id/p_10.json project-model/src/main/resources/i18n/id/restes.json project-model/src/main/resources/i18n/id/tuto.json project-model/src/main/resources/i18n/it/aide1.json project-model/src/main/resources/i18n/it/p_10.json project-model/src/main/resources/i18n/it/restes.json project-model/src/main/resources/i18n/it/tuto.json project-model/src/main/resources/i18n/ja/aide1.json project-model/src/main/resources/i18n/ja/p_10.json project-model/src/main/resources/i18n/ja/restes.json project-model/src/main/resources/i18n/ja/tuto.json project-model/src/main/resources/i18n/ko/aide1.json project-model/src/main/resources/i18n/ko/p_10.json project-model/src/main/resources/i18n/ko/restes.json project-model/src/main/resources/i18n/ko/tuto.json project-model/src/main/resources/i18n/nl/aide1.json project-model/src/main/resources/i18n/nl/p_10.json project-model/src/main/resources/i18n/nl/restes.json project-model/src/main/resources/i18n/nl/tuto.json project-model/src/main/resources/i18n/pl/aide1.json project-model/src/main/resources/i18n/pl/p_10.json project-model/src/main/resources/i18n/pl/restes.json project-model/src/main/resources/i18n/pl/tuto.json project-model/src/main/resources/i18n/pt-BR/aide1.json project-model/src/main/resources/i18n/pt-BR/p_10.json project-model/src/main/resources/i18n/pt-BR/restes.json project-model/src/main/resources/i18n/pt-BR/tuto.json project-model/src/main/resources/i18n/tr/aide1.json project-model/src/main/resources/i18n/tr/p_10.json project-model/src/main/resources/i18n/tr/restes.json project-model/src/main/resources/i18n/tr/tuto.json project-model/src/main/resources/i18n/zh-CN/aide1.json project-model/src/main/resources/i18n/zh-CN/p_10.json project-model/src/main/resources/i18n/zh-CN/restes.json project-model/src/main/resources/i18n/zh-CN/tuto.json ui-components/src/main/java/com/pocketstudio/ui/Components.kt
+fichiers: app/src/main/java/com/pocketstudio/app/learn/GlossaryPage.kt app/src/main/java/com/pocketstudio/app/remix/CutWave.kt app/src/main/java/com/pocketstudio/app/remix/RemixFromHome.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmHarmony.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmRemixStart.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmUseSong.kt app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt app/src/test/java/com/pocketstudio/app/P10GlossaryTest.kt app/src/test/java/com/pocketstudio/app/P10ModeChipTest.kt app/src/test/java/com/pocketstudio/app/P10SliderRtlTest.kt app/src/test/java/com/pocketstudio/app/P10SongKeyTest.kt app/src/test/java/com/pocketstudio/app/P10SongPlaceTest.kt app/src/test/java/com/pocketstudio/app/acid/P10AcidTitleTest.kt app/src/test/java/com/pocketstudio/app/remix/C18t49HuitMesuresTest.kt app/src/test/java/com/pocketstudio/app/remix/CutF50Test.kt app/src/test/java/com/pocketstudio/app/remix/CutZoomGestureTest.kt app/src/test/java/com/pocketstudio/app/remix/P10CutTouchTest.kt app/src/test/java/com/pocketstudio/app/remix/P10SlantTest.kt app/src/test/java/com/pocketstudio/app/remix/RemixLeftThumbSeatTest.kt app/src/test/java/com/pocketstudio/app/rhythm/P10FileNamesTest.kt app/src/test/java/com/pocketstudio/app/rhythm/P10FrozenOffTest.kt app/src/test/java/com/pocketstudio/app/rhythm/P10SilentTakeTest.kt app/src/test/java/com/pocketstudio/app/ui/P10PartHeaderTest.kt project-model/src/main/kotlin/com/pocketstudio/model/Arrangement.kt project-model/src/main/kotlin/com/pocketstudio/model/ChordTrack.kt project-model/src/main/kotlin/com/pocketstudio/model/Remix.kt project-model/src/main/kotlin/com/pocketstudio/model/TrackRoles.kt project-model/src/main/resources/i18n/ar/aide1.json project-model/src/main/resources/i18n/ar/p_10.json project-model/src/main/resources/i18n/ar/restes.json project-model/src/main/resources/i18n/ar/tuto.json project-model/src/main/resources/i18n/de/aide1.json project-model/src/main/resources/i18n/de/p_10.json project-model/src/main/resources/i18n/de/restes.json project-model/src/main/resources/i18n/de/tuto.json project-model/src/main/resources/i18n/en/aide1.json project-model/src/main/resources/i18n/en/p_10.json project-model/src/main/resources/i18n/en/restes.json project-model/src/main/resources/i18n/en/tuto.json project-model/src/main/resources/i18n/es/aide1.json project-model/src/main/resources/i18n/es/p_10.json project-model/src/main/resources/i18n/es/restes.json project-model/src/main/resources/i18n/es/tuto.json project-model/src/main/resources/i18n/hi/aide1.json project-model/src/main/resources/i18n/hi/p_10.json project-model/src/main/resources/i18n/hi/restes.json project-model/src/main/resources/i18n/hi/tuto.json project-model/src/main/resources/i18n/id/aide1.json project-model/src/main/resources/i18n/id/p_10.json project-model/src/main/resources/i18n/id/restes.json project-model/src/main/resources/i18n/id/tuto.json project-model/src/main/resources/i18n/it/aide1.json project-model/src/main/resources/i18n/it/p_10.json project-model/src/main/resources/i18n/it/restes.json project-model/src/main/resources/i18n/it/tuto.json project-model/src/main/resources/i18n/ja/aide1.json project-model/src/main/resources/i18n/ja/p_10.json project-model/src/main/resources/i18n/ja/restes.json project-model/src/main/resources/i18n/ja/tuto.json project-model/src/main/resources/i18n/ko/aide1.json project-model/src/main/resources/i18n/ko/p_10.json project-model/src/main/resources/i18n/ko/restes.json project-model/src/main/resources/i18n/ko/tuto.json project-model/src/main/resources/i18n/nl/aide1.json project-model/src/main/resources/i18n/nl/p_10.json project-model/src/main/resources/i18n/nl/restes.json project-model/src/main/resources/i18n/nl/tuto.json project-model/src/main/resources/i18n/pl/aide1.json project-model/src/main/resources/i18n/pl/p_10.json project-model/src/main/resources/i18n/pl/restes.json project-model/src/main/resources/i18n/pl/tuto.json project-model/src/main/resources/i18n/pt-BR/aide1.json project-model/src/main/resources/i18n/pt-BR/p_10.json project-model/src/main/resources/i18n/pt-BR/restes.json project-model/src/main/resources/i18n/pt-BR/tuto.json project-model/src/main/resources/i18n/tr/aide1.json project-model/src/main/resources/i18n/tr/p_10.json project-model/src/main/resources/i18n/tr/restes.json project-model/src/main/resources/i18n/tr/tuto.json project-model/src/main/resources/i18n/zh-CN/aide1.json project-model/src/main/resources/i18n/zh-CN/p_10.json project-model/src/main/resources/i18n/zh-CN/restes.json project-model/src/main/resources/i18n/zh-CN/tuto.json project-model/src/test/kotlin/com/pocketstudio/model/P10AnchoredSongTest.kt project-model/src/test/kotlin/com/pocketstudio/model/P10BassoonTest.kt project-model/src/test/kotlin/com/pocketstudio/model/P10CellBeatsTest.kt project-model/src/test/kotlin/com/pocketstudio/model/P10GuessTest.kt project-model/src/test/kotlin/com/pocketstudio/model/P10PassageBarsTest.kt project-model/src/test/kotlin/com/pocketstudio/model/P10PolishUndoTest.kt project-model/src/test/kotlin/com/pocketstudio/model/P10SongBarsTest.kt project-model/src/test/kotlin/com/pocketstudio/model/P10StretchTest.kt project-model/src/test/kotlin/com/pocketstudio/model/ProjectModelTest.kt ui-components/src/main/java/com/pocketstudio/ui/Components.kt
 
 ## Liste des chemins
 
-chemin: S-n3-1 | test: P10AnchoredSongTest#theSongStaysOnTheDropWhenItsIntroGoesAndAnotherComes
-chemin: S-n3-1 | test: P10AnchoredSongTest#theSongStaysOnTheDropAfterTheProjectWasClosed
 chemin: S-n3-1 | test: P10SongPlaceTest#theSongStaysOnTheDropWhenAPartComesBackBeforeIt
 chemin: C18-remix-188 | test: P10SongKeyTest#theEmptyBassLineStartsFromTheSongsKey
 chemin: C18-remix-188 | test: P10SongKeyTest#aProjectBuiltFromTheSongHasItsBassLineInKey
-chemin: V2-204 | test: P10GuessTest#theChordsStayTheSameWhenATracksSoundChanges
 chemin: V1-158 | test: P10CutTouchTest#aTouchOnTheCurveOnlyMovesTheLine
 chemin: V1-158 | test: RemixLeftThumbSeatTest#a7_theLeftThumbChoosesAVoicePieceByItsBoxNotByTheCurve
 chemin: S-46-3 | test: P10SlantTest#aLinePulledAslantUpIsTaken
@@ -25,32 +22,38 @@ chemin: S-72-4 | test: P10FrozenOffTest#aFrozenTrackTurnedOffIsNotSaidEmpty
 chemin: V2-169 | test: P10GlossaryTest#theTakesDoNotLookLikeButtons
 chemin: V2-303 | test: P10PartHeaderTest#theTitleHasAButtonsColourOnlyWhenItOpensTheList
 chemin: V2-309 | test: P10SliderRtlTest#inArabicTheColourRunsFromTheRightEdge
-chemin: S-28a-4 | test: P10StretchTest#aTempoNearlyTheSongsDoesNotDrift
-chemin: S-11-1 | test: P10PassageBarsTest#eightBarsAreEightBarsAtEveryTempoWhereverTheyAreTaken
 chemin: S-11-1 | test: C18t49HuitMesuresTest#eightBarsFromBar33At110MakeASongOfEightBars
-chemin: S-n5-2 | test: P10BassoonTest#aBassoonIsNoBassInAnyLanguage
-chemin: V1-137 | test: P10PolishUndoTest#theHelpNamesTheUndoAsTheButtonDoes
 chemin: S-acid-1 | test: P10AcidTitleTest#theTitleIsOneLineOnASmallScreenAt200
+
+controle: tuto-sweep | code testé: 2604cc3eb697fc80eae267825176ffdfafb020a5 | bloqués: 0 | graves neufs: 0
+
+Prouvés par un test du modèle (`project-model/src/test`), que les lignes « chemin: » n'admettent pas :
+- S-n3-1 : `P10AnchoredSongTest#theSongStaysOnTheDropWhenItsIntroGoesAndAnotherComes`, `P10AnchoredSongTest#theSongStaysOnTheDropAfterTheProjectWasClosed`
+- V2-204 : `P10GuessTest#theChordsStayTheSameWhenATracksSoundChanges`
+- S-28a-4 : `P10StretchTest#aTempoNearlyTheSongsDoesNotDrift`
+- S-11-1 : `P10PassageBarsTest#eightBarsAreEightBarsAtEveryTempoWhereverTheyAreTaken`
+- S-n5-2 : `P10BassoonTest#aBassoonIsNoBassInAnyLanguage`
+- V1-137 : `P10PolishUndoTest#theHelpNamesTheUndoAsTheButtonDoes`
 
 ## Défauts
 
 corrige: S-n3-1 | gravité: moyen
-corrige: C18-remix-188 | gravité: petit
-corrige: V2-204 | gravité: petit
-corrige: V1-158 | gravité: petit
-corrige: S-46-3 | gravité: petit
-corrige: R-72-222 | gravité: petit
-corrige: S-72-3 | gravité: petit
-corrige: S-72-4 | gravité: petit
-corrige: V2-169 | gravité: petit
-corrige: V2-303 | gravité: petit
-corrige: V2-309 | gravité: petit
-corrige: S-28a-4 | gravité: petit
-corrige: S-11-1 | gravité: petit
-corrige: S-n5-2 | gravité: petit
-en partie: V1-137 | gravité: petit
-corrige: S-acid-1 | gravité: petit
-en partie: S-91-7 | gravité: petit
+corrige: C18-remix-188 | gravité: mineur
+corrige: V2-204 | gravité: mineur
+corrige: V1-158 | gravité: mineur
+corrige: S-46-3 | gravité: mineur
+corrige: R-72-222 | gravité: mineur
+corrige: S-72-3 | gravité: mineur
+corrige: S-72-4 | gravité: mineur
+corrige: V2-169 | gravité: mineur
+corrige: V2-303 | gravité: mineur
+corrige: V2-309 | gravité: mineur
+corrige: S-28a-4 | gravité: mineur
+corrige: S-11-1 | gravité: mineur
+corrige: S-n5-2 | gravité: mineur
+en partie: V1-137 | gravité: mineur
+corrige: S-acid-1 | gravité: mineur
+en partie: S-91-7 | gravité: mineur
 
 | Point | Phrase | Test | Commit vert | Note |
 |---|---|---|---|---|
@@ -108,6 +111,7 @@ Anciens tests changés, avec la phrase qui les remplace :
   - « Sans ▸ Avec » du glossaire ne ressemble plus à deux boutons ;
   - en arabe, le curseur se remplit depuis le bord droit (volume final du Mix, métronome des Réglages).
   - Regardés en entier : les 13, et les captures des tests P10 (carte acide en quatre langues à 320 dp et 200 %, glossaire, puce de mode, curseurs). Aucune capture commitée.
+- Balayage complet du tuto (`scripts/bench/tuto-sweep.sh`), sur 2604cc3eb697fc80eae267825176ffdfafb020a5 : **0 bloqué, 0 grave**, 31 finitions, les mêmes que celles du lot C18t ; détail dans `sieges/petites/controle/tuto-sweep/rapport.md`.
 
 ## Pas vert
 

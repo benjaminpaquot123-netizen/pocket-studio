@@ -1,6 +1,8 @@
 # P-33 : relecture neuve
 
-relu : 1eacfacdf4ce614fdbac9d153f9ab0ac83cfa7c0
+relu : 6d118bdd7fb489b921efbd6572b4648f5c3ea5c2
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 1eacfacdf4ce614fdbac9d153f9ab0ac83cfa7c0.
 
 Base 416929e213, dernier code 14d1d3d314. Relecture du code et des tests par lecture seule.
 
@@ -53,5 +55,31 @@ Base 416929e213, dernier code 14d1d3d314. Relecture du code et des tests par lec
 - Rien d'écouté, rien essayé sur un téléphone, ni durée ni mémoire mesurées.
 - `AudioEdits.passage` n'a pas été relu en détail.
 - La fermeture d'une banque pendant le rendu d'un gel (`RvmSoundBanks.kt:107`) est un risque ancien, ni prouvé ni écarté.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### p-33 : relecture de la fusion posée sur t18-08
+
+Tête lue : `6d118bdd7f` (un commit de texte posé sur la fusion `1688420ac4`, elle-même de parents `4d81ba4282` et `fd7481dee7`).
+
+Lu et vu :
+- Fusion : 98 conflits, tous des « ajouté des deux côtés » de JSON de langue (14 langues × p_01, 02, 03, 04, 07, 37, 38) ; le côté p-33 était vide (`{}`), la version remplie est gardée partout. Aucun conflit de code.
+- `I18n.kt` est le seul fichier de code changé des deux côtés : la liste p_01 à p_40 y est une seule fois chacune.
+- Après la relecture d'origine (`1eacfacdf4`), un seul commit de texte ; aucun code ajouté.
+- `engine/src/main/cpp/core/AudioTracks.cpp` (l. 24-52 `markedSeconds`, `frozenTail` ; puis `quietFrom`, `startVoice`, `stop`, `play`) : ni allocation, ni verrou, ni journal, ni appel vers Kotlin ; boucles bornées ; zéro et NaN traités.
+- `RvmFreeze.kt`, `TakeLoop.kt`, `Freeze.kt`, `Takes.kt` : les fonctions appelées existent avec la même forme dans la pile ; `withTakes(`, supprimée, n'a plus d'appel.
+- JSON : tous valides, aucun doublon dans un fichier, les 3 textes ajoutés présents dans les 14 langues.
+- Aucun lien symbolique, audio, secret ni titre de chanson.
+- `6d118bdd7f` : un seul fichier, `docs/audits/ultra/p-33-rapport.md`, 5 lignes ajoutées (l. 52-56), aucun code. Il n'ajoute que la mesure ; la ligne « fichiers: » (l. 97) était déjà là, inchangée.
+- « fichiers: » dit vrai : les 16 chemins listés sont ceux du diff contre `fd7481dee7`. N'y sont pas les deux textes du lot (`p-33-rapport.md`, `p-33-relecture.md`), et `pre-vol.sh:560` excepte `docs/`.
+- « mesure avant: » (l. 55) : `p.cpp` est mot pour mot le programme de `P33MoteurTest` ; les sources `avant` sont celles de `416929e213`, `apres` celles de `14d1d3d314`, identiques à la pile (`fd7481dee7`) et à la tête lue. Les deux programmes déjà compilés, relancés par moi (0,5 s chacun), redonnent tous les chiffres écrits. Les valeurs « après » passent toutes les limites du test.
+
+Constats :
+- mineur : `AudioTracks.h:115`, `kTailDeclicks` ne sert plus et son commentaire (queue de 1 s) est périmé.
+- mineur : `markedSeconds` est recalculé à chaque échantillon dans la fin d'un clip gelé avec fondu ; coût léger, et la mesure écrite ne le chiffre pas (elle mesure le son, pas le temps de calcul).
+- mineur : rapport l. 55, les « 0 » et « 1 » ne sont pas expliqués (1 = la piste joue encore après la fin du morceau), ni l'unité de 0,40 et 0,30 (amplitude ; le son d'essai vaut 0,4 et 0,3).
+- mineur : rapport l. 3, « aucune fusion » n'est plus vrai depuis `1688420ac4`.
+
+Pas vérifié : aucun test joué, rien compilé par moi (les programmes l'étaient déjà) ; temps de calcul du moteur non mesuré ; rien écouté.
 
 Verdict : 0 bloquant, 0 grave

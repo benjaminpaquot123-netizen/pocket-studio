@@ -1,5 +1,7 @@
 # Deuxième relecture : REP-RESTES-PISTES
-relu : 1536652e75d72c7391132ae88bc2f595a6ae098e
+relu : c3b929398e900619fcb333cb93af526fd00c4143
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 1536652e75d72c7391132ae88bc2f595a6ae098e.
 
 Tout est fait en lisant le code : aucun test lancé, rien écouté, aucun écran regardé.
 
@@ -69,5 +71,22 @@ Tête lue la première fois : 33ca37ff8cbb382e73419d33778d3ade2a2f111a
 Suite donnée : le fichier `alone` était un journal jetable, supprimé, jamais commité.
 
 Depuis la tête relue : rapport et relecture seulement, aucun code.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### Relecture d'empilement rep-restes-pistes, tête c3b929398e (fusion 1f9bd94f49 = 3b1432462b + 02d6b3f3f1)
+Lu et vu :
+- `git show --remerge-diff 1f9bd94f49` : vide, fusion automatique sans retouche à la main.
+- Aucun fichier de code du lot changé aussi par le dessous ; aucun fichier commun avec t18-07 (`RvmLiveCells.kt`, `RvmStage.kt`, `LiveScreen.kt` d'un côté, `RvmAlone.kt`, `RvmScenes.kt` et les autres de l'autre).
+- Fonctions dont la déclaration change, cherchées des deux côtés (script) : aucune appelée à l'ancienne.
+- `RvmAlone.kt:56` `startAlone`, `:113` `aloneFollowsTake`, `:121` `songAsked`, utilisé en `:115`, `:142`, `:146`, `:167`, `:172` : même condition partout. `songEnded` de t18-07 n'en dépend pas.
+- `RvmScenes.kt:109` et `:115` `copySceneWithVoicesTo` : la fonction existe (`Scenes.kt:477`), copie la voix sur une piste neuve, et refuse un numéro de partie hors limites ; `:124` `sayVoiceLeftOut` compte les voix des deux parties et prévient.
+- `SceneDuplicateTest.kt:29-48` (une annulation, message quand tout est plein) : à la lecture, toujours vrai avec la copie des voix.
+- `RvmTrackPush.kt:134` : le `||` compare bien son et rôle de chaque couche.
+- i18n : +2 clés (`c18t_84.json`) dans les 14 langues, JSON valides, aucun doublon.
+- Commit docs c3b929398e : 4 lignes du rapport, aucun code ; « fichiers: » nomme tout ce que le lot change. Ni lien symbolique ni audio ajouté.
+Constats :
+- mineur : posé sur la fusion 02d6b3f3f1, pas sur 737416a10b. La tête du haut n'a donc pas les compléments de rapport de p-04 ni de t18-07 : pousser seulement cette tête les perdrait. Fusionner chaque tête.
+Pas vérifié : aucun test joué par moi, aucune compilation, aucune écoute.
 
 Verdict : 0 bloquant, 0 grave

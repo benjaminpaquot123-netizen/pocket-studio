@@ -64,6 +64,10 @@ c02fd035e9 rouge: P05NamesTest#parenthesesInsideOneAnotherAreAllClosed
 ## Tests
 tests: *P05*
 fichiers: app/src/main/java/com/pocketstudio/app/projects/ProjectsViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStemToNotes.kt, project-model/src/main/kotlin/com/pocketstudio/model/DefaultNames.kt, project-model/src/main/kotlin/com/pocketstudio/model/MySounds.kt, project-model/src/main/kotlin/com/pocketstudio/model/ProjectCatalog.kt
+
+Ajouté au paquet 54 : fichiers écrits par ce lot et oubliés de la ligne au-dessus (code inchangé).
+
+fichiers: app/src/test/java/com/pocketstudio/app/projects/P05ProjectsTest.kt, app/src/test/java/com/pocketstudio/app/remix/P05ZipSongTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P05TrackNameTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P05TwoTakesTest.kt, project-model/src/main/resources/i18n/*/p_05.json, project-model/src/test/kotlin/com/pocketstudio/model/P05NamesTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/ProjectCatalogTest.kt
 chemin: Mes projets, copie d'une copie | test: P05ProjectsTest#aCopyOfACopyFromTheListKeepsItsWords
 chemin: Mes projets, version d'avant la séance, puis sa copie | test: P05ProjectsTest#aCopyOfTheVersionBeforeTheSessionFromTheListSaysBoth
 chemin: Mes projets, nom sans mots, copié | test: P05ProjectsTest#aNameWithoutWordsGetsNoStrayParenthesis

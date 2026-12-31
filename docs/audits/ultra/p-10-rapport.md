@@ -115,7 +115,7 @@ Anciens tests changés, avec la phrase qui les remplace :
 
 ## Pré-vol
 
-RECALÉ pour une seule raison : 42 fichiers absents de « fichiers: », tous venus de la base c943e4e56713bdbf69a083fbfeef4f74ef4463d9 (lots `rep-page-audio` et `rep-restes-mix`, pas encore dans l'intégration). Aucun n'a été changé par ce lot : chacun est identique, octet pour octet, à ce qu'il était au départ du lot (76ee92958cb1c6f826325857e40f105a3df76a7c). Un par un :
+RECALÉ pour deux raisons, toutes deux venues des bases. La première : 42 fichiers absents de « fichiers: », tous venus de la base c943e4e56713bdbf69a083fbfeef4f74ef4463d9 (lots `rep-page-audio` et `rep-restes-mix`, pas encore dans l'intégration). Aucun n'a été changé par ce lot : chacun est identique, octet pour octet, à ce qu'il était au départ du lot (76ee92958cb1c6f826325857e40f105a3df76a7c). Un par un :
 
 - `app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt`
 - `app/src/main/java/com/pocketstudio/app/live/LiveFx.kt`
@@ -162,7 +162,14 @@ RECALÉ pour une seule raison : 42 fichiers absents de « fichiers: », tous ven
 
 Trois d'entre eux (`MixerScreen.kt`, `StarterWizard.kt`, `garde-classes.txt`) diffèrent de c943e4e567 parce que la fusion de l'intégration 62a333367d, au départ du lot, y a mêlé les deux côtés ; les autres en sont la copie exacte.
 
-Sans les branches `eq/rep-page-audio` et `eq/rep-restes-mix` dans le clone, le pré-vol refuse aussi `docs/decisions/rep-page-audio.md`, `docs/decisions/rep-restes-mix.md` et quatre rouges (10e2372b08, 52fa2cbc95, da1fa0e713, f67513a8ef) : les récupérer avant de le lancer.
+La seconde : quatre preuves de rouge du lot `rep-page-audio`, sans ligne dans la relecture de P-10. Elles sont constatées dans `rep-page-audio-relecture.md` ; ce lot ne les a pas rejouées et ne l'écrit donc pas :
+
+- 10e2372b08889d4bf2119f0d5526055b661d59be
+- 52fa2cbc953bd948455e4470edb7c4db939c86b7
+- da1fa0e7134581cfae140deec97567202e30bd4f
+- f67513a8efed67cc53d63eee44d195e10ba216a9
+
+Sans les branches `eq/rep-page-audio` et `eq/rep-restes-mix` dans le clone, le pré-vol refuse aussi `docs/decisions/rep-page-audio.md` et `docs/decisions/rep-restes-mix.md` : les récupérer avant de le lancer.
 
 ## Pas vert
 

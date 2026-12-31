@@ -1289,7 +1289,7 @@ private fun StepGrid(
                                 if (tool == 4) {
                                     // « Force »: a touch on a hit sets its strength by where it lands
                                     // (top = full); the slider below then fine-tunes it.
-                                    Modifier.pointerInput(at, (hit ?: ownerHit) != null, project.drums.steps) {
+                                    Modifier.pointerInput(at, lane, (hit ?: ownerHit) != null, project.drums.steps) {
                                         detectTapGestures { touch ->
                                             if (step < project.drums.steps) holdBar()
                                             if ((hit ?: ownerHit) != null && step < project.drums.steps) {

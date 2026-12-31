@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -95,12 +96,15 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
     var demoReady by rememberSaveable(key = "demo_ready") { mutableStateOf(false) }
     // A project is being opened (the activity rebuilds then): the choices stay until it is.
     var leaving by remember { mutableStateOf(false) }
+    // S-07-4: Pad Live or the challenges being opened: said on the page, and no other card starts a second song meanwhile.
+    var opening by remember { mutableStateOf(false) }
     // Owner (2026-10-29): each way to start (but « Plus tard ») asks « Simple ou Pro ? » first; its
     // Retour comes back to the choices. The way touched waits here (kept through a rotation).
     var asking by rememberSaveable(key = "welcome_asking") { mutableStateOf<String?>(null) }
-    LaunchedEffect(refused) { if (refused > 0) { leaving = false; demoReady = false } }
+    LaunchedEffect(refused) { if (refused > 0) { leaving = false; opening = false; demoReady = false } }
+    LaunchedEffect(show) { if (!show) opening = false }
     if (show || leaving) {
-        val dismiss = { if (asking != null) asking = null else { leaving = false; demoReady = false; actions.later() } }
+        val dismiss = { if (asking != null) asking = null else { leaving = false; opening = false; demoReady = false; actions.later() } }
         // [inline]: drawn in the app's own window, over the studio, as « Que veux-tu faire ? » is (Benjamin's video,
         // 2026-11-21: as a window of its own it waited for the opening's logo to end, the studio flashing in between).
         val frame: @Composable (@Composable () -> Unit) -> Unit = if (inline) { body ->
@@ -127,6 +131,7 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
                         "remix" -> if (!leaving) { leaving = true; actions.remix() }
                     }
                 }
+                val busy = leaving || opening
                 val way = asking
                 if (way != null) {
                     com.pocketstudio.app.ui.ModeStep(
@@ -136,19 +141,20 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
                     )
                 } else WelcomeScreen(
                     WelcomeActions(
-                        guided = { asking = "guided" },
-                        learn = { asking = "learn" },
-                        demo = { if (!leaving) asking = "demo" },
-                        empty = { if (!leaving) asking = "empty" },
-                        remix = { if (!leaving) asking = "remix" },
+                        guided = { if (!busy) asking = "guided" },
+                        learn = { if (!busy) asking = "learn" },
+                        demo = { if (!busy) asking = "demo" },
+                        empty = { if (!busy) asking = "empty" },
+                        remix = { if (!busy) asking = "remix" },
                         // No « Simple ou Pro ? » for Pad Live: it has its own simple level.
-                        padLive = { if (!leaving) actions.padLive() },
-                        challenges = { if (!leaving) actions.challenges() },
-                        voice = { if (!leaving) { demoReady = false; actions.voice() } },
-                        later = { leaving = false; demoReady = false; actions.later() },
+                        padLive = { if (!busy) { opening = true; actions.padLive() } },
+                        challenges = { if (!busy) { opening = true; actions.challenges() } },
+                        voice = { if (!busy) { demoReady = false; actions.voice() } },
+                        later = { leaving = false; opening = false; demoReady = false; actions.later() },
                     ),
                     simple = simple,
                 )
+                if (busy) Opening()
             }
         }
     } else if (demoReady) {
@@ -170,6 +176,22 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
             dismissButton = { TextButton(onClick = { demoReady = false }) { Text(tr("Plus tard")) } },
             modifier = Modifier.testTag("demo_ready"),
         )
+    }
+}
+
+/** « Ouverture du morceau… » over the middle of the page, wherever it is scrolled; the cards under it stay readable. */
+@Composable
+private fun Opening() {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Surface(
+            color = Neon.SurfaceHigh, shape = RoundedCornerShape(16.dp), shadowElevation = 8.dp,
+            modifier = Modifier.padding(24.dp).testTag("welcome_busy"),
+        ) {
+            Row(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                CircularProgressIndicator(Modifier.size(36.dp), color = Neon.Cyan)
+                Text(tr("Ouverture du morceau…"), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
     }
 }
 

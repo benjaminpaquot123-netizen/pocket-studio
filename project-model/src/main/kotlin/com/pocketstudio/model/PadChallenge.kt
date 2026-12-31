@@ -139,37 +139,61 @@ object PadChallenge {
      * close enough), and the roll's last hit was the one said forgotten. The distance is the least around any shift of the
      * whole try (each gap is tried as the shift): a first touch a little early does not move the forgotten hit.
      * With touches missing, the first hit may be the forgotten one: the second leads if that explains more of them.
+     * S-15-1: with touches missing, the hand's own tempo is tried too ([HAND_TEMPOS]): a hand that rushes or drags a little
+     * comes to a roll early or late, and the wrong hit of the roll was the one said forgotten.
      */
     private fun paired(c: Challenge, taps: List<Tap>, at: List<Double>): Pair<Int, List<Int?>> {
         var best = Pairing(-1, 0.0, emptyList())
+        var least = 0.0
         var from = 0
         val leads = if (taps.size < c.hits.size && taps.first().pad == c.hits[1].pad) 0..1 else 0..0
         for (lead in leads) {
             val gaps = c.hits.map { h -> taps.indices.map { k -> if (taps[k].pad == h.pad) at[k] - (h.beat - c.hits[lead].beat) else Double.MAX_VALUE } }
             val shifts = listOf(0.0) + gaps.flatten().filter { abs(it) <= TOLERANCE_BEATS }.distinct().sortedBy { abs(it) }
-            for (shift in shifts) {
-                val p = pairedAround(gaps, shift)
-                if (p.count > best.count || (p.count == best.count && lead == from && p.far < best.far - 1e-9)) {
-                    best = p
-                    from = lead
+            for (tempo in if (taps.size < c.hits.size) HAND_TEMPOS else listOf(1.0)) {
+                // How much later than [c] this hand plays each hit.
+                val late = c.hits.map { h -> (h.beat - c.hits[lead].beat) * (tempo - 1) }
+                val centres = if (tempo == 1.0) shifts
+                else gaps.flatMapIndexed { i, g -> g.filter { abs(it) <= TOLERANCE_BEATS }.map { it - late[i] } }.distinct().sortedBy { abs(it) }
+                for (shift in centres) {
+                    val p = pairedAround(gaps, late.map { it + shift })
+                    val far = if (taps.size < c.hits.size) misfit(c, at, p.touches) else p.far
+                    if (p.count > best.count || (p.count == best.count && lead == from && far < least - 1e-9)) {
+                        best = p
+                        least = far
+                        from = lead
+                    }
                 }
             }
         }
         return from to best.touches
     }
 
+    /** The tempos a hand may play at, against the challenge's: up to 6 % away, the challenge's own first. */
+    private val HAND_TEMPOS = (0..6).flatMap { listOf(1 + it / 100.0, 1 - it / 100.0) }.distinct()
+
+    /** How badly the paired [touches] keep the rhythm of [c], at the start and the tempo that suit them best (least squares; a tempo far from the challenge's costs). */
+    private fun misfit(c: Challenge, at: List<Double>, touches: List<Int?>): Double {
+        val places = touches.withIndex().mapNotNull { (i, k) -> k?.let { c.hits[i].beat to at[it] - c.hits[i].beat } }
+        if (places.isEmpty()) return 0.0
+        val beat = places.map { it.first }.average()
+        val late = places.map { it.second }.average()
+        val together = places.sumOf { (b, l) -> (b - beat) * (l - late) }
+        return places.sumOf { (_, l) -> (l - late) * (l - late) } - together * together / (places.sumOf { (b, _) -> (b - beat) * (b - beat) } + 1)
+    }
+
     /** [count] hits paired, [far] beats from the shift in all, [touches] per hit. */
     private class Pairing(val count: Int, val far: Double, val touches: List<Int?>)
 
-    /** The best pairing for [gaps] (per hit, per touch, in beats), their distance counted from [shift]. */
-    private fun pairedAround(gaps: List<List<Double>>, shift: Double): Pairing {
+    /** The best pairing for [gaps] (per hit, per touch, in beats), their distance counted from the [shifts], one per hit. */
+    private fun pairedAround(gaps: List<List<Double>>, shifts: List<Double>): Pairing {
         val n = gaps.size
         val m = gaps.first().size
         // [count], [far]: the best that hits i.. and touches k.. can do together.
         val count = Array(n + 1) { IntArray(m + 1) }
         val far = Array(n + 1) { DoubleArray(m + 1) }
         fun fits(i: Int, k: Int) = abs(gaps[i][k]) <= TOLERANCE_BEATS
-        fun gap(i: Int, k: Int) = abs(gaps[i][k] - shift)
+        fun gap(i: Int, k: Int) = abs(gaps[i][k] - shifts[i])
         fun better(n1: Int, d1: Double, n2: Int, d2: Double) = n1 > n2 || (n1 == n2 && d1 < d2)
         for (i in n - 1 downTo 0) for (k in m - 1 downTo 0) {
             val skipHit = !better(count[i][k + 1], far[i][k + 1], count[i + 1][k], far[i + 1][k])

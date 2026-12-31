@@ -1,0 +1,11 @@
+# Porte large : fiche écrite par porte-paquet.sh --large, lue par entree-paquet.sh.
+paquet: eq/paquet-56
+depart: 2329d196e4ceb605b86cfe32a85711e3c8cb2676
+zone: p 40 b1ed04314ba30375f9a4cb9de37af56af260e136
+filtre: p 40 *P40*
+zone: p 36 b8eed0635b6e549e52bd639fe6ec42c7a4a9e90a
+zone: p 42 64d671229a360d886906000d2b961021c14eb104
+filtre: p 42 *P42SonAbandonneTest
+filtre: p 42 *P42RumbleKitTest
+filtre: p 42 *P42CouperEnLectureTest
+filtre: p 42 *C18t27WordsTest

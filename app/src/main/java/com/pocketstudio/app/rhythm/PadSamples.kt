@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.io.File
+import java.lang.ref.WeakReference
 import java.util.UUID
 import kotlin.math.abs
 
@@ -33,7 +34,13 @@ class PadSamples(private val dir: File, private val clock: () -> Long = { System
      * C18-rythme-94: the new sounds in memory the project does not name yet (a kit's first ones while the others are
      * being made), by when they came: another sound placed meanwhile frees the unused ones ([prune]), not these.
      */
-    private val waiting = HashMap<String, Long>()
+    private val waiting = HashMap<String, Waiting>()
+
+    /**
+     * Since when a sound waits, and the name its placement holds (S-72-2): a placement under way, or the undo history,
+     * still holds the [PadSample] made; given up, nobody does. The maps' keys are copies, so they never hold it themselves.
+     */
+    private class Waiting(var since: Long, val held: WeakReference<String>)
 
     fun native(file: String): NativeSample? = loaded[file]
 
@@ -93,11 +100,12 @@ class PadSamples(private val dir: File, private val clock: () -> Long = { System
     /**
      * Main thread: frees the sounds the project no longer uses (an older take, a replaced clip).
      * The engine keeps its own reference to what still plays; Annuler reloads with [missing].
-     * A new sound not placed yet ([waiting]) stays, for [WAITING_MS] at most: past it, nothing placed it.
+     * A new sound not placed yet ([waiting]) stays while its placement holds it, for [WAITING_MS] at most after the last
+     * sound made: given up (cancelled, the kit too big), it leaves at the first clean-up that finds nobody holding it.
      */
     fun prune(keep: Set<String>) {
         val now = clock()
-        waiting.entries.removeAll { (file, since) -> file in keep || now - since > WAITING_MS }
+        waiting.entries.removeAll { (file, w) -> file in keep || w.held.get() == null || now - w.since > WAITING_MS }
         loaded.keys.filter { it !in keep && it !in waiting }.forEach { loaded.remove(it)?.close() }
         _info.value = _info.value.filterKeys { it in keep || it in waiting }
     }
@@ -127,10 +135,17 @@ class PadSamples(private val dir: File, private val clock: () -> Long = { System
 
     /** Main thread: makes a prepared sample available to the pads. */
     fun register(p: Prepared) {
-        loaded.put(p.file, p.native)?.close()
+        val file = p.file.toCharArray().concatToString()  // a copy: see [Waiting]
+        loaded.remove(file)?.close()  // removed first: a map keeps the key it already has
+        loaded[file] = p.native
         // A long one is a whole clip or a take, never a kit's pad: too heavy to keep for nothing.
-        if (p.fresh && p.info.seconds <= WAITING_MAX_SECONDS) waiting[p.file] = clock()
-        _info.value = _info.value + (p.file to p.info)
+        if (p.fresh && p.info.seconds <= WAITING_MAX_SECONDS) {
+            val now = clock()
+            // A kit still coming: its first sounds, held by its placement, wait on with this one.
+            waiting.values.forEach { if (it.held.get() != null) it.since = now }
+            waiting[file] = Waiting(now, WeakReference(p.file))
+        }
+        _info.value = _info.value - file + (file to p.info)
     }
 
     // Tempo-fitted copies, by stretchKey. Only the ones in use are kept.

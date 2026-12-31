@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.ui.T11AppFlacLimiterTextTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T11:00:58.284Z" hostname="vm" time="8.469">
+  <properties/>
+  <testcase name="flacSaysTheLimiterStaysEverywhere" classname="com.pocketstudio.app.ui.T11AppFlacLimiterTextTest" time="7.232"/>
+  <testcase name="wavWithoutTheLimiterStillSaysSo" classname="com.pocketstudio.app.ui.T11AppFlacLimiterTextTest" time="0.384"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

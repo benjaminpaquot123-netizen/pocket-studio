@@ -46,6 +46,8 @@ public:
     void noteOn(int note, float velocity, int frameOffset);
     void noteOff(int note, int frameOffset);
     void allNotesOff();
+    // Every voice silent at once, its release too.
+    void drop();
     // Pitch bend in semitones (-12..12), on the notes playing and the next ones; kept across installs.
     void setBend(float semitones);
     // Adds the instrument (mono) into `out`.

@@ -946,6 +946,7 @@ private fun StepGrid(
     val barNow by rememberUpdatedState(bar)
     // A touch on the cells keeps the bar it was made on in sight (« Suivre » off), whatever the tool (C18T-63).
     fun holdBar() {
+        putDemoAway()
         // … or held under the finger after the music stopped.
         if (followedBar >= 0 || barNow != chosenBar) {
             chosenBar = barNow
@@ -1099,7 +1100,7 @@ private fun StepGrid(
             // Its own scope: the step read here composes this grid alone again.
             ReadsAlone {
                 val l = liveNow()
-                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = drumsStep.value, hold = { putDemoAway(); holdBar() }, modifier = pageHeld)
+                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = drumsStep.value, hold = ::holdBar, modifier = pageHeld)
             }
             lengths()
             return@NeonCard
@@ -1418,11 +1419,11 @@ private fun StepGrid(
                 ?.filter { it < project.drums.steps }.orEmpty()
             listOf(1 to tr("tout"), 2 to "1/2", 4 to "1/4").forEach { (every, label) ->
                 TextButton(onClick = {
+                    putDemoAway()
                     if (dotted.isEmpty()) actions.fill(every)
                     else {
                         // C18-rythme-313: « Montre-moi » is put away first; every dotted cell is then asked for, the
                         // cells lit here being the demonstration's (one already on stays as it is).
-                        putDemoAway()
                         actions.paintStep(NO_CELL, true)
                         dotted.filter { it % every == 0 }.ifEmpty { dotted }.forEach { actions.paintStep(it, true) }
                         actions.paintEnd()
@@ -1436,12 +1437,12 @@ private fun StepGrid(
             // The word and its two arrows wrap together (an arrow alone on the next line read as another tool).
             Row(Modifier.wholeInTuto(tutoActive), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(tr("Décalage"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 6.dp))
-                TextButton(onClick = { actions.rotate(-1) }, enabled = anyShown, contentPadding = tight,
+                TextButton(onClick = { putDemoAway(); actions.rotate(-1) }, enabled = anyShown, contentPadding = tight,
                     modifier = small.semantics { contentDescription = tr("Décalage") + " −1" }.testTag("rotate_left")) { Text("⇠") }
-                TextButton(onClick = { actions.rotate(1) }, enabled = anyShown, contentPadding = tight,
+                TextButton(onClick = { putDemoAway(); actions.rotate(1) }, enabled = anyShown, contentPadding = tight,
                     modifier = small.semantics { contentDescription = tr("Décalage") + " +1" }.testTag("rotate_right")) { Text("⇢") }
             }
-            TextButton(onClick = actions.clearPad, enabled = anyShown, contentPadding = tight, modifier = small.testTag("clear_pad").wholeInTuto(tutoActive)) { Text(tr("Effacer"), maxLines = 1, softWrap = false) }
+            TextButton(onClick = { putDemoAway(); actions.clearPad() }, enabled = anyShown, contentPadding = tight, modifier = small.testTag("clear_pad").wholeInTuto(tutoActive)) { Text(tr("Effacer"), maxLines = 1, softWrap = false) }
             // Tour 9, S76: the bar shown emptied in one touch (this pad; the other bars keep theirs; one undo step).
             if (bars > 1) {
                 val inBar = hits.keys.filter { it / per == bar }

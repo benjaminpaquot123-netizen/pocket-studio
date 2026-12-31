@@ -116,7 +116,7 @@ internal fun RhythmViewModel.paintStepBody(step: Int, on: Boolean) {
         } else if (shown) {
             strokes[this] = Stroke(lane, on = project.value.drums.lanes[lane].hits[step] == null, hitsOnly = false)
         }
-    }
+    } else endTutoDemoShown()  // its first picture came under the finger: the project back, with the cells already drawn
     if (step == NO_CELL) return
     val before = project.value
     val stroke = strokes[this]?.takeIf { it.lane == lane }
@@ -133,6 +133,7 @@ internal fun RhythmViewModel.paintStepBody(step: Int, on: Boolean) {
 /** The finger lifted: the stroke becomes one undo step. */
 internal fun RhythmViewModel.paintEndBody() {
     val before = paintBefore ?: return
+    endTutoDemoShown()  // never the demonstration in « Annuler », when its first picture came during the stroke
     paintBefore = null
     strokes.remove(this)
     if (project.value != before) session.commitQuietEdits(before, paintDepth)

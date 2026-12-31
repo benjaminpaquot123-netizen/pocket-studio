@@ -53,6 +53,23 @@ class P49RemixPageTest {
         return out.single().layoutInput.style.color
     }
 
+    @Test
+    fun aSongTooFarFromTheTempoSaysSoInAmber() {
+        var bpm by mutableStateOf(120.0)
+        compose.setContent {
+            PocketStudioTheme {
+                RemixScreen(
+                    RemixUi(true, SeparationState.Idle, emptyList(), remix = Remix("set", "Ma chanson", songBpm = 174.0, seconds = 40.0, followTempo = true), projectBpm = bpm),
+                    RemixActions(),
+                )
+            }
+        }
+        assertEquals("it follows: grey", Palettes.Studio.textSecondary, colorOf(tempoLine(true, 174.0, 120.0)))
+        bpm = 60.0
+        compose.waitForIdle()
+        assertEquals("too far to follow: amber", Palettes.Studio.warning, colorOf(tempoLine(true, 174.0, 60.0)))
+    }
+
     // --- S-33-3 ----------------------------------------------------------------------------------
 
     private val cm get() = ApplicationProvider.getApplicationContext<android.content.Context>().getSystemService(ConnectivityManager::class.java)

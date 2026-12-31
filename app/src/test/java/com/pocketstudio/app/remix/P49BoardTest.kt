@@ -234,6 +234,22 @@ class P49BoardTest {
 
     // --- S-49-2 ----------------------------------------------------------------------------------
 
+    @Test
+    fun aSoundPutOnADrumPadHasItsWayThere() {
+        val store = CutShelfStore(tmp.newFolder("shelf"))
+        val host = WorkshopTestKit.RouterHost(WorkshopTestKit.project(), store)
+        val router = StemBoardRouter(CoroutineScope(Dispatchers.Unconfined), host, WorkshopTestKit.Edits(), WorkshopTestKit.Player())
+        var drums = 0
+        show(640, router, setId = host.p.remix.setId!!, onDrums = { drums++ })
+        compose.runOnIdle {
+            view.select(3, 4 * beat, 12 * beat)
+            router.send(StemSelection(host.p.remix.setId!!, 3, 4 * beat, 12 * beat), StemDestination.Pad(0))
+        }
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("board_message_see", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("board_message_see").performClick()
+        compose.runOnIdle { assertEquals("« Voir » goes to the kit's pads", 1, drums) }
+    }
+
     // --- S-planche-2 -----------------------------------------------------------------------------
 
     /** The message is longer than its room: an arrow says so, a touch brings the end, then it goes. */

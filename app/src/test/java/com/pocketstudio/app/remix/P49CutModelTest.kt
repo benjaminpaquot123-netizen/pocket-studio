@@ -81,6 +81,12 @@ class P49CutModelTest {
         assertEquals("the bass's pieces, « Annuler » from track $from: ${bounds(1)}", if (times == 1) 2 else 1, shelf.pieces("song", 1).size)
     }
 
+    @Test
+    fun undoneFromTheVoiceThenMovedThePieceIsThereOnce() = undoneFrom(VOCALS_STEM, 2)
+
+    @Test
+    fun undoneFromAThirdTrackThenMovedThePieceIsThereOnce() = undoneFrom(2, 2)
+
     // --- S-46-4 ---------------------------------------------------------------------------------
 
     @Test

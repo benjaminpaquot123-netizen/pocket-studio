@@ -140,6 +140,15 @@ class P49BinTest {
         assertTrue("what to do is still said: $said", "Retirer du morceau" in said)
     }
 
+    /** S-24-1: only the version from before a session holds the song: the window says what to do about it. */
+    @Test
+    fun aSongOnlyTheVersionFromBeforeHoldsSaysHowToFreeIt() {
+        val said = refusal(1) { leftBySession("Vieux morceau") }
+        assertTrue("the copy is named: $said", "Vieux morceau" in said && COPY in said)
+        assertTrue("what frees it: $said", "quand tu modifies ce morceau à une prochaine séance, ou quand tu le supprimes et vides la corbeille" in said)
+        assertFalse("never asked out of a project that no longer plays it: $said", "Retirer du morceau" in said)
+    }
+
     private fun kept() = has("song_kept_$SET")
 
     /** S-33-6: the project that kept the song is gone for good: the refusal goes by itself, the bin untouched. */

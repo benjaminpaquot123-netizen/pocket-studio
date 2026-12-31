@@ -188,6 +188,16 @@ class P49BoardTest {
 
     private val long = "« Voix 1 » est sur une nouvelle piste audio, à la mesure 5, au début de « Refrain »."
 
+    @Test fun everyActionIsReachableUnderAMessageInPro() = reachable(411, BoardTestKit.PRO_GUIDE_HEIGHT_DP, 1f)
+
+    @Test fun everyActionIsReachableUnderAMessageInProLargeText() = reachable(360, BoardTestKit.PRO_GUIDE_HEIGHT_DP, 1.3f)
+
+    @Test fun everyActionIsReachableUnderAMessageOnAShortPage() = reachable(360, 400, 1f)
+
+    @Test fun everyActionIsReachableUnderAMessageOnAShortPageLargestText() = reachable(360, 480, 2f)
+
+    @Test fun everyActionIsReachableUnderAMessageOnATallPage() = reachable(411, 640, 1.3f)
+
     /** The page slid by hand from one end to the other: each action is whole, clear of the message, somewhere. */
     private fun reachable(width: Int, height: Int, scale: Float) {
         val actions = BoardTestKit.Actions()

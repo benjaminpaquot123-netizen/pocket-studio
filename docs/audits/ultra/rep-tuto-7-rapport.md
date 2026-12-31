@@ -72,6 +72,25 @@ Rouge puis vert : a5775d73b / 65c41da4e, c9adbee31 / c5e4dd3d2, 194a8f1f8 / 1c6b
 - `L31PlusTilesSeenTest` (REP-TUTO-6) : plus sévère ; le cadre de la liste ne compte plus pour une tuile, et la tuile vue doit s'ouvrir au toucher.
 - `RepTuto6ReachTest`, `RepTuto6GraphTest`, `RepTuto6AudioTest` précisés après leur commit rouge : 20 ms de temps réel par pas (le tuto calcule sur `Dispatchers.Default`, `TutoController.kt:283`), attente de « Sauvegardé ».
 
+## Rouges hérités
+
+Aucun rouge dans ce qui a été joué. `SimuConsignesTest#cma11_cut`, `#cma11_cutSmallScreen` et `#cma11_cutReferencePhone`, annoncés rouges, sont verts : REP-RESTES-ECRANS les a réparés (d2950c551, dans la base). `SimuBenjaminTest#p5_aDoubleTouchElsewhereDoesOneThing`, instable, est vert à ce passage ; sa cause n'est pas trouvée. Pas rejoués ici, nommés par la fiche : CountWordsTest ×2, `test_portes_bases.py`, `L31GuideMelodyInReachTest#frenchPhoneAt200` (réparés dans PAQUET-54).
+
 ## Preuves
 
-Pas encore jouées : la Fin tourne.
+Joué sur 0d3907f71 :
+
+- Tests de l'appli : 1 778 tests, 0 rouge, 88 sautés (sièges, bancs et balayage, qui se sautent hors de leur tour). Dedans : famille `com.pocketstudio.bentest` entière 713, 0 rouge, 0 sauté ; `com.pocketstudio.app.tuto.*` 970, 0 rouge ; classes ciblées des deux lots 95, 0 rouge. Joués à trois en parallèle : `RepTuto6ReachTest` et `RepTuto6GraphTest` tiennent en charge.
+- `:project-model:test` entier : 2 613 tests, 0 rouge.
+- `tuto-sweep.sh` : 0 chapitre bloqué, 0 grave ; finitions 8 « deja-fait-faux », 5 « nom-cite-absent », 14 « texte-coupe », les mêmes nombres que REP-FILTRE.
+- `garde-transverse.sh` : VERT, 48 classes, 757 tests.
+@SUITE@
+
+## Clés orphelines
+
+Aucun texte neuf ni retiré par ce lot ; `:project-model:test` est vert en entier.
+
+## Restes
+
+- « Mettre « Drop » dans le morceau » à 128 parties (`SongPart.MAX_PARTS`) : le morceau est plein, il ne peut pas recevoir une partie de plus ; il faudrait un texte neuf qui le dise. Mineur, laissé.
+- Vu en captures à 130 % × 200 %, hors de la liste du lot : la barre du pouce écrit le tempo « 12 » au lieu de « 120 » en français et en néerlandais (`ThumbBar.kt`, pas touché par le lot) ; la phrase du tempo finit par « … » en néerlandais et en allemand.

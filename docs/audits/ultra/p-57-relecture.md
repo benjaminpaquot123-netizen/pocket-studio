@@ -1,10 +1,10 @@
 # Relecture P-57
-relu : 4a82bda99a5a3a892997d2201d9829972516801d
+relu : 4d51131df48880390c7a70125ea7ee9ccd4d0053
 
 ## Méthode
 Des relecteurs neufs, en lecture seule, qui n'ont écrit ni le code ni les tests et n'ont lancé aucun test.
 1. Le code, en quatre passes : `4a4731c3fd`, `f40150a800`, `7010f0d664`, puis `0b560a4126`. Aucun code n'a changé depuis.
-2. Le rapport, les décisions et les 26 dossiers de preuves, sur `4cf73a432d`. Depuis, seuls ses constats 1 à 4 ont été ajoutés au rapport ; ces ajouts n'ont pas été relus.
+2. Le rapport, les décisions et les 26 dossiers de preuves, sur `4cf73a432d`. Depuis, seuls ses constats 1 à 4 ont été ajoutés au rapport ; la ligne « fichiers: » a été écrite en entier après le premier pré-vol ; ces ajouts n'ont pas été relus.
 
 ## Constats sur le code
 1. **Grave, corrigé** (`de1ba5d36e`), `RvmPerformancePads.kt` : mémoire pleine à la fermeture, l'appli tombait et les pads partaient sans un mot. **corrigé**
@@ -21,7 +21,7 @@ Des relecteurs neufs, en lecture seule, qui n'ont écrit ni le code ni les tests
 
 ## Vérifié, bon
 - 26 verts, chacun avec son rouge de même sujet et son dossier ; parents exacts ; les tests du sujet échouent, eux seuls, sans erreur de compilation.
-- Aucun « vert: » ne touche que des tests. Tous les tests nommés existent. La liste « fichiers: » est complète.
+- Aucun « vert: » ne touche que des tests. Tous les tests nommés existent. La liste « fichiers: » a tous les fichiers de l'appli (les tests et les textes y ont été ajoutés ensuite).
 - Traductions : 14 langues, mêmes clés, mêmes `%s`.
 - Aucun audio, secret, lien symbolique ni nom de modèle.
 - Les lignes citées au rapport concordent avec le code.

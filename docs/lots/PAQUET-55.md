@@ -82,6 +82,10 @@ Refus dus aux bases, constatés (disparus au pré-vol rejoué après la base) : 
 
 ## Corrections directes dans le paquet
 correction: 748f2c8256284c78fd74ccc865610b80beddfe08 cinq branches de versions livrées de BenStudio Test déclarées closes dans scripts/bench/lots-abandonnes.txt, sur décision du chef
+correction: ddb28e43b775bb665f12426c94efc28ce75aa5fd classes « à ajouter » des lots entrées dans garde-classes.txt, demandé par la fiche du paquet
+correction: 03b6bf18b9d603a71d16a5d52c575c42267fd313 `PaquetsTest.kt:67` nomme son document par son chemin entier (accord du chef)
+
+Le rouge : `prevol-controles` sur `b94927999c`, `test_etendue.py`, `test_the_chefs_daily_files_are_light`. Le chemin en deux morceaux (« docs » + le reste, BENTEST-NEUF) faisait croire que le test lit tout `docs` : chaque texte poussé aurait coûté une CI complète. Rouge avant, 53 sur 53 après ; aucune assertion touchée ; relecture neuve 0/0/0 (`paquet-55-correction-relecture.md`). Les autres contrôles de la liste, joués à part : tous verts.
 
 ## Notes des relectures
 - P-39 : ligne « fichiers: » complétée (code inchangé), relecture neuve ea1a59f3ea ; le chef a demandé à P-40 de fusionner cette tête.
@@ -104,7 +108,7 @@ correction: 748f2c8256284c78fd74ccc865610b80beddfe08 cinq branches de versions l
 - `python3 scripts/ci/shards.py selftest` : vert.
 
 ## Pré-vol large
-Code joué : `ba5535c04d` ; ensuite, seules des traces du portail et des papiers.
+Premier passage, code `ba5535c04d`, **périmé par la correction `03b6bf18b9`** ; les morceaux que l'entrée nomme sont rejoués sur le code corrigé (tampons sur `eq/porte/paquet-55/…`).
 
 | Morceau | Résultat |
 |---|---|

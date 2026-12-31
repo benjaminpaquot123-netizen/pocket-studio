@@ -104,3 +104,6 @@ filtre: rep tuto-7 *SimuCma47EtatsTest
 zone: rep demo 20e18b1aee442eeb825d21bf047dc388dbd6e35f
 filtre: rep demo *RepDemo*
 filtre: rep demo CountWordsTest
+correction: 748f2c8256284c78fd74ccc865610b80beddfe08 cinq branches de versions livrées de BenStudio Test déclarées closes, sur décision du chef, relu dans paquet-55-preuves-relecture.md
+correction: ddb28e43b775bb665f12426c94efc28ce75aa5fd classes « à ajouter » des lots entrées dans garde-classes.txt, demandé par la fiche du paquet
+correction: 03b6bf18b9d603a71d16a5d52c575c42267fd313 chemin entier du document dans PaquetsTest.kt:67 (test_etendue rouge avant, vert après), accord du chef, relu dans paquet-55-correction-relecture.md

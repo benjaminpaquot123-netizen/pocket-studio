@@ -238,6 +238,11 @@ fun TrackBar(
                     ui.sheet?.let { open ->
                         DropdownMenuItem(text = { Text(tr("Fiche de la piste (couches, historique)")) }, onClick = { menuFor = null; open(t.id) }, modifier = Modifier.testTag("track_menu_sheet"))
                     }
+                    // V2-365: the Mode simple has no sheet: where the layers are is said, in place of the line that opens it.
+                    if (ui.simple && ui.sheet == null) Text(
+                        tr("Les couches d'une piste sont en Mode Pro, dans « Fiche de la piste »."), color = Neon.TextSecondary, style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.widthIn(max = 240.dp).padding(horizontal = 12.dp, vertical = 8.dp).testTag("track_menu_layers"),
+                    )
                     ui.changeSound?.let { change ->
                         DropdownMenuItem(text = { Text(tr("Changer le son")) }, onClick = { menuFor = null; change(t.id) }, modifier = Modifier.testTag("track_menu_sound"))
                     }

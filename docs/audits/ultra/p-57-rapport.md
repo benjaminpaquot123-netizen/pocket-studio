@@ -145,6 +145,7 @@ chemin: Versions du morceau, feuille rouverte | test: P57VersionFeuilleTest#theS
 - `7003435358` vert: P57FermeSansMemoireTest#aMarkCutShortStillSaysIt: a mark cut short still says the pads were not written (S-20-7)
 - `0b560a4126` P-57 texts: curly quotes in Spanish and Italian, no space before a Japanese particle (I18nCatalogTest, KoreanRegisterTest)
 - `90d02d903c` docs: P-57 decisions, each red replayed on its green's parent
+- `4cf73a432d` docs: P-57 report
 
 Preuves des rouges : `docs/audits/ultra/rouges-constates/<vert>/`, une par vert (26). Chacune vient d'un vrai rejeu, dans une copie de travail jetable posée sur le parent exact du vert, par `scripts/bench/gradle-file.sh`.
 `d54c6a89de` (S-91-11) était un rouge mal posé : la mise en place du test jetait elle-même la vieille prise. Refait en `fe1558db47`, qui est le rouge de `6085691dd8`.
@@ -160,8 +161,8 @@ Preuves des rouges : `docs/audits/ultra/rouges-constates/<vert>/`, une par vert 
 Chacun cite dans son commentaire la phrase qui le remplace.
 
 ## Points laissés, avec la ligne voulue
-1. S-20-7, appli balayée pendant l'écriture : les pads sont perdus, et dits. Pour les garder, `playback/PlaybackService.kt:191` et `:315`, à côté de `TakeVault.app.awaitIdle(TAKE_WAIT_MS)` : ajouter `ClosingSaves.awaitIdle(TAKE_WAIT_MS)`.
-2. S-20-7, longue prise : l'écriture à la fermeture a 60 s, mais `rhythm/ProjectOpening.kt:257` (`WAIT_MS`) et `projects/ProjectsViewModel.kt:598` (`CLOSING_WAIT_MS`) n'attendent que 10 s. Rouvert entre les deux, le morceau dit ses pads perdus. Ligne voulue : attendre plus longtemps, avec un mot à l'écran.
+1. S-20-7, appli balayée pendant l'écriture : les pads sont perdus, et dits. Pour les garder, `playback/PlaybackService.kt:191` et `:315`, à côté de `TakeVault.app.awaitIdle(TAKE_WAIT_MS)` : ajouter `ClosingSaves.awaitIdle(TAKE_WAIT_MS)`. Cette attente est de 15 s (`:304`) : une prise dont les pads demandent plus longtemps resterait perdue, et dite.
+2. S-20-7, longue prise : l'écriture à la fermeture a 60 s, mais `rhythm/ProjectOpening.kt:257` (`WAIT_MS`) et `projects/ProjectsViewModel.kt:598` (`CLOSING_WAIT_MS`) n'attendent que 10 s. Rouvert entre les deux, le morceau dit ses pads perdus. Dans `ProjectsViewModel.kt`, la même attente sert à supprimer un morceau (`:332`) : pendant cette écriture, l'appli peut répondre plus longtemps qu'avant « une sauvegarde est encore en cours, réessaie dans un instant ». Ligne voulue : attendre plus longtemps, avec un mot à l'écran.
 3. S-50-3 : pas de « Écouter » direct dans le menu « Plus » de Pad Live, `padlive/PadLiveScreen.kt` est absent de la fiche. L'écoute est un toucher plus loin.
 4. Rouge hérité de P-41 : `CountWordsTest#aCountedWordGoesThroughThePluralRule`, pour `rhythm/RvmPackImport.kt:113`. Ligne voulue dans `never1` de `CountWordsTest` : `"Plus de %1\$d minutes : seul le début est gardé (%2\$s)." to "a file's limit",`.
 
@@ -170,6 +171,8 @@ Chacun cite dans son commentaire la phrase qui le remplace.
 
 ## À savoir
 - S-t1804-4 : la version supprimée attend sur le téléphone, une seule à la fois. Après sept jours (`RETIRED_MS`), ses sons peuvent avoir été nettoyés : elle peut revenir sans eux.
+- S-t1804-4 : « Annuler », puis une autre version supprimée aussitôt : l'effacement de la première peut passer après l'écriture de la seconde, qui ne reviendrait plus après un redémarrage (déduit du code, non reproduit).
+- Le rouge de S-20-8 (`a2b31dc93a`) échoue par `.single()` sur une liste de plusieurs pistes, pas par un `assert` : c'est bien le défaut qui se voit.
 - S-50-3 : après un redémarrage, ou si le morceau a changé, la perf s'écoute depuis le début du morceau.
 - S-91-11 : si une autre tranche est en solo, ou si une automation baisse la piste, les pads restent couverts : l'appli n'y touche pas.
 - Preuves plus légères : `P57OccupeeTest` regarde l'état « occupé », pas l'écran ; `P57VersionRevientTest` imite la prise par un changement du morceau ; `P57ReecouterPerfTest` et `aPerfEndedOnTheLivePageIsOffered` posent la prise à la main ; « appli balayée » est imité en remettant les fichiers d'avant et en vidant la mémoire. Aucun test ne remet une version dont les pads partagent la piste.

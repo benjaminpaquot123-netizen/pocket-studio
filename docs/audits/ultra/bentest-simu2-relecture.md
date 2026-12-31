@@ -1,6 +1,6 @@
 # BENTEST-SIMU2 : relecture neuve
 
-relu : 5bc0e14ea230c0f5183287e832aaccfae87b1415
+relu : 8e16d5e1889b2a96e0da721eb4a7e3614c247db4
 
 Faite par un relecteur neuf, sur le code et les textes seulement. Aucun test n'a été lancé.
 
@@ -30,6 +30,10 @@ Défauts de l'appli, décrits honnêtement et laissés rouges, non comptés ici 
 ## REP-FILTRE (`eq/rep-filtre`)
 
 Il a changé un seul endroit de `SimuCma47EtatsTest`, le parcours `jusquAuGraphe`, sans l'affaiblir : aucune des vérifications qui font les 10 rouges n'a bougé. Le toucher « · Drop » est retiré, car l'appli pose maintenant la partie ; « × 4 » est toujours exigé, et un seul « + » l'est en plus. Seule aide nouvelle : le test peut faire glisser la page pour trouver ce « + ». La consigne CMA-47 de BenStudio Test a changé de même.
+
+## Complément : les 6 lignes « chemin: »
+
+Depuis 5bc0e14ea2, seuls le rapport (6 lignes « chemin: ») et cette relecture ont changé. Les 6 tests nommés existent, avec `@Test`, et jouent bien l'écran annoncé. Les trois premiers sont rouges exprès : leur ligne dit l'écran joué et le résultat attendu, pas un résultat obtenu.
 
 ## Pas vérifié
 

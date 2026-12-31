@@ -1,1 +1,9 @@
-{}
+{
+  "Ta prise s'est arrêtée avec le projet « %s » : elle t'y attend dans Pad Live.": "Je opname stopte met het project ‘%s’: ze wacht daar op je, in Pad Live.",
+  "Ta prise s'est arrêtée avec le projet « %s » : trop courte, elle n'est pas gardée.": "Je opname stopte met het project ‘%s’: te kort, ze is niet bewaard.",
+  "La prise qui attendait s'est arrêtée avec le projet « %s ».": "De wachtende opname stopte met het project ‘%s’.",
+  "Ton défi s'est arrêté avec le projet « %s ».": "Je uitdaging stopte met het project ‘%s’.",
+  "Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée.": "Je optreden stopte met het project ‘%s’: het is daar bewaard.",
+  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "Je opname is niet verloren: ze wacht op je in Pad Live, project ‘%s’.",
+  "Touche encore : tout revient": "Tik nog eens: alles komt terug"
+}

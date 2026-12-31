@@ -48,7 +48,7 @@ Aucune ligne « corrige » : aucun défaut vu par l'utilisateur n'est réparé i
 
 tests: ArchitectureRulesTest, BoardSongHeadTest, RestesAAppRootSongWordTest, C18t89KeptAcidTest, AppRootZipSenderTest, PlayingRecomposeTest, FrameBudget1215Test, C18t07CreationsTest, C18t30NotificationGenererTest, RepT17RetourRougesTest, GuideJourneyTest
 
-fichiers: app/src/main/java/com/pocketstudio/app/ui/AppRoot*.kt, app/src/test/java/com/pocketstudio/app/ArchitectureRulesTest.kt, app/src/test/java/com/pocketstudio/app/remix/BoardSongHeadTest.kt, app/src/test/java/com/pocketstudio/app/restes/RestesAAppRootSongWordTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t89KeptAcidTest.kt, app/src/test/java/com/pocketstudio/app/ui/AppRootZipSenderTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/i18n/I18nCatalogTest.kt, scripts/bench/approot-identique.py, scripts/bench/pret.sh
+fichiers: app/src/main/java/com/pocketstudio/app/ui/AppRoot*.kt, app/src/test/java/com/pocketstudio/app/ArchitectureRulesTest.kt, app/src/test/java/com/pocketstudio/app/remix/BoardSongHeadTest.kt, app/src/test/java/com/pocketstudio/app/restes/RestesAAppRootSongWordTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t89KeptAcidTest.kt, app/src/test/java/com/pocketstudio/app/ui/AppRootZipSenderTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/i18n/I18nCatalogTest.kt, scripts/bench/approot-identique.py, scripts/bench/pret.sh, project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt, project-model/src/main/resources/i18n/*/p_*.json, project-model/src/main/resources/i18n/*/t18_*.json
 
 chemin: Ma bibliothèque, retour vers « Changer le son » | test: RepT17RetourRougesTest#t17_20_backFromTheLibraryGivesChangeTheSoundBack
 chemin: Pad Live, flèche de retour vers Mes projets | test: RepT17RetourRougesTest#t17_08_theArrowOfPadLiveGivesMyProjectsBack
@@ -147,3 +147,6 @@ Partages restants entre deux lots en attente (d'après les fiches ; chaque corre
 - P-26 : `AppRootHomeChoices.kt` avec T18-15 ; `AppRootSoundSheets.kt` et `AppRootTracks.kt` avec T18-18 ;
 - Tuto (`AppRootTuto*.kt`) : T18-14, P-29 et P-26, une seule zone, un lot à la fois ;
 - À surveiller : `AppRootLibrary.kt` (T18-13 et P-15 peuvent y passer) ; `AppRootShell.kt` si un lot ajoute un état partagé.
+
+## Paquet 53 (écrit après coup par la discussion du paquet, 2026-12-29)
+La ligne « fichiers: » nomme aussi les zones de textes que la branche apporte (`6e72810763` et `0e2774a85d`, « Claude zones » : `I18n.kt`, `p_NN.json`, `t18_NN.json`). Aucun code changé.

@@ -317,7 +317,6 @@
   "une fois": "una vez",
   "verrouillé": "bloqueado",
   "vide": "vacío",
-  "À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.": "A este tempo, una pista de audio se repite al cabo de 64 compases: elige “Toda la canción” para que “%s” suene entera.",
   "À la double croche": "En semicorcheas",
   "À la fin :": "Al final:",
   "Ça n'a pas marché : %s": "No funcionó: %s",
@@ -398,6 +397,5 @@
   "Le micro ne répond pas : réessaie.": "El micro no responde: inténtalo otra vez.",
   "Vider la case": "Vaciar la casilla",
   "Annuler possible": "Se puede deshacer",
-  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "Se borrarán la canción escrita por la toma y su pista “Pads live”.",
   "Touche ● pour enregistrer ta prise.": "Toca ● para grabar tu toma."
 }

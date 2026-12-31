@@ -317,7 +317,6 @@
   "une fois": "1回",
   "verrouillé": "ロック中",
   "vide": "空",
-  "À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.": "このテンポでは、オーディオトラックは 64 小節でループします。「%s」を最後まで鳴らすには「曲全体」を選んでね。",
   "À la double croche": "16分音符ごと",
   "À la fin :": "最後に：",
   "Ça n'a pas marché : %s": "うまくいきませんでした：%s",
@@ -398,6 +397,5 @@
   "Le micro ne répond pas : réessaie.": "マイクが反応しません:もう一度試してね。",
   "Vider la case": "マスを空にする",
   "Annuler possible": "取り消し可",
-  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "テイクが書いた曲と「ライブパッド」トラックが消去されます。",
   "Touche ● pour enregistrer ta prise.": "●をタップしてテイクを録音してね。"
 }

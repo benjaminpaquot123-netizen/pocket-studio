@@ -1,1 +1,6 @@
-{}
+{
+  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "ループがいっぱいです(%s)。音を消すと新しく追加できます。",
+  "Mesure %1$d : copiée dans la mesure %2$d.": "%1$d 小節目を %2$d 小節目にコピーしました。",
+  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "%1$d 小節目には音が入っていたので、%2$d 小節目の内容に置き換えました。",
+  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "%1$d 小節目と %2$d 小節目はすでに同じです。何も変わっていません。"
+}

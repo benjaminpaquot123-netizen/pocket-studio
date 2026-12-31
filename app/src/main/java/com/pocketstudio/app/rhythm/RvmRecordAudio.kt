@@ -104,8 +104,11 @@ internal fun RhythmViewModel.recordPunchBody(id: Int, fromBar: Int, toBar: Int) 
         if (_recording.value) stopRecordingTake()
         if (_transport.value.playing) togglePlay()
     }
-    if (!clip.song) clip.scene?.takeIf { it != p.scene && it in p.allScenes.indices }?.let { selectScene(it) }
-    recordAudio(id, PunchIn(clip, (fromBar - 1) * spb, toBar * spb))
+    // Read again once stopped: the engine may just have changed part, the screens follow it only now (S-02-2).
+    val now = project.value
+    val again = now.audioTracks.firstOrNull { it.id == id }?.clip ?: return
+    if (!again.song) again.scene?.takeIf { it != now.scene && it in now.allScenes.indices }?.let { selectScene(it) }
+    recordAudio(id, PunchIn(again, (fromBar - 1) * spb, toBar * spb))
 }
 
 /**

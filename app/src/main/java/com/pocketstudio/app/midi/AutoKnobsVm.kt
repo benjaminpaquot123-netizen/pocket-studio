@@ -329,7 +329,12 @@ fun rhythmKnobHost(vm: RhythmViewModel): KnobHost = object : KnobHost {
                 if (a.live && !playing) vm.launchRow(p.scene) else vm.togglePlay()
                 if (playing) tr("Arrêt") else tr("Lecture")
             }
-            ControllerAction.Stop -> if (vm.padLive.shown) { if (vm.padLive.stop()) tr("Arrêt") else null } else { vm.stop(); if (playing) tr("Arrêt") else null }
+            ControllerAction.Stop -> if (vm.padLive.shown) { if (vm.padLive.stop()) tr("Arrêt") else null } else {
+                // S-77-1: Live pads sounding alone are stopped too.
+                val pads = vm.padsSoundingNow().isNotEmpty()
+                vm.stop()
+                if (playing || pads) tr("Arrêt") else null
+            }
             ControllerAction.Record -> {
                 // C18-live-32: on Pad Live, what its own ● does.
                 if (vm.padLive.shown) vm.padLive.record { vm.togglePerformance() } else vm.togglePerformance()
@@ -363,6 +368,8 @@ fun rhythmKnobHost(vm: RhythmViewModel): KnobHost = object : KnobHost {
             }
             is ControllerAction.LivePad -> {
                 if (p.live.clips.getOrNull(a.pad) == null) return null
+                // N-20-1: a pad starting stops the others of its group, as on Pad Live.
+                com.pocketstudio.model.PadLive.choked(p.live, a.pad, vm.padsSoundingNow()).forEach { vm.cutLive(it) }
                 vm.toggleLive(a.pad, a.velocity)
                 tr("Pad live %d", a.pad + 1)
             }

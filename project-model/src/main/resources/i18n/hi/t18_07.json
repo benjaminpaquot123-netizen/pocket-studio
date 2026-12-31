@@ -1,1 +1,10 @@
-{}
+{
+  "Le morceau écrit par la prise sera effacé.": "टेक से लिखा गाना मिटा दिया जाएगा।",
+  "Les parties ajoutées par la prise seront effacées.": "टेक के जोड़े हुए हिस्से मिटा दिए जाएँगे।",
+  "Ses pads, sur la piste audio « %s », aussi.": "“%s” ऑडियो ट्रैक पर उसके पैड्स भी।",
+  "Fait : case vidée (%1$s, brique %2$s).": "हो गया: खाना ख़ाली किया (%1$s, ब्लॉक %2$s)।",
+  "Cette case ne peut pas garder ce son : il est dans la colonne « %s ».": "यह खाना वह आवाज़ नहीं रख सकता: वह “%s” कॉलम में है।",
+  "La musique s'arrête : les boucles de tes pads aussi.": "संगीत रुकता है: तुम्हारे पैड्स के लूप भी।",
+  "● joue la brique %s et t'enregistre.": "● ब्लॉक %s बजाता है और तुम्हें रिकॉर्ड करता है।",
+  "● joue %s": "● %s बजाता है"
+}

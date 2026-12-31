@@ -1,1 +1,9 @@
-{}
+{
+  "Ta prise s'est arrêtée avec le projet « %s » : elle t'y attend dans Pad Live.": "Twoje nagranie zatrzymało się razem z projektem „%s”: czeka tam na ciebie w Pad Live.",
+  "Ta prise s'est arrêtée avec le projet « %s » : trop courte, elle n'est pas gardée.": "Twoje nagranie zatrzymało się razem z projektem „%s”: było za krótkie i nie zostało zachowane.",
+  "La prise qui attendait s'est arrêtée avec le projet « %s ».": "Czekające nagranie zatrzymało się razem z projektem „%s”.",
+  "Ton défi s'est arrêté avec le projet « %s ».": "Twoje wyzwanie zatrzymało się razem z projektem „%s”.",
+  "Ta perf s'est arrêtée avec le projet « %s » : elle y est gardée.": "Twój występ zatrzymał się razem z projektem „%s”: jest tam zachowany.",
+  "Ta prise n'est pas perdue : elle t'attend dans Pad Live, projet « %s ».": "Twoje nagranie nie przepadło: czeka na ciebie w Pad Live, projekt „%s”.",
+  "Touche encore : tout revient": "Dotknij znowu: wszystko wraca"
+}

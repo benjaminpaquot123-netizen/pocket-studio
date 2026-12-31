@@ -1,1 +1,8 @@
-{}
+{
+  "1 note cachée : elle revient avec « + ».": "1 nota gizli: “+” ile geri gelir.",
+  "%d notes cachées : elles reviennent avec « + ».": "%d nota gizli: “+” ile geri gelirler.",
+  "%1$s n'est pas dans la gamme : ta note est posée sur %2$s. « Verrouiller la gamme » éteint, elle reste où tu touches.": "%1$s gamda yok: notan %2$s üzerine kondu. “Gamı kilitle” kapalıyken dokunduğun yerde kalır.",
+  "Il y avait déjà des notes ici : la copie s'y ajoute.": "Burada zaten notalar vardı: kopya onlara eklendi.",
+  "Rien à poser ici : touche les notes en pointillé.": "Buraya bir şey konmuyor: noktalı notalara dokun.",
+  "Force de cette note": "Bu notanın gücü"
+}

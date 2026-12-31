@@ -215,6 +215,24 @@ internal object CutVisits {
         noted(actions, seen, key)
     }
 
+    /**
+     * V2-045: a track ([part]) or a Remix cell was just given [sel], as the workshop pieces [ids] are now: it plays these
+     * bounds from here on, seen by the cut or not. Returns what was known of it before, for « Annuler » ([given]).
+     */
+    fun landedAt(actions: StemBoardActions, sel: StemSelection, kind: String, part: String, ids: List<String>): Map<String, PadBounds?> {
+        val onPad = of(actions)?.onPad ?: return emptyMap()
+        val keys = ids.map { "${sel.setId}/${sel.stem}/$it/$kind/$part" }
+        val before = keys.associateWith { onPad[it] }
+        keys.forEach { onPad[it] = PadBounds(emptySet(), sel.startFrame, sel.endFrame) }
+        return before
+    }
+
+    /** « Annuler »: the places say again the bounds they had [before] ([landedAt]). */
+    fun given(actions: StemBoardActions, before: Map<String, PadBounds?>) {
+        val onPad = of(actions)?.onPad ?: return
+        before.forEach { (key, bounds) -> if (bounds == null) onPad.remove(key) else onPad[key] = bounds }
+    }
+
     /** The same piece (song, stem, start and end) whatever its fades. */
     private fun same(s: StemSelection) = StemSelection(s.setId, s.stem, s.startFrame, s.endFrame)
 

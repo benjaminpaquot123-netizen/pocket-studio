@@ -2,4 +2,4 @@ joue: bash scripts/bench/fusion-equipes.sh rep restes-notes restes-mix page-audi
 joue: bash scripts/bench/fusion-equipes.sh p 34 06 09 39
 joue: bash scripts/bench/fusion-equipes.sh t18 11 14
 joue: bash scripts/bench/fusion-equipes.sh bentest neuf simu cma47 simu2
-duree: 3 s
+duree: 4 s

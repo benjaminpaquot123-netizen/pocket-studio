@@ -15,6 +15,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.track
@@ -22,6 +23,8 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledDialog
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 // « Ma bibliothèque », over the studio, and what its choices do. Out of AppRoot.kt (lot decoupe-approot).
 
@@ -235,11 +238,32 @@ internal fun LibraryDialogs(shell: Shell) {
                             rhythmVm.stemBoard.drumTarget = (id to lane).takeIf { live < 0 && !forTrack && cell == null && !libraryFromMenu }
                             close(); libraryCutAsk = id
                         },
+                        // T18-17, V2-099: for the drums' pads only, a pad of the Live or a track takes one sound.
+                        useKit = if (live >= 0 || cell != null || forTrack) null else { id -> libraryKit(rhythmVm, libraryVm, id, close) },
                     ),
                 )
                 }
                 }
             }
         }
+    }
+}
+
+/** « Mettre les sons du kit … sur les pads » in the library: the pack's kit, unless a sound is being put or recorded. */
+private fun libraryKit(
+    rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel, libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel,
+    id: String, close: () -> Unit,
+) {
+    val task = rhythmVm.sampleTask.value
+    val busy = task is com.pocketstudio.app.rhythm.SampleTask.Busy || task is com.pocketstudio.app.rhythm.SampleTask.Recording
+    if (busy) return libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
+    close()
+    val here = { packs: List<com.pocketstudio.model.PackManifest> -> packs.any { it.id == id } }
+    if (here(rhythmVm.packsOnPhone.value)) return rhythmVm.chooseKit("pack:$id")
+    // A pack that has just arrived: the pads' own list of packs is read again first.
+    rhythmVm.refreshPacks()
+    rhythmVm.viewModelScope.launch {
+        withTimeoutOrNull(5_000) { rhythmVm.packsOnPhone.first(here) }
+        rhythmVm.chooseKit("pack:$id")
     }
 }

@@ -1,6 +1,8 @@
 # Relecture neuve : lot P-38
 
-relu : 0692e8228cb2bd27e4ad3c766ff81e4c55dc5f81
+relu : e65629bf094e310be22fd6395ebb9c98533b0dc8
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 0692e8228cb2bd27e4ad3c766ff81e4c55dc5f81.
 
 Les mesures ont été faites sur `8bb89b9dcc` ; depuis, seul le rapport `docs/audits/ultra/p-38-rapport.md` a changé (un commit de texte, diff relu, aucun code, aucun test relancé).
 
@@ -37,5 +39,28 @@ Les mesures ont été faites sur `8bb89b9dcc` ; depuis, seul le rapport `docs/au
 - Comptes sur ces fichiers d'ailleurs : notes entrées plus notes annoncées égalent les notes du fichier, partout.
 - Message de swing : jamais sur les rythmes droits ordinaires. Il paraît sur certains rythmes de triolets seuls et d'ornements ; cette famille est décrite au rapport.
 - `RvmImportMidi.kt` et `ShareSong.kt`, à la lecture seulement : garde du projet encore là, nombre annoncé avec les coups de batterie, « sans limiteur » pour le WAV seul.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### p-38 : relecture de la fusion de relais
+
+Tête lue : e65629bf09 (fusion ; parents 4a8056d4e7 = origin/eq/p-38, et 88cd40433b). Pas de commit de compte rendu ajouté.
+
+#### Lu et vu
+- Conflits : les mêmes i18n ajoutés des deux côtés que p-37, plus `p_38` ; côté rempli gardé partout.
+- Hors i18n, aucun fichier ne diffère des deux parents à la fois.
+- i18n : JSON valides, aucun doublon dans un fichier, aucune clé perdue, 14 langues.
+- `RvmImportMidi.kt:54` est le seul appelant de l'import côté appli ; les champs neufs (`swingLeft`, `drumHits`) ont une valeur par défaut. La phrase de `RvmImportMidi.kt:82` est dans `p_38.json`.
+- Aucun commit des lots du dessous absent de p-38 ne touche `MidiFile.kt` ni `RvmImportMidi.kt`.
+- `ShareSong.kt:28-33` (`noLimiter`, faux par défaut) : `RvmShare.kt:70` l'appelle sans lui, donc l'ancien comportement est gardé.
+- Ligne « fichiers: » (`p-38-rapport.md:149`) comparée par script au diff : identique.
+- Aucun lien symbolique ; json, kt et md seulement ; ni audio, ni secret vu.
+
+#### Constats
+- Bloquant : aucun. Grave : aucun.
+- Mineur (déjà annoncé par le rapport, S-55-1 « en partie », lignes 88-104) : le partage sans limiteur n'est pas branché. Le rapport comptait sur p-03 ; p-03, placé dessous, ne l'a pas fait. `ShareSheet.kt:1312-1326` renvoie toujours vers l'export de Mix. Aucune régression, mais S-55-1 ne doit pas être compté comme corrigé.
+
+#### Non vérifié
+- Aucun test joué, rien compilé. `MidiFile.kt` (506 lignes changées par le lot) n'a pas été relu ligne à ligne : la fusion ne le change pas. Traductions non jugées.
 
 Verdict : 0 bloquant, 0 grave

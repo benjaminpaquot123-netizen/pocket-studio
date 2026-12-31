@@ -130,20 +130,29 @@ internal suspend fun RhythmViewModel.renderExampleBody(p: Project, maxBars: Int,
     return renderGuidePeak(p, maxBars, minBars)
 }
 
+/** C18-rythme-313: the demonstration under way was left by a change: its next frames are neither shown nor heard, until it ends. */
+private val demosLeft = java.util.WeakHashMap<RhythmViewModel, Boolean>()
+
+/** A change, an undo or a redo during « Montre-moi »: the project itself back first (see ProjectSession.beforeChange). */
+internal fun RhythmViewModel.endTutoDemoShown() {
+    val before = tutoDemoBefore ?: return
+    tutoDemoBefore = null
+    demosLeft[this] = true
+    val shown = project.value
+    session.showQuietly { before }
+    session.saveAs = null
+    // C18-rythme-313: the engine too, or the demonstration went on being heard.
+    if (before.tracks != shown.tracks || before.synthTrackName != shown.synthTrackName) loadTrackFonts()
+    syncEngine()
+}
+
 /**
  * « Montre-moi » of the tutorial: [frame] shown and heard as it is (the screens and the engine
  * follow), never written to disk nor kept in « Annuler »; null: the project as it was before
  * the first frame, at once.
  */
-/** A change, an undo or a redo during « Montre-moi »: the project itself back first (see ProjectSession.beforeChange). */
-internal fun RhythmViewModel.endTutoDemoShown() {
-    val before = tutoDemoBefore ?: return
-    tutoDemoBefore = null
-    session.showQuietly { before }
-    session.saveAs = null
-}
-
 internal fun RhythmViewModel.tutoDemoBody(frame: Project?) {
+    if (frame == null) demosLeft.remove(this) else if (demosLeft[this] == true) return
     if (frame != null) {
         val before = tutoDemoBefore ?: project.value.also { b ->
             tutoDemoBefore = b
@@ -163,7 +172,7 @@ internal fun RhythmViewModel.tutoDemoBody(frame: Project?) {
 
 /** What a frame of « Montre-moi » sounds: a pad, or notes on a track (as the keys play them, a moment). */
 internal fun RhythmViewModel.tutoDemoSoundBody(sound: com.pocketstudio.model.tuto.TutoSound) {
-    if (!NativeEngine.isAvailable || _transport.value.playing) return
+    if (!NativeEngine.isAvailable || _transport.value.playing || demosLeft[this] == true) return
     sound.lane?.let { NativeEngine.triggerPad(it, 0.9f) }
     val id = sound.track ?: return
     sound.pitches.forEach { NativeEngine.synthNoteOn(it, 0.8f, id) }
@@ -182,10 +191,14 @@ internal suspend fun RhythmViewModel.renderGuidePeak(p: Project, maxBars: Int = 
     return renderOffline(p.partHeard(part), OfflineExport.framesFor(bars, p.tempoBpm, p.beatsPerBar)) {}
 }
 
+/** S-72-1: « Mr. Oizo » and « v1.2 » keep their whole name: only a sound file's ending goes ([PadSamples.nameFrom] knows them). */
+private fun withoutSoundEnding(file: String): String =
+    if (PadSamples.nameFrom("x." + file.substringAfterLast('.', "")) == "x") file.substringBeforeLast('.') else file
+
 /** An audio file picked as the reference: its loudest 16 s, decoded off the main thread. False when it does not read. */
 internal suspend fun RhythmViewModel.loadGuideReferenceBody(uri: Uri): Boolean {
     val app = getApplication<Application>()
-    val name = withContext(Dispatchers.IO) { displayName(app, uri) }?.substringBeforeLast('.')?.takeIf { it.isNotBlank() } ?: tr("Morceau choisi")
+    val name = withContext(Dispatchers.IO) { displayName(app, uri) }?.let(::withoutSoundEnding)?.takeIf { it.isNotBlank() } ?: tr("Morceau choisi")
     val excerpt = runCatching {
         withContext(Dispatchers.IO) { com.pocketstudio.app.guide.GuideChecks.loudestExcerpt(AudioDecoder.decode(app, uri), REFERENCE_SECONDS) }
     }.getOrNull()?.takeIf { it.size >= 2 * OfflineExport.SAMPLE_RATE } ?: return false

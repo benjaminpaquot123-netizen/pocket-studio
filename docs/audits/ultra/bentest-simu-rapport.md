@@ -1,5 +1,15 @@
 # BENTEST-SIMU : rapport du vérificateur
 
+tests: *SimuPiloteTest *SimuBenjaminTest *SimuConsignesTest
+fichiers: app/src/test/java/com/pocketstudio/bentest/SimuBenjaminTest.kt, app/src/test/java/com/pocketstudio/bentest/SimuConsignesTest.kt
+chemin: BenStudio Test, accueil et liste des paquets | test: SimuBenjaminTest#p1_theHomeShowsOnlyThePacksAndTheReport
+chemin: BenStudio Test, « Passer » sur un petit écran à 200 % | test: SimuBenjaminTest#p6_isPasserSeenOnASmallScreenInBigText
+chemin: BenStudio Test, rapport des paquets verts | test: SimuBenjaminTest#p4_theReportTakesOnlyTheGreenPacks
+chemin: Consigne CMA-47, tuto déjà avancé, depuis l'accueil | test: SimuConsignesTest#cma47_fromHomeOnTheDropBars
+chemin: Consigne CMA-39, enregistrer avec le son choisi | test: SimuConsignesTest#cma39_recordWithTheSoundIChose
+chemin: Consigne CMA-11, boutons d'envoi entiers | test: SimuConsignesTest#cma11_wholeSendButtons
+chemin: Consigne CMA-75, un seul geste sans lever le doigt | test: SimuConsignesTest#cma75_oneGestureWithoutLifting
+
 ## Phase D : rejeu sur 35ee03cf86ca45ec4b627dbeea0211e55b81566a
 
 Joué sous Robolectric (vrai `AppRoot`, vrais touchers, faux robot dans les parcours). Ni téléphone, ni émulateur : ce n'est pas un essai de Benjamin.

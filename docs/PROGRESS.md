@@ -1,8 +1,9 @@
 # Avancement
 
+- 2026-12-31 00:50Z : paquet 54 entré (REP-BANC-BASES et 17 lots, a3827f10f8, CI 1251 verte 24/24 du premier coup, juge 1189).
 - 2026-12-30 13:15Z : paquet 53 entré (22 lots, 4521c664f5, CI 1249 verte 24/24 du premier coup, juge 1188 contre 1194). Trois discussions au travail en tout (Benjamin, 2026-12-29).
 - 2026-12-28 18:26Z : paquet 52 entré (78733ee77a, CI 1246 verte). Reprise : trois discussions (C18T-54, T18-03, T18-06), dix à partir de 02:05 heure belge.
-- Prochaine étape exacte : faire entrer REP-BANC-BASES, finir REP-FILTRE et REP-PAGE-AUDIO, puis l'étage 2 (paquet 54, ≈32 lots finis), puis les fiches de petites (1 043 à réparer et 156 « déjà fait ? » au tri du 2026-12-29, `docs/audits/ultra/petites/ORDRE.md` sur eq/tri-petites 9e66c6ab49 ; suite : P-06, 09, 10, 40, 42, 68). But de Benjamin : 100 % des défauts connus.
+- Prochaine étape exacte : finir REP-TUTO-7 et P-09, puis le paquet 55 (seconde moitié de l'étage 2 : MIX à rejouer, REP-FILTRE, REP-PAGE-AUDIO, REP-RESTES-ECRANS, REP-TUTO-6 et 7, P-06, P-09, chaîne BenStudio Test), puis les fiches de petites (`docs/audits/ultra/petites/ORDRE.md` sur eq/tri-petites 9e66c6ab49 ; suite : P-10, 40, 42, 68). But de Benjamin : 100 % des défauts connus.
 - 2026-12-24 20:18Z : paquet 50 entré (58 lots, CI 1244 verte 24/24, c2c13c9a77). Toutes les équipes ont fini. Consigne de Benjamin : point par Fable en élevé, puis arrêt jusqu'à son « continue ».
 - 2026-12-24 22:35Z : reprise, trois discussions en plus du chef : train A (paquet 52), C18T-86, C18T-41.
 - 2026-12-22 01:10 : tour 17 joué (13 sièges, navigation 3/5, 0 plantage, 38 problèmes en tri sur eq/tri-tour-17) ; réparations vague 1 ouvertes (9 lots REP, `docs/audits/ultra/PLAN-REPARATIONS.md`). Siège de contrôle du tuto dû avant toute BenStudio Test.

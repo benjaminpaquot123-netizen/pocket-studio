@@ -1,6 +1,8 @@
 # Relecture neuve : lot P-02
 
-relu : beaa173a683017f1ff7659953fcbd72845147740
+relu : 284398294803a0b4f54a1518ce6477c068327858
+
+Avant le relais du paquet 54, le lot seul avait été relu sur beaa173a683017f1ff7659953fcbd72845147740.
 
 Cinq relectures par des lecteurs neufs, l'une après l'autre, en lecture seule (aucun test rejoué par eux). Ce fichier, écrit par l'équipe, résume leurs constats.
 
@@ -43,5 +45,27 @@ Abréviation : `mixer/…` = `app/src/main/java/com/pocketstudio/app/mixer/…`.
 - Les textes neufs existent dans les 14 langues ; la clé retirée n'est plus citée.
 - Aucun secret, audio, nom de chanson, lien d'Artifact ni nom de modèle.
 - Le voyant n'est jamais doublé dans les deux fiches ; les autres appels d'`EffectsBox` ne changent pas.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### p-02 : relecture de la fusion
+
+Lu : tête locale 2843982948, qui est la fusion (parents 01dd4a9c06 et 0d51d0f8f4). Aucun commit de rapport.
+
+#### Ce que j'ai lu et vu
+- Conflits : seulement des i18n de zone, bien résolus. Chaque fichier est identique à l'un des deux parents : aucun fichier de code n'a été modifié à la fois par p-02 et par la pile.
+- i18n : 14 langues, mêmes clés, aucun doublon. Le texte retiré « Cette ambiance remplace les effets que tu as réglés sur cette piste. » n'est plus cité dans le Kotlin et a été ôté de `mixer.json`.
+- Code principal du lot lu : `AutomationCard`, `Console`, `EffectsBox`, `QuickFx`, `SimpleMix`, `FxPresets`.
+- `EffectsBox.kt:387-396` : la dernière partie décochée ne laisse l'effet nulle part, au lieu de « Tout ». `PlaysInSongPartsTest.kt` (lignes 64, 86, 94) n'attend pas l'ancien comportement.
+- `EffectsBox.kt:244` : le titre devient « Effets · n » quand une ambiance a bougé des réglages ; `moved` est bien passé ligne 79. Aucun test JVM ne vérifie l'ancien titre (`KeptSoundTest.kt:39` ne le cite qu'en commentaire).
+- Aucun lien symbolique, audio ni secret.
+
+#### Constats
+- mineur : `RecetteRobot.kt:44` (DIALOG-07, robot sur téléphone, hors tests JVM) attend « Effets en place : 0 sur » après un style techno. Si la piste ouverte a des réglages d'ambiance bougés, le titre est maintenant « Effets · n » et cette étape échouerait. Je n'ai pas établi l'état de cette piste.
+- mineur (déjà noté par la relecture du lot) : `AutomationCard.kt:603` pose le repère `auto_mode_song` sur chaque courbe, et aucun tuto ne l'appelle.
+
+#### Pas vérifié
+- Aucun test joué, rien compilé : lecture seule. Les signatures ont été suivies par `git grep`, pas par un compilateur.
+- `InsertScenesVmTest`, `C18t60AmbianceTest` et `C18t78SuiteArmeeTest`, qui touchent les parties d'un effet, n'ont pas été ouverts.
 
 Verdict : 0 bloquant, 0 grave

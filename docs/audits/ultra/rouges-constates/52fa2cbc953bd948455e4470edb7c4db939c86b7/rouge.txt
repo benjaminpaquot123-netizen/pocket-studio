@@ -1,0 +1,3 @@
+parent: ef60410f1d9cc4129239c4636d82f0505124970e
+test: RepPageAudioReachTest#recordReachedUnderTheMessageWithTheInterfaceAt130
+rejoué : 2026-12-30, atelier au parent, gradle-file.sh : « The component with TestTag = 'audio_record_0' is not displayed! » (3 rouges sur 13 : français, allemand, néerlandais) ; vert.xml : la même classe sur 52fa2cbc95

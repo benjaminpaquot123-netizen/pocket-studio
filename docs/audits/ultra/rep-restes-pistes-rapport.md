@@ -25,6 +25,10 @@ tests: RepRestesPistesLayerTest, RepRestesPistesAloneTest, RepRestesPistesTakeTe
 
 fichiers: app/src/main/java/com/pocketstudio/app/rhythm/RvmTrackPush.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAlone.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmTakePick.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmMixer.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmRecordNotes.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmScenes.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStemSolo.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomation.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomationRecord.kt, et c18t_84.json dans 14 langues (deux phrases)
 
+Ajouté au paquet 54 : fichiers écrits par ce lot et oubliés de la ligne au-dessus (code inchangé).
+
+fichiers: app/src/test/java/com/pocketstudio/app/rhythm/RepRestesPistesAloneTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepRestesPistesBase.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepRestesPistesCurveTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepRestesPistesLayerTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepRestesPistesSceneTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepRestesPistesStemSoloTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepRestesPistesTakeTest.kt, project-model/src/main/resources/i18n/*/c18t_84.json
+
 chemin: Rythme, couche écoutée seule, son de la couche changé | test: RepRestesPistesLayerTest#aLayerWhoseSoundChangedLetsGoOfTheListening
 chemin: Prise du morceau écoutée seule, puis une partie lancée | test: RepRestesPistesAloneTest#aPartOfTheSongLaunchedIsNotPulledBackToTheTake
 chemin: Prise du morceau écoutée seule, autre prise choisie | test: RepRestesPistesAloneTest#anotherTakeChosenIsHeardAtItsOwnPlace

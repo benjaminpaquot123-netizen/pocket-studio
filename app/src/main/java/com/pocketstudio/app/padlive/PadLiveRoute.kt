@@ -120,7 +120,7 @@ fun PadLiveRoute(
     val perfAgain = perf != null && live.take !is com.pocketstudio.app.live.TakeUi.Done
     val listenPerf = {
         if (live.take is com.pocketstudio.app.live.TakeUi.Done) vm.listenPerformance()
-        else {
+        else vm.padLive.played.sayingArmedOff {
             // S-50-3: its message closed, the perf is the song as it is now: heard from its start.
             if (vm.transport.value.playing) vm.toggleTransport()
             vm.playSongFrom((perf?.firstPart ?: 0).coerceIn(0, (p.song.size - 1).coerceAtLeast(0)))

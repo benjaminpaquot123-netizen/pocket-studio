@@ -67,9 +67,11 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
         }
     }
 
-    override fun busy(): Boolean = remixCopyToCome() ||
-        _sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording ||
+    // S-28b-2: a song being fitted holds only its own pieces cut at the tempo ([copyToCome]), not the whole board.
+    override fun busy(): Boolean = _sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording ||
             _audioRecording.value != null || _trackSoundBusy.value == BUSY_TRACK_SOUND
+
+    override fun copyToCome(setId: String): Boolean = project.value.remix.setId == setId && remixCopyToCome()
 
     override suspend fun putOnPads(cuts: List<com.pocketstudio.app.remix.PadCut>) {
         if (cuts.isEmpty()) return

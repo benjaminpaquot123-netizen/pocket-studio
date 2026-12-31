@@ -194,8 +194,9 @@ fun Project.splitSongPart(index: Int, atBar: Int): Project {
         if (part.repeats < 2) return this
         val sceneBars = (sceneSteps(part.scene) / stepsPerBar).coerceAtLeast(1)
         val cut = Math.round(atBar.toDouble() / sceneBars).toInt().coerceIn(1, part.repeats - 1)
-        // What is back at its start at the cut starts over there anyway: only the others carry on.
-        val carried = (partKeys + passageKey(part)).filter { isUnderWay(it, part.sceneFor(it), cut * sceneSteps(part.scene)) }
+        // What is back at its start at the cut starts over there anyway: only the others carry on. A track the part already
+        // carried on always does: a cut behind the playhead counts back from it to the bar being heard ([underWay] in the app).
+        val carried = (partKeys + passageKey(part) + part.from.keys).filter { part.fromBars(it) > 0 || isUnderWay(it, part.sceneFor(it), cut * sceneSteps(part.scene)) }
             .associateWith { (part.fromBars(it) + cut * sceneBars).coerceAtMost(SongPart.MAX_FROM) }
         part.copy(repeats = cut) to part.copy(repeats = part.repeats - cut, from = part.from + carried)
     }

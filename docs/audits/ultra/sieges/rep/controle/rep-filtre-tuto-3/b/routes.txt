@@ -1,0 +1,17 @@
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+dialogue:help_listen
+dialogue:roll_menu
+tab_Structure
+tuto_panel/tab_Structure
+dialogue:effects_box_18
+dialogue:tuto_ticked_toast
+console/tab_Mix
+dialogue:effects_box_16
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Partager mon morceau · Mon-mor »
+dialogue:share_bilan
+dialogue:tuto_chapter_list
+tuto_panel/tab_Mix

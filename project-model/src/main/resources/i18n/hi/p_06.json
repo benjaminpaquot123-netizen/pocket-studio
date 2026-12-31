@@ -1,1 +1,6 @@
-{}
+{
+  "Les notes autour desquelles tourne le morceau : une note « maison » et sa gamme, par exemple Do majeur. Écoute : la même mélodie dans une tonalité, puis dans une autre, plus haute.": "वो नोट जिनके इर्द-गिर्द गाना घूमता है: एक “घर” वाला नोट और उसका स्केल, जैसे C मेजर। सुनो: वही मेलोडी एक स्केल में, फिर दूसरे, ऊँचे स्केल में।",
+  "Première tonalité": "पहला स्केल",
+  "Deuxième tonalité": "दूसरा स्केल",
+  "Allume « %s » pour les voir et les changer.": "उन्हें देखने और बदलने के लिए “%s” चालू करो।"
+}

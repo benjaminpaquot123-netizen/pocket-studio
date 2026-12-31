@@ -46,16 +46,20 @@ class F60bTextsTest {
             assertTrue("$lang has no « $title »", I18n.table(lang).containsKey(title))
         }
         val hindi = inLang(Lang.HI, title)
-        assertTrue(hindi, hindi.none { it in 'A'..'Z' || it in 'a'..'z' })
+        // P-39 (N-restesa-1) replaces « no Latin letter » for the pad's name only:
+        // « En hindi, les textes et le tuto écrivent « Snare » comme sur le pad (le mode Simple garde son mot). »
+        assertTrue(hindi, hindi.replace("Snare", "").none { it in 'A'..'Z' || it in 'a'..'z' })
     }
 
     /** Japanese « Fréquence »: the export's and the Studio's sample rate each have their own key, well translated. */
     @Test
     fun theExportAndStudioRatesHaveTheirOwnJapaneseKeys() {
         val app = java.io.File("../app/src/main/java/com/pocketstudio/app")
-        for (file in listOf("export/ExportOptions.kt", "studio/StudioScreen.kt")) {
-            assertFalse(file, java.io.File(app, file).readText().contains("tr(\"Fréquence\")"))
-        }
+        assertFalse(java.io.File(app, "export/ExportOptions.kt").readText().contains("tr(\"Fréquence\")"))
+        // P-40, S-t17mots-5: the test sound's slider is a real frequency (周波数) and says so; the stream's rate is not.
+        val page = java.io.File(app, "studio/StudioScreen.kt").readText()
+        assertFalse(page.contains("StatRow(tr(\"Fréquence\")"))
+        assertTrue(page.contains("StatRow(tr(\"Fréquence du flux\")"))
         val export = inLang(Lang.JA, "Fréquence du fichier")
         val studio = inLang(Lang.JA, "Fréquence du flux")
         for (said in listOf(export, studio)) {

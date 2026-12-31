@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.T1814PaysageTest" tests="36" skipped="0" failures="4" errors="0" timestamp="2026-12-31T10:01:01.684Z" hostname="vm" time="36.738">
+  <properties/>
+  <testcase name="theLastWordsOfTheChapterAreNotCutThroughTheirLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="11.167"/>
+  <testcase name="theDottedNotesAreOverTheFoldedPanelInLargeLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="2.99"/>
+  <testcase name="theVolumeToLowerIsOverTheFoldedPanel" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="1.155"/>
+  <testcase name="theLineGoesOnToTheNextVolume" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.782"/>
+  <testcase name="theFingerSlidesOnTheFaderOverTheFeedbackStrip" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.882"/>
+  <testcase name="theFingerTouchesTheCells" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.933"/>
+  <testcase name="theCellsToFillAreOverTheFoldedPanel" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.522"/>
+  <testcase name="whatIsMissingLeavesRoomForTheInstructionInLargeLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.792"/>
+  <testcase name="theFingerDragsTheSoundsKnob" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="1.194"/>
+  <testcase name="theNextVolumeIsOverTheFoldedPanelAndTheFeedbackStrip" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.694">
+    <failure message="java.lang.AssertionError: letters 1.0, the next volume after « Y aller »: every volume_6 whole over the panel (top 366.0) expected:&lt;[]&gt; but was:&lt;[Rect.fromLTRB(0.0, 0.0, 0.0, 0.0)]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: letters 1.0, the next volume after « Y aller »: every volume_6 whole over the panel (top 366.0) expected:&lt;[]&gt; but was:&lt;[Rect.fromLTRB(0.0, 0.0, 0.0, 0.0)]&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.wholeOverThePanel(T1814PaysageTest.kt:91)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.next(T1814PaysageTest.kt:314)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.theNextVolumeIsOverTheFoldedPanelAndTheFeedbackStrip(T1814PaysageTest.kt:324)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="thePageMovedByTheUserStaysWhenThePanelChanges" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.524"/>
+  <testcase name="whatIsMissingLeavesRoomForTheInstructionOverTheFeedbackStrip" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.358"/>
+  <testcase name="theLineGoingOnDoesNotBringTheMixBack" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.483"/>
+  <testcase name="theNextVolumeIsOverTheFoldedPanelInLargeLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.903">
+    <failure message="java.lang.AssertionError: letters 1.3, the next volume after « Y aller »: every volume_6 whole over the panel (top 540.0) expected:&lt;[]&gt; but was:&lt;[Rect.fromLTRB(672.0, 512.0, 784.0, 540.0)]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: letters 1.3, the next volume after « Y aller »: every volume_6 whole over the panel (top 540.0) expected:&lt;[]&gt; but was:&lt;[Rect.fromLTRB(672.0, 512.0, 784.0, 540.0)]&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.wholeOverThePanel(T1814PaysageTest.kt:91)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.next(T1814PaysageTest.kt:314)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.theNextVolumeIsOverTheFoldedPanelInLargeLetters(T1814PaysageTest.kt:318)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="readOnShowsTheWholeInstructionInLargeLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.716"/>
+  <testcase name="theLineGoingOnLeavesThePageWhereItIs" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.388"/>
+  <testcase name="theMapShowsWithNothingTouched" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.315"/>
+  <testcase name="theFingerDragsTheVolume" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.459"/>
+  <testcase name="theNextVolumeIsOverTheFoldedPanel" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.493">
+    <failure message="java.lang.AssertionError: letters 1.0, the next volume after « Y aller »: every volume_6 whole over the panel (top 568.0) expected:&lt;[]&gt; but was:&lt;[Rect.fromLTRB(672.0, 488.0, 784.0, 568.0)]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: letters 1.0, the next volume after « Y aller »: every volume_6 whole over the panel (top 568.0) expected:&lt;[]&gt; but was:&lt;[Rect.fromLTRB(672.0, 488.0, 784.0, 568.0)]&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.wholeOverThePanel(T1814PaysageTest.kt:91)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.next(T1814PaysageTest.kt:314)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.theNextVolumeIsOverTheFoldedPanel(T1814PaysageTest.kt:317)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="theVolumeToLowerIsOverTheFoldedPanelAndTheFeedbackStrip" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.326"/>
+  <testcase name="readOnShowsTheWholeInstruction" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.338"/>
+  <testcase name="theDottedNotesAreOverTheFoldedPanelAndTheFeedbackStrip" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.58"/>
+  <testcase name="whatIsMissingLeavesRoomForTheInstruction" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.249"/>
+  <testcase name="theVolumeToLowerIsOverTheFoldedPanelInLargeLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.726"/>
+  <testcase name="theDottedNotesAreOverTheFoldedPanel" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.489"/>
+  <testcase name="theFingerDragsTheLeadsKnobs" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.743"/>
+  <testcase name="theBarWrittenIsInSight" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="1.467"/>
+  <testcase name="theNextVolumeIsOverTheFoldedPanelOnACoarserScreen" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.332">
+    <failure message="java.lang.AssertionError: letters 1.0, the next volume after « Y aller »: every volume_6 whole over the panel (top 426.0) expected:&lt;[]&gt; but was:&lt;[Rect.fromLTRB(504.0, 366.0, 588.0, 426.0)]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: letters 1.0, the next volume after « Y aller »: every volume_6 whole over the panel (top 426.0) expected:&lt;[]&gt; but was:&lt;[Rect.fromLTRB(504.0, 366.0, 588.0, 426.0)]&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.wholeOverThePanel(T1814PaysageTest.kt:91)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.next(T1814PaysageTest.kt:314)
+	at com.pocketstudio.app.tuto.T1814PaysageTest.theNextVolumeIsOverTheFoldedPanelOnACoarserScreen(T1814PaysageTest.kt:321)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="theFingerDragsTheSoundsKnobInLargeLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="1.065"/>
+  <testcase name="thePadsVolumeIsOverTheFoldedPanel" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.6"/>
+  <testcase name="theCellsToFillAreOverTheFoldedPanelInLargeLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.675"/>
+  <testcase name="theFingerSlidesOnTheFader" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.382"/>
+  <testcase name="theMapShowsWithNothingTouchedInLargeLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.574"/>
+  <testcase name="theMapShowsWithNothingTouchedInTheLargestLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.543"/>
+  <testcase name="theNotesWriteThemselvesInSight" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.526"/>
+  <testcase name="readOnShowsTheWholeInstructionInTheLargestLetters" classname="com.pocketstudio.app.tuto.T1814PaysageTest" time="0.642"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1814PaysageTest.theDottedNotesAreOverTheFoldedPanelInLargeLetters
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theVolumeToLowerIsOverTheFoldedPanel
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theLineGoesOnToTheNextVolume
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theFingerSlidesOnTheFaderOverTheFeedbackStrip
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theFingerTouchesTheCells
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theCellsToFillAreOverTheFoldedPanel
+BenchPristine: Compose's state pump revived before T1814PaysageTest.whatIsMissingLeavesRoomForTheInstructionInLargeLetters
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theFingerDragsTheSoundsKnob
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theNextVolumeIsOverTheFoldedPanelAndTheFeedbackStrip
+BenchPristine: Compose's state pump revived before T1814PaysageTest.thePageMovedByTheUserStaysWhenThePanelChanges
+BenchPristine: Compose's state pump revived before T1814PaysageTest.whatIsMissingLeavesRoomForTheInstructionOverTheFeedbackStrip
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theLineGoingOnDoesNotBringTheMixBack
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theNextVolumeIsOverTheFoldedPanelInLargeLetters
+BenchPristine: Compose's state pump revived before T1814PaysageTest.readOnShowsTheWholeInstructionInLargeLetters
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theLineGoingOnLeavesThePageWhereItIs
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theMapShowsWithNothingTouched
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theFingerDragsTheVolume
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theNextVolumeIsOverTheFoldedPanel
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theVolumeToLowerIsOverTheFoldedPanelAndTheFeedbackStrip
+BenchPristine: Compose's state pump revived before T1814PaysageTest.readOnShowsTheWholeInstruction
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theDottedNotesAreOverTheFoldedPanelAndTheFeedbackStrip
+BenchPristine: Compose's state pump revived before T1814PaysageTest.whatIsMissingLeavesRoomForTheInstruction
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theVolumeToLowerIsOverTheFoldedPanelInLargeLetters
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theDottedNotesAreOverTheFoldedPanel
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theFingerDragsTheLeadsKnobs
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theBarWrittenIsInSight
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theNextVolumeIsOverTheFoldedPanelOnACoarserScreen
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theFingerDragsTheSoundsKnobInLargeLetters
+BenchPristine: Compose's state pump revived before T1814PaysageTest.thePadsVolumeIsOverTheFoldedPanel
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theCellsToFillAreOverTheFoldedPanelInLargeLetters
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theFingerSlidesOnTheFader
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theMapShowsWithNothingTouchedInLargeLetters
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theMapShowsWithNothingTouchedInTheLargestLetters
+BenchPristine: Compose's state pump revived before T1814PaysageTest.theNotesWriteThemselvesInSight
+BenchPristine: Compose's state pump revived before T1814PaysageTest.readOnShowsTheWholeInstructionInTheLargestLetters
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,6 +1,7 @@
 package com.pocketstudio.app.ui
 
 import android.content.res.Configuration
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,33 +52,70 @@ import kotlinx.coroutines.flow.map
  * what part is edited, and whether it loops or the song plays (see [partHeader]).
  */
 @Composable
-internal fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean = true, chipSaysPart: Boolean = false, content: @Composable (Modifier) -> Unit) {
+internal fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean = true, chipSaysPart: Boolean = false, keepsNotePlace: Boolean = false, content: @Composable (Modifier) -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        PartHeaderLine(vm, simple, shown, chipSaysPart, keepsNotePlace)
+        // T12-35: the ☆ of the ready-made sounds, in the editors' browsers.
+        val fill = Modifier.weight(1f)
+        com.pocketstudio.app.sounds.PresetStars { content(fill) }
+    }
+}
+
+/**
+ * The line of [WithPartHeader] by itself, for a page that lets it scroll away (Audio in very big letters).
+ * [keepsNotePlace] (Audio, CMA-89): upright, the place of the note is kept, so « Enregistrer » stays under the finger as ▶ brings one.
+ * Above 130 % of text (REP-ETAGE-1C) that place would hide the tracks: there the notes ▶ brings are not shown, and none is kept.
+ * [waitingApart]: the part that waits is said by [PartWaitingNote], laid over the page, not here.
+ */
+@Composable
+internal fun PartHeaderLine(vm: RhythmViewModel, simple: Boolean, shown: Boolean = true, chipSaysPart: Boolean = false, keepsNotePlace: Boolean = false, waitingApart: Boolean = false) {
     val project by vm.project.collectAsStateWithLifecycle()
     val transport by vm.transport.collectAsStateWithLifecycle()
     val sessionUi by vm.sessionUi.collectAsStateWithLifecycle()
     val loopPart by vm.loopPart.collectAsStateWithLifecycle()
     val armed by vm.loopArmedBySelf.collectAsStateWithLifecycle()
-    val header = partHeader(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, loopPart, armed, waiting = sessionUi.pending)
+    val waiting = if (waitingApart) null else sessionUi.pending
+    val header = partHeader(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, loopPart, armed, waiting = waiting)
     // T17-124: the note that only explains the part's name; it never makes the line show by itself.
-    val said = if (header.note == null) header.copy(note = partNameSaid(project.sceneLabel(project.scene))) else header
+    val nameSaid = partNameSaid(project.sceneLabel(project.scene))
     // Lying down, the part's name alone is already in the top bar (its scene chip): the line is
     // shown only when it has something more to say, and the editor keeps its height.
     val lying = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    Column(Modifier.fillMaxSize()) {
-        // Audit final (20 M16): the Mode simple's top bar has no part chip; the part is chosen here.
-        // [chipSaysPart]: the top bar's part chip is there too, upright as well; the line only for its note.
-        if (shown && ((!lying && !chipSaysPart) || header.note != null)) {
-            if (simple && !lying) PartHeader(
-                said, parts = project.allScenes.indices.map { project.sceneTitle(it) }, current = project.scene, pick = vm::selectScene,
-                // DIALOG-35: under « + Nouvelle partie vide » (the part shown is empty), a really empty part, not a copy.
-                newPart = { vm.newSongPart(copy = !header.empty) },
-            )
-            else PartHeader(said)
-        }
-        // T12-35: the ☆ of the ready-made sounds, in the editors' browsers.
-        val fill = Modifier.weight(1f)
-        com.pocketstudio.app.sounds.PresetStars { content(fill) }
+    val still = keepsNotePlace && !lying
+    val bigText = LocalDensity.current.fontScale > 1.3f
+    val kept = if (still && !bigText) partPlayNotes() + listOfNotNull(nameSaid) else emptyList()
+    val quiet = still && bigText && header.note in partPlayNotes()
+    // The waiting part laid over the page is read in place of the note here, as when both shared this line; its place stays.
+    val readApart = waitingApart && kept.isNotEmpty() &&
+        waitingNote(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, sessionUi.pending) != null
+    val said = when {
+        readApart -> header.copy(note = null)
+        header.note == null || quiet -> header.copy(note = nameSaid)
+        else -> header
     }
+    // Audit final (20 M16): the Mode simple's top bar has no part chip; the part is chosen here.
+    // [chipSaysPart]: the top bar's part chip is there too, upright as well; the line only for its note.
+    if (shown && ((!lying && !chipSaysPart) || header.note != null)) {
+        if (simple && !lying) PartHeader(
+            said, parts = project.allScenes.indices.map { project.sceneTitle(it) }, current = project.scene, pick = vm::selectScene,
+            // DIALOG-35: under « + Nouvelle partie vide » (the part shown is empty), a really empty part, not a copy.
+            newPart = { vm.newSongPart(copy = !header.empty) }, keepPlaceOf = kept,
+        )
+        else PartHeader(said, keepPlaceOf = kept)
+    }
+}
+
+/** « Drop arrive à la prochaine mesure… » laid over the page's top: read wherever the page is scrolled, and it moves nothing. */
+@Composable
+internal fun PartWaitingNote(vm: RhythmViewModel, modifier: Modifier = Modifier) {
+    val project by vm.project.collectAsStateWithLifecycle()
+    val transport by vm.transport.collectAsStateWithLifecycle()
+    val sessionUi by vm.sessionUi.collectAsStateWithLifecycle()
+    val note = waitingNote(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, sessionUi.pending) ?: return
+    Text(
+        note, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
+        modifier = modifier.fillMaxWidth().background(Neon.Surface).padding(horizontal = 12.dp, vertical = 4.dp).testTag("part_header_note"),
+    )
 }
 
 /**
@@ -116,6 +155,15 @@ internal fun LaidAudioTracks(p: Project, open: (Int) -> Unit) {
 /** The project's Acid 303 plays somewhere (a step on in one of its parts): its row is shown. */
 internal fun acidPlays(p: Project): Boolean = p.allScenes.any { s -> s.acid.steps.take(s.acid.length.coerceAtLeast(0)).any { it.gate } }
 
+/** S23: a curve moves the volume of strip [ch] somewhere in the song (one with nothing drawn moves nothing). */
+private fun Project.volumeFollowsACurve(ch: Int): Boolean = automation.any { l ->
+    l.target.kind == com.pocketstudio.model.AutoTarget.VOLUME && l.target.ch == ch && when (l.mode) {
+        com.pocketstudio.model.AutomationLane.SONG -> l.songValues
+        com.pocketstudio.model.AutomationLane.PER_SCENE -> l.sceneValues.values.flatten()
+        else -> l.values
+    }.any { it != null }
+}
+
 /**
  * « Mes pistes » of the Mode simple: the drums, the acid when it plays (always at the [mix]), every instrument and
  * audio track, in everyday words, each with its mixer channel.
@@ -125,7 +173,7 @@ internal fun simpleTracks(p: Project, hideFirst: Boolean = false, mix: Boolean =
     fun track(key: String, ch: Int, name: String, color: Color, pads: List<SimplePad> = emptyList()): SimpleTrack {
         val c = channels.getOrNull(ch) ?: com.pocketstudio.model.Channel()
         // Every track can go but the Batterie (docs/DECISIONS.md, 2026-11-04).
-        return SimpleTrack(key, ch, name, color, c.volume, c.mute, c.solo, pads, deletable = key != com.pocketstudio.model.SongPart.DRUMS)
+        return SimpleTrack(key, ch, name, color, c.volume, c.mute, c.solo, pads, deletable = key != com.pocketstudio.model.SongPart.DRUMS, volumeCurve = p.volumeFollowsACurve(ch))
     }
     val acidPlays = acidPlays(p)
     // The drums' own sounds (the pads with hits), each heard alone from the Batterie's line.

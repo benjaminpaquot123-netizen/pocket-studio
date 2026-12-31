@@ -553,6 +553,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Tour 6, seat B a (A6): the notice says the song goes past the project's end; « Allonger le morceau » offered with it. */
     // The notice it belongs to (fresh review): a notice put over it later carries no « Allonger ».
     internal val _noticeLengthen = MutableStateFlow<String?>(null)
+    /** « Mélodie écrite… » as said, and the track it is about ([dropMelodyNotice]). */
+    internal var melodySaid: Pair<String, Int>? = null
     val noticeLengthen: StateFlow<String?> = _noticeLengthen.asStateFlow()
 
     internal val givenPrefs get() = getApplication<Application>().getSharedPreferences("given_names", android.content.Context.MODE_PRIVATE)
@@ -631,7 +633,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // REV-L680: nor over a project that could be neither read nor moved aside.
         persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
     ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value) } }
-    val project: StateFlow<Project> = session.project
+    val project: StateFlow<Project> = session.project.also { com.pocketstudio.app.mixer.SongCurves.song = it }
 
     /**
      * The Guide (docs/PLAN-GUIDE.md): its analysis follows the project (debounced, off the main
@@ -758,7 +760,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun clearLive(pad: Int) { clearLiveBody(pad) }
 
-    fun importLive(pad: Int, uri: Uri) = importLiveBody(pad, uri)
+    fun importLive(pad: Int, uri: Uri) { val before = project.value.live.at(pad); importLiveBody(pad, uri); sayingOnLivePad(pad, before) }
 
     fun liveFromDrumPad(pad: Int, drumPad: Int) { liveFromDrumPadBody(pad, drumPad) }
 
@@ -983,7 +985,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun placeOnPad(pcm: Pcm, name: String, oneShot: Boolean = false): Boolean = placeOnPadBody(pcm, name, oneShot)
 
-    fun placeOnLive(pcm: Pcm, name: String) { placeOnLiveBody(pcm, name) }
+    fun placeOnLive(pcm: Pcm, name: String) = sayingFreeLivePad { placeOnLiveBody(pcm, name) }
 
     internal var liveStarterJob: kotlinx.coroutines.Job? = null
 
@@ -1946,7 +1948,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun playCut() { playCutBody() }
 
-    fun stemToLive(stem: Int, bars: Int) { stemToLiveBody(stem, bars) }
+    fun stemToLive(stem: Int, bars: Int) = sayingFreeLivePad { stemToLiveBody(stem, bars) }
 
     // --- Stem board (Remix « tableau des pistes », B3): where a stretch of a stem goes ------------
 
@@ -2869,6 +2871,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         followPadsWriting()
         // C18-live-06: the take undone, its « Morceau écrit » line goes with it.
         if (performanceDoneId.isNotEmpty() && before.liveTake == performanceDoneId && project.value.liveTake != performanceDoneId) dismissPerformance()
+        dropMelodyNotice()
         // Audit ultra round 3, zone 1, n° 4 (seat E d 22): « “Voix 2” remplace “Tom aigu”… » stayed on screen once undone.
         stemBoardMade?.dismissMessage()
         _remixCut.value = null
@@ -3154,6 +3157,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun cancelExport() { cancelExportBody() }
 
     override fun onCleared() {
+        if (com.pocketstudio.app.mixer.SongCurves.song === project) com.pocketstudio.app.mixer.SongCurves.song = null
         sharePrefs.unregisterOnSharedPreferenceChangeListener(sharedFormatListener)
         liveRemix.close()
         stemBoardMade?.stop()  // the stretch heard alone goes with the screen

@@ -5,6 +5,7 @@ import com.pocketstudio.model.Channel
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Mixer
+import com.pocketstudio.model.MySounds
 import com.pocketstudio.model.PadVoice
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
@@ -121,17 +122,21 @@ data class GuideTrack(val key: String, val role: String, val name: String, val c
     }
 }
 
+/** What a sound's name says when it is a drum ([MySounds.kindOfPad]). */
+private val DRUM_HITS = setOf("kick", "snare", "clap", "hat", "open_hat", "tom", "ride", "perc")
+
 /**
  * True when « Kick 2 »'s pad plays a bass (C18-rythme-376): the 808 voice, or a sound put on it that says
- * 808 or bass (a « bass drum » is a kick), or the one the assistant put there for a style whose bass is the 808.
+ * 808 or bass (a « bass drum » and a « Kick 808 » are kicks), or the one the assistant put there for a style whose bass is the 808.
  * Else it is a second kick.
  */
 private fun Project.secondKickIsBass(): Boolean {
     val sample = drums.lanes.getOrNull(GuideRoles.BASS_808_LANE)?.sample
         ?: return padVoices[GuideRoles.BASS_808_LANE]?.kind == PadVoice.BASS_808
     val name = sample.name.lowercase()
-    if ("808" in name) return true
-    return "kick" !in name && "drum" !in name && (TrackRoles.isBassName(name) || style in StudioDrums.BASS_808)
+    // S-60-3: a drum is never the bass, even when its name says 808 too (« Kick 808 »), and even in a style whose bass is the 808.
+    val drum = "kick" in name || "drum" in name || MySounds.kindOfPad(null, 0.0, name.replace("808", " ")) in DRUM_HITS
+    return !drum && (TrackRoles.isBassName(name) || style in StudioDrums.BASS_808)
 }
 
 /** Every track of [p] the Guide can talk about, in the pro order: the pads with hits, the drums, the 303 when it plays, the instruments, the audio tracks. */

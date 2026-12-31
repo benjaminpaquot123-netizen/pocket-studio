@@ -218,7 +218,7 @@ fun TrackBar(
                             ?: com.pocketstudio.model.DefaultNames.soundBeside(com.pocketstudio.model.DefaultNames.shown(t.name), trackSoundName(t))
                     },
                     color, selected,
-                    touch = Modifier.combinedClickable(onClick = { if (selected) menuFor = t else ui.select(t.id) }, onLongClick = { ui.select(t.id); menuFor = t }),
+                    touch = Modifier.combinedClickable(onClick = { if (selected) menuFor = t else ui.select(t.id) }, onLongClick = { menuFor = t }),
                     modifier = Modifier.testTag("track_${t.id}"),
                     subColor = if (t.id in ui.frozen) Neon.Cyan else Neon.TextSecondary,
                     subModifier = if (t.id in ui.frozen) Modifier.testTag("track_frozen_${t.id}") else Modifier,

@@ -317,7 +317,6 @@
   "une fois": "한 번",
   "verrouillé": "잠김",
   "vide": "비어 있음",
-  "À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.": "이 템포에서는 오디오 트랙이 64마디 뒤에 루프돼요. “%s”가 끝까지 재생되게 하려면 “곡 전체”를 고르세요.",
   "À la double croche": "16분음표마다",
   "À la fin :": "끝에서:",
   "Ça n'a pas marché : %s": "안 됐어요: %s",
@@ -398,6 +397,5 @@
   "Le micro ne répond pas : réessaie.": "마이크가 응답하지 않아요: 다시 해 보세요.",
   "Vider la case": "칸 비우기",
   "Annuler possible": "실행 취소 가능",
-  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "테이크가 쓴 곡과 “라이브 패드” 트랙이 지워져요.",
   "Touche ● pour enregistrer ta prise.": "●를 눌러 테이크를 녹음하세요."
 }

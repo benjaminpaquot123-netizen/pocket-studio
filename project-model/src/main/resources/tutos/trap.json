@@ -44,7 +44,7 @@
         {
           "id": "key",
           "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa ». La 808 joue ainsi sur Fa1, 44 Hz : assez grave pour trembler, assez haut pour que la saturation l'entende au téléphone. « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa ». La 808 joue ainsi sur Fa0, 44 Hz : assez grave pour trembler, assez haut pour que la saturation l'entende au téléphone. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -171,7 +171,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 3 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Basse (une piste « Basse 808 », écrite au piano roll). Mesure 1 : Fa1 sur les 3 kicks. Mesure 2 : la note du pas 27 dure jusque sous Fa2 (pas 31) : deux notes qui se chevauchent glissent, d'une octave vers le haut. « Copier » : les mesures 3 et 4 descendent sur Ré♭ (VI) et Mi♭ (VII), le glissé d'octave compris.",
+          "textPro": "À toi : crée la piste Basse (une piste « Basse 808 », écrite au piano roll). Mesure 1 : Fa0 sur les 3 kicks. Mesure 2 : la note du pas 27 dure jusque sous Fa1 (pas 31) : deux notes qui se chevauchent glissent, d'une octave vers le haut. « Copier » : les mesures 3 et 4 descendent sur Ré♭ (VI) et Mi♭ (VII), le glissé d'octave compris.",
           "why": "La 808 glisse quand une note dure jusqu'après le début de la suivante : peu de glissés, sinon on ne les remarque plus.",
           "check": "notes:bass",
           "length": 16,

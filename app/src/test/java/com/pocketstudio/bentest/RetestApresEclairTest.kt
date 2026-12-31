@@ -214,7 +214,7 @@ class RetestApresEclairTest {
     fun aStoppedStudioUnderTheBenchIsNotReadByTheRobot() {
         essaiEclair()
         val j = Journey(driver)
-        assertTrue("the bench is in front", j.exists("bentest_verdict"))
+        assertTrue("the bench is in front", j.exists("bentest_generer_rapport"))
         assertFalse("the stopped studio's top bar is not there: ${driver.ecran()}", j.exists("top_projects"))
         assertFalse(driver.ecran().toString(), driver.ecran().any { it == "space_bar" || it == "thumb_play" })
     }
@@ -285,33 +285,11 @@ class RetestApresEclairTest {
         assertEquals(Feu.VERT, candidats.single { it.id == "style_house" }.feu)
     }
 
-    /**
-     * No run saved at all: only the new tests are ticked; « Tout décocher » leaves nothing and the checklist says
-     * what to do; once « Retester » is touched it is gone.
-     */
+    /** No run saved at all: only the new tests are ticked. Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): the checklist's screen is gone, its sums stay. */
     @Test
-    fun theChecklistWithNothingTickedSaysToTickAndClosesBeforeTheRun() {
-        var etat by androidx.compose.runtime.mutableStateOf(Robot.Etat())
-        var started: Set<String>? = null
+    fun onlyTheNewTestsAreTickedWithoutARun() {
         val candidats = Robot.candidats(app)
         assertEquals(candidats.filter { it.id in Retest.NOUVEAUX }.map { it.id }, candidats.filter { it.coche }.map { it.id })
-        banc = Robolectric.buildActivity(ComponentActivity::class.java).setup().also { c ->
-            c.get().setContent {
-                PocketStudioTheme {
-                    BenTestScreen(etat, emptyList(), BenTestActions(startRetest = { ids -> started = ids; etat = Robot.Etat(running = true, passage = Robot.TOUT, step = "Style Techno") }), candidats)
-                }
-            }
-        }
-        val j = Journey(driver)
-        j.tap("bentest_autres")
-        j.tap("bentest_retest")
-        j.tap("bentest_retest_rien")
-        j.await("bentest_retest_aide")
-        j.tap("bentest_retest_style_house") // lot C2: style_techno passed v23
-        j.tap("bentest_retest_go")
-        assertEquals(setOf("style_house"), started)
-        j.await("bentest_step")
-        assertTrue("nothing of the checklist is left: ${driver.ecran()}", j.tagsMatching(Regex("bentest_retest.*")).isEmpty())
     }
 
     companion object {

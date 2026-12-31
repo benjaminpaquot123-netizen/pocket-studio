@@ -1,0 +1,3 @@
+parent: 181a130ff904ec216ab1ba6bfd6bb31d28b79af7
+test: T11AppTallPartKeepsButtonsTest#aTallPartRowLeavesTheNextButtonInPlace
+rejoué : 2026-12-31, worktree jetable détaché à 181a130ff904ec216ab1ba6bfd6bb31d28b79af7, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: « + partie » suivante passée de 158.0 à 261.0 px après l'ajout d'une partie haute » ; vert.xml : la même classe sur e08196a94b757327c7f046f71de8c503ae102f1b

@@ -11,7 +11,10 @@ import kotlinx.coroutines.flow.first
 internal fun RhythmViewModel.hitPadBody(lane: Int) {
     // Audit stage 3 (fuzzing): a pad out of range became the selected pad, and the next cell touched crashed.
     if (lane !in 0 until DrumPattern.PAD_COUNT) return
-    if (lane != _transport.value.selectedPad) closeSlicer()
+    if (lane != _transport.value.selectedPad) {
+        closeSlicer()
+        leavePadError()
+    }
     _transport.value = _transport.value.copy(selectedPad = lane)
     if (NativeEngine.isAvailable) NativeEngine.triggerPad(lane, 0.9f)
     playedPad(lane, 0.9f)
@@ -27,7 +30,10 @@ internal fun RhythmViewModel.padPanDoneBody() = padPanDoneOf(_transport.value.se
 /** Chooses pad [lane] without sounding it (its sheet opens on it, an appui long). */
 internal fun RhythmViewModel.selectPadBody(lane: Int) {
     if (lane !in 0 until DrumPattern.PAD_COUNT) return
-    if (lane != _transport.value.selectedPad) closeSlicer()
+    if (lane != _transport.value.selectedPad) {
+        closeSlicer()
+        leavePadError()
+    }
     _transport.value = _transport.value.copy(selectedPad = lane)
 }
 

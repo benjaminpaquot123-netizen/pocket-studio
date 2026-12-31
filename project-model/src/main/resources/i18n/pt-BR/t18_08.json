@@ -1,1 +1,17 @@
-{}
+{
+  "Tes changements valent pour un seul passage de %2$s.": "Suas mudanças valem para uma única passagem de %2$s.",
+  "Tes changements valent pour les %1$d passages de %2$s.": "Suas mudanças valem para as %1$d passagens de %2$s.",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "a energia 4 precisa de uma variação só dela, e as %d partes estão ocupadas. Esvazie uma para continuar.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "a energia 2 precisa de uma variação só dela, e as %d partes estão ocupadas. Esvazie uma para continuar.",
+  "l'énergie 3 demande une batterie, en plus de la 808 seule.": "a energia 3 precisa de uma bateria, além da 808 sozinha.",
+  "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "a energia 2 mantém o baixo, e esta parte não tem baixo.",
+  "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "a energia 2 silencia a bateria, e nada mais toca nesta parte.",
+  "l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.": "a energia 1 silencia a bateria e o baixo, e nada mais toca nesta parte.",
+  "1 bout n'a pas pu suivre : %2$s": "1 pedaço não conseguiu acompanhar: %2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s": "%1$d pedaços não conseguiram acompanhar: %2$s",
+  "Rien n'a changé : %s": "Nada mudou: %s",
+  "Il n'y a plus la place de copier ce bout : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "Não há mais lugar para copiar este pedaço: no máximo %2$d partes na música. Tire alguma para continuar.",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "Não há mais lugar para copiar estes %1$d pedaços: no máximo %2$d partes na música. Tire alguma para continuar.",
+  "Tu règles le bout %1$d sur %2$d : %3$s.": "Você está ajustando o pedaço %1$d de %2$d: %3$s.",
+  "« Monter », « Descendre » et « Dupliquer » prennent toute la partie.": "“Subir”, “Descer” e “Duplicar” levam a parte inteira."
+}

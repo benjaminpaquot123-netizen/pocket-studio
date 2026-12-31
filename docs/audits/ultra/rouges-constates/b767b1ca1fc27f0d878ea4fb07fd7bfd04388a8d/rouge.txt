@@ -1,0 +1,3 @@
+parent: 4e1926d9f0d0bb7488113edb5b46105df772d0ec
+test: RepRestesBLengthTest#theLengthIsSaidWithTheSameWordsInBothPlaces
+rejoué : 2026-12-30, atelier jetable détaché à 4e1926d9f, gradle-file.sh --rerun : « java.lang.AssertionError: (12, 4): the chosen length on the card expected:<[[3 mes.]]> but was:<[]> » ; vert.xml : le même test sur b767b1ca1

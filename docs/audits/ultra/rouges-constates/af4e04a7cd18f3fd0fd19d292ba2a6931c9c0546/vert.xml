@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.midi.P06MidiTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T20:24:28.741Z" hostname="vm" time="1.613">
+  <properties/>
+  <testcase name="withMidiTheCardStillSaysToPlugAKeyboard" classname="com.pocketstudio.app.midi.P06MidiTest" time="0.519"/>
+  <testcase name="withoutMidiNothingAsksToPlugAKeyboard" classname="com.pocketstudio.app.midi.P06MidiTest" time="0.142"/>
+  <testcase name="theGreyButtonSaysWhyAndTheLitOneDoesNot" classname="com.pocketstudio.app.midi.P06MidiTest" time="0.946"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P06MidiTest.withMidiTheCardStillSaysToPlugAKeyboard
+BenchPristine: Compose's state pump revived before P06MidiTest.withoutMidiNothingAsksToPlugAKeyboard
+BenchPristine: Compose's state pump revived before P06MidiTest.theGreyButtonSaysWhyAndTheLitOneDoesNot
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

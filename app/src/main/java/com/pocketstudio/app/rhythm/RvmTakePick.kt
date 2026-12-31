@@ -39,11 +39,13 @@ internal fun RhythmViewModel.listenToTakesAloneBody(id: Int) =
 internal fun RhythmViewModel.chooseTakeBody(id: Int, index: Int) {
     val t = project.value.audioTracks.firstOrNull { it.id == id } ?: return
     if (index !in t.otherTakes.indices || _audioRecording.value != null || _takeSaving.value) return
+    val place = alonePlaceInSong()
     session.edit { it.chooseTake(id, index) }
     // Its sound is on disk only: read again, then sent to the engine; the other one leaves memory.
     reloadMissingSamples()
     pushAudio()
     pruneSounds()
+    aloneFollowsTake(id, place)
 }
 
 /** « Prises »: take [index] of track [id]'s other takes left out (Annuler brings it back). */

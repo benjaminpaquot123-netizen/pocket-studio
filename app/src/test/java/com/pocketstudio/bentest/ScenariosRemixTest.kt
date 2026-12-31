@@ -2,9 +2,6 @@ package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -42,14 +39,11 @@ class ScenariosRemixTest {
         }.filterNot { it.startsWith("texte:") }
     }
 
-    /** REMIX-PRET: the run starts once both songs are prepared (without them: PreparerChansonsTest.theRemixRunWaitsForTheSongs). */
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): the Remix has no button of its own any more, every scenario of it is in a pack, once. */
     @Test
-    fun theHomeHasOneRemixButton() {
-        var started = 0
-        val deux = listOf("remix-exemple-1", "remix-exemple-2")
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRemix = { started++ }), chansonsRemix = deux) }
-        compose.onNodeWithTag("bentest_remix").performScrollTo().performClick()
-        assertEquals(1, started)
+    fun theRemixScenariosAreInThePacks() {
+        val offerts = PaquetsListe.TOUS.flatMap { it.ids }
+        ScenariosRemix.LISTE.forEach { s -> assertEquals(s.id, 1, offerts.count { it == s.id }) }
     }
 
     @Test

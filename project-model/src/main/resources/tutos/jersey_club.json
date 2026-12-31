@@ -40,7 +40,7 @@
         {
           "id": "key",
           "text": "À toi : « Y aller » ouvre la fiche Tonalité : touche les deux boutons entourés.",
-          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa » : la 808 tombe sur Fa1, sous le kick. « Y aller » ouvre la fiche Tonalité.",
+          "textPro": "À toi : règle la tonalité sur Fa mineur, gamme « Mineure », tonique « Fa » : la 808 tombe sur Fa0, sous le kick. « Y aller » ouvre la fiche Tonalité.",
           "why": "Toutes les notes que tu poseras ensuite suivront cette gamme : rien ne sonnera faux.",
           "check": "key",
           "spot": "tuto.key",
@@ -144,7 +144,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 5 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Basse (« 808 ») : Fa1 sous les 4 premiers kicks, Fa2 sous le 5e, notes courtes. « Copier » : Fa, Fa, puis Mi♭ et Ré♭ (VII et VI), le long de la gamme.",
+          "textPro": "À toi : crée la piste Basse (« 808 ») : Fa0 sous les 4 premiers kicks, Fa1 sous le 5e, notes courtes. « Copier » : Fa, Fa, puis Mi♭ et Ré♭ (VII et VI), le long de la gamme.",
           "check": "notes:bass",
           "length": 16,
           "spot": "notes.track",

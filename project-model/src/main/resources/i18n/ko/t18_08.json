@@ -1,1 +1,17 @@
-{}
+{
+  "Tes changements valent pour un seul passage de %2$s.": "바꾼 내용은 %2$s 한 번에만 적용돼요.",
+  "Tes changements valent pour les %1$d passages de %2$s.": "바꾼 내용은 %2$s %1$d번 모두에 적용돼요.",
+  "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "에너지 4에는 전용 변형이 필요한데 파트 %d개가 모두 차 있어요. 계속하려면 하나를 비우세요.",
+  "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.": "에너지 2에는 전용 변형이 필요한데 파트 %d개가 모두 차 있어요. 계속하려면 하나를 비우세요.",
+  "l'énergie 3 demande une batterie, en plus de la 808 seule.": "에너지 3에는 808만이 아니라 드럼이 필요해요.",
+  "l'énergie 2 garde la basse, et cette partie n'a pas de basse.": "에너지 2는 베이스를 남기는데 이 파트에는 베이스가 없어요.",
+  "l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.": "에너지 2는 드럼을 끄는데 이 파트에는 다른 소리가 없어요.",
+  "l'énergie 1 coupe la batterie et la basse, et rien d'autre ne joue dans cette partie.": "에너지 1은 드럼과 베이스를 끄는데 이 파트에는 다른 소리가 없어요.",
+  "1 bout n'a pas pu suivre : %2$s": "조각 1개는 따라오지 못했어요: %2$s",
+  "%1$d bouts n'ont pas pu suivre : %2$s": "조각 %1$d개는 따라오지 못했어요: %2$s",
+  "Rien n'a changé : %s": "바뀐 게 없어요: %s",
+  "Il n'y a plus la place de copier ce bout : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "이 조각을 복제할 자리가 없어요. 곡에는 파트가 최대 %2$d개예요. 계속하려면 몇 개를 빼세요.",
+  "Il n'y a plus la place de copier ces %1$d bouts : %2$d parties au plus dans le morceau. Retires-en pour continuer.": "이 조각 %1$d개를 복제할 자리가 없어요. 곡에는 파트가 최대 %2$d개예요. 계속하려면 몇 개를 빼세요.",
+  "Tu règles le bout %1$d sur %2$d : %3$s.": "조절 중인 조각: %1$d / %2$d, %3$s.",
+  "« Monter », « Descendre » et « Dupliquer » prennent toute la partie.": "“위로”, “아래로”, “복제”는 파트 전체를 옮겨요."
+}

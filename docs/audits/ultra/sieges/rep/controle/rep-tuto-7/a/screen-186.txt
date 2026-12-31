@@ -1,0 +1,23 @@
+Écran 186 (1200x540)
+— au-dessus : dialogue —
+image (rond coché) @ 491,48
+texte « Bravo, c'est réussi ! » @ 620,48
+— dessous —
+texte « Effets · pad 5 (Clap) » @ 341,60
+curseur [coupé, état « Neutre », à 50 %, poignée @ 278,142] @ 278,142
+texte « Couleur » @ 278,192
+texte « Neutre » @ 278,217
+curseur [coupé, état « 0 », à 0 %, poignée @ 474,142] @ 492,142
+texte « Saleté » @ 492,192
+texte « 0 » @ 492,217
+curseur [coupé, état « 0 », à 0 %, poignée @ 689,142] @ 707,142
+texte « Mouvement » @ 706,192
+texte « 0 » @ 707,217
+curseur [coupé, état « 0 », à 0 %, poignée @ 904,142] @ 922,142
+texte « Espace » @ 922,192
+texte « 0 » @ 922,217
+texte « Réverbe et écho communs » @ 307,258
+texte « Envoi réverbe » @ 572,312
+texte « 26 % » @ 992,312
+curseur [état « 26 % », à 25 %, poignée @ 403,363] @ 600,363
+texte « Fermer » @ 974,468

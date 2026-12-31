@@ -317,7 +317,6 @@
   "une fois": "一次",
   "verrouillé": "已锁定",
   "vide": "空",
-  "À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.": "在这个速度下，音频轨 64 小节后会循环：选择“整首歌”让“%s”完整播放。",
   "À la double croche": "按十六分音符",
   "À la fin :": "在结尾：",
   "Ça n'a pas marché : %s": "没有成功：%s",
@@ -398,6 +397,5 @@
   "Le micro ne répond pas : réessaie.": "麦克风没有响应:再试一次。",
   "Vider la case": "清空格子",
   "Annuler possible": "可撤销",
-  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "这次录制写入的歌曲及其“Live 打击垫”音轨将被删除。",
   "Touche ● pour enregistrer ta prise.": "点按 ● 录制你的演奏。"
 }

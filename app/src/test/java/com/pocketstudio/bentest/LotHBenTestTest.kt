@@ -1,10 +1,6 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.layout.Column
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -54,29 +50,33 @@ class LotHBenTestTest {
         assertEquals("1 réussie, 1 ratée, 0 plantage", Rapport.bilan(lines, steps).verdict())
     }
 
-    /** H1: after a run (verdict shown), « Retour au menu » brings the home back in one touch, nothing erased. */
+    /** H1, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): from a pack begun, « Retour aux paquets » brings the home back in one touch, nothing erased. */
     @Test
     fun theMenuIsOneTouchAwayAfterARun() {
-        var menu = 0
-        var reset = 0
-        val actions = BenTestActions(menu = { menu++ }, reset = { reset++ })
-        compose.setContent { BenTestScreen(Robot.Etat(verdict = "1 réussie, 0 ratée, 0 plantage", joues = 3), emptyList(), actions) }
-        compose.onNodeWithTag("bentest_retour_menu").performScrollTo().performClick()
-        assertEquals(1, menu)
-        assertEquals(0, reset)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, EssaiPaquets.ROBOT.take(3))), EssaiPaquets.tout(EssaiPaquets.ROBOT.take(1)))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        compose.onNodeWithTag("bentest_retour").performScrollTo().performClick()
+        compose.seulementLesPaquets(e.paquets)
+        assertEquals(1, e.reponses.notes.size)
+        assertTrue(e.refaits.isEmpty())
     }
 
-    /** H1: the same in a part over and in a run stopped in a test. */
+    /** H1, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): a pack stopped by its robot keeps a way back too, and « Continuer ». */
     @Test
     fun theMenuIsThereOnAPartOverAndAStoppedRun() {
-        var e by mutableStateOf(Robot.Etat(partieFinie = "Partie 1", joues = 50))
-        var menu = 0
-        compose.setContent { BenTestScreen(e, emptyList(), BenTestActions(menu = { menu++ })) }
-        compose.onNodeWithTag("bentest_retour_menu").performScrollTo().performClick()
-        e = Robot.Etat(interrompu = "Étape B", joues = 2)
+        val ids = EssaiPaquets.ROBOT.take(3)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids)))
+        e.etat = Robot.Etat(running = true, paquet = 1, step = "Étape B", numero = 2, total = 3)
+        compose.setContent { e.Ecran() }
         compose.waitForIdle()
-        compose.onNodeWithTag("bentest_retour_menu").performScrollTo().performClick()
-        assertEquals(2, menu)
+        e.reponses = Robot.Reponses(mapOf(ids[0] to Recette.Note(Recette.Reponse.OUI)))
+        e.etat = Robot.Etat()
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_lancer").performScrollTo().performClick()
+        assertEquals(listOf(1 to ids.drop(1)), e.joues)
+        compose.onNodeWithTag("bentest_retour").performScrollTo().performClick()
+        compose.seulementLesPaquets(e.paquets)
     }
 
     /** H1: the robot's home after « Retour au menu »: no verdict, no part over, nothing stopped; what was played stays. */
@@ -189,45 +189,44 @@ class LotHBenTestTest {
         assertTrue("RecetteRobot.reporter(c.lines().drop(debut)" in robot)
     }
 
-    /** H2 on the menu: the recette card says how many the robot plays and starts it in one touch. */
+    /** H2, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): a touch on a pack starts all the robot can play in it, without another menu. */
     @Test
     fun theMenuSaysHowManyAreAutomaticAndStartsThem() {
-        var started = 0
-        compose.setContent { RecetteCarte(Recette.parties(), emptyMap(), ouvrir = {}, robot = { started++ }) }
-        compose.onNodeWithTag("bentest_recette_auto").assertTextContains("${RecetteRobot.combien()} contrôles sur", substring = true)
-        compose.onNodeWithTag("bentest_recette_robot").performClick()
-        assertEquals(1, started)
+        val robot = EssaiPaquets.ROBOT.filter { it.startsWith(RecetteRobot.PREFIXE_ID) }.take(4)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, robot + EssaiPaquets.MAIN.take(2))))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        assertEquals(listOf(1 to robot), e.joues)
     }
 
-    /** H2 in a part: the robot's controls are skipped, a manual one says why the robot can't, the end says what's left to it. */
+    /** H2, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): only what the robot cannot judge is asked, and the question says why. */
     @Test
     fun aPartSkipsTheRobotsControlsAndSaysWhy() {
-        val parties = Recette.parties()
-        // H2: most controls are the robot's now; a part with two of Benjamin's and a robot's one between them.
-        val k = parties.indexOfFirst { p ->
-            val main = p.filterNot { RecetteRobot.automatique(it) }
-            main.size >= 2 && p.subList(p.indexOf(main[0]), p.indexOf(main[1])).any { RecetteRobot.automatique(it) }
-        }
-        assertTrue(k >= 0)
-        val main = parties[k].filterNot { RecetteRobot.automatique(it) }
-        val notes = mapOf(main[0].id to Recette.Note(Recette.Reponse.OUI))
-        compose.setContent { RecetteEcran(k, parties, notes, noter = { _, _ -> }, ouvrir = {}, retour = {}) }
-        compose.onNodeWithTag("bentest_recette_geste").assertTextContains(main[1].geste, substring = true)
-        compose.onNodeWithTag("bentest_recette_raison").assertTextContains("le robot ne peut pas juger", substring = true)
+        val robot = EssaiPaquets.ROBOT.take(1)
+        val main = EssaiPaquets.MAIN.take(2)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, listOf(main[0]) + robot + main[1])), EssaiPaquets.tout(robot + main[0]))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(main[1])!!.geste, substring = true)
+        compose.onNodeWithTag("bentest_question_compteur").assertTextContains("Question 2 sur 2", substring = true)
+        compose.onNodeWithTag("bentest_raison").assertTextContains("robot ne peut pas juger", substring = true)
     }
 
+    /** H2, Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): Benjamin's answers all given, the pack is not green while the robot has some left; what it could not judge is asked by hand. */
     @Test
     fun aPartDoneByHandWaitsForTheRobot() {
-        val parties = Recette.parties()
-        val p1 = parties[0]
-        val notes = p1.filterNot { RecetteRobot.automatique(it) }.associate { it.id to Recette.Note(Recette.Reponse.OUI) }
-        // In a column as on the menu: bare, the buttons would lie on each other and the touch land on the top one.
-        compose.setContent { Column { RecetteEcran(0, parties, notes, noter = { _, _ -> }, ouvrir = {}, retour = {}) } }
-        compose.onNodeWithTag("bentest_recette_attend_robot").assertTextContains("Le robot doit encore jouer", substring = true)
-        compose.onNodeWithTag("bentest_recette_partie_finie").assertDoesNotExist()
-        // Review fix: a control the robot could not judge can be answered by hand.
-        compose.onNodeWithTag("bentest_recette_a_la_main").performClick()
-        val premier = p1.first { RecetteRobot.automatique(it) }
-        compose.onNodeWithTag("bentest_recette_geste").assertTextContains(premier.geste, substring = true)
+        val robot = EssaiPaquets.ROBOT.first { Paquets.controle(it) != null }
+        val main = EssaiPaquets.MAIN.take(2)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, main + robot)), EssaiPaquets.tout(main))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1_fait").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        compose.onNodeWithTag("bentest_geste").assertDoesNotExist()
+        e.reponses = e.reponses.copy(aLaMain = mapOf(robot to "pas le bon écran"))
+        compose.waitForIdle()
+        compose.onNodeWithTag("bentest_geste").assertTextContains(Paquets.controle(robot)!!.geste, substring = true)
+        compose.onNodeWithTag("bentest_raison").assertTextContains("pas le bon écran", substring = true)
+        compose.onNodeWithTag("bentest_oui").performScrollTo().performClick()
+        compose.onNodeWithTag("bentest_paquet_1_fait").assertExists()
     }
 }

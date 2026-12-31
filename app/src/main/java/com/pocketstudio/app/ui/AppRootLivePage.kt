@@ -43,7 +43,7 @@ internal fun LivePage(shell: Shell) {
             // Lot 2: the « ? » on the Live page too (its bar replaces the one that carries it elsewhere).
             PositionStrip(
                 // Lot 4d: the tempo is in the Live page's own bar (« − 113 + »), not here twice.
-                rhythmVm, tempoOpen = tempoSheetOpen, setTempoOpen = { tempoSheetOpen = it }, showTempo = false,
+                rhythmVm, tempoOpen = tempoSheetOpen, setTempoOpen = { tempoSheetOpen = it }, showTempo = false, playsScene = true,
                 helpOn = helpLabels, toggleHelp = { helpLabels = !helpLabels }, reportBug = { reportBug("appui long sur « ? »") },
             )
         },

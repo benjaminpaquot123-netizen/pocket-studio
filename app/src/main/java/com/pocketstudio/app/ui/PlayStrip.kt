@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.requiredHeightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.widthIn
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Repeat
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -145,7 +147,7 @@ class PlayStripUi(
     val position: () -> PlayPosition?,
     /** The song's parts, named as « Jouer depuis… » lists them. */
     val parts: List<String> = emptyList(),
-    /** The tracks soloed, when the strip says it itself (landscape: no room for [SoloBanner] under it). */
+    /** The tracks soloed: the strip says it itself (V2-009: [SoloBanner] under it pushed the page down). */
     val soloed: List<String> = emptyList(),
     /** Phase 36: the « ? » that labels the screen, lit while the labels show (null: no « ? » here). */
     val helpOn: Boolean? = null,
@@ -153,6 +155,8 @@ class PlayStripUi(
     val loopChip: Boolean = true,
     /** Lot 4d: false where the page shows the tempo itself (the Live page's bar). */
     val showTempo: Boolean = true,
+    /** V2-111: the names of the pads' loops sounding: said with a ■ that stops them (empty: nothing). */
+    val padLoops: List<String> = emptyList(),
 )
 
 class PlayStripActions(
@@ -171,6 +175,8 @@ class PlayStripActions(
     val toggleHelp: () -> Unit = {},
     /** A long press on « ? »: « Signaler un bug » (null: none). */
     val reportBug: (() -> Unit)? = null,
+    /** V2-111: the ■ beside the pads' loops: every pad stops. */
+    val stopPads: () -> Unit = {},
 )
 
 /**
@@ -196,11 +202,14 @@ fun PlayStrip(ui: PlayStripUi, actions: PlayStripActions) = BoxWithConstraints(
     // A narrow strip (a small phone, a big text size): the chips keep their icon alone, so the
     // position keeps its words (never « … / me »). The Solo chip gives way first.
     // The « ? » (phase 36) takes a chip's room too.
-    val loop = ui.hasSong && ui.loopChip
+    val roomForWords = maxWidth / maxOf(1f, LocalDensity.current.fontScale)
+    // V2-111: a solo and the pads' loops at once on a phone: « ⟳ » off gives its place to the names until one of them stops.
+    val crowded = ui.padLoops.isNotEmpty() && ui.soloed.isNotEmpty() && roomForWords < CROWDED_BELOW
+    val loop = ui.hasSong && ui.loopChip && (ui.loopPart || !crowded)
     val chips = (if (ui.soloed.isNotEmpty()) 1 else 0) + (if (loop) 1 else 0) + (if (ui.helpOn != null) 1 else 0)
     // Tour 10, F105-reste: the room as the words see it (a big text size makes it narrower: « Boucler » at 200 % left the
     // part's name « Re… » on a 360 dp phone).
-    val room = maxWidth / maxOf(1f, LocalDensity.current.fontScale)
+    val room = roomForWords
     val soloIconOnly = ui.soloed.isNotEmpty() && room < COMPACT_BELOW
     // On, « ⟳ Boucler » keeps its word where it fits beside the « ? » (remix lot 1: an orange ⟳ alone did
     // not say that ▶ loops one part instead of playing the song); off, its icon is enough.
@@ -211,7 +220,7 @@ fun PlayStrip(ui: PlayStripUi, actions: PlayStripActions) = BoxWithConstraints(
     // Tour 9, F105: a narrow strip with a big text size puts « BPM » under the tempo's figure, so the position keeps the
     // room for its bars whole (« 1/84 » was cut at 200 % on a 360 dp phone).
     // Tour 10, F105-reste: a phone under 300 dp of room (360 dp at 130 %) too, so the part's name reads whole (« Par… »).
-    val tempoStacked = maxWidth < COMPACT_BELOW && (LocalDensity.current.fontScale > 1.25f || room < NARROW_BELOW)
+    val tempoStacked = crowded || maxWidth < COMPACT_BELOW && (LocalDensity.current.fontScale > 1.25f || room < NARROW_BELOW)
     Row(
         Modifier.fillMaxWidth().height(height).padding(horizontal = 6.dp).testTag("play_strip"),
         verticalAlignment = Alignment.CenterVertically,
@@ -230,7 +239,12 @@ fun PlayStrip(ui: PlayStripUi, actions: PlayStripActions) = BoxWithConstraints(
         } else if (ui.showTempo) {
             TempoButton(ui.tempoBpm, actions.openTempo, tempoStacked)
         }
-        PositionLabel(ui, actions, Modifier.weight(1f), arrow = room >= NARROW_BELOW)
+        // V2-111: the pads' loops are named over where the song is, their ■ beside: one place for both, whatever the width.
+        if (ui.padLoops.isEmpty()) PositionLabel(ui, actions, Modifier.weight(1f), arrow = room >= NARROW_BELOW)
+        else Row(Modifier.weight(1f).testTag("top_pads"), verticalAlignment = Alignment.CenterVertically) {
+            PositionLabel(ui, actions, Modifier.weight(1f, fill = false), arrow = room >= COMPACT_BELOW, loops = shortList(ui.padLoops))
+            StopPadLoops(ui.padLoops, actions.stopPads)
+        }
         if (ui.soloed.isNotEmpty()) SoloChip(ui.soloed, actions.clearSolos, iconOnly = soloIconOnly)
         if (loop) LoopPartChip(ui.loopPart, actions.setLoopPart, iconOnly = loopIconOnly)
         ui.helpOn?.let { on -> HelpLabelsButton(on, actions.toggleHelp, actions.reportBug) }
@@ -246,6 +260,9 @@ val STRIP_HEIGHT = 40.dp
 
 /** The least touch target of each control of the strip. */
 val TOUCH_HEIGHT = 48.dp
+
+/** Under this width, a solo and the pads' loops together leave no place for « ⟳ » off. */
+private val CROWDED_BELOW = 480.dp
 
 /** Under this width, the strip's chips show their icon alone. */
 private val COMPACT_BELOW = 400.dp
@@ -356,25 +373,62 @@ private fun barWords(kind: Int, bar: Int, bars: Int): String = when (kind) {
     else -> "$bar/$bars"
 }
 
+/**
+ * T18-11, V2-137: the word under the name (« en boucle », « départ »). No line height of its own: a fixed one stays as tall
+ * while the letters get smaller, so in Arabic at 200 % the auto size went down to a dot of 1 sp to make it fit.
+ */
+@Composable
+private fun underNameStyle() = MaterialTheme.typography.labelSmall.copy(lineHeight = androidx.compose.ui.unit.TextUnit.Unspecified)
+
 /** How many times the bar's words were measured (lot L17, FIX-TE2: a bar change must not measure them again). */
 @androidx.annotation.VisibleForTesting internal var barsMeasured = 0
 
 /** The least size of the bar's words when a tall script leaves them little height (lot FIX-TE). */
 private const val BAR_LEAST_SP = 7
 
+/**
+ * V2-111: « Kick, Nappe » over the part playing and its bar; the song stopped, over « en boucle ». A touch still lists the
+ * parts to play from. [loopIcon] false: the lit « ⟳ » chip beside says it already.
+ */
+@Composable
+private fun LoopsOverPosition(loops: String, pos: PlayPosition?, playing: Boolean, loopIcon: Boolean) = Column {
+    Text(
+        loops, style = MaterialTheme.typography.labelLarge.copy(lineHeight = 16.sp), fontWeight = FontWeight.Bold, color = Neon.Acid,
+        maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+        autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelLarge.fontSize),
+        modifier = Modifier.testTag("top_pads_names"),
+    )
+    if (!playing || pos == null) Text(
+        tr("en boucle"), style = underNameStyle(), color = Neon.Acid, maxLines = 1, softWrap = false,
+        autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
+    ) else if (pos.next != null) Text(
+        tr("%s : ensuite", pos.next), style = MaterialTheme.typography.labelMedium.copy(lineHeight = 16.sp), color = Neon.Amber,
+        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("top_position_next"),
+    ) else Row(verticalAlignment = Alignment.CenterVertically) {
+        val color = if (pos.loop) Neon.Cyan else Neon.TextSecondary
+        if (pos.loop && loopIcon) Icon(Icons.Filled.Repeat, contentDescription = tr("en boucle"), tint = color, modifier = Modifier.padding(end = 3.dp).size(12.dp))
+        Text(
+            pos.name, style = underNameStyle(), color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+            autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
+            modifier = Modifier.weight(1f, fill = false).padding(end = 4.dp),
+        )
+        Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color) }
+    }
+}
+
 /** "Refrain · mes. 17/60" (green while it plays); with a song, a touch lists its parts to play from. */
 @Composable
-private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: Modifier, arrow: Boolean = true) {
+private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: Modifier, arrow: Boolean = true, loops: String? = null) {
     var open by remember { mutableStateOf(false) }
     // Read here only: the bars move this text, not the strip.
     val pos = ui.position()
     val pickable = ui.hasSong && ui.parts.isNotEmpty()
     Box(modifier) {
-        if (pos != null) {
+        if (pos != null || loops != null) {
             // Green while it plays (DESIGN.md: green is « ça joue », as ▶ is), the accent while a part loops.
             val color = when {
                 ui.playing -> Neon.Acid
-                pos.loop -> Neon.Cyan
+                pos?.loop == true -> Neon.Cyan
                 else -> Neon.TextSecondary
             }
             // The part's name over the bar: both stay readable on a narrow phone or a big text size.
@@ -388,7 +442,8 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                     .testTag("top_position"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.weight(1f, fill = false)) {
+                if (loops != null) Box(Modifier.weight(1f, fill = false)) { LoopsOverPosition(loops, pos, ui.playing, loopIcon = !ui.loopPart) }
+                else if (pos != null) Column(Modifier.weight(1f, fill = false)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (pos.loop) {
                             Icon(
@@ -413,7 +468,9 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                         // C12 (tour 13, compo simple, screen 109): ▶ « cette partie » looped with only a small icon to say it.
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                tr("en boucle"), style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1, softWrap = false,
+                                tr("en boucle"), style = underNameStyle(), color = color, maxLines = 1, softWrap = false,
+                                // T18-11: under a tall script's name at 200 % ~31 dp are left: the word gets smaller before it is cut.
+                                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
                                 modifier = Modifier.padding(end = 4.dp).testTag("top_position_loop_word"),
                             )
                             Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color) }
@@ -423,7 +480,7 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                         // both stay whole at a big text size.
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                tr("départ"), style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1, softWrap = false,
+                                tr("départ"), style = underNameStyle(), color = color, maxLines = 1, softWrap = false,
                                 autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
                                 modifier = Modifier.weight(1f, fill = false).padding(end = 4.dp).testTag("top_position_start_word"),
                             )
@@ -459,6 +516,22 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                     modifier = Modifier.testTag("play_from_$i"),
                 )
             }
+        }
+    }
+}
+
+/** V2-111: one touch stops the pads' loops still sounding after the Live page is left. */
+@Composable
+private fun StopPadLoops(names: List<String>, stop: () -> Unit) {
+    val said = tr("Arrêter « %s »", names.joinToString(", "))
+    Box(
+        Modifier.requiredSize(TOUCH_HEIGHT).clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.Button, onClickLabel = said, onClick = stop)
+            .semantics { contentDescription = said }.testTag("top_pads_stop"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(CHIP_HEIGHT).clip(RoundedCornerShape(10.dp)).background(Neon.Acid), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.Stop, contentDescription = null, tint = Neon.OnAccent, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -499,7 +572,7 @@ private fun LoopPartChip(on: Boolean, set: (Boolean) -> Unit, iconOnly: Boolean 
 }
 
 /**
- * « Solo » in amber, in the strip, where the solo banner has no room (landscape): a touch hears
+ * « Solo » in amber, in the strip on every tab while a track is soloed: a touch hears
  * every track again. Says which tracks, for a screen reader.
  */
 @Composable
@@ -542,8 +615,8 @@ private fun shortList(names: List<String>): String =
     if (names.size <= 2) names.joinToString(", ") else names.take(2).joinToString(", ") + " +${names.size - 2}"
 
 /**
- * « Solo actif sur Batterie : tout désactiver », under the top bar on every tab while a track is
- * soloed (the others are silent, the export too): one touch anywhere on it hears every track again.
+ * « Solo actif sur Batterie : tout désactiver », a band of its own. T18-11, V2-009: the app no longer shows it
+ * (it pushed the tracks down); the strip's « Solo » chip ([SoloChip]) says it everywhere. Only tests still draw it.
  */
 @Composable
 fun SoloBanner(soloed: List<String>, clearAll: () -> Unit) {

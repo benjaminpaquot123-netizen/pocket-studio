@@ -98,7 +98,8 @@ internal fun LivePadSoundPick(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(padSoundTitle(now == null), style = MaterialTheme.typography.titleMedium)
-                        Text(com.pocketstudio.app.padlive.libraryTarget(pad), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                        // V2-070: where the sound will go, as in the library.
+                        com.pocketstudio.ui.WholeWordsText(tr("Pour %s", com.pocketstudio.app.padlive.libraryTarget(pad)), style = MaterialTheme.typography.titleMedium, color = Neon.Cyan, modifier = Modifier.testTag("padlive_pick_target"))
                     }
                     TextButton(onClick = close, modifier = Modifier.testTag("padlive_pick_close")) { Text(tr("Fermer")) }
                 }
@@ -124,6 +125,12 @@ internal fun LivePadSoundPick(
                         pieces = pieces,
                         // Every family is listed: each sound wears its own, as in the library.
                         kindOf = { o -> com.pocketstudio.app.library.soundKind(o.ref, mySounds) },
+                        // V1-104: as in the library, back shows the folders again before it closes.
+                        backToFolders = true,
+                        // V2-142: the favourites this family cannot show are told.
+                        favoritesElsewhere = remember(shelves, mySounds, favorites, packsUi.installed) {
+                            com.pocketstudio.app.library.favoriteFamiliesElsewhere(kind, mySounds, favorites, packsUi.installed, shelves)
+                        },
                     ),
                     com.pocketstudio.app.library.ShelfBrowserActions(
                         preview = { libraryVm.preview(it.ref) },

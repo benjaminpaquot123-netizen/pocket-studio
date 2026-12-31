@@ -1,0 +1,39 @@
+Écran 132 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » [sélectionné] @ 60,240
+onglet (curseurs) « Mix » @ 60,300
+onglet « Live » (neuf points) [coupé] @ 60,345
+onglet « Batterie 16 pads » @ 199,183
+onglet « Voix Micro » @ 330,183
+onglet « Remix Séparer » @ 460,183
+bouton « Basse Plaits » @ 588,183
+bouton « Accords Pluck » @ 716,183
+bouton « Mélodie Lead filtré » ⋮ @ 881,183
+icône ♪ « Son » @ 1033,183
+bouton « Effets » [coupé] @ 1128,183
+icône → @ 1182,183
+bouton « Grosse caisse Kick analogique » ◎ [coupé] @ 277,222
+bouton « Caisse claire Caisse claire analogique » ◎ [coupé] @ 532,228
+bouton « Charley Charley analogique » ◎ [coupé] @ 787,228
+dessin @ 660,270
+texte « Résonance » @ 646,270
+texte « 82 » @ 1141,270
+curseur [état « 82 », à 82 %, poignée @ 977,321] @ 660,321
+icône (coupe) « Bravo, chapitre fini ! » @ 446,432
+icône « Chapitre suivant » → @ 989,432
+icône ⌃ @ 1143,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

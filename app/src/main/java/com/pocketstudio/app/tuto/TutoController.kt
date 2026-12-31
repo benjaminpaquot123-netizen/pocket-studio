@@ -956,7 +956,10 @@ class TutoController(
         // The track it made is shown below: the next look does not show it again (tour 9, F043).
         tracksSeen = rolesOf(p)
         // Testers (lot « tuto 4 »): « Créer la partie » six times and nothing seen changing: what it made, in words.
-        if (need is TutoNeed.Part && p !== before) _ui.value = _ui.value?.copy(made = partMade(before, p, need.label, step))
+        if (need is TutoNeed.Part && p !== before) partMade(before, p, need.label, step).let { said ->
+            // REP-TUTO-7: a report, said after the instruction: folded, it hid what to do until « Lire ».
+            _ui.value = _ui.value?.copy(made = said, reported = said)
+        }
         // Fresh review of « fable-repar » (M2): « Poser ce qui manque » says what it laid too, by name.
         else if (need is TutoNeed.Course && p !== before) _ui.value = laid(before, p).let { said -> _ui.value?.copy(made = said, reported = said) }
         // L29, SONS-78: in a 303 style, the « Basse » track made sits next to « Acid 303 »; which bass the steps mean, in words.

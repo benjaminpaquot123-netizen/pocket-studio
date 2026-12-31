@@ -105,7 +105,9 @@ class SimuConsignesTest {
         return dit { it == mot }.ifEmpty { dit { it.startsWith(mot) } }.ifEmpty { dit { mot in it } }
     }
 
-    private fun touche(mot: String) {
+    /** [exact]: the button that says just that: the tuto's folded line quotes « Automatiser un réglage » and is touched too. */
+    private fun touche(mot: String, exact: Boolean = false) {
+        fun boutons(mot: String) = this.boutons(mot).filter { n -> !exact || mots(n).any { propre(it) == mot } }
         val fin = System.currentTimeMillis() + 2_500
         while (boutons(mot).isEmpty() && System.currentTimeMillis() < fin) { Thread.sleep(50); poser() }
         var glisses = 0
@@ -421,7 +423,7 @@ class SimuConsignesTest {
         if (boutons("Y aller").isEmpty()) touche("Déplier")
         println("SIMU D CMA-47 $nom consigne du tuto : ${lu().filter { "Drop" in it || "mesure" in it }}")
         touche("Y aller")
-        for (mot in reglages) touche(mot)
+        for (mot in reglages) touche(mot, exact = mot == "Automatiser un réglage")
         glisser(); glisser()
         photo("d-CMA-47-$nom-graphe")
         println("SIMU D CMA-47 $nom, ce qui situe le Drop près du graphe : ${lu().filter { "Drop" in it || "mes." in it }}")
@@ -577,7 +579,7 @@ class SimuConsignesTest {
         if (boutons("Y aller").isEmpty()) touche("Déplier")
         assertTrue("l'étape nomme le Drop ; vu : ${lu()}", lu().any { "Coupure" in it && "Drop" in it })
         touche("Y aller")
-        for (mot in reglages) touche(mot)
+        for (mot in reglages) touche(mot, exact = mot == "Automatiser un réglage")
         glisser()
         photo("c-CMA-47-$nom-graphe")
         tracer(de, 0.97f)

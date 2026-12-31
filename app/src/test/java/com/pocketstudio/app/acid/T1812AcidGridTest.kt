@@ -152,4 +152,16 @@ class T1812AcidGridTest {
         assertEquals("the grid moved under the finger", before, top("acid_step_9"), 0.5f)
         compose.onNodeWithTag("acid_step_12").performTouchInput { up() }
     }
+
+    /** A locked silence held does not start to play. */
+    @Test
+    fun aLockedSilenceHeldStaysSilent() {
+        val rest = AcidStep(gate = false, note = 5)
+        acid = locked(rest)
+        show()
+        compose.onNodeWithTag("acid_step_3").performScrollTo().performTouchInput { longClick() }
+        idle(200)
+        assertEquals("the locked silence plays", rest, acid.steps[3])
+        assertEquals("it is still the one chosen", 3, selected)
+    }
 }

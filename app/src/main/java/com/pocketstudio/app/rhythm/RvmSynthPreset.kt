@@ -24,8 +24,10 @@ internal fun RhythmViewModel.applySynthPresetBody(patch: SynthPatch, key: String
     // C18-rythme-392: the volume set by the user stays; a sound of theirs (none of the library's) comes back as they kept it.
     val mine = _favorites.value.synth.any { it.sound == patch } && SoundLibrary.SYNTH.none { it.sound == patch }
     val own = withOwnLevel(track, currentTrack.synth)
-    if (mine) keptLevels.getOrPut(track) { HashMap() }[patch.get(SynthPatch.LEVEL)] = own.get(SynthPatch.LEVEL)
-    editTrack(key) { it.copy(synth = if (mine) patch else SoundLibrary.withSynthPreset(patch, own), engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
+    val next = if (mine) patch else SoundLibrary.withSynthPreset(patch, own)
+    // The volume set by the user is noted as theirs too: this sound, kept later, does not make it its own.
+    if (mine || next != patch) keptLevels.getOrPut(track) { HashMap() }[next.get(SynthPatch.LEVEL)] = own.get(SynthPatch.LEVEL)
+    editTrack(key) { it.copy(synth = next, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
     soundChosenOn(track)
     pushSynth(currentTrack.synth)
     if (other) {

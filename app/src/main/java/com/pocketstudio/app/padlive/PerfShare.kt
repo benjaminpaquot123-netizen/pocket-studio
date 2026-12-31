@@ -111,6 +111,9 @@ object PerfExport {
         return PadTakeRecord(track, start, end, bpm, kept.map(PadSpanRecord::of), used)
     }
 
+    /** How many pads [take] played: one whose sound changed meanwhile has a file for each sound, and counts once. */
+    fun padsPlayed(take: PadTakeRecord): Int = take.pads.distinctBy { it % LivePads.ALL }.size
+
     /** The take of [p] that can be split into pads (its track still there, still playing the pads: C18-live-84), or null. */
     fun takeOf(p: Project): PadTakeRecord? =
         p.padLive.take?.takeIf { r -> r.spans.isNotEmpty() && p.audioTracks.any { t ->

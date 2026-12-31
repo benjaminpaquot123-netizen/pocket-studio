@@ -236,7 +236,7 @@ fun PadLiveRoute(
     if (perfOpen) {
         PerfShareSheet(
             PerfShareUi(
-                seconds = perfSeconds(p), pads = PerfExport.takeOf(p)?.pads?.size ?: 0, format = sharePrefs.format, stems = stems,
+                seconds = perfSeconds(p), pads = PerfExport.takeOf(p)?.let(PerfExport::padsPlayed) ?: 0, format = sharePrefs.format, stems = stems,
                 soundRunning = export.running,
             ),
             PerfShareActions(

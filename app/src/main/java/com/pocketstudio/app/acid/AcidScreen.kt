@@ -494,9 +494,12 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
     val s = acid.steps[index]
     val chipColors = pillColors()
     NeonCard(accent = Neon.Magenta) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(if (simple) tr("Case %d", index + 1) else tr("Pas %d", index + 1), color = Neon.Magenta, help = Glossary.ACID_STEP, foldKey = "Pas de la basse acide")
-            Box(Modifier.weight(1f))
+        // T18-12: these buttons wrap: in big text on a small screen « Verrou » and « Slide » broke letter by letter.
+        FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            SectionLabel(
+                if (simple) tr("Case %d", index + 1) else tr("Pas %d", index + 1), Modifier.weight(1f),
+                color = Neon.Magenta, help = Glossary.ACID_STEP, foldKey = "Pas de la basse acide",
+            )
             FilterChip(
                 selected = index in acid.locked,
                 onClick = actions.toggleLock,
@@ -516,7 +519,7 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
             english = english,
             onPick = { pc -> actions.editStep { it.copy(note = Math.floorMod(pc - acid.root, 12), gate = true) } },
         )
-        Row(marksModifier.testTag("acid_step_marks"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(marksModifier.testTag("acid_step_marks"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = s.gate, onClick = { actions.editStep { it.copy(gate = !it.gate) } }, label = { Text(tr("Note")) }, colors = chipColors)
             FilterChip(selected = s.accent, onClick = { actions.editStep(::accentSwitched) }, label = { Text(if (simple) tr("Plus fort") else tr("Accent")) }, colors = chipColors)
             FilterChip(selected = s.slide, onClick = { actions.editStep(::slideSwitched) }, label = { Text(if (simple) tr("Glisse") else tr("Slide")) }, colors = chipColors)

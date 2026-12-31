@@ -1,0 +1,77 @@
+# REP-TUTO-7 : la fin de REP-TUTO-6, zone tuto (rapport)
+
+Base : 78acbb98dbcf0533cd31b20c8b6c6f55d54905e4 (tête de `eq/rep-tuto-6` : REP-FILTRE d59f1528b7 et REP-RESTES-ECRANS 8d251b2a97, fusion 9a8678bd63). Code final : 0d3907f71 (depuis, des textes et des pièces de sièges seulement). Ce rapport reprend les 8 points de REP-TUTO-6 (`rep-tuto-6-rapport.md`).
+
+tests: *L31PlusTilesSeenTest *RepTuto6* *RepTuto7* *SimuConsignesTest *SimuCma47EtatsTest
+fichiers: app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTutoDoors.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTutoLine.kt app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt app/src/main/java/com/pocketstudio/app/ui/UnderTopBar.kt app/src/test/java/com/pocketstudio/app/guide/L31PlusTilesSeenTest.kt app/src/test/java/com/pocketstudio/app/mixer/RepTuto7CurveCardTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto6GraphTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto6ReachTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto7PanelTest.kt app/src/test/java/com/pocketstudio/app/ui/RepTuto6AudioTest.kt app/src/test/java/com/pocketstudio/app/ui/RepTuto7AudioTest.kt app/src/test/java/com/pocketstudio/bentest/SimuCma47EtatsTest.kt app/src/test/java/com/pocketstudio/bentest/SimuConsignesTest.kt project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoKind.kt project-model/src/test/kotlin/com/pocketstudio/model/tuto/RepTuto6ModelTest.kt scripts/bench/garde-classes.txt docs/lots/REP-TUTO-7.md docs/audits/ultra/rep-tuto-6-rapport.md docs/audits/ultra/rep-tuto-7-rapport.md docs/audits/ultra/rep-tuto-7-relecture.md docs/audits/ultra/sieges/rep/controle/rep-tuto-7
+
+@CONTROLE@
+
+## Défauts
+
+Tout est « tenté ».
+
+corrige: RT6-1 | gravité: moyen
+corrige: RT6-2 | gravité: moyen
+corrige: RT6-4 | gravité: moyen
+corrige: RT6-5 | gravité: moyen
+corrige: RT6-6 | gravité: moyen
+corrige: RT6-7a | gravité: grave | rejeu impossible : consigne du chef, preuve par test Compose rouge puis vert
+corrige: RT6-7b | gravité: grave | rejeu impossible : consigne du chef, preuve par test Compose rouge puis vert
+corrige: RT6-8 | gravité: moyen
+corrige: RT7-1 | gravité: moyen
+corrige: RT7-2 | gravité: moyen
+
+De REP-TUTO-6 :
+
+1. RT6-1, la tuile de la page « + » se voit (540×1170, 200 %).
+2. RT6-2, « Enregistrer » à portée, Mode complet, 130 % × 200 %, message fermé. Son reste (la ligne du tempo) est RT7-1.
+3. `BenchAmeneesProfilesTest#theAmeneeIsReady[tuto:jersey_club:8 zh-CN foldable 200 pro]` : « déjà fait » par REP-FILTRE (c05a7b4562).
+4. RT6-4, une courbe est « à sa place » à partir des trois quarts des mesures distinctes, aux deux densités.
+5. RT6-5, panneau déplié couché : « où dessiner » se lit avant la consigne. Son reste (panneau replié) est RT7-2.
+6. RT6-6, « Aller dans la partie » et « Mettre « Drop » dans le morceau » laissent le graphique en vue.
+7. RT6-7a, couché, les parties s'ajoutent à la suite sans glisser ; RT6-7b, « Résonance » se lit sur la ligne repliée. Ce sont les deux « graves anciens » 1 et 2 de REP-FILTRE.
+8. RT6-8, CMA-47 dit « touche trois fois le « + » de la ligne du Drop, pour lire « × 4 » ».
+
+Mineur de REP-TUTO-6 : une courbe « Par partie » vide ne retire plus « Mettre « Drop » dans le morceau ».
+
+De ce lot :
+
+- RT7-1, « Même avec la ligne du tempo affichée, je l'atteins [« Enregistrer »] et il marche. » (`UnderTopBar.kt`.) Quand les barres prennent toute la page et qu'aucun message n'est ouvert, la bande de lecture s'efface tant que la ligne du tempo est là, et les lettres de cette ligne sont plafonnées comme celles des autres barres. **Effet voulu à connaître** : dans ces très grandes lettres, la bande de lecture disparaît 12 s au plus ; « Lecture » reste dans la barre du pouce.
+- RT7-2, panneau replié, « Je lis quoi faire sans devoir toucher « Lire ». » (`TutoController.kt`.) « Partie « Drop » créée… » devient un compte rendu, comme « Posé : … » : sous la consigne quand le panneau est déplié, la consigne seule quand il est replié.
+- Graphique qui bouge de 1 à 2 courbes : « déjà fait », la carte garde sa hauteur à 200 % (test vert d'emblée).
+- « Mettre « Drop » dans le morceau » à 128 parties : **pas fait**, voir « Restes ».
+
+## Chemins
+
+chemin: page « + », tuiles, hindi, 540×1170, 200 %, avec le tuto | test: L31PlusTilesSeenTest#hindiSmallPhoneAt200WithTheTuto
+chemin: page Audio, message fermé, français | test: RepTuto6AudioTest#messageClosedInFrench
+chemin: page Audio, message fermé, allemand | test: RepTuto6AudioTest#messageClosedInGerman
+chemin: page Audio, message fermé, néerlandais | test: RepTuto6AudioTest#messageClosedInDutch
+chemin: page Audio, après la ligne du tempo | test: RepTuto6AudioTest#theTempoLineLeavesAndICanRecord
+chemin: page Audio, sous la ligne du tempo, français | test: RepTuto7AudioTest#recordUnderTheTempoLineInFrench
+chemin: tuto couché, déplié, où dessiner | test: RepTuto6GraphTest#whereToDrawIsReadUnfoldedLyingDown
+chemin: tuto, « Aller dans la partie » | test: RepTuto6GraphTest#afterGoToTheDropISeeTheGraph
+chemin: tuto, « Aller dans la partie », petit téléphone | test: RepTuto6GraphTest#afterGoToTheDropISeeTheGraphOnASmallPhone
+chemin: tuto, « Mettre « Drop » dans le morceau » | test: RepTuto6GraphTest#afterTheDropIsInTheSongISeeTheGraph
+chemin: Structure couché, parties à la suite | test: RepTuto6ReachTest#everyPartIsAddedWithoutASwipeLyingDown
+chemin: Structure, parties à la suite, petit téléphone | test: RepTuto6ReachTest#everyPartIsAddedWithoutASwipeOnASmallPhone
+chemin: tuto replié, « Résonance » | test: RepTuto6ReachTest#theKnobLeftIsReadOnTheFoldedLine
+chemin: tuto replié, après « Créer la partie « Drop » » | test: RepTuto7PanelTest#afterTheDropIsMadeIReadWhatToDrawFolded
+chemin: carte de la courbe, de 1 à 2 courbes, 200 % | test: RepTuto7CurveCardTest#theCardKeepsItsHeightAt200
+chemin: consigne CMA-47 | test: SimuConsignesTest#cma47_filterCurve
+
+Dans `project-model/src/test`, `RepTuto6ModelTest` : `aCurveIsInPlaceFromThreeQuartersOfTheBarsAtBothDensities`, `anEmptyCurvePerPartKeepsTheWayIntoTheSong`.
+
+Rouge puis vert : a5775d73b / 65c41da4e, c9adbee31 / c5e4dd3d2, 194a8f1f8 / 1c6ba0e9e, a039a1440 / 59038a3bc, 46f7267f9 / 7d7e40166 (REP-TUTO-6) ; c6b1207bd / e247078b5 (RT7-1), c535f39f1 / 244c4a1d9 (RT7-2).
+
+## Tests anciens changés
+
+- `SimuCma47EtatsTest` et `SimuConsignesTest` (CMA-47) : « Automatiser un réglage » se touche maintenant au mot exact (`exact = true`). Raison : la ligne repliée du tuto cite ce bouton dans sa phrase, et une recherche « contient » touchait la phrase au lieu du bouton ; c'est ce qui avait fait retirer la même réparation par REP-FILTRE. Aucune vérification retirée. Vu en captures : le bouton lui-même est en vue et touchable.
+- `SimuConsignesTest` (REP-TUTO-6) : la ligne du Drop se lit à l'écran.
+- `L31PlusTilesSeenTest` (REP-TUTO-6) : plus sévère ; le cadre de la liste ne compte plus pour une tuile, et la tuile vue doit s'ouvrir au toucher.
+- `RepTuto6ReachTest`, `RepTuto6GraphTest`, `RepTuto6AudioTest` précisés après leur commit rouge : 20 ms de temps réel par pas (le tuto calcule sur `Dispatchers.Default`, `TutoController.kt:283`), attente de « Sauvegardé ».
+
+## Preuves
+
+Pas encore jouées : la Fin tourne.

@@ -1,6 +1,8 @@
 # REP-PAGE-AUDIO : relecture neuve
 
-relu : 240d2813d481bba8f747d04ac0a6901b04df4fbe
+relu : 765d85d1dcbd2e6eb15eb45507522bdda8cb6b8d
+
+Première relecture faite sur 240d2813d481bba8f747d04ac0a6901b04df4fbe ; tout ce qui suit jusqu'au premier verdict en vient, sauf la note de l'équipe. La ligne ci-dessus nomme la tête relue ensuite par un autre relecteur neuf : les deux ajouts du rapport et la fusion avec le paquet 55 (dernière section).
 
 rouge constaté : 10e2372b08889d4bf2119f0d5526055b661d59be : rejoué sur 1ff82bcb017eb9965e340c98635e31d992dfa82a : RepPageAudioWaitingTest, 5 tests, 3 échecs ; « Enregistrer » est poussé quand une autre partie attend (lettres 150 % : 593 → 705 px ; 200 % : 704 → 844 px), et la page défilée bouge
 rouge constaté : f67513a8efed67cc53d63eee44d195e10ba216a9 : rejoué sur 0d5aa709d381d6a10a72453f69523fb342e92394 : RepPageAudioReachTest, 7 tests, 6 échecs (« audio_track_0 is not displayed », « audio_record_0 is not displayed », bouton coupé : 9 px vus sur 107) ; RepPageAudioRemixHeadTest copié sur ce parent, 4 tests, 1 échec (« the title is broken »)
@@ -74,7 +76,7 @@ Verdict : 0 bloquant, 0 grave
 
 ## Relecture neuve de la fusion avec le paquet 55 (2026-12-31)
 
-relu : 765d85d1dcbd2e6eb15eb45507522bdda8cb6b8d
+Commit relu : celui de la ligne 3.
 
 Parents : c943e4e567 (lot, qui porte aussi REP-RESTES-MIX) et 45b6c90208 (paquet 55). Quatre bases de fusion (f7a7d3c917, eda73f2c51, ef2081d167, 01dd4a9c06) : j'ai donc comparé le résultat à chacun des deux parents plutôt qu'à une seule base. Lecture seule, rien lancé avec Gradle.
 
@@ -87,16 +89,28 @@ Contrôlé :
 - Tests : aucun retiré, aucun `@Ignore` ni `assume` ajouté. Aucun test du paquet trouvé qui attende l'ancien texte du niveau (« +3 » seul), ni les tags de la page audio changés.
 - Aucun lien symbolique, aucun fichier audio ajouté, aucun secret reconnu par motif. `shards.py policy` : OK.
 
+Les deux ajouts du rapport (`git diff 240d2813d4 c943e4e567` : trois lignes du rapport et cette relecture, aucun code ; rapport identique dans la fusion) :
+
+- Point 3 en Mode complet, interface 100 % : 23 et 49 px, contre 135 et 189 px sur la base. Ce sont les chiffres du constat 6. Un peu trop ferme : « Le reste vient de « Sauvegardé » » est lu sur les captures du premier relecteur, aucun test ne le prouve. Non repris : 6 px à lettres 130 %, comme sur la base.
+- Couché : à 200 %, « Enregistrer » sort de l'écran, comme avant. Accord avec le constat 3, et avec le code (couché, l'ancien chemin de l'en-tête reste en place). Non repris : la même sortie en Mode complet à 85 % × 150 %, elle aussi comme sur la base.
+- Aucun test du lot ne couvre ces deux ajouts : RepPageAudioWaitingTest et RepPageAudioReachTest ne jouent que le Mode simple, téléphone droit. Ils reposent sur la sonde jetable du premier relecteur, que je n'ai pas rejouée.
+- Rien de faux trouvé. Les constats 3 et 6 sont maintenant écrits au rapport, toujours non réparés.
+
+Tests joués depuis par le coordinateur sur 765d85d1dc (résultats XML lus par moi ; ils ne nomment pas le commit, le sha est celui qu'il m'a donné) : 13 classes, 76 tests, 0 rouge, 1 sauté (`L31GuideMelodyInReachTest#drive`).
+
+- Les cinq classes que je demandais, vertes, aucun sauté : RepPageAudioReachTest 13, RepPageAudioWaitingTest 9, RepPageAudioRemixHeadTest 4, RepEtage1cAudioBigTextTest 5, Cma89RecordStaysPutTest 1.
+- Les huit autres : CountWordsTest 2, C18t92SongTabNameTest 8, L31GuideMelodyInReachTest 2 (dont le sauté), RepEtage1bRetourOuvertureTest 4, RemixBothWaysTest 11, RemixFindableTest 6, SimpleModeAuditTest 10, RythmeHeaderBigTextTest 1.
+
 Pas contrôlé :
 
-- Ni compilation ni test : joués à part, à attendre avant l'entrée.
-- La hauteur réelle au-dessus et au-dessous de « Ma voix » : le paquet change la barre du haut, la bande de lecture et la barre du pouce (`UnderTopBar.kt`, `PlayStrip.kt`, `ThumbBar.kt`), que les seuils de `voicePageScrollsWhole` (`AppRootTabVoice.kt:169`) supposent. Rien de contradictoire à la lecture ; seuls RepPageAudioReachTest, RepPageAudioWaitingTest, RepPageAudioRemixHeadTest, RepEtage1cAudioBigTextTest et Cma89RecordStaysPutTest, rejoués sur cette tête, le prouvent.
+- Les autres tests, la CI et la garde transverse sur cette tête : aucun résultat vu.
+- Le Mode complet et le téléphone couché après le paquet 55 : il change la barre du haut, la bande de lecture et la barre du pouce (`UnderTopBar.kt`, `PlayStrip.kt`, `ThumbBar.kt`), que les seuils de `voicePageScrollsWhole` (`AppRootTabVoice.kt:169`) supposent. En Mode simple, droit, les cinq classes ci-dessus sont vertes. Ailleurs, les chiffres en px du rapport datent de 240d2813d4 et n'ont pas été remesurés.
 - Le contenu propre du paquet 55 (relu lot par lot ailleurs), les captures d'écran, la justesse des traductions.
 
 Constats :
 
 - Bloquant : aucun.
 - Grave : aucun.
-- Mineur : aucun.
+- Mineur, texte : la cause « Sauvegardé » est écrite au rapport comme prouvée, elle est seulement vue sur captures. Rien à corriger avant l'entrée.
 
 Verdict : 0 bloquant, 0 grave

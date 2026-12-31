@@ -13,6 +13,7 @@ import com.pocketstudio.model.NamedSound
 import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.SoundCategories
 import com.pocketstudio.model.SoundLibrary
+import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.keptFx
 import com.pocketstudio.model.track
@@ -113,7 +114,12 @@ internal fun RhythmViewModel.keptSoundNameBody(id: Int): String? {
     val t = project.value.track(id)
     if (t.instrument != null) return null
     return when (t.engine) {
-        InstrumentTrack.ENGINE_SYNTH -> keptSynthName(id) ?: nearKeptName(t, _favorites.value.synth) { turnedKnobs(it.sanitized().values, t.synth.sanitized().values) }
+        InstrumentTrack.ENGINE_SYNTH -> keptSynthName(id) ?: nearKeptName(t, _favorites.value.synth) { k ->
+            // A library sound, whatever its volume, is that one: only a kept sound no further from it than its volume is near.
+            val same = turnedKnobs(k.tone(), t.synth.tone()) == 0
+            if (!same && SoundLibrary.SYNTH.any { turnedKnobs(it.sound.tone(), t.synth.tone()) == 0 }) Int.MAX_VALUE
+            else turnedKnobs(k.sanitized().values, t.synth.sanitized().values)
+        }
         // Another Plaits model is another sound.
         InstrumentTrack.ENGINE_PLAITS -> keptPlaitsName(id) ?: nearKeptName(t, _favorites.value.plaits) { k ->
             if (k.model != t.plaits.model) Int.MAX_VALUE else turnedKnobs(k.sanitized().engineValues(), t.plaits.sanitized().engineValues())
@@ -121,6 +127,9 @@ internal fun RhythmViewModel.keptSoundNameBody(id: Int): String? {
         else -> null
     }
 }
+
+/** A synth sound's settings, its volume aside. */
+private fun SynthPatch.tone(): List<Float> = sanitized().with(SynthPatch.LEVEL, 0.5f).with(SynthPatch.GAIN, 0.5f).values
 
 /**
  * V2-345: the kept sound track [t]'s is but for [TURNED_KNOBS] settings at most ([turned]: how many differ), [EDITED]

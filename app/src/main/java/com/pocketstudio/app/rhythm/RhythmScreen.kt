@@ -1247,13 +1247,13 @@ private fun StepGrid(
                                                 // Tour 6 lot 1 (U6): a cell touched keeps its bar in sight (« Suivre » off): the page
                                                 // turned with the playhead and the hit just put went out of sight.
                                                 holdBar()
+                                                // V2-113: the last hit touched is the one « Place », « Hauteur » and « Force » then set,
+                                                // whatever the tool it was touched with.
+                                                picked = at
+                                                pickedBar = barNow
                                                 when (tool) {
                                                     0 -> actions.toggleStep(step)
                                                     1 -> actions.cycleRoll(at)
-                                                    else -> if ((hit ?: ownerHit) != null) {
-                                                        picked = at
-                                                        pickedBar = barNow
-                                                    }
                                                 }
                                             }
                                         },
@@ -1266,6 +1266,8 @@ private fun StepGrid(
                                                 rollPad = lane
                                                 rollBar = barNow
                                                 rollStep = of
+                                                picked = of
+                                                pickedBar = barNow
                                             }
                                             // A hit: its force and its roll; a step a triplet covers: the triplet's. Tour 6 (H3, decided): an
                                             // empty cell gets its hit AND the menu at once (« Doux » one long press away, as the tutorial says).

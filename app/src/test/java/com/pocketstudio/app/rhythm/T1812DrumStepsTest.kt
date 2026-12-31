@@ -17,6 +17,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -193,6 +194,22 @@ class T1812DrumStepsTest {
         pad = 1
         idle(400)
         assertEquals("a hit never touched on this pad is set", 0, count("hit_pan"))
+    }
+
+    /** « Force », another pad chosen, its hit on the same step touched: that pad's hit is the one set. */
+    @Test
+    fun aHitForcedOnAnotherPadIsThatPads() {
+        val both = drums(16, 5).let { it.copy(lanes = it.lanes.mapIndexed { l, d -> if (l == 1) DrumLane(mapOf(5 to Hit(1f))) else d }) }
+        show(Project(drums = both))
+        compose.onNodeWithTag("velocity_tool").performScrollTo().performClick()
+        pad = 1
+        idle(400)
+        compose.onNodeWithTag("step_5").performScrollTo().performClick()
+        idle(400)
+        compose.onNodeWithText("Force du coup 6", substring = true, useUnmergedTree = true).assertExists("no slider for the hit forced")
+        pad = 0
+        idle(400)
+        compose.onNodeWithText("Force du coup 6", substring = true, useUnmergedTree = true).assertDoesNotExist()
     }
 
     /** An empty cell touched with « Place » puts nothing: the hit chosen before stays the one set. */

@@ -95,8 +95,10 @@ internal fun RhythmViewModel.writePads(
         pushAudio()
         pushMixer()
         AppLog.add("Live : pads gardés (${spans.size} passages, ${"%.1f".format(pcm.seconds)} s)")
-        val on = project.value.audioTracks.firstOrNull { t -> t.clip?.file == sample.file || t.otherTakes.any { it.file == sample.file } }?.name ?: name
-        if (lost == null) _notice.value = tr("Les pads live de ta prise sont sur la piste audio « %s ».", on)
+        // S-20-3: said only of the pads heard there; those of a take replaced since wait in « Prises ».
+        val on = project.value.takeIf { writing.replacedIn(it.liveTake) == false }
+            ?.audioTracks?.firstOrNull { it.clip?.file == sample.file }?.name
+        if (lost == null && on != null) _notice.value = tr("Les pads live de ta prise sont sur la piste audio « %s ».", on)
     }
 
 /** C18-rythme-79: an audio track with nothing on it; one without kept takes first. Null: every track holds a sound. */

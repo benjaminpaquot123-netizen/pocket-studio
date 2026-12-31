@@ -135,7 +135,7 @@ Le relancement permis n'a **pas** été fait : les tests d'appli sont déjà rou
 |---|---|---|
 | `CountWordsTest#everyCountHasItsFormsInEveryLanguage` | 20 formes de pluriel absentes de `plurals.json` : pl `few`, `many` ; ar `two`, `few`, `many`, pour 4 phrases (ci-dessous) | T18-08 `f657932482` (3 phrases), P-01 `5daebdc52d` (1 phrase) |
 | `CountWordsTest#aCountedWordGoesThroughThePluralRule` | `session/PartSheet.kt:173` et `:175` : « … et les %d parties sont prises … » passe par `tr()` : `trCount`, ou une ligne motivée dans `never1` | T18-08 `f657932482`, `3c964b45fc` |
-| `guide.L31GuideMelodyInReachTest#frenchPhoneAt200` | FR, téléphone, 200 % : le bouton nommé par la carte du Guide n'est pas visible dans le panneau (cadre 0 × 0, bas du panneau à 805). Bissection : vert sur `b9053eab6f`, `898d0c87ea`, `2badf6520b` ; rouge dès `f4482de198` | P-04 `f4482de198` (le mécanisme n'est pas cherché) |
+| `guide.L31GuideMelodyInReachTest#frenchPhoneAt200` | FR, téléphone, 200 % : le bouton nommé par la carte du Guide n'est pas visible dans le panneau (cadre 0 × 0, bas du panneau à 805). Bissection : vert sur `b9053eab6f`, `898d0c87ea`, `2badf6520b` ; rouge dès `f4482de198` | P-04 `f4482de198` (mécanisme trouvé depuis : § 10, le test visait à côté) |
 | `test_portes_bases.py`, 11 tests de `SinceTheReview` (« Bench tests and pre-flight (part 1/2) ») | ligne 43 : `git merge` lancé sans identité ; une machine neuve n'en a pas, la fusion refuse et « conflit.txt » n'apparaît pas | REP-BANC-BASES `c22765b5c4` |
 
 Les 4 phrases : « Tes changements valent pour les %1$d passages de %2$s. » ; « %1$d bouts n'ont pas pu suivre : %2$s » ;
@@ -167,10 +167,12 @@ index c0979bc3a1..ee3f10e0fd 100644
   machine du pré-vol a une identité git ; le self-test gagnerait à se jouer avec un HOME vide.
 - Les branches p-34, t18-09, t18-14, p-39, rep-filtre, rep-restes-ecrans et p-06 contiennent déjà T18-08, P-01 et REP-BANC-BASES : elles ont les mêmes rouges de pluriels et de banc.
 
-## 9. Ce qui n'est pas vert, et la reprise
-- CI rouge : le paquet n'entre pas. Juge 1189, égal à l'intégration (1188 lu par `ci-attente.sh`, qui compte autrement).
+## 9. Ce qui n'est pas vert (après la CI 1251, verte)
 - V1-104 partiel : le choix de son du pad du Live reste (`ui/AppRootPadLivePick.kt`, lot suivant).
-- Reprise : rentrer les réparations par la porte, remesurer le juge, rejouer les sept morceaux, puis une CI neuve.
+- Captures périmées : 921 (901 au paquet 53), comptées avant les réparations ; 20 non regardées.
+- `ProjectsListWhileSavesCloseTest#aProjectWrittenAfter…` : capricieux, vu une fois avant les réparations.
+- Pas joués : le balayage du tuto pour T18-14, `shards.py selftest` pour T18-09.
+- Les branches p-34, t18-09, t18-14, p-39, rep-filtre, rep-restes-ecrans et p-06 portent encore les rouges de pluriels et de banc : elles prennent la tête du paquet avant leur porte.
 
 ## 10. Les trois rouges de la CI 1250, réparés dans le paquet (accord du chef, compléments 5 et 6)
 | Rouge | Réparation | Preuve |
@@ -188,3 +190,17 @@ index c0979bc3a1..ee3f10e0fd 100644
 - Relecture neuve : 0 bloquant, 0 à corriger ; ses trois remarques (test L31Guide) sont prises.
 - Juge sur `c5c4ce1528` : **1189**.
 - Les sept morceaux du § 7 sont périmés : rejoués sur la tête réparée (résultats sur `eq/paquet-54-notes` et dans les tampons `eq/porte/paquet-54/…`).
+
+## 11. Pré-vol final et CI 1251 : VERTS (`a3827f10f8`)
+| Morceau | Durée |
+|---|---|
+| filtres | 275 s |
+| prevol-classes | 1116 s |
+| prevol-garde | 941 s |
+| prevol-modele | 335 s |
+| rejeux-1 | 2458 s |
+| traces (déjà posées, gardées) | 3 s |
+| prevol-controles | 624 s |
+
+- CI 1251 (run 52868064823) : verte au premier essai, 24 jobs sur 24, aucun relancement. Une seule CI lancée sur cette tête.
+- Juge sur `a3827f10f8` : **1189**, égal à l'intégration. 0 lien symbolique.

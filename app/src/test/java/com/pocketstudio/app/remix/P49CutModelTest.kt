@@ -116,4 +116,43 @@ class P49CutModelTest {
 
     // --- S-09-6 ---------------------------------------------------------------------------------
 
+    /** Songs of one to twelve beats, their first beat late or not: the drums' first piece starts on a beat, a bar long when a bar holds. */
+    @Test
+    fun theFirstPieceOfAVeryShortSongIsOnABeat() {
+        val beat = 24_000L
+        val wrong = ArrayList<String>()
+        for (late in listOf(0L, 6_000L, 12_000L, 18_000L)) for (eighths in 3..24) {
+            val frames = eighths * beat / 2
+            if (late + beat > frames) continue
+            val m = model(frames = frames, firstBeat = late / 48_000.0)
+            m.stem = 0
+            m.ensureSpan()
+            val p = m.span
+            assertNotNull(p)
+            val onBeat = (p!!.start - late) % beat == 0L
+            val long = p.end - p.start >= minOf(4 * beat, (frames - late) / beat * beat)
+            if (!onBeat || !long) wrong += "$frames frames, first beat at $late: ${p.start}..${p.end}"
+        }
+        assertEquals("first pieces off the beat or too short", emptyList<String>(), wrong)
+    }
+
+    /** A piece under 200 ms cannot be cut in two of 100 ms: it is not the line's place that is wrong. */
+    @Test
+    fun aPieceTooShortToCutSaysSo() {
+        val m = model(SongCuts("song", listOf(StemCuts(VOCALS_STEM, listOf(CutPiece(0, 4_000)), auto = "Phrases"))), mode = AutoCut.Phrases)
+        m.stem = VOCALS_STEM
+        m.cursor = 2_000
+        assertTrue(!m.cutHere())
+        assertEquals("the reason", "TooShort", m.refused?.name)
+    }
+
+    @Test
+    fun theLineTooNearTheEdgeOfAPieceLongEnoughStillSaysEdge() {
+        val m = model(SongCuts("song", listOf(StemCuts(VOCALS_STEM, listOf(CutPiece(0, 96_000)), auto = "Phrases"))), mode = AutoCut.Phrases)
+        m.stem = VOCALS_STEM
+        m.magnet = com.pocketstudio.model.CutMagnet.Free
+        m.cursor = 100
+        assertTrue(!m.cutHere())
+        assertEquals(CutRefusal.Edge, m.refused)
+    }
 }

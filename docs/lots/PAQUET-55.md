@@ -110,17 +110,19 @@ Le rouge : `prevol-controles` sur `b94927999c`, `test_etendue.py`, `test_the_che
 ## Pré-vol large
 Premier passage, code `ba5535c04d`, **périmé par la correction `03b6bf18b9`** ; les morceaux que l'entrée nomme sont rejoués sur le code corrigé (tampons sur `eq/porte/paquet-55/…`).
 
-| Morceau | Résultat |
-|---|---|
-| `filtres` | vert, 2497 s (275 s au paquet 54 : 18 lots ici) |
-| `prevol-modele` | vert, 395 s |
-| `prevol-classes` | vert, 1266 s |
-| `prevol-garde` | vert, 941 s |
-| `rejeux-1` | vert, 2579 s (premier passage coupé sans verdict par un redémarrage de la machine, rejoué en entier) |
-| `traces` | vert, 1939 s, tête `e66936934a` |
-| `prevol-controles` | en dernier, sur la tête finale : son tampon est sur `eq/porte/paquet-55/prevol-controles` |
+| Morceau | Premier passage (`ba5535c04d`) | Sur le code corrigé (tête `37d9e2d722`) |
+|---|---|---|
+| `filtres` | vert, 2497 s | vert, 2205 s |
+| `prevol-modele` | vert, 395 s | vert, 342 s |
+| `prevol-classes` | vert, 1266 s | vert, 1272 s |
+| `prevol-garde` | vert, 941 s | vert, 1009 s |
+| `rejeux-1` | vert, 2579 s (coupé une fois par un redémarrage de la machine, rejoué en entier) | vert, 2505 s |
+| `traces` | vert, 1939 s | vert, 9 s : les 17 traces déjà posées sont gardées, leur self-test est celui du premier passage |
+| `prevol-controles` | **rouge** (`test_etendue`, réparé ci-dessus) | en dernier, sur la tête finale : son tampon est sur `eq/porte/paquet-55/prevol-controles` |
 
-- **Juge mesuré sur `e66936934a` : 1180** (intégration : 1189). 0 lien symbolique.
+- Tests BenStudio Test (`com.pocketstudio.bentest`) sur le code corrigé, 88 classes, en deux passages : le premier, coupé par sa limite d'une heure, avait fini 74 classes sans aucun échec dans ses résultats bruts (pas de rapport final) ; les 14 autres, plus `SimuBenjaminTest`, rejouées jusqu'au bout : 15 classes, 156 tests, 0 rouge, 0 sauté. Avant la correction, le paquet entier `bentest` était vert en un seul passage.
+- Intégration fusionnée dans le paquet (`37d9e2d722`, tête `0ccc736676`) : l'entrée l'exigeait ; des papiers seulement, aucun conflit.
+- **Juge mesuré sur `e66936934a`, puis sur `37d9e2d722` : 1180** (intégration : 1189). 0 lien symbolique.
 
 ## Ce qui n'est pas vert
 - Écarts du juge laissés par les lots, impayables par un rejeu : P-34 `d3ea97e3dd` ; P-06 `e6286fa899` ; BENTEST `41c334bc08`, `1f0359a498`, `eaa9c259d8`, `40c8502a4f`, `811d6d7aad` ; REP-FILTRE `220b441e0f` ; REP-DEMO `ec98973734`, `f5be74df7b`. Compensés dans le total par de vieilles dettes payées, pas réglés.

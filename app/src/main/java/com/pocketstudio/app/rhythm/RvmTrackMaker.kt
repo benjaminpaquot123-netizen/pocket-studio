@@ -20,7 +20,7 @@ private val melodiesWritten = java.util.WeakHashMap<RhythmViewModel, List<com.po
  */
 internal fun RhythmViewModel.addTrackOfBody(kind: com.pocketstudio.model.TrackKind, write: Boolean) {
     val p = project.value
-    val style = com.pocketstudio.app.library.styleOfProject(p.name)?.let(com.pocketstudio.model.StarterWizard::style)
+    val style = (p.style ?: com.pocketstudio.app.library.styleOfProject(p.name))?.let(com.pocketstudio.model.StarterWizard::style)
     val next = com.pocketstudio.model.NewTracks.add(p, kind, style, write, melodiesWritten[this].orEmpty()) ?: run {
         _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")
         return

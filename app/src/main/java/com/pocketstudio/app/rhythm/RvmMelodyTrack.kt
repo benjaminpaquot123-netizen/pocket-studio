@@ -43,7 +43,7 @@ internal fun RhythmViewModel.simpleMelodyTrackBody(): Int? {
     }
     // Round 3 (n° 26): the first track (« Synthé », the style's melody at times) counts too.
     val like = chosen ?: p.instrumentTracks.lastOrNull { isMelodyName(it.name) }?.id
-    val style = com.pocketstudio.app.library.styleOfProject(p.name)?.let(com.pocketstudio.model.StarterWizard::style)
+    val style = (p.style ?: com.pocketstudio.app.library.styleOfProject(p.name))?.let(com.pocketstudio.model.StarterWizard::style)
     val next = com.pocketstudio.model.SimpleMelody.add(p, like, style) ?: run {
         // V2-056: no room for one more, but the melody shown is empty in every part: the take goes there, nothing is covered.
         if (chosen != null && p.allScenes.indices.all { s -> p.sceneView(s).track(chosen).notes.notes.isEmpty() }) {

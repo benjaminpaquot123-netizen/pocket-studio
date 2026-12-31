@@ -112,7 +112,7 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: I
                 _notice.value = tr("La basse de %1\$s sur l'Acid 303 : %2\$d notes.", song, notes.size)
             } else {
                 val q = project.value.on(target)
-                val style = com.pocketstudio.app.library.styleOfProject(q.name)?.let(com.pocketstudio.model.StarterWizard::style)
+                val style = (q.style ?: com.pocketstudio.app.library.styleOfProject(q.name))?.let(com.pocketstudio.model.StarterWizard::style)
                 val kind = if (voice) com.pocketstudio.model.TrackKind.Melody else com.pocketstudio.model.TrackKind.Bass
                 val next = com.pocketstudio.model.NewTracks.add(q, kind, style, false) ?: run {
                     _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")

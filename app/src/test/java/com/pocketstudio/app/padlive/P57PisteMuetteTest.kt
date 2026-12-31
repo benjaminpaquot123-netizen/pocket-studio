@@ -112,4 +112,26 @@ class P57PisteMuetteTest : P57PadBench() {
         val said = again.notice.value.orEmpty()
         assertTrue("gone without a word: « $said »", kept || ("Prise 6" in said && "oubliée" in said))
     }
+
+    /** Another project opened first: the word names the one whose list lost it. */
+    @Test
+    fun onAnotherProjectTheOldTakeIsSaidWithItsSong() {
+        val vm = ready()
+        vm.session.edit { it.copy(name = "Nuit P57") }
+        full(vm, others = 7)
+        repeat(2) {
+            begin(vm)
+            touch(vm, 17, 0)
+            end(vm)
+        }
+        close()
+        val other = "p57-other-" + System.nanoTime()
+        com.pocketstudio.model.ProjectStore(java.io.File(app.filesDir, "projects")).save(other, com.pocketstudio.model.PadLive.newProject().sanitized())
+        com.pocketstudio.app.projects.CurrentProject.set(app, other)
+        val again = open()
+        settle { again.notice.value != null }
+        val said = again.notice.value.orEmpty()
+        assertTrue("control: « $said »", "Prise 6" in said && "oubliée" in said)
+        assertTrue("which song? « $said »", "« Nuit P57 »" in said)
+    }
 }

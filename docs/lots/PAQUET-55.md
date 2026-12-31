@@ -49,6 +49,8 @@ PRÊT : REP-RESTES-NOTES, P-34. Les 16 autres sont refusés ; un refus n'est dit
 | 8 | BENTEST-SIMU2 | d46cca26af | rapport complété, tête de CMA47 fusionnée, relecture neuve (0 bloquant, 0 grave) | 1208 |
 | 9 | REP-RESTES-MIX | 38e64f9eca | ad982fa7df (intégration fusionnée dans le lot) ; relecture neuve, captures et self-test (401 verts, 0 rouge) refaits | 1206 (après 3 dettes payées) |
 | 10 | REP-PAGE-AUDIO | 4e5b9b69b8 | 765d85d1dc (paquet fusionné dans le lot, seul conflit `garde-classes.txt`, deux listes gardées) ; relecture neuve (0 bloquant, 0 grave) ; 13 classes, 76 tests, 0 rouge, 1 sauté (`L31GuideMelodyInReachTest`) | à mesurer |
+| 11 | P-39 | 039e2c1b41 | aucun ; entré une fois sa tête fusionnée dans `eq/p-40` (126702f959) | à mesurer |
+| 12 | T18-14 | 61e50313ab | dac443de8f (paquet fusionné dans le lot : `CutScreen.kt` compté hors liste à cause des bases croisées) ; relecture neuve 42ac3fdf54 (0 bloquant, 0 grave) ; 25 classes, 154 tests, 0 rouge, 4 sautés | à mesurer |
 
 Ordre changé : la colonne B d'abord, car T18-11 demandait un relais et P-39 est retenu.
 BENTEST-SIMU2 porte 10 tests rouges exprès (S2-1, S2-2, S2-3 ; `SimuCma47EtatsTest`) : ils attendent les réparations annoncées par REP-FILTRE. **Sans REP-FILTRE, la CI de ce paquet serait rouge.**
@@ -61,10 +63,10 @@ Refus dus aux bases, constatés (disparus au pré-vol rejoué après la base) : 
 - P-06 : `e6286fa899`, rouge sans vert du même test après lui. Rouge réécrit de bef4dc307d : le vert 74a6d4b1eb ne ferme que le premier, et les paires nommées sont fermées aux verts neufs. Impayable tel quel.
 - T18-11 : `01d2cf79f0` et `24e06fd703`, **payés** (rejoués ; preuves relues dans `paquet-55-preuves-relecture.md`).
 - BENTEST : `41c334bc08`, `1f0359a498` (le vert change le test qu'il nomme : le juge refuse la preuve) ; `eaa9c259d8`, `40c8502a4f` (rouges sans vert) ; `811d6d7aad` (rouge que REP-FILTRE doit fermer).
-- Compensation : de vieilles dettes payées par de vrais rejeux, en file.
+- Compensation : de vieilles dettes payées par de vrais rejeux. Rejouées et rangées : `d80d04ed92`, `feefdfb107`, `ffe807f1eb` (relecture neuve à venir). Écartée : `7c0dbe557e`, rouge avant **et** après, ne prouve rien.
 
 ## Retenus
-- P-39, refus de la porte à cause de `eq/p-40` seul (au travail) : « deux lots ouverts touchent « project-model/src/test/kotlin/com/pocketstudio/model/i18n/F60bTextsTest.kt » : eq/p-39 et eq/p-40 ; un fichier = un seul lot ouvert, le second attend l'entrée du premier ». Dit au chef ; remède proposé : `eq/p-40` fusionne la tête de `eq/p-39` (essai à blanc sans conflit). Retient aussi T18-14, REP-FILTRE, REP-RESTES-ECRANS, REP-TUTO-6, REP-TUTO-7, REP-DEMO.
+- **Réglé, entré au rang 11.** P-39, refus de la porte à cause de `eq/p-40` seul (au travail) : « deux lots ouverts touchent « project-model/src/test/kotlin/com/pocketstudio/model/i18n/F60bTextsTest.kt » : eq/p-39 et eq/p-40 ; un fichier = un seul lot ouvert, le second attend l'entrée du premier ». Dit au chef ; remède proposé : `eq/p-40` fusionne la tête de `eq/p-39` (essai à blanc sans conflit). Retient aussi T18-14, REP-FILTRE, REP-RESTES-ECRANS, REP-TUTO-6, REP-TUTO-7, REP-DEMO.
 - BENTEST-NEUF était refusé à cause de `eq/bentest-v37` (et v374 à v377, versions livrées). Décision du chef (intégration c401ae05ef, `docs/DECISIONS.md`) : les cinq sont des lots clos ; contenu vérifié ici commit par commit (numéros, changelogs, épingles de test, une ligne d'INSTABLES).
 
 ## Corrections directes dans le paquet
@@ -76,4 +78,9 @@ correction: 748f2c8256284c78fd74ccc865610b80beddfe08 cinq branches de versions l
 - T18-11, mineur : `CutScreen.kt:732`, téléphone couché, « Mettre à jour aussi » pourrait se montrer en « Phrases » après un bout déplacé.
 - BENTEST-SIMU, mineur : `ok || situe` est indulgent. BENTEST-CMA47, mineurs : le rapport ne dit pas que `song.isEmpty()` est devenu « Chapitre 1/12 », ni que `devant()` réessaie 5 fois. BENTEST-SIMU2, mineurs : les tests S2-2 ne comparent pas les valeurs de la courbe ; « Chapitres » de 5 dp accepté à 200 %.
 - REP-PAGE-AUDIO, mineur : ses mesures en pixels du Mode complet et du téléphone couché datent d'avant la barre du haut du paquet ; ses tests ne jouent que le Mode simple, téléphone droit.
+- REP-PAGE-AUDIO : première porte refusée, deux ajouts de rapport étaient venus après sa relecture ; relus par un relecteur neuf, porte rejouée et passée.
+- T18-14, mineur : des espaces en fin de ligne.
+- REP-RESTES-ECRANS (fusion 4cb6fbbcb2), mineurs : la barre de prise a été refaite par le paquet alors que `RepRestesEcransNoticeBarsTest` (200 %) a été écrit avec l'ancienne ; ligne « Fait » de `RvmPlaceTake.kt` parfois plus haute ; la fin du rapport décrit l'ancienne barre.
+- REP-TUTO-7 et REP-TUTO-6 (fusion 7a0bb034dc), mineurs : `SessionScreen.kt:662`, sur un écran bas, la partie ajoutée peut rester hors de vue (voulu, absent du rapport) ; les classes `RepTuto6*` manquaient à `garde-classes.txt`, ajoutées à l'assemblage.
+- Piège des ateliers neufs : sans `local.properties`, Gradle s'arrête en 9 s et le lanceur rend quand même 0. Compter les tests dans les XML, jamais croire le code de sortie.
 - Preuves : relecture neuve 0 bloquant, 0 grave, quatre réserves mineures (`docs/audits/ultra/paquet-55-preuves-relecture.md`).

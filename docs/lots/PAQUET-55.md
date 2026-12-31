@@ -51,6 +51,15 @@ PRÊT : REP-RESTES-NOTES, P-34. Les 16 autres sont refusés ; un refus n'est dit
 | 10 | REP-PAGE-AUDIO | 4e5b9b69b8 | 765d85d1dc (paquet fusionné dans le lot, seul conflit `garde-classes.txt`, deux listes gardées) ; relecture neuve (0 bloquant, 0 grave) ; 13 classes, 76 tests, 0 rouge, 1 sauté (`L31GuideMelodyInReachTest`) | à mesurer |
 | 11 | P-39 | 039e2c1b41 | aucun ; entré une fois sa tête fusionnée dans `eq/p-40` (126702f959) | à mesurer |
 | 12 | T18-14 | 61e50313ab | dac443de8f (paquet fusionné dans le lot : `CutScreen.kt` compté hors liste à cause des bases croisées) ; relecture neuve 42ac3fdf54 (0 bloquant, 0 grave) ; 25 classes, 154 tests, 0 rouge, 4 sautés | à mesurer |
+| 13 | REP-FILTRE | 088153f555 | e18cbc081e (paquet fusionné dans le lot), tête f841d69de6 ; relecture neuve (0 bloquant, 0 grave) | voir rang 16 |
+| 14 | REP-RESTES-ECRANS | 3b7cc2d3d1 | 0412e3ed2a (paquet fusionné dans le lot), tête 7fbc11ef59 ; relecture neuve (0 bloquant, 0 grave) | voir rang 16 |
+| 15 | REP-TUTO-7 avec REP-TUTO-6 | b3dd92a911 | a6d8797ce8 (paquet fusionné dans le lot), tête c5b8b82488 ; relecture neuve (0 bloquant, 0 grave) | voir rang 16 |
+| 16 | REP-DEMO | caa4935970 | 20e18b1aee (paquet fusionné dans le lot), tête 6736b978ec ; relecture neuve (0 bloquant, 0 grave) | 1218 |
+
+**18 lots sur 18 entrés** ; ascendance des 18 sha de la fiche vérifiée une par une ; 0 lien symbolique. Les refus de pré-vol des quatre derniers (preuves, contrôle, hors liste) ont tous disparu une fois les bases entrées.
+
+## Tests de la pile (code identique à caa4935970, première tête qui réunit les deux colonnes)
+677 classes, 3572 tests, 3 sautés, 0 rouge : `:project-model:test` entier, `com.pocketstudio.bentest` entier, classes des lots et des fichiers en conflit.
 
 Ordre changé : la colonne B d'abord, car T18-11 demandait un relais et P-39 est retenu.
 BENTEST-SIMU2 porte 10 tests rouges exprès (S2-1, S2-2, S2-3 ; `SimuCma47EtatsTest`) : ils attendent les réparations annoncées par REP-FILTRE. **Sans REP-FILTRE, la CI de ce paquet serait rouge.**
@@ -63,6 +72,7 @@ Refus dus aux bases, constatés (disparus au pré-vol rejoué après la base) : 
 - P-06 : `e6286fa899`, rouge sans vert du même test après lui. Rouge réécrit de bef4dc307d : le vert 74a6d4b1eb ne ferme que le premier, et les paires nommées sont fermées aux verts neufs. Impayable tel quel.
 - T18-11 : `01d2cf79f0` et `24e06fd703`, **payés** (rejoués ; preuves relues dans `paquet-55-preuves-relecture.md`).
 - BENTEST : `41c334bc08`, `1f0359a498` (le vert change le test qu'il nomme : le juge refuse la preuve) ; `eaa9c259d8`, `40c8502a4f` (rouges sans vert) ; `811d6d7aad` (rouge que REP-FILTRE doit fermer).
+- Après le rang 16 : 1218, dont 17 « fusion sans trace du portail » (attendues réglées par `traces`). Écarts neufs restants : 15, dont ceux de T18-14 (`3537e38f17`/`455d2b6135`, `9e87663007`/`d45062cd43`), REP-FILTRE (`d9f3040d63`, `220b441e0f`), REP-DEMO (`ec98973734`, `f5be74df7b` : rouge écrit deux fois, le vert n'en ferme qu'un).
 - Compensation : de vieilles dettes payées par de vrais rejeux. Rejouées et rangées : `d80d04ed92`, `feefdfb107`, `ffe807f1eb` (relecture neuve à venir). Écartée : `7c0dbe557e`, rouge avant **et** après, ne prouve rien.
 
 ## Retenus

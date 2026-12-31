@@ -52,3 +52,5 @@ filtre: bentest cma47 *SimuConsignesTest
 filtre: bentest cma47 *SimuBenjaminTest
 filtre: bentest cma47 *RecetteRepriseTest
 filtre: bentest cma47 *PaquetsTest
+zone: bentest simu2 4fa8b75fbe05b31441c04ace645b7d5ff5f3e81d
+filtre: bentest simu2 *SimuCma47EtatsTest

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.analysis.P06LegendeTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-30T21:06:45.292Z" hostname="vm" time="14.909">
+  <properties/>
+  <testcase name="noWordIsCutInTheMixCard" classname="com.pocketstudio.app.analysis.P06LegendeTest" time="13.022"/>
+  <testcase name="eachWordIsUnderItsZone" classname="com.pocketstudio.app.analysis.P06LegendeTest" time="0.999"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P06LegendeTest.eachWordIsUnderItsZone
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

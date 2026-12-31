@@ -76,7 +76,16 @@ internal fun RhythmViewModel.detectSlices() {
         val onsets = withContext(Dispatchers.Default) { Slicer.attacksBeside(s.placed, maxSlices) { native.onsets(s.sensitivity, it).toList() } }
         val now = _slicer.value
         if (now != null && now.file == s.file && now.mode == SliceMode.Attacks) {
-            _slicer.value = now.copy(markers = Slicer.withPlaced(onsets, now.placed, maxSlices), busy = false)
+            _slicer.value = now.copy(markers = cutsAfterSearch(onsets, s, now, maxSlices), busy = false)
         }
     }
 }
+
+/** The cuts once a search has found the attacks [found]: [was] when it began, [now] as it ends, [max] at most. A cut taken away meanwhile stays away. */
+internal fun cutsAfterSearch(found: List<Float>, was: SlicerUi, now: SlicerUi, max: Int): List<Float> {
+    val gone = was.markers.filter { it !in now.markers }
+    return Slicer.withPlaced(found.filter { f -> gone.none { kotlin.math.abs(it - f) < SAME_CUT } }, now.placed, max)
+}
+
+/** Two cuts nearer than this are the same one, as in [Slicer]. */
+private const val SAME_CUT = 0.002f

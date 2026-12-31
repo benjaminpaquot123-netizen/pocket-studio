@@ -163,35 +163,29 @@ class InAppDriverTest {
         assertTrue(shots.all { it.length() > 0 })
     }
 
-    /** The preparation screen: the question's ✅ answers, a run the app died in offers « Reprendre ». */
+    /** The preparation screen: the question's ✅ answers. Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): a touch on a pack plays it, what was cut goes on there. */
     @Test
     fun theBenchScreenAsksAndPicksUp() {
         var answered: Boolean? = null
-        var started = 0
-        var tout = 0
+        val joues = mutableListOf<Pair<Int, List<String>>>()
+        val ids = EssaiPaquets.ROBOT.take(3)
         var etat by mutableStateOf(Robot.Etat(question = EssaiEclair.QUESTION))
         compose.setContent {
-            BenTestScreen(etat, listOf(Triple("android.permission.RECORD_AUDIO", "Autoriser le micro", false)), BenTestActions(answer = { answered = it }, start = { started++ }, startTout = { tout++ }, resume = { started++ }))
+            BenTestScreen(
+                etat, listOf(Triple("android.permission.RECORD_AUDIO", "le micro", false)),
+                BenTestActions(answer = { answered = it }, jouer = { n, l -> joues += n to l }),
+                Robot.Reponses(mapOf(ids[0] to Recette.Note(Recette.Reponse.OUI))), paquets = listOf(EssaiPaquets.paquet(1, ids)),
+            )
         }
         val j = Journey(driver)
         j.tap("bentest_oui")
         assertEquals(true, answered)
-        etat = Robot.Etat(interrompu = "Style Jump up")
-        j.await("bentest_interrompu")
-        assertTrue(j.exists("bentest_allow_android.permission.RECORD_AUDIO"))
-        j.tap("bentest_reprendre")
-        assertEquals(1, started)
-        // Nothing run yet: « Tout tester » first; once over, its verdict in lights.
         etat = Robot.Etat()
-        // MENUS-V19: « Tout tester » is under the folded « Autres tests ».
-        j.tap("bentest_autres")
-        j.await("bentest_tout")
-        j.tap("bentest_tout")
-        assertEquals(1, tout)
-        etat = Robot.Etat(verdict = "34 verts, 2 oranges, 1 rouge", passage = Robot.TOUT)
-        j.await("bentest_verdict")
-        // Lot C: « Générer le rapport » replaces « Envoyer le rapport » (was assertTrue(j.exists("bentest_envoyer"))).
+        // The chief, 2026-12-29 (« un seul bouton d'autorisation au lieu de deux »): one button for all that is missing.
+        j.await("bentest_allow_micro_notifications")
         assertTrue(j.exists("bentest_generer_rapport"))
+        j.tap("bentest_paquet_1")
+        assertEquals("goes on after the one already answered", listOf(1 to ids.drop(1)), joues)
     }
 
     /** On the phone the robot has a thread of its own: each look is posted to the main thread and its answer (or its failure) comes back. */

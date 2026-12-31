@@ -1,0 +1,15 @@
+parent: 9e4e38ae8c6492aa2a8999aa324b8005cf8cae12
+test: P06PastilleTest#simpleAt100
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: simple true, interface 1.0, text 1.0: the chip ends at 1368 px, the bar starts at 1304.0 » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06PastilleTest#simpleAt130
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: simple true, interface 1.3, text 1.0: the chip ends at 1310 px, the bar starts at 1227.0 » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06PastilleTest#proAt100
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: simple false, interface 1.0, text 1.0: the chip ends at 1368 px, the bar starts at 1304.0 » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06PastilleTest#proAt130
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: simple false, interface 1.3, text 1.0: the chip ends at 1310 px, the bar starts at 1227.0 » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06PastilleTest#proInHugeText
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: simple false, interface 1.3, text 2.0: the chip ends at 1310 px, the bar starts at 1179.0 » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06PastilleTest#simpleInHugeText
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: simple true, interface 1.0, text 2.0: the chip ends at 1368 px, the bar starts at 1268.0 » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06PastilleTest#simpleInBigText
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: simple true, interface 1.3, text 1.3: the chip ends at 1310 px, the bar starts at 1227.0 » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot

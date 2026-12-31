@@ -241,9 +241,22 @@ fun SpaceRail(entries: List<NavEntry>) {
     NavigationRail(containerColor = lerp(Neon.Background, Color.Black, 0.12f), modifier = light.modifier.testTag("space_rail")) {
       BoxWithConstraints(Modifier.weight(1f)) {
         val share = maxHeight / entries.size.coerceAtLeast(1)
-        if (share < RAIL_ITEM_ROOM) {
+        val low = share < RAIL_ITEM_ROOM
+        val height = share.coerceAtLeast(40.dp)
+        // C18-langues-01: a line as high as its letters: with the theme's 24 sp line, no size stood under the icon and the
+        // name went down to 1 sp. Its line follows its size (em).
+        val style = MaterialTheme.typography.labelMedium.let { if (low) it.copy(lineHeight = 1.17.em, letterSpacing = 0.sp) else it }
+        // Its floor is 11 sp as seen at 100 %, whatever the phone's font (past 130 % WholeWordsAutoSize lowers it itself):
+        // « Mon morceau », « Compartilhar » are wider than the rail at 11 sp and a 115 % font.
+        val floor = (11f / androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.3f)).sp
+        // S-44-4: one size for every name, as on the bottom bar (« Mix » was twice as big as « Mon morceau » at 200 %).
+        val shared = rememberSharedLabelSize(
+            entries.map { it.label }, if (low) RAIL_WIDTH - RAIL_NAME_SIDE * 2 else RAIL_WIDTH, style, floor,
+            maxLines = 1, height = if (low) height - compactPill(height) else null,
+        )
+        if (low) {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                entries.forEachIndexed { i, e -> CompactRailItem(e, share.coerceAtLeast(40.dp), light.entry(i)) }
+                entries.forEachIndexed { i, e -> CompactRailItem(e, height, style.copy(fontSize = shared), floor, light.entry(i)) }
             }
         } else Column(Modifier.verticalScroll(rememberScrollState())) {
             entries.forEachIndexed { i, e ->
@@ -251,7 +264,7 @@ fun SpaceRail(entries: List<NavEntry>) {
                     selected = e.selected,
                     onClick = e.onClick,
                     icon = { Icon(e.icon, contentDescription = null) },
-                    label = { Text(e.label, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelMedium.fontSize)) },
+                    label = { Text(e.label, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(floor, shared)) },
                     modifier = light.entry(i).testTag("tab_${e.key}").spot("tab_${e.key}", e.hint),
                     colors = NavigationRailItemDefaults.colors(
                         selectedIconColor = Neon.OnAccent,
@@ -305,7 +318,8 @@ private val COMPACT_LABEL
 
 /**
  * L17, ECRANS-RESTES-3: the largest size, from [style]'s own down by half a point to [WholeWordsAutoSize]'s floor, at which
- * every one of [labels] is whole in [width] on two lines at most, no word cut: the bar draws all its names at it.
+ * every one of [labels] is whole in [width] on [maxLines] lines at most (and in [height], when given), no word cut: the bar
+ * draws all its names at it.
  */
 @Composable
 private fun rememberSharedLabelSize(
@@ -313,19 +327,22 @@ private fun rememberSharedLabelSize(
     width: androidx.compose.ui.unit.Dp,
     style: androidx.compose.ui.text.TextStyle,
     min: androidx.compose.ui.unit.TextUnit,
+    maxLines: Int = 2,
+    height: androidx.compose.ui.unit.Dp? = null,
 ): androidx.compose.ui.unit.TextUnit {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val density = androidx.compose.ui.platform.LocalDensity.current
-    return androidx.compose.runtime.remember(labels, width, style, min, density) {
+    return androidx.compose.runtime.remember(labels, width, style, min, maxLines, height, density) {
         val px = with(density) { width.roundToPx() }.coerceAtLeast(1)
+        val high = height?.let { with(density) { it.roundToPx() }.coerceAtLeast(1) } ?: androidx.compose.ui.unit.Constraints.Infinity
         val top = style.fontSize.value
         // WholeWordsAutoSize's own floor: past 130 %, [min] as at 130 %.
         val floor = (min.value / (density.fontScale / 1.3f).coerceAtLeast(1f)).coerceAtMost(top)
         fun fits(text: String, size: Float) = com.pocketstudio.ui.WholeWordsAutoSize.fits(
             measurer.measure(
-                text, style.copy(fontSize = size.sp, lineHeight = (style.lineHeight.value * size / top).sp,
+                text, style.copy(fontSize = size.sp, lineHeight = if (style.lineHeight.isEm) style.lineHeight else (style.lineHeight.value * size / top).sp,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center),
-                maxLines = 2, constraints = androidx.compose.ui.unit.Constraints(maxWidth = px),
+                maxLines = maxLines, softWrap = maxLines > 1, constraints = androidx.compose.ui.unit.Constraints(maxWidth = px, maxHeight = high),
             ),
             text,
         )
@@ -338,31 +355,38 @@ private fun rememberSharedLabelSize(
 /** What a Material rail item needs to be whole (56 dp and the 4 dp between items). */
 private val RAIL_ITEM_ROOM = 60.dp
 
+/** The rail's width (Material's), and the room kept on each side of a compact entry's name. */
+private val RAIL_WIDTH = 80.dp
+private val RAIL_NAME_SIDE = 2.dp
+
+/** The chosen pill's height in a compact entry of [height]. */
+private fun compactPill(height: androidx.compose.ui.unit.Dp) = if (height < 44.dp) 22.dp else 24.dp
+
 /** A rail entry in [height]: its icon in the chosen pill, its name under it, as Material's but lower. */
 @Composable
-private fun CompactRailItem(e: NavEntry, height: androidx.compose.ui.unit.Dp, place: Modifier) {
+private fun CompactRailItem(
+    e: NavEntry,
+    height: androidx.compose.ui.unit.Dp,
+    style: androidx.compose.ui.text.TextStyle,
+    floor: androidx.compose.ui.unit.TextUnit,
+    place: Modifier,
+) {
     val color = if (e.selected) Neon.Cyan else Neon.TextSecondary
     Column(
-        place.width(80.dp).height(height)
+        place.width(RAIL_WIDTH).height(height)
             .selectable(selected = e.selected, role = androidx.compose.ui.semantics.Role.Tab, onClick = e.onClick)
             .testTag("tab_${e.key}").spot("tab_${e.key}", e.hint),
         horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
     ) {
         androidx.compose.foundation.layout.Box(
-            Modifier.height(if (height < 44.dp) 22.dp else 24.dp).width(48.dp).then(
+            Modifier.height(compactPill(height)).width(48.dp).then(
                 if (e.selected) Modifier.background(Neon.Cyan, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) else Modifier,
             ),
             contentAlignment = androidx.compose.ui.Alignment.Center,
         ) { Icon(e.icon, contentDescription = null, tint = if (e.selected) Neon.OnAccent else Neon.TextSecondary, modifier = Modifier.height(20.dp)) }
-        // C18-langues-01: a line as high as its letters: with the theme's 24 sp line, no size stood under the icon and the
-        // name went down to 1 sp. Its line follows its size (em).
-        val style = MaterialTheme.typography.labelMedium.copy(lineHeight = 1.17.em, letterSpacing = 0.sp)
-        // Its floor is 11 sp as seen at 100 %, whatever the phone's font (past 130 % WholeWordsAutoSize lowers it itself):
-        // « Mon morceau », « Compartilhar » are wider than the rail at 11 sp and a 115 % font.
-        val floor = (11f / androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.3f)).sp
         Text(e.label, color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, style = style,
-            modifier = Modifier.padding(horizontal = 2.dp),
+            modifier = Modifier.padding(horizontal = RAIL_NAME_SIDE),
             autoSize = com.pocketstudio.ui.WholeWordsAutoSize(floor, style.fontSize))
     }
 }

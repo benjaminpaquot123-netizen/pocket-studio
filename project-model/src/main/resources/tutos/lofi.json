@@ -173,7 +173,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 3 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Basse : Si♭1 tenu, un rappel, puis la quinte (Fa2). « Copier » : la même figure sur Fa, Ré et Sol, le long de la gamme.",
+          "textPro": "À toi : crée la piste Basse : Si♭0 tenu, un rappel, puis la quinte (Fa1). « Copier » : la même figure sur Fa, Ré et Sol, le long de la gamme.",
           "check": "notes:bass",
           "length": 16,
           "spot": "notes.track",

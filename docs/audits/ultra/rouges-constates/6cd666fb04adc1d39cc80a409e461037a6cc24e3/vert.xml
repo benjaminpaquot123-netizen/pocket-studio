@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.padlive.RepDemoPadPickTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-31T02:23:38.030Z" hostname="vm" time="13.367">
+  <properties/>
+  <testcase name="backGoesUpFromTheFolderToTheFolders" classname="com.pocketstudio.app.padlive.RepDemoPadPickTest" time="10.643"/>
+  <testcase name="thePadAimedAtIsAColouredSubtitle" classname="com.pocketstudio.app.padlive.RepDemoPadPickTest" time="1.157"/>
+  <testcase name="favouritesOfOtherFamiliesAreTold" classname="com.pocketstudio.app.padlive.RepDemoPadPickTest" time="0.993"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepDemoPadPickTest.thePadAimedAtIsAColouredSubtitle
+BenchPristine: Compose's state pump revived before RepDemoPadPickTest.favouritesOfOtherFamiliesAreTold
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

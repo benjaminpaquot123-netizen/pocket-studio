@@ -119,7 +119,7 @@ class VideoExportViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         if (rhythmVm.exportBusy) {
-            _state.value = VideoExportUi(error = tr("Un export est déjà en cours : attends qu'il finisse."))
+            _state.value = VideoExportUi(error = tr("Un partage est déjà en cours : attends qu'il finisse."))
             return
         }
         val app = getApplication<Application>()

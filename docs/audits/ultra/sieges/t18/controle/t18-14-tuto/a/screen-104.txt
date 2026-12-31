@@ -1,0 +1,9 @@
+Écran 104 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 5 La basse 0/5 » [coupé] @ 600,120
+bouton « 6 Le stab (accords) 0/2 » @ 600,178
+bouton « 7 Le riff 0/3 » @ 600,259
+bouton « 8 Ta première partie : le Groove, ta boucle de base 0/2 » @ 600,340
+bouton « 9 Comprendre les parties 0/9 » @ 600,421
+bouton « 10 Construis tes parties 0/7 » [coupé] @ 600,491

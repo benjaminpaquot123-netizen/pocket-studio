@@ -68,7 +68,8 @@ class ProjectCatalogTest {
         val bytes = java.io.ByteArrayOutputStream().also { catalog.exportZip(a, it) }.toByteArray()
         val b = catalog.importZip(bytes.inputStream()).id
         assertNotEquals(a, b)
-        assertEquals("Voyage", catalog.store.load(b)!!.name)
+        // P-05, C18-parcours-08 (was « Voyage » twice): « Dans Mes projets, chaque morceau que l'appli ajoute a un nom à lui. »
+        assertEquals("Voyage 2", catalog.store.load(b)!!.name)
         assertEquals("boum", File(catalog.store.folder(b), "samples/kick.wav").readText())
         assertFalse(File(catalog.store.folder(b), "samples/old.wav").exists())  // unused sounds stay home
         // Not a project: refused, nothing left behind.

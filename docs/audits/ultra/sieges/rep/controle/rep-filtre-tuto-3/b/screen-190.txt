@@ -1,0 +1,61 @@
+Écran 190 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 92  BPM » @ 65,114
+icône « Intro départ mes. 1/80 » ▾ @ 240,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Le volume des morceaux de ce style (−10 LUFS), mesuré sur le passage le plus fort. La sortie monte ou baisse doucement pour y arriver ; l'export s'en approche autant qu'il peut sans écraser le son. » @ 294,196
+bouton « Créer le fichier du morceau » @ 294,296
+texte « Sauvegardé dans Musique › BenStudio : Mon-morceau-20261230-215643.m4a » @ 294,371
+texte « Prêt, mais moins fort que la cible (−1,1 LU) » [coupé] @ 256,413
+icône (liste) « Chapitres » @ 444,465
+texte « Comprendre les parties Chapitre 7/14 · Étape 2/5 · Pro » @ 207,465
+icône ⌄ @ 531,465
+image (rond coché) @ 36,543
+texte « Écoute l'Intro : la boucle seule, comme le disque qu'on vient de poser. » @ 313,564
+texte « Énergie » @ 58,621
+texte « Intro » @ 50,714
+texte « 4 » @ 50,738
+texte « Couplet » @ 136,714
+texte « 16 » @ 135,738
+texte « Refrain » @ 232,714
+texte « 8 » @ 232,738
+texte « Couplet » @ 330,714
+texte « 16 » @ 329,738
+texte « Refrain » @ 426,714
+texte « 8 » @ 426,738
+texte « Couplet » @ 74,783
+texte « 16 » @ 73,807
+texte « Refrain » @ 170,783
+texte « 8 » @ 170,807
+texte « Outro » @ 249,783
+texte « 4 » @ 249,807
+texte « Chaque nombre : la durée de la partie en mesures. » @ 251,844
+texte «  Intro » @ 60,844
+texte «  Couplet » @ 153,844
+texte «  Refrain » @ 259,844
+texte «  Outro » @ 354,844
+texte « ▸ Pourquoi ? » @ 294,882
+icône ← « Précédent » @ 60,975
+bouton ▶ «  Écouter ton résultat » @ 181,975
+bouton ▶ «  Écouter l'exemple » @ 337,975
+bouton → « Étape suivante  » @ 493,975
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 148,1062
+icône ↷ « Rétablir » [désactivé] @ 239,1062
+bouton ▶ « le morceau » @ 338,1062
+texte « 92 Tempo » @ 443,1062
+icône (trois points reliés) « Partager » @ 540,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -317,7 +317,6 @@
   "une fois": "einmal",
   "verrouillé": "gesperrt",
   "vide": "leer",
-  "À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.": "Bei diesem Tempo loopt eine Audiospur nach 64 Takten: Wähl „Ganzer Song“, damit „%s“ komplett spielt.",
   "À la double croche": "Auf Sechzehntel",
   "À la fin :": "Am Ende:",
   "Ça n'a pas marché : %s": "Das hat nicht geklappt: %s",
@@ -398,6 +397,5 @@
   "Le micro ne répond pas : réessaie.": "Das Mikro antwortet nicht: Versuch es noch einmal.",
   "Vider la case": "Feld leeren",
   "Annuler possible": "Rückgängig machbar",
-  "Le morceau écrit par la prise et sa piste « Pads live » seront effacés.": "Der vom Take geschriebene Song und seine Spur „Live-Pads“ werden gelöscht.",
   "Touche ● pour enregistrer ta prise.": "Tippe auf ●, um deinen Take aufzunehmen."
 }

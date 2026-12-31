@@ -29,6 +29,9 @@ internal fun TutoDoors(shell: Shell) {
     var tutoReveal by shell.tutoRevealState
     val guideGo = shell.guideGo
     // --- as it was in AppRoot()
+    // T18-14, V2-154 (a phone lying down): on « Clavier » the keys leave the sound's settings no height at all, so « Coupure »
+    // was nowhere and « Montre-moi »'s finger never came. The « Notes » page scrolls down to those same settings.
+    val lying by androidx.compose.runtime.rememberUpdatedState(androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp && it.screenHeightDp < SHORT_SCREEN_DP })
     LaunchedEffect(tuto) {
         tuto.goes.collect { g ->
             // Tour 11, B2: the tutorial takes the screen somewhere: the Partager sheet over it closes.
@@ -60,6 +63,7 @@ internal fun TutoDoors(shell: Shell) {
                     rhythmVm.selectTrack(g.settings)
                     com.pocketstudio.app.tuto.TutoHints.knobs = g.knobs.toSet()
                     go(AppTab.Synthe)
+                    if (lying) notesRequest++
                     val ids = g.knobs.map { "synth_knob_$it" } + SYNTH_SETTINGS_SPOT
                     if (g.spot) tutoSpot = ids else tutoReveal = RevealAsk(ids)
                 }
@@ -67,6 +71,7 @@ internal fun TutoDoors(shell: Shell) {
                 // name (testers, lot « tuto 4 »: the first strip, the drums', was ringed for the « Accords »).
                 g.strip != null -> {
                     com.pocketstudio.app.tuto.TutoHints.strip = g.strip
+                    com.pocketstudio.app.tuto.TutoHints.stripAsked++
                     go(AppTab.Mixeur)
                     val ids = listOf(if (simpleNow) "mix_strip_${g.strip}" else "console_strip_${g.strip}")
                     if (g.spot) tutoSpot = ids else tutoReveal = RevealAsk(ids)
@@ -75,7 +80,7 @@ internal fun TutoDoors(shell: Shell) {
                     // F01 (TUTOB-22): the 303's step opens its screen (the line written there), not only its sounds.
                     guideGo(com.pocketstudio.app.guide.GuideNav.tutoGo(g.open, rhythmVm.project.value, simpleNow))
                     // No card to close (owner: « Le Guide t'attend… » + « Compris » each time): a ring that goes by itself.
-                    val lit = tutoPlaceFor(guideSpot, tuto.ui.value?.current?.check)
+                    val lit = tutoPlaceFor(guideSpot, tuto.ui.value?.current?.check)?.let { listOfNotNull(g.within) + it }
                     guideSpot = null
                     if (g.spot) tutoSpot = lit else tutoReveal = lit?.let(::RevealAsk)
                 }
@@ -83,3 +88,6 @@ internal fun TutoDoors(shell: Shell) {
         }
     }
 }
+
+/** Lying down under this height (dp), the synth's keys take all the room of the page (a phone, not a tablet). */
+private const val SHORT_SCREEN_DP = 480

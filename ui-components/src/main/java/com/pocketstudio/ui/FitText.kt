@@ -30,9 +30,16 @@ class WholeWordsAutoSize(private val min: TextUnit, private val max: TextUnit, p
         val bottom = if (min.isSp) (min.value / (fontScale / BIG_FONT_FROM).coerceAtLeast(1f)).coerceAtMost(top) else top
         // Tour 5, moyens2: the same steps, searched by halves ([largestFitting]).
         val by = if (step.isSp) step.value.coerceAtLeast(0.25f) else 0.5f
-        return largestFitting(top, bottom, by) { size -> fits(performLayout(constraints, text, size.sp), text.text) }?.sp
-            ?: lowEnough(bottom, by) { size -> performLayout(constraints, text, size.sp).let { it.multiParagraph.height <= it.size.height + 0.5f } }.sp
+        val whole = { size: Float -> fits(performLayout(constraints, text, size.sp), text.text) }
+        // N-padlive-couche-1: a name with a hyphen may end a line there, so a size can fit under one that does not and over
+        // another that does not: the halves could miss it (« Acid-303-Lo / op »). Every step then, from the top.
+        val size = if ('-' in text.text) steps(top, bottom, by).firstOrNull(whole) else largestFitting(top, bottom, by, whole)
+        return size?.sp ?: lowEnough(bottom, by) { size -> performLayout(constraints, text, size.sp).let { it.multiParagraph.height <= it.size.height + 0.5f } }.sp
     }
+
+    /** [top], then every [by] under it, then [bottom]. */
+    private fun steps(top: Float, bottom: Float, by: Float): Sequence<Float> =
+        generateSequence(top) { it - by }.takeWhile { it > bottom } + bottom
 
     /**
      * Tour 9, L10 N2: nothing fits whole, [bottom] is the floor and the text is cut with « … » at its side; but a box lower

@@ -45,11 +45,13 @@ data class LiveClip(
 
     /**
      * This sound put on the pad where [old] was: the pad's own settings stay (volume, group, pitch,
-     * direction, fades, « Tenir » for a loop); the length and the tempo are this sound's.
+     * direction, fades, « Coup », « Tenir » for a loop); the length and the tempo are this sound's.
+     * T18-13, V2-144: a pad in « Coup » stays one, also with a loop on it (back in « Boucle », it has this sound's length).
      */
     fun onPadOf(old: LiveClip?): LiveClip = if (old == null) this else copy(
         gain = old.gain, group = old.group, pitch = old.pitch, reverse = old.reverse,
-        attack = old.attack, release = old.release, hold = old.hold && !oneShot,
+        attack = old.attack, release = old.release,
+        oneShot = oneShot || old.oneShot, hold = old.hold && !oneShot && !old.oneShot,
     )
 
     fun sanitized() = copy(

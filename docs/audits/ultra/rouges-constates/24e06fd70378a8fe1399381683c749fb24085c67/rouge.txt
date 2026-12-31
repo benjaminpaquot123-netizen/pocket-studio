@@ -1,0 +1,3 @@
+parent: 6c8e84d3d1e58ca6c68cff2402a14f83f500ba35
+test: BenchSelfTest#everyIconOfTheAppHasItsShape
+rejoué : 2026-12-31, worktree jetable détaché à 6c8e84d3d1e58ca6c68cff2402a14f83f500ba35, gradle-file.sh, la classe entière : 13 tests, 1 rouge(s) : « java.lang.AssertionError: icons with no shape in IconShapes: [Downloading] » ; vert.xml : la même classe sur 24e06fd70378a8fe1399381683c749fb24085c67

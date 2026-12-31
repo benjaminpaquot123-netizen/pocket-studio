@@ -1,0 +1,21 @@
+fusion: 8f1cd458daa7b2b3e0cfabf3f84c08fdfb979d85
+branche: eq/rep-banc-bases
+tete: 78ab52585e1e8e7f096099a441fd8bc15a10193f
+relecture: docs/audits/ultra/rep-banc-bases-relecture.md
+relu: 79a3b0d80991334e08782a738a5b5fe2c0c0881d
+paquet: banc-bases restes-pistes restes-fil
+selftest commun: docs/audits/ultra/portail/2026-12-30-rep-banc-bases
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

@@ -26,7 +26,7 @@ internal fun RhythmViewModel.copyAcidPageBody(from: Int, to: Int) {
     val filled = before.acid.steps.drop(to * before.stepsPerBar).take(before.stepsPerBar).any { it.gate }
     session.edit { p -> p.copy(acid = p.acid.copyPage(from, to, p.stepsPerBar)) }
     if (project.value.acid == before.acid) {
-        sameBarsSaid = tr("Les mesures %1\$d et %2\$d sont déjà pareilles : rien n'a changé.", from + 1, to + 1)
+        sameBarsSaid = tr("Mesures %1\$d et %2\$d : déjà pareilles, rien n'a changé.", from + 1, to + 1)
         _notice.value = sameBarsSaid
         return
     }
@@ -35,7 +35,7 @@ internal fun RhythmViewModel.copyAcidPageBody(from: Int, to: Int) {
     sameBarsSaid?.let { _notice.compareAndSet(it, null) }
     // V1-051, V1-154: said, with « Annuler »; a bar already filled is named as replaced.
     saidDone(
-        if (filled) tr("La mesure %1\$d était remplie : elle est remplacée par la mesure %2\$d.", to + 1, from + 1)
-        else tr("Mesure %1\$d copiée dans la mesure %2\$d.", from + 1, to + 1),
+        if (filled) tr("Mesure %1\$d : elle était remplie, elle est remplacée par la mesure %2\$d.", to + 1, from + 1)
+        else tr("Mesure %1\$d : copiée dans la mesure %2\$d.", from + 1, to + 1),
     )
 }

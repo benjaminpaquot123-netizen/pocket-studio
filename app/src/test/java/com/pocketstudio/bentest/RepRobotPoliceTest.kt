@@ -1,5 +1,7 @@
 package com.pocketstudio.bentest
 
+import org.junit.Assert.assertEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -27,37 +29,43 @@ class RepRobotPoliceTest {
     /** What a run in the normal font leaves grey: the recipes whose steps ask for the big font. */
     private val demandent = Scenarios.TOUTES.filter { s -> s.geste.orEmpty().substringAfter('|').split(';').any { it.trim() == "grand" } }
 
-    private fun ouvrir(candidats: List<Robot.Candidat> = emptyList()) =
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(), candidats) }
+    private fun ouvrir(ids: List<String>) {
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids)))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        joues = e.joues
+    }
 
+    private var joues: List<Pair<Int, List<String>>> = emptyList()
+
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): said in the pack that holds them, before they are played. */
     @Test
-    fun theHomeNamesEveryTestThatNeedsTheBigFont() {
+    fun thePackNamesEveryTestThatNeedsTheBigFont() {
         assertTrue(demandent.map { it.id }.toString(), demandent.size >= 6)
-        ouvrir()
+        val offerts = PaquetsListe.TOUS.flatMap { it.ids }.toSet()
+        assertTrue("the packs hold some", demandent.any { it.id in offerts })
+        ouvrir(demandent.map { it.id })
         val texte = compose.onNodeWithTag("bentest_police").performScrollTo()
         demandent.forEach { texte.assertTextContains(Scenarios.phrase(Scenarios.clair(it.label)), substring = true) }
         texte.assertTextContains("Taille de la police au maximum", substring = true)
-        // The checklist's control that Benjamin judges himself (DIALOG-14) needs it too.
-        texte.assertTextContains("un dossier de sons", substring = true)
+        assertTrue("none played in the normal font", joues.isEmpty())
     }
 
+    /** The pack's own only: a check of another pack is not named. */
     @Test
-    fun theRetestListNamesTheTickedOnesOnly() {
-        val grand = demandent.first()
-        val autre = Scenarios.TOUTES.first { it !in demandent }
-        ouvrir(listOf(Robot.Candidat(grand.id, grand.label, null, true, ""), Robot.Candidat(autre.id, autre.label, null, true, "")))
-        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_retest").performScrollTo().performClick()
+    fun thePackNamesItsOwnOnly() {
+        val (grand, autre) = demandent
+        ouvrir(listOf(grand.id))
         compose.onNodeWithTag("bentest_police").performScrollTo().assertTextContains(Scenarios.phrase(Scenarios.clair(grand.label)), substring = true)
-        compose.onNodeWithTag("bentest_retest_${grand.id}").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_police").assertDoesNotExist()
+        assertTrue(compose.onAllNodesWithText(Scenarios.phrase(Scenarios.clair(autre.label)), substring = true).fetchSemanticsNodes().isEmpty())
     }
 
-    /** Garde: with the big font already set, nothing goes grey for it, so nothing is said. */
+    /** Garde: with the big font already set, nothing goes grey for it, so nothing is said and they are played. */
     @Test
     fun withTheBigFontNothingIsSaid() {
         RuntimeEnvironment.setFontScale(1.3f)
-        ouvrir()
+        ouvrir(demandent.map { it.id })
         compose.onNodeWithTag("bentest_police").assertDoesNotExist()
+        assertEquals(1, joues.size)
     }
 }

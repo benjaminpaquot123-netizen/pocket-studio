@@ -1,12 +1,9 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -33,25 +30,11 @@ class MenuTest1215Test {
     @get:Rule
     val tmp = TemporaryFolder()
 
-    /**
-     * M1: every test has its own button on the first screen, nothing to unfold. Replaces the « folded by default » part of
-     * MenusV19Test.theHomeSaysWhyWhatIsLeftAndHasOneMainButton and the « Autres tests » click of MenuUniqueTest.oneMenuAtTheEntry.
-     */
-    /**
-     * Lot BOUTONS-V37 (Benjamin 2026-12-17) replaces « every test has its button on the first screen, « Autres tests »
-     * folds nothing » (everyTestHasItsButtonOnTheFirstScreen): the two big buttons and Benjamin's own tools are on the
-     * first screen; the tests that replay green steps come back with one touch on « Autres tests ».
-     */
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. ») replaces lot BOUTONS-V37's two buttons and folded « Autres tests »: only the packs. */
     @Test
-    fun theTwoButtonsFirstTheOthersFolded() {
+    fun onlyThePacksOnTheFirstScreen() {
         compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
-        listOf("bentest_jamais", "bentest_controler", "bentest_oreille", "bentest_micro", "bentest_remix").forEach { compose.onNodeWithTag(it).assertExists() }
-        val plies = listOf("bentest_tout", "bentest_scenarios", "bentest_guides", "bentest_moteur_seul", "bentest_moteur_seul_long", "bentest_lancer", "bentest_retest")
-        plies.forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
-        val autres = compose.onNodeWithTag("bentest_autres").fetchSemanticsNode()
-        assertTrue("« Autres tests » folds", autres.config.contains(SemanticsActions.OnClick))
-        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
-        plies.forEach { compose.onNodeWithTag(it).assertExists() }
+        compose.seulementLesPaquets()
         compose.onNodeWithTag("bentest_titre").assertTextContains("BenStudio Test v37.7")
     }
 

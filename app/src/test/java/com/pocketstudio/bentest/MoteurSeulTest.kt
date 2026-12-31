@@ -1,11 +1,9 @@
 package com.pocketstudio.bentest
 
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -206,13 +204,11 @@ class MoteurSeulTest {
         assertEquals(avantLaPremiere, r.commandes)
     }
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. ») replaces « Moteur seul » button (ms1_theHomeButtonStartsMoteurSeul); the run itself stays, tested here: the home holds only the packs and the report. */
     @Test
-    fun ms1_theHomeButtonStartsMoteurSeul() {
-        var lance = 0
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startMoteurSeul = { lance++ })) }
-        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_moteur_seul").performScrollTo().performClick()
-        assertEquals(1, lance)
+    fun ms1_moteurSeulLeftTheHome() {
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
+        compose.seulementLesPaquets()
     }
 
     @Test

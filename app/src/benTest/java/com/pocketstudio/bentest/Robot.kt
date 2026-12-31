@@ -58,6 +58,8 @@ import kotlin.concurrent.thread
 object Robot {
     data class Etat(
         val running: Boolean = false,
+        /** This run asks Benjamin timed questions: he must stay near the phone ([Paquets.Besoin.PRESENCE]). */
+        val presence: Boolean = false,
         /** The step being done, as Benjamin reads it. */
         val step: String? = null,
         /** A question waiting for Benjamin's answer. */
@@ -80,6 +82,8 @@ object Robot {
         val joues: Int = 0,
         /** Tests failed by the robot, played again when the run goes on (v18). */
         val aRejouer: Int = 0,
+        /** Lot BENTEST-NEUF: the pack the robot plays (or played last), null for another run. */
+        val paquet: Int? = null,
     ) {
         /** The home's count: « 83 tests déjà joués », or « 12 déjà faits, 3 à rejouer » when some are to play again (v18). */
         val accueil: String
@@ -109,6 +113,12 @@ object Robot {
     /** « Tests guidés » (lot A2): an output changed, the battery saver; Benjamin does the gesture, never at night. */
     const val GUIDES = "guides"
 
+    /** Lot BENTEST-NEUF: one of the packs of the home ([PaquetsListe]); the only run the home starts. */
+    const val PAQUET = "paquet"
+
+    /** A pack is played in one go: more than any pack, so a test cut by the app's death is played again once ([Passage.partie]). */
+    private const val D_UN_TRAIT = 1_000
+
     private val _etat = MutableStateFlow(Etat())
     val etat: StateFlow<Etat> = _etat
     private val answers = LinkedBlockingQueue<Boolean>()
@@ -131,7 +141,81 @@ object Robot {
     private fun paquetFile(context: Context) = File(dir(context), "paquet.txt")
     fun paquet(context: Context): String = runCatching { paquetFile(context).readText().trim() }.getOrNull()?.takeIf { it in Scenarios.PAQUETS } ?: Scenarios.RAPIDE
 
-    fun passage(context: Context): String = runCatching { passageFile(context).readText().trim() }.getOrNull()?.takeIf { it == TOUT || it == ECLAIR || it == OREILLE || it == MICRO || it == SCENARIOS || it == GUIDES } ?: ECLAIR
+    fun passage(context: Context): String = runCatching { passageFile(context).readText().trim() }.getOrNull()?.takeIf { it == TOUT || it == ECLAIR || it == OREILLE || it == MICRO || it == SCENARIOS || it == GUIDES || it == PAQUET } ?: ECLAIR
+
+    /** Lot BENTEST-NEUF: the packs' answers, the robot's and Benjamin's, on the disk after each one. */
+    fun reponsesPaquets(context: Context) = Recette.Carnet(File(dir(context), "paquets.tsv"), BenTestVersion.NOM)
+    /** What the robot could not judge and Benjamin can: asked by hand, with the robot's reason. */
+    fun aLaMain(context: Context) = Recette.Carnet(File(dir(context), "a-la-main.tsv"), BenTestVersion.NOM)
+    private fun numeroFile(context: Context) = File(dir(context), "paquet-numero.txt")
+    fun numeroPaquet(context: Context): Int? = runCatching { numeroFile(context).readText().trim().toInt() }.getOrNull()
+
+    /** The packs' answers and the checks left to Benjamin (id to the robot's reason), as the home shows them. */
+    data class Reponses(val notes: Map<String, Recette.Note> = emptyMap(), val aLaMain: Map<String, String> = emptyMap())
+
+    private val _reponses = MutableStateFlow(Reponses())
+    val reponses: StateFlow<Reponses> = _reponses
+
+    /** Reads the robot's logbook into the packs' answers (never over one already there), then shows them. */
+    @Synchronized
+    fun synchroniser(context: Context) {
+        val notes = reponsesPaquets(context)
+        val main = aLaMain(context)
+        if (passage(context) == PAQUET) runCatching {
+            Paquets.reporter(carnet(context).lines(), retest(context).orEmpty().toList(), notes, main)
+        }
+        runCatching { _reponses.value = Reponses(notes.lire(), main.lire().mapValues { it.value.texte }) }
+    }
+
+    /** Benjamin's answer to a check, on the disk at once. */
+    @Synchronized
+    fun repondre(context: Context, id: String, reponse: Recette.Reponse, texte: String = "") {
+        runCatching { reponsesPaquets(context).noter(id, reponse, texte) }
+        // The answer on screen stays even if the disk failed.
+        _reponses.update { it.copy(notes = it.notes + (id to Recette.Note(reponse, texte, BenTestVersion.NOM))) }
+    }
+
+    /** « Refaire ce paquet »: its answers are forgotten, the other packs' stay. */
+    @Synchronized
+    fun refaire(context: Context, paquet: PaquetsListe.Paquet) {
+        if (_etat.value.running) return
+        synchroniser(context)
+        val notes = reponsesPaquets(context)
+        val main = aLaMain(context)
+        runCatching { paquet.ids.forEach { if (it in notes.lire()) notes.effacer(it); if (it in main.lire()) main.effacer(it) } }
+        listOf(captures(context), sons(context)).flatMap { it.listFiles()?.toList().orEmpty() }
+            .forEach { if (Paquets.proprietaire(it) in paquet.ids) it.delete() }
+        runCatching { carnet(context).add(Carnet.REFAIT, "paquet", paquet.ids.joinToString(" ")) }
+        // The logbook's run is over with: read again, it would give the old answers back.
+        if (passage(context) == PAQUET) runCatching { carnet(context).nouveauPassage(BenTestVersion.NOM); Retest.ecrireChoix(retestFile(context), emptySet()) }
+        runCatching { _reponses.value = Reponses(notes.lire(), main.lire().mapValues { it.value.texte }) }
+    }
+
+    /**
+     * Plays [ids] of pack [numero]. The same pack stopped on the way goes on where it was (a test cut by the app's
+     * death is played again once, then noted); else a new run begins with what has no answer yet.
+     */
+    fun jouer(app: Application, numero: Int, ids: List<String>) {
+        if (_etat.value.running || ids.isEmpty()) return
+        synchroniser(app)
+        val lines = carnet(app).lines()
+        val memes = passage(app) == PAQUET && numeroPaquet(app) == numero && retest(app).orEmpty().containsAll(ids)
+        if (memes && lines.any { it.kind == Carnet.DEBUT } && lines.none { it.kind == Carnet.FINI }) return start(app)
+        runCatching { dir(app).mkdirs(); numeroFile(app).writeText(numero.toString()) }
+        start(app, PAQUET, retest = ids.toSet())
+    }
+
+    private class ArretDemande : RuntimeException()
+
+    @Volatile
+    private var arret = false
+
+    /** The pack and the checks that wait for the microphone's permission (kept here: the screen may be made again meanwhile). */
+    @Volatile
+    var microEnAttente: Pair<Int, List<String>>? = null
+
+    /** « Arrêter après ce contrôle »: the run stops before the next one; the pack goes on from there later. */
+    fun arreter() { arret = true }
 
     /** « Retester les corrections »: the ids chosen (the file exists only for such a run), and the last « Tout tester » kept (ids and lights). */
     private fun retestFile(context: Context) = File(dir(context), "retest.txt")
@@ -161,7 +245,7 @@ object Robot {
     /** The steps' names and labels (the work is only done by a run). */
     internal fun etapes(context: Context, passage: String = passage(context), retest: Boolean = true): List<Etape> {
         val j = Journey(InAppDriver(LooperMainThread()))
-        val all = when (passage) {
+        fun offre(which: String): List<Etape> = when (which) {
             // The checklist and a retest offer every scenario too.
             TOUT -> ToutTester(j, NativeSonde, NoAppli, carnet(context), captures(context)).etapes().let { tout ->
                 // Lot BENTEST-V19: the v19 checks are « Tout tester »'s first steps.
@@ -178,8 +262,10 @@ object Robot {
             MICRO -> EcouteMicro(Pose(EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)), j), MicroReel(context), HautParleurReel(context), carnet(context), sons(context), ailleurs = { SortieSon.lire(context) }).etapes()
             SCENARIOS -> Scenarios(j, NativeSonde, NoAppli, carnet(context), captures(context), paquet = paquet(context)).etapes()
             GUIDES -> Epreuves(j, NativeSonde, NoAppli, carnet(context), captures(context)).guides()
+            PAQUET -> listOf(TOUT, GUIDES, MICRO, OREILLE).flatMap(::offre)
             else -> EssaiEclair(j, NativeSonde, NoAppli, carnet(context), captures(context)).etapes()
         }
+        val all = offre(passage)
         return subset(all, passage, if (retest) retest(context) else null, vertsAvant(context))
     }
 
@@ -189,6 +275,8 @@ object Robot {
      * (only for « Tout tester »). The opening is always kept: the steps after it need the studio open.
      */
     internal fun subset(all: List<Etape>, passage: String, chosen: Set<String>?, verts: Set<String> = emptySet()): List<Etape> {
+        // Lot BENTEST-NEUF: a pack plays its own checks, whatever an older version said of them.
+        if (passage == PAQUET) return Paquets.etapes(all, chosen.orEmpty())
         val offered = all.filter {
             it.name !in Scenarios.PASSES_V23 && it.name !in Scenarios.VERTS_ROBOT_V23 && (it.name !in verts || it.name in Retest.PREALABLES)
         }
@@ -251,7 +339,7 @@ object Robot {
 
     private fun verdict(lines: List<Carnet.Ligne>, steps: List<Etape>, passage: String): String =
         when (passage) {
-            TOUT, MICRO, GUIDES -> Rapport.bilanFeux(lines, steps).verdict()
+            TOUT, MICRO, GUIDES, PAQUET -> Rapport.bilanFeux(lines, steps).verdict()
             OREILLE -> QuestionsOreille.verdict(lines)
             SCENARIOS -> Scenarios.verdict(lines)
             else -> Rapport.bilan(lines, steps).verdict()
@@ -260,12 +348,13 @@ object Robot {
     /** What the screen shows when it opens: a run over, or one the app died in. */
     fun look(context: Context) {
         if (_etat.value.running) return
+        synchroniser(context)
         val c = carnet(context)
         val lines = c.lines()
         val passage = passage(context)
         val steps = etapes(context, passage)
         val point = Progression.de(lines, steps)
-        val etat = etatDe(point, lines, steps, passage, nExtraits(context))
+        val etat = etatDe(point, lines, steps, passage, nExtraits(context)).copy(paquet = if (passage == PAQUET) numeroPaquet(context) else null)
         val marque = runCatching { menuFile(context).readText().trim().toInt() }.getOrNull()
         _etat.value = if (resteAuMenu(marque, c.toutes().size)) auMenu(etat) else etat
     }
@@ -315,14 +404,19 @@ object Robot {
     fun start(app: Application, passage: String? = null, retest: Set<String>? = null, paquet: String? = null) {
         if (_etat.value.running) return
         if (passage != null) runCatching {
-            dir(app).mkdirs(); passageFile(app).writeText(passage)
+            dir(app).mkdirs()
+            // Robot R1 (D2): a button of the menu begins a new run; a pick-up ([passage] null) stays in the same one.
+            // Before the files that name the run: the app dead in between never reads the old run's end as the new one's.
+            carnet(app).nouveauPassage(BenTestVersion.NOM)
+            passageFile(app).writeText(passage)
             if (paquet != null) paquetFile(app).writeText(paquet)
             if (retest != null) Retest.ecrireChoix(retestFile(app), retest) else retestFile(app).delete()
-            // Robot R1 (D2): a button of the menu begins a new run; a pick-up ([passage] null) stays in the same one.
-            carnet(app).nouveauPassage(BenTestVersion.NOM)
         }
         val which = passage(app)
-        _etat.value = Etat(running = true, passage = which)
+        val numero = if (which == PAQUET) numeroPaquet(app) else null
+        arret = false
+        val presence = numero != null && retest(app).orEmpty().any { Paquets.besoin(it) == Paquets.Besoin.PRESENCE }
+        _etat.value = Etat(running = true, presence = presence, passage = which, paquet = numero)
         val tracker = Tracker.install(app)
         tracker.keepScreenOn = true
         val sorties = Sorties(carnet(app), ramener = { bringStudioBack(app, tracker) })
@@ -343,7 +437,7 @@ object Robot {
             }
             val appli = AppliReelle(app, main, tracker)
             val shots = captures(app).apply { mkdirs() }
-            val all = when (which) {
+            fun offre(quoi: String): List<Etape> = when (quoi) {
                 TOUT -> ToutTester(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes().let { tout ->
                     // The v19 checks run first (lot BENTEST-V19); a retest may have chosen scenarios: they run in the same list.
                     val scen = Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = Scenarios.TOUS, enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
@@ -362,11 +456,13 @@ object Robot {
                 }
                 SCENARIOS -> Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche).etapes()
                 GUIDES -> Epreuves(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran).guides()
+                PAQUET -> listOf(TOUT, GUIDES, MICRO, OREILLE).flatMap(::offre)
                 else -> EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran).etapes()
             }
+            val all = offre(which)
             val steps = subset(all, which, retest(app))
             // A scenario the app died in: its clues (the ones taken as it died, else the screen now).
-            val clues = if (which == SCENARIOS) Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche) else null
+            val clues = if (which == SCENARIOS || which == PAQUET) Scenarios(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran, saisir = driver::saisir, regler = driver::regler, paquet = paquet(app), enHaut = driver::enHaut, texte = driver::texte, taillePolice = driver::taillePolice, textes = driver::textes, bornes = driver::bornes, coche = driver::coche) else null
             // v18 (W2, W3): before each test the feedback bubble is put away, and after a failure the robot goes back to the studio.
             val remise = Remise(
                 Journey(doigt), appli, c, EssaiEclair(Journey(doigt), NativeSonde, appli, c, shots, ecran = driver::ecran),
@@ -377,7 +473,7 @@ object Robot {
             if (!bulleFile.isFile) runCatching { bulleFile.parentFile?.mkdirs(); bulleFile.writeText(SettingsStore.state.value.retoursMode.toString()) }
             val bulle = runCatching { bulleFile.readText().trim() == "true" }.getOrDefault(false)
             val passage = Passage(
-                c, steps, crashText = { CrashReporter.pendingCrash() }, onCrash = { clues?.apresPlantage(it) }, compteur = true, partie = if (which == TOUT) PARTIE else 0,
+                c, steps, crashText = { CrashReporter.pendingCrash() }, onCrash = { clues?.apresPlantage(it) }, compteur = true, partie = when (which) { TOUT -> PARTIE; PAQUET -> D_UN_TRAIT; else -> 0 },
                 avant = { e, rate ->
                     ecarterPastille(app, main)
                     // The way back to the studio has its own time (the test's is armed after it); v19 (FIX-PADLIVE): before
@@ -397,12 +493,15 @@ object Robot {
             val debut = c.lines().size
             runCatching {
                 passage.run { e ->
+                    if (which == PAQUET) synchroniser(app)
+                    if (arret) throw ArretDemande()
                     Garde.etape(e.name, e.maxMs)
                     driver.deadlineMs = System.currentTimeMillis() + e.maxMs
                     sorties.etape = e.name
                     _etat.update { it.copy(step = e.label, numero = passage.numero(e), total = passage.total) }
                 }
-            }.onFailure { c.add(Carnet.NOTE, "robot", "arrêt : $it") }
+            }.onFailure { if (it !is ArretDemande) c.add(Carnet.NOTE, "robot", "arrêt : $it") }
+            if (which == PAQUET) synchroniser(app)
             // Lot H, H2: the recette's controls the robot judged get its answer (green OK, red not OK).
             if (which == TOUT || which == SCENARIOS) runCatching { RecetteRobot.reporter(c.lines().drop(debut), recette(app)) }
             if (bulle) runCatching { main.run { SettingsStore.update(app) { it.copy(retoursMode = true) } } }
@@ -418,7 +517,7 @@ object Robot {
                 Retest.ecrire(f, Retest.fusion(Retest.lire(f), Rapport.feux(c.lines(), passage.etapes)))
             }
             val lines = c.lines()
-            _etat.value = etatDe(Progression.de(lines, passage.etapes), lines, passage.etapes, which, nExtraits(app))
+            _etat.value = etatDe(Progression.de(lines, passage.etapes), lines, passage.etapes, which, nExtraits(app)).copy(paquet = numero)
             bringBack(app)
         }
     }
@@ -439,6 +538,8 @@ object Robot {
         retestFile(context).delete()
         captures(context).deleteRecursively()
         sons(context).deleteRecursively()
+        listOf(reponsesPaquets(context).file, aLaMain(context).file, numeroFile(context)).forEach { it.delete() }
+        _reponses.value = Reponses()
         _etat.value = Etat()
     }
 
@@ -515,54 +616,69 @@ object Robot {
         )
     }
 
-    /** « Envoyer le rapport »: the zip written, then Android's share menu (nothing leaves by itself). */
+    /** What the report would hold, said before it is sent; null when no pack is green. */
+    data class Annonce(val texte: String, val detail: String, val extraits: Int)
+
+    fun annonce(context: Context): Annonce? {
+        // Unreadable answers are an error to say, never « no green pack » ([synchroniser] keeps quiet about them).
+        reponsesPaquets(context).lire()
+        synchroniser(context)
+        val notes = _reponses.value.notes
+        val verts = Paquets.verts(notes)
+        val texte = Paquets.annonce(verts) ?: return null
+        return Annonce(texte, Paquets.avancement(verts.flatMap { it.ids }, notes).detail(), images(context, verts).count { it.extension == "wav" })
+    }
+
+    /** « Envoyer »: the zip written, then Android's share menu (nothing leaves by itself). False with no green pack. */
     fun share(context: Context): Boolean {
+        val zip = writeReport(context) ?: return false
         // V17-3: the share menu over the robot's screen during a run is not an exit of the app.
         sorties?.envoi()
-        val zip = writeReport(context)
         return WavExporter.share(context, listOf(zip.zip), "Envoyer le rapport", subject = "BenStudio Test : rapport ${AppInfo.versionName}")
     }
 
-    fun writeReport(context: Context): RapportZip.Ecrit {
-        val c = carnet(context)
-        val lines = runCatching { c.lines() }.getOrDefault(emptyList())
-        val passage = passage(context)
-        val steps = runCatching { etapes(context, passage) }.getOrDefault(emptyList())
-        // V2: a report sent before the run's end says how far it went. MS28-08: not after a « Moteur seul » run alone
-        // (no robot line at all), where « 0 joué sur 5 » would read as a run that failed. Only when that run is the
-        // latest thing done: a robot run begun after it (its carnet newer) keeps its « partiel ».
-        val moteurSeulSeul = lines.isEmpty() && File(context.filesDir, MoteurSeul.RAPPORT).let { f ->
-            f.isFile && (!c.file.isFile || f.lastModified() >= c.file.lastModified())
-        }
-        val about = about(context) + listOfNotNull(Progression.de(lines, steps).partiel()?.takeUnless { moteurSeulSeul }?.let { "Rapport" to it })
-        fun rapportMd() = Rapport.markdown(lines, steps, about, tout = passage == TOUT || passage == MICRO || passage == SCENARIOS || passage == GUIDES, enBref = passage == TOUT, retest = if (passage == TOUT) retest(context)?.let { Retest.choisies(steps) } else null, oreille = passage == OREILLE, micro = passage == MICRO, scenarios = passage == SCENARIOS, avant = runCatching { c.anciennes() }.getOrDefault(emptyList()))
+    /** The pictures and the 2 s extracts of the checks of [verts], nothing of another pack. */
+    private fun images(context: Context, verts: List<PaquetsListe.Paquet>): List<File> {
+        val ids = verts.flatMap { it.ids }.toSet()
+        return listOf(captures(context), sons(context)).flatMap { d -> d.listFiles()?.sortedBy { it.name }.orEmpty() }
+            .filter { Paquets.proprietaire(it) in ids }
+    }
+
+    /**
+     * Lot BENTEST-NEUF (Benjamin, 2026-12-29: « quand on clique en bas sur générer rapport il prend uniquement les
+     * vert »): the green packs with all their answers, ❌ and « passé » included, their lines of the logbook, their
+     * pictures. Nothing of an unfinished pack; null (and no file) when no pack is green.
+     */
+    fun writeReport(context: Context): RapportZip.Ecrit? {
+        synchroniser(context)
+        val notes = _reponses.value.notes
+        val verts = Paquets.verts(notes)
+        if (verts.isEmpty()) return null
+        val ids = verts.flatMap { it.ids }.toSet()
+        val about = about(context)
+        val lines = Paquets.derniersEssais(runCatching { carnet(context).toutes() }.getOrDefault(emptyList()), ids)
+        val titres = runCatching { etapesPaquets(context).associate { it.name to it.label } }.getOrDefault(emptyMap())
         val texts = buildList {
             // Always sendable: a part that cannot be written says so, the others go.
             fun part(name: String, text: () -> String?) = runCatching(text).fold({ t -> t?.let { add(name to it) } }, { add(name to "illisible : $it") })
-            // MS-01: « Moteur seul » leaves its lines on the phone; they head the report, and alone when nothing else ran.
-            val moteurSeul = File(context.filesDir, MoteurSeul.RAPPORT).takeIf { it.isFile }?.let { f -> runCatching { f.readText() }.getOrNull() }
-            val enTete = moteurSeul?.let { t -> runCatching { MoteurSeul.markdown(t) }.getOrNull() }
-            part("rapport.md") { if (enTete != null && lines.isEmpty()) enTete else if (enTete == null) rapportMd() else enTete + "\n" + runCatching { rapportMd() }.getOrElse { "illisible : $it" } }
-            moteurSeul?.let { t -> part("moteur-seul.tsv") { t } }
-            part("mesures.json") { Rapport.json(lines, about) }
-            if (passage == SCENARIOS) {
-                part("scenarios.json") { Scenarios.json(lines, about) }
-                part("resume.md") { Scenarios.resume(lines, about) }
+            part("rapport.md") { Paquets.rapport(verts, notes, about, runCatching { Rapport.journalDAvant(lines) }.getOrDefault("")) { id -> Paquets.controle(id)?.geste ?: titres[id] ?: id } }
+            part("reponses.tsv") {
+                "paquet\tcontrole\treponse\tremarque\tversion\n" + verts.joinToString("") { p ->
+                    p.ids.joinToString("") { id -> notes.getValue(id).let { n -> "${p.numero}\t$id\t${n.reponse.code}\t${n.texte}\t${n.version ?: "?"}\n" } }
+                }
             }
-            part("carnet.tsv") { if (c.file.isFile) c.file.readText() else "" }
-            // Robot R1 (D2): the logbook of the version before an update, apart (never counted in this report's verdict).
-            if (c.avantFile.isFile) part(Carnet.AVANT) { c.avantFile.readText() }
-            part("journal.json") { runCatching { JournalJson.current(about) }.getOrDefault("{}") }
-            part("plantage.txt") { CrashReporter.pendingCrash() }
-            // Lot C: every recette part begun, even unfinished, goes with the one « Générer le rapport ».
-            part("recette.md") { Recette.rapport(recette(context).lire(), version = BenTestVersion.NOM) }
+            part("mesures.json") { Rapport.json(lines, about) }
+            part("carnet.tsv") { lines.joinToString("") { l -> listOf(l.atMs.toString(), l.kind, l.step, l.text.replace('\t', ' ').replace('\n', ' ')).joinToString("\t") + "\n" } }
         }
-        val pictures = captures(context).listFiles()?.sortedBy { it.name }?.map { "captures/${it.name}" to it }.orEmpty() +
-            sons(context).listFiles()?.sortedBy { it.name }?.map { "sons/${it.name}" to it }.orEmpty()
+        val pictures = images(context, verts).map { (if (it.extension == "wav") "sons/" else "captures/") + it.name to it }
         val out = File(File(context.cacheDir, "exports"), "rapport-benstudio-test-" + SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(Date()) + ".zip")
         out.parentFile?.listFiles { f -> f.name.startsWith("rapport-benstudio-test-") }?.forEach { it.delete() }
         return RapportZip.write(out, texts, pictures)
     }
+
+    /** Every robot step a pack may hold, for its label. */
+    internal fun etapesPaquets(context: Context): List<Etape> =
+        (etapes(context, TOUT, retest = false) + listOf(GUIDES, MICRO, OREILLE).flatMap { etapes(context, it, retest = false) }).distinctBy { it.name }
 }
 
 /** The engine's numbers (read only, from any thread: the app's own screens read them the same way). */

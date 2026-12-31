@@ -2,10 +2,7 @@ package com.pocketstudio.bentest
 
 import android.app.Application
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -96,9 +93,13 @@ class ProgrammeV23Test {
         assertEquals(1, Robot.subset(avec, Robot.TOUT, null).size)
     }
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): the four failures of v23 are not a button any more, they are in the packs. */
     @Test
-    fun theHomeCountsFourToRedo() {
-        compose.setContent { BenTestScreen(Robot.Etat(joues = 3), emptyList(), BenTestActions()) }
-        compose.onNodeWithTag("bentest_rates").performScrollTo().assertTextContains("(4)", substring = true)
+    fun theFourToRedoAreInThePacks() {
+        val offerts = PaquetsListe.TOUS.flatMap { it.ids }
+        // « images » is asked once, by its more precise twin (docs/audits/ultra/bentest-neuf-retires.tsv: no duplicate, sentence 6).
+        val attendus = ratesV23 - "images" + "v12_p1_lumieres_images"
+        assertTrue("${attendus - offerts.toSet()}", offerts.containsAll(attendus))
+        assertTrue(offerts.none { it in reussisV23 || it in vertsRobotV23 })
     }
 }

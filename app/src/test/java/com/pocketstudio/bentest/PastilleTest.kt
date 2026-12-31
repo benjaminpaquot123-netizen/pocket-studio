@@ -2,10 +2,6 @@ package com.pocketstudio.bentest
 
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.SemanticsNode
@@ -20,7 +16,6 @@ import androidx.core.view.WindowInsetsCompat
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.pocketstudio.app.journey.ComposeRuleDriver
 import com.pocketstudio.app.nav.AppHarness
-import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -114,23 +109,11 @@ class PastilleTest {
         assertEquals(0, compose.onAllNodesWithTag(Pastille.TAG, useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false).size)
     }
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): the « part » of the pill is the pack on its way. */
     @Test
-    fun theControlsScreenShowsThePill() {
-        val parties = Recette.parties()
-        val last = parties.lastIndex
-        compose.setContent {
-            PocketStudioTheme {
-                androidx.compose.foundation.layout.Column(
-                    androidx.compose.ui.Modifier.fillMaxSize().background(com.pocketstudio.ui.Neon.Background).statusBarsPadding().padding(16.dp),
-                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-                ) { RecetteEcran(last, parties, emptyMap(), { _, _ -> }, {}, {}) }
-            }
-        }
-        compose.waitForIdle()
-        val expected = Pastille.recette(last, parties.map { it.size }, 1)
-        assertTrue(expected, expected.startsWith("Partie ${parties.size}/${parties.size} · Test ${parties.dropLast(1).sumOf { it.size } + 1} / "))
-        val pills = compose.onAllNodesWithTag(Pastille.TAG, useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false)
-        assertEquals("the controls screen shows the pill", 1, pills.size)
-        compose.activity.window.decorView.captureRoboImage("build/outputs/roborazzi/c2/pastille_controle.png")
+    fun thePillSaysThePackAndTheTest() {
+        assertEquals("Paquet 2 · Test 7 / 50", Pastille.duRobot(Robot.Etat(running = true, paquet = 2, numero = 7, total = 50)))
+        assertEquals("nothing before the first check", null, Pastille.duRobot(Robot.Etat(running = true, paquet = 2)))
+        assertEquals("nothing once stopped", null, Pastille.duRobot(Robot.Etat(paquet = 2, numero = 7, total = 50)))
     }
 }

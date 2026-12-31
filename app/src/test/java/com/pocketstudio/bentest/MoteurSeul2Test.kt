@@ -4,7 +4,6 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -158,24 +157,25 @@ class MoteurSeul2Test {
         assertNull(MoteurSeul.markdown(""))
     }
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « quand on clique en bas sur générer rapport il prend uniquement les vert »): a « Moteur seul » run alone makes no report, and never rides with the green packs. */
     @Test
-    fun ms01_generateReportCarriesMoteurSeulAndNoEmptyEssaiEclair() {
+    fun ms01_generateReportCarriesOnlyTheGreenPacksAndNoEmptyEssaiEclair() {
         val app = RuntimeEnvironment.getApplication()
         val fichier = File(app.filesDir, MoteurSeul.RAPPORT)
         fichier.delete()
+        Robot.dir(app).deleteRecursively()
         passer(Faux(), fichier, "v27")
-        val zip = Robot.writeReport(app).zip
-        ZipFile(zip).use { z ->
-            val tsv = z.getEntry("moteur-seul.tsv")
-            assertTrue("moteur-seul.tsv in the zip: ${z.entries().toList().map { it.name }}", tsv != null)
-            assertEquals(fichier.readText(), z.getInputStream(tsv).readBytes().toString(Charsets.UTF_8))
+        assertNull("nothing green, no report", Robot.writeReport(app))
+        PaquetsListe.TOUS[0].ids.forEach { Robot.repondre(app, it, Recette.Reponse.OUI) }
+        ZipFile(Robot.writeReport(app)!!.zip).use { z ->
+            assertNull(z.getEntry("moteur-seul.tsv"))
             val md = z.getInputStream(z.getEntry("rapport.md")).readBytes().toString(Charsets.UTF_8)
-            assertTrue(md.take(200), md.startsWith("# Moteur seul"))
+            assertTrue(md.take(200), md.startsWith("# Rapport BenStudio Test"))
             assertFalse(md, md.contains("essai éclair"))
             assertFalse(md, md.contains("0 joué sur"))
         }
         fichier.delete()
-        ZipFile(Robot.writeReport(app).zip).use { z -> assertNull("no moteur-seul file, no part", z.getEntry("moteur-seul.tsv")) }
+        Robot.dir(app).deleteRecursively()
     }
 
     @Test
@@ -193,16 +193,11 @@ class MoteurSeul2Test {
         assertEquals(noms.size, lignes.size)
     }
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. ») replaces the long « Moteur seul » button: the home holds only the packs and the report. */
     @Test
-    fun ms03_theLongButtonStartsTheLongRunAndTheShortOneStays() {
-        var court = 0
-        var long = 0
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startMoteurSeul = { court++ }, startMoteurSeulLong = { long++ })) }
-        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_moteur_seul_long").performScrollTo().performClick()
-        assertEquals(1, long)
-        compose.onNodeWithTag("bentest_moteur_seul").performScrollTo().performClick()
-        assertEquals(1, court)
+    fun ms03_theLongRunLeftTheHomeToo() {
+        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
+        compose.seulementLesPaquets()
     }
 
     @Test

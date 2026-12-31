@@ -1139,7 +1139,7 @@ private fun StepGrid(
                         // The stroke always ends as one undo step, even cut short (the screen left
                         // mid-stroke cancels this gesture: review m9).
                         try {
-                            first?.let { latestActions.paintStep(it, on) }
+                            latestActions.paintStep(first ?: NO_CELL, on)
                             fun paint(at: androidx.compose.ui.geometry.Offset) {
                                 val step = cellAt(at)
                                 if (step != null && step != last) {
@@ -1409,7 +1409,10 @@ private fun StepGrid(
                 TextButton(onClick = {
                     if (dotted.isEmpty()) actions.fill(every)
                     else {
-                        dotted.filter { it % every == 0 }.ifEmpty { dotted }.filter { it !in hits }.forEach { actions.paintStep(it, true) }
+                        // C18-rythme-313: « Montre-moi » is put away first; every dotted cell is then asked for, the
+                        // cells lit here being the demonstration's (one already on stays as it is).
+                        actions.paintStep(NO_CELL, true)
+                        dotted.filter { it % every == 0 }.ifEmpty { dotted }.forEach { actions.paintStep(it, true) }
                         actions.paintEnd()
                     }
                     filled = true
@@ -1431,7 +1434,12 @@ private fun StepGrid(
             if (bars > 1) {
                 val inBar = hits.keys.filter { it / per == bar }
                 // C18T-65, S15: the bar read under the finger stays there until it is let go, though the music goes on.
-                TextButton(onClick = { inBar.forEach { actions.paintStep(it, false) }; actions.paintEnd() }, enabled = inBar.isNotEmpty(), contentPadding = tight,
+                // C18-rythme-313: « Montre-moi » is put away first, then the whole bar is asked for: the cells lit here are the demonstration's.
+                TextButton(onClick = {
+                    actions.paintStep(NO_CELL, false)
+                    (bar * per until (bar + 1) * per).forEach { actions.paintStep(it, false) }
+                    actions.paintEnd()
+                }, enabled = inBar.isNotEmpty(), contentPadding = tight,
                     modifier = small.then(pageHeld).testTag("clear_bar").wholeInTuto(tutoActive)) { Text(tr("Vider") + " · " + tr("Mesure %d", bar + 1), maxLines = 1, softWrap = false) }
             }
         }
@@ -2259,7 +2267,7 @@ internal fun AllPadsGrid(
                             var last = first
                             strokes[0]++
                             try {
-                                first?.let { paintHere(it) }
+                                paintHere(first ?: NO_CELL)
                                 fun paint(at: androidx.compose.ui.geometry.Offset) {
                                     val step = cellAt(at)
                                     if (step != null && step != last) {

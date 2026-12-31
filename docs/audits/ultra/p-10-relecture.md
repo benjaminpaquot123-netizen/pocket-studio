@@ -1,7 +1,7 @@
 # Relecture P-10
-relu : 66366cb64f2dbc33aaea9adf76816c08077d8a44
+relu : 14c50959f4d3edd777a293cdec0a8d3f1ef6bd52
 
-Méthode : lu, non joué, par un relecteur neuf qui n'a pas écrit le lot. Diff complet contre 76ee92958cb1c6f826325857e40f105a3df76a7c, fiche, tests, décisions, preuves, rapport ; catalogues lus en en, pl, de, es, ar, hi, tr, ja et zh-CN, les autres survolés. Cinq passages : tout le lot sur 9608831b784bc3cc981cbc6d75d54f3add62c265 ; puis ab0cf12bf5cee42fc594a6f22d0a070127a3cdcc, où un **grave** a été trouvé (S-11-1 dit « déjà fait » à tort) ; puis sa réparation sur da2083b6be1588a033bdf13657d1a7df89cd392c ; les papiers sur 63eebb372cbde2d7dc3638c80b7002084b62e5a6 ; enfin le balayage du tuto et le rapport remis en forme sur 284e9b47080b5c8715a827b66b6efd463d64e25e, où un mineur a été trouvé (le hindi oublié dans le rapport du balayage) et corrigé au commit relu, seul changement depuis.
+Méthode : lu, non joué, par un relecteur neuf qui n'a pas écrit le lot. Diff complet contre 76ee92958cb1c6f826325857e40f105a3df76a7c, fiche, tests, décisions, preuves, rapport ; catalogues lus en en, pl, de, es, ar, hi, tr, ja et zh-CN, les autres survolés. Cinq passages : tout le lot sur 9608831b784bc3cc981cbc6d75d54f3add62c265 ; puis ab0cf12bf5cee42fc594a6f22d0a070127a3cdcc, où un **grave** a été trouvé (S-11-1 dit « déjà fait » à tort) ; puis sa réparation sur da2083b6be1588a033bdf13657d1a7df89cd392c ; les papiers sur 63eebb372cbde2d7dc3638c80b7002084b62e5a6 ; enfin le balayage du tuto et le rapport remis en forme sur 284e9b47080b5c8715a827b66b6efd463d64e25e, où un mineur a été trouvé (le hindi oublié dans le rapport du balayage) et corrigé. Depuis ce dernier passage, deux corrections de papiers, écrites par le lot et non relues par le relecteur : ce mot, et au rapport la section « Pré-vol » (quatre rouges des bases).
 
 ## Constats
 

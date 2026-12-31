@@ -1,0 +1,15 @@
+Écran 178 (1200x540)
+texte « Construis tes parties Chapitre 10/16 · Fait · Pro » @ 513,63
+icône (liste) « Chapitres » @ 1056,63
+icône ⌄ @ 1143,63
+image (coupe) @ 57,180
+texte « Bravo, chapitre fini ! » @ 194,153
+texte « Partie « Fin » créée (copie du Groove) : sans Rumble, Clap, Cymbale, Basse, Accords, Mélodie. Dedans : Kick studio, Charley, Charley ouvert, Rim. » @ 625,195
+icône ← « Précédent » @ 60,432
+bouton ▶ «  Écouter mon morceau » @ 283,432
+bouton ▶ «  Écouter l'exemple » @ 643,432
+bouton « Chapitre suivant  » → @ 946,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

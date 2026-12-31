@@ -1,0 +1,27 @@
+Écran 248 (1200x540)
+image (courbe) @ 0,0
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+icône « Drop mes. 33/128 » ▾ @ 235,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1037,114
+bouton « ? » @ 1155,114
+icône (liste) « Chapitres » @ 1056,177
+texte « Le tempo et la tonalité Chapitre 1/16 · Étape 1/4 · Pro » @ 513,177
+icône ⌄ @ 1143,177
+image (rond coché) @ 36,255
+texte « Écoute un extrait de techno finie : l'Intro (la batterie pour le DJ), l'arrivée de la basse (les notes graves), puis le Drop (le moment où tout joue). Un kick (la grosse caisse) sur chaque temps, qui ne s'arrête jamais : c'est ce que tu vas construire. » @ 619,294
+texte « ▸ Pourquoi ? » @ 600,372
+icône ← « Précédent » [désactivé] @ 60,432
+bouton ▶ «  Écouter l'exemple » @ 373,432
+bouton « Étape suivante  » → @ 757,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

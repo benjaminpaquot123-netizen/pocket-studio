@@ -16,6 +16,7 @@ import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LoudnessTarget
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Note
+import com.pocketstudio.model.followArrangement
 import com.pocketstudio.model.guide.GuideStatus
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.Project
@@ -616,6 +617,8 @@ sealed class TutoNeed {
      * « Par partie » moves it into the part [label] (a loop curve would sweep in every part, b/280).
      */
     data class PerPart(val label: String) : TutoNeed()
+    /** Lot REP-FILTRE: the part [label], made but played nowhere in the song, put in it: the step's curve is drawn over its bars. */
+    data class InSong(val label: String) : TutoNeed()
 }
 
 /** What a frame of « Montre-moi » sounds: pad [lane], or [pitches] on track [track]. */
@@ -928,6 +931,12 @@ object TutoChecks {
             val left = KNOB_STEP_PCT - (knobPct(v) - knobPct(was))
             if (left > 0 && knobPct(v) < 95) k to left else null
         }
+    }
+
+    /** Whether a knob of a "changed:synth:…" step was turned since it was reached, and one is still to turn: what is left comes first. */
+    fun knobsStarted(step: TutoStep, p: Project, baseline: Any?): Boolean {
+        val left = knobsShort(step, p, baseline)
+        return left.isNotEmpty() && (left.size < knobsOf(step.check).second.size || left.any { it.second < KNOB_STEP_PCT })
     }
 
     /** The knobs of a "changed:synth:…" check (empty: any change counts) and its role. */
@@ -1723,7 +1732,7 @@ object TutoChecks {
      */
     internal fun curveDrawn(p: Project, role: String, label: String, shape: String): Boolean {
         val part = sceneLabelled(p, label)
-        val spans = spansOf(p, label)
+        val spans = (spansOf(p, label) + passesOf(p, label) + drawnSpans(p, label)).distinct()
         fun ok(points: List<Float?>): Boolean = shaped(points.filterNotNull(), shape)
         return p.automation.any { l ->
             cutoffOf(p, l.target, role) && when (l.mode) {
@@ -1732,7 +1741,9 @@ object TutoChecks {
                 // The loop step asks for the part's own loop: a curve over the song is another gesture.
                 // Tour 10, REV-1: a curve from the live grid has a point per beat.
                 AutomationLane.SONG -> shape != LOOP_SHAPE && l.pointsPerBar(p.beatsPerBar).coerceAtLeast(1).let { k ->
-                    spans.any { (at, bars) -> ok(l.songValues.drop(at * k).take(bars * k)) || ok(l.songValues.drop(at * k).take(bars * k + 1)) }
+                    spans.any { (at, bars) ->
+                        ok(l.songValues.drop(at * k).take(bars * k)) || ((at + bars) * k !in l.songJumps && ok(l.songValues.drop(at * k).take(bars * k + 1)))
+                    }
                 }
                 else -> false
             }
@@ -1782,6 +1793,98 @@ object TutoChecks {
             (at to r.bars).takeIf { labelIs(p.allScenes.getOrNull(r.scene)?.label.orEmpty(), label) }
         }
     }
+
+    /** [spansOf], the times that follow each other as one: « Drop » added twice in a row is one long Drop. */
+    internal fun passesOf(p: Project, label: String): List<Pair<Int, Int>> = spansOf(p, label).fold(emptyList()) { out, (at, bars) ->
+        val prev = out.lastOrNull()
+        if (prev != null && prev.first + prev.second == at) out.dropLast(1) + (prev.first to prev.second + bars) else out + (at to bars)
+    }
+
+    /**
+     * [passesOf] as the song's graph shows them: it is [GRAPH_BARS] long at least, so the last part of a shorter song
+     * goes to its end (a part of two bars alone in the song: the curve drawn over the whole graph is the part's).
+     */
+    private fun drawnSpans(p: Project, label: String): List<Pair<Int, Int>> {
+        val end = runs(p).sumOf { it.bars }
+        return passesOf(p, label).map { (at, bars) -> if (at + bars == end && end < GRAPH_BARS) at to GRAPH_BARS - at else at to bars }
+    }
+
+    /** The bars the song's graph shows at least (AutomationCard). */
+    private const val GRAPH_BARS = 8
+
+    /**
+     * Lot REP-FILTRE: the bars (1 is the song's first) of [step]'s part where its curve is to be drawn, while a curve over
+     * the song on the right cutoff is elsewhere: it leaves the part's bars, or covers only a piece of them. Null when no
+     * such curve is drawn, when it is where it should be (its shape is then what is wrong), or when the step is done.
+     */
+    fun curveAway(step: TutoStep, p: Project, target: TutoTarget): IntRange? {
+        if (!drawsOnSong(step) || done(step, p, target)) return null
+        val passes = drawnSpans(p, TutoKind.of(step.check).workPart(step, p) ?: return null)
+        val (at, bars) = passes.firstOrNull() ?: return null
+        val points = p.automation.filter { it.mode == AutomationLane.SONG && cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) }.flatMap { l ->
+            val k = l.pointsPerBar(p.beatsPerBar).coerceAtLeast(1)
+            l.songValues.indices.filter { l.songValues[it] != null }.map { it / k }
+        }
+        if (points.isEmpty()) return null
+        // REP-TUTO-6: the bars, not the points (at « 1 point par temps » a fifth of the part passed for three quarters).
+        val inPlace = passes.any { (from, n) -> points.all { it in from..from + n } && points.filter { it < from + n }.distinct().size * 4 >= n * 3 }
+        return if (inPlace) null else at + 1..at + bars
+    }
+
+    /** Whether [step]'s curve is drawn « Par partie » in other parts than its own, its own still empty. */
+    fun curveInOtherPart(step: TutoStep, p: Project, target: TutoTarget): Boolean =
+        !drawnInPart(step, p) && !done(step, p, target) && perPart(step, p).any { l -> l.sceneValues.values.any(::anyPoint) }
+
+    /**
+     * Whether [step] asks for its part's own loop (techno's « Par partie ») and its curve is drawn over the song, that
+     * loop still empty: the graph « Morceau » shows never ticks it.
+     */
+    fun curveOverSong(step: TutoStep, p: Project, target: TutoTarget): Boolean {
+        if ((TutoKind.of(step.check) as? Curve)?.shape != LOOP_SHAPE || drawnInPart(step, p) || done(step, p, target)) return false
+        return p.automation.any { it.mode == AutomationLane.SONG && cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) && anyPoint(it.songValues) }
+    }
+
+    internal fun anyPoint(points: List<Float?>?): Boolean = points.orEmpty().any { it != null }
+
+    /** The setting whose curve [step] draws, when [p] holds one (the one over the whole song first, where the step draws there); null: none. */
+    fun curveOf(step: TutoStep, p: Project): AutoTarget? {
+        if (TutoKind.of(step.check) !is Curve) return null
+        val lanes = p.automation.filter { cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) }
+        return (lanes.firstOrNull { drawsOnSong(step) && it.mode == AutomationLane.SONG } ?: lanes.firstOrNull())?.target
+    }
+
+    /** The curves « Par partie » on [step]'s cutoff. */
+    private fun perPart(step: TutoStep, p: Project): List<AutomationLane> = if (TutoKind.of(step.check) !is Curve) emptyList() else
+        p.automation.filter { it.mode == AutomationLane.PER_SCENE && cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) }
+
+    /** Whether [step]'s own part holds a curve « Par partie » already, or is not made yet (nowhere to send the user). */
+    private fun drawnInPart(step: TutoStep, p: Project): Boolean {
+        val part = sceneLabelled(p, TutoKind.of(step.check).workPart(step, p) ?: return true)
+        return part < 0 || perPart(step, p).any { l -> anyPoint(l.sceneValues[part]) }
+    }
+
+    /** [step] asks for a curve over a part of the song (not the one of a loop). */
+    internal fun drawsOnSong(step: TutoStep): Boolean = (TutoKind.of(step.check) as? Curve)?.let { it.shape != LOOP_SHAPE } == true
+
+    /** Whether the part [label] is made and plays nowhere in the song. */
+    internal fun outOfSong(p: Project, label: String): Boolean = sceneLabelled(p, label) >= 0 && spansOf(p, label).isEmpty() && p.song.size < SongPart.MAX_PARTS
+
+    /** [p] with its part [label] in the song: where the course's order puts it ([placed]), else at its end. */
+    internal fun inSong(p: Project, label: String, target: TutoTarget): Project {
+        if (!outOfSong(p, label)) return p
+        val scene = sceneLabelled(p, label)
+        val q = placed(p, label, target).takeUnless { outOfSong(it, label) } ?: run {
+            // As « + Drop » adds it: one pass, « Une fois de plus » makes it longer.
+            p.copy(song = p.song + SongPart(scene, 1))
+        }
+        // The curves already drawn over the song stay on their own parts: the new part takes none of them.
+        var old = 0
+        return q.followArrangement(p, q.song.map { if (it.scene == scene) null else old++ })
+    }
+
+    /** The course's first order of the song that names the part [label], with its bars; null when none does. */
+    internal fun courseOrder(label: String, target: TutoTarget): List<Pair<String, Int>>? =
+        TutoCourse.of(target.style.id)?.chapters?.flatMap { it.steps }?.map { barsOfList(it.song) }?.firstOrNull { o -> o.any { labelIs(label, it.first) } }
 
     /** The bars [spec] ("Intro:32,Montée:8,…") gives each label. */
     internal fun barsOf(spec: String): Map<String, Int> =
@@ -1839,6 +1942,17 @@ object TutoChecks {
     fun orderOf(step: TutoStep, p: Project): Pair<List<String>, List<String>> {
         val wanted = barsOfList(step.song).map { it.first }
         return wanted to specFor(p, step.song).filterNotNull().map { it.first }
+    }
+
+    /** The part (its number) a step laying the song out ([TutoStep.song]) adds next, as its buttons make it; null: none, or the order went wrong. */
+    fun nextPartOf(step: TutoStep, p: Project): Int? {
+        if (!step.check.startsWith("song:") || step.song.isEmpty()) return null
+        val (wanted, have) = orderOf(step, p)
+        if (have.size >= wanted.size || wanted.subList(0, have.size) != have) return null
+        val label = wanted[have.size]
+        val made = sceneLabelled(p, label)
+        // A course's end no part is named after: the Intro again, as [standsFor] counts it.
+        return (if (made < 0 && label in TutoTarget.ENDINGS) sceneLabelled(p, "Intro") else made).takeIf { it >= 0 }
     }
 
     /** The parts [spec] ("Intro:32,Montée:8,…") lays out, in order, with their bars. */
@@ -3031,7 +3145,9 @@ object TutoChecks {
         // Tour 7 (seat d): made from a later step (a transition in a « Montée » that is gone) while the song is laid
         // out, the part goes in it too; the steps that make the part or lay the song out leave that to the user.
         is TutoNeed.Part -> makePart(p, partStep(need.label, step, target), target, level)
-            ?.let { if (TutoKind.of(step.check).laysSong) it else placed(it, need.label, target) }?.let { it to null }
+            // Lot REP-FILTRE: for a curve, in the song whatever it holds (an empty one left nothing to draw over).
+            ?.let { if (TutoKind.of(step.check).laysSong) it else if (drawsOnSong(step)) inSong(it, need.label, target) else placed(it, need.label, target) }?.let { it to null }
+        is TutoNeed.InSong -> inSong(p, need.label, target).takeIf { it !== p }?.let { it to null }
         // An empty Groove (a chapter opened on an empty project): the one the course had built by then, then named.
         is TutoNeed.Name -> (if (p.allScenes.getOrNull(grooveOf(p))?.isEmpty != false) courseGroove(p, step, target, level) else p)
             .let { q -> q.renameScene(grooveOf(q), need.label) }.takeIf { sceneLabelled(it, need.label) >= 0 }?.let { it to null }
@@ -3050,9 +3166,7 @@ object TutoChecks {
     internal fun placed(p: Project, label: String, target: TutoTarget): Project {
         val scene = sceneLabelled(p, label).takeIf { it >= 0 } ?: return p
         if (p.song.isEmpty() || p.song.any { it.scene == scene }) return p
-        val spec = TutoCourse.of(target.style.id)?.chapters?.flatMap { it.steps }?.map { it.song }
-            ?.firstOrNull { s -> barsOfList(s).any { labelIs(label, it.first) } } ?: return p
-        val wanted = barsOfList(spec)
+        val wanted = courseOrder(label, target) ?: return p
         var q = p
         while (q.song.size < SongPart.MAX_PARTS) {
             // Each part of the song, the entry of the order it stands for (the entries the song lacks stepped over).

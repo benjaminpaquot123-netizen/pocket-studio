@@ -1,8 +1,8 @@
 # Relecture neuve du lot T18-11
 
-relu : 2570e24493ec5773184b38969072b6ed77785773
+relu : 700ed1fdafe768d0b6d7e0e3c7707676ba3b47ff
 
-Par un sous-agent neuf, en lecture seule, contre la base dd0573e0486699721a60c29436e915b310329999 : le code de l'appli à 56630e409d, puis la suite. Rien lancé, aucun écran joué. Cette première relecture allait jusqu'à 2c4bdec2a6. Un second sous-agent neuf a relu la suite jusqu'au sha ci-dessus : le rapport et le dossier du balayage du tuto, rien hors de `docs/`.
+Par un sous-agent neuf, en lecture seule, contre la base dd0573e0486699721a60c29436e915b310329999 : le code de l'appli à 56630e409d, puis la suite. Rien lancé, aucun écran joué. Cette première relecture allait jusqu'à 2c4bdec2a6. Un second sous-agent neuf a relu la suite jusqu'à 2570e24493ec5773184b38969072b6ed77785773 : le rapport et le dossier du balayage du tuto, rien hors de `docs/`.
 
 ## Les neuf phrases, à la lecture
 
@@ -35,5 +35,22 @@ Les chiffres 604, 304 et ceux du selftest ; que chaque « rouge » l'était vrai
 - D. Détail, prouvé : 139 des 604 tests étaient sautés (écrit) ; les sautés des 304 tests n'ont pas été relevés.
 - E. Détail, prouvé, antérieur au lot : `tuto-sweep.sh` peut cacher un échec de Gradle (`|| true`) ; sans effet ici, les 32 fichiers écran existent.
 - Justes : les tsv sont identiques à ceux de `sieges/rep/controle/tuto-sweep/` ; « moyen » suit l'usage des lots T18 ; la ligne « fichiers: » est exacte.
+
+## Fusion de relais du paquet 55, relue par un relecteur neuf
+
+Tête lue : 700ed1fdafe768d0b6d7e0e3c7707676ba3b47ff, fusion de 7cf5cbe59d (le lot) et de 994f0a0314 (le paquet 55), base commune dd0573e048. Lecture seule, rien lancé. L'ancien sha de tête de ce fichier était 2570e24493ec5773184b38969072b6ed77785773.
+
+Lu et vu :
+- Un seul conflit, et un seul fichier changé des deux côtés : `CutScreen.kt`. La résolution garde les deux comportements.
+- « Annuler » de la coupe : les cinq `AutoRow` (`CutScreen.kt:673`, `682`, `691`, `724`, `751`) passent par `CutHand.undo()`, écran debout et couché.
+- « Mettre à jour aussi » : couché, il est dans la barre d'envoi, une seule fois (`CutScreen.kt:732`) ; debout, dans celle du bas de colonne (`697`) ou dans celle qui reste en vue (`741`), jamais les deux. `SpanRow` et `SpanUses` sont affichés une fois dans chaque sens.
+- Ce que `CutHand` lit du projet existe toujours ; les ajouts du paquet à l'annulation (note de mélodie, tempo choisi) ne créent pas d'étape.
+- Recherche par nom : aucune déclaration retirée d'un côté et employée dans les ajouts de l'autre.
+- Les 454 fichiers JSON changés se lisent, sans clé en double. Aucun lien symbolique, fichier audio ni marqueur de conflit ; aucun secret trouvé par recherche de motifs.
+
+Constats :
+- Mineur, supposé, vient du paquet et non de la fusion. `CutScreen.kt:732` : couché, « Mettre à jour aussi » n'est plus réservé à « Un bout » ; il pourrait se montrer en « Phrases » si un bout déjà posé a été déplacé avant. Debout en grandes lettres (`741`), c'était déjà ainsi avant.
+
+Pas vérifié : la compilation, les tests, les captures, le jeu sur un écran ; les autres fichiers du paquet n'ont été vus que là où ils touchent la coupe et l'annulation.
 
 Verdict : 0 bloquant, 0 grave

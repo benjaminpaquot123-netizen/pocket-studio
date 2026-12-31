@@ -1,0 +1,15 @@
+Écran 179 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Range tes parties Chapitre 11/16 · Étape 1/2 · Pro » @ 513,48
+icône ⌄ @ 1143,48
+texte « À toi : dans « Structure », ajoute dans l'ordre Intro, Intro 2, Drop, Break, Montée, Drop 2 et Fin (chacune arrive avec la longueur de sa boucle, 8 mesures ou 4 pour la Montée ; l'étape suivante règle les durées). » [coupé] @ 600,129
+icône « Lire la suite » ⌄ @ 600,180
+bouton (doigt qui touche) «   Y aller » @ 600,267
+bouton ▶ «  Écouter l'exemple » @ 307,351
+bouton (œil) «  Montre-moi » @ 892,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

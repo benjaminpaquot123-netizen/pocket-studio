@@ -74,9 +74,18 @@ class L31PlusTilesSeenTest : HumanTester("l31-plus-tiles") {
         assertTrue("no Guide's or tuto's line at the bottom: nothing to test\n" + screenLines().joinToString("\n"), lines.isNotEmpty())
         val floor = lines.minOfOrNull { BenchWindows.drawnBounds(it, m).top } ?: Float.MAX_VALUE
         val tiles = nodes { it.startsWith("plus_") || it.startsWith("tool_") }
-            .filter { it.config.getOrElseNullable(SemanticsProperties.TestTag) { null } != "plus_leave" }
+            // REP-TUTO-6: a real tile, not the list's own frame (« plus_tiles_list » once passed for one, no tile in sight).
+            .filter { val tag = it.config.getOrElseNullable(SemanticsProperties.TestTag) { null }.orEmpty(); tag != "plus_leave" && !tag.startsWith("plus_tiles") }
         val seen = tiles.filter { shownWhole(it) && it.positionInRoot.y + it.size.height <= floor + 1f }
         assertTrue("$lang $device $font %: no tile of « Plus » whole above the Guide's line (at $floor)\n" + screenLines().joinToString("\n"), seen.isNotEmpty())
+        // … and a touch on it opens it.
+        val tile = seen.first()
+        act("touche ${(tile.positionInRoot.x + tile.size.width / 2f).toInt()} ${(tile.positionInRoot.y + tile.size.height / 2f).toInt()}")
+        act("attends 0.5")
+        val name = tile.config.getOrElseNullable(SemanticsProperties.TestTag) { null }
+        // « Accueil » lays the home over the page.
+        val opened = if (name == "plus_home") nodes { it == "launch_page" || it == "launch" }.isNotEmpty() else nodes { it == "plus_mine" }.isEmpty()
+        assertTrue("$lang $device $font %: « $name » touched, the page is still there\n" + screenLines().joinToString("\n"), opened)
     }
 
     @Test

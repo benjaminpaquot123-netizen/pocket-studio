@@ -4,11 +4,13 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.EffectType
+import com.pocketstudio.model.Insert
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.insertAt
 import com.pocketstudio.model.track
+import com.pocketstudio.model.withSweepMark
 
 // Automation curves: edit. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -113,7 +115,7 @@ internal fun RhythmViewModel.addAutomationBody(target: AutoTarget, loopSteps: In
     // A volume is moved along the song (louder at the start, a fade at the end), not every loop.
     val song = target.kind == AutoTarget.VOLUME && project.value.song.isNotEmpty()
     val lane = if (song) AutomationLane(target, mode = AutomationLane.SONG) else AutomationLane(target, loopSteps = loopSteps)
-    session.edit { p -> p.copy(automation = p.automation + lane) }
+    session.edit { p -> p.withCurveByHand(lane) }
     pushAutomation()
 }
 
@@ -126,11 +128,8 @@ internal fun RhythmViewModel.removeAutomationBody(index: Int) {
     session.edit { p -> p.copy(automation = p.automation.filterIndexed { i, _ -> i != index }) }
     if (target != null && broughtBySweep(target)) {
         // One step with the curve: « Annuler » brings both back.
-        val filter = curveMemory.sweptFilters[target.ch to target.slot]
         setInsertType(target.ch, target.slot, EffectType.NONE)
         session.commitQuietEdits(was, depth)
-        // Brought back, it is still the sweep's.
-        if (filter != null) curveMemory.sweptFilters[target.ch to target.slot] = filter
     }
     pushAutomation()
     pushMixer(project.value)  // back to the static settings
@@ -141,10 +140,19 @@ internal fun RhythmViewModel.removeAutomationBody(index: Int) {
 /** The filter [target] moved is the one « Filtre (balayage) » put, untouched since, and no other curve moves it: it goes with its curve (C18-rythme-420). */
 private fun RhythmViewModel.broughtBySweep(target: AutoTarget): Boolean {
     if (target.kind != AutoTarget.INSERT_PARAM) return false
-    val put = curveMemory.sweptFilters[target.ch to target.slot] ?: return false
     val p = project.value
-    return p.mixer.insertAt(target.ch, target.slot) == put &&
-        p.automation.none { it.target.kind == AutoTarget.INSERT_PARAM && it.target.ch == target.ch && it.target.slot == target.slot }
+    return p.mixer.insertAt(target.ch, target.slot) == Insert.SWEPT && !p.curveOnInsert(target.ch, target.slot)
+}
+
+/** A curve moves a setting of effect [slot] of strip [ch]. */
+private fun Project.curveOnInsert(ch: Int, slot: Int): Boolean =
+    automation.any { it.target.kind == AutoTarget.INSERT_PARAM && it.target.ch == ch && it.target.slot == slot }
+
+/** [lane] added by hand. On a filter left without a curve, the filter is theirs from now on, no longer the sweep's (C18-rythme-420). */
+private fun Project.withCurveByHand(lane: AutomationLane): Project {
+    val t = lane.target
+    val kept = if (t.kind == AutoTarget.INSERT_PARAM && mixer.insertAt(t.ch, t.slot)?.bySweep == true && !curveOnInsert(t.ch, t.slot)) withSweepMark(t.ch, t.slot, false) else this
+    return kept.copy(automation = automation + lane)
 }
 
 /** « Vider »: the drawing shown goes (the loop's, the part's or the song's), the lane's settings and its other drawings stay (C18-morceau-12). */
@@ -186,7 +194,7 @@ internal fun RhythmViewModel.automateKnobBody(target: AutoTarget) {
         }
         val song = project.value.song.isNotEmpty()
         val lane = if (song) AutomationLane(target, mode = AutomationLane.SONG, songPerBeat = true) else AutomationLane(target)
-        session.edit { p -> p.copy(automation = p.automation + lane) }
+        session.edit { p -> p.withCurveByHand(lane) }
         pushAutomation()
     }
     _automateTarget.value = target

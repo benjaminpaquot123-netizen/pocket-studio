@@ -40,7 +40,7 @@ internal fun RhythmViewModel.setInsertTypeBody(ch: Int, slot: Int, type: EffectT
 
 /** An effect switched off (kept with its settings) or on again (one undo step). */
 internal fun RhythmViewModel.setInsertBypassBody(ch: Int, slot: Int, bypass: Boolean) = editInserts(ch, null) { list ->
-    list.mapIndexed { i, ins -> if (i == slot && ins.effect != EffectType.NONE) ins.copy(bypass = bypass) else ins }
+    list.mapIndexed { i, ins -> if (i == slot && ins.effect != EffectType.NONE) ins.copy(bypass = bypass, bySweep = false) else ins }
 }
 
 /** An effect moved up or down the chain: slots [from] and [to] swap, their automation with them. */
@@ -58,7 +58,7 @@ internal fun RhythmViewModel.setInsertParamBody(ch: Int, slot: Int, param: Int, 
     // Played during a take (the Wobble pad, « Effets… », a MIDI knob): written into the song.
     project.value.insertsOf(ch).getOrNull(slot)?.params?.getOrNull(param)?.let { takeGesture(AutoTarget(AutoTarget.INSERT_PARAM, ch, slot, param), v, it) }
     editInserts(ch, "fx-$slot-$param", push = false) { list ->
-        list.mapIndexed { i, ins -> if (i == slot) ins.copy(params = ins.params.mapIndexed { k, old -> if (k == param) v else old }) else ins }
+        list.mapIndexed { i, ins -> if (i == slot) ins.copy(params = ins.params.mapIndexed { k, old -> if (k == param) v else old }, bySweep = false) else ins }
     }
     if (NativeEngine.isAvailable) NativeEngine.setInsertParam(ch, slot, param, v)
     recordAutomation(AutoTarget(AutoTarget.INSERT_PARAM, ch, slot, param), v)

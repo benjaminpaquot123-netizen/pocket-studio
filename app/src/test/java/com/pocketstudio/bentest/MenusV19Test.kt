@@ -7,9 +7,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -29,8 +26,6 @@ class MenusV19Test {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val autres = listOf("bentest_tout", "bentest_scenarios", "bentest_oreille", "bentest_guides", "bentest_micro", "bentest_lancer", "bentest_retest")
-    private val partis = listOf("bentest_partie1", "bentest_partie2", "bentest_scenarios_complets", "bentest_correctifs")
     private val vieux = listOf("v11", "v15", "v16", "v17", "v18", "tour 10")
 
     private fun noOldVersion() {
@@ -40,67 +35,49 @@ class MenusV19Test {
         }
     }
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): each pack says its subject and where it is; no other menu, no old version. */
     @Test
     fun theHomeSaysWhyWhatIsLeftAndHasOneMainButton() {
         compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions()) }
         compose.onNodeWithTag("bentest_titre").assertTextContains(BenTestVersion.TITRE) // lot C: was « BenStudio Test v20 »
-        compose.onNodeWithTag("bentest_pourquoi").assertTextContains("robot", substring = true)
-        compose.onNodeWithTag("bentest_pourquoi").assertTextContains("rapport", substring = true)
-        compose.onNodeWithTag("bentest_reste").assertExists()
-        compose.onNodeWithTag("bentest_controler").assertExists()
-        compose.onNodeWithTag("bentest_controler_prepa").assertTextContains("chargeur", substring = true)
-        // Lot BOUTONS-V37 replaces lot MENU-TEST-1215's M1 (every other test on the first screen, without a touch): the
-        // tests that replay green steps are folded again under « Autres tests », opened by a touch.
-        compose.onNodeWithTag("bentest_autres").performScrollTo().performClick()
-        autres.forEach { compose.onNodeWithTag(it).assertExists() }
-        partis.forEach { compose.onNodeWithTag(it).assertDoesNotExist() }
+        compose.seulementLesPaquets()
+        PaquetsListe.TOUS.forEach { p ->
+            compose.onAllNodesWithText(p.sujet, substring = true).fetchSemanticsNodes().let { assertTrue(p.sujet, it.isNotEmpty()) }
+            compose.onNodeWithTag("bentest_paquet_${p.numero}_avancement").assertTextContains("0 sur ${p.ids.size}", substring = true)
+        }
         noOldVersion()
-        // The report stays, at the bottom (lot C, MenuUniqueTest: « Générer le rapport » replaces bentest_envoyer_maintenant).
-        compose.onNodeWithTag("bentest_generer_rapport").assertExists()
     }
 
-    /** Once something was played, « Tout recommencer » is at the home's bottom and asks first. */
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): starting over is one pack's, and still asks first. */
     @Test
     fun theFreshStartStaysAndAsksFirst() {
-        compose.setContent { BenTestScreen(Robot.Etat(joues = 3), emptyList(), BenTestActions()) }
-        compose.onNodeWithTag("bentest_recommencer").performScrollTo().performClick()
-        compose.onNodeWithTag("bentest_effacer").assertExists()
+        val ids = EssaiPaquets.MAIN.take(2)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids)), EssaiPaquets.tout(ids))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1").performScrollTo().performClick()
+        assertTrue("asked first", e.refaits.isEmpty())
+        compose.onNodeWithTag("bentest_refaire").performClick()
+        assertEquals(listOf(1), e.refaits)
     }
 
-    /** « Ce qui reste » counts with Retest's own sums (lot BOUTONS-V37: on the two buttons); ratés only when some. */
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): what is left is counted on each pack, the ❌ only when there are some. */
     @Test
     fun whatIsLeftIsCountedAndTheRatesButtonOnlyWhenSome() {
-        val check = Retest.CONTROLES.first()
-        val candidats = listOf(
-            Robot.Candidat(check, "Contrôle", Feu.ROUGE, true),
-            Robot.Candidat("style_neuf_a", "Neuf A", null, false, "Styles"),
-            Robot.Candidat("style_neuf_b", "Neuf B", null, false, "Styles"),
-            Robot.Candidat("latence", "Latence", Feu.VERT, false, "Autres"),
-        )
-        var launched: Set<String>? = null
-        var rates by mutableStateOf(3)
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(startRetest = { launched = it }), candidats, rates = rates) }
-        val ids = candidats.map { it.id }
-        val feux = candidats.associate { it.id to it.feu }
-        // Lot BOUTONS-V37 replaces the three « Ce qui reste » lines and « Contrôler puis découvrir »: the counts are on
-        // the two buttons, « À recontrôler » plays the checks not green and the red or grey steps.
-        compose.onNodeWithTag("bentest_jamais").assertTextContains("Jamais testés (2)")
-        compose.onNodeWithTag("bentest_controler").assertTextContains("À recontrôler (1)")
-        compose.onNodeWithTag("bentest_reste_fini").assertDoesNotExist()
-        compose.onNodeWithTag("bentest_rates").assertExists()
-        compose.onNodeWithTag("bentest_controler").performScrollTo().performClick()
-        assertEquals(Retest.aRecontroler(ids, feux), launched)
-        rates = 0
+        val ids = EssaiPaquets.MAIN.take(4)
+        val e = EssaiPaquets(listOf(EssaiPaquets.paquet(1, ids)), EssaiPaquets.tout(ids.take(1)) + EssaiPaquets.tout(ids.subList(1, 3), Recette.Reponse.NON))
+        compose.setContent { e.Ecran() }
+        compose.onNodeWithTag("bentest_paquet_1_avancement").assertTextContains("3 sur 4 · 2 ❌", substring = true)
+        e.reponses = Robot.Reponses(mapOf(ids[0] to Recette.Note(Recette.Reponse.OUI)))
         compose.waitForIdle()
-        compose.onNodeWithTag("bentest_rates").assertDoesNotExist()
+        compose.onNodeWithTag("bentest_paquet_1_avancement").assertTextContains("1 sur 4", substring = true)
+        assertTrue("no ❌, none said", compose.onAllNodesWithText("❌", substring = true).fetchSemanticsNodes().isEmpty())
     }
 
+    /** Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): everything done, each pack says « Fait ». */
     @Test
     fun everythingDoneIsSaid() {
-        val candidats = Retest.CONTROLES.map { Robot.Candidat(it, it, Feu.VERT, false) } + Robot.Candidat("latence", "Latence", Feu.VERT, false, "Autres")
-        compose.setContent { BenTestScreen(Robot.Etat(), emptyList(), BenTestActions(), candidats, rates = 0) }
-        compose.onNodeWithTag("bentest_reste_fini").assertTextContains("Tout est fait", substring = true)
-        compose.onNodeWithTag("bentest_rates").assertDoesNotExist()
-        compose.onNodeWithTag("bentest_controler").assertExists()
+        val e = EssaiPaquets(PaquetsListe.TOUS, EssaiPaquets.tout(PaquetsListe.TOUS.flatMap { it.ids }))
+        compose.setContent { e.Ecran() }
+        PaquetsListe.TOUS.forEach { compose.onNodeWithTag("bentest_paquet_${it.numero}_fait").assertTextContains("Fait", substring = true) }
     }
 }

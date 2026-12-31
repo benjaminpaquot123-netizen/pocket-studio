@@ -85,7 +85,13 @@ internal fun RhythmViewModel.newSceneBody() {
         _notice.value = tr("Les %d parties sont déjà prises : vide-en une pour recommencer.", Scene.MAX)
         return
     }
+    val held = _audioRecording.value != null && pickChangesMusic()
     selectScene(target)
+    if (held) return
+    // V2-106: the song does not play it yet.
+    val title = project.value.sceneTitle(target)
+    _notice.value = if (simpleMode()) tr("« %s » est prête, vide. Pour l'ajouter au morceau : « Mon morceau ».", title)
+    else tr("« %s » est prête, vide. Pour l'ajouter au morceau : Structure › Parties.", title)
 }
 
 /** Empties the scene shown (one undo step): its notes and hits go, its sounds stay. */

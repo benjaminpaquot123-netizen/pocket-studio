@@ -1248,6 +1248,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** DIALOG-35: « Suivre » turned off by a new empty part, on again when ▶ stops (Simple mode has no switch for it). */
     internal var followOffForNewPart = false
 
+    /** V2-032: with [followOffForNewPart], « Suivre » was put off by a part opened to edit it: a touch on it still loops it ([loopOnEdit]). */
+    internal var openedToEdit = false
+
+    /** V2-078: the part a try of its chords last called for (-1: none). */
+    internal var chordPartCalled = -1
+
     fun setFollowSong(follow: Boolean) { setFollowSongBody(follow) }
 
     fun setSongLoops(loops: Boolean) { setSongLoopsBody(loops) }

@@ -174,7 +174,8 @@ fun PadLiveRoute(
                     riser = { vm.liveRiser() },
                     brake = { on -> vm.liveHold(AutoTarget.LIVE_TAPE_STOP, on) },
                     stutter = { on -> vm.liveHold(AutoTarget.LIVE_CHOP, on) },
-                    undo = vm::undo,
+                    // S-feuilles-1: says what it took back, as ↶ does everywhere else.
+                    undo = { com.pocketstudio.app.ui.undoAndSay(vm, context) },
                     openLive = openLive,
                     effects = { openEffects(EFFECTS_CHANNEL) },
                     launchRow = { row -> vm.padLive.launchRow(p.padLive.shownPage, row) },

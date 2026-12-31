@@ -76,7 +76,11 @@ internal fun RhythmViewModel.detectSlices() {
         val onsets = withContext(Dispatchers.Default) { Slicer.attacksBeside(s.placed, maxSlices) { native.onsets(s.sensitivity, it).toList() } }
         val now = _slicer.value
         if (now != null && now.file == s.file && now.mode == SliceMode.Attacks) {
-            _slicer.value = now.copy(markers = Slicer.withPlaced(onsets, now.placed, maxSlices), busy = false)
+            _slicer.value = now.copy(markers = cutsAfterSearch(onsets, s, now, maxSlices), busy = false)
         }
     }
 }
+
+/** The cuts once a search has found the attacks [found]: [was] when it began, [now] as it ends, [max] at most. */
+internal fun cutsAfterSearch(found: List<Float>, was: SlicerUi, now: SlicerUi, max: Int): List<Float> =
+    Slicer.withPlaced(found, now.placed, max)

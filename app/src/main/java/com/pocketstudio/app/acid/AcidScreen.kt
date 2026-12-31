@@ -170,21 +170,17 @@ fun AcidScreen(
     // T17-04: the touched step's « Accent », « Slide » and « Note » opened under the screen's edge: the page comes to them.
     // Never while the tutorial waits for steps on the grid (it would move under the finger).
     val marksBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-    // V2-112: once the finger rests, and once a visit: the grid never moves between two touches.
-    val marksComing = remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
+    // V2-112: once the finger has left the page alone for a moment, and once a visit; never under a finger put back.
+    val rest = remember(scope) { FingerRest(scope, GRID_REST_MS) }
     var marksShown by remember { mutableStateOf(false) }
     val gridActions = actions.copy(selectStep = { step ->
         actions.selectStep(step)
-        if (!toWrite && !marksShown) {
-            marksComing[0]?.cancel()
-            marksComing[0] = scope.launch {
-                kotlinx.coroutines.delay(GRID_REST_MS)
-                marksShown = true
-                marksBring.bringIntoView()
-            }
+        if (!toWrite && !marksShown) rest.then {
+            marksShown = true
+            marksBring.bringIntoView()
         }
     })
-    Column(modifier.fillMaxSize().testTag("acid")) {
+    Column(modifier.fillMaxSize().testTag("acid").restWatched(rest)) {
     // Lot C18T-48 (V1-092: « « Génère-moi un pattern » reste visible en entier à l'écran pendant que je règle la 303. »):
     // over the page that scrolls, not in it. At the top: the tutorial's card stands at the bottom.
     // At least 56 dp, taller when the words need two lines (a big interface size): never « pattern » cut.
@@ -457,6 +453,55 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
 
 /** How long the grid is left alone after a touch before the page may come to the step's buttons (V2-112). */
 private const val GRID_REST_MS = 500L
+
+/**
+ * V2-112: what the page does by itself once the finger has left it alone for [restMs]. A finger put down again
+ * anywhere on the page gives it up: the page never moves under it, nor after it went elsewhere.
+ */
+internal class FingerRest(private val scope: kotlinx.coroutines.CoroutineScope, private val restMs: Long) {
+    private var held = false
+    private var next: (suspend () -> Unit)? = null
+    private var job: kotlinx.coroutines.Job? = null
+
+    /** [act] once at rest; null: nothing more to do. */
+    fun then(act: (suspend () -> Unit)?) {
+        next = act
+        restart()
+    }
+
+    fun down() {
+        held = true
+        then(null)
+    }
+
+    fun up() {
+        held = false
+        restart()
+    }
+
+    private fun restart() {
+        job?.cancel()
+        val act = next ?: return
+        if (!held) job = scope.launch {
+            kotlinx.coroutines.delay(restMs)
+            next = null
+            act()
+        }
+    }
+}
+
+/** Tells [rest] of every finger on this page, taking no touch from it. */
+internal fun Modifier.restWatched(rest: FingerRest): Modifier = pointerInput(rest) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        rest.down()
+        try {
+            do { val event = awaitPointerEvent(PointerEventPass.Final) } while (event.changes.any { it.pressed })
+        } finally {
+            rest.up()
+        }
+    }
+}
 
 /**
  * V2-023: two quick touches at the same place on a slider put its setting back ([back]), as on the Panel's knobs.

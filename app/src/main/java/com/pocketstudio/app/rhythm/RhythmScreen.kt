@@ -5,6 +5,7 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.ScaledDropdownMenu
 
+import com.pocketstudio.app.acid.restWatched
 import com.pocketstudio.app.learn.spot
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
@@ -349,17 +350,18 @@ fun RhythmScreen(
         padsRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, -padsFade, size.width.toFloat(), size.height.toFloat()))
     }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val rest = remember(scope) { com.pocketstudio.app.acid.FingerRest(scope, 1_000L) }
     val showGrid: () -> Unit = { scope.launch { gridRequester.bringIntoView() } }
     // Lot F22 (SONS-19): a pad played holds the grid's page (it turned with the playhead under the finger).
     var padPlayed by remember { mutableIntStateOf(0) }
     val playPad: (Int) -> Unit = { lane -> actions.hitPad(lane); padPlayed++ }
     val steps: @Composable (cellMax: androidx.compose.ui.unit.Dp, lying: Boolean) -> Unit = { cellMax, lying ->
         Box(Modifier.bringIntoViewRequester(gridRequester)) {
-            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed, lying = lying)
+            StepGrid(project, transport.selectedPad, live, transport.playing, actions, simple, cellMax = cellMax, padPlayed = padPlayed, lying = lying, rest = rest)
         }
     }
     // On a tablet the pads stay on the left and the steps of the chosen pad on the right.
-    androidx.compose.foundation.layout.BoxWithConstraints(modifier.testTag("rhythm")) {
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.testTag("rhythm").restWatched(rest)) {
     // Lot 2 (audit 35): a tablet lying down (the A11: 528 dp high) cut the fourth row of pads;
     // there the pads are as high as the screen lets four rows and the kit's line fit.
     // A tablet by the device (not by the dp left at 130 %, where the A11 lying down gets one column).
@@ -861,6 +863,8 @@ private fun StepGrid(
     padPlayed: Int = 0,
     /** A phone lying down: the grid's pane is short (SONS-84). */
     lying: Boolean = false,
+    /** What the page brings in sight once the finger rests (V2-112). */
+    rest: com.pocketstudio.app.acid.FingerRest,
     /** The interface reads right to left (Arabic): the grid, kept left to right, says where it starts (tour 9, F051). */
     rtl: Boolean = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl,
 ) = com.pocketstudio.ui.LeftToRight {
@@ -899,6 +903,8 @@ private fun StepGrid(
     var picked by rememberSaveable { mutableIntStateOf(-1) }
     // The bar shown when it was picked: its sliders leave with that bar (C18T-63).
     var pickedBar by rememberSaveable { mutableIntStateOf(-1) }
+    // How many times a hit was picked: the same one touched again shows its slider too.
+    var picks by remember { mutableIntStateOf(0) }
     // A hit held: its force and roll menu, on the part, the pad and the bar it was opened on, never on others (C18T-63).
     var rollStep by rememberSaveable { mutableIntStateOf(-1) }
     var rollScene by rememberSaveable { mutableIntStateOf(-1) }
@@ -1280,6 +1286,7 @@ private fun StepGrid(
                                             if ((hit ?: ownerHit) != null && step < project.drums.steps) {
                                                 picked = at
                                                 pickedBar = barNow
+                                                picks++
                                                 actions.setHitVelocity(at, (1f - touch.y / size.height).coerceIn(0f, 1f))
                                             }
                                         }
@@ -1298,6 +1305,7 @@ private fun StepGrid(
                                                 // whatever the tool it was touched with.
                                                 picked = at
                                                 pickedBar = barNow
+                                                picks++
                                                 when (tool) {
                                                     0 -> actions.toggleStep(step)
                                                     1 -> actions.cycleRoll(at)
@@ -1523,12 +1531,11 @@ private fun StepGrid(
         val hitSlider = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
         // V2-112: once the finger rests, and once for each tool: the grid never moves between two touches.
         var sliderShown by remember(tool) { mutableStateOf(false) }
-        LaunchedEffect(picked, tool, pickedHit != null) {
-            if (pickedHit != null && !sliderShown) {
-                kotlinx.coroutines.delay(500)
+        LaunchedEffect(picked, tool, pickedHit != null, picks) {
+            rest.then(if (pickedHit == null || sliderShown) null else ({
                 sliderShown = true
-                runCatching { hitSlider.bringIntoView() }
-            }
+                hitSlider.bringIntoView()
+            }))
         }
         if (pickedHit != null && tool == 2) Box(Modifier.bringIntoViewRequester(hitSlider)) {
             PanRow(tr("Place du coup %d", picked % per + 1), pickedHit.pan, onChange = { actions.setHitPan(picked, it) }, tag = "hit_pan")

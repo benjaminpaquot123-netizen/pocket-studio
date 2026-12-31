@@ -1,0 +1,99 @@
+# P-10 : petites pièces communes (rapport partiel, main rendue au chef)
+
+Base : c943e4e56713bdbf69a083fbfeef4f74ef4463d9, puis fusion de l'intégration 62a333367d18f3fe90681ff3a1665cf8578b4b8f (76ee92958cb1c6f826325857e40f105a3df76a7c). Branche : `eq/p-10`. Code testé : a2dde91d88a43cff49aa50f782e9cd27be417c0f (mêmes fichiers que l'arbre testé avant les commits). La base contient le paquet 52 (78733ee77a). Tout est « tenté » (pas encore constaté par un testeur neuf).
+
+tests: *P10SongPlaceTest *P10SongKeyTest *P10CutTouchTest *P10SlantTest *P10FileNamesTest *P10SilentTakeTest *P10FrozenOffTest *P10GlossaryTest *P10PartHeaderTest *P10SliderRtlTest *P10AcidTitleTest *P10ModeChipTest *CutF50Test *CutZoomGestureTest *C18t46FingerTest *C18t72StemFilesTest *C18t25RemixPlaceTest
+fichiers: app/src/main/java/com/pocketstudio/app/learn/GlossaryPage.kt app/src/main/java/com/pocketstudio/app/remix/CutWave.kt app/src/main/java/com/pocketstudio/app/remix/RemixFromHome.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmHarmony.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmRemixStart.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmUseSong.kt app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt app/src/main/java/com/pocketstudio/app/ui/PartHeader.kt project-model/src/main/kotlin/com/pocketstudio/model/Arrangement.kt project-model/src/main/kotlin/com/pocketstudio/model/ChordTrack.kt project-model/src/main/kotlin/com/pocketstudio/model/Remix.kt project-model/src/main/kotlin/com/pocketstudio/model/TrackRoles.kt project-model/src/main/resources/i18n/ar/aide1.json project-model/src/main/resources/i18n/ar/p_10.json project-model/src/main/resources/i18n/ar/restes.json project-model/src/main/resources/i18n/ar/tuto.json project-model/src/main/resources/i18n/de/aide1.json project-model/src/main/resources/i18n/de/p_10.json project-model/src/main/resources/i18n/de/restes.json project-model/src/main/resources/i18n/de/tuto.json project-model/src/main/resources/i18n/en/aide1.json project-model/src/main/resources/i18n/en/p_10.json project-model/src/main/resources/i18n/en/restes.json project-model/src/main/resources/i18n/en/tuto.json project-model/src/main/resources/i18n/es/aide1.json project-model/src/main/resources/i18n/es/p_10.json project-model/src/main/resources/i18n/es/restes.json project-model/src/main/resources/i18n/es/tuto.json project-model/src/main/resources/i18n/hi/aide1.json project-model/src/main/resources/i18n/hi/p_10.json project-model/src/main/resources/i18n/hi/restes.json project-model/src/main/resources/i18n/hi/tuto.json project-model/src/main/resources/i18n/id/aide1.json project-model/src/main/resources/i18n/id/p_10.json project-model/src/main/resources/i18n/id/restes.json project-model/src/main/resources/i18n/id/tuto.json project-model/src/main/resources/i18n/it/aide1.json project-model/src/main/resources/i18n/it/p_10.json project-model/src/main/resources/i18n/it/restes.json project-model/src/main/resources/i18n/it/tuto.json project-model/src/main/resources/i18n/ja/aide1.json project-model/src/main/resources/i18n/ja/p_10.json project-model/src/main/resources/i18n/ja/restes.json project-model/src/main/resources/i18n/ja/tuto.json project-model/src/main/resources/i18n/ko/aide1.json project-model/src/main/resources/i18n/ko/p_10.json project-model/src/main/resources/i18n/ko/restes.json project-model/src/main/resources/i18n/ko/tuto.json project-model/src/main/resources/i18n/nl/aide1.json project-model/src/main/resources/i18n/nl/p_10.json project-model/src/main/resources/i18n/nl/restes.json project-model/src/main/resources/i18n/nl/tuto.json project-model/src/main/resources/i18n/pl/aide1.json project-model/src/main/resources/i18n/pl/p_10.json project-model/src/main/resources/i18n/pl/restes.json project-model/src/main/resources/i18n/pl/tuto.json project-model/src/main/resources/i18n/pt-BR/aide1.json project-model/src/main/resources/i18n/pt-BR/p_10.json project-model/src/main/resources/i18n/pt-BR/restes.json project-model/src/main/resources/i18n/pt-BR/tuto.json project-model/src/main/resources/i18n/tr/aide1.json project-model/src/main/resources/i18n/tr/p_10.json project-model/src/main/resources/i18n/tr/restes.json project-model/src/main/resources/i18n/tr/tuto.json project-model/src/main/resources/i18n/zh-CN/aide1.json project-model/src/main/resources/i18n/zh-CN/p_10.json project-model/src/main/resources/i18n/zh-CN/restes.json project-model/src/main/resources/i18n/zh-CN/tuto.json ui-components/src/main/java/com/pocketstudio/ui/Components.kt
+
+## Liste des chemins
+
+chemin: S-n3-1 | test: P10AnchoredSongTest#theSongStaysOnTheDropWhenItsIntroGoesAndAnotherComes
+chemin: S-n3-1 | test: P10AnchoredSongTest#theSongStaysOnTheDropAfterTheProjectWasClosed
+chemin: S-n3-1 | test: P10SongPlaceTest#theSongStaysOnTheDropWhenAPartComesBackBeforeIt
+chemin: C18-remix-188 | test: P10SongKeyTest#theEmptyBassLineStartsFromTheSongsKey
+chemin: C18-remix-188 | test: P10SongKeyTest#aProjectBuiltFromTheSongHasItsBassLineInKey
+chemin: V2-204 | test: P10GuessTest#theChordsStayTheSameWhenATracksSoundChanges
+chemin: V1-158 | test: P10CutTouchTest#aTouchOnTheCurveOnlyMovesTheLine
+chemin: S-46-3 | test: P10SlantTest#aLinePulledAslantUpIsTaken
+chemin: R-72-222 | test: P10FileNamesTest#aTouchEmojiLeavesNoSign
+chemin: R-72-222 | test: P10FileNamesTest#anIndianNameKeepsItsJoiner
+chemin: S-72-3 | test: P10SilentTakeTest#aTakeAtVolumeZeroMakesNoSilentFile
+chemin: S-72-3 | test: P10SilentTakeTest#aTakeAfterTheEndOfTheSongMakesNoSilentFile
+chemin: S-72-3 | test: P10SilentTakeTest#aTakeAfterTheEndOfItsSceneMakesNoSilentFile
+chemin: S-72-4 | test: P10FrozenOffTest#aFrozenTrackTurnedOffIsNotSaidEmpty
+chemin: V2-169 | test: P10GlossaryTest#theTakesDoNotLookLikeButtons
+chemin: V2-303 | test: P10PartHeaderTest#theTitleHasAButtonsColourOnlyWhenItOpensTheList
+chemin: V2-309 | test: P10SliderRtlTest#inArabicTheColourRunsFromTheRightEdge
+chemin: S-28a-4 | test: P10StretchTest#aTempoNearlyTheSongsDoesNotDrift
+chemin: S-n5-2 | test: P10BassoonTest#aBassoonIsNoBassInAnyLanguage
+chemin: V1-137 | test: P10PolishUndoTest#theHelpNamesTheUndoAsTheButtonDoes
+chemin: S-acid-1 | test: P10AcidTitleTest#theTitleIsOneLineOnASmallScreenAt200
+
+## Défauts
+
+corrige: S-n3-1 | gravité: moyen
+corrige: C18-remix-188 | gravité: petit
+corrige: V2-204 | gravité: petit
+en partie: V1-158 | gravité: petit
+corrige: S-46-3 | gravité: petit
+corrige: R-72-222 | gravité: petit
+corrige: S-72-3 | gravité: petit
+corrige: S-72-4 | gravité: petit
+corrige: V2-169 | gravité: petit
+corrige: V2-303 | gravité: petit
+corrige: V2-309 | gravité: petit
+corrige: S-28a-4 | gravité: petit
+corrige: S-n5-2 | gravité: petit
+en partie: V1-137 | gravité: petit
+corrige: S-acid-1 | gravité: petit
+en partie: S-91-7 | gravité: petit
+
+| Point | Phrase | Test | Commit vert | Note |
+|---|---|---|---|---|
+| S-n3-1 | Ma chanson est posée sur le Drop, je retire ce qui précède puis j'ajoute une partie devant : elle reste sur le Drop. | P10AnchoredSongTest, P10SongPlaceTest | 031753125b | champ `Remix.anchored` ; un ancien projet s'ouvre sans rien perdre (`control_anOlderProjectOpensWithoutLosingAnything`) |
+| C18-remix-188 | Le projet prend la tonalité de la chanson et la 303 vide part de cette note. | P10SongKeyTest | 32311d4253 | une 303 déjà écrite garde ses notes |
+| V2-204 | Je change le son d'une piste : les accords du morceau restent les mêmes. | P10GuessTest | 28b59ca56b | rôle lu dans les notes ; mesuré : 7 133 accords justes sur 8 646 avant comme après |
+| V1-158 | Je touche la courbe : seule la ligne orange bouge, aucun bout n'est coché. | P10CutTouchTest | 06b4e61c65 | **un ancien test reste rouge**, voir « Pas vert » |
+| S-46-3 | Je tire un trait en biais vers le haut là où la page ne défile pas : il est pris. | P10SlantTest | 8304dd15d7 |  |
+| R-72-222 | Une piste nommée avec un emoji « touche » (1️⃣) ou un nom indien donne un fichier au nom propre, sans signe perdu ni tiret en trop. | P10FileNamesTest | 58447eac17 |  |
+| S-72-3 | J'exporte mes pistes : une prise à volume zéro ou placée après la fin ne donne pas un fichier muet. | P10SilentTakeTest | b8afa38536 |  |
+| S-72-4 | Une piste gelée n'est pas dite « (vide) ». | P10FrozenOffTest | a5aeb932db | dite « (coupée) » |
+| V2-169 | Je touche « À la maison » : la variante joue, ou elle ne ressemble pas à un bouton. | P10GlossaryTest | a3e59e89f6 | elle ne ressemble plus à un bouton |
+| V2-303 | Je touche « Partie : A » : la liste des parties s'ouvre, ou le texte n'a pas la couleur d'un bouton. | P10PartHeaderTest | 9aa8a8bde5 |  |
+| V2-309 | En arabe, la partie colorée d'un curseur va du bord droit jusqu'à la poignée. | P10SliderRtlTest | de3fc7f3f0 |  |
+| S-28a-4 | Mon tempo est presque celui de la chanson : elle ne dérive pas sur la longueur. | P10StretchTest | fcf1570f33 | le même 0,05 reste hors fiche : `AutoTempo.kt:84`, `RemixScreen.kt:986`, `TempoSheet.kt:287` |
+| S-n5-2 | Une piste de basson nommée en polonais, turc, chinois ou japonais n'est pas prise pour une basse. | P10BassoonTest | 21eff6c937 |  |
+| V1-137 | En polonais, le même geste d'annulation porte le même mot partout, au bandeau comme ailleurs. | P10PolishUndoTest | 46a394cde4 | **en partie** : l'aide seulement, voir « Restes » |
+| S-acid-1 | Petit écran, texte à 200 % : le titre « Ligne de basse » tient sur une ligne en français, espagnol, portugais et italien. | P10AcidTitleTest | 82498a18e6 |  |
+| V2-172 | Je lis « Simple » en entier en haut de l'écran. | P10ModeChipTest | déjà fait | vert d'emblée |
+| S-51-3 | Je change la mesure de 4 à 3 temps : un passage déjà coupé joue comme avant. | P10CellBeatsTest | déjà fait | vert d'emblée |
+| S-11-1 | Je prends 8 mesures d'une chanson : mon morceau en fait 8 à tous les tempos, jamais 9. | C18t49HuitMesuresTest | déjà fait | vert d'emblée |
+| S-91-7 | En 3/4, le bout de chanson choisi commence bien à la mesure demandée. | P10SongBarsTest | en partie | l'import est déjà juste ; le reste est hors fiche |
+| V2-265 | Le message ne cache pas ce que je lis. | aucun | **non pris** | sa place se décide dans `AppRootNotices.kt:455-467`, interdit au lot |
+
+Anciens tests changés, avec la phrase qui les remplace :
+- « Je touche la courbe : seule la ligne orange bouge, aucun bout n'est coché. » : `CutF50Test#aTouchOnAPhraseChoosesItAndLightsThePads`, `CutZoomGestureTest#aTouchNearALinePlacesThePlayHeadAndLeavesTheCutsAlone`, `#placingThePlayHeadChoosesThePieceAndNeverUnticksIt` (devenu `placingThePlayHeadTicksNothingAndUnticksNothing`), et le geste commun des tests de retrait après des touchers.
+- « Mon tempo est presque celui de la chanson : elle ne dérive pas sur la longueur. » : `RemixTempoTest#stretchOnlyWhenFollowingAnotherTempo`.
+
+## Vert
+
+- Avant les commits, sur les mêmes fichiers : tous les tests P10, `CutF50Test`, `CutZoomGestureTest`, `C18t46FingerTest`, `C18t72StemFilesTest`, `C18t25RemixPlaceTest`.
+- `:project-model:test` en entier : 2 610 tests, un seul rouge, `F58HindiSimpleTest`, venu du lot (une phrase déplacée) et réparé ; rejoués ensuite et verts : `F58HindiSimpleTest`, `I18nCatalogTest`, les P10 du modèle. Le module entier n'a pas été rejoué depuis.
+- Sur le code commité : tous les P10 de l'appli et `C18tN11AcidTest`.
+
+## Pas vert
+
+- `RemixLeftThumbSeatTest#a7_touchingAVoicePieceChoosesIt` : rouge à cause de V1-158. Il vérifie l'inverse de la phrase (du pouce gauche, toucher la courbe choisit le bout). À trancher : le remplacer en citant la phrase, en vérifiant que le pouce gauche garde un chemin pour choisir un bout, ou laisser V1-158.
+- `C18tN11AcidTest#leBoutonEntoureEcritLaLigneDemandee` : rouge dans la longue série (« AssertionError at C18tN11AcidTest.kt:167 »), vert rejoué seul avec les P10 sur les fichiers commités. Cause non trouvée ; pas comparé à la base ; il n'est pas dans la liste des instables connus.
+- **Les rouges n'ont pas été rejoués sur le parent de chaque vert.** Ils ont été vus sur 76ee92958 avec ces mêmes tests (ceux des fichiers de pistes étaient alors dans une seule classe, `P10StemFilesTest`). `CutZoomGestureTest` changé n'a jamais été vu rouge. Rien n'est déposé dans `rouges-constates/`, et aucune ligne « rouge constaté » n'est écrite.
+- La série des anciens tests des fichiers touchés (environ 160 classes) a été arrêtée en route pour rendre la main : son seul résultat est ses deux rouges ; les classes passées ne sont pas connues.
+
+## Restes
+
+- Preuves des quinze rouges ; anciens tests des fichiers touchés ; `:project-model:test` en entier ; `garde-transverse.sh` ; `selftest.sh` ; captures à regarder ; relecture neuve ; pré-vol.
+- V1-137, boutons encore en `tr("Annuler")` hors fiche, ligne voulue `tr("Annuler (défaire)")` : `padlive/PadLivePages.kt:433`, `ui/TempoBanner.kt:69`, `live/LiveScreen.kt:1097` et `:1114`, `synth/SynthScreen.kt:998`, `remix/WorkshopScreen.kt:590`, `remix/WorkshopDock.kt:293` ; et `pl/song.json:18`, `pl/write.json:23`.
+- S-91-7, mesures comptées à quatre temps hors fiche : `RemixScreen.kt:926`, `:1008-1016`, `:1044`, `RvmRemixPastEnd.kt:48,58`, `RvmStemToLive.kt:28,39`, `RvmStemToPad.kt:73,85`, `RemixOverrun.kt:77`, `StemEdits.kt:122,127`, `AppRootRemix.kt:80-81`, `StemBoardRouter.kt:1272`, `RvmStemSplit.kt:39`, `RvmDrumsToKit.kt:31`.
+
+## Faute à signaler
+
+Le commit de fusion 76ee92958 porte une ligne `Co-Authored-By` avec un nom de modèle, interdit par la consigne. Il était déjà poussé ; ni amend ni force-push n'étant permis, il reste ainsi.

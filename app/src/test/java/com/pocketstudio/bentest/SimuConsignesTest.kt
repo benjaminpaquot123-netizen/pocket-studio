@@ -18,6 +18,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -104,7 +105,9 @@ class SimuConsignesTest {
         return dit { it == mot }.ifEmpty { dit { it.startsWith(mot) } }.ifEmpty { dit { mot in it } }
     }
 
-    private fun touche(mot: String) {
+    /** [exact]: the button that says just that: the tuto's folded line quotes « Automatiser un réglage » and is touched too. */
+    private fun touche(mot: String, exact: Boolean = false) {
+        fun boutons(mot: String) = this.boutons(mot).filter { n -> !exact || mots(n).any { propre(it) == mot } }
         val fin = System.currentTimeMillis() + 2_500
         while (boutons(mot).isEmpty() && System.currentTimeMillis() < fin) { Thread.sleep(50); poser() }
         var glisses = 0
@@ -420,7 +423,7 @@ class SimuConsignesTest {
         if (boutons("Y aller").isEmpty()) touche("Déplier")
         println("SIMU D CMA-47 $nom consigne du tuto : ${lu().filter { "Drop" in it || "mesure" in it }}")
         touche("Y aller")
-        for (mot in reglages) touche(mot)
+        for (mot in reglages) touche(mot, exact = mot == "Automatiser un réglage")
         glisser(); glisser()
         photo("d-CMA-47-$nom-graphe")
         println("SIMU D CMA-47 $nom, ce qui situe le Drop près du graphe : ${lu().filter { "Drop" in it || "mes." in it }}")
@@ -576,7 +579,7 @@ class SimuConsignesTest {
         if (boutons("Y aller").isEmpty()) touche("Déplier")
         assertTrue("l'étape nomme le Drop ; vu : ${lu()}", lu().any { "Coupure" in it && "Drop" in it })
         touche("Y aller")
-        for (mot in reglages) touche(mot)
+        for (mot in reglages) touche(mot, exact = mot == "Automatiser un réglage")
         glisser()
         photo("c-CMA-47-$nom-graphe")
         tracer(de, 0.97f)
@@ -596,6 +599,13 @@ class SimuConsignesTest {
         if (morceau() != avant) compose.activityRule.scenario.onActivity { it.setContent { PocketStudioTheme { LearnLayer { AppRoot() } } } }
         patiente()
         return morceau()
+    }
+
+    /** What says [dit] on the row of the part [n] of the song. */
+    private fun memeLigne(n: Int, quoi: String, dit: (String) -> Boolean): androidx.compose.ui.test.SemanticsNodeInteractionCollection {
+        val menu = compose.onNodeWithTag("part_menu_$n").fetchSemanticsNode()
+        val y = menu.positionInRoot.y; val h = menu.size.height
+        return compose.onAllNodes(SemanticsMatcher(quoi) { mots(it).any(dit) && it.positionInRoot.y < y + h && it.positionInRoot.y + it.size.height > y })
     }
 
     /** CMA-47 from its first word to its last, the same touches whatever song the course was in: someone who only reads. */
@@ -631,12 +641,17 @@ class SimuConsignesTest {
         patiente(5)
         touche("Parties")
         photo("e-CMA-47-$nom-drop-range")
-        repeat(3) {
-            val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) })
-            plus[plus.fetchSemanticsNodes().lastIndex].performTouchInput { click() }
+        assertTrue("la consigne dit le geste avec son verbe", "touche trois fois le « + » de la ligne du Drop, pour lire « × 4 »" in texteDe("CMA-47"))
+        // The Drop's own row, read on the screen, and each touch counted: a « + » of another row, or a touch lost, says so at once.
+        val ligne = (0 until 32).first { n -> compose.onAllNodesWithTag("part_menu_$n").fetchSemanticsNodes().isNotEmpty() && memeLigne(n, "drop") { "· Drop" in it }.fetchSemanticsNodes().isNotEmpty() }
+        for (fois in 2..4) {
+            compose.onNodeWithTag("part_menu_$ligne").performScrollTo()
+            val plus = memeLigne(ligne, "plus") { it == "Une fois de plus" }
+            plus.assertCountEquals(1)
+            plus[0].performClick()
             poser()
+            assertEquals("« + » touché, « × $fois » sur la ligne du Drop", "× $fois", mots(compose.onNodeWithTag("part_repeats_$ligne", useUnmergedTree = true).fetchSemanticsNode()).map(::propre).joinToString())
         }
-        assertTrue("« × 4 » sur la ligne du Drop ; vu : ${lu()}", voit("× 4"))
         photo("e-CMA-47-$nom-drop-quatre")
         assertTrue("la consigne dit de dessiner sur tout le graphe", "sur tout le graphe" in texteDe("CMA-47"))
         courbe(nom, 0.03f)

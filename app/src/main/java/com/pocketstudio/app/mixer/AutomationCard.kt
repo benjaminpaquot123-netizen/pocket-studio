@@ -243,6 +243,9 @@ private fun liveSettingName(param: Int): String = when (param) {
     else -> tr("Tout remettre")
 }
 
+/** The spot of [target]'s curve, its graph itself (« Automatiser un réglage »). */
+fun curveSpot(target: AutoTarget): String = "auto_curve_${target.pack()}"
+
 /** A 303 knob's name, as the Acide screen shows it ([com.pocketstudio.model.AcidSound.values] order). */
 fun acidKnobName(param: Int): String = when (param) {
     0 -> tr("Coupure")
@@ -648,7 +651,8 @@ internal fun LaneBlock(
                 }
             },
         )
-        Column(Modifier.bringIntoViewRequester(grid), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        // REP-TUTO-6: where the tutorial's « Aller dans la partie » brings the page, not the card's top (the graph was out of sight).
+        Column(Modifier.bringIntoViewRequester(grid).spot(curveSpot(lane.target)), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row {
                 CurveEditor(
                     lead = { ValueAxis(lane.target, channels, master) },

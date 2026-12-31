@@ -643,7 +643,8 @@ internal class Curve(val shape: String) : TutoKind {
         val role = step.target.ifEmpty { "pad" }
         if (TutoChecks.loopToPart(p, role, label, shape) != null) return TutoNeed.PerPart(label)
         // Lot REP-FILTRE: a part played nowhere in the song has no bars to draw over (a curve « Par partie » needs none).
-        val perPart = p.automation.any { it.mode == AutomationLane.PER_SCENE && TutoChecks.cutoffOf(p, it.target, role) }
+        // (REP-TUTO-6: one drawn; an empty one, just added, took the button away and left nowhere to go.)
+        val perPart = p.automation.any { it.mode == AutomationLane.PER_SCENE && TutoChecks.cutoffOf(p, it.target, role) && it.sceneValues.values.any(TutoChecks::anyPoint) }
         return if (shape != TutoChecks.LOOP_SHAPE && !perPart && TutoChecks.outOfSong(p, label)) TutoNeed.InSong(label) else super.requires(step, p, target)
     }
 

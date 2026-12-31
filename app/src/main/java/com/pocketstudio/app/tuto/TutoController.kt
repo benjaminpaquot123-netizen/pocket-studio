@@ -122,6 +122,8 @@ data class TutoGo(
     val knobs: List<Int> = emptyList(),
     /** The drum grid's page (bar, from 0) to show with [pad] (« Je le fais » of the Montée's roll: its last bar). */
     val bar: Int? = null,
+    /** REP-TUTO-6: the spot inside the [open] card the gesture is made on (the curve's graph), shown first when it is there. */
+    val within: String? = null,
 )
 
 /** « Montre-moi » under way: the target appears ([SHOWING]), stays with its caption ([HOLDING]), then fades and is undone ([FADING]). */
@@ -189,6 +191,8 @@ data class TutoUi(
      * step: a new project's own tempo, « 100 » under « House 122 BPM »); shown under them, null: nothing.
      */
     val note: String? = null,
+    /** REP-TUTO-6: one of the step's knobs is turned, another is not: [note] (what is left) comes first on the folded line. */
+    val noteFirst: Boolean = false,
     /** C18T-53, V1-263: the part too many at the song's start [note] speaks of (its label), named on the folded line too. */
     val tooMany: String? = null,
     /** C18T-53, V1-259: the song has no « Fin » part, no button makes one: the step's words end on the Intro played again. */
@@ -433,6 +437,7 @@ class TutoController(
         _ui.value?.let { store.save(projectId, remembering(it.progress.copy(active = false))) }
         _ui.value = null
         TutoHints.partLength = false
+        TutoHints.nextPart = null
         if (TutoPadEar.heard === padEar) TutoPadEar.heard = null
     }
 
@@ -739,6 +744,9 @@ class TutoController(
         return orderLine(wanted, have, p.allScenes.mapNotNull { it?.label?.trim() })
     }
 
+    /** Whether [noteFor]'s words go before the step's on the folded line ([TutoUi.noteFirst]). */
+    private fun noteFirst(s: TutoStep, p: Project): Boolean = s.check.startsWith("changed:synth:") && TutoChecks.knobsStarted(s, p, base())
+
     /**
      * Lot « tuto-flèches » (seats D a, H a: « House 122 BPM » chosen, « 100 Tempo » on the screen): the tempo step says
      * the tempo a new song starts at while the project's is not the style's (tour 6 review: the tempo the project had
@@ -948,7 +956,10 @@ class TutoController(
         // The track it made is shown below: the next look does not show it again (tour 9, F043).
         tracksSeen = rolesOf(p)
         // Testers (lot « tuto 4 »): « Créer la partie » six times and nothing seen changing: what it made, in words.
-        if (need is TutoNeed.Part && p !== before) _ui.value = _ui.value?.copy(made = partMade(before, p, need.label, step))
+        if (need is TutoNeed.Part && p !== before) partMade(before, p, need.label, step).let { said ->
+            // REP-TUTO-7: a report, said after the instruction: folded, it hid what to do until « Lire ».
+            _ui.value = _ui.value?.copy(made = said, reported = said)
+        }
         // Fresh review of « fable-repar » (M2): « Poser ce qui manque » says what it laid too, by name.
         else if (need is TutoNeed.Course && p !== before) _ui.value = laid(before, p).let { said -> _ui.value?.copy(made = said, reported = said) }
         // L29, SONS-78: in a 303 style, the « Basse » track made sits next to « Acid 303 »; which bass the steps mean, in words.
@@ -963,6 +974,8 @@ class TutoController(
             ),
         )
         val go = made?.let { TutoGo(notes = it, spot = false) } ?: goFor(step, p, spot = false)
+            // The curve already there: its graph is where the step goes on, the card's top left it under the panel.
+            ?.copy(within = TutoChecks.curveOf(step, p)?.let { com.pocketstudio.app.mixer.curveSpot(it) })
         go?.let { _goes.tryEmit(it) }
         // Lot « tuto-flèches » (seat H a): « Copier » done and notes still to write (the last bar): the roll goes to
         // the next one (it stayed on bar 1, « plus loin → » three swipes long, 8 gestures lost).
@@ -1372,13 +1385,14 @@ class TutoController(
             // N20: a step reached done (ticked earlier, by the project or by the user) is said « Déjà fait ».
             // T18-14, V2-159: in a finished course read again, the step's words, not « Déjà fait » in their place.
             already = if (same) kept!!.already else step.id in saved.done && !rereading,
-            note = noteFor(step, project.value), tooMany = tooManyFor(step, project.value), noEnding = noEndingFor(step, project.value),
+            note = noteFor(step, project.value), noteFirst = noteFirst(step, project.value), tooMany = tooManyFor(step, project.value), noEnding = noEndingFor(step, project.value),
             shown = if (same) kept!!.shown else null, handed = if (same) kept!!.handed else null,
             byUser = step.id !in heldBySong,
             rereading = rereading,
         )
         // L28 (SEA-09): « Touche une partie, puis sous « Longueur » »: the song's frame goes on the part, not on its ▶.
         TutoHints.partLength = step.check == "song:phrases"
+        TutoHints.nextPart = TutoChecks.nextPartOf(step, project.value)
         // A step already done when it is reached (the key already right) is ticked at once.
         if (moved && before != null) look()
     }
@@ -1567,7 +1581,9 @@ class TutoController(
         // The step's note follows the project (the tempo once set: nothing more to say).
         if (_ui.value?.current?.id == u.current.id) {
             val (n, many, end) = Triple(noteFor(u.current, p), tooManyFor(u.current, p), noEndingFor(u.current, p))
-            _ui.value?.let { if (it.note != n || it.tooMany != many || it.noEnding != end) _ui.value = it.copy(note = n, tooMany = many, noEnding = end) }
+            TutoHints.nextPart = TutoChecks.nextPartOf(u.current, p)
+            val first = noteFirst(u.current, p)
+            _ui.value?.let { if (it.note != n || it.noteFirst != first || it.tooMany != many || it.noEnding != end) _ui.value = it.copy(note = n, noteFirst = first, tooMany = many, noEnding = end) }
         }
         // Testers (lot « tuto 5 »: seven parts in a wrong order, not a word): what is missing, or where the order goes wrong.
         // The durations too: they are not ticked while the order is wrong.

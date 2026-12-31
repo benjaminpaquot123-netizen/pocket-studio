@@ -269,7 +269,7 @@ class SimuCma47EtatsTest {
         assertTrue("« × 4 » sur la ligne du Drop ; vu : ${lu()}", voit("× 4"))
         photo("$nom-7-quatre")
         if (boutons("Y aller").isEmpty()) touche("Déplier")
-        for (mot in listOf("Y aller", "Automatiser un réglage", "Acid 303", "Coupure")) touche(mot)
+        for (mot in listOf("Y aller", "Automatiser un réglage", "Acid 303", "Coupure")) touche(mot, exact = mot == "Automatiser un réglage")
         photo("$nom-7b-coupure")
         // The page has slid to the curve: « Morceau » may be above; looked for with the thumb, and said.
         var remontees = 0
@@ -344,7 +344,7 @@ class SimuCma47EtatsTest {
         ouvre(avantLeFiltre(), huitFaits)
         touche("J'apprends"); touche("Pro"); touche("Acid techno")
         patiente(5)
-        for (mot in listOf("Y aller", "Automatiser un réglage", "Acid 303", "Coupure")) touche(mot)
+        for (mot in listOf("Y aller", "Automatiser un réglage", "Acid 303", "Coupure")) touche(mot, exact = mot == "Automatiser un réglage")
         patiente(5)
         photo("morceau-$nom")
         val b = boutons("Morceau").filter { n -> mots(n).any { propre(it) == "Morceau" } }

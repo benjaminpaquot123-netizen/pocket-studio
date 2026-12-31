@@ -200,6 +200,18 @@ internal fun TutoFollows(shell: Shell) {
         // piste ↓ », at the top of that page (scrolled away to the grid), brought into view by itself.
         if (place?.knobs?.isNotEmpty() == true && com.pocketstudio.app.tuto.TutoHints.soundButtonInSight) tutoReveal = RevealAsk(listOf(com.pocketstudio.app.synth.SOUND_BUTTON_SPOT))
     }
+    // REP-TUTO-7: a knob of the step turned up enough, the ring and the page go to those left (« Coupure » done, « Résonance »
+    // was above, off the screen: six gestures). Never under the finger: only once the song has not changed for a moment.
+    LaunchedEffect(tutoUi?.current?.id, tutoProject) {
+        val ringed = com.pocketstudio.app.tuto.TutoHints.knobs
+        if (ringed.isEmpty()) return@LaunchedEffect
+        delay(KNOB_REST_MS)
+        val u = tuto.ui.value ?: return@LaunchedEffect
+        val left = tuto.place()?.knobs.orEmpty().toSet()
+        if (u.demo != null || u.current.id in u.progress.done || left.isEmpty() || left == ringed) return@LaunchedEffect
+        com.pocketstudio.app.tuto.TutoHints.knobs = left
+        if (left.size < ringed.size) tutoReveal = RevealAsk(left.sorted().map { "synth_knob_$it" })
+    }
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.step = tutoUi?.current?.id }
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.swing = tuto.swingAim() }
     TutoGridHints(tuto, tutoUi, rhythmVm)
@@ -394,3 +406,6 @@ private val ROLL_ROWS_LEAST = androidx.compose.ui.unit.Dp(40f)
 
 /** The roll's own bringing asked (200 ms) and done. */
 private const val ROLL_BROUGHT_MS = 700L
+
+/** REP-TUTO-7: a knob left alone this long (ms) is let go of: the ring and the page may go to the next one. */
+private const val KNOB_REST_MS = 700L

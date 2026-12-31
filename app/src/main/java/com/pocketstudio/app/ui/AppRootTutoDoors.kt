@@ -80,7 +80,7 @@ internal fun TutoDoors(shell: Shell) {
                     // F01 (TUTOB-22): the 303's step opens its screen (the line written there), not only its sounds.
                     guideGo(com.pocketstudio.app.guide.GuideNav.tutoGo(g.open, rhythmVm.project.value, simpleNow))
                     // No card to close (owner: « Le Guide t'attend… » + « Compris » each time): a ring that goes by itself.
-                    val lit = tutoPlaceFor(guideSpot, tuto.ui.value?.current?.check)
+                    val lit = tutoPlaceFor(guideSpot, tuto.ui.value?.current?.check)?.let { listOfNotNull(g.within) + it }
                     guideSpot = null
                     if (g.spot) tutoSpot = lit else tutoReveal = lit?.let(::RevealAsk)
                 }

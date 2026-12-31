@@ -236,6 +236,12 @@ object TutoHints {
      * the song's first part goes on its name (a touch opens its sheet, « Longueur » in it), not on ▶ (a touch plays).
      */
     var partLength by mutableStateOf(false)
+
+    /**
+     * REP-TUTO-6: at the step that lays the song's parts out, the part to add next (its number); null: none. After an add its
+     * « + » button is kept in sight over the panel: on a low screen the page went back up after each part.
+     */
+    var nextPart by mutableStateOf<Int?>(null)
     /** A send step's halves (« Accords ✓ · Caisse : à régler ici »), over its dashed send. */
     var sendNote by mutableStateOf<String?>(null)
     /**
@@ -344,7 +350,7 @@ object TutoHints {
      */
     @androidx.annotation.VisibleForTesting
     fun reset() {
-        partLength = false
+        partLength = false; nextPart = null
         swing = null; cells = null; longPress = emptySet(); soften = null; notes = null; acid = null; fading = null; send = null; focus = 0; focusSeen = 0; focusTouched = -1; demo = false
         erase = null; knobs = emptySet(); strip = null; stripNamed = null; sendNote = null; sendParts = null; active = false; ticked = 0; banner = null; gridInSight = false; soundButtonInSight = false; rollInSight = false
         step = null; copy = null; page = null; copyOnGrid = false; copyInSight = 0; panelTop = Float.MAX_VALUE; cellsRowBottom = Float.NaN; refocusAfterFold = false; refocusFrom = Float.NaN; masterEffects = false; masterAsks.clear()
@@ -1447,6 +1453,9 @@ fun TutoPanel(
                         }
                         // Control seat Da-5 (tour 6, chapter 12): « déjà fait » under « À toi : … efface » : a step the song held
                         // already asks for nothing, its words are not shown.
+                        // REP-TUTO-6: where to draw, or the knob left, before the step's words, as on the folded line: lying down it was
+                        // under « Lire la suite ».
+                        if (!warned && noteLeads(ui)) ui.note?.let { lined(it, MaterialTheme.typography.bodyMedium, Neon.Amber, Modifier.testTag("tuto_note"), null) }
                         // C18T-53, V1-255: the warning alone while it shows; the next touch goes on.
                         if (alreadySaid == null && !warned) {
                             Row(verticalAlignment = Alignment.Top) {
@@ -1459,7 +1468,7 @@ fun TutoPanel(
                             }
                         }
                         if (reports) madeLine()
-                        if (!warned) ui.note?.let { lined(it, MaterialTheme.typography.bodyMedium, Neon.TextSecondary, Modifier.testTag("tuto_note"), null) }
+                        if (!warned && !noteLeads(ui)) ui.note?.let { lined(it, MaterialTheme.typography.bodyMedium, Neon.TextSecondary, Modifier.testTag("tuto_note"), null) }
                         // n° 37: in the Mode simple, each word of the trade of the step (kick, Drop, phrygienne…) said in plain words under it.
                         // Tour 9 T7: folded for room, they come back with the whole instruction (« Lire la suite »), unless the
                         // kit's card is pinned under it (they would shed the card: TutoBigFontTest, kit card at 200 %).
@@ -1937,7 +1946,7 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             // Lot L01, TUTOA-29: what « Je le fais » left to do (« Glisse vers le bas le curseur entouré : … ») before the step's words.
             // C18T-53, V1-267: the strips done, counted (« 1 piste sur 2 »), come first: two lines hold little more.
             // V1-263: so does the part too many at the song's start; V1-199: the tempo « Montre-moi » left to set.
-            val count = (ui.tooMany?.let(::tooManyWords) ?: ui.note?.takeIf { ui.current.check.startsWith("send:") || ui.current.check.startsWith("automation") })?.let { "$it · " }.orEmpty()
+            val count = (ui.tooMany?.let(::tooManyWords) ?: ui.note?.takeIf { noteLeads(ui) })?.let { "$it · " }.orEmpty()
             Text(TutoController.shownMade(ui).takeUnless { TutoController.onlyReports(ui) } ?: tr("À toi : règle-le maintenant.").takeIf { ui.tempoLeft } ?: copyWords ?: (count + tutoWords(ui, kitPending, names)), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f))
             // CMA-70: the demonstration seen, the step still to do: « Je le fais » rather than « Lire » (the line still unfolds).
@@ -3297,3 +3306,6 @@ fun TutoSendCard(ch: Int) {
         )
     }
 }
+
+/** What is left of the step goes before its words, on the folded line and on the panel (REP-TUTO-6). */
+private fun noteLeads(ui: TutoUi): Boolean = ui.noteFirst || ui.current.check.startsWith("send:") || ui.current.check.startsWith("automation")

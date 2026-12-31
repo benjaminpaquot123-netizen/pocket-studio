@@ -933,6 +933,12 @@ object TutoChecks {
         }
     }
 
+    /** Whether a knob of a "changed:synth:…" step was turned since it was reached, and one is still to turn: what is left comes first. */
+    fun knobsStarted(step: TutoStep, p: Project, baseline: Any?): Boolean {
+        val left = knobsShort(step, p, baseline)
+        return left.isNotEmpty() && (left.size < knobsOf(step.check).second.size || left.any { it.second < KNOB_STEP_PCT })
+    }
+
     /** The knobs of a "changed:synth:…" check (empty: any change counts) and its role. */
     internal fun knobsOf(check: String): Pair<String, List<Int>> {
         val spec = check.removePrefix("changed:synth:")
@@ -1820,7 +1826,8 @@ object TutoChecks {
             l.songValues.indices.filter { l.songValues[it] != null }.map { it / k }
         }
         if (points.isEmpty()) return null
-        val inPlace = passes.any { (from, n) -> points.all { it in from..from + n } && points.count { it < from + n } >= n * 3 / 4 }
+        // REP-TUTO-6: the bars, not the points (at « 1 point par temps » a fifth of the part passed for three quarters).
+        val inPlace = passes.any { (from, n) -> points.all { it in from..from + n } && points.filter { it < from + n }.distinct().size * 4 >= n * 3 }
         return if (inPlace) null else at + 1..at + bars
     }
 
@@ -1837,7 +1844,14 @@ object TutoChecks {
         return p.automation.any { it.mode == AutomationLane.SONG && cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) && anyPoint(it.songValues) }
     }
 
-    private fun anyPoint(points: List<Float?>?): Boolean = points.orEmpty().any { it != null }
+    internal fun anyPoint(points: List<Float?>?): Boolean = points.orEmpty().any { it != null }
+
+    /** The setting whose curve [step] draws, when [p] holds one (the one over the whole song first, where the step draws there); null: none. */
+    fun curveOf(step: TutoStep, p: Project): AutoTarget? {
+        if (TutoKind.of(step.check) !is Curve) return null
+        val lanes = p.automation.filter { cutoffOf(p, it.target, step.target.ifEmpty { "pad" }) }
+        return (lanes.firstOrNull { drawsOnSong(step) && it.mode == AutomationLane.SONG } ?: lanes.firstOrNull())?.target
+    }
 
     /** The curves « Par partie » on [step]'s cutoff. */
     private fun perPart(step: TutoStep, p: Project): List<AutomationLane> = if (TutoKind.of(step.check) !is Curve) emptyList() else
@@ -1928,6 +1942,17 @@ object TutoChecks {
     fun orderOf(step: TutoStep, p: Project): Pair<List<String>, List<String>> {
         val wanted = barsOfList(step.song).map { it.first }
         return wanted to specFor(p, step.song).filterNotNull().map { it.first }
+    }
+
+    /** The part (its number) a step laying the song out ([TutoStep.song]) adds next, as its buttons make it; null: none, or the order went wrong. */
+    fun nextPartOf(step: TutoStep, p: Project): Int? {
+        if (!step.check.startsWith("song:") || step.song.isEmpty()) return null
+        val (wanted, have) = orderOf(step, p)
+        if (have.size >= wanted.size || wanted.subList(0, have.size) != have) return null
+        val label = wanted[have.size]
+        val made = sceneLabelled(p, label)
+        // A course's end no part is named after: the Intro again, as [standsFor] counts it.
+        return (if (made < 0 && label in TutoTarget.ENDINGS) sceneLabelled(p, "Intro") else made).takeIf { it >= 0 }
     }
 
     /** The parts [spec] ("Intro:32,Montée:8,…") lays out, in order, with their bars. */

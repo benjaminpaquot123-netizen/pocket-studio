@@ -180,4 +180,30 @@ class T1812DrumStepsTest {
         assertEquals("the grid moved under the finger", before, top("step_0"), 0.5f)
         compose.onNodeWithTag("step_4").performTouchInput { up() }
     }
+
+    /** The hit touched on a pad is that pad's: another pad's hit on the same step was never touched. */
+    @Test
+    fun anotherPadsHitIsNotTheOneTouched() {
+        val both = drums(16, 5).let { it.copy(lanes = it.lanes.mapIndexed { l, d -> if (l == 1) DrumLane(mapOf(5 to Hit(1f))) else d }) }
+        show(Project(drums = both))
+        compose.onNodeWithTag("pan_tool").performScrollTo().performClick()
+        compose.onNodeWithTag("step_5").performScrollTo().performClick()
+        idle(200)
+        assertEquals(1, count("hit_pan"))
+        pad = 1
+        idle(400)
+        assertEquals("a hit never touched on this pad is set", 0, count("hit_pan"))
+    }
+
+    /** An empty cell touched with « Place » puts nothing: the hit chosen before stays the one set. */
+    @Test
+    fun anEmptyCellKeepsTheHitChosen() {
+        show(Project(drums = drums(16, 0, 5)))
+        compose.onNodeWithTag("pan_tool").performScrollTo().performClick()
+        compose.onNodeWithTag("step_5").performScrollTo().performClick()
+        idle(200)
+        compose.onNodeWithTag("step_6").performClick()
+        idle(200)
+        placeSays("Place du coup 6")
+    }
 }

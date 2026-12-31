@@ -122,4 +122,42 @@ class T1812DrumStepsTest {
         assertEquals("no slider for the hit touched", 1, count("hit_pan"))
         assertTrue("« $words » is not said", compose.onAllNodes(hasText(words, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
     }
+
+    @Test
+    fun aHitTouchedThenPlaceSetsThatHit() {
+        show(Project(drums = drums(16, 0)))
+        compose.onNodeWithTag("step_6").performScrollTo().performClick()
+        idle(200)
+        placeSays("Place du coup 7")
+    }
+
+    @Test
+    fun aHitHeldThenPlaceSetsThatHit() {
+        show(Project(drums = drums(16, 0, 5)))
+        compose.onNodeWithTag("step_5").performScrollTo().performTouchInput { longClick() }
+        idle(200)
+        compose.onNodeWithTag("roll_close").performScrollTo().performClick()
+        idle(200)
+        placeSays("Place du coup 6")
+    }
+
+    @Test
+    fun aHitRolledThenPlaceSetsThatHit() {
+        show(Project(drums = drums(16, 0, 5)))
+        compose.onNodeWithTag("roll_tool").performScrollTo().performClick()
+        compose.onNodeWithTag("step_5").performScrollTo().performClick()
+        idle(200)
+        placeSays("Place du coup 6")
+    }
+
+    /** A hit taken away leaves nothing to set. */
+    @Test
+    fun aHitTakenAwayLeavesNoSlider() {
+        show(Project(drums = drums(16, 0, 5)))
+        compose.onNodeWithTag("step_5").performScrollTo().performClick()
+        idle(200)
+        compose.onNodeWithTag("pan_tool").performScrollTo().performClick()
+        idle(800)
+        assertEquals(0, count("hit_pan"))
+    }
 }

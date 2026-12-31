@@ -85,7 +85,7 @@ class JournalLogicTest {
         val trace = "#01 pc 0004 /data/app/~~a==/com.pocketstudio-b==/lib/arm64/libpocketstudio.so (ps::Engine::process+124)"
         assertEquals(trace, LogTail.redact(trace))
         // An error is cleaned and cut like any other line.
-        Journal.error("import", "pas lu : /sdcard/Download/Mes sons/kick.wav; " + "x".repeat(2000))
+        Journal.error("import", "pas lu : /sdcard/Download/Mes sons/kick.wav" + ": ENOENT".repeat(250))
         val e = Journal.errors.lastOrNull()!!
         assertFalse(e.text.contains("Mes sons"))
         assertTrue(e.text.startsWith("import : pas lu : <chemin>"))

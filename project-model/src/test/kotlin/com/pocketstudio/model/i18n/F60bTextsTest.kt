@@ -55,9 +55,11 @@ class F60bTextsTest {
     @Test
     fun theExportAndStudioRatesHaveTheirOwnJapaneseKeys() {
         val app = java.io.File("../app/src/main/java/com/pocketstudio/app")
-        for (file in listOf("export/ExportOptions.kt", "studio/StudioScreen.kt")) {
-            assertFalse(file, java.io.File(app, file).readText().contains("tr(\"Fréquence\")"))
-        }
+        assertFalse(java.io.File(app, "export/ExportOptions.kt").readText().contains("tr(\"Fréquence\")"))
+        // P-40, S-t17mots-5: the test sound's slider is a real frequency (周波数) and says so; the stream's rate is not.
+        val page = java.io.File(app, "studio/StudioScreen.kt").readText()
+        assertFalse(page.contains("StatRow(tr(\"Fréquence\")"))
+        assertTrue(page.contains("StatRow(tr(\"Fréquence du flux\")"))
         val export = inLang(Lang.JA, "Fréquence du fichier")
         val studio = inLang(Lang.JA, "Fréquence du flux")
         for (said in listOf(export, studio)) {

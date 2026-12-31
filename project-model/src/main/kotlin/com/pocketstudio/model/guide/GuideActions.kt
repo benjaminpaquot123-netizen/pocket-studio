@@ -490,6 +490,8 @@ object GuideActions {
      */
     private fun knobsBack(p: Project, q: Project, group: List<GuideChange>): Project {
         var knobs = q.midiMap
+        // S-73-3: a chain copied by hand puts other effects there, even of the same kind; the Guide only sets the one it finds.
+        val copied = group.any { it.origin == GuideChange.USER }
         for (ch in knobs.mapNotNull { m -> m.target.ch.takeIf { m.target.kind == AutoTarget.INSERT_PARAM } }.distinct()) {
             val now = p.insertsOf(ch)
             val was = q.insertsOf(ch)
@@ -497,7 +499,7 @@ object GuideActions {
             val free = pushedDown(now, was, group, ch)
             knobs = knobs.movedOn(ch) { slot ->
                 if (free != null) when { slot == 0 -> null; slot <= free -> slot - 1; else -> slot }
-                else slot.takeIf { now.getOrNull(it)?.type == was.getOrNull(it)?.type }
+                else slot.takeIf { if (copied) now.getOrNull(it) == was.getOrNull(it) else now.getOrNull(it)?.type == was.getOrNull(it)?.type }
             }
         }
         return if (knobs == q.midiMap) q else q.copy(midiMap = knobs)
@@ -596,7 +598,10 @@ object GuideActions {
         val source = tracks.firstOrNull { it.key == from }?.let { strip(p, it) } ?: return GuideOutcome(p)
         val target = tracks.firstOrNull { it.key == to }?.takeIf { it.key != from } ?: return GuideOutcome(p)
         val c = strip(p, target) ?: return GuideOutcome(p)
-        val edited = withStrip(p, target.channel, c.copy(inserts = source.inserts, sends = source.sends)).withoutStaleInsertLanes(p)
+        val copied = withStrip(p, target.channel, c.copy(inserts = source.inserts, sends = source.sends)).withoutStaleInsertLanes(p)
+        // S-73-3: another effect of the same kind is not the one a knob was learned on.
+        val knobs = copied.midiMap.movedOn(target.channel) { slot -> slot.takeIf { c.inserts.getOrNull(it) == source.inserts.getOrNull(it) } }
+        val edited = if (knobs == copied.midiMap) copied else copied.copy(midiMap = knobs)
         if (edited == p) return GuideOutcome(p, tr("Cette piste a déjà la même chaîne."))
         edited.mixer.longFxOverLimit(p.mixer)?.let { return GuideOutcome(p, longFxLimitNotice(it)) }
         return GuideOutcome(withTrackEdit(p, edited, at))

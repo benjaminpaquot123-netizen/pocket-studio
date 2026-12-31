@@ -1,6 +1,6 @@
 # Relecture neuve : lot P-39
 
-relu : 65c0079f142d035a94034942027e8cd1b59dabc4
+relu : e8e350014f06bd2bfc63d86ea88226a23122fdca
 
 Avant le relais du paquet 54, le lot seul avait été relu sur 421d6fb2f938ab38e8aa1096fe3a6486581bfb5c.
 
@@ -54,5 +54,13 @@ Constats :
 À jouer avec attention : « स्नेयर » reste dans plusieurs fichiers hindi (mots_simples, tuto…) ; P39NamesTest, F60HindiWizardWordsTest et RestesAFoldTest en parlent.
 
 Pas vérifié : aucune compilation, aucun test, aucun Gradle ; la recherche d'appels cassés est textuelle, seul le compilateur la prouve ; le rendu des écrans et les captures ; model.json et mots_simples.json donnent des valeurs différentes à une même clé (ar, hi, ko, zh-CN) : probablement ancien, pas comparé à avant la fusion.
+
+## Ligne « fichiers: » complétée pour le paquet 55, relue par un relecteur neuf
+Tête lue : `e8e350014f06bd2bfc63d86ea88226a23122fdca`. La relecture précédente valait pour `65c0079f142d035a94034942027e8cd1b59dabc4`.
+- Vu : depuis, aucun code changé ; seuls le rapport (sa ligne « fichiers: ») et cette relecture ont bougé.
+- Vu : les 7 chemins ajoutés sont des tests ; les 15 de la ligne existent, sans doublon, et chacun a été écrit par un commit propre à P-39 (hors fusions).
+- Vu : aucun n'est là par erreur ; les 5 tests P39 sont nés dans ce lot. Les deux tests F60 viennent du lot F60, mais P-39 les a changés (`a7daa2a1d8`) ; le rapport l'explique, avec la phrase qui les remplace, et le code dit la même chose.
+- Constats : bloquant : aucun ; grave : aucun ; mineur : `docs/decisions/p-39.md`, écrit par le lot, n'est pas sur la ligne (texte seul, sans effet sur l'appli).
+- Pas vérifié : aucun test ni compilation lancés ; je n'ai pas comparé la ligne aux lots encore ouverts sur d'autres branches.
 
 Verdict : 0 bloquant, 0 grave

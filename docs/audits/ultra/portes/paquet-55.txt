@@ -54,3 +54,7 @@ filtre: bentest cma47 *RecetteRepriseTest
 filtre: bentest cma47 *PaquetsTest
 zone: bentest simu2 4fa8b75fbe05b31441c04ace645b7d5ff5f3e81d
 filtre: bentest simu2 *SimuCma47EtatsTest
+zone: rep restes-mix f0573e357332e9119bbd2ee8667da5cb93e8460c
+filtre: rep restes-mix *RepRestesMix*Test
+filtre: rep restes-mix *LevelWordsTest
+filtre: rep restes-mix *Tour7MixEntryAboveGuideTest

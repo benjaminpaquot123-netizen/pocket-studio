@@ -62,6 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pocketstudio.app.export.WavExporter
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.videoWindowClosed
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.video.VideoLevels
 import com.pocketstudio.model.video.VideoPlan
@@ -291,7 +292,7 @@ fun VideoExportRoute(rhythmVm: RhythmViewModel, close: () -> Unit) {
             cancel = vm::cancel,
             share = share,
             again = vm::reset,
-            close = { vm.reset(); close() },
+            close = { vm.reset(); rhythmVm.videoWindowClosed(); close() },
             choosePart = vm::choosePart,
             chooseSeconds = vm::chooseSeconds,
         ),

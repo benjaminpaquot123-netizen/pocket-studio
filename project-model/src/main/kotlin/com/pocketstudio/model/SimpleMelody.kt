@@ -58,7 +58,7 @@ object SimpleMelody {
      * (lot C18T-61, C18-rythme-82).
      */
     fun spread(p: Project, id: Int, scene: Int): Project {
-        if (p.tracks.none { it.id == id } || scene !in p.allScenes.indices) return p
+        if (p.instrumentTracks.none { it.id == id } || scene !in p.allScenes.indices) return p
         fun silent(s: Int) = s !in p.allScenes.indices || p.sceneView(s).track(id).notes.notes.isEmpty()
         if (silent(scene)) return p
         val key = SongPart.inst(id)

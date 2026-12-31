@@ -296,7 +296,6 @@
   "Souffle montant : il monte avant chaque Drop et claque sur son premier temps. On ne l'entend qu'en jouant tout le morceau ; baisse le volume de sa piste s'il te gêne.": "라이저: 드롭마다 앞에서 올라가서 첫 박에 터져요. 곡 전체를 재생할 때만 들려요. 거슬리면 트랙 볼륨을 낮추세요.",
   "Souffle montant : il monte juste avant chaque Refrain et claque sur son premier temps. On ne l'entend qu'en jouant tout le morceau ; baisse le volume de sa piste s'il te gêne.": "라이저: 후렴마다 바로 앞에서 올라가서 첫 박에 터져요. 곡 전체를 재생할 때만 들려요. 거슬리면 트랙 볼륨을 낮추세요.",
   "Tourne « Coupure » vers le haut pour la faire crier ; « Résonance » la fait siffler. Le reste se règle plus tard, sur sa piste.": "“컷오프”를 올리면 소리를 지르고, “레조넌스”는 휘파람처럼 울려요. 나머지는 나중에 트랙에서 설정해요.",
-  "▶ joue tout le morceau, de l'Intro à la fin, sur tous les écrans. Pour écouter en boucle la partie affichée, touche « ⟳ Boucler », juste sous ▶.": "▶는 모든 화면에서 인트로부터 끝까지 곡 전체를 재생해요. 보이는 파트를 루프하려면 ▶ 바로 아래 “⟳ 루프”를 탭하세요.",
   "Une des cases A, B, C… de Structure › Parties : une boucle de batterie, de basse et de notes. Chaque partie du morceau joue une brique (le refrain peut rejouer la brique du couplet) ; changer une brique change toutes les parties qui la jouent. Touche son carré : elle prend le relais à la fin de la mesure.": "구성 › 파트의 A, B, C… 칸 중 하나: 드럼, 베이스, 노트의 루프예요. 곡의 파트마다 블록 하나를 재생해요 (후렴이 벌스 블록을 다시 재생할 수도 있어요). 블록을 바꾸면 그 블록을 재생하는 모든 파트가 바뀌어요. 칸을 탭하면 마디 끝에서 이어받아요.",
   "il y a 1 jour": "1일 전",
   "Joue dans 1 partie sur %d.": "파트 %d개 중 1개에서 재생돼요.",

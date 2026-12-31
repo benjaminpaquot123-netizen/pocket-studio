@@ -7,6 +7,10 @@ Bilan des 12 : 5 corrigés, 4 déjà faits, 3 non pris (fichiers hors de la fich
 tests: *P37MasterProTest *P37ChaineProTest *P37CourbesCelluleTest *P37MuetTest
 fichiers: app/src/main/java/com/pocketstudio/app/mixer/MasterPro.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomationPush.kt app/src/main/java/com/pocketstudio/app/ui/MuteSolo.kt project-model/src/main/resources/i18n/*/p_37.json project-model/src/main/resources/i18n/*/masterpro.json
 
+Ajouté au paquet 54 : fichiers écrits par ce lot et oubliés de la ligne au-dessus (code inchangé).
+
+fichiers: app/src/test/java/com/pocketstudio/app/mixer/C18tN8MasterProTest.kt, app/src/test/java/com/pocketstudio/app/mixer/P37MasterProTest.kt, app/src/test/java/com/pocketstudio/app/mixer/RepMixSimpleAlignTest.kt, app/src/test/java/com/pocketstudio/app/nav/P37ChaineProTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P37CourbesCelluleTest.kt, app/src/test/java/com/pocketstudio/app/ui/P37MuetTest.kt, app/src/test/java/com/pocketstudio/app/ui/RepMixMuteWordTest.kt
+
 Tests du modèle : aucun neuf ; `:project-model:test` en entier (voir Preuves).
 Tests anciens changés, chacun citant sa phrase : `C18tN8MasterProTest#anUnreadableReferenceIsSaidAndTheOneBeforeIsNotHeard` (S-n8-4), `RepMixMuteWordTest` (S-mix-4) ; un commentaire dans `RepMixSimpleAlignTest`.
 

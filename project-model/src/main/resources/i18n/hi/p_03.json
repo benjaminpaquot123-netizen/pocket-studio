@@ -1,1 +1,17 @@
-{}
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "इसके पीक्स पहले से इतने ऊँचे हैं कि आवाज़ लक्ष्य तक नहीं बढ़ सकती।",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "और पास पहुँचने के लिए: बेस थोड़ा कम करो, फिर फ़ाइल दोबारा बनाओ।",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "M4A की आवाज़ थोड़ी कम रखी जाती है ताकि वह चटके नहीं: लक्ष्य के पास पहुँचने के लिए WAV चुनो।",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "मिक्स इतना धीमा है कि लक्ष्य तक नहीं पहुँचता: मास्टर आवाज़ बढ़ाओ, फिर फ़ाइल दोबारा बनाओ।",
+  "Volume visé : %1$s, %2$s": "टारगेट लाउडनेस: %1$s, %2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "आख़िरी बार के बाद फ़ाइल आवाज़ को धीरे-धीरे ख़त्म होने देती है: ज़्यादा से ज़्यादा 10 सेकंड और।",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "फ़ेड-आउट आख़िर में आवाज़ घटाता है: लूप ठीक से नहीं जुड़ेगा। लूप चलता रहे, इसके लिए “कोई नहीं” चुनो।",
+  "Piste par piste, il n'y a pas de fondu de fin.": "ट्रैक-दर-ट्रैक में फ़ेड-आउट नहीं होता।",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "रिपोर्ट पूरे गाने को नापती है: ट्रैक-दर-ट्रैक में रिपोर्ट नहीं होती।",
+  "Créer le fichier des mesures %1$d à %2$d": "बार %1$d से %2$d तक की फ़ाइल बनाओ",
+  "Créer le fichier de la mesure %d": "बार %d की फ़ाइल बनाओ",
+  "Créer le fichier de la partie %d": "पार्ट %d की फ़ाइल बनाओ",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "कोई कॉल या दूसरा ऐप आवाज़ इस्तेमाल कर रहा है: बाद में फिर कोशिश करो।",
+  "Ce fichier n'est plus sur le téléphone.": "यह फ़ाइल अब फ़ोन पर नहीं है।",
+  "Pour t'en approcher : baisse un peu les graves.": "और पास पहुँचने के लिए: बेस थोड़ा कम करो।"
+}

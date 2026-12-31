@@ -1,4 +1,6 @@
-relu : 44e579d2a7a3bbcb7c7dfd5e1ca691ffc0b36868
+relu : 17b4f16eb3d739e6068db63c4a1e14ca6d0ef18b
+
+Avant le relais du paquet 54, le lot seul avait été relu sur 44e579d2a7a3bbcb7c7dfd5e1ca691ffc0b36868.
 
 # Relecture neuve du lot T18-13
 
@@ -29,5 +31,28 @@ Chemins abrégés : `ui/`, `padlive/`, `live/`, `rhythm/`, `session/` sont sous 
 7. Réglé : la phrase du rapport sur `t18_13.json` est maintenant exacte.
 
 Non vérifié : si la feuille rouverte par V2-091 couvre le message qui dit sur quel pad le son est posé. Écrit dans les limites du rapport.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### t18-13 (contient c18t-57b) : relecture de la fusion posée sur rep-restes-fil
+
+Tête lue : `17b4f16eb3` (parents `eda73f2c51`, `e15cff8aee`).
+
+Lu et vu :
+- Fusion sans conflit résolu à la main (remerge-diff vide). Tous les fichiers de code changés des deux côtés sont identiques au lot, sauf `journey/C18t24ParcoursTest.kt`, identique à la pile : aucun fichier mélangé.
+- Après la relecture d'origine (`44e579d2a7`), un seul commit de texte.
+- Code du lot lu en entier : LiveFx, Challenge, PadLiveScreen, PadModes, AppRoot* du Live, LivePads, GenerateViewModel, RemixScreen et les Rvm* de c18t-57b.
+- Toutes les sorties de Pad Live rendent le tempo du défi : `AppRootNotices.kt:532`, `AppRootPadLiveOpen.kt:55`, `AppRootPadLivePage.kt:52` et `:65`.
+- Interaction avec `RvmStemSolo.kt:16` de la pile : `remixPastEnd` et `sayRemixPastEnd` (`RvmRemixPastEnd.kt:22` et `:31`) gardent la même forme ; le message part tout seul quand la chanson finit à temps.
+- `LivePads.onPadOf` garde « Coup » ; son appel de `RvmStemBoard.kt:175` reste juste.
+- JSON valides, les 9 textes ajoutés présents dans les 14 langues ; aucun lien symbolique, audio, secret ni titre de chanson.
+- Lignes « fichiers: » des deux rapports (c18t-57b et t18-13) comparées à l’apport net : vraies pour le code.
+
+Constats :
+- mineur, à confirmer, déjà sur l'origine : `C18t91bLimitsTest.kt:188` place le départ à la mesure 500 ; `RvmRemixPastEnd.kt:44` le ramène à la dernière mesure si durée et tempo sont connus. Le test resterait vert sans plus tester « après la fin ».
+- mineur, déjà sur l'origine : le tempo d'un défi est écrit dans le projet (`Challenge.kt`) ; si l'appli est tuée pendant le défi, le morceau pourrait garder ce tempo.
+- mineur, texte seul : tous les fichiers de code et de test sont déclarés (les 14 JSON par leur dossier) ; seuls manquent des textes, dont `docs/decisions/c18t-57b.md`.
+
+Pas vérifié : aucun test joué par moi, aucune compilation, rien vu sur un écran.
 
 Verdict : 0 bloquant, 0 grave

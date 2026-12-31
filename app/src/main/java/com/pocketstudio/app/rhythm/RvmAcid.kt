@@ -6,6 +6,7 @@ import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.AcidSound
 import com.pocketstudio.model.AcidStep
 import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.SoundLibrary
@@ -14,8 +15,14 @@ import com.pocketstudio.model.i18n.tr
 // 303: sound and steps. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
 internal fun RhythmViewModel.applyAcidSoundBody(sound: AcidSound) {
+    val before = project.value.acid.sound
     session.edit { p -> p.copy(acid = p.acid.copy(sound = sound.sanitized())) }
     if (NativeEngine.isAvailable) project.value.acid.sound.values().forEachIndexed { i, v -> NativeEngine.setAcidParam(i, v) }
+    // V2-085: the track keeps its name (« Acid 303 »): the new sound is said, a drawn one as such.
+    if (project.value.acid.sound != before) {
+        val known = (SoundLibrary.ACID + favorites.value.acid).firstOrNull { SoundLibrary.withAcidPreset(it.sound, before).sanitized() == project.value.acid.sound }
+        saidDone(tr("Nouveau son : %s", known?.let { DefaultNames.shown(it.name) } ?: tr("Au hasard")))
+    }
 }
 
 internal fun RhythmViewModel.randomAcidBody() = applyAcidSound(SoundLibrary.randomAcid(acidRandomForTest ?: kotlin.random.Random.Default, keep = project.value.acid.sound))

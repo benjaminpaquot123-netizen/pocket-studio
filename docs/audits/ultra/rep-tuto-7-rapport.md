@@ -5,7 +5,22 @@ Base : 78acbb98dbcf0533cd31b20c8b6c6f55d54905e4 (tête de `eq/rep-tuto-6` : REP-
 tests: *L31PlusTilesSeenTest *RepTuto6* *RepTuto7* *SimuConsignesTest *SimuCma47EtatsTest
 fichiers: app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTutoDoors.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTutoLine.kt app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt app/src/main/java/com/pocketstudio/app/ui/UnderTopBar.kt app/src/test/java/com/pocketstudio/app/guide/L31PlusTilesSeenTest.kt app/src/test/java/com/pocketstudio/app/mixer/RepTuto7CurveCardTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto6GraphTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto6ReachTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto7PanelTest.kt app/src/test/java/com/pocketstudio/app/ui/RepTuto6AudioTest.kt app/src/test/java/com/pocketstudio/app/ui/RepTuto7AudioTest.kt app/src/test/java/com/pocketstudio/bentest/SimuCma47EtatsTest.kt app/src/test/java/com/pocketstudio/bentest/SimuConsignesTest.kt project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoKind.kt project-model/src/test/kotlin/com/pocketstudio/model/tuto/RepTuto6ModelTest.kt scripts/bench/garde-classes.txt docs/lots/REP-TUTO-7.md docs/audits/ultra/rep-tuto-6-rapport.md docs/audits/ultra/rep-tuto-7-rapport.md docs/audits/ultra/rep-tuto-7-relecture.md docs/audits/ultra/sieges/rep/controle/rep-tuto-7
 
-@CONTROLE@
+controle: rep-tuto-7/a | code testé: e5ced224bf6d8e3c61b0fb2381ee0a9f8cd033f5 | bloqués: 0 | graves neufs: 0
+controle: rep-tuto-7/b | code testé: e5ced224bf6d8e3c61b0fb2381ee0a9f8cd033f5 | bloqués: 0 | graves neufs: 0
+
+Siège a : téléphone couché 1200×540, tuto Techno, 16 chapitres sur 16, « Bravo » (écran 220). Siège b : téléphone debout, tuto Boom bap, 14 chapitres sur 14, « Bravo » (écran 160). Un sous-agent neuf par siège, en français, à 100 %, mode Pro.
+
+Ce que les sièges ont vu de chaque point du lot :
+
+| Point | Siège a (couché) | Siège b (debout) |
+|---|---|---|
+| RT6-1, RT6-2, RT6-8, RT7-1 | pas joué (autres langues, tailles ou écrans) | pas joué |
+| RT6-4 | en partie : courbe refusée sur un quart du Drop, acceptée à environ 80 % ; mais **rien ne dit pourquoi elle est refusée** (195, 197) | pas atteint |
+| RT6-5 | **pas prouvé** : le siège n'a pas dessiné à côté du Drop, le seul cas que le lot répare. Avant toute courbe, la consigne normale est coupée, et « dessine sur la boucle du Drop » reste sous « Lire la suite » (188) | pas atteint |
+| RT6-6 | pas atteint (déjà sur le Drop, boutons pas proposés) | pas atteint |
+| RT6-7a | vu : les 7 « + » à la suite, après un premier défilement (162-169) | vu : 8 parties, aucun défilement (113-121) |
+| RT6-7b | vu : « Résonance : encore +15 » sur la ligne repliée (125) ; mais le bouton rond était hors de l'écran (voir « Restes ») | pas atteint |
+| RT7-2 | vu : replié, le bouton de la partie suivante se lit sans « Lire » (152-158) ; le cas exact du chapitre de la courbe n'est pas venu | pas atteint |
 
 ## Défauts
 
@@ -84,7 +99,8 @@ Joué sur 0d3907f71 :
 - `:project-model:test` entier : 2 613 tests, 0 rouge.
 - `tuto-sweep.sh` : 0 chapitre bloqué, 0 grave ; finitions 8 « deja-fait-faux », 5 « nom-cite-absent », 14 « texte-coupe », les mêmes nombres que REP-FILTRE.
 - `garde-transverse.sh` : VERT, 48 classes, 757 tests.
-@SUITE@
+- `selftest.sh` (dossier des sièges) : 349 verts, 0 rouge, 0 en quarantaine, 116 sautés.
+- Deux sièges « controle: », joués après la dernière modification du code ; missions « réussie » dans `mesures.json`, aucune panne du banc. Écarts des testeurs, écrits dans leurs rapports : deux gestes envoyés dans un même bloc (deux fois en a, quatre fois en b), répondus dans l'ordre.
 
 ## Clés orphelines
 
@@ -94,3 +110,12 @@ Aucun texte neuf ni retiré par ce lot ; `:project-model:test` est vert en entie
 
 - « Mettre « Drop » dans le morceau » à 128 parties (`SongPart.MAX_PARTS`) : le morceau est plein, il ne peut pas recevoir une partie de plus ; il faudrait un texte neuf qui le dise. Mineur, laissé.
 - Vu en captures à 130 % × 200 %, hors de la liste du lot : la barre du pouce écrit le tempo « 12 » au lieu de « 120 » en français et en néerlandais (`ThumbBar.kt`, pas touché par le lot) ; la phrase du tempo finit par « … » en néerlandais et en allemand.
+- Vu par les sièges, pas réparé (le code est figé depuis qu'ils ont joué). Aucun n'arrête le tuto ; le tri revient au chef :
+  - a, 195 : une courbe trop courte faite dans la boucle du Drop ne reçoit aucun message (suite de RT6-4).
+  - a, 188 : déplié et couché, la consigne de la courbe tient sur une ligne, le reste sous « Lire la suite » (suite de RT6-5).
+  - a, 125-131 : le tuto demande « Résonance », le cadre reste sur « Coupure » ; « Résonance » est au-dessus, hors de l'écran : 6 gestes (suite de RT6-7b).
+  - a, 208 : « Y aller » n'amène pas sur « Volume visé » : 3 gestes. a, 101 : la grille des Accords est hors de l'écran après la création de la piste : 2 gestes. a, 11 : les boutons de tonique sont coupés en bas : 2 gestes.
+  - a, 212 : le tuto dit « Club » : −8 LUFS, le bouton −7,5 LUFS. a, 92 : la consigne annonce la pompe « déjà posée » sur la Basse, aucun effet n'y est.
+  - a, 136 : la courbe d'énergie est cachée par le panneau. a, 88 et 124 : la ligne repliée répète un bouton dépassé, ou finit par « … » avant le but.
+  - b, 146 : le curseur « entouré » de la Mélodie est hors de l'écran à droite : 1 geste. b, 22 : le panneau se déplie seul sur la grille : 1 geste.
+  - b, 53 : rien ne dit quels coups de caisse restent à retarder. b, 80 : replié, le tuto redemande « Copier » déjà fait. b, 79 : la consigne de la basse décrit plus que ce que l'étape demande.

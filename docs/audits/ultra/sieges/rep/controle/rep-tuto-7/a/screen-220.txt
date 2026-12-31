@@ -1,0 +1,22 @@
+Écran 220 (1200x540)
+image (courbe) @ 0,0
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+icône (liste) « Chapitres » @ 1056,120
+texte « Partage ton morceau Tuto fini : bravo ! · Pro » @ 513,120
+icône ⌄ @ 1143,120
+image (coupe) @ 42,204
+texte « Bravo, ton morceau est fini ! Tu peux tout réécouter et continuer à le changer. » @ 530,204
+bouton ▶ «  Écouter mon morceau » @ 600,270
+bouton ↺ «  Recommencer le tuto » @ 600,351
+bouton ✕ «  Fermer le tuto » @ 600,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

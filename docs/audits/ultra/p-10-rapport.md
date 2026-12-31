@@ -96,6 +96,7 @@ Anciens tests changés, avec la phrase qui les remplace :
   - paquet 8 (23 classes 172 tests 0 rouges 1 sautés) : C18t04SynthScreenTest, C18t48NotesTest, Coquille2SeatTest, F17ScaleKeyTest, F38BPartMarkTest, GestureBudgetTest, L17DeletedFirstTrackStemTest, Lot6VmSongOverrunTest, P01RollTest, P05TrackNameTest, P10FileNamesTest, P10FrozenOffTest, P10PartHeaderTest, P10SilentTakeTest, PlayStripLogicTest, RemixPlayWhileLoadingTest, RepMotsWholeWordsTest, RvmOverviewRetryTest, StemExportsTest, T1810RollTest, Tour11NoTechWordTest, Tour11SPartHeaderWordsTest, Tour9StructureGesturesTest
   - paquet 9 (2 classes 6 tests 0 rouges 0 sautés, 20 min) : RemixParcoursTelephoneReferenceTest, RemixParcoursVraieAppliTest
   - Les sautés de WriteScreenshotTest et CutScreenshotTest sont voulus : ces classes héritent de ScreenshotTest et ne jouent que leurs propres captures ; les autres demandent un dossier de siège (`-Phuman.dir`).
+- Étape 5, sur l'état d'après V1-158 : `:project-model:test` en entier, rejoué, **0 rouge** (compte non gardé : la garde a remplacé les résultats) ; `garde-transverse.sh` **VERT**, 48 classes, 757 tests, 14 min.
 
 ## Pas vert
 

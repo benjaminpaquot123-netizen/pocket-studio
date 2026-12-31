@@ -74,7 +74,7 @@ Refus dus aux bases, constatés (disparus au pré-vol rejoué après la base) : 
 - BENTEST : `41c334bc08`, `1f0359a498` (le vert change le test qu'il nomme : le juge refuse la preuve) ; `eaa9c259d8`, `40c8502a4f` (rouges sans vert) ; `811d6d7aad` (rouge que REP-FILTRE doit fermer).
 - Après le rang 16 : 1218, dont 17 « fusion sans trace du portail » (attendues réglées par `traces`). Écarts neufs restants : 15, dont ceux de T18-14 (`3537e38f17`/`455d2b6135`, `9e87663007`/`d45062cd43`), REP-FILTRE (`d9f3040d63`, `220b441e0f`), REP-DEMO (`ec98973734`, `f5be74df7b` : rouge écrit deux fois, le vert n'en ferme qu'un).
 - Dettes payées ensuite par des rouges rejoués (parent rouge, vert vert), relus par deux relecteurs neufs (`docs/audits/ultra/paquet-55-preuves-relecture.md`, 3 preuves ; `paquet-55-preuves-2-relecture.md`, 17 preuves ; 0 bloquant, 0 grave) : juge mesuré à 1197, donc 1180 attendu une fois les 17 traces posées (à mesurer après `traces`). Une partie de ces preuves paie de vieilles dettes, pas celles des lots : les écarts des lots nommés impayables plus haut restent dans le compte. Preuve jouée mais refusée par le juge, retirée : `db09d0b71d`. Sur `d9f3040d63`, deux tests de SimuCma47EtatsTest restaient rouges au vert (verts sur la pile finale) : seul `theGraphStaysUnderTheFinger` sert de preuve.
-- Compensation : de vieilles dettes payées par de vrais rejeux. Rejouées et rangées : `d80d04ed92`, `feefdfb107`, `ffe807f1eb` (relecture neuve à venir). Écartée : `7c0dbe557e`, rouge avant **et** après, ne prouve rien.
+- Compensation : de vieilles dettes payées par de vrais rejeux. Rejouées et rangées : `d80d04ed92`, `feefdfb107`, `ffe807f1eb` (relues : `paquet-55-preuves-relecture.md`). Écartée : `7c0dbe557e`, rouge avant **et** après, ne prouve rien.
 
 ## Retenus
 - **Réglé, entré au rang 11.** P-39, refus de la porte à cause de `eq/p-40` seul (au travail) : « deux lots ouverts touchent « project-model/src/test/kotlin/com/pocketstudio/model/i18n/F60bTextsTest.kt » : eq/p-39 et eq/p-40 ; un fichier = un seul lot ouvert, le second attend l'entrée du premier ». Dit au chef ; remède proposé : `eq/p-40` fusionne la tête de `eq/p-39` (essai à blanc sans conflit). Retient aussi T18-14, REP-FILTRE, REP-RESTES-ECRANS, REP-TUTO-6, REP-TUTO-7, REP-DEMO.
@@ -102,3 +102,24 @@ correction: 748f2c8256284c78fd74ccc865610b80beddfe08 cinq branches de versions l
 - Tests de BenStudio Test (`com.pocketstudio.bentest`) en entier : verts avec la pile (677 classes, 3572 tests, 0 rouge) ; depuis, seuls des papiers et `garde-classes.txt` ont bougé.
 - Balayage du tuto : 0 bloqué, 0 grave. Finitions : 8 `deja-fait-faux`, 5 `nom-cite-absent`, 14 `texte-coupe` (techno chapitre 3).
 - `python3 scripts/ci/shards.py selftest` : vert.
+
+## Pré-vol large
+Code joué : `ba5535c04d` ; ensuite, seules des traces du portail et des papiers.
+
+| Morceau | Résultat |
+|---|---|
+| `filtres` | vert, 2497 s (275 s au paquet 54 : 18 lots ici) |
+| `prevol-modele` | vert, 395 s |
+| `prevol-classes` | vert, 1266 s |
+| `prevol-garde` | vert, 941 s |
+| `rejeux-1` | vert, 2579 s (premier passage coupé sans verdict par un redémarrage de la machine, rejoué en entier) |
+| `traces` | vert, 1939 s, tête `e66936934a` |
+| `prevol-controles` | en dernier, sur la tête finale : son tampon est sur `eq/porte/paquet-55/prevol-controles` |
+
+- **Juge mesuré sur `e66936934a` : 1180** (intégration : 1189). 0 lien symbolique.
+
+## Ce qui n'est pas vert
+- Écarts du juge laissés par les lots, impayables par un rejeu : P-34 `d3ea97e3dd` ; P-06 `e6286fa899` ; BENTEST `41c334bc08`, `1f0359a498`, `eaa9c259d8`, `40c8502a4f`, `811d6d7aad` ; REP-FILTRE `220b441e0f` ; REP-DEMO `ec98973734`, `f5be74df7b`. Compensés dans le total par de vieilles dettes payées, pas réglés.
+- Tuto : 14 `texte-coupe` (techno chapitre 3), 8 `deja-fait-faux`, 5 `nom-cite-absent` au balayage (finitions).
+- Les mineurs des relectures, listés plus haut, restent ouverts.
+- V1-104 partiel (paquet 54) : pas traité ici.

@@ -58,3 +58,15 @@ zone: rep restes-mix f0573e357332e9119bbd2ee8667da5cb93e8460c
 filtre: rep restes-mix *RepRestesMix*Test
 filtre: rep restes-mix *LevelWordsTest
 filtre: rep restes-mix *Tour7MixEntryAboveGuideTest
+zone: rep page-audio f47432e856d8b570d7f716386d14c31646a5aaef
+filtre: rep page-audio *RepPageAudioReachTest
+filtre: rep page-audio *RepPageAudioWaitingTest
+filtre: rep page-audio *RepPageAudioRemixHeadTest
+filtre: rep page-audio *RepEtage1cAudioBigTextTest
+filtre: rep page-audio *Cma89RecordStaysPutTest
+filtre: rep page-audio *C18t92SongTabNameTest
+filtre: rep page-audio *RythmeHeaderBigTextTest
+filtre: rep page-audio *RepEtage1bRetourOuvertureTest
+filtre: rep page-audio *RemixFindableTest
+filtre: rep page-audio *RemixBothWaysTest
+filtre: rep page-audio *SimpleModeAuditTest

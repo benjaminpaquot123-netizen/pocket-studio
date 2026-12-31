@@ -55,6 +55,7 @@ class RepDemoTraitTest {
         TutoHints.active = false
         TutoHints.step = null
         TutoHints.cells = null
+        TutoHints.demo = false
         NativeEngine.sink = null
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
     }
@@ -141,6 +142,58 @@ class RepDemoTraitTest {
         pad(vm)
         stroke("step_cells", 0, 2, cols = 8, rows = 2)
         vm.holds(setOf(8), before)
+    }
+
+    // --- the finger keeps its page, and its grid
+
+    /** The step's cells are on bar 1, all shown by the demonstration; the finger draws on bar 2. */
+    private fun demoOfTheFirstBar(): Pair<RhythmViewModel, Project> {
+        val shown = demo(mine = hits(24), shown = hits(1, 5), steps = 32)
+        TutoHints.active = true
+        TutoHints.step = "rep_demo"
+        TutoHints.cells = 0 to setOf(1, 5)
+        TutoHints.demo = true
+        return shown
+    }
+
+    @Test
+    fun aStrokeOnTheSecondBarKeepsItsPage() {
+        val (vm, before) = demoOfTheFirstBar()
+        pad(vm)
+        tap("drum_page_1")
+        stroke("step_cells", 0, 2, cols = 8, rows = 2)
+        vm.holds(setOf(16, 17, 18, 24), before)
+    }
+
+    @Test
+    fun aStrokeOnARowOfTheSecondBarKeepsItsPage() {
+        val (vm, before) = demoOfTheFirstBar()
+        pad(vm)
+        tap("all_pads")
+        tap("drum_page_1")
+        stroke("all_pads_cells_0", 0, 3, cols = 16, rows = 1)
+        vm.holds(setOf(16, 17, 18, 19, 24), before)
+    }
+
+    /** The bar shown is empty in the demonstration, mine is not: « Vider » is there to be touched. */
+    @Test
+    fun aClearIsOfferedOverAnEmptyDemonstrationBar() {
+        val (vm, before) = demoOfTheFirstBar()
+        pad(vm)
+        tap("drum_page_1")
+        tap("clear_bar")
+        vm.holds(emptySet(), before)
+    }
+
+    /** The demonstration loops on two bars, my project on one: the grid's length changes under the finger. */
+    @Test
+    fun aStrokeOverALongerDemonstrationIsWhole() {
+        val (vm, _) = demo(mine = hits(8), shown = hits(0, 1, 2, 3))
+        val before = vm.project.value.let { vm.tutoDemo(null); vm.project.value }
+        vm.tutoDemo(before.copy(drums = drums(32, hits(5, 20)), tempoBpm = 77.0))
+        pad(vm)
+        stroke("step_cells", 0, 2, cols = 8, rows = 2)
+        vm.holds(setOf(0, 1, 2, 8), before)
     }
 
     // --- « Remplir », « Vider · Mesure n »

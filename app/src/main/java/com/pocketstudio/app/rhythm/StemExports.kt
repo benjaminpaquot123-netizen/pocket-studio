@@ -159,6 +159,8 @@ internal fun stemSkips(p: Project, song: Boolean, names: Map<Int, String>): List
     val made = files.toSet()
     // C18-rythme-228: a frozen track is in the files, under its audio track: neither empty nor missing.
     val frozen = if (song && p.song.isNotEmpty()) com.pocketstudio.model.Freeze.frozenIds(p).map { InstrumentTrack.mixerChannel(it) }.toSet() else emptySet()
+    // S-72-4: a frozen sound no part plays is turned off, never empty; in a loop its track itself is in the files.
+    val frozenOff = p.audioTracks.filter { it.frozenFrom != null && it.clip != null }.map { AudioTrack.mixerChannel(it.id) }.toSet()
     val strips = stripSounds(p, song).filter { it.first.second in names && it.first.second !in frozen }
     val skipped = strips.flatMap { (stem, sounds) ->
         val ch = stem.second
@@ -171,7 +173,8 @@ internal fun stemSkips(p: Project, song: Boolean, names: Map<Int, String>): List
             ch in made -> emptyList()
             // An empty remix strip (no song in the project) is no track of the user's.
             ch == com.pocketstudio.model.Remix.STRIP && !sounds -> emptyList()
-            muted && sounds -> listOf(com.pocketstudio.model.i18n.tr("%s (coupée)", name))
+            ch in frozenOff && !(song && p.song.isNotEmpty()) -> emptyList()
+            muted && sounds || ch in frozenOff -> listOf(com.pocketstudio.model.i18n.tr("%s (coupée)", name))
             else -> listOf(com.pocketstudio.model.i18n.tr("%s (vide)", name))
         }
     }

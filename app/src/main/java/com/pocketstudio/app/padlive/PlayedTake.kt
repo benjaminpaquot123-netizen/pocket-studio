@@ -818,10 +818,11 @@ internal class KeptTake(
                 }
             }
 
-            /** It was not, after all, or [instead] is to be said. */
-            fun say(instead: String? = null): Unit = synchronized(KeptTake) {
+            /** It was not, after all, or [instead] is to be said, [there] on another project. */
+            fun say(instead: String? = null, there: String? = instead): Unit = synchronized(KeptTake) {
                 file = null
-                if (instead != null) { here = instead; elsewhere = instead }
+                if (instead != null) here = instead
+                if (there != null) elsewhere = there
                 if (this !in closings) closings += this
                 mark()
             }

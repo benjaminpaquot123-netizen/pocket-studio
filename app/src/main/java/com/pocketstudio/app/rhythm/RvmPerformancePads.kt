@@ -187,7 +187,7 @@ private fun RhythmViewModel.writePadsAtClose(
             val gone = takeForgotten(was, project.value)
             if (!session.flush()) return@launch words.say()
             // S-91-11: the old take these pads pushed out is said by its name, on the next project opened.
-            if (gone != null) words.say(gone) else words.kept()
+            if (gone != null) words.say(gone, tr("Dans « %s » : %s", DefaultNames.shown(was.name), gone)) else words.kept()
             AppLog.add("Live : pads gardés à la fermeture (${spans.size} passages)")
         } finally {
             done.complete(Unit)

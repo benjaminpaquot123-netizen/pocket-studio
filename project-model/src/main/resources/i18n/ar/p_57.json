@@ -1,5 +1,6 @@
 {
   "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "أُلغي التسجيل الذي كان ينتظر: المس ● REC مرة أخرى لإعادة تشغيله.",
   "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "التسجيل قصير جدًا: لم يُضف أي جزء، لكن النوتات التي عزفتها محفوظة (↶ يزيلها).",
-  "Les pads live de ta prise n'ont pas pu être écrits dans « %s ».": "تعذّرت كتابة البادات الحية لتسجيلك في «%s»."
+  "Les pads live de ta prise n'ont pas pu être écrits dans « %s ».": "تعذّرت كتابة البادات الحية لتسجيلك في «%s».",
+  "Dans « %s » : %s": "في «%s»: %s"
 }

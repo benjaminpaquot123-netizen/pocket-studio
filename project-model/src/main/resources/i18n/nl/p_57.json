@@ -1,5 +1,6 @@
 {
   "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "De wachtende opname is geannuleerd: tik opnieuw op ● REC om hem opnieuw te starten.",
   "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "Opname te kort: geen deel toegevoegd, maar de gespeelde noten blijven bewaard (↶ haalt ze weg).",
-  "Les pads live de ta prise n'ont pas pu être écrits dans « %s ».": "De live pads van je opname konden niet worden geschreven in “%s”."
+  "Les pads live de ta prise n'ont pas pu être écrits dans « %s ».": "De live pads van je opname konden niet worden geschreven in “%s”.",
+  "Dans « %s » : %s": "In “%s”: %s"
 }

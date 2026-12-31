@@ -1,0 +1,3 @@
+parent: ec42c14711000a91c50f5a5c2adac47c41aa3041
+test: PartPlayWholeRowTest#theGeneralPlayWithPartLoopOnStillLoopsTheSceneAlone
+rejoué : 2026-12-31, worktree jetable détaché à ec42c14711000a91c50f5a5c2adac47c41aa3041, gradle-file.sh, la classe entière : 3 tests, 1 rouge(s) : « java.lang.AssertionError: expected:<[part 0]> but was:<[part 0 row 0]> » ; vert.xml : la même classe sur c4a37ee65e74962aed3b2b62281a6b3ee3e55c5c

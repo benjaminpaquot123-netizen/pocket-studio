@@ -88,4 +88,28 @@ class T1812AcidSlidersTest {
         idle(600)
         assertNotEquals(start[0], value(0), 0.01f)
     }
+
+    /** Two small touches side by side fine-tune: only the same place twice puts it back. */
+    @Test
+    fun twoTouchesSideBySideStillSet() {
+        show()
+        val slider = compose.onNodeWithTag("acid_sound_0")
+        slider.performScrollTo()
+        slider.performTouchInput { val x = width * 0.9f; click(Offset(x, centerY)); advanceEventTime(120); click(Offset(x - 36 * density, centerY)) }
+        idle(600)
+        assertNotEquals("two small settings put the slider back", start[0], value(0), 0.01f)
+    }
+
+    @Test
+    fun twoTouchesPutTheDensityBack() {
+        show()
+        val slider = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress) and hasContentDescription("Densité", substring = true))
+        slider.performScrollTo()
+        slider.performTouchInput { click(Offset(width * 0.95f, centerY)) }
+        idle(600)
+        assertNotEquals("a single touch still sets it", AcidPattern().density, acid.density, 0.01f)
+        slider.performTouchInput { click(Offset(width * 0.93f, centerY)); advanceEventTime(120); click(Offset(width * 0.93f, centerY)) }
+        idle(600)
+        assertEquals("it did not come back to its starting value", AcidPattern().density, acid.density, 1e-4f)
+    }
 }

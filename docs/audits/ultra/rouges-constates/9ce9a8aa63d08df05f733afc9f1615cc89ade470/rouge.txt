@@ -1,3 +1,0 @@
-parent: f5be74df7b6cc79591551fcc86de57b5872d3452
-test: RepDemoPadPickTest#backGoesUpFromTheFolderToTheFolders
-rejoué : 2026-12-31T02:14:05.145Z, dans l'arbre de travail au contenu exact de f5be74df7b6cc79591551fcc86de57b5872d3452 (commité juste après), gradle-file.sh : « the chooser stays open » ; vert.xml : le même test, vert, sur le contenu de 9ce9a8aa63d08df05f733afc9f1615cc89ade470

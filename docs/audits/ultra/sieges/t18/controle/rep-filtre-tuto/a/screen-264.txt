@@ -1,7 +1,0 @@
-Écran 264 (1200x540)
-texte « Que veux-tu faire bouger ? » @ 400,108
-bouton « Réverbe et écho communs » [coupé] @ 338,187
-texte « 2. Ce qui bouge sur « Mélodie » : » @ 336,252
-texte « Mélodie » @ 235,303
-bouton « Filtre Coupure (déjà une courbe) Touche pour la retrouver dans les courbes. » [coupé] @ 600,337
-texte « Fermer » @ 974,419

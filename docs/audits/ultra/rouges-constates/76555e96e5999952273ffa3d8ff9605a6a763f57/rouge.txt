@@ -1,3 +1,0 @@
-parent: 32fc8d29215b77d6dfd764f9c9800bb8cecdbec7
-test: I18nCatalogTest#everyTextPassedInAVariableComesFromACheckedSource
-rejoué : 2026-12-31, worktree jetable détaché à 32fc8d29215b77d6dfd764f9c9800bb8cecdbec7, gradle-file.sh, la classe entière : 13 tests, 2 rouge(s) : « java.lang.AssertionError: tr() with a variable whose texts nobody checks (add the data to ModelTextsTest or AppTextsTest, then here): RealInstruments.kt: tried.entry.name » ; vert.xml : la même classe sur 76555e96e5999952273ffa3d8ff9605a6a763f57

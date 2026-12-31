@@ -1,3 +1,0 @@
-parent: 2d7a7ad01ce6b6638be2c2e6a0d4d4651a754d46
-test: RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText
-rejoué : 2026-12-30, atelier jetable détaché à 2d7a7ad01, gradle-file.sh --rerun : « java.lang.AssertionError: key_60 is on screen, above the tabs » ; vert.xml : le même test sur 19cd16495

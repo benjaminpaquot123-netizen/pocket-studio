@@ -196,7 +196,7 @@ fun PadLiveRoute(
                     },
                     challenge = { if (vm.padLive.challenge.open) vm.padLive.challenge.close() else vm.padLive.challenge.open() },
                     challengeActions = ChallengeActions(
-                        listen = vm.padLive.challenge::listen,
+                        listen = { vm.padLive.played.sayingArmedOff(vm.padLive.challenge::listen) },
                         yourTurn = vm.padLive.challenge::yourTurn,
                         finish = vm.padLive.challenge::finish,
                         again = vm.padLive.challenge::again,

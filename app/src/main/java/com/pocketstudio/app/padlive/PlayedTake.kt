@@ -466,6 +466,16 @@ class PlayedTake(private val vm: RhythmViewModel) {
         }
     }
 
+    /**
+     * S-50-8: « Écouter » ([listen]) stops the song, and with it a take ● REC had armed: said here (the one « Enregistrer
+     * ce que je joue » armed says so itself, [endNow]).
+     */
+    internal fun sayingArmedOff(listen: () -> Unit) {
+        val armed = vm.take.value is com.pocketstudio.app.live.TakeUi.Armed
+        listen()
+        if (armed && vm.take.value !is com.pocketstudio.app.live.TakeUi.Armed) _message.value = tr("La prise qui attendait est annulée : retouche ● REC pour la relancer.")
+    }
+
     /** The first empty pad of the page shown (else of any page), or null: every pad is taken. */
     fun emptyPad(): Int? {
         val p = vm.project.value

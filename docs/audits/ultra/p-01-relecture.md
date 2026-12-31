@@ -1,5 +1,7 @@
 # Relecture P-01
-relu : a27605860aead1088f02649be4d3adb1753971eb
+relu : 85df435fd83574604e46bac08d969c0183f8d459
+
+Avant le relais du paquet 54, le lot seul avait été relu sur a27605860aead1088f02649be4d3adb1753971eb.
 
 Méthode : lu, non joué. Diff complet contre `origin/eq/t18-10`, fiche, tests, décisions, 14 catalogues, rapport du lot, rapport et relevés d'écran du siège p01a. `PianoRoll.kt` lu par tranches. Aucun test, aucune compilation, aucune CI lancés par moi. Entre le commit joué par le siège (229b05d3) et le commit relu, rien ne change dans `app`, `project-model` ni `scripts`.
 
@@ -34,5 +36,22 @@ Explication de D9 : confirmée. Le message (écran 151) est donné en Do♯ maje
 13. V1-206 : tenu ; le test est correct et le siège l'a vu (36 puis 35 notes).
 
 Catalogues : 2 textes dans chacune des 14 langues, nombres gardés partout. Régressions cherchées à la lecture : Annuler, piste changée, zoom, choix, boucle, tablette ; rien de bloquant ni de grave trouvé. Rotation et tablette n'ont pas été jouées par moi.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### Relecture d'empilement p-01, tête 85df435fd8 (fusion = 070aef8484 + ce179fa695)
+Lu et vu :
+- `git show --remerge-diff 85df435fd8` : 28 conflits, tous dans `i18n/<langue>/p_01.json` et `p_04.json` (plein contre `{}`). Le côté plein est gardé à chaque fois ; les clés de p-04 restent toutes.
+- Aucun fichier de code du lot changé aussi par le dessous ; aucune fonction dont la déclaration a changé appelée à l'ancienne (script).
+- `NoteEdits.kt:112-131` `duplicate` : la boucle qui recule la copie se termine (l'écart dépasse vite la fin de toute note) ; `:198` `grownTo` sort de `pasteOnBar` sans changer son calcul. Seul appel de l'appli : `PianoRoll.kt:563`. Les anciens appels sans `barTicks` (`C18t61ModelTest.kt:93,102`, `NoteEditsTest.kt:29,114,119`) gardent l'ancien chemin.
+- `T1810DuplicateTest.kt` relu à la main contre la nouvelle règle : ses attentes tiennent toujours.
+- `C18t18RollTest.kt:138-165,431-444` : trois tests déplacés sur la boucle la plus longue, avec la phrase d'acceptation citée ; ils vérifient toujours « Plus de place ».
+- `PianoRoll.kt:884` croix du tuto, `:919` couloir de force par piste, `:1123-1137` force des notes choisies ou des autres, `:1296-1344` place sous la dernière ligne, `:2172` notes ramenées dans la gamme : rien qui touche p-04.
+- i18n : +2 clés dans les 14 langues, JSON valides, aucun doublon.
+- « fichiers: » (`docs/audits/ultra/p-01-rapport.md:6`) : dit vrai, dans les deux sens, pour app et modèle. Pas de commit docs ajouté ici.
+- Siège `p01a` : textes et mesures seulement (tsv, json, md, txt), pas d'audio ; aucun secret trouvé par recherche (les écrans n'ont pas été lus un à un).
+Constats :
+- mineur : posé sur la fusion ce179fa695, pas sur af14ef288b : le complément « fichiers: » du rapport de p-04 manque dans cette tête. Fusionner aussi `eq/p-04`.
+Pas vérifié : aucun test joué par moi, aucune compilation, aucun geste ni capture.
 
 Verdict : 0 bloquant, 0 grave

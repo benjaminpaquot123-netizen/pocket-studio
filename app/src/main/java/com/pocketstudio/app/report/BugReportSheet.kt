@@ -23,9 +23,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -72,6 +74,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
@@ -314,7 +317,12 @@ fun BugReportSheet(ui: BugReportUi, actions: BugReportActions) {
  */
 @Composable
 fun CaptureChip(capture: () -> Unit, cancel: () -> Unit) {
-    val lift = with(LocalDensity.current) { 96.dp.roundToPx() }
+    // V2-370 (lot P-06): above the bar at the thumb (48 dp) and the tabs (80 dp, about 100 with the biggest letters, drawn
+    // over the system's own bar). Lying down there is neither.
+    val density = LocalDensity.current
+    val upright = LocalConfiguration.current.let { it.screenHeightDp >= it.screenWidthDp }
+    val system = WindowInsets.navigationBars.getBottom(density)
+    val lift = with(density) { (if (upright) 160.dp else 96.dp).roundToPx() } + system
     ScaledPopup(alignment = Alignment.BottomCenter, offset = IntOffset(0, -lift), properties = PopupProperties(focusable = false)) {
         CaptureChipContent(capture, cancel)
     }

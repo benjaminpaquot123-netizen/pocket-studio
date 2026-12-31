@@ -132,20 +132,12 @@ internal fun FloatingKeyboard(
                     }
                 }
                 // MISC-12: with big letters the title broke in three beside « Octave 4 »: it has its own line when both do not fit.
-                // C18T-N9: with a big interface too (the « Taille de l'interface » setting leaves the letters' own size out).
-                val letters = androidx.compose.ui.platform.LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f)
-                if (letters >= BIG_LETTERS) {
-                    androidx.compose.foundation.layout.FlowRow(
-                        dragToFold.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) { title(Modifier) }
-                        Row(verticalAlignment = Alignment.CenterVertically) { octaveAndFold() }
-                    }
-                } else {
-                    Row(dragToFold, verticalAlignment = Alignment.CenterVertically) {
-                        title(Modifier.weight(1f))
-                        octaveAndFold()
-                    }
+                // S-92-4 (lot P-06): at every size, no longer from 115 % only: at 105 %, « Clavier » was cut on a narrow phone.
+                androidx.compose.foundation.layout.FlowRow(
+                    dragToFold.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) { title(Modifier) }
+                    Row(verticalAlignment = Alignment.CenterVertically) { octaveAndFold() }
                 }
                 if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = keysHeight, tag = "float_chord_pads")
                 else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, keysHeight, tag = "float_keyboard_keys", keyTag = "float_key")

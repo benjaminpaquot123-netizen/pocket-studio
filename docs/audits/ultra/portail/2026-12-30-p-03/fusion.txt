@@ -1,0 +1,22 @@
+fusion: 3267bb04647ba5793e26075878ca13c0cf1b6d8c
+branche: eq/p-03
+tete: 6a158443fe80b046fa028c757190c51d10dc5b50
+relecture: docs/audits/ultra/p-03-relecture.md
+relu: 6144f6cbcd82a7046c71bd00d4c2aa6f9c491a77
+filtres: *P03*
+paquet: 04 01 03 02 07 05 37 38 33
+selftest commun: docs/audits/ultra/portail/2026-12-30-p-04
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

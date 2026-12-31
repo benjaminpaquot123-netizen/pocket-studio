@@ -1,6 +1,8 @@
 # Relecture neuve : lot T18-08
 
-relu : d345661e94033cb13b6d0e522a53d386d8a84c43
+relu : fd7481dee7ef69ab7547145a548f9cac4d100da1
+
+Avant le relais du paquet 54, le lot seul avait été relu sur d345661e94033cb13b6d0e522a53d386d8a84c43.
 
 Relu par des agents neufs qui n'ont pas écrit le code : `347189cfcd..c92c19f74d`, puis par un second `347189cfcd..3c964b45fc` et chaque réparation, `3c964b45fc..ed0865dbe9`, `ed0865dbe9..7cc64b6602`, `7cc64b6602..6738d1c29e`, `6738d1c29e..14dacc2eac`. Après `14dacc2eac`, seul le rapport a changé.
 Lecture seule : aucun test, compilation ni capture lancé par la relecture.
@@ -24,5 +26,29 @@ Lecture seule : aucun test, compilation ni capture lancé par la relecture.
 - Annuler en un pas, courbes et prises qui suivent, lecture en cours, énergie sur tous les bouts.
 - Une partie sans bout, une brique absente du morceau et un morceau plein se comportent comme avant.
 - Les 15 textes sont présents dans les 14 langues.
+
+## Fusion de relais du paquet 54, relue par un relecteur neuf
+
+### t18-08 : relecture de la fusion de relais
+
+Tête lue : fd7481dee7 (fusion ; parents 27ec485619 = origin/eq/t18-08, et b3cd34b5af). Pas de commit de compte rendu ajouté.
+
+#### Lu et vu
+- Aucun conflit ; hors i18n, aucun fichier ne diffère des deux parents à la fois. `t18_08.json` valide, 14 langues, sans doublon.
+- Diff de l'appli lu en entier : `RvmPartIntent.kt`, `RvmSongParts.kt`, `PartSheet.kt`, `SessionScreen.kt`, `PartIntents.kt`, `Scenes.kt`.
+- `withWholePartEnergy`, supprimé par le lot : plus aucune référence, tests compris.
+- `DuplicateWhole` : traité dans tous les choix sur `PartIntent` (`PartSheet.kt:156,274`).
+- `partCutAt` (`PartIntents.kt:293`, appelé `RvmSongParts.kt:102`, `Scenes.kt:888`) et `partPieces` (`PartIntents.kt:744`) : signatures concordantes.
+- `SongSections.kt`, changé dessous : seul `sectionBounds` (`:137-139`, durée entendue du remix) change ; `songSections()`, dont dépend `partPieces`, n'est pas touché.
+- rep-restes-pistes change la copie d'une scène (`RvmScenes.kt:98-127`), t18-08 celle des parties (`RvmSongParts.kt`) : pas de croisement.
+- Ligne « fichiers: » (`t18-08-rapport.md:70`) comparée par script au diff : identique.
+- Aucun lien symbolique ; json, kt et md seulement ; ni audio, ni secret vu.
+
+#### Constats
+- Bloquant : aucun. Grave : aucun.
+- Mineur (empilement) : cette tête ne contient pas trois commits de compte rendu, 075e26f029 (p-05), f06aae65e3 (p-37) et d3dfb3b90c (t18-16). Il faut aussi faire entrer ces têtes, sinon leurs lignes « fichiers: » manquent.
+
+#### Non vérifié
+- Aucun test joué, rien compilé, aucune capture regardée. Traductions non jugées. Le code des tests n'a pas été relu ligne à ligne.
 
 Verdict : 0 bloquant, 0 grave

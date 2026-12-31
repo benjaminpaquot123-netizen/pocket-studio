@@ -170,9 +170,9 @@ private fun Project.withEnergyReached(index: Int, level: Int): Project = when {
 
 /** Why part [index] of [this] cannot have energy [level], as the end of a sentence. */
 private fun Project.energyReason(index: Int, level: Int): String = when {
-    level >= 4 -> tr("l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.", Scene.MAX)
+    level >= 4 -> trCount(Scene.MAX, "l'énergie 4 demande une variante à elle, et la seule partie est prise. Vide-la pour continuer.", "l'énergie 4 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.", Scene.MAX)
     level == 3 -> tr("l'énergie 3 demande une batterie, en plus de la 808 seule.")
-    energyLacksAScene(index, level) -> tr("l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.", Scene.MAX)
+    energyLacksAScene(index, level) -> trCount(Scene.MAX, "l'énergie 2 demande une variante à elle, et la seule partie est prise. Vide-la pour continuer.", "l'énergie 2 demande une variante à elle, et les %d parties sont prises. Vide-en une pour continuer.", Scene.MAX)
     // Something else plays, that « 1 » would leave (a lead, a recording): it is the bass that lacks.
     level == 2 && (withPartEnergy(index, level).partEnergy(index) <= 2 || withPartEnergy(index, 1).partEnergy(index) == 1) -> tr("l'énergie 2 garde la basse, et cette partie n'a pas de basse.")
     level == 2 -> tr("l'énergie 2 coupe la batterie, et rien d'autre ne joue dans cette partie.")

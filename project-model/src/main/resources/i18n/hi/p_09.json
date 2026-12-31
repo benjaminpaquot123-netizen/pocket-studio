@@ -1,1 +1,5 @@
-{}
+{
+  "Coups effacés : %d": "मिटाई गई थापें: %d",
+  "Plus de place au-dessus de la dernière couche : baisse-la pour en ajouter une autre.": "आख़िरी लेयर के ऊपर जगह नहीं बची: एक और जोड़ने के लिए उसे नीचे करो।",
+  "À ce tempo, « %1$s » est trop long pour une boucle (mesures au plus : %2$d) : choisis « Tout le morceau » pour qu'il joue en entier.": "इस टेम्पो पर “%1$s” लूप के लिए बहुत लंबा है (ज़्यादा से ज़्यादा बार: %2$d): पूरा बजाने के लिए “पूरा गाना” चुनो।"
+}

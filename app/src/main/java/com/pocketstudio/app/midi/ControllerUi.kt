@@ -91,6 +91,9 @@ fun controlName(c: Control): String = when (c) {
     }
 }
 
+/** True in the cards greyed on a device without MIDI. */
+internal val LocalNoMidi = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 /**
  * « Contrôleur MIDI » (Plus › Clavier MIDI): the controller found and the app's profile for it
  * (« prêt à jouer »), what each control does on each screen, « Apprendre » for the pads, the
@@ -103,7 +106,8 @@ fun ControllerCard(ui: ControllerCardUi, actions: ControllerCardActions) {
         SectionLabel(tr("Contrôleur MIDI"))
         val c = ui.controller
         if (c == null) {
-            Text(tr("Aucun contrôleur branché. Branche ton clavier en USB : il est reconnu tout seul."), style = MaterialTheme.typography.bodyMedium)
+            // V2-328 (lot P-06): nothing to plug in on a device without MIDI (the page says why above).
+            if (!LocalNoMidi.current) Text(tr("Aucun contrôleur branché. Branche ton clavier en USB : il est reconnu tout seul."), style = MaterialTheme.typography.bodyMedium)
         } else {
             Text(c.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Neon.Acid, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val profile = c.profile

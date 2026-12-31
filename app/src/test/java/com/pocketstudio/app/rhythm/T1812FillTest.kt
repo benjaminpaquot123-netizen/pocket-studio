@@ -122,4 +122,15 @@ class T1812FillTest {
         compose.onNodeWithTag("fill_1").performScrollTo()
         assertEquals("« Remplir · 2 mesures » is not said", 1, said("Remplir · 2 mesures"))
     }
+
+    /** « Enregistrer › Les pads », lying down in one column: the pads asked for are shown, not the grid. */
+    @Test
+    @Config(qualifiers = "w460dp-h400dp-land")
+    fun thePadsAskedForWinOverTheGrid() {
+        PadsInView.ask()
+        show(Project(drums = drums(16)))
+        idle(1_200)
+        val pad = compose.onNodeWithTag("pad_0", useUnmergedTree = true).fetchSemanticsNode()
+        assertTrue("the pads are out of sight: ${pad.boundsInRoot} of ${pad.size}", pad.boundsInRoot.height >= pad.size.height - 1f && pad.size.height > 0)
+    }
 }

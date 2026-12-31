@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material3.Button
@@ -341,6 +342,8 @@ class PerfShareActions(
     val setFormat: (ExportFormat) -> Unit = {},
     val shareSound: () -> Unit = {},
     val shareStems: () -> Unit = {},
+    /** S-50-3: the perf heard again once its « Perf gardée » message is gone. */
+    val listen: () -> Unit = {},
     val close: () -> Unit = {},
 )
 
@@ -383,6 +386,10 @@ fun PerfShareContent(ui: PerfShareUi, actions: PerfShareActions) {
                 tr("Ta perf : %s", "%d:%02d".format(ui.seconds / 60, ui.seconds % 60)) + if (ui.pads > 0) " · " + tr("pads joués : %d", ui.pads) else "",
                 style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("perf_share_what"),
             )
+            FilledTonalButton(onClick = actions.listen, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("perf_share_listen")) {
+                Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+                Text("  " + tr("Écouter"), fontWeight = FontWeight.Bold)
+            }
             Card {
                 Text(tr("Le son"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(tr("Un seul fichier avec tes effets, prêt à partager."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)

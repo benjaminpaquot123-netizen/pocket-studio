@@ -37,6 +37,8 @@ class P57ReecouterPerfTest {
 
     private val app: Application = ApplicationProvider.getApplicationContext()
 
+    private var last: RhythmViewModel? = null
+
     private fun tone() = Pcm(FloatArray(48_000) { 0.2f * kotlin.math.sin(it * 0.01f) }, 2, 48_000)
 
     private fun shown(): RhythmViewModel {
@@ -45,7 +47,7 @@ class P57ReecouterPerfTest {
         val n = PadLive.newProject()
         ProjectStore(File(app.filesDir, "projects")).save(id, n.copy(live = n.live.withAt(0, LiveClip("a.wav", "Avant", 4))).sanitized())
         CurrentProject.set(app, id)
-        val vm = RhythmViewModel(app)
+        val vm = RhythmViewModel(app).also { last = it }
         vm.livePadsSoundingForTest = emptySet()
         vm.padLive.makerForTest = PackMaker { _, _, _ -> listOf(PackSound(0, tone(), "Neuf") { file -> LiveClip(file, "Neuf", 4) }) }
         compose.setContent {
@@ -62,6 +64,9 @@ class P57ReecouterPerfTest {
 
     @After
     fun end() {
+        // Silent before its engine goes: what still played would reach the real one, absent here.
+        last?.stop()
+        repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); Thread.sleep(5) }
         NativeEngine.sink = null
     }
 

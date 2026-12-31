@@ -118,6 +118,14 @@ fun PadLiveRoute(
     }
     val perf = KeptPerf.follow(vm.projectId, live.take, p.song)
     val perfAgain = perf != null && live.take !is com.pocketstudio.app.live.TakeUi.Done
+    val listenPerf = {
+        if (live.take is com.pocketstudio.app.live.TakeUi.Done) vm.listenPerformance()
+        else {
+            // S-50-3: its message closed, the perf is the song as it is now: heard from its start.
+            if (vm.transport.value.playing) vm.toggleTransport()
+            vm.playSongFrom((perf?.firstPart ?: 0).coerceIn(0, (p.song.size - 1).coerceAtLeast(0)))
+        }
+    }
     val ui = PadLiveUi(
         pads = p.live, states = states, page = p.padLive.shownPage,
         pack = shownPack(p),
@@ -205,12 +213,7 @@ fun PadLiveRoute(
                         pick = { level -> vm.padLive.challenge.open(level) },
                     ),
                     share = { perfOpen = true },
-                    listenTake = {
-                        if (perfAgain && perf != null) {
-                            if (vm.transport.value.playing) vm.toggleTransport()
-                            vm.playSongFrom(perf.firstPart.coerceIn(0, (p.song.size - 1).coerceAtLeast(0)))
-                        } else vm.listenPerformance()
-                    },
+                    listenTake = listenPerf,
                     dismissTake = {
                         KeptPerf.forget(vm.projectId)
                         vm.dismissPerformance()
@@ -231,6 +234,11 @@ fun PadLiveRoute(
             ),
             PerfShareActions(
                 setFormat = sharePrefs::choose,
+                listen = {
+                    perfOpen = false
+                    vm.padLive.perf.reset()
+                    listenPerf()
+                },
                 shareSound = {
                     perfOpen = false
                     vm.padLive.perf.shareSound(sharePrefs.format)

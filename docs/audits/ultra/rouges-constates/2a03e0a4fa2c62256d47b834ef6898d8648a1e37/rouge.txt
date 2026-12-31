@@ -1,3 +1,0 @@
-parent: 89b2889276c3579ff38383a44f5e941d4cdb71dc
-test: RepT17ListeMainThreadTest#theListIsToldOnTheMainThreadWhoeverListens
-rejoué : 2026-12-30, atelier jetable détaché à 89b288927, gradle-file.sh --rerun : « java.lang.AssertionError: the list was told off the main thread expected:<[]> but was:<[0 songs on DefaultDispatcher-worker-1 @coroutine#1, 2 songs on DefaultDispatcher-worker-1 @coroutine#1]> » ; vert.xml : le même test sur 2a03e0a4f

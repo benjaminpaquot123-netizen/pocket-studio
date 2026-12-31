@@ -1,3 +1,0 @@
-parent: 9b92fccc4aa942fe8f273e8b7d99c095ace52651
-test: P06NoteTest#theNoteNamesItsScreenInTheLanguage
-rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: 109: FR: « Acid 303 » is not there for Acide FR: « Synthé » is not there for Synthe FR: « Partager » is not there for Envoyer EN: « Rhythm » is not there for Rythme EN: « Acid 303 » is not there for Acide » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot

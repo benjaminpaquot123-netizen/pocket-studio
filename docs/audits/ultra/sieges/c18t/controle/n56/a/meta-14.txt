@@ -1,2 +1,0 @@
-route=dialogue:tuto_key_sheet
-nouvelle=1

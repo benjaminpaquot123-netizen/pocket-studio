@@ -1,3 +1,0 @@
-parent: 5f518bbd7ffc2410c9196d4915e32dc883a2f5df
-test: RepSyntheRollTest#sixteenBarsInTwoTouchesOnAPhone
-rejoué : 2026-12-30, worktree jetable détaché à 5f518bbd7, gradlew --rerun : « java.lang.AssertionError: Failed to inject touch input. » ; vert.xml : le même test sur 2cfe6b972

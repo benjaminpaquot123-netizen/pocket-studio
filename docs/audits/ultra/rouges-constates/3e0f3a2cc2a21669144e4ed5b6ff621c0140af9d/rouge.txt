@@ -1,3 +1,0 @@
-parent: aeeefc11c86f158c1144363f139fcd6784845f18
-test: P09KitsTest#aKeptClipHasItsVolumeAndItsFades
-rejoué : 2026-12-30, sur le commit rouge lui-même (aeeefc11c8), avant toute correction de ce sujet : aKeptClipHasItsVolumeAndItsFades : « java.lang.AssertionError: start, half the fade in, middle, half the fade out expected:<[0.0, 0.125, 0.25, 0.125]> but was:<[0.5, 0.5, 0.5, 0.5]> » ; vert.xml : la même classe, sur le commit vert

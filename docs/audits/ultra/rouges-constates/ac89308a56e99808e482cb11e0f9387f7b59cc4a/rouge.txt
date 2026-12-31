@@ -1,3 +1,0 @@
-parent: f20ee3f08bd1b70996f650b2b56c854ce9c010f2
-test: CountWordsTest#everyCountHasItsFormsInEveryLanguage
-rejoué : 2026-12-30, worktree jetable détaché à f20ee3f08b, gradle-file.sh : « Counts without all their forms: pl plurals.json: « Tes changements valent pour les %1$d passages de %2$s.|few » … » ; vert.xml : le même test sur ac89308a56

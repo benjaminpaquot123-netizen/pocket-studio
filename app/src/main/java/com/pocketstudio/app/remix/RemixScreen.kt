@@ -1194,7 +1194,12 @@ private fun SongStrip(plan: SongPlan, atStep: Int, songSteps: Int, setAt: (Int) 
     val latest = androidx.compose.runtime.rememberUpdatedState(atStep)
     // C18-remix-73: the strip's scale follows the song's place, and the gestures below outlive both.
     val scale = androidx.compose.runtime.rememberUpdatedState(total)
-    val put = androidx.compose.runtime.rememberUpdatedState { step: Int -> touched = step to total; setAt(step) }
+    val put = androidx.compose.runtime.rememberUpdatedState { step: Int ->
+        // S-33-5: put at the very right, a twelfth of the strip stays for it (all of it, if it takes less), never a mere line.
+        val sight = minOf(step + songSteps.coerceAtLeast(spb), kotlin.math.ceil(step * 12 / 11f).toInt())
+        touched = step to maxOf(total, sight)
+        setAt(step)
+    }
     val colors = listOf(Neon.SurfaceHigh, Neon.Surface)
     val band = Neon.Magenta
     fun snap(step: Float): Int = ((step / spb).roundToInt() * spb).coerceIn(0, (plan.steps / spb) * spb)

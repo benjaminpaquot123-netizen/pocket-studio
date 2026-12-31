@@ -1439,6 +1439,20 @@ private fun StemCard(
         }
         if (confirmDelete) DeleteStemsDialog(set, inProject, workshop.takeIf { actions.board.cutShelf() != null }, onDelete = { actions.delete(set) }, onDismiss = { confirmDelete = false })
         val kept by KeptSongs.said.collectAsState()
+        // S-33-6: the reason followed on disk while it is said: another one is said in its place, none and the words go.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        androidx.compose.runtime.LaunchedEffect(set, kept?.first == set.id) {
+            while (KeptSongs.said.value?.first == set.id) {
+                kotlinx.coroutines.delay(500)
+                val said = KeptSongs.said.value?.takeIf { it.first == set.id } ?: break
+                val (onDisk, why) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    (StemStore.dirFor(context, set.id) == set.dir && set.dir.isDirectory) to StemStore.refusal(context, set)
+                }
+                if (!onDisk) break
+                val now = why?.takeIf { (it as? Kept.Until)?.let { u -> u.at <= System.currentTimeMillis() } != true }
+                KeptSongs.said.compareAndSet(said, now?.let { set.id to it })
+            }
+        }
         kept?.takeIf { it.first == set.id && (it.second as? Kept.Until)?.let { u -> u.at <= System.currentTimeMillis() } != true }?.let { (_, why) ->
             Text(
                 keptWhy(set.name, why), style = MaterialTheme.typography.bodyMedium, color = Neon.Amber,

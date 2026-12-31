@@ -1,6 +1,8 @@
 # REP-RESTES-ECRANS : relecture neuve
 
-relu : d46d0021cd1137b4a9393679cd489e3d6478a950
+relu : 4cb6fbbcb26cdbe365e0ae70d2d5f96b84befe56
+
+La relecture précédente portait sur d46d0021cd1137b4a9393679cd489e3d6478a950 ; ses constats sont gardés tels quels ci-dessous, et la fusion a sa section à la fin.
 
 Relecture en lecture seule par un sous-agent neuf : code, tests, décisions, rapport et preuves des rouges. Rien n'a changé dans le code après elle.
 
@@ -35,5 +37,33 @@ rouge constaté : 99ee52131e3012a2d25c636d1c717404a18862bd : rejoué sur 7b093e7
 
 - `L31PlusTilesSeenTest#hindiSmallPhoneAt200WithTheTuto` : point 2 de la fiche, bloqué (détail au rapport).
 - Le self-test, ci-dessus.
+
+## Relecture neuve de la fusion avec le paquet 55 (2026-12-31)
+
+Fusion lue : 4cb6fbbcb2, parents 8d251b2a97 (ce lot) et f841d69de6 (REP-FILTRE, T18-14, paquet 55). Par un sous-agent neuf, en lecture seule : aucun test joué.
+
+Contrôlé :
+
+- Entre d46d0021cd et 8d251b2a97, seul ce fichier de relecture change : aucun code.
+- Un seul conflit, `scripts/bench/garde-classes.txt` : les lignes des deux côtés sont gardées, sans doublon ni marqueur.
+- `CutScreen.kt`, `ui/AppRootNotices.kt`, `ui/AppRootTopBar.kt` : identiques à ceux du lot ; le paquet ne les avait pas changés. Face au paquet, la fusion n'apporte que les fichiers du lot.
+- Aucun fichier de test supprimé, aucun `@Test` retiré, aucun saut ajouté. `CountWordsTest`, `scripts/bench/test_portes_bases.py` et le dossier `bentest` sont exactement ceux du paquet.
+- Les anciens tests retouchés le sont par le paquet, pas par la fusion. `SimuConsignesTest` y perd l'étape « + … · Drop », que le paquet remplace par « Créer la partie « Drop » » (ade3bed5e7).
+- Les tags lus par les tests du lot existent encore ; aucun usage restant trouvé des textes que le paquet a retirés.
+- Aucun lien symbolique, audio ou archive ajouté ; aucun motif de secret trouvé.
+
+Pas contrôlé :
+
+- Compilation, tests, self-test et CI sur la tête fusionnée. Le « Code testé » du rapport est d'avant la fusion.
+- Le fond des lots du paquet, qui ont leurs propres relectures : seulement leurs croisements avec ce lot.
+
+Constats :
+
+- Bloquant : aucun.
+- Grave : aucun.
+- Moyen : aucun.
+- Mineur : `app/src/main/java/com/pocketstudio/app/record/RecordBar.kt:117-126`, `324-352`, `531-578` : le paquet a refait la barre de prise et le choix après la prise, donc leurs hauteurs. `RepRestesEcransNoticeBarsTest` (les cas à 200 %) a été écrit avec l'ancienne barre : à rejouer.
+- Mineur : `app/src/main/java/com/pocketstudio/app/rhythm/RvmPlaceTake.kt:96-102` : la ligne « Fait » peut maintenant joindre deux phrases, donc être plus haute, là où `app/src/main/java/com/pocketstudio/app/ui/AppRootNotices.kt:558-573` lui fait une place. Cela renforce le soupçon 6 ci-dessus ; pas mesuré.
+- Mineur : `docs/audits/ultra/rep-restes-ecrans-rapport.md` (fin) : « Garder / Refaire se coupent » décrit l'ancienne barre, que le paquet semble avoir réparée ; à revoir après rejeu.
 
 Verdict : 0 bloquant, 0 grave

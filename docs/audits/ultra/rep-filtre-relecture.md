@@ -1,5 +1,7 @@
 # Relecture REP-FILTRE
-relu : 2840b92aade44f4742e8ba355d2379abf5681592
+relu : f2c7af0676ce5877e9c3502ffd511d145065b561
+
+La relecture précédente portait sur 2840b92aade44f4742e8ba355d2379abf5681592 ; ses constats sont gardés tels quels ci-dessous. La fusion avec le paquet 55 a sa section, à la fin.
 
 Le code avait été relu sur e4bb664916bd8d595c42777a139f59ee625ba017 ; il est identique (`git diff` vide sur `app`, `project-model`, `engine` et `scripts`). Depuis, deux commits de textes seulement, relus ligne à ligne : cdf610a029 (rapport et décisions) et 2840b92aad (rapport, deux phrases).
 
@@ -50,13 +52,42 @@ Phrase qui les remplace : le point 5, « … le Drop est dans le morceau, je peu
 - Fausse : plus aucune trouvée ; la phrase sur la rangée de boutons l'était, elle est corrigée (constat 5).
 - Incomplète : plus aucune trouvée ; la phrase des « Restes » sur « Mettre « Drop » dans le morceau » l'était, elle est complétée (constat 9).
 - Ajouts de cdf610a029 et de 2840b92aad : exacts.
-- **Graves dits anciens 1 et 2** (« + Intro » sous le panneau, 177 à 193 ; « Résonance », 138 à 144) : plausible, **pas prouvé**. Les commits du lot ne touchent ni `SessionScreen.kt` ni les pages de sons, et le panneau est bien replié en 138 et 177. Mais ils n'ont pas été rejoués sur la base, le lot change `TutoPanel.kt`, qui dessine le panneau en cause, et les fusions ont changé `SessionScreen.kt` depuis 6a07889175. Le rapport dit maintenant tout cela et écrit « présumés anciens » : c'est juste.
-- Grave ancien 3 (« Aller dans la partie ») : rejoué sur la base selon le rapport ; l'essai était jetable, donc non contrôlable ici. Le code lu va dans ce sens.
+- Affirmation du rapport sur les défauts anciens 1 et 2 du siège, qu'il classe graves (« + Intro » sous le panneau, 177 à 193 ; « Résonance », 138 à 144) : plausible, **pas prouvé**. Les commits du lot ne touchent ni `SessionScreen.kt` ni les pages de sons, et le panneau est bien replié en 138 et 177. Mais ils n'ont pas été rejoués sur la base, le lot change `TutoPanel.kt`, qui dessine le panneau en cause, et les fusions ont changé `SessionScreen.kt` depuis 6a07889175. Le rapport dit maintenant tout cela et écrit « présumés anciens » : c'est juste.
+- Affirmation du rapport sur le défaut ancien 3 du siège, qu'il classe grave (« Aller dans la partie ») : rejoué sur la base selon le rapport ; l'essai était jetable, donc non contrôlable ici. Le code lu va dans ce sens.
 
 ## Pas vérifié
 - Aucun test joué : ni les verts, ni les 4 rouges dits hérités, ni le rouge instable (`p5_aDoubleTouchElsewhereDoesOneThing`).
 - Les 249 et 183 écrans des sièges : sondage seulement. Le siège couché annonce 253 gestes dans `rapport.md` et 244 dans `mesures.json` ; écart non expliqué.
 - Constats 2, 3, 8 et 9 : lus dans le code, jamais vus à l'écran.
 - La justesse fine des traductions, et le contenu des branches fusionnées.
+
+## Relecture neuve de la fusion avec le paquet 55 (2026-12-31)
+
+Commit lu : f2c7af0676, parents d59f1528b7 (le lot) et dac443de8f (T18-14 et paquet 55). Lecture seule, **aucun test joué**.
+
+### Contrôlé
+- Entre 2840b92aad et d59f1528b7 : un seul commit, un seul fichier, cette relecture (+62 lignes). Aucun code.
+- La fusion est automatique : `--cc` et `--remerge-diff` vides, aucune retouche à la main.
+- Aucun fichier ne diffère des deux parents à la fois : chacun vaut exactement celui du lot ou celui du paquet. Aucun fichier supprimé. Contre dac443de8f, hors pièces de sièges : 30 fichiers, tous dans la ligne « fichiers: » du rapport.
+- Ce que le paquet change ailleurs : repères de test (`record_*`, `take_*`, `remix_back`, `part_header_note`) gardés ; textes retirés cités nulle part dans `app`, `project-model` et `scripts` ; signatures changées cohérentes avec leurs appels, à la lecture. Le tuto n'utilise pas le glossaire, donc son mot neuf « Tonalité du morceau » n'y ajoute rien.
+- Modèle : le seul code Kotlin de `project-model` changé par le paquet est `SoundGlossary.kt` ; `TutoChecks.kt` et `TutoKind.kt` n'en dépendent pas.
+- Textes des 14 langues : fichiers lisibles, aucune clé du lot en double dans un autre fichier.
+- Tests : aucun retiré, aucun saut ajouté. Quatre tests anciens ont une attente changée par le paquet, pas par la fusion : `C18t10LegendeTest`, `L31GuideMelodyInReachTest`, `C18t26PadsTest`, `L19PerfShareCancelTest`. Les tests `bentest` du lot sont intacts.
+- `CountWordsTest`, `test_portes_bases.py` et tout `scripts/` : identiques au paquet.
+- Aucun lien symbolique, aucun fichier audio, aucun secret trouvé (extensions et motifs).
+
+### Avis sur les trois défauts anciens du siège
+Le lot et la fusion ne les ont ni créés ni aggravés, d'après le code. Les deux premiers restent **pas prouvés** par un rejeu sur la base. Aucun n'est réparé.
+- Défaut 1 (« + Intro » sous le panneau) : les commits du lot ne touchent pas `SessionScreen.kt`, et ce que le lot change dans `TutoPanel.kt` ne vise pas la place du panneau replié sur cette page. `SessionScreen.kt` a changé depuis 6a07889175 par les fusions précédentes (noms des bouts sous une partie, fiche de partie), pas par celle-ci. Leur effet sur ces 8 gestes n'est pas mesuré.
+- Défaut 2 (« Résonance ») : l'étape est du type `changed:synth:`. L'appli sait déjà écrire ce qui reste à régler (`TutoController.kt`, `noteFor`), mais la ligne repliée ne le montrait que pour les étapes `send:`. Le lot ajoute les étapes `automation`, rien pour celle-ci : même texte, coupé à deux lignes, avant et après.
+- Défaut 3 (« Aller dans la partie ») : `fulfilNeed` rouvrait déjà la carte ; le lot n'y change que le compte rendu de « Poser ce qui manque ». L'entrée ajoutée par le bouton neuf reste le constat 2.
+
+### Constats
+Aucun constat neuf, ni bloquant, ni grave, ni moyen, ni mineur. Les constats 1 à 4 et 6 à 10 ci-dessus valent toujours, leur code n'a pas bougé.
+
+### Pas contrôlé
+- Compilation et tests : rien n'a tourné sur cette fusion pendant cette relecture.
+- Le contenu du paquet pour lui-même : lu seulement là où il peut toucher le lot.
+- Les écrans : aucun siège ni capture sur la tête fusionnée.
 
 Verdict : 0 bloquant, 0 grave

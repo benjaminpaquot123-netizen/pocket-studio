@@ -84,15 +84,16 @@ Anciens tests changés, avec la phrase qui les remplace :
 
 - Le chemin du pouce gauche, mesuré (téléphone, espagnol, Simple, texte à 100 %) : la case du bout 1 est sous le pli à l'arrivée ; sept ou huit petits glissés vers le haut, tous à portée du pouce, l'amènent sous lui ; la toucher allume l'envoi. Ce chemin est plus long que l'ancien (un seul toucher sur la courbe) : décision du chef.
 
+- Preuves des rouges, étape 3 : les quinze commits verts, chacun sur son parent exact (worktree jetable), chaque test cité **vu rouge**, déposé dans `docs/audits/ultra/rouges-constates/<sha du vert>/`. Aucun test absent du parent, aucun vert à la place d'un rouge. `CutZoomGestureTest` changé est bien rouge sur le parent de 06b4e61c65 : `#aTouchNearALinePlacesThePlayHeadAndLeavesTheCutsAlone` et `#placingThePlayHeadTicksNothingAndUnticksNothing`.
+
 ## Pas vert
 
 - `C18tN11AcidTest#leBoutonEntoureEcritLaLigneDemandee` : **instable, ne vient pas du lot.** Rouge une fois dans la longue série (ligne 167, « the step is ticked »). Mesures, base 76ee92958 contre lot : même série de 120 classes (toutes celles de la 303 et de C18T-N1x, trois à la fois), deux passages de chaque côté, 0 rouge ; la classe seule avec douze boucles qui occupent les quatre cœurs, trois passages de chaque côté, 0 rouge. Cause : le test attend 500 ms de temps virtuel, alors que le tuto vérifie l'étape sur `Dispatchers.Default`, en temps réel (`TutoController.kt:272`). Prouvé en occupant ce fil 3 s juste avant le toucher (essai non commité) : la même assertion tombe, à l'identique sur la base et sur le lot. Remède, hors du lot : attendre l'étape cochée (`await`, déjà dans la classe) au lieu d'un temps fixe.
-- **Les rouges n'ont pas été rejoués sur le parent de chaque vert.** Ils ont été vus sur 76ee92958 avec ces mêmes tests (ceux des fichiers de pistes étaient alors dans une seule classe, `P10StemFilesTest`). `CutZoomGestureTest` changé n'a jamais été vu rouge. Rien n'est déposé dans `rouges-constates/`, et aucune ligne « rouge constaté » n'est écrite.
 - La série des anciens tests des fichiers touchés (environ 160 classes) a été arrêtée en route pour rendre la main : son seul résultat est ses deux rouges ; les classes passées ne sont pas connues.
 
 ## Restes
 
-- Preuves des quinze rouges ; anciens tests des fichiers touchés ; `:project-model:test` en entier ; `garde-transverse.sh` ; `selftest.sh` ; captures à regarder ; relecture neuve ; pré-vol.
+- Anciens tests des fichiers touchés ; `:project-model:test` en entier ; `garde-transverse.sh` ; `selftest.sh` ; captures à regarder ; relecture neuve ; pré-vol.
 - V1-137, boutons encore en `tr("Annuler")` hors fiche, ligne voulue `tr("Annuler (défaire)")` : `padlive/PadLivePages.kt:433`, `ui/TempoBanner.kt:69`, `live/LiveScreen.kt:1097` et `:1114`, `synth/SynthScreen.kt:998`, `remix/WorkshopScreen.kt:590`, `remix/WorkshopDock.kt:293` ; et `pl/song.json:18`, `pl/write.json:23`.
 - S-91-7, mesures comptées à quatre temps hors fiche : `RemixScreen.kt:926`, `:1008-1016`, `:1044`, `RvmRemixPastEnd.kt:48,58`, `RvmStemToLive.kt:28,39`, `RvmStemToPad.kt:73,85`, `RemixOverrun.kt:77`, `StemEdits.kt:122,127`, `AppRootRemix.kt:80-81`, `StemBoardRouter.kt:1272`, `RvmStemSplit.kt:39`, `RvmDrumsToKit.kt:31`.
 

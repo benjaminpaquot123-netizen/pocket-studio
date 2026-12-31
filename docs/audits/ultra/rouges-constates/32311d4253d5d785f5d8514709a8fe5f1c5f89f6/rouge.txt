@@ -1,0 +1,5 @@
+parent: 4c9fa60fcf1d6e914564e9df6c7a67275f867b34
+test: P10SongKeyTest#theEmptyBassLineStartsFromTheSongsKey
+test: P10SongKeyTest#aProjectBuiltFromTheSongHasItsBassLineInKey
+rejoué : 2026-12-31, worktree jetable détaché à 4c9fa60fc, gradle-file.sh : theEmptyBassLineStartsFromTheSongsKey « java.lang.AssertionError: expected:<9> but was:<0> »
+rejoué : 2026-12-31, worktree jetable détaché à 4c9fa60fc, gradle-file.sh : aProjectBuiltFromTheSongHasItsBassLineInKey « java.lang.AssertionError: expected:<9> but was:<0> »

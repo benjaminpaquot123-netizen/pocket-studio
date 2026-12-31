@@ -1993,6 +1993,13 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
                         style = MaterialTheme.typography.bodySmall,
                         color = Neon.TextSecondary,
                     )
+                    // V2-120: this setting is on some pads only: the others say why.
+                    Text(
+                        tr("Pas de « Groupe d'étouffement » ici : ce réglage vient avec ton propre son."),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Neon.TextSecondary,
+                        modifier = Modifier.testTag("choke_why"),
+                    )
                 }
             }
         }

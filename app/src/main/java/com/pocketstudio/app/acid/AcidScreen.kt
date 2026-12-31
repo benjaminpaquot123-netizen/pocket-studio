@@ -8,6 +8,11 @@ import com.pocketstudio.app.learn.spot
 import com.pocketstudio.model.i18n.tr
 
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.composed
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.FlowRow
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.app.help.Glossary
@@ -453,6 +458,37 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
 /** How long the grid is left alone after a touch before the page may come to the step's buttons (V2-112). */
 private const val GRID_REST_MS = 500L
 
+/**
+ * V2-023: two quick touches at the same place on a slider put its setting back ([back]), as on the Panel's knobs.
+ * Read after the slider itself (final pass), whose own touch would set the value again.
+ */
+private fun Modifier.touchedTwice(back: () -> Unit): Modifier = composed {
+    val latest by androidx.compose.runtime.rememberUpdatedState(back)
+    pointerInput(Unit) {
+        var lastUp = 0L
+        var lastAt: androidx.compose.ui.geometry.Offset? = null
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Final)
+            val before = lastAt
+            lastAt = null
+            val second = before != null && down.uptimeMillis - lastUp <= viewConfiguration.doubleTapTimeoutMillis &&
+                (down.position - before).getDistance() <= 48.dp.toPx()
+            var still = true
+            while (true) {
+                val event = awaitPointerEvent(PointerEventPass.Final)
+                if (event.changes.size > 1 || (event.changes[0].position - down.position).getDistance() > viewConfiguration.touchSlop) still = false
+                if (event.changes.none { it.pressed }) {
+                    val up = event.changes[0]
+                    if (still && up.uptimeMillis - down.uptimeMillis < viewConfiguration.longPressTimeoutMillis) {
+                        if (second) latest() else { lastUp = up.uptimeMillis; lastAt = down.position }
+                    }
+                    break
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, english: Boolean, simple: Boolean = false, marksModifier: Modifier = Modifier) {
     val s = acid.steps[index]
@@ -572,7 +608,7 @@ private fun SoundCard(
                     value = values[i],
                     onValueChange = { actions.setSound(i, it) },
                     label = label, valueText = "${(values[i] * 100).roundToInt()}",
-                    modifier = Modifier.holding { actions.holdSound(i, it) }.testTag("acid_sound_$i"),
+                    modifier = Modifier.holding { actions.holdSound(i, it) }.touchedTwice { actions.setSound(i, AcidSound().values()[i]) }.testTag("acid_sound_$i"),
                 )
             }
         }, minCellWidth = 240.dp)

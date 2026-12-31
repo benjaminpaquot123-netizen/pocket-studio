@@ -78,4 +78,28 @@ class T1812AcidVmTest {
     private fun line(on: Boolean = true) = vm.session.edit { p: Project ->
         p.copy(acid = p.acid.copy(steps = p.acid.steps.mapIndexed { i, s -> s.copy(gate = on && i % 2 == 0) }))
     }
+
+    @Test
+    fun aReadyMadeSoundIsNamed() {
+        line()
+        val now = vm.project.value.acid.sound
+        val squelchy = SoundLibrary.ACID.first { it.name == "Squelchy" }
+        vm.applyAcidSound(SoundLibrary.withAcidPreset(squelchy.sound, now).sanitized())
+        assertEquals("Nouveau son : Squelchy", vm.done.value)
+    }
+
+    @Test
+    fun aRandomSoundIsSaid() {
+        line()
+        vm.acidRandomForTest = kotlin.random.Random(7)
+        vm.randomAcid()
+        assertTrue("nothing said: ${vm.done.value}", vm.done.value.orEmpty().startsWith("Nouveau son : "))
+    }
+
+    @Test
+    fun theSameSoundSaysNothing() {
+        vm.applyAcidSound(vm.project.value.acid.sound)
+        assertNull(vm.done.value)
+        assertEquals(AcidSound().values().size, vm.project.value.acid.sound.values().size)
+    }
 }

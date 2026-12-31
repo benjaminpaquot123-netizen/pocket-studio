@@ -1,0 +1,4 @@
+com.pocketstudio.app.padlive.P57NomsPistesTest#twoSoundsOfOneNameAreNumbered : VERT
+com.pocketstudio.app.padlive.P57NomsPistesTest#bothSoundsOfAPadSayTheirPad : ROUGE
+    java.lang.AssertionError: [Mon-premier-rythme-a1-cloche-20261231-200325.wav, Mon-premier-rythme-d1-son-0-20261231-200325.wav]
+    at com.pocketstudio.app.padlive.P57NomsPistesTest.bothSoundsOfAPadSayTheirPad(P57NomsPistesTest.kt:34)

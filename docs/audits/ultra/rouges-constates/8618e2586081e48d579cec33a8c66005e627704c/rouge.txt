@@ -1,0 +1,4 @@
+com.pocketstudio.app.padlive.P57FermePendantPadsTest#control_closedOnceWritten : VERT
+com.pocketstudio.app.padlive.P57FermePendantPadsTest#theProjectClosedWhileThePadsAreWrittenKeepsThem : ROUGE
+    java.lang.AssertionError: the pads are on their track: []
+    at com.pocketstudio.app.padlive.P57FermePendantPadsTest.theProjectClosedWhileThePadsAreWrittenKeepsThem(P57FermePendantPadsTest.kt:23)

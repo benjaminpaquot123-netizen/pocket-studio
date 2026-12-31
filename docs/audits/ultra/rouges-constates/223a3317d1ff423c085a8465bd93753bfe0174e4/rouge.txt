@@ -1,0 +1,10 @@
+com.pocketstudio.app.padlive.P57PisteMuetteTest#anOldTakePushedOutIsSaid : ROUGE
+    java.lang.AssertionError: gone without a word: [Les pads live de ta prise sont sur la piste audio « Piste 7 ».]
+    at com.pocketstudio.app.padlive.P57PisteMuetteTest.anOldTakePushedOutIsSaid(P57PisteMuetteTest.kt:92)
+com.pocketstudio.app.padlive.P57PisteMuetteTest#theTakeOnAMutedTrackIsStillUndone : VERT
+com.pocketstudio.app.padlive.P57PisteMuetteTest#onATrackAtZeroThePadsAreHeard : ROUGE
+    java.lang.AssertionError: expected:<0.8> but was:<0.0>
+    at com.pocketstudio.app.padlive.P57PisteMuetteTest.onATrackAtZeroThePadsAreHeard(P57PisteMuetteTest.kt:59)
+com.pocketstudio.app.padlive.P57PisteMuetteTest#onAMutedTrackThePadsAreHeard : ROUGE
+    java.lang.AssertionError
+    at com.pocketstudio.app.padlive.P57PisteMuetteTest.onAMutedTrackThePadsAreHeard(P57PisteMuetteTest.kt:51)

@@ -1,0 +1,4 @@
+com.pocketstudio.app.padlive.P57PadsRemplacesTest#control_aTakeFollowedSaysIt : VERT
+com.pocketstudio.app.padlive.P57PadsRemplacesTest#aTakeReplacedDoesNotSayItsPadsAreOnTheirTrack : ROUGE
+    java.lang.AssertionError: [Les pads live de ta prise sont sur la piste audio « Pads live ».]
+    at com.pocketstudio.app.padlive.P57PadsRemplacesTest.aTakeReplacedDoesNotSayItsPadsAreOnTheirTrack(P57PadsRemplacesTest.kt:33)

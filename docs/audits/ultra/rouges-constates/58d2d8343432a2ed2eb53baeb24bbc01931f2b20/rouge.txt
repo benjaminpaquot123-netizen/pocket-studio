@@ -1,0 +1,4 @@
+com.pocketstudio.app.padlive.P57LongueurBoucleTest#control_changedBeforeTheTouch : VERT
+com.pocketstudio.app.padlive.P57LongueurBoucleTest#aLoopMadeLongerPlaysItsNewLengthFromThere : ROUGE
+    java.lang.AssertionError: expected:<[(32, 80, 4), (80, 144, 8)]> but was:<[(32, 144, 8)]>
+    at com.pocketstudio.app.padlive.P57LongueurBoucleTest.aLoopMadeLongerPlaysItsNewLengthFromThere(P57LongueurBoucleTest.kt:24)

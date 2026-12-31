@@ -1,0 +1,5 @@
+com.pocketstudio.app.padlive.P57PisteRepriseTest#control_takesInARowKeepBoth : VERT
+com.pocketstudio.app.padlive.P57PisteRepriseTest#threeVersionsWithPadsUseOneTrack : ROUGE
+    java.lang.IllegalArgumentException: List has more than one element.
+    at com.pocketstudio.app.padlive.P57PisteRepriseTest.threeVersionsWithPadsUseOneTrack(P57PisteRepriseTest.kt:23)
+com.pocketstudio.app.padlive.P57PisteRepriseTest#undoneTheVersionBeforePlaysAgain : VERT

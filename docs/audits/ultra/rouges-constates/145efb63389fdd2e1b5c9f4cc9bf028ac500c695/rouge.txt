@@ -1,0 +1,3 @@
+com.pocketstudio.app.padlive.P57OccupeeTest#theAppStaysBusyUntilTheBrickIsThere : ROUGE
+    java.lang.AssertionError: the app says it is done before the brick is there
+    at com.pocketstudio.app.padlive.P57OccupeeTest.theAppStaysBusyUntilTheBrickIsThere(P57OccupeeTest.kt:32)

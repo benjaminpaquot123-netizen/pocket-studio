@@ -1,0 +1,7 @@
+com.pocketstudio.app.padlive.P57PadCoupeTest#aPadReplacedIsCutShortInTheTake : ROUGE
+    java.lang.AssertionError: the first one's « Fin » was not heard expected:<0.0> but was:<2.0>
+    at com.pocketstudio.app.padlive.P57PadCoupeTest.aPadReplacedIsCutShortInTheTake(P57PadCoupeTest.kt:41)
+com.pocketstudio.app.padlive.P57PadCoupeTest#control_aPadStoppedByTheFingerKeepsItsFin : VERT
+com.pocketstudio.app.padlive.P57PadCoupeTest#aPadEmptiedIsCutShortInTheTake : ROUGE
+    java.lang.AssertionError: its « Fin » was not heard expected:<0.0> but was:<2.0>
+    at com.pocketstudio.app.padlive.P57PadCoupeTest.aPadEmptiedIsCutShortInTheTake(P57PadCoupeTest.kt:30)

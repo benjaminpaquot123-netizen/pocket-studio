@@ -54,8 +54,9 @@ a59ac96665 vert: a demonstration touched does not come back with its next pictur
 - S-85-2 : `C18t52FrozenTrackTest#aSoundFileOverTheFrozenSoundGivesTheNotesBack`.
 
 ## Points laissés, avec la ligne voulue
-- **C18-rythme-313, le reste (grave)** : pendant « Montre-moi », glisser le doigt sur les cases, « Remplir » sur les cases pointillées et « Vider · Mesure n » n'arrêtent pas la démonstration. Les coups posés sont perdus à sa fin, et « Annuler » ramène alors la démonstration dans le projet. Défaut d'avant le lot. Cause : `RvmDrumPattern.kt:94` (`paintStepBody`, par `editQuietly`, qui ne prévient pas la démonstration), fichier hors de ma liste. Ligne voulue, en première ligne du bloc `if (paintBefore == null) {` : `endTutoDemoShown()`.
-  Essayé sans rien commiter, sur `13e4e2d0bd` : un trait sur deux cases pendant une démonstration à 77 BPM (projet à 120), sa fin, puis « Annuler ». Sans la ligne : « expected:<120.0 [1, 2] 120.0> but was:<77.0 [] 77.0> » (tempo montré, coups gardés, tempo après Annuler). Avec la ligne : vert. Les autres gestes en modification discrète (`editQuietly`) pendant une démonstration ne sont pas contrôlés.
+- **C18-rythme-313, le reste (perte de travail : bloquant pour la dernière relecture)** : pendant « Montre-moi », glisser le doigt sur les cases, « Remplir » sur les cases pointillées et « Vider · Mesure n » n'arrêtent pas la démonstration. Les coups posés sont perdus à sa fin, et « Annuler » ramène alors la démonstration dans le projet. Défaut d'avant le lot. Cause : `RvmDrumPattern.kt:94` (`paintStepBody`, par `editQuietly`, qui ne prévient pas la démonstration), fichier hors de ma liste. Ligne voulue, en première ligne du bloc `if (paintBefore == null) {` : `endTutoDemoShown()`.
+  Essayé sans rien commiter, sur `13e4e2d0bd` : un trait sur deux cases pendant une démonstration à 77 BPM (projet à 120), sa fin, puis « Annuler ». Sans la ligne : « expected:<120.0 [1, 2] 120.0> but was:<77.0 [] 77.0> » (tempo montré, coups gardés, tempo après Annuler). Avec la ligne : vert.
+  Cette ligne ne suffit que pour un trait commencé sur une case vide à l'écran. « Remplir », « Vider » et le sens du trait se calculent avant, sur les coups montrés par la démonstration (`RhythmScreen.kt:1095`, `:1366-1375`, `:1392-1395`) : il faut aussi y arrêter la démonstration avant le calcul. Lu dans le code, non essayé. Les autres gestes en modification discrète (`editQuietly`) pendant une démonstration ne sont pas contrôlés.
 - **À côté de C18-rythme-60** : une coupe trouvée par l'appli, puis enlevée par moi pendant une nouvelle recherche, revient. La phrase de la fiche (« posée ») est tenue. Cause : `RvmSlicer.kt:79`, fichier hors de ma liste. Lu dans le code, pas rejoué. Ligne voulue, pas essayée :
   `_slicer.value = now.copy(markers = Slicer.withPlaced(onsets.filter { it !in s.markers || it in now.markers }, now.placed, maxSlices), busy = false)`
 - **À côté de C18-rythme-375** : « Garder » est aussi offert sur une piste gelée. Le moteur y place le fondu de sortie d'après la fin de la chanson (`AudioTracks.cpp:293-297`) ; le son gardé l'a à la fin de son fichier, résonance comprise. Avec un fondu réglé sur une piste gelée, la fin du son gardé n'est donc pas celle entendue. Il manque à l'appli la longueur marquée du son : rien à écrire dans mes fichiers sans elle.
@@ -91,12 +92,17 @@ Deuxième relecture sur `9163811e0f` : 0 bloquant, 1 grave, 6 mineurs.
 ## Trouvé par la troisième relecture
 Troisième relecture sur `13e4e2d0bd` : 0 bloquant, 1 grave, 2 mineurs. Le grave est le reste de C18-rythme-313, dans « Points laissés ». Les mineurs sont dits ci-dessous. Aucun code changé.
 
+## Quatrième relecture
+Sur `7bc5f5a9b8`. Apporté par le lot : 0 bloquant, 0 grave, 1 mineur supposé. D'avant le lot, hors de ses fichiers, déjà déclaré : 1 bloquant (le reste de C18-rythme-313), 2 mineurs. Autres : 2 mineurs, sur ce rapport et sur C18-rythme-231, dits dans « Points laissés » et ci-dessous. Aucun code changé.
+
 ## À savoir
 - S-91-12 : « Boucle N mesures » et « Décaler la prise », réglés pendant que le fichier arrive, ne restent pas : ils décrivent l'ancien son. Tout le reste reste.
 - C18-rythme-441 : la capture attend l'instrument 15 s au plus (`awaitSoundsLoaded`). Au-delà, elle part sans lui.
 - C18-rythme-375 : les fondus sont écrits à la vitesse de la chanson. Un son qui suit le tempo, reposé à un autre tempo que le sien, a ses fondus étirés avec lui.
 - Un son demandé avant « Montre-moi » et qui arrive pendant arrête la démonstration pour de bon ; rien n'est perdu.
 - Une démonstration de la 303 touchée écrit quand même sa ligne à sa fin et coche l'étape (`TutoController.kt`, interdit au lot ; d'avant le lot) ; un « Annuler » l'enlève.
+- C18-rythme-231 : l'erreur déjà affichée part quand je change de pad. Un import qui échoue après le changement de pad affiche son erreur sur le nouveau pad (lu dans le code, non rejoué).
+- C18-rythme-313 : `endTutoDemoShown` recharge maintenant l'instrument et le moteur. Le relecteur suppose qu'une modification venue d'un autre fil pourrait l'appeler ; aucun appelant de ce genre n'a été trouvé ni cherché à fond.
 - C18-rythme-98 : le test de ↶ ne couvre que la piste neuve.
 - Une capture demandée pendant « Montre-moi » prend la démonstration : défaut d'avant le lot, lu dans le code, non corrigé.
 - Quand on touche une case pendant « Montre-moi », le panneau du tuto dit encore la démonstration en cours jusqu'à sa fin (`TutoController.kt`, interdit au lot).

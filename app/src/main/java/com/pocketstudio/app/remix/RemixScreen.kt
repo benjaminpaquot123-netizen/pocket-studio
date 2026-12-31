@@ -335,8 +335,14 @@ fun RemixScreen(
         left
     }
     val cutSong: (StemSet) -> Unit = { set ->
-        if (ui.board?.setId == set.id) cutOpen = true
-        else {
+        if (ui.board?.setId == set.id) {
+            cutOpen = true
+            // S-33-4: another song asked for just before is still loading: nobody waits for it, it does not come into this cut.
+            if (cutFor != null && cutFor != set.id) {
+                cutFor = null
+                if (ui.remix.setId == set.id) actions.cutClosed() else actions.cutSong(set)
+            }
+        } else {
             cutFor = set.id
             actions.cutSong(set)
         }
@@ -346,12 +352,14 @@ fun RemixScreen(
     // V1-036: the song whose cut was left for the workshop; the workshop's « Retour » comes back to that cut.
     var cutAgain by rememberSaveable { mutableStateOf<String?>(null) }
     // V1-036: the pieces ticked as that cut was left. Those the play head ticked are not saved with the project (CutModel).
-    var cutTicks by remember { mutableStateOf<List<LongRange>>(emptyList()) }
+    // S-33-4: as « start, end » in turn, saved with the song they are of: the phone turned loses none, no other song takes them.
+    var cutTicks by rememberSaveable { mutableStateOf(longArrayOf()) }
+    var cutTicksOf by rememberSaveable { mutableStateOf<String?>(null) }
     if (workshopIn != projectNow) {
         workshopOpen = null
         cutBack = null
         cutAgain = null
-        cutTicks = emptyList()
+        cutTicksOf = null
         workshopIn = projectNow
     }
     androidx.compose.runtime.LaunchedEffect(Unit) {
@@ -367,7 +375,7 @@ fun RemixScreen(
             workshopOpen = null
             cutBack = null
             cutAgain = null
-            cutTicks = emptyList()
+            cutTicksOf = null
             // Another song is on the board: neither its cut nor its board waits in front of the one asked for.
             // A library song's cut is closed for good: its board would stay in front of the project's own song.
             if (ui.board?.setId != asked) { cutOpen = false; boardOpen = false; actions.cutClosed() }
@@ -390,7 +398,7 @@ fun RemixScreen(
             onCut = {
                 workshopOpen = null
                 cutAgain = null
-                cutTicks = emptyList()
+                cutTicksOf = null
                 when {
                     ui.board != null -> cutOpen = true
                     ui.sets.isEmpty() -> if (ui.modelInstalled) actions.pickSong() else modelAsk = MODEL_ASK_PICK
@@ -406,7 +414,7 @@ fun RemixScreen(
                 CutVisits.keep(actions.board, setId, com.pocketstudio.model.AutoCut.Selection, piece.stem)
                 workshopOpen = null
                 cutAgain = null
-                cutTicks = emptyList()
+                cutTicksOf = null
                 cutBack = setId
                 ui.sets.firstOrNull { it.id == setId }?.let(cutSong)
             },
@@ -422,9 +430,11 @@ fun RemixScreen(
         CutWithStructure(structure, onRoom = { if (it < CUT_NEEDS_DP.dp) squeezed = true }) { WhenShelfRead(remember(actions.board) { actions.board.cutShelf() }) {
             val cut = rememberCutModel(board, actions.board)
             androidx.compose.runtime.LaunchedEffect(cut) {
-                val pieces = cut.pieces.map { it.start until it.end }
-                cutTicks.filter { it in pieces }.forEach { cut.choosePieceAt(it.first) }
-                cutTicks = emptyList()
+                if (cutTicksOf == board.setId) {
+                    val pieces = cut.pieces.map { it.start to it.end }
+                    cutTicks.toList().chunked(2) { (start, end) -> start to end }.filter { it in pieces }.forEach { cut.choosePieceAt(it.first) }
+                }
+                cutTicksOf = null
             }
             androidx.compose.runtime.CompositionLocalProvider(LocalPlayedPads provides remember(actions.board) { { actions.board.router()?.playedPads().orEmpty() } }) { CutScreen(
                 board, actions.board,
@@ -434,7 +444,8 @@ fun RemixScreen(
                 onLive = actions.openLive,
                 onDrums = actions.openDrums,
                 onWorkshop = {
-                    cutTicks = cut.chosen.mapNotNull { cut.pieces.getOrNull(it) }.map { it.start until it.end }
+                    cutTicks = cut.chosen.mapNotNull { cut.pieces.getOrNull(it) }.flatMap { listOf(it.start, it.end) }.toLongArray()
+                    cutTicksOf = board.setId
                     cutOpen = false
                     actions.cutClosed()
                     cutBack = null
@@ -479,14 +490,18 @@ fun RemixScreen(
     // 0: nothing asked; 1: download asked; 2: the download was seen under way (only a real download ends in the choice).
     var pickWhenReady by rememberSaveable { mutableStateOf(0) }
     // C18-remix-78: the last try's failure is still on screen when the download is asked again: it is not this one's.
-    var endedBefore by remember { mutableStateOf<SeparationState?>(null) }
-    val downloadThenPick: () -> Unit = { endedBefore = ui.state; pickWhenReady = 1; actions.downloadModel() }
+    // S-33-4: known by its words, kept when the phone is turned (another object then says the same failure).
+    var endedBefore by rememberSaveable { mutableStateOf("") }
+    val downloadThenPick: () -> Unit = { endedBefore = ui.state.toString(); pickWhenReady = 1; actions.downloadModel() }
     val download: () -> Unit = { if (onMobileData(context)) modelAsk = MODEL_ASK_DOWNLOAD else downloadThenPick() }
     androidx.compose.runtime.LaunchedEffect(pickWhenReady, ui.modelInstalled, ui.state) {
         if (pickWhenReady == 0) return@LaunchedEffect
         when {
-            ui.state is SeparationState.Failed || ui.state is SeparationState.Cancelled ->
-                if (pickWhenReady == 2 || ui.state !== endedBefore) pickWhenReady = 0
+            ui.state is SeparationState.Failed || ui.state is SeparationState.Cancelled -> {
+                // S-33-4: a new try that fails in the same words changes nothing here: still so after a while, it is over too.
+                if (pickWhenReady != 2 && ui.state.toString() == endedBefore) kotlinx.coroutines.delay(MODEL_TRY_MS)
+                pickWhenReady = 0
+            }
             ui.state is SeparationState.DownloadingModel -> pickWhenReady = 2
             pickWhenReady == 2 && ui.modelInstalled && ui.state == SeparationState.Idle -> { pickWhenReady = 0; actions.pickSong() }
         }
@@ -534,6 +549,9 @@ fun RemixScreen(
         }
     }
 }
+
+/** How long the last try's failure may stay on screen after a new download was asked for: past it, the new one failed alike. */
+private const val MODEL_TRY_MS = 5_000L
 
 /** Under this page height (times the font's size), the thumb row scrolls with the page instead of staying under it. */
 private val SHORT_PAGE = 300.dp

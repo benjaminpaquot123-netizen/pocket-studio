@@ -45,9 +45,9 @@ internal fun RhythmViewModel.followPadsWriting() {
 }
 
 /**
- * The live pads the take played, as one sound on a new audio track « Pads live », a song clip
+ * The live pads the take played, as one sound on a new audio track « Pads live », or an empty one, a song clip
  * where the take begins in the song ([songStart]), in every undo and redo step the take is in:
- * they come and go with it. Eight audio tracks: on one that holds nothing (C18-rythme-79). None left: returned to be said, the take keeps the rest.
+ * they come and go with it. No track left: returned to be said, the take keeps the rest.
  */
 internal fun RhythmViewModel.bouncePerformancePads(spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>, start: Int, end: Int, songStart: Int): String? {
     if (spans.isEmpty()) return null
@@ -56,7 +56,13 @@ internal fun RhythmViewModel.bouncePerformancePads(spans: List<com.pocketstudio.
         return tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")
     }
     val bpm = p.tempoBpm
-    val writing = PadsWriting(p.liveTake) { w -> afterBusy { writePads(w, spans, clips, start, end, songStart, bpm) } }
+    val writing = PadsWriting(p.liveTake) { w ->
+        // S-20-7: the project closed: the screen's own work is over, the pads are written away from it.
+        if (!viewModelScope.isActive) {
+            writePadsAtClose(w, spans, clips, start, end, songStart, bpm)
+            null
+        } else afterBusy { writePads(w, spans, clips, start, end, songStart, bpm) }
+    }
     padsWritings += writing
     writing.job = writing.write(writing)
     return null
@@ -76,56 +82,93 @@ private fun RhythmViewModel.afterBusy(write: () -> Job?): Job? {
     }
 }
 
+/** The pads of a take as one sound, on disk: [clip] on its audio track, [record] for « Pistes séparées ». */
+private class PadsSound(val clip: AudioClip, val record: PadTakeRecord, val prepared: PadSamples.Prepared)
+
+/** The pads rendered and written on disk; null when nothing is heard. */
+private suspend fun RhythmViewModel.padsSound(spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>, start: Int, end: Int, songStart: Int, bpm: Double): PadsSound? {
+    val sounds = withContext(Dispatchers.IO) { padSoundsOf(spans.map { it.pad }, clips) { padSamples.read(it) } }
+    val pcm = withContext(Dispatchers.Default) { com.pocketstudio.app.audio.PadBounce.render(spans, clips, sounds, start, end, bpm) } ?: return null
+    val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, DefaultNames.PADS_LIVE) }
+    // Pad Live B3: with how each pad played, for « Pistes séparées » (one file per pad).
+    val record = com.pocketstudio.app.padlive.PerfExport.record(-1, spans, clips, start, end, bpm)
+    return PadsSound(AudioClip(sample.file, DefaultNames.PADS_LIVE, pcm.seconds, start = songStart, song = true, bpm = bpm), record, prepared)
+}
+
+/** [q] with [made] on its track, heard unless its take was replaced since; null: the take is not in [q], or no track is left. */
+private fun PadsWriting.added(q: Project, made: PadsSound): Project? = replacedIn(q.liveTake)?.let { replaced ->
+    val latest = q.liveTake == takeId
+    val clip = made.clip
+    q.withPadsTrack(clip.file, clip.seconds, clip.start, made.record, heard = !replaced, latest = latest)
+        ?: q.emptyAudioTrack()?.let { q.withPadsOn(it, clip, made.record, heard = !replaced, latest = latest) }
+}
+
 internal fun RhythmViewModel.writePads(
     writing: PadsWriting, spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>,
     start: Int, end: Int, songStart: Int, bpm: Double,
-): kotlinx.coroutines.Job? =
+): Job? =
     audioJob(tr("Écriture des pads live…"), always = true) {
-        val sounds = withContext(Dispatchers.IO) { padSoundsOf(spans.map { it.pad }, clips) { padSamples.read(it) } }
-        val pcm = withContext(Dispatchers.Default) { com.pocketstudio.app.audio.PadBounce.render(spans, clips, sounds, start, end, bpm) }
-        if (pcm == null) {
-            padsWritings -= writing
-            return@audioJob
-        }
-        val name = com.pocketstudio.model.DefaultNames.PADS_LIVE
-        val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
-        padSamples.register(prepared)
-        // Pad Live B3: with how each pad played, for « Pistes séparées » (one file per pad).
-        val record = com.pocketstudio.app.padlive.PerfExport.record(-1, spans, clips, start, end, bpm)
-        // In every step the take is in (↶ and ↷ alike) and in what a take under way goes back to; never a step of its own.
-        fun added(q: Project): Project? = writing.replacedIn(q.liveTake)?.let { replaced ->
-            val latest = q.liveTake == writing.takeId
-            q.withPadsTrack(sample.file, pcm.seconds, songStart, record, heard = !replaced, latest = latest)
-                ?: q.withPadsOnEmptyTrack(sample.file, pcm.seconds, songStart, record, heard = !replaced, latest = latest)
-        }
+        val made = padsSound(spans, clips, start, end, songStart, bpm)
         padsWritings -= writing
-        val room = added(project.value) != null
-        session.editEverywhere { added(it) ?: it }
-        performanceBefore = performanceBefore?.let { added(it) ?: it }
+        if (made == null) return@audioJob
+        padSamples.register(made.prepared)
+        // In every step the take is in (↶ and ↷ alike) and in what a take under way goes back to; never a step of its own.
+        val room = writing.added(project.value, made) != null
+        session.editEverywhere { writing.added(it, made) ?: it }
+        performanceBefore = performanceBefore?.let { writing.added(it, made) ?: it }
         // C18-rythme-284: what the take lost, still on screen, is added to, never covered.
         val lost = takeLossNotice?.takeIf { it == _notice.value }
-        if (!room) {
-            takeLossNotice = listOfNotNull(lost, tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")).joinToString(" ")
+        fun lose(words: String) {
+            takeLossNotice = listOfNotNull(lost, words).joinToString(" ")
             _notice.value = takeLossNotice
+        }
+        if (!room) {
+            lose(tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés."))
             return@audioJob
         }
         pushAudio()
         pushMixer()
-        AppLog.add("Live : pads gardés (${spans.size} passages, ${"%.1f".format(pcm.seconds)} s)")
+        AppLog.add("Live : pads gardés (${spans.size} passages, ${"%.1f".format(made.clip.seconds)} s)")
         // S-20-3: said only of the pads heard there; those of a take replaced since wait in « Prises ».
         val on = project.value.takeIf { writing.replacedIn(it.liveTake) == false }
-            ?.audioTracks?.firstOrNull { it.clip?.file == sample.file }?.name
-        if (lost == null && on != null) _notice.value = tr("Les pads live de ta prise sont sur la piste audio « %s ».", on)
+            ?.audioTracks?.firstOrNull { it.clip?.file == made.clip.file }?.name
+        val said = on?.takeIf { lost == null }?.let { tr("Les pads live de ta prise sont sur la piste audio « %s ».", it) }
+        if (said != null) _notice.value = said
     }
 
-/** C18-rythme-79: an audio track with nothing on it; one without kept takes first. Null: every track holds a sound. */
+/** S-20-7: the project closes: the pads still being written (never those ↶ stopped, nor those that failed) are written all the same. */
+internal fun RhythmViewModel.keepPadsAtClose() {
+    padsWritings.filter { !it.stopped && it.job?.let { job -> job.isActive || job.isCancelled } != false }.forEach { it.write(it) }
+}
+
+/** The pads written into the project closed, on disk; until it is done, the next project opened says they are not. */
+private fun RhythmViewModel.writePadsAtClose(
+    writing: PadsWriting, spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>,
+    start: Int, end: Int, songStart: Int, bpm: Double,
+) {
+    val words = com.pocketstudio.app.padlive.KeptTake.closing(projectId, DefaultNames.shown(project.value.name), tr("Les pads live de cette prise n'ont pas pu être écrits."))
+    ClosingSaves.launch(PADS_CLOSE_MS) {
+        val made = padsSound(spans, clips, start, end, songStart, bpm)
+        made?.prepared?.native?.close()
+        if (made != null && writing.added(project.value, made) == null) return@launch
+        // Said already: that project may be open again, and is not written over.
+        if (!words.unsay()) return@launch
+        if (made == null) return@launch
+        session.editEverywhere { writing.added(it, made) ?: it }
+        if (!session.flush()) words.say()
+        AppLog.add("Live : pads gardés à la fermeture (${spans.size} passages)")
+    }
+}
+
+/** The pads of a long take are rendered away from the screen at most this long. */
+private const val PADS_CLOSE_MS = 60_000L
+
+/** C18-rythme-79: an audio track with nothing on it, one without kept takes first. Null: every track holds a sound. */
 private fun Project.emptyAudioTrack(): AudioTrack? =
     audioTracks.filter { it.clip == null && it.frozenFrom == null }.let { free -> free.firstOrNull { it.otherTakes.isEmpty() } ?: free.firstOrNull() }
 
-/** [withPadsTrack] when no track can be added: the same sound on [emptyAudioTrack], whose kept takes stay. */
-private fun Project.withPadsOnEmptyTrack(file: String, seconds: Double, songStart: Int, pads: PadTakeRecord, heard: Boolean, latest: Boolean): Project? {
-    val track = emptyAudioTrack() ?: return null
-    val clip = AudioClip(file, DefaultNames.PADS_LIVE, seconds, start = songStart, song = true, bpm = pads.bpm)
+/** The pads on [track], already there: its other takes stay (the eighth goes). [heard]: playing; else waiting in « Prises ». */
+private fun Project.withPadsOn(track: AudioTrack, clip: AudioClip, pads: PadTakeRecord, heard: Boolean, latest: Boolean): Project {
     val written = withAudioTrack(if (heard) track.copy(clip = clip) else track.copy(previous = clip, older = track.otherTakes))
     return if (latest) written.copy(padLive = written.padLive.copy(take = pads.copy(track = track.id))) else written
 }

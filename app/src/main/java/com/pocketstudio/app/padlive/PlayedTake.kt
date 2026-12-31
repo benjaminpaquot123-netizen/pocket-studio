@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
+import com.pocketstudio.app.rhythm.keepPadsAtClose
 import com.pocketstudio.app.rhythm.ClosingSaves
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.SampleTask
@@ -429,6 +430,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val left = listOfNotNull(take, placing?.takeIf { it.name !in namesUsed() }?.take) + others
         left.forEach { KeptTake.keep(it); write(it) }
         KeptTake.closed(project, com.pocketstudio.model.DefaultNames.shown(vm.project.value.name), wordAtClose(h != 0L && recording, at.wholeBars() >= 1, left.isNotEmpty()))
+        vm.keepPadsAtClose()
         if (h != 0L) {
             KeptTake.end(project)
             ClosingSaves.launch {
@@ -733,11 +735,31 @@ internal class KeptTake(
         private var last: Triple<String, String, ClosedWord>? = null
 
         /** The project [project], called [name], closed: [word] waits for the next one opened. Main thread, as [lastWord]. */
+        @Synchronized
         fun closed(project: String, name: String, word: ClosedWord?) {
             last = word?.let { Triple(project, name, it) }
         }
 
+        /**
+         * S-20-7: the project closed still writes something: [words] are said on the next project opened, whichever, with
+         * what [closed] had to say, unless they are taken back ([Closing.unsay]) before.
+         */
+        @Synchronized
+        fun closing(project: String, name: String, words: String): Closing {
+            val before = last?.takeIf { it.first == project }
+            val all = if (before == null || before.third.elsewhere) words else before.third.words + " " + words
+            return Closing(before, Triple(project, name, ClosedWord(all))).also { last = it.now }
+        }
+
+        /** What [closing] has to say. */
+        class Closing internal constructor(private val before: Triple<String, String, ClosedWord>?, internal val now: Triple<String, String, ClosedWord>) {
+            /** Nothing to say after all; false: it was said already. */
+            fun unsay(): Boolean = synchronized(KeptTake) { (last === now).also { if (it) last = before } }
+            fun say() = synchronized(KeptTake) { last = now }
+        }
+
         /** What the project closed last has to say on [project], once. */
+        @Synchronized
         fun lastWord(project: String): String? = last?.also { last = null }
             ?.takeIf { (from, _, word) -> from != project || !word.elsewhere }?.let { (_, name, word) -> word.words.format(name) }
     }

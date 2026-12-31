@@ -124,7 +124,7 @@ class T1812AcidGridTest {
         compose.onNodeWithTag("acid_step_9").performScrollTo()
         idle(400)
         compose.onNodeWithTag("acid_step_9").performClick()
-        idle(1_200)
+        idle(2_400)
         compose.onNodeWithTag("acid_step_9").performScrollTo()
         // The user goes back up to the grid.
         compose.onNodeWithTag("acid").performTouchInput { down(center); moveBy(androidx.compose.ui.geometry.Offset(0f, 300f)); up() }
@@ -132,9 +132,24 @@ class T1812AcidGridTest {
         val before = top("acid_step_9")
         listOf(10, 11).forEach { step ->
             compose.onNodeWithTag("acid_step_$step").performClick()
-            idle(1_200)
+            idle(2_400)
             assertEquals("the grid moved after step $step", before, top("acid_step_9"), 0.5f)
         }
         assertTrue(selected == 11)
+    }
+
+    /** A finger put back on the grid before the page came to the marks holds it still, however long it rests there. */
+    @Test
+    fun aFingerDownHoldsTheGridStill() {
+        show()
+        compose.onNodeWithTag("acid_step_9").performScrollTo()
+        idle(400)
+        val before = top("acid_step_9")
+        compose.onNodeWithTag("acid_step_8").performClick()
+        idle(240)
+        compose.onNodeWithTag("acid_step_12").performTouchInput { down(center) }
+        idle(1_600)
+        assertEquals("the grid moved under the finger", before, top("acid_step_9"), 0.5f)
+        compose.onNodeWithTag("acid_step_12").performTouchInput { up() }
     }
 }

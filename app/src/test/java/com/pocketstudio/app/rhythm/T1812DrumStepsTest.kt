@@ -54,6 +54,7 @@ class T1812DrumStepsTest {
     private var project by mutableStateOf(Project())
     private val folds = MemoryFoldStore()
     private var simple = false
+    private var pad by mutableStateOf(0)
 
     @After fun reset() = TutoHints.reset()
 
@@ -76,7 +77,7 @@ class T1812DrumStepsTest {
             CompositionLocalProvider(LocalFoldStore provides folds) {
                 PocketStudioTheme {
                     Column(Modifier.fillMaxSize().padding(top = 56.dp, bottom = 120.dp)) {
-                        RhythmScreen(project = project, transport = TransportUi(playing = false, selectedPad = 0), live = { LiveUi(currentStep = -1) },
+                        RhythmScreen(project = project, transport = TransportUi(playing = false, selectedPad = pad), live = { LiveUi(currentStep = -1) },
                             canUndo = false, canRedo = false, simple = simple, actions = RhythmActions(toggleStep = { flip(0, it) }))
                     }
                 }
@@ -111,7 +112,7 @@ class T1812DrumStepsTest {
         compose.onNodeWithTag("step_0").performScrollTo()
         idle(400)
         compose.onNodeWithTag("step_2").performClick()
-        idle(1_500)
+        idle(2_400)
         val slider = compose.onNodeWithTag("hit_pan", useUnmergedTree = true).fetchSemanticsNode()
         assertTrue("the slider is out of sight: ${slider.boundsInRoot}", slider.boundsInRoot.height >= slider.size.height - 1f)
     }
@@ -159,5 +160,24 @@ class T1812DrumStepsTest {
         compose.onNodeWithTag("pan_tool").performScrollTo().performClick()
         idle(800)
         assertEquals(0, count("hit_pan"))
+    }
+
+    /** Taking one's time between two hits, or resting the finger on one, moves nothing either. */
+    @Test
+    fun slowTouchesHoldTheDrumGridStillToo() {
+        show(Project(drums = drums(16, 0, 1, 2, 3, 4)))
+        compose.onNodeWithTag("pan_tool").performScrollTo().performClick()
+        compose.onNodeWithTag("step_0").performScrollTo()
+        idle(400)
+        val before = top("step_0")
+        (0..3).forEach { step ->
+            compose.onNodeWithTag("step_$step").performClick()
+            idle(600)
+            assertEquals("the grid moved after step $step", before, top("step_0"), 0.5f)
+        }
+        compose.onNodeWithTag("step_4").performTouchInput { down(center) }
+        idle(1_600)
+        assertEquals("the grid moved under the finger", before, top("step_0"), 0.5f)
+        compose.onNodeWithTag("step_4").performTouchInput { up() }
     }
 }

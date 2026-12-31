@@ -8,6 +8,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -44,6 +47,7 @@ class T1812AcidSlidersTest {
             PocketStudioTheme {
                 AcidScreen(acid, playing = false, currentStep = -1, selected = 0, actions = AcidActions(
                     setSound = { i, v -> acid = acid.copy(sound = acid.sound.with(i, v)) },
+                    setDensity = { acid = acid.copy(density = it) },
                 ))
             }
         }

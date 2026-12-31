@@ -39,33 +39,46 @@ class ProjectZipSender internal constructor(
 
     /** Project [id] named [name], from Mes projets › ⋯ (the list says a failure). The open project is saved first. */
     fun send(id: String, name: String, toast: Boolean = false) {
+        var late: String? = null
         projectsVm.exportZip(
-            id, name, saveFirst = { rhythmVm.savedWithTake(id) },
+            id, name, saveFirst = { rhythmVm.savedWithTake(id) { late = it } },
             failed = { if (toast) Toast.makeText(context, it, Toast.LENGTH_LONG).show() },
         ) { zip ->
-            lacks = zip.lacks
+            val without = listOfNotNull(late) + zip.lacks
+            lacks = without
             // Said before Android's menu covers the app: what is about to be shared is not whole.
-            if (zip.lacks.isNotEmpty()) Toast.makeText(context, zip.lacks.joinToString(" "), Toast.LENGTH_LONG).show()
+            if (without.isNotEmpty()) Toast.makeText(context, without.joinToString(" "), Toast.LENGTH_LONG).show()
             if (WavExporter.share(context, listOf(zip.file), tr("Partager le morceau (.zip)"))) saved = zip.file.name to zip.kept
             else shareMenuFailed(context)
         }
     }
 }
 
+/** Over the page the copy is asked from too: « Mes projets » covers the studio's line of messages. */
+private fun RhythmViewModel.sayLate(why: String) {
+    _notice.value = why
+    Toast.makeText(getApplication<android.app.Application>(), why, Toast.LENGTH_LONG).show()
+}
+
 /**
  * Project [id] as it is about to be copied or packed: the open one written with everything in it. C18-remix-199: a
  * microphone take in progress is stopped and kept on its track first, a take just stopped lands there, and a Remix
  * piece being placed too; else the copy (or the .zip) went out without it. False: it could not be written.
+ * [late]: told what the copy goes without when a piece or a take has not landed after [LANDING_MS] (S-07-5: it left without a word).
  */
-suspend fun RhythmViewModel.savedWithTake(id: String): Boolean {
+suspend fun RhythmViewModel.savedWithTake(id: String, late: (String) -> Unit = ::sayLate): Boolean {
     if (id != projectId) return true
     keepTake()
-    withTimeoutOrNull(LANDING_MS) {
+    val landed = withTimeoutOrNull(LANDING_MS) {
         takeSaving.first { !it }
         stemBoard.state.first { it.busy == null }
-    }
-    com.pocketstudio.app.rhythm.TakeVault.app.awaitIdle(LANDING_MS)
-    return flushNow()
+    } != null
+    val written = com.pocketstudio.app.rhythm.TakeVault.app.awaitIdle(LANDING_MS)
+    // Landed while the takes were still being written: the copy has it.
+    val whole = landed || (!takeSaving.value && stemBoard.state.value.busy == null)
+    val saved = flushNow()
+    if (saved && !(whole && written)) late(tr("Une pièce de Remix ou une prise n'avait pas fini de se poser : la copie part sans elle."))
+    return saved
 }
 
 /** How long a copy waits for what is still landing in the song. */

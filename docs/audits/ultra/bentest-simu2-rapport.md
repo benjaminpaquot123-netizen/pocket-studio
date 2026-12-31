@@ -1,5 +1,8 @@
 # BENTEST-SIMU2 : rapport (2026-12-29)
 
+tests: *SimuCma47EtatsTest
+fichiers: app/src/test/java/com/pocketstudio/bentest/SimuCma47EtatsTest.kt
+
 Code testé : b31bed85e7a23e69080682028918eb2f23b5c109 (tête finie d'eq/bentest-cma47). Aucun code de l'appli ni de BenStudio Test n'a été touché.
 Tout ce qui suit est « constaté en simulation » (Robolectric, sans émulateur, sans son) : **le vrai téléphone n'a pas été joué**.
 Tests ajoutés : `app/src/test/java/com/pocketstudio/bentest/SimuCma47EtatsTest.kt` (20 tests). Taille par défaut : 392×852 dp. Aucun test existant n'est modifié.

@@ -99,6 +99,21 @@ class P14TrackUndoTest : P14Vm() {
         assertNull(vm.done.value)
     }
 
+    /** C18-rythme-115: « Annuler me ramène sur une autre piste : l'arpégiateur montré allumé joue sur elle. » */
+    @Test
+    fun theArpeggiatorShownOnPlaysOnTheTrackUndoComesBackTo() {
+        val vm = open(Project())
+        vm.addTrack()
+        val added = vm.selectedTrack.value
+        assertTrue(added != 0)
+        vm.setArp(vm.play.value.arp.copy(on = true))
+        assertEquals("setup: on the new track", true, lastArp(added))
+        vm.undo()
+        assertEquals(0, vm.selectedTrack.value)
+        assertTrue("setup: the switch is still shown on", vm.play.value.arp.on)
+        assertEquals("the switch is on, the track shown plays without it", true, lastArp(0))
+    }
+
     /** Whether the arpeggiator last sent to [track] is on; null: never sent. */
     private fun lastArp(track: Int): Boolean? = synchronized(sink.posted) { sink.posted.toList() }
         .lastOrNull { it[1] == EXPRESSION && (it[3] as Int) == (NativeEngine.EXPR_ARP_ON or (track shl 16)) }?.let { (it[2] as Float) > 0.5f }

@@ -576,15 +576,22 @@ class PlayedTake(private val vm: RhythmViewModel) {
                 back(tr("Pas assez de mémoire pour enregistrer : ferme d'autres applis et réessaie."))
                 return@launch
             }
+            // S-t1801-2: a pad filled meanwhile (another sound put there) is not covered: the take goes to the next empty one.
+            val on = target.takeIf { vm.project.value.live.at(it) == null } ?: emptyPad()
+            if (on == null) {
+                prepared.native?.close()
+                back(tr("Aucun pad vide : vide un pad, ou mets la prise dans une brique."))
+                return@launch
+            }
             vm.padSamples.register(prepared)
-            vm.session.edit { q -> q.copy(live = q.live.withAt(target, LiveClip(sample.file, name, beats, oneShot = false, bpm = bpm).sanitized())) }
+            vm.session.edit { q -> q.copy(live = q.live.withAt(on, LiveClip(sample.file, name, beats, oneShot = false, bpm = bpm).sanitized())) }
             placed(k)
             vm.pushLive()
-            val said = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(target)], target % PadLive.PAGE_SIZE + 1)
+            val said = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(on)], on % PadLive.PAGE_SIZE + 1)
             say(said, here)
-            AppLog.add("Pad Live : prise sur le pad $target ($bars mesures)")
+            AppLog.add("Pad Live : prise sur le pad $on ($bars mesures)")
             // LP-40: undone (or emptied), the take is on no pad: its word goes with it.
-            vm.project.first { it.live.at(target)?.file != sample.file }
+            vm.project.first { it.live.at(on)?.file != sample.file }
             unsay(said)
         }
         return true

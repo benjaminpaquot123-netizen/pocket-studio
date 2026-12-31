@@ -180,7 +180,10 @@ fun TrackBar(
         val seen = scroll.viewportSize
         if (seen <= 0) return@LaunchedEffect
         if (revealed[0] >= 0 && t == reveal.lastShown && scroll.value != revealed[0]) return@LaunchedEffect
-        if (t.first < scroll.value) scroll.animateScrollTo(t.first)
+        // V2-310: too wide for the row with its « Son » button, the chip comes first and whole, « Son » as far as it goes.
+        val chip = reveal.chip?.takeIf { t.last - t.first > seen && it.first >= t.first && it.last <= t.last }
+        if (chip != null) scroll.animateScrollTo(if (chip.first == t.first) chip.first else (chip.last - seen).coerceIn(t.first, chip.first))
+        else if (t.first < scroll.value) scroll.animateScrollTo(t.first)
         else if (t.last > scroll.value + seen) scroll.animateScrollTo(t.last - seen)
         reveal.lastShown = t
         revealed[0] = scroll.value

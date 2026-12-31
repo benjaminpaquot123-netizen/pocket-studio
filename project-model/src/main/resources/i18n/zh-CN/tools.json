@@ -106,7 +106,7 @@
   "Le petit retard entre ton toucher et le son. Plus il est bas, mieux on joue en direct.": "从你触摸到发出声音之间的短暂延迟。越低，现场演奏就越顺手。",
   "Le son de la Roland TB-303 qui a fait naître l'acid house : une basse qui couine quand on ouvre le filtre.": "催生了 acid house 的 Roland TB-303 的声音：打开滤波器时会吱吱叫的贝斯。",
   "Le son est étiré ou resserré pour durer exactement le nombre de temps choisi, même si tu changes le tempo.": "声音会被拉伸或压缩，正好持续选定的拍数，即使你改了速度也一样。",
-  "Le son que joue le pad quand on le touche. Un « sample » (échantillon en français), c'est un son enregistré qu'on rejoue : un kick, une voix, un bout de morceau. Prends-le dans la bibliothèque, importe-le ou enregistre-le au micro ; sans sample, le pad joue le son de la boîte à rythmes.": "点击打击垫时它播放的声音。“采样”（Sample）就是一段录好、可以重放的声音：一个底鼓、一句人声、一段歌。可以从音色库里选、导入，或者用麦克风录；没有采样时，打击垫播放鼓机的声音。",
+  "Le son que joue le pad quand on le touche. Un « sample » (échantillon en français), c'est un son enregistré qu'on rejoue : un kick, une voix, un bout de morceau. Prends-le dans la bibliothèque, importe-le ou enregistre-le au micro ; sans sample, le pad joue le son de la boîte à rythmes.": "点击打击垫时它播放的声音。“采样”就是一段录好、可以重放的声音：一个底鼓、一句人声、一段歌。可以从音色库里选、导入，或者用麦克风录；没有采样时，打击垫播放鼓机的声音。",
   "Le son recommence tout seul, calé sur le tempo, jusqu'à ce que tu l'arrêtes. « Une fois » le joue seulement une fois par toucher.": "声音会自动重新开始，卡在速度上，直到你停止它。“一次”每点一下只播放一次。",
   "Le son se répète en rythme, de plus en plus doucement.": "声音按节奏重复，越来越轻。",
   "Le temps entre ton doigt et tes oreilles. Objectif : moins de 20 ms.": "从你的手指到你的耳朵之间的时间。目标：低于 20 ms。",

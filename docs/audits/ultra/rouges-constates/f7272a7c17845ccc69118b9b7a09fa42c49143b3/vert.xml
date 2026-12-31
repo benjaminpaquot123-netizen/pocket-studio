@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.i18n.P68PhrasesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-31T09:03:52.206Z" hostname="vm" time="0.436">
+  <properties/>
+  <testcase name="theTurkishSwingAndTheHindiChorusReadWell" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.21"/>
+  <testcase name="theGermanCopySentencesHaveOneVerb" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.043"/>
+  <testcase name="theDropMessageReadsWellInItalianAndHindi" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.057"/>
+  <testcase name="theJapaneseAndKoreanFamilyIsTheLibrarys" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.102"/>
+  <testcase name="theTurkishChannelsLackAFreeTrack" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

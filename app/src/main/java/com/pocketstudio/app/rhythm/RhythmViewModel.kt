@@ -824,6 +824,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun keptAcidName(): String? = keptAcidNameBody()
 
+    /** C18-rythme-392: track id → the volume a kept sound came with there, and the one before it ([withOwnLevel]). */
+    internal val keptLevels = HashMap<Int, Pair<Float, Float>>()
     fun keepSynthSound(id: Int = track, name: String? = null) { keepSynthSoundBody(id, name) }
 
     fun keepPlaitsSound(id: Int = track, name: String? = null) { keepPlaitsSoundBody(id, name) }

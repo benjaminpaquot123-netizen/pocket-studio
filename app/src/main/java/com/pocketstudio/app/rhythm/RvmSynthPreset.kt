@@ -23,7 +23,9 @@ internal fun RhythmViewModel.applySynthPresetBody(patch: SynthPatch, key: String
     val other = currentTrack.engine != InstrumentTrack.ENGINE_SYNTH || currentTrack.instrument != null
     // C18-rythme-392: the volume set by the user stays; a sound of theirs (none of the library's) comes back as they kept it.
     val mine = _favorites.value.synth.any { it.sound == patch } && SoundLibrary.SYNTH.none { it.sound == patch }
-    editTrack(key) { it.copy(synth = if (mine) patch else SoundLibrary.withSynthPreset(patch, it.synth), engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
+    val own = withOwnLevel(track, currentTrack.synth)
+    if (mine) keptLevels[track] = patch.get(SynthPatch.LEVEL) to own.get(SynthPatch.LEVEL)
+    editTrack(key) { it.copy(synth = if (mine) patch else SoundLibrary.withSynthPreset(patch, own), engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
     soundChosenOn(track)
     pushSynth(currentTrack.synth)
     if (other) {
@@ -43,6 +45,10 @@ internal fun RhythmViewModel.applySynthPresetBody(patch: SynthPatch, key: String
     }
     if (say && name != null) saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
 }
+
+/** C18-rythme-392: track [id]'s [synth] with the volume it had before the kept sound it still has the volume of: that one is the kept sound's, not one the user set. */
+internal fun RhythmViewModel.withOwnLevel(id: Int, synth: SynthPatch): SynthPatch =
+    keptLevels[id]?.takeIf { it.first == synth.get(SynthPatch.LEVEL) }?.let { synth.with(SynthPatch.LEVEL, it.second) } ?: synth
 
 /** V1-242: named after the library's sound it is drawn from, which is said at once. */
 internal fun RhythmViewModel.randomSynthBody() {

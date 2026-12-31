@@ -2417,3 +2417,4 @@
 - 2026-12-31 · lot « 06 » (p) : 11 décision(s) dans `docs/decisions/p-06.md`
 - 2026-12-31 · lot « 09 » (p) : 10 décision(s) dans `docs/decisions/p-09.md`
 - 2026-12-31 · lot « 39 » (p) : 7 décision(s) dans `docs/decisions/p-39.md`
+- 2026-12-31 · lot « 11 » (t18) : 9 décision(s) dans `docs/decisions/t18-11.md`

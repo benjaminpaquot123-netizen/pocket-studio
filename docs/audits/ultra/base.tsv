@@ -814,7 +814,7 @@ synth/tab_Sons|mode_notes|affichage	nouveau	tour-5
 synth/tab_Sons|track_sound_0|texte-faux	nouveau	tour-5	
 synth/tab_simple_Clavier|curseur مستوى الخرج etat −1 0 db a 76 % @ 1209 513|texte-faux	nouveau	tour-5	
 tab_Sons|tuto_do|texte-faux	nouveau	tour-5	
-tab_Sons|tuto_show|incompris	nouveau	tour-5,tour-6	
+tab_Sons|tuto_show|incompris	nouveau	tour-5,tour-6,t18	
 tab_simple_Clavier|e♭4|texte-faux	nouveau	tour-5	
 tab_simple_Clavier|guide_sheet|texte-faux	nouveau	tour-5	
 tab_simple_Clavier|help_labels_button|sans-aide	idée	tour-5	TRI-BASE CMA-35 : suggestion : aide autre que des étiquettes (son, image)
@@ -1090,7 +1090,7 @@ tab_simple_Morceau|bouton + b · مقدمة|affichage	nouveau	tour-9
 tab_simple_Morceau|bouton + c · montee @ 166 327|perdu	nouveau	tour-9	
 tab_simple_Rythme|step_0|affichage	nouveau	tour-9	
 tab_simple_Rythme|step_63|texte-faux	nouveau	tour-9	
-tuto_panel/tab_Sons|tuto_do|affichage	nouveau	tour-9,rep	
+tuto_panel/tab_Sons|tuto_do|affichage	nouveau	tour-9,rep,t18	
 tuto_panel/tab_Sons|tuto_do|mauvais-ecran	nouveau	tour-9	
 tuto_panel/tab_Sons|tuto_do|perdu	nouveau	tour-9	
 tab_Sons|tuto_roll_copy|rien	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
@@ -1141,7 +1141,7 @@ tab_simple_Rythme|step_8|affichage	nouveau	tour-9
 tab_simple_Rythme|tuto_listen|perdu	nouveau	tour-9	
 tuto_panel/tab_Sons|top_scene|sans-aide	nouveau	tour-9	
 tuto_panel/tab_Sons|tuto_need|rien	corrigé	tour-9	TRI-BASE TUTOB-02 : corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
-tuto_panel/tab_Structure|tuto_next_big|texte-faux	nouveau	tour-9	
+tuto_panel/tab_Structure|tuto_next_big|texte-faux	nouveau	tour-9,t18	
 tuto_panel/tab_Structure|tuto_show|incompris	corrigé	tour-9	TRI-BASE TUTOB-05 : corrections tour-9 F034 t9-08 80563220f ; T9F034DemoShowsThePartMadeTest
 tuto_panel/tab_simple_Envoyer|and 1 more list ≡|incompris	nouveau	tour-9	
 tuto_panel/tab_simple_Morceau|tuto_fold|affichage	nouveau	tour-9	
@@ -1216,7 +1216,7 @@ tab_Sons|tuto_listen|affichage	nouveau	tour-9
 tab_Sons|tuto_mark|incompris	corrigé	tour-9	TRI-BASE TUTOA-06 : corrections.tsv F067 87f0c1c5
 tab_Sons|tuto_mark|texte-faux	nouveau	tour-9	
 tab_Sons|tuto_next_folded|incompris	corrigé	tour-9,rep	TRI-BASE TUTOB-21 : corrections tour-9 F091
-tab_Sons|tuto_next_folded|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-03 : corrections tour-9 F032 76d693c0 ; T9L17WholeStepTest#aCymbalOnTheDropAndTheDrop2WantsBoth
+tab_Sons|tuto_next_folded|texte-faux	corrigé	tour-9,t18	TRI-BASE TUTOB-03 : corrections tour-9 F032 76d693c0 ; T9L17WholeStepTest#aCymbalOnTheDropAndTheDrop2WantsBoth
 tab_Sons|tuto_roll_copy|affichage	nouveau	tour-9	
 tab_Sons|tuto_show|texte-faux	corrigé	tour-9	TRI-BASE TUTOB-04 : corrections tour-9 F034 e50d28b0 ; T9L17DemoShowsTheGestureTest#aFillAskingForARollShowsARoll
 tab_Sons|tuto_text_more|texte-faux	nouveau	tour-9	
@@ -1355,23 +1355,23 @@ tab_simple_Mix|mix_fader_6|texte-faux	nouveau	t18
 tab_simple_Clavier|tuto_roll_copy|affichage	nouveau	t18	
 tab_simple_Rythme|step_12|incompris	nouveau	t18	
 ?|coupure|incompris	nouveau	rep	
-tuto_panel|tuto_do|affichage	nouveau	rep	
+tuto_panel|tuto_do|affichage	nouveau	rep,t18	
 ?|cree la piste accords|affichage	nouveau	rep	
 ?|cree la piste basse avec sa pompe deja posee|texte-faux	nouveau	rep	
 ?|glisse vers le bas le curseur entoure melodie|texte-faux	nouveau	rep	
 ?|la courbe montre l energie|texte-faux	nouveau	rep	
 ?|riff de 2 mesures|affichage	nouveau	rep	
 ?|y aller|affichage	nouveau	rep	
-console/tab_Mix|volume_5|affichage	nouveau	rep	
-dialogue:effects_box_16|fx_close|incompris	nouveau	rep	
+console/tab_Mix|volume_5|affichage	nouveau	rep,t18	
+dialogue:effects_box_16|fx_close|incompris	nouveau	rep,t18	
 dialogue:tuto_key_sheet|fa|affichage	nouveau	rep	
 tab_Mix|y aller chapitre 15|affichage	nouveau	rep	
 tab_Mix|y aller|affichage	nouveau	rep	
-tab_Sons|creer la piste accords|affichage	nouveau	rep	
+tab_Sons|creer la piste accords|affichage	nouveau	rep,t18	
 tab_Sons|step_29|affichage	nouveau	rep	
 tab_Sons|tuto_folded_text|perdu	nouveau	rep	
 tuto_panel|tuto_need|affichage	nouveau	rep	
-tab_Mix|loudness_target_CLUB|texte-faux	nouveau	rep	
+tab_Mix|loudness_target_CLUB|texte-faux	nouveau	rep,t18	
 ?|club −8 lufs|texte-faux	nouveau	rep	
 dialogue:effects_box_18|send_18_0|affichage	nouveau	rep	
 dialogue:roll_menu|roll_close|sans-aide	nouveau	rep	
@@ -1381,3 +1381,23 @@ tab_Sons|tuto_roll_copy|texte-faux	nouveau	rep
 tuto_panel|la courbe montre l energie|affichage	nouveau	rep	
 tuto_panel|tuto_next_big|affichage	nouveau	rep	
 tab_Mix|volume_5|rien	nouveau	rep	
+tab_Structure|+ b · intro et suivants|affichage	nouveau	t18	
+tab_Structure|add_part_2|affichage	nouveau	t18	
+console/tab_Mix|console_more_right|affichage	nouveau	t18	
+dialogue:automation_picker|que veux-tu faire bouger|affichage	nouveau	t18	
+dialogue:effects_box_2|fx_add_2|texte-faux	nouveau	t18	
+dialogue:tuto_chapter_list|tuto_chapter_12|affichage	nouveau	t18	
+tab_Mix|aller dans la partie drop|perdu	nouveau	t18	
+tab_Mix|y aller volume vise sur club|affichage	nouveau	t18	
+tab_Sons|dessin grille des notes 4 notes 3 en pointille @ 687 294|affichage	nouveau	t18	
+tab_Sons|notes du riff|affichage	nouveau	t18	
+tab_Sons|resonance monte la coupure et la resonance|perdu	nouveau	t18	
+tab_Sons|tuto_do|incompris	nouveau	t18	
+dialogue:effects_box_18|fx_pick_18_BITCRUSHER|incompris	nouveau	t18	
+dialogue:tuto_ticked_toast|fx_close|incompris	nouveau	t18	
+tab_Mix|texte 40 hz @ 754 336 le graphe a sa droite|perdu	nouveau	t18	
+tab_Sons|drum_page_0|sans-aide	nouveau	t18	
+tab_Sons|step_16|texte-faux	nouveau	t18	
+tuto_panel/tab_Structure|tuto_next|incompris	nouveau	t18	
+tuto_panel|la courbe montre l energie|texte-faux	nouveau	t18	
+tuto_panel|tuto_next|affichage	nouveau	t18	

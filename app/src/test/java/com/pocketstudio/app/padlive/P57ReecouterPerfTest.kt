@@ -1,0 +1,116 @@
+package com.pocketstudio.app.padlive
+
+import android.app.Application
+import android.os.Looper
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.LiveClip
+import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.io.File
+import java.time.Duration
+
+/** S-50-3: « Le message « Perf gardée » est parti : je peux encore l'écouter depuis Pad Live. » */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h780dp-port-hdpi")
+class P57ReecouterPerfTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    private fun tone() = Pcm(FloatArray(48_000) { 0.2f * kotlin.math.sin(it * 0.01f) }, 2, 48_000)
+
+    private fun shown(): RhythmViewModel {
+        NativeEngine.sink = com.pocketstudio.app.human.BenchEngine()
+        val id = "p57-" + System.nanoTime()
+        val n = PadLive.newProject()
+        ProjectStore(File(app.filesDir, "projects")).save(id, n.copy(live = n.live.withAt(0, LiveClip("a.wav", "Avant", 4))).sanitized())
+        CurrentProject.set(app, id)
+        val vm = RhythmViewModel(app)
+        vm.livePadsSoundingForTest = emptySet()
+        vm.padLive.makerForTest = PackMaker { _, _, _ -> listOf(PackSound(0, tone(), "Neuf") { file -> LiveClip(file, "Neuf", 4) }) }
+        compose.setContent {
+            PocketStudioTheme {
+                PadLiveRoute(
+                    vm, LocalLifecycleOwner.current, close = {}, browse = {}, openLive = {}, openEffects = {},
+                    fete = { emptyMap() }, welcome = false, welcomed = {},
+                )
+            }
+        }
+        compose.waitForIdle()
+        return vm
+    }
+
+    @After
+    fun end() {
+        NativeEngine.sink = null
+    }
+
+    private fun until(what: String, ok: () -> Boolean) {
+        val end = System.currentTimeMillis() + 15_000
+        while (!ok()) {
+            check(System.currentTimeMillis() < end) { "never: $what" }
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
+            Thread.sleep(5)
+        }
+    }
+
+    private fun there(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+
+    private fun openShare() {
+        if (!there("padlive_share")) compose.onNodeWithTag("padlive_more").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_share").performClick()
+        compose.waitForIdle()
+    }
+
+    /** A perf of one part kept after two others, its message closed with ✕. */
+    private fun messageGone(): RhythmViewModel {
+        val vm = shown()
+        vm.session.edit { p -> p.copy(song = List(3) { com.pocketstudio.model.SongPart(0) }) }
+        vm._take.value = com.pocketstudio.app.live.TakeUi.Done(1, 0, 2)
+        compose.waitForIdle()
+        KeptPerf.forget(vm.projectId)
+        vm.dismissPerformance()
+        compose.waitForIdle()
+        assertEquals("control: the message is gone", null, KeptPerf.follow(vm.projectId, vm.take.value, vm.project.value.song))
+        return vm
+    }
+
+    @Test
+    fun itIsHeardFromThePerfsSheet() {
+        val vm = messageGone()
+        openShare()
+        assertTrue("no « Écouter » left anywhere in Pad Live", there("perf_share_listen"))
+        compose.onNodeWithTag("perf_share_listen").performClick()
+        until("the song plays") { vm.transport.value.playing }
+        compose.waitForIdle()
+        assertTrue("the sheet stays over the pads", !there("perf_share"))
+    }
+
+    @Test
+    fun control_noPerfNoListen() {
+        shown()
+        openShare()
+        assertTrue(there("perf_share_none") && !there("perf_share_listen"))
+    }
+}

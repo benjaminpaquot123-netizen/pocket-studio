@@ -113,4 +113,36 @@ class P57VersionRevientTest {
         idle()
         assertEquals(listOf(1L, 2L, 3L), vm.ats())
     }
+
+    /** On a full list, the oldest of all cannot come back: it waits until there is room. */
+    @Test
+    fun theOldestWaitsForRoom() {
+        val vm = open()
+        vm.dropSongVersion(2)
+        vm.session.edit { p -> p.copy(songVersions = (11L..18L).map(::version)) }
+        vm.dropSongVersion(UNDO_DROP)
+        idle()
+        assertEquals("control: no room", SongVersion.MAX, vm.ats().size)
+        assertTrue("control: not back", 3L !in vm.ats())
+        vm.session.edit { p -> p.copy(songVersions = p.songVersions.dropLast(1)) }
+        vm.dropSongVersion(UNDO_DROP)
+        idle()
+        assertTrue("version 3 did not come back once there was room: ${vm.ats()}", 3L in vm.ats())
+    }
+
+    /** Taken back by ↶, then made the song: it is not said « supprimée » any more, nor doubled. */
+    @Test
+    fun madeTheSongItIsNotOfferedAgain() {
+        val vm = open()
+        vm.dropSongVersion(1)
+        vm.undo()
+        vm.restoreSongVersion(1)
+        idle()
+        ClosingSaves.awaitIdleBlocking(15_000)
+        assertEquals("control: it is the song", 2, vm.project.value.song.size)
+        assertTrue("still offered in the sheet", !DroppedVersion.waits(app, vm.project.value))
+        vm.dropSongVersion(UNDO_DROP)
+        idle()
+        assertTrue("there twice: ${vm.ats()}", 2L !in vm.ats())
+    }
 }

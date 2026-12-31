@@ -1,26 +1,26 @@
 # REP-TUTO-7 : la fin de REP-TUTO-6, zone tuto (rapport)
 
-Base : 78acbb98dbcf0533cd31b20c8b6c6f55d54905e4 (tête de `eq/rep-tuto-6` : REP-FILTRE d59f1528b7 et REP-RESTES-ECRANS 8d251b2a97, fusion 9a8678bd63). Code final : 0d3907f71 (depuis, des textes et des pièces de sièges seulement). Ce rapport reprend les 8 points de REP-TUTO-6 (`rep-tuto-6-rapport.md`).
+Base : 78acbb98dbcf0533cd31b20c8b6c6f55d54905e4 (tête de `eq/rep-tuto-6` : REP-FILTRE d59f1528b7 et REP-RESTES-ECRANS 8d251b2a97, fusion 9a8678bd63). Code final : 6bcf5a84b (depuis, des textes et des pièces de sièges seulement). Ce rapport reprend les 8 points de REP-TUTO-6 (`rep-tuto-6-rapport.md`).
 
 tests: *L31PlusTilesSeenTest *RepTuto6* *RepTuto7* *SimuConsignesTest *SimuCma47EtatsTest
 fichiers: app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTabAudio.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTutoDoors.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTutoLine.kt app/src/main/java/com/pocketstudio/app/ui/AppRootTutoState.kt app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt app/src/main/java/com/pocketstudio/app/ui/UnderTopBar.kt app/src/test/java/com/pocketstudio/app/guide/L31PlusTilesSeenTest.kt app/src/test/java/com/pocketstudio/app/mixer/RepTuto7CurveCardTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto6GraphTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto6ReachTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto7KnobTest.kt app/src/test/java/com/pocketstudio/app/tuto/RepTuto7PanelTest.kt app/src/test/java/com/pocketstudio/app/ui/RepTuto6AudioTest.kt app/src/test/java/com/pocketstudio/app/ui/RepTuto7AudioTest.kt app/src/test/java/com/pocketstudio/bentest/SimuCma47EtatsTest.kt app/src/test/java/com/pocketstudio/bentest/SimuConsignesTest.kt project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoKind.kt project-model/src/test/kotlin/com/pocketstudio/model/tuto/RepTuto6ModelTest.kt scripts/bench/garde-classes.txt docs/lots/REP-TUTO-7.md docs/audits/ultra/rep-tuto-6-rapport.md docs/audits/ultra/rep-tuto-7-rapport.md docs/audits/ultra/rep-tuto-7-relecture.md docs/audits/ultra/sieges/rep/controle/rep-tuto-7 docs/audits/ultra/sieges/rep/controle/rep-tuto-7-2
 
-controle: rep-tuto-7/a | code testé: e5ced224bf6d8e3c61b0fb2381ee0a9f8cd033f5 | bloqués: 0 | graves neufs: 0
-controle: rep-tuto-7/b | code testé: e5ced224bf6d8e3c61b0fb2381ee0a9f8cd033f5 | bloqués: 0 | graves neufs: 0
+controle: rep-tuto-7-2/a | code testé: 0a0ae6b56707b4141266d2cb89b91d6abb52aa0a | bloqués: 0 | graves neufs: 0
+controle: rep-tuto-7-2/b | code testé: 0a0ae6b56707b4141266d2cb89b91d6abb52aa0a | bloqués: 0 | graves neufs: 0
 
-Siège a : téléphone couché 1200×540, tuto Techno, 16 chapitres sur 16, « Bravo » (écran 220). Siège b : téléphone debout, tuto Boom bap, 14 chapitres sur 14, « Bravo » (écran 160). Un sous-agent neuf par siège, en français, à 100 %, mode Pro.
+Siège a : téléphone couché 1200×540, tuto Techno, 16 chapitres sur 16, « Bravo » (écran 251). Siège b : téléphone debout, tuto Boom bap, 14 chapitres sur 14, « Bravo » (écran 155). Un sous-agent neuf par siège, en français, à 100 %, mode Pro. Les deux premiers sièges (`rep-tuto-7/a` et `/b`, sur e5ced224b, 16 et 14 chapitres, « Bravo » aussi) ont été rejoués parce que le code a changé après eux (RT6-7b).
 
 Ce que les sièges ont vu de chaque point du lot :
 
 | Point | Siège a (couché) | Siège b (debout) |
 |---|---|---|
 | RT6-1, RT6-2, RT6-8, RT7-1 | pas joué (autres langues, tailles ou écrans) | pas joué |
-| RT6-4 | en partie : courbe refusée sur un quart du Drop, acceptée à environ 80 % ; mais **rien ne dit pourquoi elle est refusée** (195, 197) | pas atteint |
-| RT6-5 | **pas prouvé** : le siège n'a pas dessiné à côté du Drop, le seul cas que le lot répare. Avant toute courbe, la consigne normale est coupée, et « dessine sur la boucle du Drop » reste sous « Lire la suite » (188) | pas atteint |
-| RT6-6 | pas atteint (déjà sur le Drop, boutons pas proposés) | pas atteint |
-| RT6-7a | vu : les 7 « + » à la suite, après un premier défilement (162-169) | vu : 8 parties, aucun défilement (113-121) |
-| RT6-7b | vu : « Résonance : encore +15 » sur la ligne repliée (125) ; mais le bouton rond était hors de l'écran (voir « Restes ») | pas atteint |
-| RT7-2 | vu : replié, le bouton de la partie suivante se lit sans « Lire » (152-158) ; le cas exact du chapitre de la courbe n'est pas venu | pas atteint |
+| RT6-4 | **pas prouvé en siège, « encore là » pour le testeur** : la Techno dessine dans la boucle du Drop (« Par partie »), que la règle des trois quarts (`curveAway`, courbe sur le morceau) ne regarde pas. Là, une bosse sur un tiers est acceptée (243) et une montée seule est refusée sans un mot (193, 238). Tenu par le seul test du modèle | pas atteint |
+| RT6-5 | **pas prouvé, « encore là » pour le testeur** : avant toute courbe, la consigne normale est coupée et « dessine sur la boucle du Drop » reste sous « Lire la suite » (186, 229) ; le lot ne répare que le cas d'une courbe dessinée ailleurs | pas atteint |
+| RT6-6 | pas atteint (les deux boutons pas proposés) | pas atteint |
+| RT6-7a | vu : les 7 « + » à la suite, après un premier défilement (167) | vu : 8 parties, aucun défilement (112-120) |
+| RT6-7b | vu : « Résonance : encore +15 » sur la ligne repliée, et le curseur amené, entouré : 0 geste pour le trouver (126), 6 avant | pas atteint |
+| RT7-2 | vu : replié, le bouton de la partie suivante se lit sans « Lire » (152) ; le cas exact du chapitre de la courbe n'est pas venu | pas atteint |
 
 ## Défauts
 
@@ -95,14 +95,14 @@ Aucun rouge dans ce qui a été joué. `SimuConsignesTest#cma11_cut`, `#cma11_cu
 
 ## Preuves
 
-Joué sur 0d3907f71 :
+Joué sur 6bcf5a84b :
 
-- Tests de l'appli : 1 778 tests, 0 rouge, 88 sautés (sièges, bancs et balayage, qui se sautent hors de leur tour). Dedans : famille `com.pocketstudio.bentest` entière 713, 0 rouge, 0 sauté ; `com.pocketstudio.app.tuto.*` 970, 0 rouge ; classes ciblées des deux lots 95, 0 rouge. Joués à trois en parallèle : `RepTuto6ReachTest` et `RepTuto6GraphTest` tiennent en charge.
+- Tests de l'appli : 1 780 tests, 0 rouge, 88 sautés (sièges, bancs et balayage, qui se sautent hors de leur tour). Dedans : famille `com.pocketstudio.bentest` entière 713, 0 rouge ; `com.pocketstudio.app.tuto.*` 972, 0 rouge ; classes ciblées des deux lots 95, 0 rouge.
 - `:project-model:test` entier : 2 613 tests, 0 rouge.
 - `tuto-sweep.sh` : 0 chapitre bloqué, 0 grave ; finitions 8 « deja-fait-faux », 5 « nom-cite-absent », 14 « texte-coupe », les mêmes nombres que REP-FILTRE.
 - `garde-transverse.sh` : VERT, 48 classes, 757 tests.
-- `selftest.sh` (dossier des sièges) : 349 verts, 0 rouge, 0 en quarantaine, 116 sautés.
-- Deux sièges « controle: », joués après la dernière modification du code ; missions « réussie » dans `mesures.json`, aucune panne du banc. Écarts des testeurs, écrits dans leurs rapports : deux gestes envoyés dans un même bloc (deux fois en a, quatre fois en b), répondus dans l'ordre.
+- `selftest.sh` (dossier des nouveaux sièges) : 349 verts, 0 rouge, 0 en quarantaine, 116 sautés.
+- Deux sièges « controle: », joués après la dernière modification du code ; missions « réussie » dans `mesures.json`, aucune panne du banc. Écarts des testeurs, écrits dans leurs rapports : plusieurs appels dans un même bloc (cinq fois en a, dont trois avec plusieurs gestes ; quatre fois en b, un seul geste à chaque fois), répondus dans l'ordre.
 
 ## Pré-vol
 
@@ -122,12 +122,13 @@ Aucun texte neuf ni retiré par ce lot ; `:project-model:test` est vert en entie
   - `knobsStarted` compte aussi un bouton déjà à 95 ou plus, ou absent ;
   - « Retour » de la page Audio est caché dans la découpe et l'atelier aux très grandes lettres (`AppRootTabAudio.kt:118`) ;
   - `RepTuto6AudioTest`, `RepTuto6GraphTest` et `RepTuto6ReachTest` ne sont pas dans `scripts/bench/garde-classes.txt`.
-- Vu par les sièges, pas réparé (le code est figé depuis qu'ils ont joué). Aucun n'arrête le tuto ; le tri revient au chef :
-  - a, 195 : une courbe trop courte faite dans la boucle du Drop ne reçoit aucun message (suite de RT6-4).
-  - a, 188 : déplié et couché, la consigne de la courbe tient sur une ligne, le reste sous « Lire la suite » (suite de RT6-5).
-  - a, 125-131 : le tuto demande « Résonance », le cadre reste sur « Coupure » ; « Résonance » est au-dessus, hors de l'écran : 6 gestes (suite de RT6-7b).
-  - a, 208 : « Y aller » n'amène pas sur « Volume visé » : 3 gestes. a, 101 : la grille des Accords est hors de l'écran après la création de la piste : 2 gestes. a, 11 : les boutons de tonique sont coupés en bas : 2 gestes.
-  - a, 212 : le tuto dit « Club » : −8 LUFS, le bouton −7,5 LUFS. a, 92 : la consigne annonce la pompe « déjà posée » sur la Basse, aucun effet n'y est.
-  - a, 136 : la courbe d'énergie est cachée par le panneau. a, 88 et 124 : la ligne repliée répète un bouton dépassé, ou finit par « … » avant le but.
-  - b, 146 : le curseur « entouré » de la Mélodie est hors de l'écran à droite : 1 geste. b, 22 : le panneau se déplie seul sur la grille : 1 geste.
-  - b, 53 : rien ne dit quels coups de caisse restent à retarder. b, 80 : replié, le tuto redemande « Copier » déjà fait. b, 79 : la consigne de la basse décrit plus que ce que l'étape demande.
+- Vu par les nouveaux sièges, pas réparé (le code est figé depuis qu'ils ont joué). Aucun n'arrête le tuto ; le tri revient au chef :
+  - a, 243, 193, 238 : boucle du Drop, une bosse sur un tiers est acceptée ; une montée seule est refusée sans dire pourquoi (à côté de RT6-4).
+  - a, 186, 229 : déplié et couché, la consigne de la courbe est coupée avant l'endroit où dessiner (suite de RT6-5).
+  - a, 230 : « Y aller » avec une courbe déjà créée s'arrête en haut de la carte Courbes : **7 gestes** jusqu'au graphique ; vu une fois, en rejouant exprès un chapitre déjà réussi (à côté de RT6-6).
+  - a, 202 : baisser le volume des Accords de 2 dB : 6 gestes (doute du testeur : seuil du glissé simulé).
+  - a, 213 : « Y aller » n'amène pas sur « Volume visé » : 3 gestes. a, 101 : la grille des Accords est hors de l'écran après la création de la piste : 3 gestes.
+  - a, 216 : la consigne dit « Club » : −8 LUFS, le bouton −7,5 LUFS. a, 141 : la courbe d'énergie est cachée. a, 208 : replié, « J'ai compris » ne se voit pas.
+  - b, 134 : après le Kick, la ligne repliée ne dit pas qu'il reste la Caisse : 2 gestes. b, 52 : rien ne dit quels coups de caisse restent à décaler. b, 22 : le panneau se déplie seul sur la grille : 1 geste.
+  - b, 104 : « Bravo » affiché pour un exemple passé. b, 128 : la feuille descend à la réussite, le curseur est coupé. b, 147 : « Auto (style) » dans la consigne, « Auto (Boom bap) » sur le bouton. b, 72-81 : la consigne de la basse décrit plus que ce que l'étape demande.
+- Vu par les premiers sièges seulement : a, 92, la pompe annoncée « déjà posée » sur la Basse n'y est pas ; a, 88 et 124, la ligne repliée répète un bouton dépassé ou finit par « … » avant le but ; b, 80, replié, le tuto redemande « Copier » déjà fait ; b, 146, le curseur entouré de la Mélodie est hors de l'écran : 1 geste.

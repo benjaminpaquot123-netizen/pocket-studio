@@ -43,6 +43,21 @@ class P40NamesTest {
         }
     }
 
+    /** S-40-1: a damaged file, a database, a native library: their causes stay too, and still nothing of the name. */
+    @Test
+    fun theCauseOfADamagedFileOrLibraryStays() {
+        for (n in listOf("Nuit.json", "Nuit: Zoulou", "Nuit (code 3) Zoulou", "Nuit : code 12 Zoulou", "Nuit, unexpected end of stream Zoulou")) {
+            for (cause in listOf(
+                ": unexpected end of stream", ": Unexpected end of ZLIB input stream", " : code -12", " (code 14)", " (code 14 SQLITE_CANTOPEN)",
+                ": dlopen failed: cannot locate symbol", ": dlopen failed: library \"libexemple.so\" not found", ": error in opening zip file", ": Not in GZIP format",
+            )) {
+                val line = "java.io.IOException: /sdcard/Music/$n$cause"
+                assertEquals("java.io.IOException: <chemin>$cause", LogTail.forPublicIssue(line))
+                assertEquals("java.io.IOException: <chemin>$cause", LogTail.redact(line))
+            }
+        }
+    }
+
     /** S-40-1: a sound's name with « : » in it, in a line of the journal that writes it with no quote marks. */
     @Test
     fun aColonInASoundsNameLetsNothingThrough() {

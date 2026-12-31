@@ -179,7 +179,7 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
     }
 }
 
-/** « Ouverture du projet… » over the middle of the page, wherever it is scrolled; the cards under it stay readable. */
+/** « Ouverture du morceau… » over the middle of the page, wherever it is scrolled; the cards under it stay readable. */
 @Composable
 private fun Opening() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -189,7 +189,7 @@ private fun Opening() {
         ) {
             Row(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 CircularProgressIndicator(Modifier.size(36.dp), color = Neon.Cyan)
-                Text(tr("Ouverture du projet…"), style = MaterialTheme.typography.bodyLarge)
+                Text(tr("Ouverture du morceau…"), style = MaterialTheme.typography.bodyLarge)
             }
         }
     }

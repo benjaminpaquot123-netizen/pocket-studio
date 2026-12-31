@@ -127,6 +127,10 @@ internal fun LivePadSoundPick(
                         kindOf = { o -> com.pocketstudio.app.library.soundKind(o.ref, mySounds) },
                         // V1-104: as in the library, back shows the folders again before it closes.
                         backToFolders = true,
+                        // V2-142: the favourites this family cannot show are told.
+                        favoritesElsewhere = remember(shelves, mySounds, favorites, packsUi.installed) {
+                            com.pocketstudio.app.library.favoriteFamiliesElsewhere(kind, mySounds, favorites, packsUi.installed, shelves)
+                        },
                     ),
                     com.pocketstudio.app.library.ShelfBrowserActions(
                         preview = { libraryVm.preview(it.ref) },

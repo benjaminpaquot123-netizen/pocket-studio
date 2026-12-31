@@ -192,10 +192,11 @@ class CutModel(
     /**
      * The cut screen sent [those] somewhere (a pad, the Live, a track, « Garder »): what was sent is in the workshop
      * now. « Un bout » waits for [arrived]: a send refused (no pad free, too long) keeps it the piece it is. A passage
-     * that only followed on this track is put nowhere until then: refused, nothing has moved (COUPE-ENVOI).
+     * that only followed on this track, or bars the screen placed there by itself (S-coupe-2), is put nowhere until
+     * then: refused, nothing has moved (COUPE-ENVOI).
      */
     fun sent(those: List<StemSelection>) {
-        if (single && following() != null) {
+        if (single && (following() != null || span?.placed() == true)) {
             waiting = those.singleOrNull()?.let { Waiting(it, null, cuts.of(stem)?.span) }
             shelf?.expect(waiting?.sel, title, frames)
             return

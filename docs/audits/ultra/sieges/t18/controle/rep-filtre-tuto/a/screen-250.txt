@@ -1,9 +1,0 @@
-Écran 250 (1200x540)
-icône ✕ @ 1140,60
-texte « Tuto de A à Z » @ 564,60
-bouton « 1 Le tempo et la tonalité » (rond coché) @ 600,144
-bouton « 2 Le kick et le grondement » (rond coché) @ 600,225
-bouton « 3 Le clap » (rond coché) @ 600,306
-bouton « 4 Charleys et percussions » (rond coché) @ 600,387
-bouton « 5 La basse » (rond coché) @ 600,468
-bouton « 6 Le stab (accords) » (rond coché) [coupé] @ 600,514

@@ -1,2 +1,0 @@
-route=padlive
-nouvelle=0

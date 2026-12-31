@@ -1,3 +1,0 @@
-parent: 3537e38f17759e7dc01d8cc309fa79c88f7fd4f3
-test: T1814PanneauTest#readingOnNeverCutsADefinition
-rejoué : 2026-12-31, worktree jetable détaché à 3537e38f17759e7dc01d8cc309fa79c88f7fd4f3, gradle-file.sh, la classe entière : 12 tests, 2 rouge(s) : « java.lang.AssertionError: a line of the definitions cut expected:<[]> but was:<[after 1: • Mesure : u#0 0.8888889]> » ; vert.xml : la même classe sur 455d2b6135bc369396531320a63355ef34b5440c

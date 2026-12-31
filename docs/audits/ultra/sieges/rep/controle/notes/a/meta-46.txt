@@ -1,2 +1,0 @@
-route=synth/tab_Sons
-nouvelle=1

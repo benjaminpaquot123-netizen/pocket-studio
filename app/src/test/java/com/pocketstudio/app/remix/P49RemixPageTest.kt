@@ -138,4 +138,24 @@ class P49RemixPageTest {
         return lit / compose.density.density
     }
 
+    @Test
+    fun aTouchAtTheRightEdgeKeepsTheSongInSight() {
+        var at by mutableStateOf(0)
+        compose.setContent {
+            PocketStudioTheme {
+                RemixScreen(
+                    RemixUi(true, SeparationState.Idle, emptyList(), remix = Remix("set", "Ma chanson", songBpm = 120.0, seconds = 40.0, atStep = at), plan = plan, songSteps = 320),
+                    RemixActions(setAt = { at = it }),
+                )
+            }
+        }
+        compose.onNodeWithTag("remix_plan").performScrollTo()
+        assertTrue("the song shows to begin with: ${bandDp()} dp", bandDp() > 24f)
+        for (x in listOf(0.999f, 0.97f, 0.999f)) {
+            compose.onNodeWithTag("remix_plan").performTouchInput { click(Offset(width * x, height / 2f)) }
+            compose.waitForIdle()
+            assertTrue("put near the end: step $at", at >= 416)
+            assertTrue("touched at $x, the song is a line of ${bandDp()} dp", bandDp() >= 23f)
+        }
+    }
 }

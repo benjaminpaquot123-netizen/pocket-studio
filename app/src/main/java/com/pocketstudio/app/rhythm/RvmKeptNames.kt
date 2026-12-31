@@ -106,7 +106,7 @@ internal fun RhythmViewModel.keptPlaitsNameBody(id: Int): String? {
 
 /**
  * DIALOG-82: the name track [id]'s sound was kept under, synth or Plaits (null: not a kept sound). V2-345: a few settings
- * turned since, it is still said, marked « modifié » ([nearKeptName]); [keptSynthNameBody] stays the exact sound's.
+ * turned since, it is still said, marked « modifié » by [EDITED] ([nearKeptName]); [keptSynthNameBody] stays the exact sound's.
  */
 internal fun RhythmViewModel.keptSoundNameBody(id: Int): String? {
     if (!hasTrack(id)) return null
@@ -123,8 +123,8 @@ internal fun RhythmViewModel.keptSoundNameBody(id: Int): String? {
 }
 
 /**
- * V2-345: the kept sound track [t]'s is but for [TURNED_KNOBS] settings at most ([turned]: how many differ), « modifié »
- * beside its name; other effects count as one of them. None for a sound never set, nor when a library sound is nearer
+ * V2-345: the kept sound track [t]'s is but for [TURNED_KNOBS] settings at most ([turned]: how many differ), [EDITED]
+ * before its name; other effects count as one of them. None for a sound never set, nor when a library sound is nearer
  * (that one is said, as before; always when it is that very sound), unless the track has the kept sound's own effects, set otherwise.
  */
 private fun <T> RhythmViewModel.nearKeptName(t: InstrumentTrack, kept: List<NamedSound<T>>, turned: (T) -> Int): String? {
@@ -138,14 +138,11 @@ private fun <T> RhythmViewModel.nearKeptName(t: InstrumentTrack, kept: List<Name
         val far = knobs + if (k.fx != fx) 1 else 0
         val sameChain = fx != null && k.fx?.inserts?.map { it.type } == fx.inserts.map { it.type }
         if (far > TURNED_KNOBS || (far > library && !sameChain)) null else k.name to far
-    }.minByOrNull { it.second }?.let { (name, _) ->
-        // A long name gives way: the tab cuts what is too long, the mark would go first.
-        tr("%s · modifié", if (name.length > SHOWN_NAME) name.take(SHOWN_NAME - 1).trimEnd() + "…" else name)
-    }
+    }.minByOrNull { it.second }?.let { (name, _) -> EDITED + name }
 }
 
-/** The letters of a kept sound's name beside « modifié », on a track's tab. */
-private const val SHOWN_NAME = 16
+/** V2-345: the mark of a kept sound with settings turned since, before its name: a tab cuts the end of what is too long. */
+internal const val EDITED = "✎ "
 
 /** The name of the kept 303 sound that is the acid's now (null: none is). */
 internal fun RhythmViewModel.keptAcidNameBody(): String? = _favorites.value.acid.firstOrNull { it.sound.sanitized() == project.value.acid.sound.sanitized() }?.name

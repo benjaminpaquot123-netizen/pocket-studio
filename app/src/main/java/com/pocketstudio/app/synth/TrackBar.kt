@@ -60,9 +60,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.rhythm.EDITED
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.TrackColors
@@ -221,6 +223,8 @@ fun TrackBar(
         ui.tracks.forEach { t ->
             val selected = t.id == ui.selected
             val color = trackColor(t.color)
+            // V2-345: a kept sound with settings turned since: the tab has room for a sign, its menu and TalkBack say it in words.
+            val edited = ui.keptNames[t.id]?.takeIf { it.startsWith(EDITED) && t.id != ui.freezing && t.id !in ui.frozen }?.let { tr("%s · modifié", it.removePrefix(EDITED)) }
             Box(Modifier.shownWhen(selected)) {
                 // Hands-on audit G7: the shared chip, as tall as its two lines need at any font (it was 44 dp fixed).
                 com.pocketstudio.ui.TrackChip(
@@ -234,7 +238,7 @@ fun TrackBar(
                     },
                     color, selected,
                     touch = Modifier.combinedClickable(onClick = { if (selected) menuFor = t else ui.select(t.id) }, onLongClick = { menuFor = t }),
-                    modifier = Modifier.testTag("track_${t.id}"),
+                    modifier = Modifier.testTag("track_${t.id}").then(if (edited == null) Modifier else Modifier.semantics { stateDescription = edited }),
                     subColor = if (t.id in ui.frozen) Neon.Cyan else Neon.TextSecondary,
                     subModifier = if (t.id in ui.frozen) Modifier.testTag("track_frozen_${t.id}") else Modifier,
                     endPadding = 4.dp,
@@ -243,14 +247,12 @@ fun TrackBar(
                     } else null,
                 )
                 ScaledDropdownMenu(expanded = menuFor?.id == t.id, onDismissRequest = { menuFor = null }) {
+                    edited?.let { MenuLine(it, "track_menu_edited") }
                     ui.sheet?.let { open ->
                         DropdownMenuItem(text = { Text(tr("Fiche de la piste (couches, historique)")) }, onClick = { menuFor = null; open(t.id) }, modifier = Modifier.testTag("track_menu_sheet"))
                     }
                     // V2-365: the Mode simple has no sheet: where the layers are is said, in place of the line that opens it.
-                    if (ui.simple && ui.sheet == null) Text(
-                        tr("Les couches d'une piste sont en Mode Pro, dans « Fiche de la piste »."), color = Neon.TextSecondary, style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.widthIn(max = 240.dp).padding(horizontal = 12.dp, vertical = 8.dp).testTag("track_menu_layers"),
-                    )
+                    if (ui.simple && ui.sheet == null) MenuLine(tr("Les couches d'une piste sont en Mode Pro, dans « Fiche de la piste »."), "track_menu_layers")
                     ui.changeSound?.let { change ->
                         DropdownMenuItem(text = { Text(tr("Changer le son")) }, onClick = { menuFor = null; change(t.id) }, modifier = Modifier.testTag("track_menu_sound"))
                     }
@@ -463,3 +465,10 @@ internal fun Modifier.revealEnd(): Modifier = composed {
 /** C18-rythme-339: a filter or an envelope to set: the synth, Plaits and a sound file have theirs; an instrument and the 808 none. */
 private fun hasOwnSettings(t: InstrumentTrack): Boolean = t.instrument == null &&
     (t.engine <= InstrumentTrack.ENGINE_SAMPLED || (t.engine == InstrumentTrack.ENGINE_MULTI && t.multi.pack == null))
+
+/** A line of a track's menu that is read, not touched. */
+@Composable
+private fun MenuLine(text: String, tag: String) = Text(
+    text, color = Neon.TextSecondary, style = MaterialTheme.typography.bodySmall,
+    modifier = Modifier.widthIn(max = 240.dp).padding(horizontal = 12.dp, vertical = 8.dp).testTag(tag),
+)

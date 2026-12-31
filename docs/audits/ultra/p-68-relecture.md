@@ -1,10 +1,11 @@
 # Relecture P-68
-relu : 1077fd0454ffbb605453d5ac396f5a09f929c907
+relu : aa915feaa59fed5ac7cdabe1db735410a005a9d7
 
 ## Méthode
-Deux relecteurs neufs, en lecture seule ; aucun n'a écrit les textes ni les tests, aucun n'a lancé de test.
+Trois relecteurs neufs, en lecture seule ; aucun n'a écrit les textes ni les tests, aucun n'a lancé de test.
 1. Le premier a relu `caaf86ef6..23108a9e3` : les 299 textes changés, les tests, la liste des défauts et le brouillon du rapport.
 2. Le second a relu la suite, `23108a9e3..1077fd045` (les corrections demandées par le premier), et les huit dossiers de preuves.
+3. Le troisième a relu le rapport et ses chiffres sur `0a670b023` (depuis 1077fd045, seuls des fichiers de `docs/audits/ultra/` changent). Ses remarques ont ensuite été portées au rapport, dans le commit nommé en tête ; cette dernière retouche, du texte de rapport seulement, n'a pas été relue une seconde fois.
 
 ## Constats du premier passage
 1. **Moyen**, `hi/tuto_hiphop` : « अंतरा » au cas direct devant une postposition (4 textes). Corrigé dans 1077fd045.
@@ -23,6 +24,14 @@ Deux relecteurs neufs, en lecture seule ; aucun n'a écrit les textes ni les tes
 2. **Mineur** : la même faute hors du tuto (`guide`, `model`, `home`, `nav`, `learn`), environ 51 cas. Non pris, au rapport (point 6).
 3. **Mineur** : `ar/tuto`, « Créer la piste Nappe » dit encore « الباد » (zone interdite). Au rapport (point 3).
 4. **Mineur** : le rouge du huitième dossier s'arrête à l'assertion hindi ; les assertions arabes du même test n'ont pas été vues rouges à part.
+
+## Constats du troisième passage
+1. **Moyen** : le rapport ne disait le pré-vol RECALÉ que pour le siège du tuto. Complété.
+2. **Mineur** : les comptes 2638 et 112 tests ne sont pas dans les journaux gardés (lus dans les XML JUnit, écrasés depuis).
+3. **Mineur** : « 1208 écarts » du juge du chantier non dit. Ajouté.
+4. **Mineur** : `ja/t18_17` dit encore « 種類 » pour les familles. Ajouté au rapport, laissé.
+5. **Mineur** : `hi/nav` manquait aux cas de « अंतरा ». Ajouté.
+6. **Mineur** : deux fichiers en double dans « fichiers: ». Corrigé.
 
 ## Vérifié, bon
 - JSON valides, mêmes clés dans le même ordre, mêmes %s et %d, guillemets et retours à la ligne ; aucune clé traduite de deux façons entre zones, hors `mots_simples`.

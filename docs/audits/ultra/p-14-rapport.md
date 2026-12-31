@@ -71,7 +71,11 @@ chemin: Arpégiateur allumé, « Annuler » change de piste | test: P14TrackUndo
 chemin: Synthé, autre son, volume réglé | test: P14KeptLevelTest#anotherSynthSoundKeepsTheVolumeISet
 chemin: Clavier échantillonné, autre son, volume réglé | test: P14KeptLevelTest#anotherSampledSoundKeepsTheVolumeISet
 chemin: Instrument de pack puis retour au synthé, volume réglé | test: P14KeptLevelTest#aPacksInstrumentKeepsTheVolumeISet
-chemin: Son gardé puis un son de la bibliothèque | test: P14KeptLevelTest#theVolumeOfAKeptSoundGoesWithIt, #theVolumeOfAKeptSoundAlreadyThereGoesWithIt, #theVolumeISetComesBackAfterAnUndo, #theVolumeOfADeletedTrackStaysGone, #keepingASoundDoesNotLoseTheVolumeISet
+chemin: Volume d'un son gardé, son gardé puis bibliothèque | test: P14KeptLevelTest#theVolumeOfAKeptSoundGoesWithIt
+chemin: Volume d'un son gardé, le même son déjà sur la piste | test: P14KeptLevelTest#theVolumeOfAKeptSoundAlreadyThereGoesWithIt
+chemin: Volume d'un son gardé, volume réglé, puis « Annuler » | test: P14KeptLevelTest#theVolumeISetComesBackAfterAnUndo
+chemin: Volume d'un son gardé, piste supprimée, numéro repris | test: P14KeptLevelTest#theVolumeOfADeletedTrackStaysGone
+chemin: Volume d'un son gardé, volume réglé, son gardé ensuite | test: P14KeptLevelTest#keepingASoundDoesNotLoseTheVolumeISet
 chemin: Note d'origine réglée à la main | test: P14KeptLevelTest#theMessageAboutTheNoteGoesOnceTheNoteIsSet
 chemin: Note d'origine, « Annuler » enlève la piste | test: P14KeptLevelTest#theMessageAboutTheNoteGoesWithItsTrack
 chemin: Planche pendant un calage au tempo | test: P14FittingTest#theBoardServesWhileASongIsFitted
@@ -167,6 +171,7 @@ Barre des pistes, menu d'une piste en Simple et en Pro, onglet d'un son gardé m
 - Pas regardé en image : les messages de la planche, « Piste « … » ajoutée. » et la page qui s'ouvre en haut (tenus par leurs tests).
 
 ## À savoir
+- V2-334 : la page remonte sans doute aussi quand « Annuler » ramène une piste supprimée (lu dans `TopForAddedTrack`, non joué) ; accepté, la piste montrée change elle aussi.
 - V2-345 : au-delà de trois réglages changés, le nom part. Un son de la bibliothèque dont seul le volume a changé garde son propre nom.
 - C18-rythme-392 : « volume réglé » veut dire un volume qu'aucun son de la bibliothèque n'a. Un volume réglé pile sur une de ces valeurs est pris pour celui du son (rare, laissé).
 - S-28b-2 : seuls les envois qui ont besoin de la copie calée attendent encore.

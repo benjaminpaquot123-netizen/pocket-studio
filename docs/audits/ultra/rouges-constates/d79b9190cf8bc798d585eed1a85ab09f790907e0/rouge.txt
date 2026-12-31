@@ -1,0 +1,17 @@
+com.pocketstudio.app.rhythm.P14TrackUndoTest#emptyingATrackSaysHowManyNotesWent : VERT
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#anUndoThatBringsNoTrackBackLeavesTheChoiceAlone : VERT
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#theArpeggiatorShownOnPlaysOnTheTrackUndoComesBackTo : ROUGE
+java.lang.AssertionError: the switch is on, the track shown plays without it expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.rhythm.P14TrackUndoTest.theArpeggiatorShownOnPlaysOnTheTrackUndoComesBackTo(P14TrackUndoTest.kt:114)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#deletingATrackChoosesItsNeighbourAndUndoChoosesItAgain : VERT
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#deletingTheFirstTrackChoosesTheNextOneAndUndoChoosesItAgain : VERT
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#anEmptyTrackAddedIsSaid : VERT

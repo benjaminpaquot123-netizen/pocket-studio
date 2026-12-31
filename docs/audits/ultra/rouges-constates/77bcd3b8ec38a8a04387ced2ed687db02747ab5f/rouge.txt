@@ -1,0 +1,9 @@
+com.pocketstudio.app.remix.P14FittingTest#aPieceThatNeedsTheCopyStillWaits : VERT
+
+com.pocketstudio.app.remix.P14FittingTest#theBoardServesWhileASongIsFitted : ROUGE
+java.lang.AssertionError: to the library
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.pocketstudio.app.remix.P14FittingTest.theBoardServesWhileASongIsFitted(P14FittingTest.kt:152)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)

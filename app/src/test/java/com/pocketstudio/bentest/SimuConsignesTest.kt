@@ -122,6 +122,12 @@ class SimuConsignesTest {
 
     /** The window in front: a sheet, a menu or a dialog when there is one, else the app's page. */
     private fun devant(): androidx.compose.ui.test.SemanticsNodeInteraction {
+        // A window that closes between the count and the look (a sheet whose touch opens another song): looked at again.
+        repeat(5) { val d = devantLa(); if (runCatching { d.fetchSemanticsNode() }.isSuccess) return d; compose.waitForIdle() }
+        return devantLa()
+    }
+
+    private fun devantLa(): androidx.compose.ui.test.SemanticsNodeInteraction {
         val roots = compose.onAllNodes(isRoot())
         val tous = roots.fetchSemanticsNodes()
         fun tient(n: SemanticsNode): Boolean = mots(n).any { it == "Jouer le morceau" } || n.children.any(::tient)
@@ -437,17 +443,20 @@ class SimuConsignesTest {
         assertTrue("l'étape se valide ; vu : ${lu()}", reussi())
     }
 
-    /** Someone who draws up then down across the graph that is shown: fine only if the screen or the sentence says which bars are the Drop's. */
+    /**
+     * The course under way with chapters 1 to 8 done (128 bars, the Drop on 33 to 64, never named near the graph): the
+     * sentence is the same as on a new song and ends the same, a curve up then down across the graph that is shown.
+     */
     @Test
     fun cma47_fromHomeAcrossTheGraph() {
-        avanceDepuisAccueil("a-l-oeil")
-        val situe = lu().any { "Drop" in it && Regex("\\d").containsMatchIn(it.replace("303", "")) } || Regex("mesures? \\d|moitié droite").containsMatchIn(texteDe("CMA-47"))
-        tracer(0.03f, 0.97f)
-        photo("d-CMA-47-a-l-oeil-courbe")
-        val ok = reussi()
-        photo("d-CMA-47-a-l-oeil-fin")
-        println("SIMU D CMA-47 trait sur tout le graphe montré : validé = $ok ; les mesures du Drop sont dites quelque part = $situe")
-        assertTrue("la courbe est dessinée et l'étape ne se valide pas, alors que rien ne dit où sont les mesures du Drop", ok || situe)
+        val steps = TutoCourse.of("acid_techno")!!.chaptersFor(TutoLevel.Pro).flatMap { it.steps }
+        val p = avantLeFiltre(steps)
+        h.start(simple = false, launchChoice = true, build = {
+            session.edit { p }
+            PrefsTutoStore(h.app).save(projectId, TutoProgress("acid_techno", TutoLevel.Pro, current = "filter", done = steps.takeWhile { it.id != "filter" }.map { it.id }.toSet()))
+        })
+        patiente(10)
+        consigne("avance", repris = true)
     }
 
     /** How wide of the Drop's bars a finger may go, and what the app says of where those bars are: measured, not judged. */
@@ -577,26 +586,42 @@ class SimuConsignesTest {
         assertTrue("l'étape se valide ; vu : ${lu()}", voit("Bravo, c'est réussi"))
     }
 
-    /** From the home, on a new song: the sentence as it is written. */
-    @Test
-    fun cma47_filterCurve() {
-        dit("CMA-47", "J'apprends", "Pro", "Acid techno", "Chapitres", "Le geste du filtre", "Créer la partie", "Structure", "Parties", "Déplier", "Y aller", *reglages.toTypedArray())
-        h.start(launchChoice = true)
-        touche("J'apprends"); touche("Pro"); touche("Acid techno")
+    /** The song the app shows now. */
+    private fun morceau() = com.pocketstudio.app.projects.CurrentProject.get(h.app)
+
+    /** After a touch that may open another song: the app rebuilds its activity on it; as MainActivity does, it is shown again. */
+    private fun surLeMorceau(avant: String?): String? {
         repeat(20) { Thread.sleep(100); runCatching { poser() } }
-        // The app rebuilds its activity on the new song; as MainActivity does, it shows the app again.
-        compose.activityRule.scenario.onActivity { it.setContent { PocketStudioTheme { LearnLayer { AppRoot() } } } }
+        println("SIMU morceau : $avant -> ${morceau()}")
+        if (morceau() != avant) compose.activityRule.scenario.onActivity { it.setContent { PocketStudioTheme { LearnLayer { AppRoot() } } } }
         patiente()
+        return morceau()
+    }
+
+    /** CMA-47 from its first word to its last, the same touches whatever song the course was in: someone who only reads. */
+    private fun consigne(nom: String, repris: Boolean = false) {
+        val recommencer = "Recommencer le tuto (nouveau morceau vide)"
+        dit("CMA-47", "J'apprends", "Pro", "Acid techno", "Chapitres", recommencer, "Le geste du filtre", "Créer la partie", "Structure", "Parties", "Déplier", "Y aller", *reglages.toTypedArray())
+        val depart = morceau()
+        touche("J'apprends"); touche("Pro"); touche("Acid techno")
+        val cours = surLeMorceau(depart)
+        // The start under test is the one played: a course under way is taken up in its own song, never swapped for a new one.
+        if (repris) assertEquals("le tuto reprend dans le morceau déjà avancé", depart, cours)
         touche("Chapitres")
-        photo("c-CMA-47-chapitres")
+        photo("e-CMA-47-$nom-chapitres")
+        touche(recommencer)
+        val vide = surLeMorceau(cours)
+        assertTrue("« Recommencer » ouvre un autre morceau, au chapitre 1 ; vu : ${lu()}", vide != cours && lu().any { "Chapitre 1/12" in it })
+        touche("Chapitres")
         boutonsAvecTag("geste du filtre")
         touche("Le geste du filtre")
         patiente(5)
-        photo("c-CMA-47-etape")
+        photo("e-CMA-47-$nom-etape")
         // The robot takes the same way and reads the same step, then leaves the curve to Benjamin (grey, never red).
         val robot = RecetteRobot.RECETTES.getValue("CMA-47").split(';')
         val vus = compose.onAllNodes(hasTestTag("tuto_text"), useUnmergedTree = true).fetchSemanticsNodes().flatMap { mots(it) }.joinToString(" ")
         assertTrue("le robot prend « Pro », comme la consigne : $robot", "tapsi=tuto_level_pro" in robot && robot.none { "tuto_level_easy" in it })
+        assertTrue("le robot recommence le tuto avant le chapitre, comme la consigne : $robot", robot.indexOf("tap=tuto_restart") in 1 until robot.indexOf("tap=tuto_chapter_8"))
         assertTrue(robot.toString(), "tap=tuto_chapter_8" in robot && robot.last().startsWith("grissans=^jamais$~"))
         for (op in robot.filter { it.startsWith("texte=tuto_text~") }) assertTrue("le robot lit « ${op.substringAfter('~')} » ; vu : $vus", Regex(op.substringAfter('~')).containsMatchIn(vus))
         for (op in robot.filter { it.startsWith("paslit=") }) assertFalse(op, voit(op.substringAfter('=')))
@@ -608,15 +633,23 @@ class SimuConsignesTest {
         val ajout = boutons("+").map { mots(it).joinToString(" ") }.filter { "· Drop" in it }
         assertTrue("« + … · Drop » ; vu : $ajout", ajout.isNotEmpty())
         touche("· Drop")
-        photo("c-CMA-47-drop-range")
+        photo("e-CMA-47-$nom-drop-range")
         repeat(3) {
             val plus = compose.onAllNodes(SemanticsMatcher("plus") { "Une fois de plus" in mots(it) })
             plus[plus.fetchSemanticsNodes().lastIndex].performTouchInput { click() }
             poser()
         }
         assertTrue("« × 4 » sur la ligne du Drop ; vu : ${lu()}", voit("× 4"))
-        photo("c-CMA-47-drop-quatre")
-        courbe("neuf", 0.03f)
+        photo("e-CMA-47-$nom-drop-quatre")
+        assertTrue("la consigne dit de dessiner sur tout le graphe", "sur tout le graphe" in texteDe("CMA-47"))
+        courbe(nom, 0.03f)
+    }
+
+    /** From the home, on a new song: the sentence as it is written. */
+    @Test
+    fun cma47_filterCurve() {
+        h.start(launchChoice = true)
+        consigne("neuf")
     }
 
     /** With chapters 1 to 8 done before, the sentence's detour by « Créer la partie » never shows: « Y aller » at once. */

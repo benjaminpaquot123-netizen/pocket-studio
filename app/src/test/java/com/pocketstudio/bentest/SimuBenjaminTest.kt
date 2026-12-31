@@ -1,6 +1,11 @@
 package com.pocketstudio.bentest
 
 import android.Manifest
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import com.pocketstudio.bentest.SimuPilote.Companion.NON
 import com.pocketstudio.bentest.SimuPilote.Companion.OUI
@@ -337,6 +342,64 @@ class SimuBenjaminTest {
     @Test
     @Config(qualifiers = "w392dp-h852dp")
     fun p6_isPasserSeenOnThePhone() = passerSousLesYeux("telephone")
+
+    /**
+     * BENTEST-CMA47, 2: the answers keep the bottom of the screen, so the words often end under the fold. While something is
+     * below, « ↓ La suite » says so; at the bottom it is gone. ✅, ❌ and « Passer » stay whole all along.
+     */
+    private fun suiteAnnoncee(nom: String) {
+        p.ouvrir()
+        val mots = listOf("bentest_geste", "bentest_attendu", "bentest_studio")
+        val signe = "scroll_hint"
+        var total = 0; var dessous = 0
+        val defauts = mutableListOf<String>()
+        fun reponsesEntieres(ou: String, id: String) { for (t in listOf(OUI, NON, PASSER)) if (!p.enVue(t)) defauts += "$id $ou : « $t » coupé" }
+        for (n in p.paquets()) joue(n, chaque = {
+            total++
+            val id = robot.demande(n)
+            reponsesEntieres("en haut", id)
+            // Something lies below: a word of the question cut, or anything else the words' area can still scroll to.
+            val reste = compose.onAllNodes(hasScrollAction()).onFirst().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].maxValue() > 0f
+            if (mots.all(p::enVue) && !reste) {
+                if (p.la(signe)) defauts += "$id : le signe est là alors que tout est à l'écran"
+            } else {
+                dessous++
+                if (!p.enVue(signe)) { defauts += "$id : du texte sous le pli, aucun signe"; if (defauts.size == 1) p.photo("e-suite-sans-signe-$nom") }
+                else if (dessous == 1) p.photo("e-suite-$nom")
+                // A thumb that slides to the very end of the words (the first scrolling area: the answers' bar has its own).
+                val zone = compose.onAllNodes(hasScrollAction()).onFirst()
+                zone.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 100_000f) }
+                p.poser()
+                val bas = zone.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].let { it.value() >= it.maxValue() }
+                if (!bas || !p.enVue("bentest_studio")) defauts += "$id : le bas de la question ne se rejoint pas"
+                if (p.la(signe)) defauts += "$id : le signe reste alors que je suis en bas"
+                if (dessous == 1) p.photo("e-suite-en-bas-$nom")
+                reponsesEntieres("en bas", id)
+            }
+        }, reponses = { PASSER }, police = true)
+        println("SIMU E suite $nom : texte sous le pli à $dessous question(s) sur $total ; ${defauts.size} défaut(s)")
+        assertTrue("aucune question vue", total > 0)
+        assertTrue(defauts.take(12).joinToString("\n", "${defauts.size} défaut(s) sur $total questions :\n"), defauts.isEmpty())
+    }
+
+    @Test fun p7_moreBelowIsSaidOnASmallScreen() = suiteAnnoncee("petit")
+
+    @Test
+    fun p7_moreBelowIsSaidOnASmallScreenInBigText() {
+        RuntimeEnvironment.setFontScale(2f)
+        suiteAnnoncee("petit-grand-texte")
+    }
+
+    @Test
+    @Config(qualifiers = "w392dp-h852dp")
+    fun p7_moreBelowIsSaidOnThePhone() = suiteAnnoncee("telephone")
+
+    @Test
+    @Config(qualifiers = "w392dp-h852dp")
+    fun p7_moreBelowIsSaidOnThePhoneInBigText() {
+        RuntimeEnvironment.setFontScale(2f)
+        suiteAnnoncee("telephone-grand-texte")
+    }
 
     @Test
     fun p5_bigTextKeepsEveryButtonInReach() {

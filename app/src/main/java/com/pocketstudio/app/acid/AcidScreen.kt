@@ -165,10 +165,18 @@ fun AcidScreen(
     // T17-04: the touched step's « Accent », « Slide » and « Note » opened under the screen's edge: the page comes to them.
     // Never while the tutorial waits for steps on the grid (it would move under the finger).
     val marksBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // V2-112: once the finger rests, and once a visit: the grid never moves between two touches.
+    val marksComing = remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
+    var marksShown by remember { mutableStateOf(false) }
     val gridActions = actions.copy(selectStep = { step ->
         actions.selectStep(step)
-        if (!toWrite) {
-            scope.launch { kotlinx.coroutines.delay(150); marksBring.bringIntoView() }
+        if (!toWrite && !marksShown) {
+            marksComing[0]?.cancel()
+            marksComing[0] = scope.launch {
+                kotlinx.coroutines.delay(GRID_REST_MS)
+                marksShown = true
+                marksBring.bringIntoView()
+            }
         }
     })
     Column(modifier.fillMaxSize().testTag("acid")) {
@@ -441,6 +449,9 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
         if (crossed) Box(Modifier.matchParentSize()) { com.pocketstudio.app.tuto.TutoEraseCell() }
     }
 }
+
+/** How long the grid is left alone after a touch before the page may come to the step's buttons (V2-112). */
+private const val GRID_REST_MS = 500L
 
 @Composable
 private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, english: Boolean, simple: Boolean = false, marksModifier: Modifier = Modifier) {

@@ -1465,8 +1465,14 @@ private fun StepGrid(
         // Audit ultra round 3, n° 34 (seat D d): the hit's slider came under the Guide's bar, out of sight: a hit
         // touched brings it into view.
         val hitSlider = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        // V2-112: once the finger rests, and once for each tool: the grid never moves between two touches.
+        var sliderShown by remember(tool) { mutableStateOf(false) }
         LaunchedEffect(picked, tool, pickedHit != null) {
-            if (pickedHit != null) { kotlinx.coroutines.delay(60); runCatching { hitSlider.bringIntoView() } }
+            if (pickedHit != null && !sliderShown) {
+                kotlinx.coroutines.delay(500)
+                sliderShown = true
+                runCatching { hitSlider.bringIntoView() }
+            }
         }
         if (pickedHit != null && tool == 2) Box(Modifier.bringIntoViewRequester(hitSlider)) {
             PanRow(tr("Place du coup %d", picked % per + 1), pickedHit.pan, onChange = { actions.setHitPan(picked, it) }, tag = "hit_pan")

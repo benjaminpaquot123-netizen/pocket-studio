@@ -1,4 +1,5 @@
 {
   "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "等待中的录音已取消：再点一次 ● REC 即可重新开始。",
-  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "录音太短：没有添加段落，但你弹的音符已保留（↶ 可将其移除）。"
+  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "录音太短：没有添加段落，但你弹的音符已保留（↶ 可将其移除）。",
+  "Les pads live de ta prise n'ont pas pu être écrits dans « %s ».": "你这次录音的 Live 打击垫无法写入“%s”。"
 }

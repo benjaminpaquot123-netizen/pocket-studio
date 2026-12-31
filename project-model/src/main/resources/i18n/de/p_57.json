@@ -1,4 +1,5 @@
 {
   "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "Die wartende Aufnahme ist abgebrochen: Tippe noch einmal auf ● REC, um sie neu zu starten.",
-  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "Take zu kurz: kein Teil hinzugefügt, aber die gespielten Noten bleiben erhalten (↶ entfernt sie)."
+  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "Take zu kurz: kein Teil hinzugefügt, aber die gespielten Noten bleiben erhalten (↶ entfernt sie).",
+  "Les pads live de ta prise n'ont pas pu être écrits dans « %s ».": "Die Live-Pads deines Takes konnten nicht in „%s“ geschrieben werden."
 }

@@ -135,7 +135,8 @@ class PlayedTake(private val vm: RhythmViewModel) {
             nextWaiting()
         }
         // S-n10-7: what the project just closed ended with it.
-        KeptTake.lastWord(vm.projectId)?.let { said -> vm._notice.value = listOfNotNull(vm._notice.value, said).joinToString("\n\n") }
+        val sounds = vm.project.value.audioTracks.flatMapTo(HashSet()) { t -> (listOfNotNull(t.clip) + t.otherTakes).map { it.file } }
+        KeptTake.lastWord(vm.projectId, sounds)?.let { said -> vm._notice.value = listOfNotNull(vm._notice.value, said).joinToString("\n\n") }
     }
 
     /** [k] waits for its place, as its sheet shows it. */
@@ -750,6 +751,8 @@ internal class KeptTake(
         }
 
         private var last: Triple<String, String, ClosedWord>? = null
+        /** S-20-7: what projects closed still write, or could not. */
+        private val closings = ArrayList<Closing>()
 
         /** The project [project], called [name], closed: [word] waits for the next one opened. Main thread, as [lastWord]. */
         @Synchronized
@@ -758,27 +761,41 @@ internal class KeptTake(
         }
 
         /**
-         * S-20-7: the project closed still writes something: [words] are said on the next project opened, whichever, with
-         * what [closed] had to say, unless they are taken back ([Closing.unsay]) before.
+         * S-20-7: the project closed still writes something: [here] is said when it is opened again, [elsewhere] on another
+         * one opened first, after what [closed] had to say, unless it is [Closing.written] (or taken back) before.
          */
         @Synchronized
-        fun closing(project: String, name: String, words: String): Closing {
-            val before = last?.takeIf { it.first == project }
-            val all = if (before == null || before.third.elsewhere) words else before.third.words + " " + words
-            return Closing(before, Triple(project, name, ClosedWord(all))).also { last = it.now }
-        }
+        fun closing(project: String, here: String, elsewhere: String): Closing = Closing(project, here, elsewhere).also { closings += it }
 
         /** What [closing] has to say. */
-        class Closing internal constructor(private val before: Triple<String, String, ClosedWord>?, internal val now: Triple<String, String, ClosedWord>) {
-            /** Nothing to say after all; false: it was said already. */
-            fun unsay(): Boolean = synchronized(KeptTake) { (last === now).also { if (it) last = before } }
-            fun say() = synchronized(KeptTake) { last = now }
+        class Closing internal constructor(internal val project: String, internal var here: String, internal var elsewhere: String) {
+            /** The sound it wrote: the project opened again must hold it (it may have been read just before). */
+            internal var file: String? = null
+
+            /** Nothing to say after all. */
+            fun unsay(): Unit = synchronized(KeptTake) { closings -= this }
+
+            /** [sound] is about to be in the project; false: a project was opened meanwhile, that heard it was not. */
+            fun written(sound: String): Boolean = synchronized(KeptTake) { (this in closings).also { if (it) file = sound } }
+
+            /** It was not, after all, or [instead] is to be said. */
+            fun say(instead: String? = null): Unit = synchronized(KeptTake) {
+                file = null
+                if (instead != null) { here = instead; elsewhere = instead }
+                if (this !in closings) closings += this
+            }
         }
 
-        /** What the project closed last has to say on [project], once. */
+        /** What the projects closed have to say on [project], once; [sounds]: those of its audio tracks. */
         @Synchronized
-        fun lastWord(project: String): String? = last?.also { last = null }
-            ?.takeIf { (from, _, word) -> from != project || !word.elsewhere }?.let { (_, name, word) -> word.words.format(name) }
+        fun lastWord(project: String, sounds: Set<String>): String? {
+            val word = last?.takeIf { (from, _, word) -> from != project || !word.elsewhere }?.let { (_, name, word) -> word.words.format(name) }
+            val lost = closings.filter { c -> c.file.let { it == null || (c.project == project && it !in sounds) } }
+                .map { if (it.project == project) it.here else it.elsewhere }
+            last = null
+            closings.clear()
+            return (listOfNotNull(word) + lost.distinct()).takeIf { it.isNotEmpty() }?.joinToString(" ")
+        }
     }
 }
 

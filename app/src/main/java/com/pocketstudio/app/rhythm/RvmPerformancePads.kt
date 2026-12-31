@@ -17,6 +17,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 // Pads of a live take turned into a sound. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -159,19 +161,33 @@ private fun RhythmViewModel.writePadsAtClose(
     writing: PadsWriting, spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>,
     start: Int, end: Int, songStart: Int, bpm: Double,
 ) {
-    val words = com.pocketstudio.app.padlive.KeptTake.closing(projectId, DefaultNames.shown(project.value.name), tr("Les pads live de cette prise n'ont pas pu être écrits."))
+    val words = com.pocketstudio.app.padlive.KeptTake.closing(
+        projectId, tr("Les pads live de cette prise n'ont pas pu être écrits."),
+        tr("Les pads live de ta prise n'ont pas pu être écrits dans « %s ».", DefaultNames.shown(project.value.name)),
+    )
     ClosingSaves.launch(PADS_CLOSE_MS) {
-        val made = padsSound(spans, clips, start, end, songStart, bpm)
+        val made = try {
+            padsSound(spans, clips, start, end, songStart, bpm)
+        } catch (e: OutOfMemoryError) {
+            // A very long take: [words] stay, the app too.
+            AppLog.add("Live : pads trop lourds pour la mémoire à la fermeture")
+            return@launch
+        }
         made?.prepared?.native?.close()
-        if (made != null && writing.added(project.value, made) == null) return@launch
-        // Said already: that project may be open again, and is not written over.
-        if (!words.unsay()) return@launch
-        if (made == null) return@launch
-        session.editEverywhere { writing.added(it, made) ?: it }
-        if (!session.flush()) words.say()
+        if (made == null) return@launch words.unsay()
+        // Two takes may end together: one at a time in the project.
+        padsAtClose.withLock {
+            // No room for them, or a project was opened meanwhile (it said so, and may be this one: not written over).
+            if (writing.added(project.value, made) == null || !words.written(made.clip.file)) return@launch
+            session.editEverywhere { writing.added(it, made) ?: it }
+            if (!session.flush()) return@launch words.say()
+        }
         AppLog.add("Live : pads gardés à la fermeture (${spans.size} passages)")
     }
 }
+
+/** Held while the pads of a take go into a project closed. */
+private val padsAtClose = Mutex()
 
 /** The pads of a long take are rendered away from the screen at most this long. */
 private const val PADS_CLOSE_MS = 60_000L

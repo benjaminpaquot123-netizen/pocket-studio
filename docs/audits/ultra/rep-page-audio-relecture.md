@@ -71,3 +71,32 @@ Copie jetable supprimée ; rien modifié dans le dépôt.
 Note de l'équipe, après la relecture : les deux compléments demandés (constat 6 ; constat 3, sortie de l'écran à 200 %) sont ajoutés au rapport dans le commit qui suit 240d2813d4. Textes seuls, aucun code changé.
 
 Verdict : 0 bloquant, 0 grave
+
+## Relecture neuve de la fusion avec le paquet 55 (2026-12-31)
+
+relu : 765d85d1dcbd2e6eb15eb45507522bdda8cb6b8d
+
+Parents : c943e4e567 (lot, qui porte aussi REP-RESTES-MIX) et 45b6c90208 (paquet 55). Quatre bases de fusion (f7a7d3c917, eda73f2c51, ef2081d167, 01dd4a9c06) : j'ai donc comparé le résultat à chacun des deux parents plutôt qu'à une seule base. Lecture seule, rien lancé avec Gradle.
+
+Contrôlé :
+
+- Conflit de `scripts/bench/garde-classes.txt` : 38 et 39 lignes chez les parents, 42 dans le résultat ; aucune ligne d'un parent perdue, aucune ajoutée, ni marqueur ni doublon, aucune classe à la fois écrite et étiquetée. C'est le seul conflit et la seule retouche à la main (`git show --remerge-diff`).
+- Seuls trois autres fichiers diffèrent des deux parents : `MixerScreen.kt` (mots du niveau d'un côté, carte d'export de l'autre), `AppSpaces.kt` (courbe du volume ; suite de la page « Plus »), `StarterWizard.kt` (marque des effets de l'assistant ; rôles et pistes ajoutées). Morceaux éloignés, tous présents une fois.
+- Croisements de sens lus : l'empreinte d'une piste gelée (`Freeze.signature`, texte de `Channel` et `Insert`) ignore toujours les nouvelles marques, et le nouveau `Freeze.context` du paquet ne les lit pas ; plus aucun appel à `sweptFilters` ; un seul appel de `SimpleAudioHead` hors de la page, un dedans, chacun gardé par `voicePageScrollsWhole`.
+- i18n : 340 JSON modifiés, tous valides, aucune clé en double dans un fichier ; aucune clé du paquet perdue ; les 12 clés du lot absentes du résultat ont été retirées par le paquet et ne sont plus citées dans le code ; aucune langue n'a moins de clés que l'anglais ; « %s, plus fort » et « %s, moins fort » une fois dans chacune des 14 langues.
+- Tests : aucun retiré, aucun `@Ignore` ni `assume` ajouté. Aucun test du paquet trouvé qui attende l'ancien texte du niveau (« +3 » seul), ni les tags de la page audio changés.
+- Aucun lien symbolique, aucun fichier audio ajouté, aucun secret reconnu par motif. `shards.py policy` : OK.
+
+Pas contrôlé :
+
+- Ni compilation ni test : joués à part, à attendre avant l'entrée.
+- La hauteur réelle au-dessus et au-dessous de « Ma voix » : le paquet change la barre du haut, la bande de lecture et la barre du pouce (`UnderTopBar.kt`, `PlayStrip.kt`, `ThumbBar.kt`), que les seuils de `voicePageScrollsWhole` (`AppRootTabVoice.kt:169`) supposent. Rien de contradictoire à la lecture ; seuls RepPageAudioReachTest, RepPageAudioWaitingTest, RepPageAudioRemixHeadTest, RepEtage1cAudioBigTextTest et Cma89RecordStaysPutTest, rejoués sur cette tête, le prouvent.
+- Le contenu propre du paquet 55 (relu lot par lot ailleurs), les captures d'écran, la justesse des traductions.
+
+Constats :
+
+- Bloquant : aucun.
+- Grave : aucun.
+- Mineur : aucun.
+
+Verdict : 0 bloquant, 0 grave

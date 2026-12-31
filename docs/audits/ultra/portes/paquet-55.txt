@@ -9,3 +9,9 @@ zone: p 06 914b42b0cb758eb64bdbd4f68aea4e4db29e5342
 filtre: p 06 *P06*
 zone: p 09 227b538305e1dc9aaeecbcc335339427e46a456a
 filtre: p 09 *P09*
+zone: t18 11 5f31c1c20dca9bcab2991a0ceb9385326253b91f
+filtre: t18 11 T1811CutTest
+filtre: t18 11 T1811CutTurnTest
+filtre: t18 11 T1811BarsTest
+filtre: t18 11 GestureBudgetTest
+filtre: t18 11 ArchitectureRulesTest

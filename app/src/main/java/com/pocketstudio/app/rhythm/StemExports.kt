@@ -76,9 +76,12 @@ private const val FIRST_TRACK_DEFAULT = "Synthé"
 /** The labels of the files that are no track's (the returns, the Live page's sounds, the remix's stems). */
 private val RESERVED_STEM_LABELS: Set<String> get() = setOf("morceau", "boucle", "reverbe", "echo", LIVE_FX_STEM_LABEL, REMIX_CELLS_LABEL) + REMIX_STEM_LABELS.values
 
+/** What parts two words of a file name: no letter, sign or digit, an emoji's invisible pieces (its keycap « 1️⃣ » too), a joiner that joins no letters. */
+private val WORD_BREAK = Regex("([^\\p{L}\\p{M}\\p{N}\\u200C\\u200D]|[\\uFE00-\\uFE0F\\u20E3]|(?<![\\p{L}\\p{M}&&[^\\uFE00-\\uFE0F\\u20E3]])[\\u200C\\u200D]|(?<=\\p{L})[\\u200C\\u200D](?!\\p{L}))+")
+
 /** A track's name as a file word: as shown, lower case, letters (accented too, with their signs: « हिंदी », but not an emoji's invisible one) and digits, joined by « - ». */
 internal fun trackFileWord(name: String): String =
-    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(Regex("([^\\p{L}\\p{M}\\p{N}]|[\\uFE00-\\uFE0F])+"), "-").trim('-').takeWhole(24).trimEnd('-')
+    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(WORD_BREAK, "-").trim('-').takeWhole(24).trimEnd('-')
 
 /**
  * Audit ultra round 3 (n° 12): a remix stem's render in [stemExports], as a channel of its own:

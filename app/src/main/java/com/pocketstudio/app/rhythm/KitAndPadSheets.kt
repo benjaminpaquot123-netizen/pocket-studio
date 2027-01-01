@@ -37,6 +37,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -115,9 +116,14 @@ private val SONG_KINDS = setOf("Kick", "Caisse", "Charley")
 /** A kit's name on its pads kept this many letters, cut net, in the projects saved before DefaultNames.kitPad ended it with « … ». */
 private const val KIT_NAME_KEPT = 18
 
+/** S-n9-2: the names of the kits on this phone (AppRoot keeps it): such a name of [KIT_NAME_KEPT] letters is whole, not cut net. */
+internal var kitsOnPhone: Set<String> by mutableStateOf(emptySet())
+
 /** C18T-65, C18-rythme-253: a kit's name cut at [KIT_NAME_KEPT] letters ends after a whole word, with « … » (one that ends so already is left as it is). C18T-N9: a name of the app's own of that length is whole (« Sélection Boom bap »). */
 private fun wholeWords(kit: String): String {
     if (kit.endsWith('…') || kit.length != KIT_NAME_KEPT || com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return kit
+    // S-n9-2: nor is that of a kit on this phone.
+    if (kit in kitsOnPhone) return kit
     if (kit in com.pocketstudio.model.i18n.I18n.table(com.pocketstudio.model.i18n.Lang.EN)) return kit
     return kit.substringBeforeLast(' ', kit).trimEnd() + "…"
 }
@@ -139,7 +145,7 @@ fun chosenKitId(p: Project): String? {
 internal fun KitChip(name: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     AssistChip(
         onClick = onClick,
-        label = { Text(tr("Kit : %s", name), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        label = { Text(tr("Kit : %s", name), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         trailingIcon = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp)) },
         colors = AssistChipDefaults.assistChipColors(labelColor = Neon.TextPrimary, trailingIconContentColor = Neon.Cyan),
         border = BorderStroke(1.dp, Neon.Cyan.copy(alpha = 0.6f)),

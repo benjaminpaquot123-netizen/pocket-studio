@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -319,6 +320,15 @@ fun AppRoot() {
     firstLaunch()
 
     LaunchPrompts(mainVm)
+    PhoneLibrary(rhythmVm)
     val bugProject by rhythmVm.project.collectAsStateWithLifecycle()
     com.pocketstudio.app.report.BugReportHost(bugVm, com.pocketstudio.model.DefaultNames.shown(bugProject.name))
+}
+
+/** What the whole app knows of the user's sounds on this phone: the kits' names. */
+@Composable
+private fun PhoneLibrary(rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel) {
+    // S-n9-2: a kit's name is read whole on its chip.
+    val packs by rhythmVm.packsOnPhone.collectAsStateWithLifecycle()
+    LaunchedEffect(packs) { com.pocketstudio.app.rhythm.kitsOnPhone = packs.map { it.name }.toSet() }
 }

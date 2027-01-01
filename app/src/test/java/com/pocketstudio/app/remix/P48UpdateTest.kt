@@ -261,7 +261,8 @@ class P48UpdateTest {
     @Test
     fun otherFadesAreAnotherSoundOnceTheAppWasClosed() {
         val v = Visit()
-        v.send(piece(0, 2), StemDestination.Live)
+        v.send(piece(0, 2), StemDestination.Pad())
+        assertEquals("first put: ${v.message()}", 1, v.host.real.livePuts.size)
         v.reopen()
         v.send(piece(0, 2), StemDestination.Pad())
         assertEquals("the piece is on a pad already", 1, v.host.real.livePuts.size)

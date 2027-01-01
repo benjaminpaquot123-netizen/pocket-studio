@@ -175,4 +175,19 @@ class P31BibliothequeTest {
 
     private fun texts(n: androidx.compose.ui.semantics.SemanticsNode): String =
         n.config.joinToString { it.value.toString() } + n.children.joinToString { texts(it) }
+
+    /** S-76-4: « Deux sons du même nom : seul celui qui joue est coché. » */
+    @Test
+    fun ofTwoSoundsOfTheSameNameOnlyTheOneThatPlaysIsChecked() {
+        val one = manifest("a", "Boum")
+        val two = manifest("b", "Boum")
+        ui = ui.copy(packs = PacksUi(installed = listOf(one, two)), current = "Boum", recents = listOf("pack:b/s0.flac", "pack:a/s0.flac"))
+        show()
+        compose.onNodeWithTag("library_search").performTextInput("Boum")
+        compose.waitForIdle()
+        val tiles = (0..1).map { texts(compose.onNodeWithTag("library_result_$it", useUnmergedTree = true).fetchSemanticsNode()) }
+        val checked = tiles.withIndex().filter { "✓" in it.value }.map { it.index }
+        // The results are in the order of the packs: a, then b.
+        assertEquals("one only, the one of Pack b: $tiles", listOf(1), checked)
+    }
 }

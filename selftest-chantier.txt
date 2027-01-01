@@ -997,21 +997,6 @@ dc9ad4e34b « rouge: the second cut of a part, checked at the bar where it is re
 007b091d22 « rouge: a piece that landed before the copy was made is said missing (S » : rouge sans vert du même test après lui
 e2c76f12cc « rouge: the same test, with the import it lacked (S-21-5) » : rouge sans vert du même test après lui
 fe1558db47 « rouge: S-91-11 an old take pushed out as the project closes is said (P » : rouge sans vert du même test après lui
-656eea8666 « Merge team 57 of p (audit ultra) » : fusion sans trace du portail
-d5c0e1240e « Merge team 14 of p (audit ultra) » : fusion sans trace du portail
-dc857fc72f « Merge team 49 of p (audit ultra) » : fusion sans trace du portail
-77dea8c4d9 « Merge team 68 of p (audit ultra) » : fusion sans trace du portail
-26b26284d7 « Merge team 10 of p (audit ultra) » : fusion sans trace du portail
-7a598d4daf « Merge team 41 of p (audit ultra) » : fusion sans trace du portail
-75b5f1c65d « Merge team 08 of p (audit ultra) » : fusion sans trace du portail
-a02a64f785 « Merge team 35 of p (audit ultra) » : fusion sans trace du portail
-3bb91b7e17 « Merge team 15 of t18 (audit ultra) » : fusion sans trace du portail
-b6f82cc938 « Merge team 18 of t18 (audit ultra) » : fusion sans trace du portail
-3ce4687357 « Merge team 12 of t18 (audit ultra) » : fusion sans trace du portail
-0f5bac5967 « Merge team 09 of t18 (audit ultra) » : fusion sans trace du portail
-64d671229a « Merge team 42 of p (audit ultra) » : fusion sans trace du portail
-b8eed0635b « Merge team 36 of p (audit ultra) » : fusion sans trace du portail
-b1ed04314b « Merge team 40 of p (audit ultra) » : fusion sans trace du portail
 5f27c2c54b « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
 8681637250 « Merge team paquet 26 (REMIX-CODE, MODE-1215, MENU-TEST-1215) [skip ci] » : fusion sans trace du portail
 0a4d97fb2d « Merge team paquet 25 (BANC-FILE-LENTE-1215) [skip ci] » : fusion sans trace du portail
@@ -1188,4 +1173,4 @@ d656ce34a4 « Merge team paquet-t2 (tutorial T2, CI 46781144780 green) » : fusi
 9fee269afd « Merge team paquet-p2c (L4 shell, tour 10) » : fusion sans trace du portail
 e57e378037 « Merge team paquet-projets (project stability, tour 10) » : fusion sans trace du portail
 270 écarts écrits comme voulus dans scripts/bench/juge-ecarts-voulus.tsv (134 bouchés à la main, 136 gardés avec leur raison)
-chantier : 1189 écarts
+chantier : 1174 écarts

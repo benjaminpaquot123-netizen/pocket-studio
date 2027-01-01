@@ -2434,3 +2434,4 @@
 - 2026-12-31 · P-57 ajoutée à PAQUET-56 déjà ouvert (raison : elle contient P-14, P-41 et P-08, et corrige leurs rouges de textes ; retour arrière : la laisser au paquet 57) ; P-55 ouverte dans la place libre, plafond de deux tenu.
 - 2027-01-01 · lot « 40 » (p) : 16 décision(s) dans `docs/decisions/p-40.md`
 - 2027-01-01 · lot « 36 » (p) : 11 décision(s) dans `docs/decisions/p-36.md`
+- 2027-01-01 · lot « 42 » (p) : 6 décision(s) dans `docs/decisions/p-42.md`

@@ -2011,7 +2011,7 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
                 ) {
                     Text(tr("Capturer tout le morceau :"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     listOf(1, 2, 4).forEach { bars ->
-                        TextButton(onClick = { capture = bars }, modifier = Modifier.testTag("resample_$bars")) {
+                        TextButton(onClick = { if (selectedNow != lane) actions.selectPad(lane); capture = bars }, modifier = Modifier.testTag("resample_$bars")) {
                             Text(trCount(bars, "1 mesure", "%d mes."), maxLines = 1, softWrap = false)
                         }
                     }

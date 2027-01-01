@@ -82,9 +82,11 @@ object LiveCells {
      * Step 7b: a take of the microphone for audio cell [key], its first frame heard at transport
      * step [startStep], [frames] long, [framesPerStep] frames a sixteenth, its first sound at
      * [onsetFrame] (-1: nothing heard, null). As for notes: from the bar line of the first sound,
-     * the nearest whole bars (the last ones the loop holds), silence after when it ended early.
+     * the nearest whole bars, silence after when it ended early. Longer than the loop holds: the last
+     * bars up to the one of [lastSound], the frame of its last sound (S-67-1: the silence waited after
+     * the singing never takes the place of what was sung).
      */
-    fun micCut(key: String, startStep: Double, frames: Int, onsetFrame: Int, framesPerStep: Double, stepsPerBar: Int): MicCut? {
+    fun micCut(key: String, startStep: Double, frames: Int, onsetFrame: Int, framesPerStep: Double, stepsPerBar: Int, lastSound: Int = frames - 1): MicCut? {
         if (onsetFrame !in 0 until frames || framesPerStep <= 0.0 || !startStep.isFinite()) return null
         val bar = stepsPerBar.coerceAtLeast(1)
         val onset = startStep + onsetFrame / framesPerStep
@@ -92,7 +94,9 @@ object LiveCells {
         val end = startStep + frames / framesPerStep
         val all = bars(origin, end, bar)
         val kept = keptBars(key, all, bar)
-        val from = origin + (all - kept) * bar
+        val last = startStep + lastSound.coerceIn(onsetFrame, frames - 1) / framesPerStep
+        val sung = kotlin.math.floor((last - origin) / bar).toInt() + 1
+        val from = origin + (sung - kept).coerceIn(0, all - kept) * bar
         return MicCut(((from - startStep) * framesPerStep).roundToInt(), (kept * bar * framesPerStep).roundToInt(), kept)
     }
 

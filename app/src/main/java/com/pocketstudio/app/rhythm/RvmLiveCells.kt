@@ -71,9 +71,9 @@ internal fun RhythmViewModel.recordCellBody(key: String, scene: Int) {
 internal fun RhythmViewModel.recordAudioCell(rec: com.pocketstudio.app.live.CellRecording) {
     val p = project.value
     val perSecond = p.tempoBpm / 15.0  // sixteenths a second
-    val longest = LiveCells.maxBars(rec.key, p.stepsPerBar) * p.stepsPerBar / perSecond
     if (cellMicForTest != null) return  // placed when the cell is touched again (stopCellRecording)
-    val mic = CellMicrophone(keepSeconds = (longest + 8).toInt().coerceIn(10, MAX_AUDIO_SECONDS)).also { cellMic = it }
+    // S-67-1: the longest take there is, not the loop's length: what was sung stays there while nothing is sung after it.
+    val mic = CellMicrophone(keepSeconds = MAX_AUDIO_SECONDS).also { cellMic = it }
     val inputMs = Metrics.roundTripMs.value?.let { (it - Metrics.streamInfo.value.outputLatencyMs.coerceAtLeast(0.0)).coerceAtLeast(0.0) } ?: 0.0
     viewModelScope.launch {
         var startStep = Double.NaN
@@ -111,7 +111,7 @@ internal fun RhythmViewModel.recordAudioCell(rec: com.pocketstudio.app.live.Cell
 internal fun RhythmViewModel.placeMicTake(key: String, scene: Int, take: Pcm, startStep: Double, firstSound: Int? = null, launch: Boolean = true) {
     val q = project.value
     val onset = if (PadSamples.isSilent(take)) -1 else firstSound ?: take.data.indexOfFirst { kotlin.math.abs(it) > MIC_ONSET }
-    val cut = LiveCells.micCut(key, startStep, take.frames, onset, take.sampleRate * 15.0 / q.tempoBpm, q.stepsPerBar)
+    val cut = LiveCells.micCut(key, startStep, take.frames, onset, take.sampleRate * 15.0 / q.tempoBpm, q.stepsPerBar, lastSoundOf(take))
     if (cut == null) {
         _notice.value = tr("Rien n'a été entendu : rapproche-toi du micro et réessaie.")
         return
@@ -134,6 +134,16 @@ internal fun RhythmViewModel.placeMicTake(key: String, scene: Int, take: Pcm, st
         if (launch && _transport.value.playing && _audioRecording.value == null) launchPad(landed, scene)
     }
 }
+
+/** The frame of the last sound of [take], the tap that ended it left out ([TAP_SECONDS]); its last frame when that is all there is. */
+private fun lastSoundOf(take: Pcm): Int {
+    var i = take.frames - 1 - (take.sampleRate * TAP_SECONDS).toInt()
+    while (i >= 0 && kotlin.math.abs(take.data[i * take.channels]) <= MIC_ONSET) i--
+    return if (i >= 0) i else take.frames - 1
+}
+
+/** The end of a cell's take where the finger on the screen may be heard. */
+private const val TAP_SECONDS = 0.25
 
 /** V2-011: a sound that could not stay in cell ([key]) says in which column it is ([landed], see [audioLandedIn]). */
 private fun RhythmViewModel.sayWhereItLanded(key: String, landed: String) {

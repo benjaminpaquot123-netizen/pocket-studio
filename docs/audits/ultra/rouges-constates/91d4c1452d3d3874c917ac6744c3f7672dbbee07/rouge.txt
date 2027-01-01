@@ -1,0 +1,4 @@
+parent: 93efdaffc76d4a9c32b2813a490b8ce0e15802ed
+test: P55PackTest#aRenamedPadKeepsItsColour
+rejoué : 2027-01-01, dépôt propre à 93efdaffc76d4a9c32b2813a490b8ce0e15802ed, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s) :
+- aRenamedPadKeepsItsColour : « java.lang.AssertionError: the colour after one name expected:<Color(1.0, 0.5411765, 0.39607844, 1.0, sRGB IEC61966-2.1)> but was:<Color(0.3019608, 0.7137255, 0.6745098, 1.0, sRGB IEC61966-2.1)> »

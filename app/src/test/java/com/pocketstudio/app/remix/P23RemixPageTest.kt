@@ -179,4 +179,19 @@ class P23RemixPageTest {
         compose.waitForIdle()
         assertEquals(1, stopped)
     }
+
+    /** V2-312: « Dans une autre langue, le bouton « → Live » porte le même mot que l'aide. » */
+    @Test
+    fun theLiveButtonSaysTheWordOfTheHelp() {
+        Lang.entries.forEach { I18n.table(it) }
+        var lang by mutableStateOf(Lang.FR)
+        compose.setContent { I18n.lang = lang; androidx.compose.runtime.key(lang) { PocketStudioTheme { RemixScreen(RemixUi(true, SeparationState.Idle, listOf(set), remix = inSong), RemixActions()) } } }
+        Lang.entries.forEach { l ->
+            lang = l
+            compose.waitForIdle()
+            val button = words("stem_live_0")
+            val help = everyWord().lines().filter { it != button }.joinToString("\n")
+            assertTrue("$l: « $button » is not in the help", button in help)
+        }
+    }
 }

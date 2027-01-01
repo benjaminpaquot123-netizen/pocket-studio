@@ -1,5 +1,5 @@
 {
-  "Place %1$d sur %2$d dans le morceau": "曲の %2$d か所中 %1$d 番目",
+  "Place %1$d sur %2$d du morceau": "曲の %2$d か所中 %1$d 番目",
   "Choisis le son du pad %s et sa longueur, puis « Terminé ».": "パッド %s の音と長さを選んで「完了」。",
   "Pad %s du Live : qu'est-ce que tu mets dessus ?": "ライブパッド %s：何をのせる？",
   "Déjà sur le pad %s : « %s ».": "パッド %s にはもう「%s」があります。",

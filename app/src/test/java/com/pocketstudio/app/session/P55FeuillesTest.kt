@@ -48,6 +48,6 @@ class P55FeuillesTest {
     fun control_aPartPlacedOnceSaysNoPlace() {
         compose.setContent { PocketStudioTheme { PartSheet(partSheetUi(project, 1)!!, onIntent = {}, close = {}, project = project) } }
         compose.waitForIdle()
-        assertEquals(emptyList<String>(), words().filter { "dans le morceau" in it })
+        assertEquals(emptyList<String>(), words().filter { "du morceau" in it })
     }
 }

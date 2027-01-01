@@ -339,8 +339,8 @@ internal fun partSaid(p: Project, index: Int): String {
     return if (number != null) tr("Partie %1\$d · %2\$s", number, title) else title + " · " + placeSaid(index, p.song.size)
 }
 
-/** « Place 3 sur 8 dans le morceau »: what tells two places of the same part apart when no number does. */
-internal fun placeSaid(index: Int, size: Int): String = tr("Place %1\$d sur %2\$d dans le morceau", index + 1, size)
+/** « Place 3 sur 8 du morceau »: what tells two places of the same part apart when no number does. */
+internal fun placeSaid(index: Int, size: Int): String = tr("Place %1\$d sur %2\$d du morceau", index + 1, size)
 
 /** The sheet of song part [index] of [p] (null: no such part). */
 fun partSheetUi(p: Project, index: Int): PartSheetUi? {

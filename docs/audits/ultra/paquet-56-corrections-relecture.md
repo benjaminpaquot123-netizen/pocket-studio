@@ -13,3 +13,11 @@ Commits relus : `abd00e129a` et `70e1fae2c0` (tests et durées seulement), par u
 
 ## Non vérifié par la relecture
 Aucun test lancé par elle (les deux classes ont été jouées vertes avant le commit) ; les dates et la machine citées dans l'en-tête du fichier de durées.
+
+# Troisième correction : `5b01d10ca3` (nom arabe coupé sur Pad Live)
+Relue par un autre sous-agent neuf, lecture seule, aucun test lancé par lui. **0 bloquant, 0 grave, 4 mineurs.**
+- Vérifié : seuls changent les noms qu'aucune taille ne montrait entiers ; `FitText` garde la taille trouvée ; le mot du coin reste dans sa place ; fonctions privées, aucun autre écran ; aucun test ne fige l'ancien plancher.
+- Mineur 1, lisibilité (`PadLiveScreen.kt:1217`) : à 200 %, un nom sauvé passe entier à 7 dp, au lieu d'être coupé vers 10 dp. Ce compromis existait déjà (7,5 dp). Laissé.
+- Mineur 2 : marge mince (seuil 3,484 pour un cran à 3,5). Laissé, le test garde.
+- Mineur 3 : tailles du commentaire non mesurées par la relecture ; mesurées ici : 116 px à 3,5 sp et 124 px à 3,75, pour 118 px de place.
+- Mineur 4 : des noms tolérés par le test sont peut-être entiers maintenant ; la liste pourrait raccourcir. Laissé.

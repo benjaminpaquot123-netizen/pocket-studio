@@ -132,8 +132,15 @@ Mesuré par rejeu de la classe (6 tests) : tête du paquet rouge ; `bf0b5b7fa5` 
 Cause : P-68 remplace « لوب Acid 303 » par « حلقة Acid 303 » (S-63-4, un seul mot arabe pour la boucle) ; ce nom ne tient plus sur le pad 2 de Pad Live, téléphone couché de 692x336, texte à 200 %.
 P-68 ne peut pas être décroché seul : P-49 et P-14 le contiennent.
 
-Remède proposé, essayé sans être commité (6 tests, 0 rouge) : dans ce test, ligne « 692x336 2.0 », `ar=7` devient `ar=2,7`. La coupe reste à l'écran : c'est une tolérance de plus, comme celle déjà écrite pour l'arabe à 752x336 et 640x336 au même texte. L'autre voie est une correction d'appli (place du nom ou mot plus court). Au chef de trancher.
+Le premier remède proposé (une tolérance de plus dans le test) est abandonné : consigne du chef, aucun test assoupli.
+
+## Correction du rouge
+`5b01d10ca3`, dans `PadLiveScreen.kt` (`hyphenStyle`) : un nom qu'aucune taille ne montrait entier peut descendre d'un cran de plus (3,5 sp au lieu de 3,75 à 200 %). Un nom déjà entier ne change pas. Test inchangé.
+- Rouge au parent, vert au commit : `docs/audits/ultra/rouges-constates/5b01d10ca392a70d891f812f06a47dce8cd2e355/`.
+- Tests de Pad Live (tout le dossier `padlive`), `T1801PadSizeTest` et `P49CutAskTest` : 841 tests, 0 rouge, 274 sautés (captures, sautées hors de leur matrice).
+- `P49CutAskTest`, signalé rouge par P-55 sur sa base : **vert ici** (8 tests, dont les deux qu'il nommait).
+- Relecture neuve : `docs/audits/ultra/paquet-56-corrections-relecture.md`, 0 bloquant, 0 grave.
 
 ## Ce qui n'est pas vert
-- `prevol-classes`, ci-dessus. Toute correction change le code : les morceaux sont à rejouer.
+- Pré-vol large : tous les morceaux sont à rejouer, le code a changé.
 - CI complète : pas lancée. Captures périmées : pas encore comptées.

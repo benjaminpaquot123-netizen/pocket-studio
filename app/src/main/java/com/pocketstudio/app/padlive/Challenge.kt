@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -516,9 +517,9 @@ internal fun ChallengePanel(
             // LP-PETITS: with a large text, two lines of 10 sp whole in Arabic too (its lines are the tallest).
             val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
             Column(Modifier.weight(1f).heightIn(max = if (fontScale > 1f) 60.dp * fontScale else 50.dp)) {
-                Text(
-                    c?.let { challengeTitle(it) } ?: tr("Défi"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                    color = Neon.Amber, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("padlive_challenge_title"),
+                com.pocketstudio.ui.FitText(
+                    c?.let { challengeTitle(it) } ?: tr("Défi"), Modifier.testTag("padlive_challenge_title"),
+                    MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = Neon.Amber,
                 )
                 // LP-23: the project's tempo is out of the challenge's (80 to 120): the panel says why it plays at another
                 // one. Beside ✕, in the title's height: a line of its own pushed « À moi ! » out of the finger's reach.
@@ -755,9 +756,12 @@ internal const val CHALLENGE_TEMPO_STEP = 5
 internal fun challengeBpm(tempoBpm: Double): Double? =
     tempoBpm.takeIf { it.isFinite() && it > 0 }?.let { Math.round(it).toDouble().coerceIn(PadChallenge.MIN_BPM, PadChallenge.MAX_BPM) }
 
+/** The height « − » and « + » take in their row, the rhythm's: a finger's 48 dp go over the gaps around it, the stars stay in sight. */
+private val TEMPO_ROW = 40.dp
+
 @Composable
 private fun ChallengeTempoButton(icon: androidx.compose.ui.graphics.vector.ImageVector, said: String, tag: String, enabled: Boolean, click: () -> Unit) {
-    IconButton(onClick = click, enabled = enabled, modifier = Modifier.size(48.dp).testTag(tag)) {
+    IconButton(onClick = click, enabled = enabled, modifier = Modifier.size(48.dp, TEMPO_ROW).requiredSize(48.dp).testTag(tag)) {
         Icon(icon, contentDescription = said, tint = if (enabled) Neon.TextPrimary else Neon.TextSecondary.copy(alpha = 0.4f))
     }
 }

@@ -217,6 +217,47 @@ internal class P11TutoAcidTest : P11Tuto() {
         assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
     }
 
+    /** The step ticked already: « Écris-moi une ligne » invents a line there, over the user's own one: it warns as well. */
+    @Test
+    fun writeMeALineWarnsOnAStepDoneToo() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        touchWrite()
+        assertTrue(c.ticked)
+        flow.value = mine(flow.value)
+        settle()
+        val own = flow.value.acid
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+        touchWrite()
+        assertTrue("the second touch writes nothing", own != flow.value.acid)
+        assertFalse("said still: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+        // The line the button has just invented is not the user's: another touch invents another one at once.
+        val before = random
+        touchWrite()
+        assertEquals(before + 1, random)
+        assertTrue(c.ticked)
+    }
+
+    /** Warned, the step left then come back to: the words are gone, so they are said again before anything is lost. */
+    @Test
+    fun aStepComeBackToWarnsAgain() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        flow.value = mine(flow.value)
+        open(c)
+        val own = flow.value.acid
+        val (chapter, step) = c.u.chapters.indexOfFirst { it.steps.any { s -> s.id == c.u.current.id } }.let { it to c.u.chapters[it].steps.indexOf(c.u.current) }
+        touchWrite()
+        c.goTo(0, 0)
+        settle()
+        c.goTo(chapter, step)
+        settle()
+        assertFalse("witness: the words are gone: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid)
+    }
+
     /** Warned for one line; another one written since is warned of in its turn. */
     @Test
     fun anotherLineIsWarnedOfAgain() {

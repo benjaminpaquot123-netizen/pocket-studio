@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.text.TextLayoutResult
+import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.tuto.TutoChecks
@@ -59,5 +60,17 @@ internal class P11PanelWordsTest : P65Screen() {
             TutoController.acidFixText(TutoChecks.AcidFix(0, 0, 0, listOf(4))),
         )
         assertTrue("cases à vider : n° 5 n° 9" in TutoController.acidFixText(TutoChecks.AcidFix(0, 0, 0, listOf(4, 8))).replace(",", ""))
+    }
+
+    /** S-n11-4: the warning names « Annuler » as the button that takes an edit back, in each language, never « Cancel ». */
+    @Test
+    fun theWarningNamesTheUndoButton() {
+        val wrong = Lang.entries.filter { it != Lang.FR }.mapNotNull { l ->
+            val table = I18n.table(l)
+            val said = table.entries.single { it.key.startsWith("Ta ligne 303 va être remplacée") }.value
+            val name = table.getValue("Annuler (défaire)")
+            if ("\u201c$name\u201d" in said || "„$name“" in said || "„$name”" in said || "「$name」" in said || "« $name »" in said || "↶" in said) null else "${l.code}: « $name » is not in « $said »"
+        }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
 }

@@ -93,4 +93,15 @@ class P55PackTest {
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals("the pad set meanwhile", "k.wav" to 0.5f, vm.project.value.live.at(first).let { it?.file to it?.gain })
     }
+
+    @Test
+    fun aRenamedPadKeepsItsColour() {
+        val vm = open(LiveClip("k.wav", "Kick", 4))
+        val before = livePadColor(vm.project.value.live.at(first)!!, 5)
+        vm.padLive.rename(first, "Mamie")
+        assertEquals("Mamie", vm.project.value.live.at(first)!!.name)
+        assertEquals("the colour after one name", before, livePadColor(vm.project.value.live.at(first)!!, 5))
+        vm.padLive.rename(first, "Basse")
+        assertEquals("the colour after another family's name", before, livePadColor(vm.project.value.live.at(first)!!, 5))
+    }
 }

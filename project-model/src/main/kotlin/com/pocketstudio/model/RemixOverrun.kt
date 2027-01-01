@@ -40,7 +40,7 @@ const val REMIX_CUT_FADE_SECONDS = 1.0
 fun Project.withSongLengthenedForRemix(seconds: Double = remix.seconds): Project {
     val missing = remixOverrunSteps(seconds)
     if (missing <= 0) return this
-    val (project, last) = withWholeSongIn(song.last())
+    val (project, last) = withWholeSongIn(song.last()) ?: return this
     val parts = song.toMutableList()
     var bars = ((missing + stepsPerBar - 1) / stepsPerBar.coerceAtLeast(1)).toInt()
     while (bars > 0 && parts.size < SongPart.MAX_PARTS) {
@@ -54,13 +54,14 @@ fun Project.withSongLengthenedForRemix(seconds: Double = remix.seconds): Project
 
 /**
  * [part] playing the whole song: its remix taken from the first brick without a passage, or from a brick added for it,
- * named after the song (a nameless empty one would be tidied away). With [Scene.MAX] bricks that all hold one, as it was.
+ * named after the song (a nameless empty one would be tidied away). Null with [Scene.MAX] bricks that all hold one
+ * (S-28a-5): none can play the song, and the passage again is not what was asked.
  */
-private fun Project.withWholeSongIn(part: SongPart): Pair<Project, SongPart> {
+private fun Project.withWholeSongIn(part: SongPart): Pair<Project, SongPart>? {
     if (remixCellOf(part.sceneFor(SongPart.REMIX)) == -1) return this to part
     val bricks = allScenes
     val free = (listOf(part.scene) + bricks.indices).firstOrNull { it in bricks.indices && remixCellOf(it) == -1 } ?: bricks.size
-    if (free >= Scene.MAX) return this to part
+    if (free >= Scene.MAX) return null
     val label = remix.name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL).ifBlank { tr("Chanson") }
     val play = if (free == part.scene) part.play - SongPart.REMIX else part.play + (SongPart.REMIX to free)
     return (if (free < bricks.size) this else copy(scenes = bricks + Scene(label = label))) to

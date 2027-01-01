@@ -50,10 +50,12 @@ private suspend fun PointerInputScope.detectWaveGestures(slid: BooleanArray, onM
     slid[0] = false
     var moved = Offset.Zero
     var ours = false
+    // N-1-62-2: once it scrolls the page, the gesture stays the page's to its end, a second finger or not.
+    var page = false
     do {
         val event = awaitPointerEvent()
         val pan = event.calculatePan()
-        if (event.changes.count { it.pressed } > 1) {
+        if (!page && event.changes.count { it.pressed } > 1) {
             ours = true
             slid[0] = true
         } else if (!slid[0]) {
@@ -61,6 +63,7 @@ private suspend fun PointerInputScope.detectWaveGestures(slid: BooleanArray, onM
             if (moved.getDistance() > viewConfiguration.touchSlop) {
                 slid[0] = true
                 ours = abs(moved.x) >= abs(moved.y)
+                page = !ours
             }
         }
         if (ours) {

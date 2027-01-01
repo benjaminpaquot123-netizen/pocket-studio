@@ -141,6 +141,62 @@ Le premier remède proposé (une tolérance de plus dans le test) est abandonné
 - `P49CutAskTest`, signalé rouge par P-55 sur sa base : **vert ici** (8 tests, dont les deux qu'il nommait).
 - Relecture neuve : `docs/audits/ultra/paquet-56-corrections-relecture.md`, 0 bloquant, 0 grave.
 
+## Pré-vol large, tête finale
+Tête `b125f01919`. Après la correction sont entrées deux fusions de l'intégration, papiers seuls (`af695a1da5` et `eb02f459bb`). Les sept morceaux sont verts et acceptés sur cette tête ; deux l'ont été après un rouge passager, pas expliqué jusqu'au bout :
+- `filtres` : `P57FermeSansMemoireTest#aMarkCutShortStillSaysIt`, `FileNotFoundException` (ligne 88). Cause lue dans le code, pas reproduite : `killedAtClose()` (`P57PadBenchTest.kt`) copie `projects/` pendant que la sauvegarde renomme son fichier temporaire. Six rejeux verts.
+- `prevol-classes`, sur `778fad41f5` : `TutoJourneyPart1Test`, [afro_house Facile] `theWholeCourse`, `AssertionError`. Vert au rejeu, cause inconnue.
+
+Les deux classes sont vertes dans la CI 1254.
+Balayage du tuto, même tête : 0 bloqué, 0 grave neuf (14 `texte-coupe`, 8 `deja-fait-faux`, 5 `nom-cite-absent`, comme au paquet 55).
+
+## CI 1254 : rouge
+Une seule CI complète, sur `b125f01919` (id 53112351764). Rouges : tests de l'appli, lots 2, 4, 7, 8 et 9 sur 9, et « Build, unit tests, screenshots ». Le reste est vert : moteur, bancs de son, émulateur, séparation, contrôles rapides, APK. Juge lu par la CI : **1174** (avant 1175).
+
+Sept tests rouges, rouges aussi à la relance interne du travail et rejoués ici à l'identique. Mesure : rejeu sans cache de chaque fusion, puis des commits du lot, jusqu'au premier rouge.
+
+| Test | Lot | Dernier vert | Premier rouge |
+|---|---|---|---|
+| `C18t85GelTest#control_theInstrumentTakesOverFromItsFrozenSoundWhenThePartLoops` | P-35 | `ccfcf871d7` | `d036acf908` (S-85-1) |
+| `C18t89LimitsTest#undoIsNotOfferedWithTheSameWordsSaidOfAnotherSound` | P-41 | `7c0e1c8b63` | `2248b6771c` (S-21-5) |
+| `C18t89LimitsTest#aPlaitsOrA303SoundReplacedCanBeBroughtBack` | P-41 | `7c0e1c8b63` | `2248b6771c` (S-21-5) |
+| `CutShelfWiredTest#openingKeepsNothingUntilSent` | P-49 | `2805872604` | `64d0a8b937` (S-coupe-2) |
+| `ShelfUndoTest#anotherPieceAfterASendKeepsTheFirst` | P-49 | `2805872604` | `64d0a8b937` (S-coupe-2) |
+| `BoutStaysUntilPlacedTest#refusedTwiceStaysOnePiece` | P-49 | `2805872604` | `64d0a8b937` (S-coupe-2) |
+| `HumanRemixJourneyTest#aSongsVoiceGoesIntoTheProjectWithTouchesOnly` | P-49 | `e25b10074c` | `ff69788517` (S-46-5) |
+
+Messages :
+- C18t85GelTest : « the song goes on, or its part loops ».
+- CutShelfWiredTest : « « Un bout » sent is in the workshop expected:<1> but was:<0> » ; ShelfUndoTest : attendu 1, trouvé 0 ; BoutStaysUntilPlacedTest : « List is empty. ».
+- HumanRemixJourneyTest : le message lu est « « Voix 1 » est sur le pad live 1. Coupé à la mesure… » au lieu de « Le pad N reçoit « Voix 1 » ».
+
+`C18t85GelTest` et `ShelfUndoTest` étaient donnés pour rouges connus d'avant ce paquet. **Ils sont verts sur la base `b83ea458be`** : ce sont de vrais rouges du paquet.
+
+Pistes lues, à trancher par qui répare :
+- S-85-1 : le test attend qu'ajouter une piste fasse boucler la partie ; P-35 a voulu l'inverse pour une piste vide. Le test décrit sans doute l'ancien comportement : il lui faut un autre geste qui fait boucler la partie.
+- S-21-5 : « gardé » n'est dit qu'une fois le fichier écrit. `p-41-rapport.md` dit que `KeptSoundTest` a été adapté ; `C18t89LimitsTest` ne l'a pas été.
+- S-coupe-2 : le bout n'entre à l'atelier qu'à son arrivée (`CutModel.kt:198`, `sent()`). Trois tests l'attendent dès l'envoi : à trancher entre le test et l'appli.
+- S-46-5 : la réponse du tableau change de place. Pas établi si un vrai doigt tombe maintenant sur « pad live » au lieu de « pad » : à regarder dans l'appli d'abord.
+
+Le relancement des jobs rouges n'a pas été fait : les sept sont rouges à chaque passage, ici comme là-bas.
+Instable connu revu : `P35StemTempoTest#nothingElseChanges`, rouge puis vert dans le même travail.
+
+BenStudio Test en entier sur `b125f01919` : **vert dans la CI**, 93 classes, 713 tests, 0 rouge, 0 sauté. Ici, `SimuCma47EtatsTest#veryLargeTextSmall` s'était figé une heure, arrêté à la main, cause inconnue ; rejoué seul sur la même tête : vert (20 tests, 22 min).
+
+## Captures
+973 périmées, 942 au paquet 55 : 31 de plus. En comparant les images des CI 1253 et 1254, j'en trouve 27 de plus ; l'écart de 4 n'est pas expliqué. Regardées, rien de cassé. Aucune réenregistrée.
+- Sans image de référence : tuto de l'Acid (es, fr, it, pt-BR), glossaire, curseurs dans les deux sens de lecture, accords et guide de T18-09.
+- Arabe : curseur du volume du métronome rempli dans le bon sens ; « المزج » devient « المكس » dans un titre du tuto.
+- Glossaire : « Sans ▸ Avec » en simple texte au lieu de deux pastilles.
+- « Partager ma perf » : bouton « Écouter » ajouté en haut.
+- Structure et ligne du temps : zoom couché au lieu de debout.
+- Studio : « Buffer » devient « Mémoire tampon ».
+
+À regarder un jour : petite flèche du glossaire un peu haute ; libellé de la touche Sol rogné sur le mini clavier de l'Acid en grand texte (ancienneté inconnue, pas de référence).
+
+## Pour le paquet 57
+- `P57PadBenchTest.kt`, `killedAtClose()` : passer un fichier disparu pendant la copie (test seul).
+
 ## Ce qui n'est pas vert
-- Pré-vol large : tous les morceaux sont à rejouer, le code a changé.
-- CI complète : pas lancée. Captures périmées : pas encore comptées.
+- CI 1254 : rouge, sept tests (ci-dessus). Le paquet ne peut pas entrer.
+- Après correction : pré-vol large, balayage du tuto, BenStudio Test et CI sont à rejouer.
+- Trois instables neufs, `P57FermeSansMemoireTest`, `TutoJourneyPart1Test` et `SimuCma47EtatsTest` : `docs/audits/ultra/INSTABLES.md`.

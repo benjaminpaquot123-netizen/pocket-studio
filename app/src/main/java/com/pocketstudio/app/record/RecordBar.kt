@@ -33,7 +33,6 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -336,7 +335,8 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
             } else {
                 RecDot()
                 TakeWords(ui, take, Modifier.weight(1f).height(height - LOW_PAD))
-                UndoLast(ui, actions)
+                val side = undoLastWidth(undoLastWord(take.source), ui, take, width - LOW_EDGE * 2 - REC_DOT - lowStopWidth() - LOW_GAP * 3, height - LOW_PAD)
+                UndoLast(ui, undoLastWord(take.source), side, actions)
             }
             Button(
                 onClick = actions.record,
@@ -353,20 +353,58 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
     }
 }
 
+/** What « ↶ » takes off a take played on [source]: one at a time, the last one (V2-358). */
+private fun undoLastWord(source: TakeSource): String = if (source == TakeSource.KEYS) tr("Dernière note") else tr("Dernier coup")
+
+/**
+ * How wide « ↶ » is, over its [word] on two lines: as wide as they ask in [room], that it shares with [TakeWords], as long
+ * as those still read whole; 48 dp at least. The same all along the take: nothing moves under the finger.
+ */
+@Composable
+private fun undoLastWidth(word: String, ui: RecordBarUi, take: NoteTakeUi, room: Dp, height: Dp): Dp {
+    val type = MaterialTheme.typography
+    val reads = wordsRead()
+    val style = undoLastStyle()
+    val title = tr("Enregistrement")
+    val counter = ui.counter()?.substringAfterLast(" · ")?.replace(Regex("[0-9]+"), "00")
+    val kept = (if (take.source == TakeSource.KEYS) take.copy(notes = 99, hits = 0) else take.copy(notes = 0, hits = 99)).shortSummary()
+    return remember(reads, word, title, counter, kept, room, height, style) {
+        val wanted = generateSequence(48.dp) { it + 2.dp }.takeWhile { it < 96.dp }.firstOrNull { reads(word, style, it - UNDO_EDGE, height, 2, 1f) } ?: 96.dp
+        generateSequence(wanted) { it - 2.dp }.takeWhile { it > 48.dp }.firstOrNull { side ->
+            reads(title, type.titleMedium.tight(), room - side, height, 1, COUNT_IN_LEAST) &&
+                (counter == null || reads(counter, MonoStyle.tight(), room - side, height, 1, COUNT_IN_LEAST)) &&
+                reads(kept, type.bodySmall.tight(), room - side, height, 1, COUNT_IN_LEAST)
+        } ?: 48.dp
+    }
+}
+
+@Composable
+private fun undoLastStyle() = MaterialTheme.typography.labelSmall.tight()
+
 /** SONS-56: the last note or hit played comes off, the take going on. Always there while it records (greyed until something is played): nothing moves under the finger. */
 @Composable
-private fun UndoLast(ui: RecordBarUi, actions: RecordBarActions) {
-    IconButton(
+private fun UndoLast(ui: RecordBarUi, word: String, width: Dp, actions: RecordBarActions) {
+    val said = tr("Annuler la dernière note jouée")
+    androidx.compose.material3.TextButton(
         onClick = actions.undoLast, enabled = ui.canUndoLast,
-        modifier = Modifier.size(48.dp).testTag("record_undo_last"),
+        shape = RoundedCornerShape(14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+        colors = ButtonDefaults.textButtonColors(contentColor = androidx.compose.material3.LocalContentColor.current),
+        modifier = Modifier.width(width).fillMaxHeight().testTag("record_undo_last").semantics { contentDescription = said },
     ) {
-        Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = tr("Annuler la dernière note jouée"))
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, Modifier.size(18.dp))
+            // V2-358: what goes, said under the arrow as « Arrêter » is under ■.
+            WholeWordsText(word, style = undoLastStyle(), textAlign = TextAlign.Center, minScale = COUNT_IN_LEAST)
+        }
     }
 }
 
 /** [RunningBar]'s room around its words: its edges, and the gaps between its four places. */
 private val LOW_EDGE = 8.dp
 private val LOW_GAP = 6.dp
+private val REC_DOT = 16.dp
+/** « ↶ »'s word never touches the sides of its button. */
+private val UNDO_EDGE = 4.dp
 /** Above and under its words together. */
 private val LOW_PAD = 4.dp
 
@@ -501,7 +539,7 @@ internal fun RecDot() {
     // Tour 10, ANIM-1: the blink steps on the shared grid of what moves (an infinite transition asked for every frame).
     val ms = com.pocketstudio.ui.rememberMovingMillis()
     Box(
-        Modifier.size(16.dp).graphicsLayer { alpha = com.pocketstudio.ui.movingBreath(ms.value, 500, 0.35f, 1f) }
+        Modifier.size(REC_DOT).graphicsLayer { alpha = com.pocketstudio.ui.movingBreath(ms.value, 500, 0.35f, 1f) }
             .clip(CircleShape).background(Neon.Red),
     )
 }

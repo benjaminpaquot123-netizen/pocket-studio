@@ -56,7 +56,7 @@ class P31BibliothequeTest {
     private fun entry(id: String, name: String = "Pack $id", family: String = "") = PackEntry(id, name, "$id.zip", "a".repeat(64), 1_200_000, 60, family = family)
 
     private fun manifest(id: String, vararg sounds: String) =
-        PackManifest(id, "Pack $id", sounds = sounds.mapIndexed { i, n -> PackSound("s$i.flac", n, "kick") })
+        PackManifest(id, "Pack $id", sounds = sounds.mapIndexed { i, n -> PackSound("s$i.flac", "kick", n) })
 
     private var ui by mutableStateOf(LibraryUi(PacksUi(), target = "le pad 1 (Kick)", startKind = "kick"))
 

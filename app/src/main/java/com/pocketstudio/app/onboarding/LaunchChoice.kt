@@ -396,10 +396,11 @@ internal object HomeHeight {
 
     /**
      * S-accueil-2: another project than Pad Live's opens, wherever it was asked: no height left, here nor
-     * written down. The home asked for again already ([wanted]), it is the way back to the song of before: kept.
+     * written down. Kept when the home was asked for again ([wanted]) or shows already, no choice made
+     * there ([shown]): it is the song of before, opened again under it.
      */
     fun opened(id: String, prefs: LaunchPrefs) {
-        if (id == song || wanted) return
+        if (id == song || wanted || shown) return
         leaving(false)
         prefs.homeHeight = 0
     }
@@ -420,6 +421,7 @@ internal object HomeHeight {
 
     /** The home left the screen, scrolled to [at]. */
     fun left(at: Int, prefs: LaunchPrefs) {
+        shown = false
         if (leaving) height = at
         leaving = false
         written = prefs

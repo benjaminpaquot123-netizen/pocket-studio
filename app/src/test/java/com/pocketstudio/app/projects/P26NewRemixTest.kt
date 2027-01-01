@@ -56,6 +56,7 @@ class P26NewRemixTest {
         h.start(simple = false)
         val first = CurrentProject.get(h.app)
         val before = h.vm.project.value
+        val store = ProjectStore(java.io.File(h.app.filesDir, "projects"))
         tap("top_projects")
         tap("project_new")
         if (!has("starter_remix")) tap("start_others")
@@ -65,5 +66,16 @@ class P26NewRemixTest {
         assertTrue("still in the song that was open", made != null)
         assertEquals("Remix", made!!.name)
         assertEquals("the song that was open", before, h.vm.project.value)
+        assertEquals("its file", before.scenes, store.load(first)!!.scenes)
+    }
+
+    /** With no song left on the phone too: the way is there, as it makes its own. */
+    @Test
+    fun theWayIsThereWithNoSongOpen() {
+        compose.setContent {
+            com.pocketstudio.ui.PocketStudioTheme { NewProjectPage(emptyList(), com.pocketstudio.app.library.QuickUi(), ProjectsActions(), close = {}) }
+        }
+        tap("start_others")
+        compose.onNodeWithTag("starter_remix").performScrollTo().assertExists()
     }
 }

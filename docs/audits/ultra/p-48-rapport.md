@@ -64,6 +64,7 @@ chemin: Découpe, coupe zoomée arrêtée à la limite | test: P48CutScreenTest#
 chemin: Découpe, « Attaques » puis autre piste | test: P48CutScreenTest#attacksAskedWaitOnTheirStem
 chemin: Découpe, retour sur une piste jamais touchée | test: P48CutScreenTest#theFirstCutsOfAStemNeverTouchedAreThereOnComingBack
 chemin: Découpe, « Attaques » sans résultat puis retour | test: P48CutScreenTest#attacksNotFoundAreStillSaidOnComingBack
+chemin: Découpe, « Attaques » sans résultat puis premières coupes arrivées | test: P48CutScreenTest#attacksNotFoundAreStillSaidOnceTheFirstCutsCame
 chemin: Découpe, premières coupes trouvées après le départ | test: P48CutScreenTest#firstCutsFoundOnceTheStemWasLeftAreThereOnComingBack
 chemin: Découpe, « Boucle » puis ↶ | test: P48CutScreenTest#theLoopTakenBackGoesRoundNoMore
 chemin: Découpe, téléphone couché | test: P48CutScreenTest#lyingDownTheSendButtonsAreInSight
@@ -96,7 +97,7 @@ Chacun cite dans le code la phrase qui le remplace.
 - Après une fermeture, ↷ ne revient pas et ↶ garde ses dix derniers pas.
 - Un envoi vers « Ma bibliothèque » coupé par la fermeture n'est pas signalé : il ne pose rien dans le projet.
 - La mémoire de la découpe reste sur ce téléphone : elle ne suit pas un projet copié ailleurs.
-- Un projet supprimé laisse son petit fichier de mémoire jusqu'à ce que trente autres le remplacent.
+- Un projet supprimé laisse son petit fichier de mémoire jusqu'à ce que trente autres le remplacent ; la marque d'un envoi coupé, quelques octets, y reste si le projet est supprimé sans avoir été rouvert.
 - À l'ouverture, cette mémoire se lit sur le fil de l'écran : un petit fichier, une fois par projet.
 
 
@@ -107,7 +108,8 @@ Code testé : `dc9a7f00b34751dfe67d8a332d2532edbe159180`.
 - Tests des lots de la base (RepGel, P-14, P-44, P-47, P-55, P-57, P-58) et RetouchAsksTest : verts.
 - `:project-model:test` en entier : 2745 tests, 1 rouge hérité, 1 sauté.
 - Garde transverse entière : 48 classes de l'appli, 757 tests, verte ; sa partie « langues » est rouge du seul rouge hérité d'I18nCatalogTest.
-- Écran de la découpe regardé en entier sur captures (avant les deux derniers verts, qui n'y changent que des textes) : rien ne dépasse, rien ne se coupe.
+- Self-test du banc sur `a979cda769` : vert, 401 verts, 0 rouge, 168 sautés (tous connus du banc).
+- Écran de la découpe regardé en entier sur captures (avant les deux derniers verts : ils changent des textes et le temps où un message reste, pas la mise en page ; le message bref de la page Remix n'a pas été capturé) : rien ne dépasse, rien ne se coupe.
 
 ## Ce qui n'est pas vert
 Deux rouges hérités, aucun du lot.

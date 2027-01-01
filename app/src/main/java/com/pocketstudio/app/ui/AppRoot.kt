@@ -32,8 +32,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pocketstudio.model.track
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.settleIn
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 
@@ -325,10 +327,23 @@ fun AppRoot() {
     com.pocketstudio.app.report.BugReportHost(bugVm, com.pocketstudio.model.DefaultNames.shown(bugProject.name))
 }
 
-/** What the whole app knows of the user's sounds on this phone: the kits' names. */
+/** What the whole app knows of the user's sounds on this phone: the kits' names, and a change of the library that could not be kept. */
 @Composable
 private fun PhoneLibrary(rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel) {
     // S-n9-2: a kit's name is read whole on its chip.
     val packs by rhythmVm.packsOnPhone.collectAsStateWithLifecycle()
     LaunchedEffect(packs) { com.pocketstudio.app.rhythm.kitsOnPhone = packs.map { it.name }.toSet() }
+    // N-06-1: with the library on, it says it itself.
+    val sounds = com.pocketstudio.app.library.MySoundLibrary
+    val trouble by sounds.trouble.collectAsStateWithLifecycle()
+    val open by sounds.open.collectAsStateWithLifecycle()
+    LaunchedEffect(trouble, open) {
+        val t = trouble
+        if (t != com.pocketstudio.app.library.MySoundLibrary.Trouble.NOT_WRITTEN || open > 0) return@LaunchedEffect
+        // A library only rebuilt by Android (the system's text size) is back meanwhile.
+        delay(300)
+        val words = com.pocketstudio.app.library.troubleNotice(t)
+        rhythmVm._notice.update { listOfNotNull(it, words).distinct().joinToString("\n\n") }
+        sounds.troubleRead()
+    }
 }

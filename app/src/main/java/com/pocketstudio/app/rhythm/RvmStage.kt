@@ -43,11 +43,29 @@ internal fun RhythmViewModel.stageScene(index: Int, afterSteps: Int, part: SongP
     dropAloneEnd(); NativeEngine.setStaging(true)
     pushPart(project.value, index, part)
     NativeEngine.setStaging(false)
+    placeRemixFor(songStep.takeIf { restartsSong })
     // A scene alone (not a song part) plays outside the song.
     NativeEngine.armSceneSwap(afterSteps, restartsSong, songStep, leavesSong = part == null && !restartsSong)
     val p = project.value
     waitingSent = Waiting(afterSteps, songStep, p.stepsPerBar, partContent(p, index, part))
     watchSwaps()
+}
+
+/** Where the remix started for the scene heard alone, and the song step it was placed on since (main thread only). */
+private val remixBeforeJump = java.util.WeakHashMap<RhythmViewModel, Pair<Int, Int>>()
+
+/**
+ * S-19-1: a scene heard alone goes into the song on [songStep]: the engine starts the remix's song from the frame it was
+ * given (moveStems, Engine.cpp), so that is the one of the part entered, not of the part heard. Null: a scene alone waits
+ * instead, and the start is the one it was. In the song already, the engine moves it by itself.
+ */
+private fun RhythmViewModel.placeRemixFor(songStep: Int?) {
+    if (_sessionUi.value.songIndex >= 0) return
+    val p = project.value
+    val before = remixBeforeJump.remove(this)?.takeIf { it.second == remixFromLive }?.first ?: remixFromLive
+    remixFromLive = songStep?.let { remixFrom(p, it, p.scene) } ?: before
+    if (songStep != null) remixBeforeJump[this] = before to remixFromLive
+    pushRemixStart(p)
 }
 
 /** Loop and per-scene lanes' settings as [values] (lane index → 0..1) say, like the engine sets them. */

@@ -271,6 +271,14 @@ internal fun editAllOf(ui: TimelineUi, i: Int, actions: TimelineActions, key: St
 /** V2-147: a block of the grid was slid: where a part is moved is said over the grid. */
 internal val LocalTimelineSlid = androidx.compose.runtime.staticCompositionLocalOf<() -> Unit> { {} }
 
+/** V2-422: the way the app's language reads: the time runs from left to right, the sheets over it do not. */
+private val LocalTimelineDirection = androidx.compose.runtime.staticCompositionLocalOf { androidx.compose.ui.unit.LayoutDirection.Ltr }
+
+/** What opens over the grid (a sheet, a menu, a question), read the way the app's language reads. */
+@Composable
+private fun InReadingDirection(content: @Composable () -> Unit) =
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides LocalTimelineDirection.current, content = content)
+
 /** A short word over the grid, said for a while (V2-421, V2-439). */
 internal val LocalTimelineSay = androidx.compose.runtime.staticCompositionLocalOf<(String) -> Unit> { {} }
 
@@ -687,6 +695,7 @@ fun TimelineScreen(
     val ask: (Int) -> Unit = remember { { i -> gestureSaid = 0; said = null; asked = i } }
     androidx.compose.runtime.CompositionLocalProvider(
         LocalTimelineCopied provides copied, LocalTimelineSlid provides { gestureSaid++ }, LocalTimelineAsked provides ask, LocalTimelineSay provides say,
+        LocalTimelineDirection provides androidx.compose.ui.platform.LocalLayoutDirection.current,
     ) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Neon.Background).testTag("timeline_screen")) {
         val density = LocalDensity.current
@@ -1560,34 +1569,36 @@ private fun TimelineRuler(
             drawPath(head, colors.head)
         }
     }
-    sheetFor?.let { i ->
-        val sheet = partSheetUi(p, i)
-        if (sheet == null) {
-            LaunchedEffect(Unit) { sheetFor = null }
-        } else {
-            PartSheet(
-                sheet, onIntent = { val after = it.sheetIndexAfter(p, i); actions.partIntent(i, it); val next = if (partIntentRefused == null) after else i; sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
-                more = timelinePartMore(
-                    p, i, actions, rename = { renaming = p.song.getOrNull(i)?.scene }, copied = LocalTimelineCopied.current,
-                    insertAfter = { sheetFor = null; insertingAfter = i }, moved = { sheetFor = it },
-                ),
-                project = p,
+    InReadingDirection {
+        sheetFor?.let { i ->
+            val sheet = partSheetUi(p, i)
+            if (sheet == null) {
+                LaunchedEffect(Unit) { sheetFor = null }
+            } else {
+                PartSheet(
+                    sheet, onIntent = { val after = it.sheetIndexAfter(p, i); actions.partIntent(i, it); val next = if (partIntentRefused == null) after else i; sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
+                    more = timelinePartMore(
+                        p, i, actions, rename = { renaming = p.song.getOrNull(i)?.scene }, copied = LocalTimelineCopied.current,
+                        insertAfter = { sheetFor = null; insertingAfter = i }, moved = { sheetFor = it },
+                    ),
+                    project = p,
+                )
+            }
+        }
+        insertingAfter?.let { i ->
+            TimelineScenePicker(
+                title = insertTitle(p, i), p = p, current = -1,
+                onPick = { scene -> actions.insertPart(i + 1, scene); insertingAfter = null },
+                onDismiss = { insertingAfter = null },
             )
         }
-    }
-    insertingAfter?.let { i ->
-        TimelineScenePicker(
-            title = insertTitle(p, i), p = p, current = -1,
-            onPick = { scene -> actions.insertPart(i + 1, scene); insertingAfter = null },
-            onDismiss = { insertingAfter = null },
-        )
-    }
-    renaming?.let { scene ->
-        RenameSceneDialog(
-            scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
-            onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null },
-            onDismiss = { renaming = null }, pieceOf = pieceOfPart(p, scene),
-        )
+        renaming?.let { scene ->
+            RenameSceneDialog(
+                scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
+                onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null },
+                onDismiss = { renaming = null }, pieceOf = pieceOfPart(p, scene),
+            )
+        }
     }
 }
 
@@ -2150,141 +2161,145 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
     // V1-209: the number its sheet and its row say.
     val number = partNumber(m.part, p.song, p::sceneLabel)
     Box(Modifier.offset { IntOffset(m.x.roundToInt(), m.y.roundToInt()) }.size(1.dp)) {
-        ScaledDropdownMenu(expanded = picking == null && !inserting && !sheet && renaming == null, onDismissRequest = close) {
-            val trackName = ui.rows.firstOrNull { it.key == key }?.name?.let(DefaultNames::shown)
-            Text(
-                (number?.let { tr("Partie %d", it) + " · " } ?: "") + p.sceneTitle(part.scene) + (trackName?.let { " · $it" } ?: ""),
-                style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            )
-            val stem = m.key?.let(Remix::stemOfKey)
-            if (stem != null) StemEditItems(p, stem, (p.partSpans.getOrNull(m.part)?.start ?: 0) + m.bar * p.stepsPerBar, actions, close)
-            if (key != null) {
-                DropdownMenuItem(
-                    text = { Text(editorName(key)) }, leadingIcon = { Icon(Icons.Filled.Edit, null) },
-                    onClick = { close(); actions.openEditor(m.part, key) }, modifier = Modifier.testTag("tl_open"),
-                )
-                val on = part.plays(key)
-                DropdownMenuItem(
-                    text = { Text(if (on) tr("Couper la piste dans cette partie") else tr("Remettre la piste dans cette partie")) },
-                    leadingIcon = { Icon(if (on) Icons.Filled.Remove else Icons.Filled.Add, null) },
-                    onClick = { close(); actions.togglePartTrack(m.part, key) }, modifier = Modifier.testTag("tl_toggle"),
-                )
-                if (!key.startsWith("audio:") && key != SongPart.REMIX) {
-                    DropdownMenuItem(
-                        // V1-047: only this track plays the part chosen: said before the choice.
-                        text = {
-                            Column {
-                                Text(tr("Changer de partie…"))
-                                if (trackName != null) MenuNote(tr("%s seulement", trackName), "tl_scene_only")
-                            }
-                        }, leadingIcon = { Icon(Icons.Filled.SwapVert, null) },
-                        onClick = { picking = key }, modifier = Modifier.testTag("tl_scene"),
-                    )
-                }
-                HorizontalDivider()
-            }
-            if (part.bars == null) {
-                DropdownMenuItem(
-                    text = { Text(tr("Une fois de plus (× %d)", part.repeats + 1)) }, leadingIcon = { Icon(Icons.Filled.Add, null) },
-                    enabled = part.repeats < SongPart.MAX_REPEATS,
-                    onClick = { close(); actions.setRepeats(m.part, part.repeats + 1) }, modifier = Modifier.testTag("tl_more"),
-                )
-                DropdownMenuItem(
-                    text = { Text(tr("Une fois de moins (× %d)", (part.repeats - 1).coerceAtLeast(1))) }, leadingIcon = { Icon(Icons.Filled.Remove, null) },
-                    enabled = part.repeats > 1,
-                    onClick = { close(); actions.setRepeats(m.part, part.repeats - 1) }, modifier = Modifier.testTag("tl_less"),
-                )
-            }
-            DropdownMenuItem(
-                text = {
-                    Column {
-                        Text(if (cutAt != null) tr("Couper la partie à la mesure %d", songBar + cutAt + 1) else tr("Couper la partie"))
-                        if (cutAt == null) whyNoCut(part, full)?.let { MenuNote(it, "tl_split_why") }
-                    }
-                },
-                leadingIcon = { Icon(Icons.Filled.ContentCut, null) }, enabled = cutAt != null,
-                onClick = { close(); if (cutAt != null) actions.splitPart(m.part, cutAt) }, modifier = Modifier.testTag("tl_split"),
-            )
-            DropdownMenuItem(
-                text = { Text(tr("Dupliquer la partie")) }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) }, enabled = !full,
-                onClick = { close(); copied(m.part); actions.duplicatePart(m.part) }, modifier = Modifier.testTag("tl_duplicate"),
-            )
-            DropdownMenuItem(
-                text = { Text(tr("Insérer une partie après…")) }, leadingIcon = { Icon(Icons.Filled.Add, null) }, enabled = !full,
-                onClick = { inserting = true }, modifier = Modifier.testTag("tl_insert"),
-            )
-            // The part sheet's intentions, the same list as in the Morceau tab's sheet.
-            if (sheetUi != null) {
-                HorizontalDivider()
+        InReadingDirection {
+            ScaledDropdownMenu(expanded = picking == null && !inserting && !sheet && renaming == null, onDismissRequest = close) {
+                val trackName = ui.rows.firstOrNull { it.key == key }?.name?.let(DefaultNames::shown)
                 Text(
-                    tr("Transformer la partie"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
+                    (number?.let { tr("Partie %d", it) + " · " } ?: "") + p.sceneTitle(part.scene) + (trackName?.let { " · $it" } ?: ""),
+                    style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
-                partChoices(sheetUi).filter { it.inMenu }.forEach { c ->
+                val stem = m.key?.let(Remix::stemOfKey)
+                if (stem != null) StemEditItems(p, stem, (p.partSpans.getOrNull(m.part)?.start ?: 0) + m.bar * p.stepsPerBar, actions, close)
+                if (key != null) {
                     DropdownMenuItem(
-                        text = { Text(c.label) }, leadingIcon = { Icon(c.icon, null) }, enabled = c.enabled,
-                        onClick = { close(); actions.partIntent(m.part, c.intent) }, modifier = Modifier.testTag("tl_${c.tag}"),
+                        text = { Text(editorName(key)) }, leadingIcon = { Icon(Icons.Filled.Edit, null) },
+                        onClick = { close(); actions.openEditor(m.part, key) }, modifier = Modifier.testTag("tl_open"),
+                    )
+                    val on = part.plays(key)
+                    DropdownMenuItem(
+                        text = { Text(if (on) tr("Couper la piste dans cette partie") else tr("Remettre la piste dans cette partie")) },
+                        leadingIcon = { Icon(if (on) Icons.Filled.Remove else Icons.Filled.Add, null) },
+                        onClick = { close(); actions.togglePartTrack(m.part, key) }, modifier = Modifier.testTag("tl_toggle"),
+                    )
+                    if (!key.startsWith("audio:") && key != SongPart.REMIX) {
+                        DropdownMenuItem(
+                            // V1-047: only this track plays the part chosen: said before the choice.
+                            text = {
+                                Column {
+                                    Text(tr("Changer de partie…"))
+                                    if (trackName != null) MenuNote(tr("%s seulement", trackName), "tl_scene_only")
+                                }
+                            }, leadingIcon = { Icon(Icons.Filled.SwapVert, null) },
+                            onClick = { picking = key }, modifier = Modifier.testTag("tl_scene"),
+                        )
+                    }
+                    HorizontalDivider()
+                }
+                if (part.bars == null) {
+                    DropdownMenuItem(
+                        text = { Text(tr("Une fois de plus (× %d)", part.repeats + 1)) }, leadingIcon = { Icon(Icons.Filled.Add, null) },
+                        enabled = part.repeats < SongPart.MAX_REPEATS,
+                        onClick = { close(); actions.setRepeats(m.part, part.repeats + 1) }, modifier = Modifier.testTag("tl_more"),
+                    )
+                    DropdownMenuItem(
+                        text = { Text(tr("Une fois de moins (× %d)", (part.repeats - 1).coerceAtLeast(1))) }, leadingIcon = { Icon(Icons.Filled.Remove, null) },
+                        enabled = part.repeats > 1,
+                        onClick = { close(); actions.setRepeats(m.part, part.repeats - 1) }, modifier = Modifier.testTag("tl_less"),
                     )
                 }
                 DropdownMenuItem(
-                    text = { Text(tr("Énergie, longueur, plus…")) }, leadingIcon = { Icon(Icons.Filled.Tune, null) },
-                    onClick = { sheet = true }, modifier = Modifier.testTag("tl_part_sheet"),
+                    text = {
+                        Column {
+                            Text(if (cutAt != null) tr("Couper la partie à la mesure %d", songBar + cutAt + 1) else tr("Couper la partie"))
+                            if (cutAt == null) whyNoCut(part, full)?.let { MenuNote(it, "tl_split_why") }
+                        }
+                    },
+                    leadingIcon = { Icon(Icons.Filled.ContentCut, null) }, enabled = cutAt != null,
+                    onClick = { close(); if (cutAt != null) actions.splitPart(m.part, cutAt) }, modifier = Modifier.testTag("tl_split"),
                 )
-                HorizontalDivider()
-            }
-            DropdownMenuItem(
-                text = { Text(tr("Boucler sur cette partie")) }, leadingIcon = { Icon(Icons.Filled.Repeat, null) },
-                onClick = { close(); actions.setLoop(m.part..m.part) }, modifier = Modifier.testTag("tl_loop"),
-            )
-            if (m.lane != null) {
                 DropdownMenuItem(
-                    text = { Text(tr("Modifier la courbe dans Mix")) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.ShowChart, null) },
-                    onClick = { close(); actions.openLane(m.lane) }, modifier = Modifier.testTag("tl_lane"),
+                    text = { Text(tr("Dupliquer la partie")) }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) }, enabled = !full,
+                    onClick = { close(); copied(m.part); actions.duplicatePart(m.part) }, modifier = Modifier.testTag("tl_duplicate"),
+                )
+                DropdownMenuItem(
+                    text = { Text(tr("Insérer une partie après…")) }, leadingIcon = { Icon(Icons.Filled.Add, null) }, enabled = !full,
+                    onClick = { inserting = true }, modifier = Modifier.testTag("tl_insert"),
+                )
+                // The part sheet's intentions, the same list as in the Morceau tab's sheet.
+                if (sheetUi != null) {
+                    HorizontalDivider()
+                    Text(
+                        tr("Transformer la partie"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                    partChoices(sheetUi).filter { it.inMenu }.forEach { c ->
+                        DropdownMenuItem(
+                            text = { Text(c.label) }, leadingIcon = { Icon(c.icon, null) }, enabled = c.enabled,
+                            onClick = { close(); actions.partIntent(m.part, c.intent) }, modifier = Modifier.testTag("tl_${c.tag}"),
+                        )
+                    }
+                    DropdownMenuItem(
+                        text = { Text(tr("Énergie, longueur, plus…")) }, leadingIcon = { Icon(Icons.Filled.Tune, null) },
+                        onClick = { sheet = true }, modifier = Modifier.testTag("tl_part_sheet"),
+                    )
+                    HorizontalDivider()
+                }
+                DropdownMenuItem(
+                    text = { Text(tr("Boucler sur cette partie")) }, leadingIcon = { Icon(Icons.Filled.Repeat, null) },
+                    onClick = { close(); actions.setLoop(m.part..m.part) }, modifier = Modifier.testTag("tl_loop"),
+                )
+                if (m.lane != null) {
+                    DropdownMenuItem(
+                        text = { Text(tr("Modifier la courbe dans Mix")) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.ShowChart, null) },
+                        onClick = { close(); actions.openLane(m.lane) }, modifier = Modifier.testTag("tl_lane"),
+                    )
+                }
+                DropdownMenuItem(
+                    text = { Text(tr("Retirer la partie du morceau")) }, leadingIcon = { Icon(Icons.Filled.Delete, null) },
+                    onClick = { close(); actions.removePart(m.part) }, modifier = Modifier.testTag("tl_remove"),
                 )
             }
-            DropdownMenuItem(
-                text = { Text(tr("Retirer la partie du morceau")) }, leadingIcon = { Icon(Icons.Filled.Delete, null) },
-                onClick = { close(); actions.removePart(m.part) }, modifier = Modifier.testTag("tl_remove"),
-            )
         }
     }
-    picking?.let { k ->
-        TimelineScenePicker(
-            title = tr("Partie %1\$d : ce que joue %2\$s", number, ui.rows.firstOrNull { it.key == k }?.name?.let(DefaultNames::shown) ?: k),
-            p = p,
-            current = part.sceneFor(k),
-            onPick = { scene -> actions.setPartScene(m.part, k, scene); close() },
-            onDismiss = close,
-        )
-    }
-    if (sheet && sheetUi != null) {
-        // F41-B (SEA-50): a long press gives the Morceau list's sheet, Renommer and Insérer après included.
-        PartSheet(
-            sheetUi, onIntent = { actions.partIntent(m.part, it); if (it == PartIntent.EditAll) { close(); editAllOf(ui, m.part, actions, key) } },
-            close = { sheet = false; if (renaming == null && !inserting) close() },
-            more = timelinePartMore(
-                p, m.part, actions, rename = { sheet = false; renaming = part.scene }, copied = copied,
-                insertAfter = { sheet = false; inserting = true },
-                // The menu stays on the part it was opened on: a move there would leave the sheet on its neighbour.
-                moves = false,
-            ),
-            project = p,
-        )
-    }
-    renaming?.let { scene ->
-        RenameSceneDialog(
-            scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
-            onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null; close() },
-            onDismiss = { renaming = null; close() }, pieceOf = pieceOfPart(p, scene),
-        )
-    }
-    if (inserting) {
-        TimelineScenePicker(
-            title = insertTitle(p, m.part), p = p, current = -1,
-            onPick = { scene -> actions.insertPart(m.part + 1, scene); close() },
-            onDismiss = close,
-        )
+    InReadingDirection {
+        picking?.let { k ->
+            TimelineScenePicker(
+                title = tr("Partie %1\$d : ce que joue %2\$s", number, ui.rows.firstOrNull { it.key == k }?.name?.let(DefaultNames::shown) ?: k),
+                p = p,
+                current = part.sceneFor(k),
+                onPick = { scene -> actions.setPartScene(m.part, k, scene); close() },
+                onDismiss = close,
+            )
+        }
+        if (sheet && sheetUi != null) {
+            // F41-B (SEA-50): a long press gives the Morceau list's sheet, Renommer and Insérer après included.
+            PartSheet(
+                sheetUi, onIntent = { actions.partIntent(m.part, it); if (it == PartIntent.EditAll) { close(); editAllOf(ui, m.part, actions, key) } },
+                close = { sheet = false; if (renaming == null && !inserting) close() },
+                more = timelinePartMore(
+                    p, m.part, actions, rename = { sheet = false; renaming = part.scene }, copied = copied,
+                    insertAfter = { sheet = false; inserting = true },
+                    // The menu stays on the part it was opened on: a move there would leave the sheet on its neighbour.
+                    moves = false,
+                ),
+                project = p,
+            )
+        }
+        renaming?.let { scene ->
+            RenameSceneDialog(
+                scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
+                onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null; close() },
+                onDismiss = { renaming = null; close() }, pieceOf = pieceOfPart(p, scene),
+            )
+        }
+        if (inserting) {
+            TimelineScenePicker(
+                title = insertTitle(p, m.part), p = p, current = -1,
+                onPick = { scene -> actions.insertPart(m.part + 1, scene); close() },
+                onDismiss = close,
+            )
+        }
     }
 }
 

@@ -355,6 +355,7 @@ private fun SmallAnswers(shell: Shell) {
     BigViewLoopSaid(shell)
     LessonSilentAtHome(shell)
     GuideInWizard(shell)
+    NewRemixMade(shell)
 }
 
 /** The line of a take that grows its loop. */
@@ -406,4 +407,20 @@ private fun LessonSilentAtHome(shell: Shell) {
 private fun GuideInWizard(shell: Shell) {
     val withGuide by shell.firstSongNextState
     LaunchedEffect(withGuide) { com.pocketstudio.app.library.WizardWithGuide.on = withGuide }
+}
+
+/** V1-086: « Extraire la voix d'une chanson » in « Nouveau morceau »: a song of its own, opened on its Remix. */
+@Composable
+private fun NewRemixMade(shell: Shell) {
+    val asked = com.pocketstudio.app.projects.NewRemix.asked
+    LaunchedEffect(asked) {
+        if (!asked) return@LaunchedEffect
+        com.pocketstudio.app.projects.NewRemix.asked = false
+        shell.projectsVm.create(com.pocketstudio.model.Project(name = "Remix")) { id ->
+            shell.launch.settled()
+            shell.openRemix()  // kept across the rebuild the new project brings
+            shell.tabAskedState.value = true
+            shell.openProject(id)
+        }
+    }
 }

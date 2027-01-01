@@ -134,6 +134,8 @@ private fun RhythmViewModel.sayVoiceLeftOut(from: Int, to: Int) {
 
 /** Time signature [beats]/4: the drum loop keeps its number of bars (up to 64 steps). */
 internal fun RhythmViewModel.setBeatsPerBarBody(beats: Int) {
+    // S-78-3: a change of part the watch has not seen yet is followed first, or the edit would go to the part just left.
+    sceneHeard()
     session.edit { it.withBeatsPerBar(beats) }
     syncEngine()
     // C18-rythme-140: what waits for its turn was sent, and its swap armed, in the old metre.

@@ -171,9 +171,12 @@ internal fun RhythmViewModel.clearAutomationBody(index: Int) {
 /** Drawing: [value] 0..1 on [step] (null erases). Consecutive strokes merge into one undo step. */
 internal fun RhythmViewModel.setAutomationPointBody(index: Int, step: Int, value: Float?) {
     val was = project.value.automation.getOrNull(index) ?: return
-    session.edit("auto-$index") { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) l.withPoint(step, value, p.scene) else l }) }
+    // S-78-3: the point goes to the part whose curve was touched, even when the song changed part under the finger.
+    val on = project.value.scene
+    sceneHeard()
+    session.edit("auto-$index") { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) l.withPoint(step, value, on) else l }) }
     val mode = project.value.automation[index].mode
-    if (NativeEngine.isAvailable && mode != AutomationLane.SONG && !(mode == AutomationLane.PER_SCENE && editsWait)) {
+    if (NativeEngine.isAvailable && mode != AutomationLane.SONG && (mode != AutomationLane.PER_SCENE || (on == project.value.scene && !editsWait))) {
         NativeEngine.setAutomationPoint(index, step, value?.coerceIn(0f, 1f))
         if (!was.drawsNothing(project.value.scene)) giveKnobBackIfEmpty(index, mixerToo = true)
     }

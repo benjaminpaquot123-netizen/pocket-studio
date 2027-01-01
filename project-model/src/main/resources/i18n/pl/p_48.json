@@ -8,5 +8,7 @@
   "Annulé : %s en moins.": "Cofnięto, zabrano: %s.",
   "Encore en place : %s.": "Nadal na miejscu: %s.",
   "Laissé de côté (pas de son) : %s.": "Pominięto (brak dźwięku): %s.",
-  "À la place de : %s.": "W miejsce: %s."
+  "À la place de : %s.": "W miejsce: %s.",
+  "L'appli s'est fermée pendant l'envoi : le son n'est pas posé. Envoie-le à nouveau.": "Aplikacja zamknęła się podczas wysyłania: dźwięk nie został umieszczony. Wyślij go jeszcze raz.",
+  "L'appli s'est fermée pendant l'envoi : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "Aplikacja zamknęła się podczas wysyłania: nie wszystkie kawałki zostały umieszczone. Wyślij jeszcze raz te, których brakuje."
 }

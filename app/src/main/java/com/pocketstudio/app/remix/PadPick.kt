@@ -21,11 +21,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -37,6 +39,8 @@ import com.pocketstudio.app.rhythm.DrumKitInfo
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledAlertDialog
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * Audit ultra round 1, n° 2: no pad is free for a piece of the song (the kit's first eight are
@@ -110,6 +114,9 @@ private fun PlayedMark(modifier: Modifier = Modifier) =
 /** The board's question ([StemBoardState.pick]), wherever the board's pieces are sent from. */
 @Composable
 fun PadPickHost(state: StemBoardState, actions: StemBoardActions) {
+    val context = LocalContext.current
+    val cutShort = remember(actions) { CutVisits.outlive(actions, context); CutVisits.cutShort(actions) }
+    LaunchedEffect(actions) { cutShort() }
     state.pick?.let { pick ->
         CompositionLocalProvider(LocalPlayedPads provides { actions.router()?.playedPads().orEmpty() }) { PadPickDialog(pick.names, actions::pickPad, actions::dismissPick) }
     }
@@ -143,6 +150,12 @@ internal object CutVisits {
         val found = HashMap<String, List<LongRange>>()
         /** Per piece brought up to date: the bounds its pads sound with each set of files they were seen holding. */
         val played = HashMap<String, HashMap<Map<Int, String>, PadBounds>>()
+        /** S-39-8: where the board's project keeps all this on the phone, once a screen of it was open. */
+        var memory: CutMemory? = null
+        /** S-49-3: the pieces on their way when the app was closed, until it is said. */
+        var cutShort = 0
+        /** The pieces on their way now. */
+        var onItsWay = 0
     }
 
     /** What the [pads] playing a piece sound: from [start] to [end], wherever its bars are now. */
@@ -197,6 +210,59 @@ internal object CutVisits {
 
     fun keepPast(actions: StemBoardActions, setId: String, past: CutModel.Past) {
         of(actions)?.past = setId to past
+        save(actions)
+    }
+
+    /**
+     * S-39-8, S-49-3, S-t1803-2: the board of a project knows again what it knew before Android closed the app, and keeps
+     * what it learns from here on. Once per board; a board of no project keeps nothing on the phone.
+     */
+    fun outlive(actions: StemBoardActions, context: android.content.Context) {
+        val board = router(actions)?.takeIf { it.songId.isNotEmpty() } ?: return
+        val seen = of(board) ?: return
+        if (seen.memory != null) return
+        val memory = CutMemory(java.io.File(context.applicationContext.filesDir, CutMemory.FOLDER), board.songId)
+        seen.memory = memory
+        val (known, pending) = memory.read(CutHand.song?.top?.invoke())
+        val since = seen.onPad.isNotEmpty() || seen.past != null || board.cutsPut().isNotEmpty()
+        board.knewCuts(known.cuts)
+        known.bounds.forEach { (key, bounds) -> if (key !in seen.onPad) seen.onPad[key] = bounds }
+        if (seen.past == null) seen.past = known.past
+        seen.cutShort = pending
+        memory.onItsWay(seen.onItsWay)
+        if (since) save(board)
+    }
+
+    /** What the board knows now goes to the phone, off the screen's thread. */
+    fun save(actions: StemBoardActions) {
+        val board = router(actions) ?: return
+        val seen = of(board) ?: return
+        seen.memory?.write(CutMemory.Known(board.cutsPut(), seen.onPad.toMap(), seen.past))
+    }
+
+    /** S-49-3: [pieces] pieces leave for the project (0: they arrived, or were refused and said so). */
+    fun onItsWay(board: StemBoardRouter, pieces: Int) {
+        val seen = of(board) ?: return
+        seen.onItsWay = pieces
+        seen.memory?.onItsWay(pieces)
+    }
+
+    /** S-49-3: says the send the app's closing cut short, if any; the one who asks says it, once. */
+    fun cutShort(actions: StemBoardActions): () -> Unit {
+        val board = router(actions) ?: return {}
+        val seen = of(board) ?: return {}
+        val pieces = seen.cutShort
+        seen.cutShort = 0
+        return { if (pieces > 0 && board.state.value.busy == null) board.cutShort(pieces) }
+    }
+
+    /** What live pad [pad], one of [piece]'s, plays (start, end): by the sound it holds now; null when it is not known. */
+    fun padPlays(actions: StemBoardActions, setId: String, piece: com.pocketstudio.model.ShelfPiece, pad: Int): Pair<Long, Long>? {
+        val board = router(actions) ?: return null
+        val put = board.livePadCut(pad)
+        if (put != null && put.setId == setId && put.stem == piece.stem && (put.piece.isEmpty() || put.piece == piece.id)) return put.startFrame to put.endFrame
+        val file = board.livePadFile(pad)
+        return piece.padCuts[pad]?.takeIf { it.size == 2 && file.isNotEmpty() && piece.padFiles[pad] == file }?.let { it[0] to it[1] }
     }
 
     /** C18-remix-62: what the pads of each piece play, kept as long as the board (null: the empty board, nothing kept). */
@@ -248,6 +314,7 @@ internal object CutVisits {
         seen.update = null
         seen.onPad[key]?.let { seen.onPad[key] = it.copy(start = sel.startFrame, end = sel.endFrame) }
         noted(actions, seen, key)
+        save(actions)
     }
 
     /**
@@ -259,6 +326,7 @@ internal object CutVisits {
         val keys = ids.map { "${sel.setId}/${sel.stem}/$it/$kind/$part" }
         val before = keys.associateWith { onPad[it] }
         keys.forEach { onPad[it] = PadBounds(emptySet(), sel.startFrame, sel.endFrame) }
+        save(actions)
         return before
     }
 
@@ -266,6 +334,7 @@ internal object CutVisits {
     fun given(actions: StemBoardActions, before: Map<String, PadBounds?>) {
         val onPad = of(actions)?.onPad ?: return
         before.forEach { (key, bounds) -> if (bounds == null) onPad.remove(key) else onPad[key] = bounds }
+        save(actions)
     }
 
     /** The same piece (song, stem, start and end) whatever its fades. */
@@ -311,6 +380,72 @@ internal object CutVisits {
     /** The pad asked for and none touched: [sels] went nowhere. */
     fun notSent(actions: StemBoardActions, sels: List<StemSelection>) {
         of(actions)?.let { seen -> seen.onPads.removeAll(sels.map(::same).filterTo(HashSet()) { it in seen.added }); seen.added = emptySet() }
+    }
+}
+
+/**
+ * Lot P-48: what the cut screen and the pads of project [id] must still know once Android closed the app (S-39-8, S-t1803-2),
+ * and whether a send was on its way then (S-49-3). One small file a project in [dir], on this phone only: lost or unreadable,
+ * the project lacks nothing. Written and read one after the other off the screen's thread; only the newest state is written.
+ */
+internal class CutMemory(private val dir: java.io.File, id: String) {
+    class Known(val cuts: Map<String, StemSelection>, val bounds: Map<String, CutVisits.PadBounds>, val past: Pair<String, CutModel.Past>?)
+
+    private val name = id.replace(Regex("[^A-Za-z0-9_-]"), "_").take(80)
+    private val file = java.io.File(dir, "$name.json")
+    private val sending = java.io.File(dir, "$name.envoi")
+    private val next = java.util.concurrent.atomic.AtomicReference<Known?>()
+
+    fun write(known: Known) {
+        if (next.getAndSet(known) == null) later { next.getAndSet(null)?.let { put(file, json(it).toString()) } }
+    }
+
+    fun onItsWay(pieces: Int) = later { if (pieces > 0) put(sending, pieces.toString()) else sending.delete() }
+
+    /** What was kept, and how many pieces were on their way; [top]: the project's step on top. Waits for what is being written. */
+    fun read(top: Any?): Pair<Known, Int> = io.submit<Pair<Known, Int>> {
+        val known = runCatching { known(JSONObject(file.readText()), top) }.getOrNull() ?: Known(emptyMap(), emptyMap(), null)
+        known to (runCatching { sending.readText().trim().toInt() }.getOrNull() ?: 0)
+    }.get()
+
+    private fun later(work: () -> Unit) {
+        io.execute { runCatching(work).onFailure { com.pocketstudio.app.report.AppLog.add("Mémoire de la découpe non gardée (${it.message})") } }
+    }
+
+    /** Whole or not at all: the app may be closed at any time. */
+    private fun put(to: java.io.File, text: String) {
+        val fresh = !to.exists()
+        dir.mkdirs()
+        val part = java.io.File(dir, "${to.name}.part")
+        part.writeText(text)
+        if (!part.renameTo(to)) { part.delete(); error("renommage refusé") }
+        if (fresh) dir.listFiles { f -> f.name.endsWith(".json") }.orEmpty().sortedByDescending { it.lastModified() }.drop(MAX_PROJECTS).forEach { it.delete() }
+    }
+
+    private fun json(known: Known): JSONObject {
+        val o = JSONObject()
+        o.put("cuts", JSONArray(known.cuts.map { (key, s) -> JSONArray(listOf(key, s.setId, s.stem, s.startFrame, s.endFrame, s.fadeInMs, s.fadeOutMs, s.piece)) }))
+        o.put("bounds", JSONArray(known.bounds.map { (key, b) -> JSONArray(listOf(key, b.start, b.end, JSONArray(b.pads.toList()))) }))
+        known.past?.let { (setId, past) -> o.put("song", setId).put("past", past.toJson()) }
+        return o
+    }
+
+    private fun known(o: JSONObject, top: Any?) = Known(
+        rows(o.getJSONArray("cuts")).associateTo(LinkedHashMap()) {
+            it.getString(0) to StemSelection(it.getString(1), it.getInt(2), it.getLong(3), it.getLong(4), it.getInt(5), it.getInt(6), it.getString(7))
+        },
+        rows(o.getJSONArray("bounds")).associate { b ->
+            b.getString(0) to CutVisits.PadBounds(b.getJSONArray(3).let { p -> List(p.length(), p::getInt) }.toSet(), b.getLong(1), b.getLong(2))
+        },
+        o.optJSONObject("past")?.let { past -> runCatching { o.getString("song") to CutModel.Past.of(past, top) }.getOrNull() },
+    )
+
+    private fun rows(a: JSONArray) = List(a.length(), a::getJSONArray)
+
+    companion object {
+        const val FOLDER = "cut-memory"
+        private const val MAX_PROJECTS = 30
+        private val io = java.util.concurrent.Executors.newSingleThreadExecutor { work -> Thread(work, "cut-memory").apply { isDaemon = true } }
     }
 }
 

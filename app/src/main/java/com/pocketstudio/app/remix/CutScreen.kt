@@ -81,6 +81,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -118,7 +119,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun rememberCutModel(ui: StemBoardUi, actions: StemBoardActions): CutModel {
     // Lot F51, SONS-09: back on the screen, the mode and the stem of last time (the pieces chosen are in the cuts kept).
-    val model = remember(ui.setId, ui.frames) { openCutModel(ui, actions) }
+    val context = LocalContext.current
+    val model = remember(ui.setId, ui.frames) { CutVisits.outlive(actions, context); openCutModel(ui, actions) }
     LaunchedEffect(model, actions) {
         androidx.compose.runtime.snapshotFlow { model.mode to model.stem }.collect { (mode, stem) -> CutVisits.keep(actions, ui.setId, mode, stem) }
     }
@@ -409,7 +411,12 @@ fun CutScreen(
     // seconds, or at the end of the next touch; « OK » still closes it sooner. A work under way (busy) stays.
     // Lot F51, SONS-09 (its acceptance sentence wins over tour 8 R, which kept a message from before on arrival without
     // moving the column, CutStaleMessageTest): a message left from before is not shown again on arrival.
-    LaunchedEffect(Unit) { work.value.let { if (it.message != null && it.busy == null) actions.dismissMessage() } }
+    // S-49-3: a send cut short by the app closing is news, not a message from before: said once that one is gone.
+    val cutShort = remember(actions) { CutVisits.cutShort(actions) }
+    LaunchedEffect(Unit) {
+        work.value.let { if (it.message != null && it.busy == null) actions.dismissMessage() }
+        cutShort()
+    }
     LaunchedEffect(message, busy) {
         if (message != null && busy == null) {
             // P8: the newer word wins: an older note (an auto cut that found nothing) no longer hides what a send says.
@@ -1373,20 +1380,29 @@ private fun SpanUpdate(model: CutModel, shelf: com.pocketstudio.model.CutShelf, 
     }
 }
 
-/** Where « Un bout » serves: every place's name, its live [pads], whether they play other bounds, and the places that keep the [old] ones. */
+/** Where « Un bout » serves: every place's name, its live [pads] that play other bounds, whether there are any, and the places that keep the [old] ones. */
 private class SpanUse(val key: String, val names: List<String>, val pads: List<Int>, val moved: Boolean, val old: List<String>)
 
 @Composable
 private fun spanUse(model: CutModel, shelf: com.pocketstudio.model.CutShelf, actions: StemBoardActions): SpanUse? {
     val sp = model.span ?: return null
-    val piece = sp.id.takeIf { it.isNotEmpty() }?.let { shelf.piece(model.setId, it) } ?: return null
+    if (sp.id.isNotEmpty()) return shelf.piece(model.setId, sp.id)?.let { spanUse(model, it, sp, actions) }
+    // S-39-4: just sent, « Un bout » is let go and is no piece any more; the piece it was still has pads to bring up to date.
+    for (piece in shelf.pieces(model.setId, model.stem)) {
+        if (piece.start == sp.start && piece.end == sp.end) androidx.compose.runtime.key(piece.id) { spanUse(model, piece, sp, actions) }?.takeIf { it.moved }?.let { return it }
+    }
+    return null
+}
+
+@Composable
+private fun spanUse(model: CutModel, piece: com.pocketstudio.model.ShelfPiece, sp: com.pocketstudio.model.CutPiece, actions: StemBoardActions): SpanUse? {
     if (piece.uses.isEmpty()) return null
     val pads = piece.uses.filter { it.kind == PieceUse.PAD && it.pad >= 0 }.map { it.pad }
     // C18-remix-62: the bounds the places already have, as first seen, then after each update that arrived. Kept with the
     // board, not the screen: the pads still play the old sound after a visit elsewhere or to another stem.
     val alone = remember { androidx.compose.runtime.mutableStateMapOf<String, CutVisits.PadBounds>() }
     val known = CutVisits.padBounds(actions) ?: alone
-    val key = "${model.setId}/${model.stem}/${sp.id}"
+    val key = "${model.setId}/${model.stem}/${piece.id}"
     // None of the pads known then left: these ones came with the bars where they are.
     // An update undone (or done again) in the project: the pads play the bounds they had with that sound.
     val base = (CutVisits.boundsPlayed(actions, key) ?: known[key])?.takeIf { it.pads.isEmpty() || pads.isEmpty() || pads.any(it.pads::contains) } ?: CutVisits.PadBounds(pads.toSet(), sp.start, sp.end)
@@ -1402,12 +1418,17 @@ private fun spanUse(model: CutModel, shelf: com.pocketstudio.model.CutShelf, act
     }?.let { if (it.kind == Landing.Kind.LIVE) "$key/${PieceUse.LIVE}/" else "$key/${PieceUse.TRACK}/${it.part}" }
     androidx.compose.runtime.SideEffect {
         val now = base.copy(pads = pads.toSet())
-        if (known[key] != now) known[key] = now
-        known.keys.filter { it.startsWith("$key/") && it !in kept }.forEach(known::remove)
-        kept.keys.filter { it !in known || (it == landed && known[it] != here) }.forEach { known[it] = here }
+        val gone = known.keys.filter { it.startsWith("$key/") && it !in kept }
+        val first = kept.keys.filter { it !in known || (it == landed && known[it] != here) }
+        if (known[key] == now && gone.isEmpty() && first.isEmpty()) return@SideEffect
+        known[key] = now
+        gone.forEach(known::remove)
+        first.forEach { known[it] = here }
+        CutVisits.save(actions)
     }
-    val moved = sp.start != base.start || sp.end != base.end
-    return SpanUse(key, piece.uses.map { it.label() }, pads, moved, kept.filterKeys { it != landed && (known[it] ?: here) != here }.values.map { it.label() })
+    // S-39-4, S-39-8: each pad by the sound it holds, where that is known; the others as the piece's pads were first seen.
+    val behind = pads.filter { pad -> (CutVisits.padPlays(actions, model.setId, piece, pad) ?: (base.start to base.end)) != (sp.start to sp.end) }
+    return SpanUse(key, piece.uses.map { it.label() }, behind, behind.isNotEmpty(), kept.filterKeys { it != landed && (known[it] ?: here) != here }.values.map { it.label() })
 }
 
 /** « 2 mesures · 0:04.2 » (or « 9 temps · … »): the length of « Un bout », in beats or bars first when it holds whole ones. */

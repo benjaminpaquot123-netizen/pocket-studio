@@ -20,6 +20,9 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToLong
 import kotlin.math.sqrt
+import kotlinx.serialization.json.Json
+import org.json.JSONArray
+import org.json.JSONObject
 
 /*
  * Lot C (n° 24): what « Découper la chanson » holds while it is open, apart from Compose so that it
@@ -478,12 +481,12 @@ class CutModel(
      * nor of the board, is kept with it.
      */
     internal class Past private constructor(
-        private val steps: List<Step>, private val later: List<Step>, private val aside: Set<String>, private val sent: Set<Triple<Int, Long, Long>>, private val on: List<Any?>,
+        private val steps: List<Step>, private val later: List<Step>, private val aside: Set<String>, private val sent: Set<Triple<Int, Long, Long>>, private val on: String,
     ) {
-        internal constructor(m: CutModel) : this(m.history.toList(), m.future.toList(), m.setAside.toSet(), m.sentOnce.toSet(), m.shape())
+        internal constructor(m: CutModel) : this(m.history.toList(), m.future.toList(), m.setAside.toSet(), m.sentOnce.toSet(), m.shape().toString())
 
         internal fun into(m: CutModel) {
-            if (m.shape() != on) return
+            if (m.shape().toString() != on) return
             m.history.clear()
             m.history.addAll(steps)
             m.setAside.addAll(aside)
@@ -492,6 +495,33 @@ class CutModel(
             m.future.clear()
             m.future.addAll(later)
             m.redoCount = m.future.size
+        }
+
+        /** S-39-8: the last [KEPT_STEPS] steps as [CutMemory] writes them; « Rétablir » is not kept once the app is closed. */
+        internal fun toJson(): JSONObject = JSONObject().put("on", on).put("aside", JSONArray(aside.toList()))
+            .put("sent", JSONArray(sent.map { JSONArray(listOf(it.first, it.second, it.third)) }))
+            .put("steps", JSONArray(steps.takeLast(KEPT_STEPS).map { s ->
+                JSONObject().put("cuts", Json.encodeToString(SongCuts.serializer(), s.cuts)).put("stem", s.stem).put("mode", s.mode.name).put("aside", s.aside)
+                    .put("from", s.follow?.let { JSONArray(listOf(it.stem, it.from)) })
+                    .put("piece", s.follow?.let { Json.encodeToString(CutPiece.serializer(), it.piece) })
+            }))
+
+        internal companion object {
+            /** What [toJson] wrote; [top]: the project's step on top now (its steps of before are gone with the app). */
+            fun of(o: JSONObject, top: Any?): Past = Past(
+                o.getJSONArray("steps").let { a -> List(a.length(), a::getJSONObject) }.map { s ->
+                    val from = s.optJSONArray("from")
+                    Step(
+                        Json.decodeFromString(SongCuts.serializer(), s.getString("cuts")),
+                        from?.let { Follow(it.getInt(0), it.getInt(1), Json.decodeFromString(CutPiece.serializer(), s.getString("piece"))) },
+                        s.getInt("stem"), AutoCut.valueOf(s.getString("mode")), if (s.has("aside")) s.getString("aside") else null, CutMark(top, false),
+                    )
+                },
+                emptyList(),
+                o.getJSONArray("aside").let { a -> List(a.length(), a::getString) }.toSet(),
+                o.getJSONArray("sent").let { a -> List(a.length(), a::getJSONArray) }.map { Triple(it.getInt(0), it.getLong(1), it.getLong(2)) }.toSet(),
+                o.getString("on"),
+            )
         }
     }
 
@@ -1002,6 +1032,9 @@ class CutModel(
 
     companion object {
         const val MAX_UNDO = 50
+
+        /** S-39-8: the steps of ↶ kept on the phone for after the app is closed. */
+        const val KEPT_STEPS = 10
 
         /** The identity of a piece the screen placed starts so ([placed]). */
         private const val PLACED = "auto:"

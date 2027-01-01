@@ -8,5 +8,7 @@
   "Annulé : %s en moins.": "रद्द, हटाया गया: %s।",
   "Encore en place : %s.": "अभी अपनी जगह पर: %s।",
   "Laissé de côté (pas de son) : %s.": "बिना आवाज़, छोड़ा गया: %s।",
-  "À la place de : %s.": "इनकी जगह: %s।"
+  "À la place de : %s.": "इनकी जगह: %s।",
+  "L'appli s'est fermée pendant l'envoi : le son n'est pas posé. Envoie-le à nouveau.": "भेजते समय ऐप बंद हो गया: आवाज़ नहीं रखी गई। इसे फिर से भेजें।",
+  "L'appli s'est fermée pendant l'envoi : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "भेजते समय ऐप बंद हो गया: आपके सभी टुकड़े नहीं रखे गए। जो रह गए उन्हें फिर से भेजें।"
 }

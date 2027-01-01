@@ -8,5 +8,7 @@
   "Annulé : %s en moins.": "Rückgängig: %s entfernt.",
   "Encore en place : %s.": "Noch an ihrem Platz: %s.",
   "Laissé de côté (pas de son) : %s.": "Ausgelassen (ohne Ton): %s.",
-  "À la place de : %s.": "Anstelle von: %s."
+  "À la place de : %s.": "Anstelle von: %s.",
+  "L'appli s'est fermée pendant l'envoi : le son n'est pas posé. Envoie-le à nouveau.": "Die App wurde beim Senden beendet: Der Sound ist nicht gelegt. Sende ihn noch einmal.",
+  "L'appli s'est fermée pendant l'envoi : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "Die App wurde beim Senden beendet: Nicht alle deine Stücke sind gelegt. Sende die fehlenden noch einmal."
 }

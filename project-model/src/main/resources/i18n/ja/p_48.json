@@ -8,5 +8,7 @@
   "Annulé : %s en moins.": "取り消しました。外したもの：%s。",
   "Encore en place : %s.": "まだ残っているもの：%s。",
   "Laissé de côté (pas de son) : %s.": "音がないため置かなかったもの：%s。",
-  "À la place de : %s.": "置き換えた音：%s。"
+  "À la place de : %s.": "置き換えた音：%s。",
+  "L'appli s'est fermée pendant l'envoi : le son n'est pas posé. Envoie-le à nouveau.": "送信中にアプリが閉じました：音は置かれていません。もう一度送ってね。",
+  "L'appli s'est fermée pendant l'envoi : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "送信中にアプリが閉じました：パーツが全部は置かれていません。足りないものをもう一度送ってね。"
 }

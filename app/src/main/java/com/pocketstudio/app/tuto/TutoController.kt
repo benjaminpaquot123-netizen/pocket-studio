@@ -1281,8 +1281,10 @@ class TutoController(
     private fun warnsAcid(step: TutoStep, t: TutoTarget, level: TutoLevel, button: String, losing: Boolean? = null): Boolean {
         if (step.check != "notes:acid") return false
         val own = project.value.acid
-        val asked = TutoChecks.show(step, project.value, t, level)?.acid ?: return false
-        val lost = losing ?: (0 until own.length).any { own.steps[it].gate && (it >= asked.length || asked.steps[it] != own.steps[it]) }
+        // The line asked there already, [TutoChecks.show] has nothing to write.
+        val lost = losing ?: TutoChecks.show(step, project.value, t, level)?.acid?.let { asked ->
+            (0 until own.length).any { own.steps[it].gate && (it >= asked.length || asked.steps[it] != own.steps[it]) }
+        } ?: false
         val warned = acidWarned
         if (!lost || (warned == step.id to own && _ui.value?.made == acidWarning)) {
             acidWarned = null

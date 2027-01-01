@@ -30,11 +30,14 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,7 +48,9 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChangedIgnoreConsumed
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -79,6 +84,10 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ProSlider
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.ui.fadingVerticalEdges
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /** The pads' height on the Live page (their ends are written above and under, about 34 dp). */
@@ -167,7 +176,90 @@ private val SHORT_PANEL = 300.dp
 @Composable
 private fun Scrolled(content: @Composable () -> Unit) {
     val scroll = rememberScrollState()
-    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        CompositionLocalProvider(LocalPageScrolls provides { scroll.maxValue > 0 }) { content() }
+    }
+}
+
+/** Whether the page the buttons are on has somewhere to scroll to. */
+private val LocalPageScrolls = compositionLocalOf<() -> Boolean> { { false } }
+
+/** How long a finger stays on a held button of a page that scrolls before it is a press: a scroll leaves it sooner. */
+private const val PRESS_MS = 90L
+
+/**
+ * S-17-2: a held button on a page that scrolls: the finger that scrolls the page from it neither turns it on nor lets its
+ * lock go. Its press waits [PRESS_MS] there (at once on a page that does not scroll), or the finger lifting, if sooner.
+ */
+private class ScrollGuard(private val scope: CoroutineScope) {
+    var pageScrolls: () -> Boolean = { false }
+
+    /** The page took the finger. */
+    private var scrolled = false
+    private var waiting: Job? = null
+    private var press: (() -> Unit)? = null
+
+    /** The scroll came before the press: nothing is on, nothing to let go. */
+    private var neverOn = false
+
+    fun down() {
+        scrolled = false
+        neverOn = false
+    }
+
+    fun scroll() {
+        scrolled = true
+        waiting?.cancel()
+        if (press != null) neverOn = true
+        press = null
+    }
+
+    /** The press waiting, now. */
+    fun pressNow() {
+        waiting?.cancel()
+        press?.also { press = null }?.invoke()
+    }
+
+    fun hold(on: Boolean, send: (Boolean) -> Unit) {
+        when {
+            on && pageScrolls() -> {
+                press = { send(true) }
+                waiting = scope.launch {
+                    delay(PRESS_MS)
+                    pressNow()
+                }
+            }
+            on -> send(true)
+            else -> {
+                // A short touch is still one.
+                pressNow()
+                if (!neverOn) send(false)
+            }
+        }
+    }
+
+    fun unlatch(send: () -> Unit) {
+        if (!scrolled) send()
+    }
+}
+
+@Composable
+private fun rememberScrollGuard(): ScrollGuard {
+    val scope = rememberCoroutineScope()
+    val scrolls = LocalPageScrolls.current
+    return remember { ScrollGuard(scope) }.also { it.pageScrolls = scrolls }
+}
+
+/** Tells [guard] when the page takes the finger put on this button: before the button hears of it. */
+private fun Modifier.guarded(guard: ScrollGuard): Modifier = pointerInput(guard) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        guard.down()
+        do {
+            val e = awaitPointerEvent(PointerEventPass.Final)
+            if (e.changes.any { it.pressed && it.isConsumed && it.positionChangedIgnoreConsumed() }) guard.scroll()
+        } while (e.changes.any { it.pressed })
+    }
 }
 
 /**
@@ -180,7 +272,9 @@ private fun ScrolledIfNeeded(fade: Dp = 24.dp, content: @Composable (room: Dp) -
     val room = maxHeight
     val scroll = rememberScrollState()
     val taller by remember { derivedStateOf { scroll.maxValue > 0 } }
-    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll, fade).verticalScroll(scroll, enabled = taller)) { content(room) }
+    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll, fade).verticalScroll(scroll, enabled = taller)) {
+        CompositionLocalProvider(LocalPageScrolls provides { taller }) { content(room) }
+    }
 }
 
 /** A section's title (« L'EFFET », « COMMENT IL JOUE »): a small accent bar, the words in capitals. [close]: beside buttons, closer letters and margin. */
@@ -423,12 +517,16 @@ private fun ScopeLine(text: String, dot: Color? = null) {
 @Composable
 private fun FxHold(label: String, param: Int, tag: String, ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int, modifier: Modifier, height: Dp = HOLD_HEIGHT) {
     val wait = remember { StartWait(clock) }
+    val guard = rememberScrollGuard()
     LatchButton(
-        label, modifier, tag, locking = state.locked, latched = param in ui.fx.locks, active = ui.fx.on(param),
+        label, modifier.guarded(guard), tag, locking = state.locked, latched = param in ui.fx.locks, active = ui.fx.on(param),
         height = height, wait = wait, waitSteps = ui.project.liveFx.gridSteps,
-        hold = { on -> actions.hold(param, on) },
-        latch = { actions.setLock(param, true) },
-        unlatch = { actions.setLock(param, false) },
+        hold = { on -> guard.hold(on) { actions.hold(param, it) } },
+        latch = {
+            guard.pressNow()
+            actions.setLock(param, true)
+        },
+        unlatch = { guard.unlatch { actions.setLock(param, false) } },
     )
 }
 
@@ -502,11 +600,13 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                         return rolls[row * 3 + if (rtl) 2 - col else col]
                     }
                     if (isLatched) {
-                        // Kept rolling: this touch lets it go.
+                        // Kept rolling: this touch lets it go, unless it scrolls the page (S-17-2).
+                        var scrolled = false
                         do {
-                            val e = awaitPointerEvent()
+                            val e = awaitPointerEvent(PointerEventPass.Final)
+                            if (e.changes.any { it.pressed && it.isConsumed && it.positionChangedIgnoreConsumed() }) scrolled = true
                         } while (e.changes.any { it.pressed })
-                        act.setLock(AutoTarget.LIVE_REPEAT, false)
+                        if (!scrolled) act.setLock(AutoTarget.LIVE_REPEAT, false)
                         return@awaitEachGesture
                     }
                     var current = at(down.position)
@@ -976,10 +1076,14 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
 private fun TrackLatch(label: String, tag: String, active: Boolean, state: LiveFxState, ch: Int, band: Int, modifier: Modifier, hold: (Boolean) -> Unit) {
     val kept = state.isLatched(tag)
     if (kept && !active) SideEffect { state.forget(tag) }
+    val guard = rememberScrollGuard()
     LatchButton(
-        label, modifier, tag, locking = state.locked, latched = kept && active, active = active,
-        hold = hold,
-        latch = { state.latch(tag, ch, band) },
-        unlatch = { if (state.unlatch(tag) != null) hold(false) },
+        label, modifier.guarded(guard), tag, locking = state.locked, latched = kept && active, active = active,
+        hold = { on -> guard.hold(on, hold) },
+        latch = {
+            guard.pressNow()
+            state.latch(tag, ch, band)
+        },
+        unlatch = { guard.unlatch { if (state.unlatch(tag) != null) hold(false) } },
     )
 }

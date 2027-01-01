@@ -130,17 +130,17 @@ Les mêmes tests sont verts sur la tête.
 8. **V2-247** : un volume bougé en même temps que sa courbe se dit « le mixage, l'automation », pas « le volume ».
 9. **V1-159** : la phrase du départ remplace le message qui était affiché à ce moment.
 10. **M-06-4** : un geste fait aux mesures 1 à 4 d'une partie de 12 rejoue aussi aux mesures 9 à 12, car la courbe boucle sur 8. Déjà là avant le lot ; se règle avec le point 1.
-11. **Tests plus faibles que les autres** : P25NotesTrouveesTest lit le source ; P25CourbesPisteTest prouve l'appel, pas la fenêtre ouverte ; P25MessageMorceauTest pose lui-même le message ; P25RefusRepeteTest ferme le message entre les deux refus ; P25VolumeGeneralTest ne couvre pas le grand texte couché.
+11. **Tests plus faibles que les autres** : P25NotesTrouveesTest lit le source ; P25CourbesPisteTest prouve l'appel, pas la fenêtre ouverte ; P25MessageMorceauTest pose lui-même le message ; P25RefusRepeteTest ferme le message entre les deux refus ; P25VolumeGeneralTest ne couvre pas le grand texte couché ; le test du pavé XY ne joue qu'un seul toucher, ni un long glissé ni deux touchers séparés.
 12. **C18-remix-66, cas rare** : effacer une note de la prise, en dessiner une exactement pareille, puis ↶ et ↷ : elle compte de nouveau comme une note de la prise, et « Refaire » l'enlève (↶ la rend). Voulu, dans `TakeTrail.follow` (`RvmNoteTakes.kt`) : retenir au ↷ si la note était dessinée.
 13. **Coût non mesuré** : `TakeTrail.follow` compare les notes enlevées et ajoutées deux à deux ; changer la force de centaines de notes d'un coup, carte de prise ouverte, pourrait saccader.
 
 ## Vérifications
 - Cœur du moteur, `./scripts/host-tests.sh` : tout passe (le moteur n'est pas touché).
-- `*P25*`, tout `com.pocketstudio.app.mixer`, `ScreenScanTest`, `HelpCoverageTest` les tests des courbes, des macros et de l'annulation, `SpacesTest` et `RepT17MixConsoleTest`, sur `f0ea143939` : tout vert.
-- Anciens tests des fichiers touchés, et RepGel*, P58*, P44*, P47*, P55*, P57*, P14* (1 514 tests, sur `5a0f1399eb`, avant les deux petites corrections de mots et d'étiquette) : 3 rouges, tous sur la base, nommés plus bas.
+- `*P25*`, tout `com.pocketstudio.app.mixer`, `ScreenScanTest`, `HelpCoverageTest`, les tests des courbes, des macros et de l'annulation, `SpacesTest` et `RepT17MixConsoleTest`, sur `f0ea143939` : tout vert.
+- Anciens tests des fichiers touchés, et RepGel*, P58*, P44*, P47*, P55*, P57*, P14* (1 514 tests, sur `5a0f1399eb`, avant les corrections de mots et d'étiquettes et avant celle du pavé XY ; cette liste entière n'a pas été rejouée depuis, seulement les tests ciblés de la ligne du dessus) : 3 rouges, tous sur la base, nommés plus bas.
 - `:project-model:test` en entier (2 745 tests, mots indonésiens corrigés) : 1 rouge, sur la base.
-- `scripts/bench/garde-transverse.sh` (48 classes, 757 tests, sur `5a0f1399eb`) : 1 rouge du lot, `ScreenScanTest` au mixeur, corrigé puis rejoué vert seul ; « ROUGE langues » vient du rouge de base du catalogue. La garde entière n'a pas été relancée après cette correction d'une étiquette.
-- `scripts/bench/selftest.sh` : en cours au moment de ce commit.
+- `scripts/bench/garde-transverse.sh`, rejouée en entier sur `9ff4f43c76` : 48 classes, 757 tests, toutes vertes ; elle sort quand même en code 1, « ROUGE langues », à cause du rouge de base du catalogue (`I18nCatalogTest`).
+- `scripts/bench/selftest.sh` sur `9ff4f43c76` : vert, code 0 ; 401 verts, 0 rouge, 168 sautés (ceux d'un tour de sièges, `-Phuman.dir`).
 
 ## Ce qui n'est pas vert
 Quatre rouges, tous rejoués et rouges aussi sur la base fusionnée `b8fb00178c` :

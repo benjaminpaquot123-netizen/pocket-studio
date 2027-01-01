@@ -53,9 +53,15 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -182,15 +188,16 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 }
             }
             val notice = listOfNotNull(ui.packs.message, trouble?.let(::troubleWords)).joinToString("\n").ifEmpty { null }
+            // V2-372: « C'est prêt » floats there too: in the list, it pushed down what was under the finger.
+            val ready = ui.packs.readyNote
             // The list ends above the notice, however many lines it takes.
             var noticeHeight by remember { mutableIntStateOf(0) }
-            val underList = if (notice != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
+            val underList = if (notice != null || ready != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
             Column(
                 Modifier.fillMaxSize().testTag("library_list").verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = underList),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                ui.packs.readyNote?.let { ReadyLine(it, Modifier.testTag("library_ready")) }
                 // Audit ultra round 1, n° 3 (two testers looked here for their song's voice): the songs separated
                 // on the phone, each one touch from its cut screen (the pieces then come back as sounds).
                 if (ui.songs.isNotEmpty()) SeparatedSongs(ui.songs, actions.cutSong)
@@ -228,8 +235,22 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             ?: sounds.firstOrNull { o -> com.pocketstudio.model.DefaultNames.ofLibrary(o.name.substringBefore(" · ")) == now }?.ref
                     }
                 }
+                val soundsRoom = remember { HeldRoom() }
+                val newsRoom = remember { HeldRoom() }
+                var packsAt by remember { mutableIntStateOf(0) }
+                // The last touch was on the packs, not on the sounds.
+                var packsTouched by remember { mutableStateOf(false) }
                 val elsewhere = remember(shelves, ui.mine, ui.favorites, ui.packs.installed) { favoriteFamiliesElsewhere(kind, ui.mine, ui.favorites, ui.packs.installed, shelves) }
-                NeonCard(modifier = Modifier.testTag("library_sounds").onGloballyPositioned { soundsAt = it.positionInParent().y.toInt() }) {
+                NeonCard(modifier = Modifier.testTag("library_sounds").onGloballyPositioned {
+                    soundsAt = it.positionInParent().y.toInt()
+                    // V2-372: a pack that lands brings its folders up here; the packs under the finger stay where they are.
+                    val phone = ui.packs.installed.map { p -> p.id }
+                    if (phone != soundsRoom.packs && soundsRoom.height > 0 && packsTouched && packsAt - scroll.value < scroll.viewportSize) {
+                        scroll.dispatchRawDelta((it.size.height - soundsRoom.height).toFloat())
+                    }
+                    soundsRoom.packs = phone
+                    soundsRoom.height = it.size.height
+                }.onTouch { packsTouched = false }) {
                     SectionLabel(tr("Sons"), foldKey = SOUNDS_FOLD)
                     ShelfBrowser(
                         ShelfBrowserUi(
@@ -271,11 +292,14 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", ui.target),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
+                Column(Modifier.onGloballyPositioned { packsAt = it.positionInParent().y.toInt() + newsRoom.height }.onTouch { packsTouched = true }) {
+                Column(Modifier.holdsRoom(newsRoom, below = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 // T15-Hb1, V2-350: always under the sounds, whenever the catalogue comes: the favourites keep their place
                 // from one opening to the next. New packs or richer versions published: one touch brings them all.
                 AllPacksNews(ui, actions)
                 // Without its pack, a style has one or two kicks to offer: the pack is proposed first.
                 StylePackOffer(ui, actions, arrived)
+                }
                 PackList(ui, actions, arrived, show = { name ->
                     // Audit ultra round 1, n° 12: a pack on the phone shows its sounds (the search, under the eyes).
                     asked.clear()
@@ -284,19 +308,65 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     folds.setFolded(SOUNDS_FOLD, false)
                     scope.launch { scroll.animateScrollTo(soundsAt) }
                 })
+                }
             }
-            notice?.let {
-                Text(
-                    it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { noticeHeight = it.height }.padding(12.dp)
-                        .background(Neon.Background.copy(alpha = 0.96f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-                        .border(1.dp, Neon.Amber.copy(alpha = 0.6f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-                        .padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_message"),
-                )
+            if (notice != null || ready != null) {
+                Column(
+                    Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { noticeHeight = it.height }.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    ready?.let { ReadyLine(it, Modifier.floatingNotice(Neon.Acid).padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_ready")) }
+                    notice?.let {
+                        Text(
+                            it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.floatingNotice(Neon.Amber).padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_message"),
+                        )
+                    }
+                }
             }
             }
         }
     }
+}
+
+/** A message over the bottom of the list, on a ground of its own. */
+@Composable
+private fun Modifier.floatingNotice(color: androidx.compose.ui.graphics.Color): Modifier {
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+    return fillMaxWidth().background(Neon.Background.copy(alpha = 0.96f), shape).border(1.dp, color.copy(alpha = 0.6f), shape)
+}
+
+/** V2-372: the tallest a part of the list was since the library opened, at the [width] it has. */
+private class HeldRoom {
+    var height = 0
+    var width = 0
+    /** Its pack was on the phone. */
+    var installed = false
+    /** The packs on the phone when it was that tall. */
+    var packs: List<String> = emptyList()
+}
+
+/** V2-372: keeps the [room] it once took: what goes away at the end of a download lets nothing under it move up. */
+private fun Modifier.holdsRoom(room: HeldRoom, below: androidx.compose.ui.unit.Dp = 0.dp) = layout { measurable, constraints ->
+    val placed = measurable.measure(constraints)
+    if (room.width != constraints.maxWidth) room.height = 0
+    room.width = constraints.maxWidth
+    room.height = maxOf(room.height, placed.height)
+    layout(placed.width, if (room.height == 0) 0 else room.height + below.roundToPx()) { placed.place(0, 0) }
+}
+
+/** Tells of every touch inside, and takes none. */
+private fun Modifier.onTouch(touched: () -> Unit) = pointerInput(Unit) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        touched()
+    }
+}
+
+/** Measured, so that its room is there, and neither shown nor said. */
+private fun Modifier.onlyItsRoom() = clearAndSetSemantics {}.layout { measurable, constraints ->
+    val kept = measurable.measure(constraints)
+    layout(kept.width, kept.height) {}
 }
 
 /** What the sounds' card is remembered folded by. */
@@ -317,8 +387,8 @@ private fun rememberArrivedPacks(packs: PacksUi): Set<String> {
 
 /** The green « C'est prêt » of one pack, where its « Télécharger » was. */
 @Composable
-private fun PackReadyLine(name: String, tag: String) =
-    ReadyLine(tr("C'est prêt : le pack « %s » est sur ton téléphone.", packShown(name)), Modifier.testTag(tag))
+private fun PackReadyLine(name: String, tag: String, modifier: Modifier = Modifier) =
+    ReadyLine(tr("C'est prêt : le pack « %s » est sur ton téléphone.", packShown(name)), modifier.testTag(tag))
 
 /**
  * T18-17, V2-142: the other families that hold a favourite this one cannot show, by their shown names. A favourite whose
@@ -627,8 +697,10 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String
                 Text(tr("À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place."),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 val all = packs.toDownload
-                if (all.isNotEmpty() && packs.queue == null) {
-                    androidx.compose.material3.Button(
+                val offered = all.isNotEmpty() && packs.queue == null
+                val buttonRoom = remember { HeldRoom() }
+                if (offered || buttonRoom.height > 0) androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().holdsRoom(buttonRoom)) {
+                    if (offered) androidx.compose.material3.Button(
                         onClick = { asking = false },
                         modifier = Modifier.pressScale().fillMaxWidth().testTag("library_download_all"),
                     ) {
@@ -638,10 +710,19 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String
                         Text(" " + if (all.size == 1) tr("Tout télécharger (1 pack, %s)", size) else tr("Tout télécharger (%1\$d packs, %2\$s)", all.size, size))
                     }
                 }
+                // What the queue brings: « Tout compléter » leaves the packs already seen out.
+                val coming = packs.queue?.let { q -> packs.toComplete.takeIf { it.size == q.count } ?: all }.orEmpty().map { it.id }.toSet()
                 sortedForReading(index.index.packs).forEach { entry ->
                     val installed = packs.installed.any { it.id == entry.id }
                     val progress = packs.downloading[entry.id]
                     val outdated = entry.id in packs.outdated
+                    val shows = installed && progress == null && !(outdated && packs.queue == null)
+                    // V2-372: what a pack brings (its links, « C'est prêt ») has its room as soon as it is asked for: its
+                    // end moves no other pack. Deleted: the room goes with it.
+                    val room = remember(entry.id) { HeldRoom() }
+                    if (room.installed && !installed) room.height = 0
+                    room.installed = installed
+                    Column(Modifier.fillMaxWidth().holdsRoom(room), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("library_pack_${entry.id}")) {
                         Column(Modifier.weight(1f)) {
                             Text(tr(entry.name))
@@ -667,16 +748,23 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String
                             }
                         }
                     }
-                    // T18-17, V2-064: said again where « Télécharger » was just touched.
-                    if (entry.id in arrived) PackReadyLine(entry.name, "library_ready_${entry.id}")
                     // Audit ultra round 1, n° 12: a pack downloaded was nowhere to be found (« Supprimer » only).
                     // Tour 10, mo27: what opens its sounds is a link row (rule 12), under the pack's line.
-                    if (installed && progress == null && !(outdated && packs.queue == null)) {
+                    if (shows) {
                         LinkRow(
                             tr("Voir ses sons"), onClick = { show(entry.name) },
                             modifier = Modifier.testTag("library_show_${entry.id}"), icon = Icons.Filled.LibraryMusic,
                         )
                         PackKitLink(entry.id, entry.name, packs, actions.useKit)
+                    } else if (progress != null || entry.id in coming) {
+                        LinkRow(tr("Voir ses sons"), onClick = {}, modifier = Modifier.clearAndSetSemantics {}, icon = Icons.Filled.LibraryMusic, enabled = false)
+                        if (actions.useKit != null && !com.pocketstudio.model.MultiInstruments.isInstrument(entry)) {
+                            KitRow(entry.name, Modifier.onlyItsRoom()) {}
+                        }
+                        PackReadyLine(entry.name, "", Modifier.onlyItsRoom())
+                    }
+                    // T18-17, V2-064: said again where « Télécharger » was just touched.
+                    if (entry.id in arrived) PackReadyLine(entry.name, "library_ready_${entry.id}")
                     }
                 }
                 // Some packs' sounds come out of Stable Audio Open: its licence asks for the mention.
@@ -713,11 +801,12 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String
 @Composable
 private fun PackKitLink(id: String, name: String, packs: PacksUi, useKit: ((String) -> Unit)?) {
     if (useKit == null || packs.installed.none { it.id == id && com.pocketstudio.model.PackKits.hasDrums(it) }) return
-    LinkRow(
-        tr("Mettre les sons du kit %s sur les pads", packShown(name)), onClick = { useKit(id) },
-        modifier = Modifier.testTag("library_kit_$id"), icon = Icons.Filled.GridView,
-    )
+    KitRow(name, Modifier.testTag("library_kit_$id")) { useKit(id) }
 }
+
+@Composable
+private fun KitRow(name: String, modifier: Modifier, onClick: () -> Unit) =
+    LinkRow(tr("Mettre les sons du kit %s sur les pads", packShown(name)), onClick = onClick, modifier = modifier, icon = Icons.Filled.GridView)
 
 private fun mb(bytes: Long) = when {
     bytes < 1_000_000 -> tr("%d ko", (bytes / 1000).coerceAtLeast(1))

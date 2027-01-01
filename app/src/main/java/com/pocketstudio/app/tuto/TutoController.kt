@@ -154,6 +154,8 @@ data class TutoUi(
     val partEmpty: Boolean = false,
     /** « Montre-moi » under way (null: none). */
     val demo: TutoDemoPhase? = null,
+    /** P-65, S-tuto2-1: the song was touched outside the panel while « Montre-moi » shows: its caption says it still plays. */
+    val demoTouched: Boolean = false,
     /** While it fades: the cells it had lit on a pad (pad, steps) and how much they still show (1 → 0). */
     val demoCells: Pair<Int, Set<Int>>? = null,
     val fade: Float = 0f,
@@ -1005,12 +1007,20 @@ class TutoController(
         stopListening()
         pauseMusic()
         // Folded: the demonstration is seen where it happens (its caption on the folded line).
-        _ui.value = u.copy(demo = TutoDemoPhase.SHOWING, bravo = false, demoCells = null, fade = 0f, open = false, made = u.saidOnStep)
+        _ui.value = u.copy(demo = TutoDemoPhase.SHOWING, demoTouched = false, bravo = false, demoCells = null, fade = 0f, open = false, made = u.saidOnStep)
         // A new demonstration forgets the last one's hand-over: a touch during it ends it ([fulfilNeed]), never swallowed.
         demoEnded = null
         demoJob = own.launch {
             var restored = false
             var kept = false
+            // P-65, S-tuto2-1: a project that is neither the one before nor what the demonstration put is the user's touch.
+            var put = before
+            val watch = launch {
+                project.collect {
+                    delay(1)  // after the frame that changed it is noted in [put]
+                    if (project.value != put) _ui.value = _ui.value?.let { ui -> if (ui.demo != null) ui.copy(demoTouched = true) else ui }
+                }
+            }
             try {
                 // F034: a part still to make comes as a button of « Ajouter : »: the finger there, not on the view switch.
                 // Not the part whose notes the demonstration writes (the Drop 2's bass): its first frame opens the notes.
@@ -1027,7 +1037,9 @@ class TutoController(
                         (now - was).minOrNull()
                     }
                     _ui.value = _ui.value?.copy(gesture = i + 1, gestureCell = cell, gestureDrag = if (cell == null) dragOf(step.check) else null)
+                    val mine = project.value == put
                     demoShow(frame)
+                    if (mine) put = project.value
                     if (i == 0) goFor(step, frame, spot = false)?.takeIf { it.notes != null }?.let { _goes.tryEmit(it) }
                     demo.sounds[i]?.let(demoSound)
                     delay(each)
@@ -1035,6 +1047,7 @@ class TutoController(
                 // C18T-N11: the 303's line (13 notes with their accents and slides) stays as shown, in one « Annuler », and
                 // ticks the step: taken away, the words « « Montre-moi » y écrit la ligne » were not true.
                 if (step.check == "notes:acid") {
+                    watch.cancel()
                     demoShow(null)
                     restored = true
                     kept = true
@@ -1049,6 +1062,7 @@ class TutoController(
                     (lane to (shown.lanes[lane].hits.keys - before.drums.lanes[lane].hits.keys)).takeIf { it.second.isNotEmpty() && shown.steps == before.drums.steps }
                 }
                 _ui.value = _ui.value?.copy(demo = TutoDemoPhase.FADING, demoCells = cells, fade = 1f)
+                watch.cancel()
                 demoShow(null)
                 restored = true
                 val n = (fadeMs / FADE_TICK).coerceAtLeast(1)
@@ -1057,13 +1071,14 @@ class TutoController(
                     _ui.value = _ui.value?.copy(fade = 1f - k / n.toFloat())
                 }
             } finally {
+                watch.cancel()
                 // Stopped on the way (another step, « Quitter »): the project as it was all the same.
                 if (!restored) demoShow(null)
                 // A step with nothing to do on the screen (« J'ai compris »): the panel back, its button in sight. Testers
                 // (lot « tuto 4 »): so too when the step's track is still to make (the demonstration's went with it, as
                 // all it showed): « Créer la piste … » in sight rather than another track's notes without a word.
                 val back = step.manual || step.spot.isEmpty() || _ui.value?.need != null
-                if (_ui.value?.demo != null) _ui.value = _ui.value?.let { it.copy(demo = null, demoCells = null, fade = 0f, gesture = 0, gestureCell = null, gestureDrag = null, open = it.open || (back && it.current.id == step.id)) }
+                if (_ui.value?.demo != null) _ui.value = _ui.value?.let { it.copy(demo = null, demoTouched = false, demoCells = null, fade = 0f, gesture = 0, gestureCell = null, gestureDrag = null, open = it.open || (back && it.current.id == step.id)) }
                 // TUTOB-53 (t9-02): the line's « Arrêter » became the unfolded card's « Suivant » under the finger.
                 // Not when its own card's button ended it ([endDemoNow], F036): the next touch there is meant (TUTOB-54 review).
                 if (_ui.value?.current?.id == step.id && demoJob === coroutineContext[Job]) demoEnded = step.id to now()

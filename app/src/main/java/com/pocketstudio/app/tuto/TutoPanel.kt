@@ -1402,7 +1402,9 @@ fun TutoPanel(
                 // same size as the other languages would take 18 to 50 dp from the chapter's title; the whole word and the title win.
                 Column(
                     Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp, max = CHAPTERS_WIDTH).clip(RoundedCornerShape(10.dp))
-                        .clickable(onClickLabel = tr("Chapitres"), role = androidx.compose.ui.semantics.Role.Button, onClick = actions.chapters)
+                        // P-65, S-tuto2-1: off while « Montre-moi » shows (the chapters opened over it), as the panel's other buttons.
+                        .clickable(enabled = ui.demo == null, onClickLabel = tr("Chapitres"), role = androidx.compose.ui.semantics.Role.Button, onClick = actions.chapters)
+                        .alpha(if (ui.demo == null) 1f else 0.38f)
                         .padding(horizontal = 2.dp).testTag("tuto_chapters"),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                 ) {
@@ -1494,7 +1496,7 @@ fun TutoPanel(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 when {
-                    ui.demo != null -> DemoCaption(ui.demo, demoTouched, tempo = ui.current.check == "tempo")
+                    ui.demo != null -> DemoCaption(ui.demo, demoTouched, ui.demoTouched, tempo = ui.current.check == "tempo")
                     ui.bravo -> {
                         BravoBanner(mine, TutoController.shownMade(ui), nextChapter = ui.chapterDoneNext(), missing = ui.chapterLeft(), already = alreadyWords(ui), line = lined)
                         // C18T-53, V1-263: a part too many does not hold the step: it is said under « Bravo » too.
@@ -1886,7 +1888,7 @@ internal fun TutoUi.chapterLeft(): Int? {
 
 /** « Montre-moi »'s caption: it shows, then « à toi maintenant ». */
 @Composable
-private fun DemoCaption(phase: TutoDemoPhase, touched: Boolean, tempo: Boolean) {
+private fun DemoCaption(phase: TutoDemoPhase, touched: Boolean, outside: Boolean, tempo: Boolean) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.Amber.copy(alpha = 0.16f)).border(1.dp, Neon.Amber, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp, vertical = 8.dp).testTag("tuto_demo_caption"),
@@ -1894,20 +1896,25 @@ private fun DemoCaption(phase: TutoDemoPhase, touched: Boolean, tempo: Boolean) 
     ) {
         Icon(Icons.Filled.Visibility, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(20.dp))
         Text(
-            demoWords(phase, touched, tempo), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.padding(start = 8.dp),
+            demoWords(phase, touched, outside, tempo), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = Neon.TextPrimary, modifier = Modifier.padding(start = 8.dp).saidAlone(),
         )
     }
 }
+
+/** TalkBack says it by itself when it comes or changes. */
+private fun Modifier.saidAlone(): Modifier = semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }
 
 // Testers (lot « tuto 4 »): « Voilà ce qu'il fallait faire — à toi ma… » was cut on the folded line.
 // Audit ultra round 1, n° 34 (seat B d): « À toi maintenant » was said while the shown value (174 BPM) was still set;
 // now said once it is put back as it was, « Je remets comme avant » meanwhile.
 // C18T-53, V1-199: on the tempo step, « À toi » says what there is to set.
 
-private fun demoWords(phase: TutoDemoPhase, touched: Boolean, tempo: Boolean): String = when {
+private fun demoWords(phase: TutoDemoPhase, touched: Boolean, outside: Boolean, tempo: Boolean): String = when {
     phase == TutoDemoPhase.FADING && tempo -> tr("À toi : règle-le maintenant.")
     phase == TutoDemoPhase.FADING -> tr("Voilà ! À toi maintenant.")
     touched -> tr("La démo garde la main.")
+    // P-65, S-tuto2-1: a cell touched outside the panel was taken without a word.
+    outside -> tr("La démo joue encore.")
     phase == TutoDemoPhase.HOLDING -> tr("Voilà. Je remets comme avant…")
     else -> tr("Regarde, je le fais…")
 }
@@ -1949,8 +1956,8 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Icons.Filled.Visibility, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(20.dp))
-            Text(demoWords(ui.demo, demoTouched, tempo = ui.current.check == "tempo"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f).padding(start = 8.dp))
+            Text(demoWords(ui.demo, demoTouched, ui.demoTouched, tempo = ui.current.check == "tempo"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(start = 8.dp).saidAlone())
             // Lot L28-TUTO-1, CMA-70: « À toi maintenant » hands over with the way to do it (the project is already back during FADING).
             if (ui.demo == TutoDemoPhase.FADING && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
             else TextButton(onClick = actions.stopDemo, modifier = Modifier.testTag("tuto_show")) { Text(tr("Arrêter"), maxLines = 1) }

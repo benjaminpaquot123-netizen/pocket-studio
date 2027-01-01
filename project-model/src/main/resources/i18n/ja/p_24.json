@@ -7,5 +7,6 @@
   "Cette boucle est étirée pour suivre le tempo du morceau. Recale-la pour pouvoir y refaire un passage.": "このループは曲のテンポに合わせて伸縮しています。一部を録り直すには、テンポに合わせてね。",
   "Dernier coup": "最後のヒット",
   "Dernière note": "最後のノート",
-  "Annuler le dernier coup joué": "最後に叩いたヒットを取り消す"
+  "Annuler le dernier coup joué": "最後に叩いたヒットを取り消す",
+  "Ta prise est un peu moins forte : elle ne sature plus.": "テイクの音量が少し下がりました。もう歪みません。"
 }

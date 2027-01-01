@@ -42,6 +42,7 @@ class P44LibraryWordsTest {
     fun emptyLibrary() {
         dir.deleteRecursively()
         runBlocking { MySoundLibrary.refresh(app) }
+        MySoundLibrary.trouble.value?.let(::troubleNotice)
         MySoundLibrary.troubleRead()
     }
 
@@ -89,6 +90,30 @@ class P44LibraryWordsTest {
         while (!told.exists() && System.currentTimeMillis() < end) Thread.sleep(20)
         assertTrue("only the closing notes what was read", told.exists())
         assertEquals(dir.listFiles()!!.filter { it.name.endsWith(".wav") }.map { it.name }, told.readLines())
+    }
+
+    /** A change not kept, read; the next one is kept; the one after is not, just as the library closes. */
+    @Test
+    fun aNewChangeNotKeptIsNotTakenForTheOneRead() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent { PocketStudioTheme { if (open.value) LibraryScreen(LibraryUi(PacksUi(), target = "le pad 1 (Kick)"), LibraryActions()) } }
+        pass(300)
+        val sound = runBlocking { MySoundLibrary.keep(app, Pcm(FloatArray(960), 2, 48_000), "Voix", "vocal") }
+        val full = File(dir, MySoundStore.INDEX + ".tmp")
+        fun rename(name: String) = runBlocking { MySoundLibrary.rename(app, sound.id, name) }
+        File(full, "x").mkdirs()
+        rename("Refrain")
+        repeat(30) { pass(100) }
+        assertEquals("set up: read", MySoundLibrary.Trouble.NOT_WRITTEN, MySoundLibrary.shown)
+        full.deleteRecursively()
+        rename("Couplet")
+        repeat(4) { pass(16) }
+        assertNull("set up: kept", MySoundLibrary.trouble.value)
+        File(full, "x").mkdirs()
+        rename("Pont")
+        repeat(4) { pass(16) }
+        close()
+        assertEquals("never said", MySoundLibrary.Trouble.NOT_WRITTEN, MySoundLibrary.trouble.value)
     }
 
     @Test

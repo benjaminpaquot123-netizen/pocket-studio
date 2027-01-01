@@ -173,4 +173,20 @@ internal class P11TutoAcidTest : P11Tuto() {
         val c = at303("acid_house", TutoLevel.Pro)
         assertFalse(c.acidHints(flow.value).isNullOrEmpty())
     }
+
+    /** S-n11-2: « …, et la consigne le nomme » : the 303's button, by the words it bears. */
+    @Test
+    fun theLessonNamesTheButton() {
+        for (level in TutoLevel.entries) {
+            val c = at303("acid_house", level)
+            settle()
+            val name = if (SettingsStore.state.value.simpleMode) "Écris-moi une ligne" else "Génère-moi un pattern"
+            assertTrue("$level: « ${c.u.note} »", "« $name »" in c.u.note.orEmpty())
+            c.acidHints(flow.value)
+            TutoAcidLine.write!!.invoke()
+            await("ticked") { c.ticked }
+            settle()
+            assertFalse("done, it is asked no more: ${c.u.note}", name in c.u.note.orEmpty())
+        }
+    }
 }

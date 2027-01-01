@@ -222,4 +222,20 @@ class P11AcidScreenTest {
         show(simple = true)
         assertTrue(says("Touche une case pour la changer."))
     }
+
+    /** S-n11-2: « Au chapitre 303, le cadre jaune entoure le bouton à toucher… » */
+    @Test
+    fun theRingIsOnTheButtonThatWritesTheLine() {
+        TutoHints.active = true
+        TutoHints.acid = mapOf(0 to AcidStep(note = 0, gate = true), 3 to AcidStep(note = 3, gate = true))
+        TutoAcidLine.write = {}
+        show(simple = true)
+        TutoHints.arrivals++
+        idle(1500)
+        val ring = spots.labelledById().first { it.first == "acid_generate" }.second
+        val button = compose.onNodeWithTag("acid_generate", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val cell = compose.onNodeWithTag("acid_step_0", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertTrue("the ring $ring, the button $button", button.center.x in ring.left..ring.right && button.center.y in ring.top..ring.bottom)
+        assertFalse("the ring $ring is on the cells $cell", cell.center.y in ring.top..ring.bottom)
+    }
 }

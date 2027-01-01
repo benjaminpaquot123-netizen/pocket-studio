@@ -256,6 +256,18 @@ internal class P11TutoAcidTest : P11Tuto() {
         assertEquals("the second touch invents", 1, random)
     }
 
+    /** S-n11-3: a cell to empty of the second bar is said as its card is titled (« Mesure 2 · case 3 »), never « n° 19 ». */
+    @Test
+    fun theCellToEmptyOfTheSecondBarIsNamedByItsBar() {
+        val style = listOf("acid_house", "acidcore", "acid_techno").first { s -> asked(at303(s, TutoLevel.Facile)).length > 16 }
+        val c = at303(style, TutoLevel.Facile)
+        val line = asked(c)
+        val silent = (16 until line.length).first { !line.steps[it].gate }
+        flow.value = flow.value.copy(acid = line.copy(steps = line.steps.mapIndexed { i, s -> if (i == silent) AcidStep(note = 3, gate = true) else s }))
+        await("what is to fix is said") { "case à vider" in c.u.made.orEmpty() }
+        assertTrue("said: ${c.u.made}", "case à vider : n° ${silent - 15} (mesure 2)." in c.u.made.orEmpty())
+    }
+
     /** Warned, the step left then come back to: the words are gone, so they are said again before anything is lost. */
     @Test
     fun aStepComeBackToWarnsAgain() {

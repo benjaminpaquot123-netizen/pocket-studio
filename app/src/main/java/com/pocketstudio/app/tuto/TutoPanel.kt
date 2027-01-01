@@ -512,13 +512,14 @@ fun TutoGridLine(
         // REP-TUTO-5, T12-15: the button beside it bears the step's own words: the line no longer quotes a shorter name.
         copy != null -> tr("Motif posé !")
         elsewhere != null -> tr("La suite est dans la mesure %d", elsewhere.first + 1)
-        else -> null
+        // P-65, S-tuto2-2: nothing to touch on the grid, the line held the pad's name alone.
+        else -> tr("Rien à toucher ici : suis la consigne du tuto.")
     }
     // L28-TUTO-2, SONS-83: a message no longer takes the count's place for its few seconds: both are said.
-    val status = listOfNotNull(said, count).joinToString(" · ").ifEmpty { null }
+    val status = listOfNotNull(said, count).joinToString(" · ")
     // F048 (tour 9): the pad is on the line right over the cells, with what to do there, so it stays in sight even
     // when the screen's fixed head covers the bar line above it, and while a message shows.
-    val near = if (status != null && pad.isNotBlank() && said?.contains(pad) == true) status else listOfNotNull(pad.takeIf { it.isNotBlank() }, status).joinToString(" · ")
+    val near = if (pad.isNotBlank() && said?.contains(pad) == true) status else listOf(pad, status).filter { it.isNotBlank() }.joinToString(" · ")
     val big = androidx.compose.ui.platform.LocalDensity.current.fontScale >= TUTO_LINE_BIG_FONT
     // Lot TUTO-ECRANS (360 dp at 200 %, fr and ja): without a button the line is no touch target; its 48 dp and its words
     // on two lines left the cells' row under the panel. Its words on one line (a size smaller) and its own height then.

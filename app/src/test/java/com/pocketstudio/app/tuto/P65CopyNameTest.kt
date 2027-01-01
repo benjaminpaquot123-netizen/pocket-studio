@@ -100,4 +100,30 @@ internal class P65CopyNameTest : P65Screen() {
         }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
+
+    /** Four notes to write, one of them out of sight, then one, then none, « Copier », and a note taken back: one height. */
+    @Test
+    fun theLineNeverMovesFromTheFirstNoteToTheLast() {
+        val s = NoteClip.TICKS_PER_STEP
+        val asked = listOf(Note(0, s, 48), Note(4 * s, s, 48), Note(8 * s, s, 50), Note(2 * s, s, 96))
+        var notes by mutableStateOf(emptyList<Note>())
+        var copy by mutableStateOf(false)
+        val wrong = ArrayList<String>()
+        for (l in Lang.entries) for (f in sizes) {
+            notes = emptyList(); copy = false
+            show(l, f) { Box(Modifier.padding(12.dp)) { com.pocketstudio.ui.NeonCard {
+                PianoRoll(NoteClip(steps = 16, notes = notes), emptyList(), -1, PianoRollActions(), hints = asked, trackName = "Basse", copyMotif = if (copy) ({}) else null)
+            } } }
+            fun height(): Int { compose.waitForIdle(); return nodes("tuto_notes_left").single().size.height }
+            val seen = ArrayList<Int>()
+            seen += height()
+            notes = asked.drop(1); seen += height()
+            notes = asked.take(3); seen += height()
+            notes = asked; seen += height()
+            copy = true; seen += height()
+            copy = false; notes = asked.drop(1); seen += height()
+            if (seen.toSet().size > 1) wrong += "$l at $f: $seen px high"
+        }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
 }

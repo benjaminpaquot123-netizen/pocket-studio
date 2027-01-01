@@ -137,8 +137,8 @@ internal fun RhythmViewModel.normalizeTakeBody(id: Int) {
         // The volume as it is now: it may have moved while the sound was read.
         val gain = (clips().firstOrNull { it.file == clip.file } ?: clip).gain
         val known = takeLevels[clip.file]
+        val peak = withContext(Dispatchers.Default) { AudioEdits.peak(source) }
         val (pcm, level) = withContext(Dispatchers.Default) {
-            val peak = AudioEdits.peak(source)
             val from = known ?: if (AudioEdits.looksNormalized(peak, gain)) null else 1f
             val ceiling = AudioEdits.normalizedPeak(gain)
             AudioEdits.normalize(source, ceiling) to from?.takeIf { peak > 1e-6f }?.let { it * ceiling / peak }
@@ -147,7 +147,8 @@ internal fun RhythmViewModel.normalizeTakeBody(id: Int) {
         val put = putEdited(track, clip, pcm) { it }
         val made = clips().firstOrNull { it.file !in before && it.seconds == pcm.seconds }
         if (made != null && level != null) takeLevels[made.file] = level
-        if (put) saidDone(tr("Ta prise est maintenant au volume le plus fort."))
+        // V2-253: a silence has no louder (an already loud one is at its loudest: the word stays true).
+        if (put && peak > 1e-6f) saidDone(tr("Ta prise est maintenant au volume le plus fort."))
     }
 }
 

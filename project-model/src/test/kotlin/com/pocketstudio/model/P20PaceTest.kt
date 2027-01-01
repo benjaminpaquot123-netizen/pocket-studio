@@ -1,0 +1,52 @@
+package com.pocketstudio.model
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/** P-20, C18-live-69: « Le défi ne me dit « trop vite » que si je joue trop vite. » */
+class P20PaceTest {
+    private fun tendency(c: PadChallenge.Challenge, taps: List<PadChallenge.Tap>) = PadChallenge.score(c, taps.sortedBy { it.ms }).tendency
+
+    private fun made(level: Int, bpm: Double) = PadChallenge.make(level, listOf(0, 1, 2), bpm)!!
+
+    private fun played(c: PadChallenge.Challenge, speed: Double = 1.0) = c.hits.map { PadChallenge.Tap(it.pad, Math.round(it.beat * c.beatMs / speed)) }
+
+    /** A bounce of the finger up to 115 ms (the 62 ms of the seat among them), on any note of any level played in time. */
+    @Test
+    fun aBounceOnAnyNoteOfAnyLevelIsNotSaidTooFast() {
+        val wrong = ArrayList<String>()
+        for (level in 1..PadChallenge.LEVELS.size) for (bpm in listOf(80.0, 100.0, 120.0)) {
+            val c = made(level, bpm)
+            val good = played(c)
+            for (i in good.indices) for (bounce in listOf(56L, 62L, 80L, 100L, 115L)) {
+                // Nearer than half the written gap to the next touch of that pad: a bounce for anyone.
+                val next = good.filter { it.pad == good[i].pad && it.ms > good[i].ms }.minOfOrNull { it.ms - good[i].ms } ?: Long.MAX_VALUE
+                if (bounce * 2 >= next) continue
+                val said = tendency(c, good + PadChallenge.Tap(good[i].pad, good[i].ms + bounce))
+                if (said != 0) wrong += "level $level, $bpm BPM, note $i, $bounce ms: $said"
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    /** The roll's own fast notes (125 ms apart at 120 BPM) are played, not taken for bounces. */
+    @Test
+    fun aRealFastRollIsWholeAndInTime() {
+        for (level in 5..6) for (bpm in listOf(80.0, 120.0)) {
+            val c = made(level, bpm)
+            val r = PadChallenge.score(c, played(c))
+            assertEquals("level $level, $bpm BPM", r.total, r.right)
+            assertEquals("level $level, $bpm BPM", 0, r.extra)
+            assertEquals("level $level, $bpm BPM", 0, r.tendency)
+        }
+    }
+
+    /** Witness: a try played much too fast is still said so, a bounce in it or not. */
+    @Test
+    fun aRushedTryIsStillSaid() {
+        val c = made(1, 100.0)
+        val fast = played(c, speed = 1.6)
+        assertEquals(-1, tendency(c, fast))
+        assertEquals(-1, tendency(c, fast + PadChallenge.Tap(fast[1].pad, fast[1].ms + 62)))
+    }
+}

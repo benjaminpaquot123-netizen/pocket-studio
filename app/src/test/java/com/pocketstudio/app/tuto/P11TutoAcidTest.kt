@@ -301,6 +301,23 @@ internal class P11TutoAcidTest : P11Tuto() {
         assertFalse("not shown after « Montre-moi »", c.acidHints(flow.value).isNullOrEmpty())
     }
 
+    /** The course started again: the notes wait for « Montre-moi » once more. */
+    @Test
+    fun aCourseStartedAgainHidesThemAgain() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        val (chapter, step) = c.u.chapters.indexOfFirst { it.steps.any { s -> s.id == c.u.current.id } }.let { it to c.u.chapters[it].steps.indexOf(c.u.current) }
+        assertTrue(c.showMe())
+        idle(40)
+        c.stopDemo()
+        settleQuiet()
+        assertFalse("witness", c.acidHints(flow.value).isNullOrEmpty())
+        c.quit()
+        c.start("acid_house", TutoLevel.Facile)
+        c.goTo(chapter, step)
+        settleQuiet()
+        assertTrue("shown before « Montre-moi »", c.acidHints(flow.value).isNullOrEmpty())
+    }
+
     /** A line begun: what is to fix is said, the cells it speaks of are marked. */
     @Test
     fun control_aLineBegunShowsWhatIsToFix() {

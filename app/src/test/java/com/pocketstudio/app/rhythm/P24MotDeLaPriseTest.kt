@@ -54,4 +54,15 @@ class P24MotDeLaPriseTest {
         P24Voice.edited(vm, "« Volume au max »") { vm.normalizeAudio(0) }
         assertEquals("Ta prise est un peu moins forte : elle ne sature plus.", vm.done.value)
     }
+
+    /** A file already very loud (loudest point 1) also comes down a little. It did not saturate before: it is not said to « no longer » do so. */
+    @Test
+    fun aLoudFileTurnedDownIsNotSaidToHaveSaturated() {
+        val sung = P24Voice.sung(4.0, 1.0)
+        val top = sung.data.maxOf { kotlin.math.abs(it) }
+        val loud = Pcm(FloatArray(sung.data.size) { sung.data[it] / top }, sung.channels, sung.sampleRate)
+        val vm = P24Voice.open(AudioClip("a.wav", "Voix", 4.0, loopSteps = 32, bpm = 120.0), loud)
+        P24Voice.edited(vm, "« Volume au max »") { vm.normalizeAudio(0) }
+        assertEquals("Ta prise est moins forte : elle ne sature pas.", vm.done.value)
+    }
 }

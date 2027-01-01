@@ -282,7 +282,19 @@ class P31TelechargementTest {
         vm.use(SoundRef.Kit(0)) {}
         assertTrue("still to be read", "Pack a" in vm.packs.value.readyNote.orEmpty())
         vm.dismissMessage() // the library opens, the news is read
+        vm.closed()
         vm.use(SoundRef.Kit(0)) {}
         assertEquals("read: it goes", null, vm.packs.value.readyNote)
+    }
+
+    /** S-57-5: nor do the two, one after the other. */
+    @Test
+    fun aMessageClosedThenASoundPutKeepTheNews() {
+        offer(publish("a"))
+        download("a")
+        vm.notice("Cette écoute n'a pas pu être préparée : réessaie dans un instant.")
+        vm.dismissMessage() // « Compris » of « Mes projets »
+        vm.use(SoundRef.Kit(0)) {}
+        assertTrue("still to be read", "Pack a" in vm.packs.value.readyNote.orEmpty())
     }
 }

@@ -179,8 +179,8 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         ui.sounds.indices.mapNotNull { i -> keys[keyOf(presetMark(ui.sounds[i]))]?.let { it to i } }.sortedBy { it.first }.map { it.second }
     }
     val kept = remember(ui.favorites) { ui.favorites.mapIndexed { i, s -> presetOption(SoundRef.Preset(i, saved = true), s, ui) } }
-    // T12-35: one « Favoris »: the sounds kept, then the ready-made ones starred (N-approot-2: not those kept already).
-    val mine = remember(kept, starred, com.pocketstudio.model.i18n.I18n.everyday) { kept + starred.filter { i -> ui.favorites.none { sameSound(it, ui.sounds[i]) } }.map { i -> presetOption(SoundRef.Preset(i), ui.sounds[i], ui) } }
+    // T12-35: one « Favoris »: the sounds kept, then the ready-made ones starred (N-approot-2: not those kept already, unless with effects).
+    val mine = remember(kept, starred, com.pocketstudio.model.i18n.I18n.everyday) { kept + starred.filter { i -> ui.favorites.none { it.fx == null && sameSound(it, ui.sounds[i]) } }.map { i -> presetOption(SoundRef.Preset(i), ui.sounds[i], ui) } }
     val current = ui.sounds.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it) }
         ?: ui.favorites.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it, saved = true) }
     // Opened on the family of the sound playing now, whenever it changes (another track shown, a

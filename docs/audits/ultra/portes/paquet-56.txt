@@ -20,3 +20,12 @@ filtre: t18 18 T1818NotesPageTest
 filtre: t18 18 T1818CutKeysTest
 zone: t18 15 3bb91b7e175167c35ad9dafa9d4b436b27ef3abf
 filtre: t18 15 *T1815*
+zone: p 35 a02a64f7854b67fdea1978e3fbbd9d62c4bae725
+filtre: p 35 *P35SeparationTest
+filtre: p 35 *P35StemTempoTest
+filtre: p 35 *P35TunerTest
+filtre: p 35 *P35EmptyTrackTest
+filtre: p 35 *P35LivePadsTest
+filtre: p 35 *P35SlicerTest
+filtre: p 35 *P35SongWordsTest
+filtre: p 35 *P35WaveformTest

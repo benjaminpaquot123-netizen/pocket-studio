@@ -347,6 +347,8 @@ private fun SongVersion.withTrackCopied(model: Int, copy: Int): SongVersion {
             if (notes == null) s else if (copy == 0) s.copy(synthNotes = notes) else s.copy(trackNotes = s.trackNotes + (copy to notes))
         },
         automation = automation + curves.take((AutomationLane.MAX_LANES - automation.size).coerceAtLeast(0)),
+        // The effects those curves were drawn on, or they would drive the one put in their place since.
+        effects = effects?.let { e -> e + e.filterKeys { it.startsWith("$from:") }.mapKeys { "$to:" + it.key.substringAfter(':') } },
     )
 }
 

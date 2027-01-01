@@ -86,4 +86,27 @@ class P44OpeningTest {
         assertTrue("neuve.wav" in o.project.audioTracks[0].otherTakes.map { it.file })
         assertEquals("Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.", o.notice)
     }
+
+    // --- N-02-4: one joined sound only
+
+    private fun joinedFiles(note: (PendingTake) -> PendingTake): Set<String> {
+        sound("voix.wav", voice(0.02, frames = 192_000))
+        sound("neuve.wav", voice(0.03, frames = 120_000))
+        val clip = AudioClip("voix.wav", "Voix", seconds = 4.0, bpm = 120.0, loopSteps = 32)
+        store.save(id, Project(name = "Voix", audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))).sanitized())
+        PendingTakes.write(folder, note(PendingTake(0, "neuve.wav", "neuve", 2.5, 120.0, replaces = "voix.wav", punch = PunchIn(clip, 0, 16))))
+        val p = open().project
+        val joined = p.audioTracks[0].clip!!.file
+        assertTrue("not joined: $joined", joined != "voix.wav" && File(samples, joined).isFile)
+        return samples.list()!!.toSet() - setOf("voix.wav", "neuve.wav", joined)
+    }
+
+    @Test
+    fun aJoinedSoundLeftByAnOpeningCutShortIsNotLeftOver() {
+        sound("recousu.wav")
+        assertEquals("sounds no one uses", emptySet<String>(), joinedFiles { it.copy(spliced = "recousu.wav") })
+    }
+
+    @Test
+    fun control_aPassageJoinedForTheFirstTimeLeavesNothing() = assertEquals(emptySet<String>(), joinedFiles { it })
 }

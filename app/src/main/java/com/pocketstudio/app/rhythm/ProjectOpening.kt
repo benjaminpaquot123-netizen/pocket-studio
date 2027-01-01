@@ -113,17 +113,21 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         return try {
             // AIL-37: the takes the new ones push out of those kept (a take finished in the open app names it the same way).
             val forgotten = mutableListOf<com.pocketstudio.model.AudioClip>()
+            // N-02-2: whether the last one written plays on its track, or waits in « Prises ».
+            var plays = true
             val p = takes.fold(loaded) { p, t ->
                 val next = if (p.holdsSoundOf(folder, t)) p else if (t.punch != null) p.withWaitingPassage(folder, t) else p.withWaitingTake(t)
                 val kept = next.takesKept().map { it.file }.toSet()
                 forgotten += p.takesKept().filter { it.file !in kept }
+                if (next != p) plays = next.audioTracks.map { it.clip?.file } != p.audioTracks.map { it.clip?.file }
                 next
             }.sanitized()
             if (p != loaded) store.save(id, p)
             PendingTakes.clear(folder, takes)
             if (p != loaded) {
                 AppLog.add("Prise récupérée : ${takes.size}")
-                notice = tr("Ta dernière prise a été gardée : elle est sur sa piste audio.")
+                notice = if (plays) tr("Ta dernière prise a été gardée : elle est sur sa piste audio.")
+                else tr("Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.")
                 if (forgotten.isNotEmpty()) {
                     AppLog.add("Prise : les plus anciennes (${forgotten.joinToString { it.file }}) quittent les prises gardées")
                     notice += forgotten.joinToString("") { " " + tr("Huit prises gardées : la plus ancienne (« %s ») est oubliée.", com.pocketstudio.model.DefaultNames.shownSample(it.name)) }

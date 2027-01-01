@@ -90,4 +90,30 @@ class P55MixTest {
     }
 
     private val sending = withChannel(beat, 0) { it.copy(sends = listOf(0.5f, 0.5f)) }
+
+    @Test
+    fun trackByTrackNamesTheReverbAndEchoFiles() {
+        mix(sending, dry = true)
+        val line = shown().lines().first { it.startsWith("Tu recevras") }
+        assertTrue(line, line.endsWith(" : Ma batterie, Réverbe, Écho."))
+    }
+
+    /** With the sends in each track's file, no such file is made: none is named. */
+    @Test
+    fun control_noReturnFileIsNamedWhenNoneIsMade() {
+        mix(sending, dry = false)
+        val line = shown().lines().first { it.startsWith("Tu recevras") }
+        assertTrue(line, line.endsWith(" : Ma batterie."))
+    }
+
+    @Test
+    fun whoPlaysWhereLeavesOutATrackNotHeard() {
+        val voice = AudioTrack(id = 0, name = "Voix", clip = AudioClip("voix.wav", "Voix", seconds = 2.0, song = true))
+        val p = beat.copy(song = listOf(SongPart(0)), audioTracks = listOf(voice))
+        fun who(q: Project) = whoPlaysWhere(q).single().second
+        assertEquals(listOf("Batterie", "Voix"), who(p))
+        assertEquals("the voice is muted", listOf("Batterie"), who(withChannel(p, AudioTrack.mixerChannel(voice.id)) { it.copy(mute = true) }))
+        assertEquals("the voice is soloed", listOf("Voix"), who(withChannel(p, AudioTrack.mixerChannel(voice.id)) { it.copy(solo = true) }))
+        assertEquals("the drums are muted", listOf("Voix"), who(withChannel(p, 0) { it.copy(mute = true) }))
+    }
 }

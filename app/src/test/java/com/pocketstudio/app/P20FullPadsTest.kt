@@ -144,11 +144,11 @@ class P20FullPadsTest {
             speak(l)
             compose.waitForIdle()
             val t = nodes("live_pads_why").flatMap { texts(it) }
-            if (l == Lang.FR) assertEquals(listOf("Pas moins de 12 pads : le pad B2 a un son."), t.map { said(it) })
+            if (l == Lang.FR) assertEquals(listOf("Pas moins de 12 pads : le pad A10 a un son."), t.map { said(it) })
             if (t.size != 1) wrong += "${l.code}: ${t.size} reasons"
             t.filter { cut(it) }.forEach { wrong += "${l.code}: cut ${said(it)}" }
             if (l != Lang.FR && t.any { "moins" in said(it) }) wrong += "${l.code}: French"
-            if (t.any { "B2" !in said(it) || "12" !in said(it) }) wrong += "${l.code}: ${t.map { x -> said(x) }}"
+            if (t.any { "A10" !in said(it) || "12" !in said(it) }) wrong += "${l.code}: ${t.map { x -> said(x) }}"
         }
         assertEquals(emptyList<String>(), wrong)
     }

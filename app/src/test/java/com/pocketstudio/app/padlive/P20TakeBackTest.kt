@@ -252,6 +252,7 @@ class P20TakeBackTest {
         assertTrue("no question about a take", !there("padlive_undo_confirm"))
         assertEquals(null, vm.project.value.live.at(5))
         free.countDown()
+        onItsPad(vm)
     }
 
     /** V2-260, witness: read once and gone, the same words said again under « Gros pads » (nothing shows there) are still to be read. */

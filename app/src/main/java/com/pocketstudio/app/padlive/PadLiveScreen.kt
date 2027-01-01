@@ -277,6 +277,8 @@ fun PadLiveScreen(
     DisposableEffect(keptTake) { onDispose { keptTake?.left(atLeaving.first) } }
     // P-20, V2-260: a word read here is not said again when Pad Live opens later; the phone only turned, it stays.
     val wordRead = remember { arrayOfNulls<String>(1) }
+    // That word gone, the same one said again is a new one.
+    LaunchedEffect(ui.message) { if (ui.message != wordRead[0]) wordRead[0] = null }
     val activity = androidx.activity.compose.LocalActivity.current
     DisposableEffect(Unit) {
         onDispose {
@@ -1720,7 +1722,9 @@ internal class KeptTakeUndo : androidx.lifecycle.ViewModel() {
         val from = left
         when {
             from == null || from.tempoBpm != ui.tempoBpm -> kept.stopPlacing()
-            sameStep(from.song?.undoKey(), ui.song?.undoKey()) -> kept.follow(ui)
+            // One pad changed, and not with the take as it was put: another sound, or the take's length since.
+            sameStep(from.song?.undoKey(), ui.song?.undoKey()) ->
+                if (from.pads == ui.pads || TakePut.on(ui.pads)) kept.follow(ui) else kept.stopPlacing()
             ui.canUndo && from.pads == ui.pads && onlyABrickMore(from.song, ui.song) ->
                 kept.follow(
                     PadLiveUi(

@@ -124,9 +124,8 @@ object PadChallenge {
         val firstI = pairs.indexOfFirst { it != null }
         val lastI = pairs.indexOfLast { it != null }
         val tendency = when {
-            // P-20: a bounce added to a whole try: the touches left are its hits, one each, and they say its pace (a rushed
-            // try with one bounce paired two of its hits, and nothing was said).
-            total >= 2 && taps.size > total && kept.size == total -> pace(c.hits.last().beat - first, at[kept.last()])
+            // P-20, C18-live-69: a bounce in a fast roll, too far from its touch for [withoutBounces]: without it, all in time.
+            taps.size == total && total >= 2 && right < total && inTimeButForABounce(c, taps, at) -> 0
             taps.size == total && total >= 2 && !onlyHits ->
                 if (bounced) pace(c.hits[kept.size - 1].beat - first, at[kept.last()]) else pace(c.hits.last().beat - first, at.last())
             lastI <= 0 -> 0
@@ -240,6 +239,20 @@ object PadChallenge {
             if (last == null || at[k] - at[last] >= minOf(gap / 2, BOUNCE_MS / c.beatMs)) kept += k
         }
         return if ((at.size - kept.size) * 3 <= at.size) kept else at.indices.toList()
+    }
+
+    /**
+     * P-20: one touch right after another on the same pad ([BOUNCE_MS]) left out, the others are the first hits of [c], each
+     * on its pad and in time. A rushed hand is not: its touches do not fall in place by taking one away.
+     */
+    private fun inTimeButForABounce(c: Challenge, taps: List<Tap>, at: List<Double>): Boolean = (1 until taps.size).any { b ->
+        val left = taps.indices - b
+        taps[b].pad == taps[b - 1].pad && (at[b] - at[b - 1]) * c.beatMs <= BOUNCE_MS &&
+            left.withIndex().all { (i, k) -> taps[k].pad == c.hits[i].pad } &&
+            left.withIndex().map { (i, k) -> at[k] - (c.hits[i].beat - c.hits.first().beat) }.let { off ->
+                val late = off.average()
+                off.all { abs(it - late) <= TIGHT_BEATS }
+            }
     }
 
     /** How far [at] is from the first hits of [c], one touch each, at the player's own tempo (mean gap, in beats). */

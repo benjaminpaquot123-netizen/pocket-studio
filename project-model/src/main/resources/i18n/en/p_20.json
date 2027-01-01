@@ -1,3 +1,5 @@
 {
-  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "The last row isn't empty: clear its pads to show fewer."
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "The last row isn't empty: clear its pads to show fewer.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "No fewer than %1$d pads: pad %2$s has a sound.",
+  "Joué à %d BPM : cet essai garde son tempo.": "Played at %d BPM: this try keeps its tempo."
 }

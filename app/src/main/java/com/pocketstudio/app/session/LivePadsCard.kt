@@ -125,6 +125,11 @@ class LivePadsActions(
 internal fun whyNotFewer(pads: LivePads): String? =
     if (pads.size > LivePads.SIZES.first() && pads.stepped(-1) == pads.size) tr("La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.") else null
 
+/** V2-335: the card shows every size at once: the smallest one left, and the pad that keeps the others greyed. */
+private fun whyGreyed(pads: LivePads): String? = whyNotFewer(pads) ?: LivePads.SIZES.filter { it < pads.size }.takeIf { s -> s.any { it < pads.used } }?.let { s ->
+    tr("Pas moins de %1\$d pads : le pad %2\$s a un son.", s.firstOrNull { it >= pads.used } ?: pads.size, com.pocketstudio.app.padlive.padName(pads.used - 1))
+}
+
 /** A pad's length in the project's bars, in Pad Live's words (« 1 mes. », « 3 temps » when it is not whole bars). */
 private fun beatsLabel(beats: Int, beatsPerBar: Int): String {
     val bar = beatsPerBar.coerceAtLeast(1)
@@ -186,7 +191,7 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
                 )
             }
         }
-        whyNotFewer(ui.pads)?.let {
+        whyGreyed(ui.pads)?.let {
             Text(it, Modifier.testTag("live_pads_why"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
         (0 until ui.pads.size step 4).forEach { start ->

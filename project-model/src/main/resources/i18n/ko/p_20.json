@@ -1,3 +1,5 @@
 {
-  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "마지막 줄이 비어 있지 않아요. 더 적게 보려면 그 줄의 패드를 비우세요."
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "마지막 줄이 비어 있지 않아요. 더 적게 보려면 그 줄의 패드를 비우세요.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "패드는 %1$d개보다 줄일 수 없어요. 패드 %2$s에 소리가 있어요.",
+  "Joué à %d BPM : cet essai garde son tempo.": "%d BPM으로 연주: 이번 시도는 템포를 유지해요."
 }

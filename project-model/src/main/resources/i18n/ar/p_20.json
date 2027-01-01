@@ -1,3 +1,5 @@
 {
-  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "الصف الأخير ليس فارغًا: أفرغ باداته لعرض عدد أقل."
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "الصف الأخير ليس فارغًا: أفرغ باداته لعرض عدد أقل.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "لا أقل من %1$d بادات: على الباد %2$s صوت.",
+  "Joué à %d BPM : cet essai garde son tempo.": "عُزف بسرعة %d BPM: هذه المحاولة تحتفظ بسرعتها."
 }

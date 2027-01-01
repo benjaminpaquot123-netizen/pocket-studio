@@ -526,8 +526,11 @@ internal fun ChallengePanel(
                 // P-20, N-padlive-2: a try under way keeps its tempo, the project's moved or not: the line stays with it.
                 val played = if (ui is ChallengeUi.Listening || ui is ChallengeUi.YourTurn) c?.bpm else screenBpm?.let(::challengeBpm)
                 if (c != null && screenBpm != null && played != null && Math.round(screenBpm) != Math.round(played)) {
+                    val heard = Math.round(if (beforeATry) played else c.bpm).toInt()
                     com.pocketstudio.ui.FitText(
-                        tr("Joué à %1\$d BPM : un défi va de %2\$d à %3\$d.", Math.round(if (beforeATry) played else c.bpm).toInt(), PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()),
+                        // The project moved to a tempo a challenge can have: the range is not why, the try keeps the one it began with.
+                        if (challengeBpm(screenBpm) == Math.round(screenBpm).toDouble()) tr("Joué à %d BPM : cet essai garde son tempo.", heard)
+                        else tr("Joué à %1\$d BPM : un défi va de %2\$d à %3\$d.", heard, PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()),
                         Modifier.testTag("padlive_challenge_why"), MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp, letterSpacing = 0.sp), color = Neon.TextSecondary, maxLines = 2, min = 10.sp,
                     )
                 }

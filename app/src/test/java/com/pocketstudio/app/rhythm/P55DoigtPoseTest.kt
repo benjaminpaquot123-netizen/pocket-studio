@@ -49,7 +49,7 @@ class P55DoigtPoseTest {
     private fun idle(ms: Long) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms)) }
 
     /** Two parts of one bar, step 5 of the kick empty in both; the song plays, the first part on. */
-    private fun playing(): RhythmViewModel {
+    private fun playing(loops: Boolean = false): RhythmViewModel {
         File(app.filesDir, "projects").deleteRecursively()
         NativeEngine.sink = engine
         val vm = RhythmViewModel(app)
@@ -58,7 +58,7 @@ class P55DoigtPoseTest {
         vm.toggleHit(0, 0)
         vm.session.edit { it.copy(drums = it.drums.copy(steps = 16)) }
         vm.duplicateScene()
-        vm.session.edit { it.copy(song = listOf(SongPart(0), SongPart(1))) }
+        vm.session.edit { it.copy(song = listOf(SongPart(0), SongPart(1)), songLoops = loops) }
         compose.setContent {
             val p by vm.project.collectAsState()
             val t by vm.transport.collectAsState()
@@ -106,6 +106,20 @@ class P55DoigtPoseTest {
         assertEquals("is shown", 1, vm.project.value.scene)
         assertEquals(null, hit(vm, 0))
         assertEquals(null, hit(vm, 1))
+    }
+
+    /** The song starts over: the part to come is the one the finger was on, the part heard is shown all the same. */
+    @Test
+    fun aFingerLetGoInALoopedSongTheScreensFollowAgain() {
+        val vm = playing(loops = true)
+        compose.onNodeWithTag("step_5").performTouchInput { down(center) }
+        idle(150)
+        assertEquals("control: the first part comes next", 0, vm.sessionUi.value.pending)
+        compose.onNodeWithTag("step_5").performTouchInput { cancel() }
+        idle(100)
+        compose.waitForIdle()
+        assertEquals("the part heard", 1, vm.sessionUi.value.songIndex)
+        assertEquals("is shown", 1, vm.project.value.scene)
     }
 
     /** The hit put loops its part (« Suivre » on): the screens stay on it, they do not go to the other part and back. */

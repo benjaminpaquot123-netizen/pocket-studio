@@ -39,6 +39,14 @@ class RepGelLetterTest {
         assertEquals("La brique B est vide : touche une de ses cases pour la remplir.", vm.notice.value)
     }
 
+    /** The same letter from the 303's column of the controller. */
+    @Test
+    fun aCellOfALetterWithoutAPartSaysItToo() {
+        val vm = opened()
+        assertNull("nothing was launched", rhythmKnobHost(vm).act(ControllerAction.LaunchCell(com.pocketstudio.model.SongPart.ACID, 1)))
+        assertEquals("La brique B est vide : touche une de ses cases pour la remplir.", vm.notice.value)
+    }
+
     @Test
     fun control_aLetterWithAPartIsLaunched() {
         assertEquals("Ligne A", rhythmKnobHost(opened()).act(ControllerAction.LaunchRow(0)))

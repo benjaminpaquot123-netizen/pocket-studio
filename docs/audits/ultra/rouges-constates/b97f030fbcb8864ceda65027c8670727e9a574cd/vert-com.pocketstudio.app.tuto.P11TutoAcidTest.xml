@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P11TutoAcidTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2027-01-01T22:42:43.638Z" hostname="vm" time="11.716">
+  <properties/>
+  <testcase name="control_theProLevelKeepsThem" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="5.417"/>
+  <testcase name="control_aNoteWrittenSinceIsWarnedOfAgain" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.281"/>
+  <testcase name="aSongRenamedIsNotWarnedOfAgain" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.197"/>
+  <testcase name="writeMeALineWarnsBeforeReplacingMine" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="2.05"/>
+  <testcase name="anotherLineIsWarnedOfAgain" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.61"/>
+  <testcase name="showMeWarnsBeforeReplacingMine" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.192"/>
+  <testcase name="showMeWarnsOnAStepDoneToo" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.847"/>
+  <testcase name="theLessonNamesTheButton" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.501"/>
+  <testcase name="control_aLineBegunShowsWhatIsToFix" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.171"/>
+  <testcase name="theNotesToWriteAppearAfterShowMe" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.449"/>
+  <testcase name="control_aLineBegunAsAskedIsCompletedAtOnce" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.464"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P11TutoAcidTest.anotherLineIsWarnedOfAgain
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.showMeWarnsBeforeReplacingMine
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.showMeWarnsOnAStepDoneToo
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.theLessonNamesTheButton
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.control_aLineBegunShowsWhatIsToFix
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.theNotesToWriteAppearAfterShowMe
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.control_aLineBegunAsAskedIsCompletedAtOnce
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

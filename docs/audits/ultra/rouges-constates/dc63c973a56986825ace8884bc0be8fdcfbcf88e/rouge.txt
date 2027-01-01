@@ -1,0 +1,4 @@
+parent: 7e9d2ea50b1a160378d8d82557b5148264e0cf22
+test: P11AcidScreenTest#theBaseNoteIsNearTheLinesTitle
+rejoué : 2027-01-01, arbre de travail au commit 7e9d2ea50b1a160378d8d82557b5148264e0cf22, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: « Note de base » at 2041.0, under the cells at 880.0 »
+vert-*.xml : la même classe rejouée au commit 82d754c73d7426e333b199c974e266cdfe45e702, après dc63c973a56986825ace8884bc0be8fdcfbcf88e

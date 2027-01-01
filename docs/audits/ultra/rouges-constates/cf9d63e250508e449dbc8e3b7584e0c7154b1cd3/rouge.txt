@@ -1,0 +1,4 @@
+parent: 85bc8e29fa74874ebd82b49a52b556c5658fe41a
+test: P11TutoAcidTest#theNotesToWriteAppearAfterShowMe
+rejoué : 2027-01-01, arbre de travail au commit 85bc8e29fa74874ebd82b49a52b556c5658fe41a, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: shown before « Montre-moi »: [0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 14, 15] »
+vert-*.xml : la même classe rejouée au commit 758af41a8ec00df11e6cea44674b64634ffe2356, après cf9d63e250508e449dbc8e3b7584e0c7154b1cd3

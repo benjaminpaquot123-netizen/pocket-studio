@@ -1,0 +1,4 @@
+parent: 82d754c73d7426e333b199c974e266cdfe45e702
+test: P11LockedSaidTest#theLockedCellsAreSaidKept
+rejoué : 2027-01-01, arbre de travail au commit 82d754c73d7426e333b199c974e266cdfe45e702, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: said: « Nouveau pattern : il remplace l'ancien. » »
+vert-*.xml : la même classe rejouée au commit 85bc8e29fa74874ebd82b49a52b556c5658fe41a, après f5fba33ffd552dfeab89f45df423ca63d3d6ba65

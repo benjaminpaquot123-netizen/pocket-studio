@@ -1,0 +1,6 @@
+parent: 81c8089fc08f172bd26add94dc3cdfc666d72c5b
+test: P11AcidScreenTest#theStepsTitleSaysItsBarAndNumber
+rejoué : 2027-01-01, arbre de travail au commit 81c8089fc08f172bd26add94dc3cdfc666d72c5b, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: the title: [PAS 19] »
+test: P11AcidScreenTest#theCasesTitleToo
+rejoué : 2027-01-01, arbre de travail au commit 81c8089fc08f172bd26add94dc3cdfc666d72c5b, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: the title: [CASE 13] »
+vert-*.xml : la même classe rejouée au commit 9002a9eef654de9933d757741da7e0eec0ed44b5, après da92dd5cb4c6e93b826f392eff2bb6a7f07492f9

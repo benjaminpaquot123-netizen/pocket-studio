@@ -1,0 +1,8 @@
+parent: 204c47f9308f66bb346c700b9547e5a787e626ee
+test: P11PanelWordsTest#listenToMySongIsReadWhole
+rejoué : 2027-01-01, arbre de travail au commit 204c47f9308f66bb346c700b9547e5a787e626ee, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: 10: FR at 2.0, end true: « Écouter mon morceau » is cut NL at 1.6, end true: « Mijn nummer beluisteren » is cut NL at 2.0, end true: « Mijn nummer beluisteren » is cut ES at 2.0, end true: « Escuchar mi canción » is cut DE at 2.0, end true: « Meinen Song anhören » is cut PL »
+test: P11PanelWordsTest#theButtonAfterShowMeSaysWhatItDoes
+rejoué : 2027-01-01, arbre de travail au commit 204c47f9308f66bb346c700b9547e5a787e626ee, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: expected:<[Y aller]> but was:<[Je le fais]> »
+test: P11PanelWordsTest#theCellToEmptyIsGivenByItsNumber
+rejoué : 2027-01-01, arbre de travail au commit 204c47f9308f66bb346c700b9547e5a787e626ee, gradle-file.sh, classe entière : rouge : « org.junit.ComparisonFailure: expected:<...ir : case à vider : [n° ]5. Touche une case b...> but was:<...ir : case à vider : []5. Touche une case b...> »
+vert-*.xml : la même classe rejouée au commit 9da041a5d18d0c2f4edad7da2d02974321eb3cec, après 6c7250071906d89646f4e038b6d8e15ce7d9c355

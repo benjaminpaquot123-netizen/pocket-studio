@@ -1,0 +1,4 @@
+parent: 758af41a8ec00df11e6cea44674b64634ffe2356
+test: P11AcidScreenTest#whileACellIsToEmptyTheHelpSaysSo
+rejoué : 2027-01-01, arbre de travail au commit 758af41a8ec00df11e6cea44674b64634ffe2356, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: it still says a touch changes any cell »
+vert-*.xml : la même classe rejouée au commit 41f12c14dc23b266d4e223d74235782f7c6c3c12, après a73c2a32d7ec72a7b1e5e75d74f0ef739bd44181

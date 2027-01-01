@@ -1,0 +1,6 @@
+parent: 41f12c14dc23b266d4e223d74235782f7c6c3c12
+test: P11AcidScreenTest#theRingIsOnTheButtonThatWritesTheLine
+rejoué : 2027-01-01, arbre de travail au commit 41f12c14dc23b266d4e223d74235782f7c6c3c12, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: the ring Rect.fromLTRB(24.0, 544.0, 760.0, 1528.0), the button Rect.fromLTRB(24.0, 16.0, 760.0, 128.0) »
+test: P11TutoAcidTest#theLessonNamesTheButton
+rejoué : 2027-01-01, arbre de travail au commit 41f12c14dc23b266d4e223d74235782f7c6c3c12, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: Facile: « null » »
+vert-*.xml : la même classe rejouée au commit 204c47f9308f66bb346c700b9547e5a787e626ee, après 7ad6b0b7353036d78038b10092f269cf2061499e

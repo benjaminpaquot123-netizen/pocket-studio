@@ -1,0 +1,4 @@
+parent: 2fcc1b72fa5c7a8cc502e15e7296de5f6c31f0db
+test: P11AcidScreenTest#aKnobReadsTheSameOnThePanelAndOnTheSliders
+rejoué : 2027-01-01, arbre de travail au commit 2fcc1b72fa5c7a8cc502e15e7296de5f6c31f0db, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: read on the panel, not on the sliders: {5=[+2,4], 6=[carré]} in [Génère-moi un pattern, Acid 303, Densité, 80 %, LIGNE DE BASSE · BASE DO, ?, , Do Ré Mi, Longueur, 1 mesure, 2, 3, 4, 8, –, –, –, –, –, –, –, –, –, –, –, –, –, –, –, –, Touche un pas pour le modifier. Couleur  »
+vert-*.xml : la même classe rejouée au commit 38b0b59a5eb429134c2a0c6584b46d6c9759376f, après 16a6f88d4f1bf82eda7535db123fbc922994daae

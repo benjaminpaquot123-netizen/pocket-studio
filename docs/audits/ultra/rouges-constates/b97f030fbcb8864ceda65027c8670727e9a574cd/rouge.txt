@@ -1,0 +1,4 @@
+parent: fb9d356b7ad6c8e8936ddb66d51f2cc9a16f45b8
+test: P11TutoAcidTest#aSongRenamedIsNotWarnedOfAgain
+rejoué : 2027-01-01, arbre de travail au commit fb9d356b7ad6c8e8936ddb66d51f2cc9a16f45b8, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: « Suivant » stays on the step, warned of again »
+vert-*.xml : la même classe rejouée au commit 194195e1be7acbdccb521c4b9850e88b36395049, après b97f030fbcb8864ceda65027c8670727e9a574cd

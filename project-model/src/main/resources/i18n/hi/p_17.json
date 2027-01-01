@@ -10,5 +10,6 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "किसी पार्ट के झंडे पर टैप: उसकी शीट खुलती है (फ़िल, ब्रेक, बिल्ड-अप…)।",
   "Jouer depuis %s": "%s से बजाओ",
   "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: ऑन या ऑफ़ करो",
-  "%1$s, %2$s : ouvrir": "%1$s, %2$s: खोलो"
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: खोलो",
+  "pas encore de notes": "अभी कोई नोट नहीं"
 }

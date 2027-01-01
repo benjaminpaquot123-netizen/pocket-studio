@@ -10,5 +10,6 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "点段落的旗标：打开它的面板（加花、间奏、渐强段…）。",
   "Jouer depuis %s": "从 %s 开始播放",
   "%1$s, %2$s : allumer ou éteindre": "%1$s，%2$s：打开或关闭",
-  "%1$s, %2$s : ouvrir": "%1$s，%2$s：打开面板"
+  "%1$s, %2$s : ouvrir": "%1$s，%2$s：打开面板",
+  "pas encore de notes": "还没有音符"
 }

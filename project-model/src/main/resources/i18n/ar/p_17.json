@@ -10,5 +10,6 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "اضغط على علَم جزء: تُفتح بطاقته (حشوة طبول، فاصل، تصاعد…).",
   "Jouer depuis %s": "التشغيل من %s",
   "%1$s, %2$s : allumer ou éteindre": "%1$s، %2$s: تشغيل أو إيقاف",
-  "%1$s, %2$s : ouvrir": "%1$s، %2$s: فتح"
+  "%1$s, %2$s : ouvrir": "%1$s، %2$s: فتح",
+  "pas encore de notes": "لا نوتات بعد"
 }

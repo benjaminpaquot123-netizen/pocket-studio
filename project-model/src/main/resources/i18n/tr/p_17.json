@@ -10,5 +10,6 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Bir bölüm bayrağına dokun: sayfası açılır (Fill, Break, Yükseliş…).",
   "Jouer depuis %s": "Buradan çal: %s",
   "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: aç veya kapat",
-  "%1$s, %2$s : ouvrir": "%1$s, %2$s: aç"
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: aç",
+  "pas encore de notes": "henüz nota yok"
 }

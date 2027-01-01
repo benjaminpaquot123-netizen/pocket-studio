@@ -10,5 +10,6 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Tocar la bandera de una parte: se abre su ficha (Fill, Break, Subida…).",
   "Jouer depuis %s": "Tocar desde %s",
   "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: encender o apagar",
-  "%1$s, %2$s : ouvrir": "%1$s, %2$s: abrir"
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: abrir",
+  "pas encore de notes": "aún sin notas"
 }

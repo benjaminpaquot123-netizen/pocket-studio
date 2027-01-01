@@ -10,5 +10,6 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "パートのフラグをタップ：そのシートが開きます（フィル、ブレイク、ビルドアップ…）。",
   "Jouer depuis %s": "%s から再生",
   "%1$s, %2$s : allumer ou éteindre": "%1$s、%2$s：オン/オフ",
-  "%1$s, %2$s : ouvrir": "%1$s、%2$s：開く"
+  "%1$s, %2$s : ouvrir": "%1$s、%2$s：開く",
+  "pas encore de notes": "まだノートがありません"
 }

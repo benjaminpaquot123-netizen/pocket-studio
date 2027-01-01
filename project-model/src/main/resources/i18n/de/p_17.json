@@ -10,5 +10,6 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Auf die Fahne eines Teils tippen: Sein Blatt geht auf (Fill, Break, Build-up…).",
   "Jouer depuis %s": "Ab %s spielen",
   "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: ein- oder ausschalten",
-  "%1$s, %2$s : ouvrir": "%1$s, %2$s: öffnen"
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: öffnen",
+  "pas encore de notes": "noch keine Noten"
 }

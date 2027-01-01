@@ -10,5 +10,6 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Tocca la bandierina di una parte: si apre la sua scheda (Fill, Break, Build-up…).",
   "Jouer depuis %s": "Suona da %s",
   "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: accendi o spegni",
-  "%1$s, %2$s : ouvrir": "%1$s, %2$s: apri"
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: apri",
+  "pas encore de notes": "ancora nessuna nota"
 }

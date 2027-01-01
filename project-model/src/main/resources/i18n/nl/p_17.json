@@ -10,5 +10,6 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Tik op de vlag van een deel: zijn blad gaat open (Fill, Break, Opbouw…).",
   "Jouer depuis %s": "Afspelen vanaf %s",
   "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: aan of uit",
-  "%1$s, %2$s : ouvrir": "%1$s, %2$s: openen"
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: openen",
+  "pas encore de notes": "nog geen noten"
 }

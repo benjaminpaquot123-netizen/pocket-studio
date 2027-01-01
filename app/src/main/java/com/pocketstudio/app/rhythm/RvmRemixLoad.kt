@@ -159,7 +159,11 @@ internal fun RhythmViewModel.clearRemixBody() {
     if (playWhenStemsReady) cancelPlayWhenStemsReady()
     dropStretched()
     absenceSaid.remove(this)
-    session.edit("remix") { p -> p.copy(remix = Remix()) }
+    val gone = project.value.remix
+    // V2-217: a step of its own: just put in, the song went away with it on « Annuler » instead of coming back.
+    session.edit { p -> p.copy(remix = Remix()) }
+    // Gone in silence it looked lost: what is taken out, where it stays, how it comes back.
+    if (gone.setId != null) _notice.value = tr("« %s » est retirée du morceau. Elle reste dans Remix ; « Annuler » la remet.", gone.name.ifBlank { tr("Chanson") })
     StemStore.pin(getApplication(), null)
     pushRemix()
     stems?.takeIf { exportHold?.keeps(it) != true }?.close()

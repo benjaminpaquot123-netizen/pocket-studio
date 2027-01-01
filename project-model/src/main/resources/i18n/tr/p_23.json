@@ -2,5 +2,6 @@
   "→ Live": "→ Live",
   "Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.": "Bu şarkının temposu bilinmiyor: başlangıç ölçüsü seçilemez, şarkı en baştan başlar.",
   "1 piste vide sera masquée : elle revient dès que tu écris dedans.": "1 boş kanal gizlenecek: içine bir şey yazdığın anda geri gelir.",
-  "2 pistes vides seront masquées : elles reviennent dès que tu écris dedans.": "2 boş kanal gizlenecek: içlerine bir şey yazdığın anda geri gelirler."
+  "2 pistes vides seront masquées : elles reviennent dès que tu écris dedans.": "2 boş kanal gizlenecek: içlerine bir şey yazdığın anda geri gelirler.",
+  "« %s » est retirée du morceau. Elle reste dans Remix ; « Annuler » la remet.": "“%s” parçadan çıkarıldı. Remix'te duruyor; “Geri al” onu geri getirir."
 }

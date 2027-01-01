@@ -155,17 +155,19 @@ fun AcidScreen(
     val setEnglish: (Boolean) -> Unit = { Notation.setEnglish(context, it) }
     // Lot écrans-1214, A1: a new line written, the page goes down to the grid by itself (the notes seen, no scroll).
     val gridBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // P-11, V2-398: where the card is taller than the page, its cells come before its title.
+    val cellsBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val generate: () -> Unit = {
         // C18T-N11: while the tutorial asks for a line, this button writes that one (an invented one was refused).
         (com.pocketstudio.app.tuto.TutoAcidLine.write?.takeIf { com.pocketstudio.app.tuto.TutoHints.active } ?: actions.generate)()
-        scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
+        scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView(); cellsBring.bringIntoView() }
     }
     // C18T-29, V1-119: a 303 step of the tutorial has its cells to write by hand: « Y aller » rings them (not the
     // generator over the page) and brings them in sight.
     val toWrite = com.pocketstudio.app.tuto.TutoHints.active && !com.pocketstudio.app.tuto.TutoHints.acid.isNullOrEmpty()
     androidx.compose.runtime.LaunchedEffect(toWrite, com.pocketstudio.app.tuto.TutoHints.arrivals) {
-        if (toWrite) { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
+        if (toWrite) { kotlinx.coroutines.delay(150); gridBring.bringIntoView(); cellsBring.bringIntoView() }
     }
     // T17-04: the touched step's « Accent », « Slide » and « Note » opened under the screen's edge: the page comes to them.
     // Never while the tutorial waits for steps on the grid (it would move under the finger).
@@ -208,7 +210,7 @@ fun AcidScreen(
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()),
                 modifier = Modifier.touchedTwice { actions.setDensity(AcidPattern().density) })
         }
-        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, stepsPerBar = stepsPerBar,
+        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, stepsPerBar = stepsPerBar, rows = Modifier.bringIntoViewRequester(cellsBring), modifier =
             Modifier.bringIntoViewRequester(gridBring).then(if (toWrite) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
     }, second = {
         StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring), stepsPerBar)
@@ -231,6 +233,8 @@ private fun StepGrid(
     simple: Boolean = false,
     /** Steps in a bar of the song: 12 in 3/4, 16 in 4/4, 20 in 5/4. */
     stepsPerBar: Int = AcidPattern.STEPS_PER_PAGE,
+    /** On each row of cells (what comes into sight first). */
+    rows: Modifier = Modifier,
     modifier: Modifier = Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val playStep = if (currentStep >= 0) currentStep % acid.length else -1
@@ -286,6 +290,13 @@ private fun StepGrid(
                 }
             }
         }
+        // P-11, V2-398: the whole line's base note, near the line's title (it was under the step's own settings).
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(tr("Note de base"), Modifier.weight(1f))
+            IconButton(enabled = acid.root > AcidPattern.ROOTS.first, onClick = { actions.shiftRoot(-1) }) { Icon(Icons.Filled.Remove, contentDescription = tr("Base plus grave")) }
+            Text(noteName(acid.root, english), Modifier.testTag("acid_root"), style = MonoStyle, color = Neon.Cyan)
+            IconButton(enabled = acid.root < AcidPattern.ROOTS.last, onClick = { actions.shiftRoot(1) }) { Icon(Icons.Filled.Add, contentDescription = tr("Base plus aiguë")) }
+        }
         // mo20: the lengths and the bars wrap to a second line rather than hide past the card's edge.
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(tr("Longueur"), style = MaterialTheme.typography.bodySmall)
@@ -321,7 +332,7 @@ private fun StepGrid(
             }
         }
         for (row in 0 until (stepsPerBar + 7) / 8) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(rows, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 for (col in 0 until 8) {
                     val i = shown * stepsPerBar + row * 8 + col
                     // Past the bar, or past the line: an empty place, the cells keep their width.
@@ -603,12 +614,6 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
             IconButton(enabled = s.octave < AcidStep.OCTAVES.last, onClick = { actions.editStep { it.copy(octave = (it.octave + 1).coerceIn(AcidStep.OCTAVES), gate = true) } }) {
                 Icon(Icons.Filled.Add, contentDescription = tr("Octave plus haut"))
             }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(tr("Note de base"), Modifier.weight(1f))
-            IconButton(enabled = acid.root > AcidPattern.ROOTS.first, onClick = { actions.shiftRoot(-1) }) { Icon(Icons.Filled.Remove, contentDescription = tr("Base plus grave")) }
-            Text(noteName(acid.root, english), Modifier.testTag("acid_root"), style = MonoStyle, color = Neon.Cyan)
-            IconButton(enabled = acid.root < AcidPattern.ROOTS.last, onClick = { actions.shiftRoot(1) }) { Icon(Icons.Filled.Add, contentDescription = tr("Base plus aiguë")) }
         }
     }
 }

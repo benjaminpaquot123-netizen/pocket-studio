@@ -299,6 +299,16 @@ object DefaultNames {
         return StarterWizard.Role.entries.firstOrNull { it.title.takeWhole(LAYER_ROOM) == said }?.title ?: layerFromTranslation[said]
     }
 
+    private val prepared = java.util.concurrent.atomic.AtomicBoolean()
+
+    /** S-82-6: reads, once and aside, the names of every language: on the screen's thread, the library's first opening froze. */
+    fun prepare() {
+        if (!prepared.compareAndSet(false, true)) return
+        kotlin.concurrent.thread(isDaemon = true, name = "default-names") {
+            listOf(EXACT, fromTranslation, numbered, timed, copies, packs, layerFromTranslation, ROLES)
+        }
+    }
+
     /** One of [KIT_PADS] as shown: the cymbal, saved « Crash » in a kit's sounds, has the pad's own name, the one the courses say (V1-265). */
     private fun kitWord(rest: String): String = if (rest == "Crash") tr("Cymbale") else tr(rest)
 

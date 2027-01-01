@@ -115,6 +115,9 @@ class LaunchPrefs(context: Context) {
  */
 @Stable
 class LaunchGate(open: Boolean, back: Boolean = false) {
+    // S-82-6: the names of the library's sounds are read here, aside, not on the screen's thread when it first opens.
+    init { DefaultNames.prepare() }
+
     /** « Que veux-tu faire ? » is on screen. */
     var open by mutableStateOf(open)
         private set

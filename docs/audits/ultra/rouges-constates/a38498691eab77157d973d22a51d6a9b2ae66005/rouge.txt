@@ -1,0 +1,4 @@
+parent: 94ebfe9d4db6c2e2ad1c57483193ffb7fa78fbd0
+test: P65PlainWordsTest#theLevelUnderStreamingIsSaidAgainstIt
+test: P65PlainWordsTest#theMachinesAreExplainedOnceInACourse
+rejoué : 2027-01-01, arbre de travail au commit 94ebfe9d4db6c2e2ad1c57483193ffb7fa78fbd0, gradle-file.sh, la classe entière : 2 tests, 2 rouge(s) : theLevelUnderStreamingIsSaidAgainstIt, theMachinesAreExplainedOnceInACourse : « org.junit.ComparisonFailure: org.junit.ComparisonFailure: expected:<[plus doux que la musique en streaming]> but was:<[assez doux]> » ; vert.xml : la même classe rejouée après a38498691eab77157d973d22a51d6a9b2ae66005

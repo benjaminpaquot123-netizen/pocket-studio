@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65GridLineTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-01T17:31:03.195Z" hostname="vm" time="11.082">
+  <properties/>
+  <testcase name="theLineNeverSaysOnlyThePad" classname="com.pocketstudio.app.tuto.P65GridLineTest" time="10.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

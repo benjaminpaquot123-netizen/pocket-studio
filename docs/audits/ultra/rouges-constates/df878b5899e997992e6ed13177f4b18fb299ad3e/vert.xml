@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65KeySheetTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-01T17:45:58.150Z" hostname="vm" time="4.38">
+  <properties/>
+  <testcase name="theWayBackIsInSightAtOpening" classname="com.pocketstudio.app.tuto.P65KeySheetTest" time="2.707"/>
+  <testcase name="theWayBackWorksOnceTheKeyIsRight" classname="com.pocketstudio.app.tuto.P65KeySheetTest" time="0.296"/>
+  <testcase name="theWayBackIsInSightOnItsSide" classname="com.pocketstudio.app.tuto.P65KeySheetTest" time="1.37"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P65KeySheetTest.theWayBackIsInSightAtOpening
+BenchPristine: Compose's state pump revived before P65KeySheetTest.theWayBackWorksOnceTheKeyIsRight
+BenchPristine: Compose's state pump revived before P65KeySheetTest.theWayBackIsInSightOnItsSide
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

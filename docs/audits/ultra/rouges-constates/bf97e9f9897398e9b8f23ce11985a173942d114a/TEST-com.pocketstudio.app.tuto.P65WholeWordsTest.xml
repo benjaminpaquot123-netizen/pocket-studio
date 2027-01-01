@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65WholeWordsTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2027-01-01T17:31:04.242Z" hostname="vm" time="15.258">
+  <properties/>
+  <testcase name="noWordIsCutAtTheEndOfALine" classname="com.pocketstudio.app.tuto.P65WholeWordsTest" time="14.421">
+    <failure message="java.lang.AssertionError: 90 words cut:&#10;ZH_CN key at 1.3: 打|开&#10;ZH_CN rumble_do at 1.3: 虚|线&#10;ZH_CN pad_do at 1.3: 和|弦&#10;ZH_CN lead_do at 1.3: 音|符&#10;ZH_CN levels at 1.3: 和|弦&#10;JA chooser at 1.0: シンプ|ルモード&#10;JA chooser at 1.0: ピアノ|ロール&#10;JA chooser at 1.0: カー|ブ&#10;JA chooser at 1.0: セン|ド&#10;JA chooser at 1.0: マス|ター&#10;JA ref at 1.0: キッ|ク&#10;JA key at 1.0: マイ|ナースケール&#10;JA kick_do at 1.0: マ|ス&#10;JA drums_hear at 1.0: ド|ラム&#10;JA bass_do at 1.0: タッ|プ&#10;JA bass_end at 1.0: タッ|プ&#10;JA pad_do at 1.0: コー|ド&#10;JA pad_end at 1.0: タッ|プ&#10;JA brick at 1.0: ベー|ス&#10;JA brick at 1.0: ブ|ロック&#10;JA map_intro2 at 1.0: コー|ド&#10;JA map_break at 1.0: コー|ド&#10;JA map_montee at 1.0: クラ|ップ&#10;JA map_montee at 1.0: コー|ド&#10;JA make_intro at 1.0: グルー|ヴ&#10;JA make_intro2 at 1.0: コー|ド&#10;JA make_break at 1.0: ベ|ース&#10;JA make_break at 1.0: コー|ド&#10;JA song_order at 1.0: ブレ|イク&#10;JA song_order at 1.0: エンディン|グ" type="java.lang.AssertionError">java.lang.AssertionError: 90 words cut:
+ZH_CN key at 1.3: 打|开
+ZH_CN rumble_do at 1.3: 虚|线
+ZH_CN pad_do at 1.3: 和|弦
+ZH_CN lead_do at 1.3: 音|符
+ZH_CN levels at 1.3: 和|弦
+JA chooser at 1.0: シンプ|ルモード
+JA chooser at 1.0: ピアノ|ロール
+JA chooser at 1.0: カー|ブ
+JA chooser at 1.0: セン|ド
+JA chooser at 1.0: マス|ター
+JA ref at 1.0: キッ|ク
+JA key at 1.0: マイ|ナースケール
+JA kick_do at 1.0: マ|ス
+JA drums_hear at 1.0: ド|ラム
+JA bass_do at 1.0: タッ|プ
+JA bass_end at 1.0: タッ|プ
+JA pad_do at 1.0: コー|ド
+JA pad_end at 1.0: タッ|プ
+JA brick at 1.0: ベー|ス
+JA brick at 1.0: ブ|ロック
+JA map_intro2 at 1.0: コー|ド
+JA map_break at 1.0: コー|ド
+JA map_montee at 1.0: クラ|ップ
+JA map_montee at 1.0: コー|ド
+JA make_intro at 1.0: グルー|ヴ
+JA make_intro2 at 1.0: コー|ド
+JA make_break at 1.0: ベ|ース
+JA make_break at 1.0: コー|ド
+JA song_order at 1.0: ブレ|イク
+JA song_order at 1.0: エンディン|グ
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.app.tuto.P65WholeWordsTest.noWordIsCutAtTheEndOfALine(P65WholeWordsTest.kt:52)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

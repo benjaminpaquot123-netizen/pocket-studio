@@ -6,5 +6,6 @@
   "Deux touchers sur un curseur : réglage d'usine.": "点两下滑块：出厂设置。",
   "Mesure %1$d · pas %2$d": "第 %1$d 小节 · 第 %2$d 步",
   "Mesure %1$d · case %2$d": "第 %1$d 小节 · 第 %2$d 格",
-  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "新 Pattern：已替换旧的，你的 🔒 格子没有变。"
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "新 Pattern：已替换旧的，你的 🔒 格子没有变。",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "点一下划掉的格子即可清空，点其他格子可以更改。实心颜色 = 更响，⌒ = 这个音滑向下一个，– = 休止。"
 }

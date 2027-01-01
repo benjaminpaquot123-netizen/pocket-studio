@@ -6,5 +6,6 @@
   "Deux touchers sur un curseur : réglage d'usine.": "スライダーをダブルタップで出荷時の設定。",
   "Mesure %1$d · pas %2$d": "%1$d 小節目 · ステップ %2$d",
   "Mesure %1$d · case %2$d": "%1$d 小節目 · マス %2$d",
-  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "新しいパターン：前のものと入れ替わりました。🔒 のマスはそのままです。"
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "新しいパターン：前のものと入れ替わりました。🔒 のマスはそのままです。",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "取り消し線のマスをタップすると空に、ほかのマスをタップすると変わります。塗りつぶし = 強く、⌒ = 次の音へすべる、– = 休み。"
 }

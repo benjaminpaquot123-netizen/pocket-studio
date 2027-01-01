@@ -6,5 +6,6 @@
   "Deux touchers sur un curseur : réglage d'usine.": "슬라이더를 두 번 탭: 공장 설정.",
   "Mesure %1$d · pas %2$d": "%1$d마디 · 스텝 %2$d",
   "Mesure %1$d · case %2$d": "%1$d마디 · 칸 %2$d",
-  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "새 패턴: 이전 패턴을 대신해요. 🔒 칸은 그대로예요."
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "새 패턴: 이전 패턴을 대신해요. 🔒 칸은 그대로예요.",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "줄 그은 칸을 탭하면 비워지고, 다른 칸을 탭하면 바뀌어요. 꽉 찬 색 = 더 세게, ⌒ = 다음 음으로 미끄러짐, – = 쉼."
 }

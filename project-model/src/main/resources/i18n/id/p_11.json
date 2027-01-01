@@ -6,5 +6,6 @@
   "Deux touchers sur un curseur : réglage d'usine.": "Ketuk slider dua kali: setelan pabrik.",
   "Mesure %1$d · pas %2$d": "Birama %1$d · step %2$d",
   "Mesure %1$d · case %2$d": "Birama %1$d · kotak %2$d",
-  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Pola baru: menggantikan yang lama, kecuali kotak 🔒 milikmu yang tidak berubah."
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Pola baru: menggantikan yang lama, kecuali kotak 🔒 milikmu yang tidak berubah.",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Ketuk kotak yang dicoret untuk mengosongkannya, kotak lain untuk mengubahnya. Warna penuh = lebih keras, ⌒ = not meluncur ke not berikutnya, – = jeda."
 }

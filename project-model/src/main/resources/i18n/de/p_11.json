@@ -6,5 +6,6 @@
   "Deux touchers sur un curseur : réglage d'usine.": "Zweimal auf einen Schieberegler tippen: Werkseinstellung.",
   "Mesure %1$d · pas %2$d": "Takt %1$d · Step %2$d",
   "Mesure %1$d · case %2$d": "Takt %1$d · Kästchen %2$d",
-  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Neues Pattern: Es ersetzt das alte, außer deinen 🔒-Kästchen, die gleich geblieben sind."
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Neues Pattern: Es ersetzt das alte, außer deinen 🔒-Kästchen, die gleich geblieben sind.",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Tippe auf ein durchgestrichenes Kästchen, um es zu leeren, auf ein anderes, um es zu ändern. Volle Farbe = lauter, ⌒ = die Note gleitet zur nächsten, – = Pause."
 }

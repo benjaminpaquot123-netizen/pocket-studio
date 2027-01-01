@@ -366,8 +366,10 @@ private fun StepGrid(
             }
         }
         Text(
-            (if (simple) tr("Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.")
-            else tr("Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur.")) + " " + tr("Appui long : plus fort ou plus doux.") + " " +
+            // P-11, S-n11-8: a crossed cell is emptied by a touch, not changed: said while the lesson crosses some.
+            (if (simple && erase.isNotEmpty()) tr("Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.")
+            else if (simple) tr("Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.")
+            else (if (erase.isEmpty()) "" else tr("Touche une case barrée pour la vider.") + " ") + tr("Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur.")) + " " + tr("Appui long : plus fort ou plus doux.") + " " +
                 // P-11, V2-174: « ↑ » and « ↑↑ » stood in the cells without a word.
                 if (simple) tr("↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.")
                 else tr("↑↑ = deux octaves au-dessus."),

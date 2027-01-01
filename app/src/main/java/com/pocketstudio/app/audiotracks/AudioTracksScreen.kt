@@ -73,6 +73,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.withResumed
 import com.pocketstudio.app.audio.Listening
 import com.pocketstudio.app.rhythm.AudioRecordingUi
 import com.pocketstudio.app.rhythm.RecordTarget
@@ -474,6 +475,20 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
     var passage by rememberSaveable(t.id) { mutableStateOf(false) }
     // The question goes with its take: one that ended by itself leaves none for the next.
     androidx.compose.runtime.LaunchedEffect(sung == null) { if (sung == null) dropping = false }
+    // V2-355: a passage is one take only. Refused, it never starts: the next take is not one either. The microphone's
+    // permission, asked over the page, is waited for.
+    val life = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    var started by remember(t.id) { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(passage, sung == null) {
+        if (sung != null) { started = true; return@LaunchedEffect }
+        if (passage && !started) {
+            kotlinx.coroutines.delay(PASSAGE_WAIT_MS)
+            life.withResumed { }
+            kotlinx.coroutines.delay(PASSAGE_WAIT_MS)
+        }
+        started = false
+        passage = false
+    }
     val keptInSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val kept = keptTake(t, sung != null, ui, keptInSight)
     val editsInSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
@@ -585,6 +600,9 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
         )
     }
 }
+
+/** V2-355: how long a passage asked for has to start, then again once the page is back in front. */
+private const val PASSAGE_WAIT_MS = 1_000L
 
 /** S-02-5: how long a take that ended is awaited once nothing is being written any more. */
 private const val KEPT_WAIT_MS = 2_000L

@@ -18,4 +18,18 @@ class RepGel2DeadTextsTest {
             "Pad %d du Live",
         ),
     )
+
+    /** « pad live 3 » on page A, where pages B to D said « B1 »: every page is said the same way. */
+    @Test
+    fun theTextsThatNumberedALivePadAreGone() = assertEquals(
+        emptyList<String>(),
+        stillThere(
+            "« %1\$s » est déjà sur le pad live %2\$d : pas de copie.",
+            "« %1\$s » est sur le pad live %2\$d.",
+            "%1\$s vers le pad live %2\$d…",
+            "Pose du son sur le pad live %d…",
+            "le pad live %d",
+            "Pad live %d",
+        ),
+    )
 }

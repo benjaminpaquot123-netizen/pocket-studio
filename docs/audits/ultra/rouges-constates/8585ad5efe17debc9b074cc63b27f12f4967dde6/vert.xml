@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.download.P58DownloadTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:17:06.364Z" hostname="vm" time="1.161">
+  <properties/>
+  <testcase name="theOneThatWaitsIsCancelled" classname="com.pocketstudio.app.download.P58DownloadTest" time="0.126"/>
+  <testcase name="twoDownloadsOfOneFileBothEndWithTheRightFile" classname="com.pocketstudio.app.download.P58DownloadTest" time="1.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

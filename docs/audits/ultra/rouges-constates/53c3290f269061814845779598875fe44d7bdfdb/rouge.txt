@@ -1,0 +1,3 @@
+parent: b93f0d588cd8fd3d75c4002da890cae4bf7db9bd
+test: P58NamesTest#aPacksSoundOnATrackFollowsTheLanguage
+rejoué : 2027-01-01, arbre de travail au commit b93f0d588cd8fd3d75c4002da890cae4bf7db9bd, gradle-file.sh, la classe entière : 6 tests, 1 rouge(s) : aPacksSoundOnATrackFollowsTheLanguage : « org.junit.ComparisonFailure: en expected:<[Low tom] · House selection> but was:<[Tom grave⁠] · House selection> » ; vert.xml : la même classe rejouée après 53c3290f269061814845779598875fe44d7bdfdb

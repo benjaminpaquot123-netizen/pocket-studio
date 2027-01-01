@@ -1,0 +1,3 @@
+parent: c5e36d32e7b3ff9f9b306b4dde4de3cc35c98dc9
+test: P58FirstOpeningTest#theNamesAreBuiltBeforeTheLibraryOpens
+rejoué : 2027-01-01, arbre de travail au commit c5e36d32e7b3ff9f9b306b4dde4de3cc35c98dc9, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : theNamesAreBuiltBeforeTheLibraryOpens : « java.lang.AssertionError: left for the screen's thread expected:<[]> but was:<[EXACT, fromTranslation, numbered, timed, copies, packs, layerFromTranslation, ROL » ; vert.xml : la même classe rejouée après de2e4a7ac2c06174e272595331d00d901f10596a

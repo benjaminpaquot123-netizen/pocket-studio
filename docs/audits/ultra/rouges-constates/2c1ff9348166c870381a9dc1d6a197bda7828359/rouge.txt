@@ -1,0 +1,3 @@
+parent: 2b70ac4c877472d23fcd92069fe47213072ba796
+test: P58TracksTest#theCopyIsSilentWhereItsModelIsInAVersionKept
+rejoué : 2027-01-01, arbre de travail au commit 2b70ac4c877472d23fcd92069fe47213072ba796, gradle-file.sh, la classe entière : 3 tests, 1 rouge(s) : theCopyIsSilentWhereItsModelIsInAVersionKept : « java.lang.AssertionError: the copy, part 1 » ; vert.xml : la même classe rejouée après 2c1ff9348166c870381a9dc1d6a197bda7828359

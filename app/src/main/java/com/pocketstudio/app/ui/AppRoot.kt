@@ -354,6 +354,7 @@ private fun PhoneLibrary(rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel) 
 private fun SmallAnswers(shell: Shell) {
     BigViewLoopSaid(shell)
     LessonSilentAtHome(shell)
+    GuideInWizard(shell)
 }
 
 /** The line of a take that grows its loop. */
@@ -398,4 +399,11 @@ private fun BigViewLoopSaid(shell: Shell) {
 private fun LessonSilentAtHome(shell: Shell) {
     val atHome = shell.studioCovered
     LaunchedEffect(atHome) { if (atHome) shell.tuto.stopListening() }
+}
+
+/** V2-319: the assistant says that the Guide comes with « Mon premier morceau ». */
+@Composable
+private fun GuideInWizard(shell: Shell) {
+    val withGuide by shell.firstSongNextState
+    LaunchedEffect(withGuide) { com.pocketstudio.app.library.WizardWithGuide.on = withGuide }
 }

@@ -128,7 +128,7 @@ fun WorkshopScreen(
     projectSong: String? = null,
     onGo: (Landing.Kind) -> Unit = {},
     onRetouch: ((String, ShelfPiece) -> Unit)? = null,
-    /** X3: the half sheet over the song (« Mes bouts »): no search, no filters, ✕ to put it away. */
+    /** X3: the half sheet over the song (« Mes bouts »): its search behind a magnifier, no filters, ✕ to put it away. */
     half: Boolean = false,
     /** V2-124: the song open behind the workshop; null from the home, where no song is. */
     openSong: PieceSong? = actions.router()?.openSong(),
@@ -151,6 +151,8 @@ fun WorkshopScreen(
     val work by actions.state.collectAsState()
     var filter by rememberSaveable { mutableStateOf(WorkshopFilter.All) }
     var query by rememberSaveable { mutableStateOf("") }
+    // V2-162: in the half sheet the search takes a line only once asked for, so a short phone still shows a piece.
+    var seeking by rememberSaveable { mutableStateOf(false) }
     // null: the song asked for ([first]) or the one cut last; FOLDED: every song folded by hand.
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
@@ -205,7 +207,7 @@ fun WorkshopScreen(
         if (heard(id, p)) actions.stop() else actions.play(StemSelection(id, p.stem, p.start, p.end, piece = p.id))
     }
     val shelfPart: @Composable ColumnScope.() -> Unit = {
-        if (!half) WorkshopFinder(filter, query, onFilter = { filter = it }, onQuery = { query = it })
+        if (!half || seeking) WorkshopFinder(filter, query, chips = !half, onFilter = { filter = it }, onQuery = { query = it })
         Column(
             Modifier.fillMaxWidth().weight(1f).verticalScroll(listScroll).testTag("workshop_list"),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -255,6 +257,11 @@ fun WorkshopScreen(
                             trCount(total, "1 bout", "%d bouts") + " · " + trCount(songs.size, "1 chanson", "%d chansons"),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("workshop_count"),
                         )
+                    }
+                }
+                if (half && total > 0) {
+                    IconButton(onClick = { seeking = !seeking; query = "" }, modifier = Modifier.testTag("workshop_seek")) {
+                        Icon(Icons.Filled.Search, contentDescription = if (seeking) tr("Fermer la recherche") else tr("Chercher un bout par son nom"), tint = if (seeking) Neon.Cyan else Neon.TextSecondary)
                     }
                 }
             }
@@ -408,10 +415,10 @@ private fun WorkshopEmpty(onCut: (() -> Unit)?) {
     }
 }
 
-/** The full workshop's finder: one chip per filter, and a search by name (W5). The half sheet goes without (X3). */
+/** The full workshop's finder: one chip per filter, and a search by name (W5). The half sheet has the search alone, behind its magnifier (X3, V2-162). */
 @Composable
-private fun WorkshopFinder(filter: WorkshopFilter, query: String, onFilter: (WorkshopFilter) -> Unit, onQuery: (String) -> Unit) {
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+private fun WorkshopFinder(filter: WorkshopFilter, query: String, chips: Boolean, onFilter: (WorkshopFilter) -> Unit, onQuery: (String) -> Unit) {
+    if (chips) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         WorkshopFilter.entries.forEach { f ->
             FilterChip(
                 selected = filter == f, onClick = { onFilter(f) }, label = { Text(f.label()) }, colors = pillColors(),

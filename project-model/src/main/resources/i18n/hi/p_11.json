@@ -1,5 +1,7 @@
 {
   "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = वही नोट ऊँचा (एक ऑक्टेव), ↑↑ = और भी ऊँचा (दो ऑक्टेव), ↓ = नीचा।",
   "↑↑ = deux octaves au-dessus.": "↑↑ = दो ऑक्टेव ऊपर।",
-  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "कोई नॉब घुमाओ: उसका मूवमेंट रिकॉर्ड होता है (मिक्स › कर्व्स)।"
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "कोई नॉब घुमाओ: उसका मूवमेंट रिकॉर्ड होता है (मिक्स › कर्व्स)।",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "घुमाने के लिए ऊपर या नीचे स्लाइड करो; डबल टैप: फ़ैक्टरी सेटिंग।",
+  "Deux touchers sur un curseur : réglage d'usine.": "स्लाइडर पर डबल टैप: फ़ैक्टरी सेटिंग।"
 }

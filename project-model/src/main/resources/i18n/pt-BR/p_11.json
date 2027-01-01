@@ -1,5 +1,7 @@
 {
   "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = a mesma nota mais aguda (uma oitava), ↑↑ = ainda mais aguda (duas oitavas), ↓ = mais grave.",
   "↑↑ = deux octaves au-dessus.": "↑↑ = duas oitavas acima.",
-  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Gire um knob: o movimento é gravado (Mix › Curvas)."
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Gire um knob: o movimento é gravado (Mix › Curvas).",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Deslize para cima ou para baixo para girar; dois toques: ajuste de fábrica.",
+  "Deux touchers sur un curseur : réglage d'usine.": "Dois toques num controle deslizante: ajuste de fábrica."
 }

@@ -1,5 +1,7 @@
 {
   "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = aynı nota daha tiz (bir oktav), ↑↑ = daha da tiz (iki oktav), ↓ = daha pes.",
   "↑↑ = deux octaves au-dessus.": "↑↑ = iki oktav yukarı.",
-  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Bir düğmeyi çevir: hareketi kaydedilir (Mix › Eğriler)."
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Bir düğmeyi çevir: hareketi kaydedilir (Mix › Eğriler).",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Çevirmek için yukarı ya da aşağı kaydır; iki dokunuş: fabrika ayarı.",
+  "Deux touchers sur un curseur : réglage d'usine.": "Bir kaydırıcıya iki dokunuş: fabrika ayarı."
 }

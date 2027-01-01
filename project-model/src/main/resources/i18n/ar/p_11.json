@@ -1,5 +1,7 @@
 {
   "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = النوتة نفسها أعلى (أوكتاف واحد)، ↑↑ = أعلى أكثر (أوكتافان)، ↓ = أخفض.",
   "↑↑ = deux octaves au-dessus.": "↑↑ = أعلى بأوكتافين.",
-  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "أدر زرًا: تُسجَّل حركته (المكس › المنحنيات)."
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "أدر زرًا: تُسجَّل حركته (المكس › المنحنيات).",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "مرّر للأعلى أو للأسفل للتدوير؛ نقرتان: إعداد المصنع.",
+  "Deux touchers sur un curseur : réglage d'usine.": "نقرتان على شريط تمرير: إعداد المصنع."
 }

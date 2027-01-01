@@ -1,5 +1,7 @@
 {
   "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = dieselbe Note höher (eine Oktave), ↑↑ = noch höher (zwei Oktaven), ↓ = tiefer.",
   "↑↑ = deux octaves au-dessus.": "↑↑ = zwei Oktaven höher.",
-  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Dreh einen Regler: Seine Bewegung wird aufgenommen (Mix › Kurven)."
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Dreh einen Regler: Seine Bewegung wird aufgenommen (Mix › Kurven).",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Nach oben oder unten wischen zum Drehen; zweimal tippen: Werkseinstellung.",
+  "Deux touchers sur un curseur : réglage d'usine.": "Zweimal auf einen Schieberegler tippen: Werkseinstellung."
 }

@@ -670,6 +670,8 @@ private fun SoundCard(
                 )
             }
         }, minCellWidth = 240.dp)
+        // P-11, V2-179: two touches put the factory's value back, not the sound's: said, as under the panel.
+        Text(tr("Deux touchers sur un curseur : réglage d'usine."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         AutomatedHint(automated)
     }
 }
@@ -758,7 +760,7 @@ internal fun Panel303(values: List<Float>, setSound: (Int, Float) -> Unit, hold:
                 repeat(PANEL_ROWS[0].size - row.size) { Box(Modifier.weight(1f)) }
             }
         }
-        Text(tr("Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage de départ."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        Text(tr("Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
     }
 }
 

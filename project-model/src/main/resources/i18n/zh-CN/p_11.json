@@ -1,5 +1,7 @@
 {
   "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = 同一个音更高（一个八度），↑↑ = 再高一些（两个八度），↓ = 更低。",
   "↑↑ = deux octaves au-dessus.": "↑↑ = 高两个八度。",
-  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "转动一个旋钮：它的动作会被录下（混音 › 曲线）。"
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "转动一个旋钮：它的动作会被录下（混音 › 曲线）。",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "上下滑动来转动；点两下：出厂设置。",
+  "Deux touchers sur un curseur : réglage d'usine.": "点两下滑块：出厂设置。"
 }

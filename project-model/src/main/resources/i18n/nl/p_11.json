@@ -1,5 +1,7 @@
 {
   "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = dezelfde noot hoger (één octaaf), ↑↑ = nog hoger (twee octaven), ↓ = lager.",
   "↑↑ = deux octaves au-dessus.": "↑↑ = twee octaven hoger.",
-  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Draai aan een knop: de beweging wordt opgenomen (Mix › Curven)."
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Draai aan een knop: de beweging wordt opgenomen (Mix › Curven).",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Schuif omhoog of omlaag om te draaien; dubbeltik: fabrieksinstelling.",
+  "Deux touchers sur un curseur : réglage d'usine.": "Dubbeltik op een schuif: fabrieksinstelling."
 }

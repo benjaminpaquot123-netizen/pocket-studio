@@ -484,7 +484,12 @@ fun PadLiveScreen(
                     more -> PADS_TOUCH_ROW * 4 + 8.dp * 3
                     else -> padsKept(LocalDensity.current.fontScale)
                 },
-                minTop = if (opened) EFFECTS_KEPT else if (ui.challenge != ChallengeUi.Off && more) CHALLENGE_KEPT else 0.dp,
+                minTop = when {
+                    opened -> EFFECTS_KEPT
+                    ui.challenge == ChallengeUi.Off -> 0.dp
+                    more -> CHALLENGE_KEPT
+                    else -> challengeKept(LocalDensity.current.fontScale)
+                },
                 roomy = roomy,
             )
         } else {
@@ -676,6 +681,9 @@ private val PADS_TOUCH_ROW = 48.dp
 
 /** T12-82: what the challenge keeps in sight then, its title and its close button (the rest scrolls). */
 private val CHALLENGE_KEPT = 58.dp
+
+/** S-15-2: « Plus » closed, what the challenge keeps in sight in a large text: the pads took its whole room at 200 %. */
+private fun challengeKept(fontScale: Float): Dp = CHALLENGE_KEPT * fontScale.coerceIn(1f, 2f)
 
 /**
  * Upright: the bar, the pages, the pads, then under them the effects or the challenge ([top]), « Plus » and the big red

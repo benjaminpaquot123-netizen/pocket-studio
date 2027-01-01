@@ -171,10 +171,17 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             // C18-fichiers-15 and 19: so is what went wrong with the user's own sounds, until the library is left.
             val trouble by MySoundLibrary.trouble.collectAsState()
             val context = androidx.compose.ui.platform.LocalContext.current
-            LaunchedEffect(trouble) { if (trouble == MySoundLibrary.Trouble.LIST_DAMAGED) MySoundLibrary.damageTold(context) }
+            // S-n3-4: read once it stayed a moment: words that came as the library closes are said the next time.
+            LaunchedEffect(trouble) { trouble?.let { kotlinx.coroutines.delay(TIME_TO_READ_MS); MySoundLibrary.seen(context.applicationContext, it) } }
             // Not when Android only rebuilds the screen (the system's text size changed under the notice).
-            DisposableEffect(Unit) { onDispose { if (!context.isRebuilding()) MySoundLibrary.troubleRead() } }
-            val notice = listOfNotNull(ui.packs.message, trouble?.let(::troubleNotice)).joinToString("\n").ifEmpty { null }
+            DisposableEffect(Unit) {
+                MySoundLibrary.screenOn(true)
+                onDispose {
+                    if (!context.isRebuilding()) MySoundLibrary.troubleRead()
+                    MySoundLibrary.screenOn(false)
+                }
+            }
+            val notice = listOfNotNull(ui.packs.message, trouble?.let(::troubleWords)).joinToString("\n").ifEmpty { null }
             // The list ends above the notice, however many lines it takes.
             var noticeHeight by remember { mutableIntStateOf(0) }
             val underList = if (notice != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
@@ -541,6 +548,9 @@ internal fun MySoundEditor(s: com.pocketstudio.model.MySound, actions: LibraryAc
         )
     }
 }
+
+/** How long a notice about the user's own sounds stays on the screen before it counts as read. */
+private const val TIME_TO_READ_MS = 1_000L
 
 /** Whether this screen's activity goes away only to come back (a configuration change). */
 private tailrec fun android.content.Context.isRebuilding(): Boolean = when (this) {

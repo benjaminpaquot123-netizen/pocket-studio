@@ -35,9 +35,36 @@ object MySoundLibrary {
     /** Said by the library until it is left ([troubleRead]); null: nothing to say. */
     val trouble: StateFlow<Trouble?> = _trouble.asStateFlow()
 
-    /** The words last put on the screen ([troubleNotice]). */
+    /** The words last read on the screen ([seen]). */
     @Volatile
     internal var shown: Trouble? = null
+
+    private val _open = MutableStateFlow(0)
+    /** How many library screens are on now: with none, a change that could not be kept is said by the app itself (N-06-1). */
+    internal val open: StateFlow<Int> = _open.asStateFlow()
+
+    internal fun screenOn(on: Boolean) = _open.update { (it + if (on) 1 else -1).coerceAtLeast(0) }
+
+    /**
+     * S-n3-4: [t] was on the screen long enough to be read. What the disk must remember is written now, not at the closing:
+     * the app killed meanwhile does not say it again.
+     */
+    internal fun seen(context: Context, t: Trouble) {
+        if (_trouble.value != t) return
+        shown = t
+        when (t) {
+            Trouble.NOT_WRITTEN -> Unit
+            Trouble.LIST_DAMAGED -> writer.launch { damageTold(context) }
+            Trouble.SOUNDS_UNLISTED -> unlistedTold()
+        }
+    }
+
+    /** The sounds out of the list were read about: known at once, written on a worker. */
+    private fun unlistedTold() {
+        val (dir, files) = unlistedNow ?: return
+        readNow.update { it + files.map { f -> File(dir, f) } }
+        writer.launch { tell(dir, files) }
+    }
 
     /**
      * The library that said it is closed. C18T-N6: words that came just as it closed were never seen: they are said at the
@@ -49,10 +76,7 @@ object MySoundLibrary {
         shown = null
         // The disk says the others again when the library opens; a change not kept is known here only.
         if (now != Trouble.NOT_WRITTEN || read != null) _trouble.compareAndSet(now, null)
-        if (read != Trouble.SOUNDS_UNLISTED) return
-        val (dir, files) = unlistedNow ?: return
-        readNow.update { it + files.map { f -> File(dir, f) } }
-        writer.launch { tell(dir, files) }
+        if (read == Trouble.SOUNDS_UNLISTED) unlistedTold()
     }
 
     /** The kept sounds told since the app started, whether or not the disk knows it yet. */
@@ -196,8 +220,11 @@ object MySoundLibrary {
     }
 }
 
-/** [t] in the user's words, for the library's notice. */
-fun troubleNotice(t: MySoundLibrary.Trouble): String = when (t.also { MySoundLibrary.shown = it }) {
+/** [t] in the user's words, and read at once. */
+fun troubleNotice(t: MySoundLibrary.Trouble): String = troubleWords(t).also { MySoundLibrary.shown = t }
+
+/** [t] in the user's words, for a notice; it counts as read once it was seen ([MySoundLibrary.seen]). */
+internal fun troubleWords(t: MySoundLibrary.Trouble): String = when (t) {
     MySoundLibrary.Trouble.NOT_WRITTEN -> tr("Ce changement n'a pas pu être gardé : la place manque peut-être sur le téléphone.")
     MySoundLibrary.Trouble.LIST_DAMAGED -> tr("La liste de tes sons gardés est illisible : tes sons restent sur le téléphone, mais ils ne s'affichent plus ici.")
     MySoundLibrary.Trouble.SOUNDS_UNLISTED -> tr("Des sons que tu as gardés ne s'affichent plus ici : la liste ne les nomme plus, mais ils restent sur le téléphone.")

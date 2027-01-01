@@ -1,5 +1,7 @@
 {
   "Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.": "حُفظ تسجيلك الأخير: إنه في «التسجيلات» لمساره الصوتي.",
   "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.": "ينقص صوت: لم يعد على الهاتف. اختره من جديد.",
-  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "أصوات ناقصة: %d. لم تعد على الهاتف. اخترها من جديد."
+  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "أصوات ناقصة: %d. لم تعد على الهاتف. اخترها من جديد.",
+  "Il manque un pad dans ta prise : pas assez de mémoire pour le charger.": "ينقص باد واحد من تسجيلك: الذاكرة لا تكفي لتحميله.",
+  "Il manque %d pads dans ta prise : pas assez de mémoire pour les charger.": "بادات ناقصة من تسجيلك: %d. الذاكرة لا تكفي لتحميلها."
 }

@@ -1,5 +1,7 @@
 {
   "Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.": "तुम्हारा आख़िरी टेक रख लिया गया: वो अपने ऑडियो ट्रैक के “टेक” में है।",
   "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.": "एक साउंड नहीं है: वो अब फ़ोन पर नहीं है। उसे फिर से चुनो।",
-  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "%d साउंड नहीं हैं: वो अब फ़ोन पर नहीं हैं। उन्हें फिर से चुनो।"
+  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "%d साउंड नहीं हैं: वो अब फ़ोन पर नहीं हैं। उन्हें फिर से चुनो।",
+  "Il manque un pad dans ta prise : pas assez de mémoire pour le charger.": "तुम्हारी टेक में एक पैड नहीं है: उसे लोड करने के लिए मेमोरी कम है।",
+  "Il manque %d pads dans ta prise : pas assez de mémoire pour les charger.": "तुम्हारी टेक में %d पैड नहीं हैं: उन्हें लोड करने के लिए मेमोरी कम है।"
 }

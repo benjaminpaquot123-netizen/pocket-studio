@@ -1,5 +1,7 @@
 {
   "Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.": "Your last take was kept: it is in its audio track's “Takes”.",
   "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.": "A sound is missing: it is no longer on the phone. Choose it again.",
-  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "%d sounds are missing: they are no longer on the phone. Choose them again."
+  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "%d sounds are missing: they are no longer on the phone. Choose them again.",
+  "Il manque un pad dans ta prise : pas assez de mémoire pour le charger.": "A pad is missing from your take: not enough memory to load it.",
+  "Il manque %d pads dans ta prise : pas assez de mémoire pour les charger.": "%d pads are missing from your take: not enough memory to load them."
 }

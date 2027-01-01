@@ -250,11 +250,14 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         return try {
             val samples = java.io.File(store.folder(id), "samples")
             val clips = pads.clipList()
-            val sounds = padSoundsOf(pads.pads, clips) { com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, it)) }
-            if (sounds.isEmpty()) throw java.io.IOException("sounds of the pads not found")
+            var tooBig = 0
+            val sounds = padSoundsOf(pads.pads, clips, full = { tooBig++ }) { com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, it)) }
+            if (sounds.isEmpty()) throw java.io.IOException(if (tooBig > 0) "no memory for the sounds of the pads" else "sounds of the pads not found")
             // One pad among others that cannot be read: the rest is kept, and this is said.
-            val missing = pads.pads.distinct().count { clips.getOrNull(it) != null } - sounds.size
+            val missing = pads.pads.distinct().count { clips.getOrNull(it) != null } - sounds.size - tooBig
             if (missing > 0) say(com.pocketstudio.model.i18n.trCount(missing, "Il manque un pad dans ta prise : son fichier est illisible.", "Il manque %d pads dans ta prise : leurs fichiers sont illisibles."))
+            // S-n10-5: its file is sound, the phone had no room for it.
+            if (tooBig > 0) say(com.pocketstudio.model.i18n.trCount(tooBig, "Il manque un pad dans ta prise : pas assez de mémoire pour le charger.", "Il manque %d pads dans ta prise : pas assez de mémoire pour les charger."))
             // Null: nothing to hear (a pad struck on the take's very end).
             val pcm = com.pocketstudio.app.audio.PadBounce.render(pads.spans.map { it.span() }, clips, sounds, pads.start, pads.end, pads.bpm) ?: return p
             val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
@@ -287,7 +290,7 @@ internal fun sameSound(a: com.pocketstudio.app.audio.Pcm, b: com.pocketstudio.ap
  */
 internal fun padSoundsOf(pads: List<Int>, clips: List<com.pocketstudio.model.LiveClip?>, full: (Int) -> Unit = {}, read: (String) -> com.pocketstudio.app.audio.Pcm): Map<Int, com.pocketstudio.app.audio.Pcm> =
     pads.distinct().mapNotNull { pad ->
-        clips.getOrNull(pad)?.let { c -> runCatching { pad to com.pocketstudio.app.padlive.PadSound.shaped(read(c.file), c) }.getOrNull() }
+        clips.getOrNull(pad)?.let { c -> runCatching { pad to com.pocketstudio.app.padlive.PadSound.shaped(read(c.file), c) }.onFailure { if (it is OutOfMemoryError) full(pad) }.getOrNull() }
     }.toMap()
 
 /**

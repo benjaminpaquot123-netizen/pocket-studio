@@ -68,4 +68,26 @@ class P20PaceTest {
             assertEquals("$pads pads, $bpm BPM, $gap ms", -1, tried(c, taps))
         }
     }
+
+    private fun rolled(bpm: Double, vararg ms: Long): Int {
+        val c = PadChallenge.make(5, listOf(0, 1, 2), bpm)!!
+        return tendency(c, ms.mapIndexed { i, t -> PadChallenge.Tap(c.hits[i].pad, t) })
+    }
+
+    /** A bounce that lands where a hit was awaited: seven out of seven, and still not « trop vite ». */
+    @Test
+    fun aBounceTakenForAHitIsNotSaidTooFast() {
+        assertEquals("80 BPM", 0, rolled(80.0, 0, 750, 1500, 2250, 2345, 2442, 2628))
+        assertEquals("100 BPM", 0, rolled(100.0, 0, 600, 1200, 1800, 1877, 1955, 2103))
+        assertEquals("120 BPM", 0, rolled(120.0, 0, 500, 1000, 1500, 1565, 1630, 1752))
+    }
+
+    /** A hand squeezes its roll unevenly: every gap of it is short, none is a bounce. */
+    @Test
+    fun anUnevenlySqueezedRollIsStillSaidTooFast() {
+        assertEquals("80, 80, 89 ms", -1, rolled(120.0, 0, 500, 1000, 1500, 1580, 1660, 1749))
+        assertEquals("96, 96, 107 ms", -1, rolled(100.0, 0, 600, 1200, 1800, 1896, 1992, 2099))
+        assertEquals("90, 90, 69 ms", -1, rolled(120.0, 0, 500, 1000, 1500, 1590, 1680, 1749))
+        assertEquals("135, 135, 100 ms", -1, rolled(80.0, 0, 750, 1500, 2250, 2385, 2520, 2620))
+    }
 }

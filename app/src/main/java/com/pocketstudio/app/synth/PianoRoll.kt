@@ -2463,8 +2463,11 @@ private fun TutoNotesLeft(
         }
     }
     val where = com.pocketstudio.app.tuto.tutoRollWhere(trackName, bar, bars)
+    // P-65: how tall the line was while the notes went in; done, it stays as tall (Arabic, Korean: one short sentence less tall).
+    var writing by remember(androidx.compose.ui.platform.LocalConfiguration.current) { androidx.compose.runtime.mutableIntStateOf(0) }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+        Modifier.fillMaxWidth().heightIn(min = if (copy != null) maxOf(48.dp, with(LocalDensity.current) { writing.toDp() }) else 48.dp)
+            .onSizeChanged { if (copy == null) writing = it.height }.clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
             .background((if (copy != null) Neon.Acid else Neon.Amber).copy(alpha = 0.12f))
             .then(if (copy == null) Modifier.clickable { com.pocketstudio.app.tuto.TutoHints.focusTouched = ++com.pocketstudio.app.tuto.TutoHints.focus } else Modifier)
             .padding(horizontal = 10.dp).testTag("tuto_notes_left"),
@@ -2506,11 +2509,19 @@ private fun TutoNotesLeft(
         }
         if (!stacked && go) goLabel()
         if (copy != null) {
+            // P-65, S-48-1: the name the step and the drum grid's button say, on two lines; its words grow up to 150 % only,
+            // so the line keeps its height (the grid under it never moves).
+            val cap = minOf(1f, 1.5f / LocalDensity.current.fontScale.coerceAtLeast(0.1f))
+            val words = MaterialTheme.typography.labelLarge
             androidx.compose.material3.Button(
-                onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_roll_copy").then(com.pocketstudio.app.tuto.copyInSight()),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp),
+                onClick = copy,
+                modifier = Modifier.weight(1.4f, fill = false).padding(start = 6.dp).heightIn(min = 40.dp).testTag("tuto_roll_copy").then(com.pocketstudio.app.tuto.copyInSight()),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 2.dp),
             ) {
-                Text(tr("Copier"), maxLines = 1, softWrap = false)
+                Text(
+                    tr("Copier sur les mesures suivantes"), textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    style = words.copy(fontSize = words.fontSize * cap, lineHeight = words.lineHeight * cap),
+                )
             }
         }
     }

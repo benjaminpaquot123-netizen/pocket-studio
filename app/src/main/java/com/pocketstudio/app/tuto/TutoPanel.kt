@@ -816,8 +816,8 @@ fun tutoRollWhere(track: String?, bar: Int, bars: Int): String =
  */
 fun tutoNotesStray(n: Int): String = trCount(n, "Efface %d coup ici (croix rouge)", "Efface %d coups ici (croix rouges)")
 
-/** Over the piano roll, the notes to write by hand all written: « Copier » beside it does the rest. */
-fun tutoMotifDone(): String = tr("Motif posé ! « Copier » remplit la suite.")
+/** Over the piano roll, the notes to write by hand all written: the button beside it, which bears the step's words, does the rest. */
+fun tutoMotifDone(): String = tr("Motif posé !")
 
 /**
  * With « Accords » on, one touch writes a whole dotted chord: the line counts chords, said as such (control seats:
@@ -1022,11 +1022,11 @@ internal fun momentWords(ui: TutoUi): String? {
 }
 
 /**
- * C18T-53, V1-257: the step's notes (or cells) written by hand, what is left is « Copier »: the words say it, in both
- * levels. [onRoll]: its button in sight is the piano roll's, which bears the short name. Null: nothing to copy.
+ * C18T-53, V1-257: the step's notes (or cells) written by hand, what is left is to copy: the words say it, in both
+ * levels, by the one name its button has everywhere (P-65, S-48-1: the piano roll's was « Copier »). Null: nothing to copy.
  */
-internal fun copyWords(need: TutoNeed?, onRoll: Boolean): String? =
-    if (need !is TutoNeed.Copy) null else tr("À toi : touche « %s ».", if (onRoll) tr("Copier") else needLabel(need))
+internal fun copyWords(need: TutoNeed?): String? =
+    if (need !is TutoNeed.Copy) null else tr("À toi : touche « %s ».", needLabel(need))
 
 /** The panel's background: the screen's, tinted with the tutorial's colour (never a page card's grey). */
 @Composable
@@ -1072,8 +1072,8 @@ fun TutoPanel(
     TutoRefocusAfterFold()
     // Tour 11, N6: the screen's own « Copier » is the one to touch; the panel shows no copy button beside it.
     val copyOnScreen = ui.need is TutoNeed.Copy && TutoHints.copyInSight > 0
-    // C18T-53, V1-257: the notes written by hand all there, the words ask for « Copier », by the name its button shows.
-    val copyWords = copyWords(ui.need, onRoll = copyOnScreen && TutoHints.rollInSight)
+    // C18T-53, V1-257: the notes written by hand all there, the words ask to copy, by the name the button shows.
+    val copyWords = copyWords(ui.need)
     @Suppress("NAME_SHADOWING")
     val ui = if (copyOnScreen) ui.copy(need = null) else ui
     // REP-TUTO-2, TUTOB-58: the panel touched while « Montre-moi » shows (its buttons are off): the caption says why.

@@ -98,9 +98,10 @@ class C18t53TutoPanelTest {
     /** V1-257 « Je pose les 4 notes : la consigne passe à « Copier ». » (the grid's or the roll's own button in sight, or not) */
     @Test
     fun theMotifWrittenTheWordsAskForCopy() {
+        // P-65, S-48-1 « Je copie une mesure au tuto ou au piano roll : le bouton porte le même nom. »: the roll's too.
         val u = ui("techno", TutoLevel.Facile) { it.check == "notes:bass" }.copy(need = TutoNeed.Copy("bass"))
         for (level in TutoLevel.entries) for (open in listOf(true, false)) for ((name, grid, roll) in listOf(
-            Triple("Copier sur les mesures suivantes", false, false), Triple("Copier sur les mesures suivantes", true, false), Triple("Copier", false, true),
+            Triple("Copier sur les mesures suivantes", false, false), Triple("Copier sur les mesures suivantes", true, false), Triple("Copier sur les mesures suivantes", false, true),
         )) {
             TutoHints.copyInSight = if (grid || roll) 1 else 0
             TutoHints.rollInSight = roll

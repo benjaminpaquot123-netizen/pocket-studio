@@ -94,4 +94,21 @@ class P26TakeLineTest {
         compose.waitForIdle()
         compose.onNodeWithTag("take_loop_grown").assertDoesNotExist()
     }
+
+    /** « Mes projets » covers the line too: its time waits. */
+    @Test
+    fun theLineHiddenUnderMyProjectsKeepsItsTime() {
+        h.start(simple = false)
+        tap("tab_Sons")
+        tap("track_${h.trackId("Lead")}")
+        h.vm.playingForTest = true
+        compose.runOnIdle { h.vm.recordTake(TakeSource.KEYS); h.vm._takeLoopGrown.value = true }
+        compose.waitForIdle()
+        tap("top_projects")
+        compose.onNodeWithTag("project_new").assertExists()
+        assertTrue("the take goes on under the page", h.vm.recording.value)
+        compose.mainClock.advanceTimeBy(15_000)
+        compose.waitForIdle()
+        assertTrue("the line went unread", h.vm.takeLoopGrown.value)
+    }
 }

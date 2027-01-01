@@ -1,0 +1,6 @@
+parent: 60545e032835e5dc86b924174d973f92a84fb0e6
+test: P55BasculeTest#theMetreChangedAtAChangeOfPartKeepsTheScreenOnThePartHeard
+test: P55BasculeTest#aCurvePointPutAtAChangeOfPartStaysInItsPart
+rejoué : 2027-01-01, dépôt propre à 60545e032835e5dc86b924174d973f92a84fb0e6, gradle-file.sh, la classe entière : 2 tests, 2 rouge(s) :
+- theMetreChangedAtAChangeOfPartKeepsTheScreenOnThePartHeard : « java.lang.AssertionError: the part heard expected:<1> but was:<0> »
+- aCurvePointPutAtAChangeOfPartStaysInItsPart : « java.lang.AssertionError: the part heard expected:<1> but was:<-1> »

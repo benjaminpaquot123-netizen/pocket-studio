@@ -371,11 +371,13 @@ fun CutScreen(
     val seeOf = remember(actions, onSee, onLive, onDrums) { { now: StemBoardState -> whereToSee(actions, now, onSee, onLive, onDrums) } }
     val see = remember(work, seeOf) { derivedStateOf { seeOf(work.value) != null } }
     val scope = rememberCoroutineScope()
-    var finding by remember { mutableStateOf(false) }
     // C18-remix-09: one search at a time, the last one asked for.
-    val search = remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
-    /** Whether that search was asked for in the menu (else: a stem's own first cuts). */
-    val askedFor = remember { booleanArrayOf(false) }
+    /** The search under way on each stem: an auto cut asked for goes on while another stem is shown (S-39-6). */
+    val searches = remember(model) { androidx.compose.runtime.mutableStateMapOf<Int, CutSearch>() }
+    val finding by remember(model, searches) { derivedStateOf { model.stem in searches } }
+    androidx.compose.runtime.DisposableEffect(searches) { onDispose { searches.values.toList().forEach { it.job.cancel() } } }
+    /** What was found on a stem while another one was shown: it lands when that stem is back. */
+    val waiting = remember(model) { HashMap<Int, () -> Unit>() }
     /** Where a message too long for its place is read. */
     val reading = rememberScrollState()
     val heardLine = remember(model, work) { HeardLine(model, work) }
@@ -419,16 +421,19 @@ fun CutScreen(
 
     /** Looks for the cuts of [mode], in the place of the search under way; [then] gets them unless another came since. */
     fun look(stem: Int, mode: AutoCut, from: Long, to: Long, asked: Boolean, then: (List<LongRange>?) -> Unit) {
-        search[0]?.cancel()
-        askedFor[0] = asked
-        finding = true
+        searches.remove(stem)?.job?.cancel()
+        waiting.remove(stem)
+        // First cuts nobody asked for are not sought on a stem left: only what was asked goes on there.
+        searches.filterValues { !it.asked }.keys.toList().forEach { searches.remove(it)?.job?.cancel() }
         note = null
         lateinit var mine: kotlinx.coroutines.Job
         mine = scope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
-            val found = try { actions.autoCuts(ui.setId, stem, mode, from, to) } finally { if (search[0] === mine) finding = false }
-            if (search[0] === mine) then(found)
+            var wanted = false
+            val found = try { actions.autoCuts(ui.setId, stem, mode, from, to) } finally { if (searches[stem]?.job === mine) { wanted = true; searches.remove(stem) } }
+            if (!wanted) return@launch
+            if (model.stem == stem) then(found) else if (asked) waiting[stem] = { then(found) }
         }
-        search[0] = mine
+        searches[stem] = CutSearch(mine, asked)
         mine.start()
     }
 
@@ -452,13 +457,18 @@ fun CutScreen(
                 found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
                 // C18-remix-10: cut by hand meanwhile: those pieces stay, and the menu says what they are.
-                model.stem == stem && bounds() != before -> if (!model.single) model.mode = model.auto
-                model.stem == stem -> {
-                    // Refused, the menu goes back to what made the pieces still there.
+                bounds() != before -> if (!model.single) model.mode = model.auto
+                else -> {
+                    val lost = com.pocketstudio.model.Cuts.barsStop(found, to)?.takeIf { mode == AutoCut.Bars }?.let(model::piecesAfter) ?: 0
                     model.applyAuto(mode, from, to, found)
-                    if (model.refused != null) model.mode = model.auto
-                    note = refusalText(model.refused) ?: stopText(mode, found, to)
-                        ?: if (part) tr("Seule la partie montrée est coupée : dézoome pour couper toute la chanson.") else null
+                    // Refused, the menu goes back to what made the pieces still there; landed late (S-39-6), it says what came.
+                    if (model.refused != null || !model.single) model.mode = model.auto
+                    // S-39-5, S-09-4: all that is to be known, not only the first thing.
+                    note = refusalText(model.refused) ?: listOfNotNull(
+                        stopText(mode, found, to),
+                        if (lost > 0) tr("Les bouts placés après sont enlevés : ↶ les remet.") else null,
+                        if (part) tr("Seule la partie montrée est coupée : dézoome pour couper toute la chanson.") else null,
+                    ).takeIf { it.isNotEmpty() }?.joinToString(" ")
                 }
             }
         }
@@ -468,8 +478,7 @@ fun CutScreen(
     fun firstCuts() {
         val stem = model.stem
         val mode = model.defaultAuto(stem)
-        look(stem, mode, 0L, ui.frames, asked = false) { found ->
-            if (model.stem != stem) return@look
+        fun place(found: List<LongRange>?) {
             when {
                 found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
@@ -477,11 +486,22 @@ fun CutScreen(
             }
             model.firstCuts(mode, 0L, ui.frames, found.orEmpty(), view.start.toLong())
         }
+        // S-39-7: found on an earlier visit: there at once. Nothing of it is written anywhere.
+        val key = "${ui.setId}/$stem/$mode/${ui.frames}"
+        CutVisits.found(actions, key)?.let { return place(it) }
+        look(stem, mode, 0L, ui.frames, asked = false) { found ->
+            if (!found.isNullOrEmpty()) CutVisits.keepFound(actions, key, found)
+            place(found)
+        }
     }
 
     // A stem never cut gets its own auto cuts the first time it is shown (the voice in phrases);
     // one cut before (a project of before « Un bout ») gets its « Un bout » on its first piece.
-    LaunchedEffect(model.stem) { if (!model.cutYet) firstCuts() else model.ensureSpan(view.start.toLong()) }
+    // S-39-6: what was asked for there before another stem was shown comes first.
+    LaunchedEffect(model.stem) {
+        waiting.remove(model.stem)?.invoke()
+        if (model.cutYet) model.ensureSpan(view.start.toLong()) else if (searches[model.stem]?.asked != true) firstCuts()
+    }
 
     // « Un bout » brought into view (the whole song small would put its two bars together).
     val placed = model.span
@@ -502,20 +522,25 @@ fun CutScreen(
         model.previewAfter(end)?.let { actions.play(it) }
     }
 
+    /** S-46-1: what is heard is a piece that loops: once ↶ takes its loop back, it goes round no more. */
+    fun loopedNow(): Boolean = work.value.playing?.let { p -> model.pieces.indices.any { model.pieces[it].loop && heardAlone(p, model.selection(it)) } } == true
+
     /** ↶: what was said goes; back on another stem, its sound stops as with the stem's own button. */
     fun takeBack() {
         note = null
         val shown = model.stem
+        val turning = loopedNow()
         model.undo()
-        if (model.stem != shown) actions.stop()
+        if (model.stem != shown || turning && !loopedNow()) actions.stop()
     }
 
     /** V2-020, « Rétablir » at the thumb: as [takeBack], the other way. */
     fun giveAgain() {
         note = null
         val shown = model.stem
+        val turning = loopedNow()
         model.redo()
-        if (model.stem != shown) actions.stop()
+        if (model.stem != shown || turning && !loopedNow()) actions.stop()
     }
     androidx.compose.runtime.DisposableEffect(model, actions) {
         val here = CutHand.Open(model, ::takeBack, ::giveAgain)
@@ -529,10 +554,8 @@ fun CutScreen(
             note = null
             // C18-remix-09: « Un bout » asked for last: the pieces still looked for are no longer wanted.
             if (model.cutYet) {
-                search[0]?.cancel()
-                search[0] = null
-                finding = false
-            } else if (finding && askedFor[0]) {
+                searches.remove(model.stem)?.job?.cancel()
+            } else if (searches[model.stem]?.asked == true) {
                 // The stem has no cuts at all yet: its own first ones are looked for instead, « Un bout » around them.
                 model.mode = mode
                 return firstCuts()
@@ -1183,6 +1206,9 @@ private fun Menu(icon: ImageVector, label: String, value: String, tag: String, o
         }
     }
 }
+
+/** The search of a stem's cuts under way; [asked] in the menu, else the stem's own first ones. */
+private class CutSearch(val job: kotlinx.coroutines.Job, val asked: Boolean)
 
 /** What a tool that changed nothing says (C18T-09), null when it did its work. */
 private fun refusalText(why: CutRefusal?): String? = when (why) {

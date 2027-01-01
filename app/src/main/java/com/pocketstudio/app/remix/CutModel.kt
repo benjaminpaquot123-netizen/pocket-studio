@@ -715,6 +715,9 @@ class CutModel(
         }
     }
 
+    /** S-09-4: how many pieces start at [stop] or after it: « Mesures » that stops there leaves them no room. */
+    fun piecesAfter(stop: Long): Int = if (pieces == Cuts.whole(frames)) 0 else pieces.count { it.start >= stop }
+
     /** V1-035: the pieces shown were chosen in the « Coupes » menu: asked for from then on, though they are where the screen had put them. One undo step, back to where the choice was made. */
     fun askForPieces() {
         val s = stemCuts()

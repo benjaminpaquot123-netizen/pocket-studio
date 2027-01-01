@@ -139,6 +139,8 @@ internal object CutVisits {
         var update: Pair<StemSelection, String>? = null
         /** What had arrived when it was asked for: seen again on coming back, it is not this update. */
         var before: Arrival? = null
+        /** S-39-7: the first cuts found for the stems looked at, by song, stem and auto cut. */
+        val found = HashMap<String, List<LongRange>>()
         /** Per piece brought up to date: the bounds its pads sound with each set of files they were seen holding. */
         val played = HashMap<String, HashMap<Map<Int, String>, PadBounds>>()
     }
@@ -181,6 +183,13 @@ internal object CutVisits {
 
     fun keep(actions: StemBoardActions, setId: String, mode: com.pocketstudio.model.AutoCut, stem: Int) {
         of(actions)?.places?.put(setId, mode to stem)
+    }
+
+    /** S-39-7: the first cuts [key] found on an earlier visit, null when they were never looked for. */
+    fun found(actions: StemBoardActions, key: String): List<LongRange>? = of(actions)?.found?.get(key)
+
+    fun keepFound(actions: StemBoardActions, key: String, cuts: List<LongRange>) {
+        of(actions)?.found?.put(key, cuts)
     }
 
     /** V1-031: ↶ after another tab, on the same song. */
@@ -331,18 +340,19 @@ fun PadsAgainDialog(several: Boolean, onSend: () -> Unit, onDismiss: () -> Unit)
 internal fun SongPlaceDialog(actions: StemBoardActions, sels: List<StemSelection>, onPick: (StemDestination.Track) -> Unit, onDismiss: () -> Unit) {
     val parts = remember { actions.songParts() }
     val own = remember { sels.firstOrNull()?.let { CutVisits.ownPlace(actions, it) } }
+    // S-n6-5: where the song plays is read again at the touch: it went on while the question was read.
     val here = remember { CutVisits.songStep(actions) }
     ScaledAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (parts.isEmpty()) tr("Où le poser ?") else tr("Dans quelle partie ?")) },
+        title = { Text(if (parts.isEmpty()) (if (sels.size > 1) tr("Où les poser ?") else tr("Où le poser ?")) else tr("Dans quelle partie ?")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 @Composable
-                fun place(label: String, tag: String, dest: StemDestination.Track) = OutlinedButton(
-                    onClick = { onPick(dest) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(tag),
+                fun place(label: String, tag: String, dest: StemDestination.Track, now: () -> StemDestination.Track = { dest }) = OutlinedButton(
+                    onClick = { onPick(now()) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(tag),
                 ) { Text(label, textAlign = TextAlign.Center) }
                 own?.let { place(if (sels.size > 1) tr("À leur place dans la chanson") else tr("À sa place dans la chanson"), "song_place_own", it) }
-                here?.let { place(tr("Là où joue le morceau"), "song_place_here", StemDestination.Track(atStep = it)) }
+                here?.let { place(tr("Là où joue le morceau"), "song_place_here", StemDestination.Track(atStep = it)) { StemDestination.Track(atStep = CutVisits.songStep(actions) ?: it) } }
                 if (parts.isEmpty()) place(tr("Au début du morceau"), "song_place_start", StemDestination.Track(atStep = 0))
                 // With its place in the song, as the workshop's parts: a part that comes back has the same name.
                 parts.forEachIndexed { i, (name, step) -> place("${i + 1}. $name", "song_place_part_$i", StemDestination.Track(atStep = step)) }

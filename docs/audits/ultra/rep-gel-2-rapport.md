@@ -62,6 +62,12 @@ Les preuves (XML du rouge) sont dans `rouges-constates/<sha du vert>/`.
 1. **S-55-3** : « pad live » reste comme nom commun, sans numéro, et dans le journal technique. `StemBoardRouter.kt` l. 448 dit encore « Les pads live %s tiennent maintenant d'autres sons… », avec les bons noms (« A1, A2 ») : hors de la fiche ; voulu « Les pads %s tiennent… ». `app/src/benTest/…/RecetteReprise.kt` l. 63 cite « pad live 1 » : voulu « pad A1 ». Le testeur du banc (`HumanTester.kt` l. 866 à 872 et 2577) dit aussi « pad live N » dans ses propres phrases : hors de la fiche.
 2. **S-n9-2**, encore coupés à 40, hors de la fiche : `SoundLibraryViewModel.kt` l. 1724, 1776, 1791 et 1795, `Tracks.kt` l. 426, et `DefaultNames.stemPad` l. 99 (lot P-23). Voulu : `PadSample.MAX_NAME` à la place de 40.
 3. **REP-GEL-2-1** : `NativeEngine.leaveSong()` est aussi appelé dans `RvmLiveDrive.kt` l. 107 et `RvmExport.kt` l. 115. Ces deux-là préparent un rendu à part (estimation du gain, export), pas ce qu'on entend en direct : lus, pas essayés.
+4. **« Couper » et « Seule » d'une piste gelée, moyen, trouvé par la relecture, lu et pas essayé.** Geler déplace ces deux boutons sur la piste audio ; hors du morceau c'est l'instrument qui joue, avec ses propres boutons. Trois effets :
+   - je coupe une piste gelée puis je prends la main dans le Live ou je lance une prise : l'instrument se remet à sonner. **Effet neuf de ce lot sur ces deux chemins** (avant, il y était muet, comme tout instrument gelé) ; « ⟳ Partie » le fait depuis REP-GEL.
+   - « Seule » sur la piste gelée : en quittant le morceau, plus aucune piste ne s'entend. Ancien.
+   - une piste coupée avant le gel puis rallumée sur la piste audio reste muette dans la boucle. Ancien.
+   Voulu, pour tous les chemins à la fois, dans `RvmMixerPush.kt` l. 47 et 48 (hors de la fiche) : pour la bande d'un instrument gelé, envoyer `mute` et `solo` de la bande de sa piste audio (`Freeze.audioOf(p, id)`), prouvé d'abord par un test rouge.
+5. **Estimation du gain, mineur, ancien, lu** : `RvmLiveDrive.kt` l. 102 à 107 mesure la partie forte sans l'instrument gelé.
 
 ## Vérifications de fin
 - `:project-model:test` en entier sur `c8ace51178` : 2 751 tests, 0 rouge.

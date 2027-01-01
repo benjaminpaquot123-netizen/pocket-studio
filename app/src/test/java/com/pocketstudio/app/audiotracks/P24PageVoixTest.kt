@@ -136,7 +136,7 @@ class P24PageVoixTest {
             ui.value = song(clip)
             compose.waitForIdle()
             val chips = compose.onAllNodes(isSelected()).fetchSemanticsNodes()
-            assertEquals("control: where the next take goes (2), the take's start and its loop are lit", 4, chips.size)
+            assertEquals("control: where the next take goes, where this one plays, its start and its loop are lit", 4, chips.size)
             for (n in chips) {
                 val from = n.positionInRoot.x / compose.density.density
                 val to = from + n.size.width / compose.density.density

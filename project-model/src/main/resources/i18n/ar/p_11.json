@@ -7,5 +7,6 @@
   "Mesure %1$d · pas %2$d": "المازورة %1$d · الخطوة %2$d",
   "Mesure %1$d · case %2$d": "المازورة %1$d · الخانة %2$d",
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "نمط جديد: حلّ محل القديم، ما عدا خاناتك 🔒 التي لم تتغيّر.",
-  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "المس خانة مشطوبة لإفراغها، وأي خانة أخرى لتغييرها. لون ممتلئ = أقوى، ⌒ = تنزلق النوتة إلى التالية، – = صمت."
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "المس خانة مشطوبة لإفراغها، وأي خانة أخرى لتغييرها. لون ممتلئ = أقوى، ⌒ = تنزلق النوتة إلى التالية، – = صمت.",
+  "Le bouton « %s » écrit la ligne demandée.": "زر « %s » يكتب الخط المطلوب."
 }

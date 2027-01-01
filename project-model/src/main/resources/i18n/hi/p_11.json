@@ -7,5 +7,6 @@
   "Mesure %1$d · pas %2$d": "बार %1$d · स्टेप %2$d",
   "Mesure %1$d · case %2$d": "बार %1$d · खाना %2$d",
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "नया पैटर्न: यह पुराने की जगह आ गया, बस तुम्हारे 🔒 वाले खाने वैसे ही हैं।",
-  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "कटे हुए खाने को दबाओ तो वह खाली होगा, किसी और को दबाओ तो वह बदलेगा। भरा रंग = ज़्यादा ज़ोर से, ⌒ = नोट अगले नोट तक फिसलता है, – = चुप।"
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "कटे हुए खाने को दबाओ तो वह खाली होगा, किसी और को दबाओ तो वह बदलेगा। भरा रंग = ज़्यादा ज़ोर से, ⌒ = नोट अगले नोट तक फिसलता है, – = चुप।",
+  "Le bouton « %s » écrit la ligne demandée.": "“%s” बटन माँगी गई लाइन लिख देता है।"
 }

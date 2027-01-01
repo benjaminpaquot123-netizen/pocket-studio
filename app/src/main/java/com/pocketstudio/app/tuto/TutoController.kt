@@ -758,6 +758,11 @@ class TutoController(
      */
     private fun noteFor(s: TutoStep, p: Project): String? {
         val t = target ?: return null
+        // P-11, S-n11-2: the button that writes the 303's line, by the words it bears, until the step is done.
+        if (s.check == "notes:acid") {
+            if (s.id in _ui.value?.progress?.done.orEmpty() || TutoPlay.done(s, p, t, null)) return null
+            return com.pocketstudio.model.i18n.tr("Le bouton « %s » écrit la ligne demandée.", acidButton())
+        }
         if (s.check.startsWith("changed:synth:")) {
             // Tour 6, seat Bb-3: what is left on each knob the step names (« Coupure : encore +8 »), as the screen counts.
             return TutoChecks.knobsShort(s, p, base()).joinToString(" · ") { (k, left) ->
@@ -1232,6 +1237,11 @@ class TutoController(
         edit { TutoChecks.show(u.current, this, t, u.progress.level) ?: this }
         look()
     }
+
+    /** The words of the 303's button (RhythmScreen's « Nouvelle ligne », simple or not). */
+    private fun acidButton(): String =
+        if (com.pocketstudio.app.settings.SettingsStore.state.value.simpleMode) com.pocketstudio.model.i18n.tr("Écris-moi une ligne")
+        else com.pocketstudio.model.i18n.tr("Génère-moi un pattern")
 
     /** The dotted notes of a melodic step on its track ([TutoChecks.ghostNotes]), null when none. */
     fun ghostNotes(p: Project): Pair<Int, List<com.pocketstudio.model.Note>>? {

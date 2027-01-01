@@ -7,5 +7,6 @@
   "Mesure %1$d · pas %2$d": "Compasso %1$d · passo %2$d",
   "Mesure %1$d · case %2$d": "Compasso %1$d · casa %2$d",
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Pattern novo: ele substitui o antigo, menos as suas casas 🔒, que não mudaram.",
-  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Toque numa casa riscada para esvaziá-la, em outra para mudá-la. Cor cheia = mais forte, ⌒ = a nota desliza para a próxima, – = silêncio."
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Toque numa casa riscada para esvaziá-la, em outra para mudá-la. Cor cheia = mais forte, ⌒ = a nota desliza para a próxima, – = silêncio.",
+  "Le bouton « %s » écrit la ligne demandée.": "O botão “%s” escreve a linha pedida."
 }

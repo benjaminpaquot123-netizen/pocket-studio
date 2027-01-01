@@ -166,6 +166,8 @@ fun AcidScreen(
     // C18T-29, V1-119: a 303 step of the tutorial has its cells to write by hand: « Y aller » rings them (not the
     // generator over the page) and brings them in sight.
     val toWrite = com.pocketstudio.app.tuto.TutoHints.active && !com.pocketstudio.app.tuto.TutoHints.acid.isNullOrEmpty()
+    // P-11, S-n11-2: while the button writes the line asked, the lesson's ring is on it; on the cells once it does not.
+    val ringGrid = toWrite && com.pocketstudio.app.tuto.TutoAcidLine.write == null
     androidx.compose.runtime.LaunchedEffect(toWrite, com.pocketstudio.app.tuto.TutoHints.arrivals) {
         if (toWrite) { kotlinx.coroutines.delay(150); gridBring.bringIntoView(); cellsBring.bringIntoView() }
     }
@@ -189,7 +191,7 @@ fun AcidScreen(
     // ▶ is the top bar's (one transport for the whole app): here, the generator alone.
     Button(
         onClick = generate,
-        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp).pressScale().fillMaxWidth().heightIn(min = 56.dp).then(if (toWrite) Modifier else Modifier.spot("acid_generate", tr("Nouvelle ligne"))).testTag("acid_generate"),
+        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp).pressScale().fillMaxWidth().heightIn(min = 56.dp).then(if (ringGrid) Modifier else Modifier.spot("acid_generate", tr("Nouvelle ligne"))).testTag("acid_generate"),
         shape = RoundedCornerShape(10.dp),
     ) {
         Icon(Icons.Filled.AutoAwesome, contentDescription = null)
@@ -211,7 +213,7 @@ fun AcidScreen(
                 modifier = Modifier.touchedTwice { actions.setDensity(AcidPattern().density) })
         }
         StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, stepsPerBar = stepsPerBar, rows = Modifier.bringIntoViewRequester(cellsBring), modifier =
-            Modifier.bringIntoViewRequester(gridBring).then(if (toWrite) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
+            Modifier.bringIntoViewRequester(gridBring).then(if (ringGrid) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
     }, second = {
         StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring), stepsPerBar)
         record?.invoke()

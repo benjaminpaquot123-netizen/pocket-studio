@@ -7,5 +7,6 @@
   "Mesure %1$d · pas %2$d": "Battuta %1$d · passo %2$d",
   "Mesure %1$d · case %2$d": "Battuta %1$d · casella %2$d",
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Nuovo pattern: sostituisce quello vecchio, tranne le tue caselle 🔒, che non sono cambiate.",
-  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Tocca una casella barrata per svuotarla, un'altra per cambiarla. Colore pieno = più forte, ⌒ = la nota scivola verso la successiva, – = pausa."
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Tocca una casella barrata per svuotarla, un'altra per cambiarla. Colore pieno = più forte, ⌒ = la nota scivola verso la successiva, – = pausa.",
+  "Le bouton « %s » écrit la ligne demandée.": "Il pulsante «%s» scrive la linea richiesta."
 }

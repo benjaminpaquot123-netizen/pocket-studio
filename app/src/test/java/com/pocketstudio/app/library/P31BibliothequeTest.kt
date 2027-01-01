@@ -178,6 +178,47 @@ class P31BibliothequeTest {
         assertEquals(before, places())
     }
 
+    /** V2-372, the other way round: « Un téléchargement arrêté ou raté ne laisse pas de vide sous son pack. » */
+    @Test
+    fun aDownloadThatBringsNothingLeavesNoHole() {
+        ui = ui.copy(packs = PacksUi(IndexState.Ready(PackIndex(ids.map { entry(it) })), seen = ids.toSet()))
+        show(LibraryActions(useKit = {}))
+        fun gap() = top("library_pack_c") - top("library_pack_b")
+        val before = gap()
+        ui = ui.copy(packs = ui.packs.copy(downloading = mapOf("b" to 0.4f)))
+        compose.waitForIdle()
+        assertTrue("control: its room is held while it comes", gap() > before)
+        ui = ui.copy(packs = ui.packs.copy(downloading = emptyMap(), message = "Le pack « Pack b » n'a pas pu être téléchargé."))
+        compose.waitForIdle()
+        assertEquals("one download", before, gap(), 0.5f)
+        ui = ui.copy(packs = ui.packs.copy(message = null, queue = QueueUi(0, ids.size, "Pack a", 0f)))
+        compose.waitForIdle()
+        assertTrue("control: the queue holds it too", gap() > before)
+        ui = ui.copy(packs = ui.packs.copy(queue = null, message = "Téléchargement arrêté"))
+        compose.waitForIdle()
+        assertEquals("« Tout arrêter »", before, gap(), 0.5f)
+    }
+
+    /** V2-372: nothing is held for a « C'est prêt » that the queue never says. */
+    @Test
+    fun afterTheQueueNoHoleIsLeftUnderThePacks() {
+        var opening by mutableStateOf(0)
+        ui = ui.copy(packs = PacksUi(IndexState.Ready(PackIndex(ids.map { entry(it) })), seen = ids.toSet(), queue = QueueUi(0, ids.size, "Pack a", 0f)))
+        compose.setContent {
+            androidx.compose.runtime.key(opening) {
+                CompositionLocalProvider(LocalFoldStore provides remember { MemoryFoldStore() }) { PocketStudioTheme { LibraryScreen(ui, LibraryActions()) } }
+            }
+        }
+        compose.waitForIdle()
+        ui = ui.copy(packs = ui.packs.copy(queue = null, installed = ids.map { manifest(it, "Boum") }))
+        compose.waitForIdle()
+        fun gap() = top("library_pack_c") - top("library_pack_b")
+        val held = gap()
+        opening++
+        compose.waitForIdle()
+        assertEquals("as when the library is opened again", gap(), held, 0.5f)
+    }
+
     /** V2-372: nor the sounds, when one reads them. */
     @Test
     fun aDownloadEndsAndTheSoundsDoNotMove() {

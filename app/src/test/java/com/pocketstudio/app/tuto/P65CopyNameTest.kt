@@ -1,0 +1,73 @@
+package com.pocketstudio.app.tuto
+
+import androidx.compose.foundation.layout.Column
+import com.pocketstudio.app.synth.PianoRoll
+import com.pocketstudio.app.synth.PianoRollActions
+import com.pocketstudio.model.Note
+import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.model.tuto.TutoLevel
+import com.pocketstudio.model.tuto.TutoNeed
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** S-48-1: « Je copie une mesure au tuto ou au piano roll : le bouton porte le même nom. » */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h780dp")
+internal class P65CopyNameTest : P65Screen() {
+    /** The roll of a step whose one dotted note is written ([done], « Copier » ready) or not yet. */
+    private fun showRoll(l: Lang, f: Float, done: Boolean) = show(l, f) {
+        val asked = Note(0, NoteClip.TICKS_PER_STEP, 48)
+        PianoRoll(NoteClip(steps = 16, notes = if (done) listOf(asked) else emptyList()), emptyList(), -1, PianoRollActions(), hints = listOf(asked), trackName = "Basse", copyMotif = if (done) ({}) else null)
+    }
+
+    private fun wordsIn(tag: String): String = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().single().words()
+
+    @Test
+    fun theRollAndTheGridGiveTheSameName() {
+        for (l in Lang.entries) {
+            show(l) { Column { TutoGridLine(bar = 0, bars = 4, pad = "Kick", here = 0, elsewhere = null, go = {}, copy = {}) } }
+            val grid = wordsIn("tuto_grid_copy")
+            showRoll(l, 1f, done = true)
+            assertEquals("$l", grid, wordsIn("tuto_roll_copy"))
+        }
+    }
+
+    @Test
+    fun theStepNamesTheButtonOfTheRoll() {
+        showRoll(Lang.FR, 1f, done = true)
+        val name = wordsIn("tuto_roll_copy")
+        show { TutoPanel(ui("techno", TutoLevel.Facile) { it.check == "notes:bass" }.copy(need = TutoNeed.Copy("bass")), canShow = true, actions = TutoActions(), reducedMotion = true) }
+        // The roll's button on the screen: the step sends to it.
+        TutoHints.copyInSight = 1
+        TutoHints.rollInSight = true
+        compose.waitForIdle()
+        assertTrue("${texts().map { it.words() }}", texts().any { it.words() == "À toi : touche « $name »." })
+        assertEquals("the grid's name", "Copier sur les mesures suivantes", name)
+    }
+
+    /** The button's whole name is read, and the line keeps its height when it comes: the grid stays under the finger. */
+    @Test
+    fun theNameIsWholeAndTheLineKeepsItsHeight() {
+        val wrong = ArrayList<String>()
+        for (l in Lang.entries) for (f in listOf(1f, 1.3f, 2f)) {
+            showRoll(l, f, done = false)
+            val before = nodes("tuto_notes_left").single().size.height
+            showRoll(l, f, done = true)
+            val after = nodes("tuto_notes_left").single().size.height
+            if (after != before) wrong += "$l at $f: $before then $after px high"
+            val b = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("tuto_roll_copy")).fetchSemanticsNodes().single()
+            val name = b.words()
+            val drawn = layouts().filter { it.layoutInput.text.text == name }
+            if (drawn.isEmpty() || drawn.any { r -> r.didOverflowHeight || (0 until r.lineCount).any { r.getLineRight(it) - r.getLineLeft(it) > r.size.width + 1f } }) wrong += "$l at $f: « $name » is cut"
+            if (drawn.any { r -> (0 until r.lineCount - 1).any { i -> r.getLineEnd(i).let { e -> e in 1 until name.length && name[e - 1].isLetter() && name[e].isLetter() && name[e].code < 0x2E80 } } }) wrong += "$l at $f: a word of « $name » is split"
+        }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
+}

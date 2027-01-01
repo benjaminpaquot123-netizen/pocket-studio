@@ -19,7 +19,8 @@ internal class P65WholeWordsTest : P65Screen() {
     /** Everyday words of the courses, listed by hand: the judge is not the app's own way to find a word. */
     private val chinese = listOf("音轨", "小节", "旋律", "歌曲", "教程", "音符", "和弦", "虚线", "格子", "部分", "节奏", "混音", "音量", "按钮", "打开", "继续", "声音", "风格", "步骤", "选择", "新手")
     private val japanese = listOf("小節", "曲", "音符", "和音", "点線", "部分", "音量", "画面", "自分", "次", "最初", "全部", "説明").filter { it.length > 1 }
-    private val katakana = Regex("[ァ-ヺー]{2,}")
+    /** A run of katakana is one word; « エフェクトセンド » (effect send) is two, wider than the chooser's column together. */
+    private val katakana = Regex("エフェクト(?=センド)|[ァ-ヺー]{2,}")
 
     /** The words of [t] no line may cut. */
     private fun words(l: Lang, t: String): List<IntRange> =

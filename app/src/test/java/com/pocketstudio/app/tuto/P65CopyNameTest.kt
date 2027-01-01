@@ -1,6 +1,10 @@
 package com.pocketstudio.app.tuto
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.pocketstudio.app.synth.PianoRoll
 import com.pocketstudio.app.synth.PianoRollActions
 import com.pocketstudio.model.Note
@@ -22,7 +26,13 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "w360dp-h780dp")
 internal class P65CopyNameTest : P65Screen() {
     /** The roll of a step whose one dotted note is written ([done], « Copier » ready) or not yet. */
-    private fun showRoll(l: Lang, f: Float, done: Boolean) = show(l, f) {
+    private fun showRoll(l: Lang, f: Float, done: Boolean) { written = done; show(l, f) { Roll(written) } }
+
+    /** Turned on with the roll on the screen: the last note goes in, the button comes. */
+    private var written by mutableStateOf(false)
+
+    @Composable
+    private fun Roll(done: Boolean) {
         val asked = Note(0, NoteClip.TICKS_PER_STEP, 48)
         PianoRoll(NoteClip(steps = 16, notes = if (done) listOf(asked) else emptyList()), emptyList(), -1, PianoRollActions(), hints = listOf(asked), trackName = "Basse", copyMotif = if (done) ({}) else null)
     }
@@ -59,7 +69,8 @@ internal class P65CopyNameTest : P65Screen() {
         for (l in Lang.entries) for (f in listOf(1f, 1.3f, 2f)) {
             showRoll(l, f, done = false)
             val before = nodes("tuto_notes_left").single().size.height
-            showRoll(l, f, done = true)
+            written = true
+            compose.waitForIdle()
             val after = nodes("tuto_notes_left").single().size.height
             if (after != before) wrong += "$l at $f: $before then $after px high"
             val b = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("tuto_roll_copy")).fetchSemanticsNodes().single()

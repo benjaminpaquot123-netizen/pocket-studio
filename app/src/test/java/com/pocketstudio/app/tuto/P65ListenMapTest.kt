@@ -23,11 +23,14 @@ internal class P65ListenMapTest : P65Screen() {
         var read = 0
         val wrong = ArrayList<String>()
         for (style in TutoCourse.STYLES) for (level in TutoLevel.entries) for (c in TutoCourse.of(style)!!.chaptersFor(level).filter { it.map }) for (s in c.steps.filter { it.listening }) {
-            val part = named.find(s.textFor(level).substringBefore('\n'))?.groupValues?.get(1) ?: continue
+            val said = named.find(s.textFor(level).substringBefore('\n'))?.groupValues?.get(1) ?: continue
+            // A step that plays a part as it is, or two one after the other (grime: « Couplet », then « Couplet 2 »), names it itself.
+            val part = if (Regex("(part|vs):.*").matches(s.listen)) s.listen.substringAfterLast(':') else said.substringBefore(", ")
             read++
             show { TutoPanel(ui(style, level) { it.id == s.id }, canShow = true, actions = TutoActions(), reducedMotion = true, map = tutoMap(style)) }
             val lit = tutoMap(style).indices.filter { nodes("tuto_map_lit_$it").isNotEmpty() }.map { nodes("tuto_map_name_$it").single().words() }
-            if (lit != listOf(part)) wrong += "$style $level ${s.id}: « $part » heard, lit $lit"
+            // A part that comes back (two Drops) has two blocks, both it.
+            if (lit.distinct() != listOf(part)) wrong += "$style $level ${s.id}: « $part » heard, lit $lit"
         }
         assertTrue("listening steps read: $read", read > 100)
         assertTrue("${wrong.size} of $read\n" + wrong.take(40).joinToString("\n"), wrong.isEmpty())

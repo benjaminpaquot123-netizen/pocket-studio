@@ -30,6 +30,8 @@ public:
     void noteOn(int note, float velocity, int offset);
     void noteOff(int note, int offset);
     void allNotesOff();
+    // Every voice silent at once, its release and what its model still rang with too (no allocation).
+    void drop();
     // Adds the voices into `mono`.
     void render(float* mono, int numFrames);
     int activeVoices() const;

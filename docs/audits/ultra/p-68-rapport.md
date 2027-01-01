@@ -108,3 +108,11 @@ corrige: S-tuto5-5 | gravité: mineur
 corrige: N-47b-1 | gravité: mineur
 corrige: N-t17-mots-1 | gravité: mineur
 corrige: N-tuto-3-1 | gravité: mineur
+
+## Relais du paquet 56
+La branche a repris le paquet 56 (fusion `ca301f5a6b5d7f90574f68679cc9ee8cfbee6638`) ; les textes de P-42 et `garde-classes.txt` y sont gardés des deux côtés. Joué sur cette fusion :
+- appli, `P68RecetteHindiTest` et tests P42, avec `I18nCatalogTest` et `KoreanRegisterTest` : 31 tests, 0 rouge, 0 sauté ;
+- `:project-model:test`, classes P68, P42 et Tour6 : 120 tests, 0 rouge, 0 sauté ;
+- le balayage du tuto, qui remplace la ligne « Pas de siège de contrôle du tuto » ci-dessus :
+
+controle: tuto-sweep-68 | code testé: ca301f5a6b5d7f90574f68679cc9ee8cfbee6638 | bloqués: 0 | graves neufs: 0

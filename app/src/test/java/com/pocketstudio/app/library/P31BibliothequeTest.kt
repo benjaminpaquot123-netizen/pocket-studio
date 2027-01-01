@@ -114,6 +114,23 @@ class P31BibliothequeTest {
         assertEquals(first, top("library_sounds"), 0.5f)
     }
 
+    /** S-assistant-3: « Je tourne le téléphone : les nouveautés restent à leur place dans la bibliothèque. » */
+    @Test
+    fun turningThePhoneLeavesTheNewsWhereTheyAre() {
+        val tester = StateRestorationTester(compose)
+        tester.setContent {
+            CompositionLocalProvider(LocalFoldStore provides remember { MemoryFoldStore() }) { PocketStudioTheme { LibraryScreen(ui, LibraryActions()) } }
+        }
+        compose.waitForIdle()
+        ui = ui.copy(packs = PacksUi(IndexState.Ready(PackIndex(listOf(entry("a"), entry("b"))))))
+        compose.waitForIdle()
+        val before = top("library_news")
+        assertTrue("control: under the sounds", before > top("library_sounds"))
+        tester.emulateSavedInstanceStateRestore()
+        compose.waitForIdle()
+        assertEquals(before, top("library_news"), 0.5f)
+    }
+
     private val ids = listOf("a", "b", "c", "d", "e", "f")
     private fun places() = ids.associateWith { top("library_pack_$it") }
 

@@ -147,6 +147,35 @@ class P31TelechargementTest {
         assertTrue("still said: $said", "Pack a" in said)
     }
 
+    /** V1-055, first half: « Un téléchargement échoue puis réussit : le message d'échec s'en va ». */
+    @Test
+    fun aFailureGoesWhenTheSamePackComes() {
+        failOn("a")
+        offer(publish("a"))
+        download("a")
+        assertEquals("", said)
+        assertTrue("it says it is there: ${vm.packs.value.readyNote}", "Pack a" in vm.packs.value.readyNote.orEmpty())
+    }
+
+    /** S-n10-2: « Tout télécharger » tries the failed pack again: its old failure goes, a failure it does not retry stays. */
+    @Test
+    fun everythingAskedAgainTakesTheOldFailureAway() {
+        failOn("a")
+        offer(publish("a"))
+        vm.downloadAll(complete = false)
+        waitFor("queue over") { vm.packs.value.queue == null }
+        assertTrue("no failure left: $said", "n'a pas pu" !in said)
+    }
+
+    /** S-n3-2: « Un téléchargement a raté, je fais Suivant puis Retour : le message d'erreur est encore là. » */
+    @Test
+    fun theFailureIsThereAfterNextThenBack() {
+        failOn("a")
+        vm.next()
+        vm.back()
+        assertTrue("back on its page: $said", "Pack a" in said)
+    }
+
     /** R-32-16: « Je rouvre la feuille des sons pendant un téléchargement : aucun paquet déjà là n'est repris de zéro. » */
     @Test
     fun aPackAlreadyThereIsNeverFetchedAgainOneByOne() {

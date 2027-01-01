@@ -2440,3 +2440,4 @@
 - 2027-01-01 · lot « 41 » (p) : 10 décision(s) dans `docs/decisions/p-41.md`
 - 2027-01-01 · lot « 10 » (p) : 10 décision(s) dans `docs/decisions/p-10.md`
 - 2027-01-01 · lot « 49 » (p) : 9 décision(s) dans `docs/decisions/p-49.md`
+- 2027-01-01 · lot « 14 » (p) : 14 décision(s) dans `docs/decisions/p-14.md`

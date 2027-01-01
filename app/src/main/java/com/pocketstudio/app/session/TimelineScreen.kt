@@ -1676,20 +1676,30 @@ private fun partFades(p: Project): List<StemFade> {
     val lane = p.automation.firstOrNull { it.target == AutoTarget.masterVolume() && it.mode == AutomationLane.SONG } ?: return emptyList()
     val perBar = lane.pointsPerBar(p.beatsPerBar)
     val step = p.stepsPerBar.toFloat() / perBar
+    // What is heard at each point: one wiped or moved by a finger still leaves the line between the others.
+    val curve = lane.songCurve(p.songBars * perBar)
     return p.song.indices.mapNotNull { i ->
         val start = p.partBar(i)
         val end = start + p.partBars(i)
         val first = start * perBar
         // The point the fade ends on: the part's last bar, or the last beat of a part of one bar.
         val last = if (end - start > 1) (end - 1) * perBar else maxOf(first, end * perBar - 1)
-        val a = lane.songValues.getOrNull(first) ?: return@mapNotNull null
-        val b = lane.songValues.getOrNull(last) ?: return@mapNotNull null
-        val rises = a <= 0.01f && b >= 0.99f
-        if (last == first || !rises && !(a >= 0.99f && b <= PartIntents.FADE_FLOOR + 0.01f)) return@mapNotNull null
+        if (last <= first || last > curve.lastIndex) return@mapNotNull null
+        val a = curve[first]
+        val b = curve[last]
+        val rises = b > a
+        val low = minOf(a, b)
+        val high = maxOf(a, b)
+        // S-n7-6: a fade goes from nearly nothing to the sound (or back), whatever its points became on the way.
+        if (low > high * FADE_LOW || high < FADE_HIGH || (first..last).any { curve[it] < low - 0.05f || curve[it] > high + 0.05f }) return@mapNotNull null
         val stop = end * p.stepsPerBar.toFloat()
         StemFade(first * step, last * step, rises, within = start * p.stepsPerBar.toFloat()..stop, silentTo = if (rises) last * step else stop)
     }
 }
+
+/** A part's curve is a fade when its quiet end is under this share of its loud one, itself at least [FADE_HIGH]. */
+private const val FADE_LOW = 0.45f
+private const val FADE_HIGH = 0.4f
 
 /** Under this (seconds) a take's fade only keeps it from clicking: nothing to show. */
 private const val SHOWN_FADE = 0.05f
@@ -1703,7 +1713,7 @@ private fun clipFades(p: Project, key: String): List<StemFade> {
     val length = clip.steps(p.tempoBpm) + late.roundToInt()
     fun fades(at: Int, end: Int, whole: Boolean, within: ClosedFloatingPointRange<Float>) = listOfNotNull(
         StemFade(at + late, at + late + steps(clip.fadeIn), true, within).takeIf { clip.fadeIn > SHOWN_FADE },
-        // A take cut by its own loop never comes to its fade out.
+        // A take cut by its own loop before its fade out never comes to it ([whole]: it does).
         StemFade(end - steps(clip.fadeOut), end.toFloat(), false, within).takeIf { clip.fadeOut > SHOWN_FADE && whole },
     )
     if (clip.song) return fades(clip.start, clip.start + length, true, Float.NEGATIVE_INFINITY..Float.POSITIVE_INFINITY)
@@ -1715,7 +1725,8 @@ private fun clipFades(p: Project, key: String): List<StemFade> {
         val loop = clip.loopSteps.coerceAtLeast(1)
         val first = origin + clip.start + ((sp.start - origin - clip.start) / loop).coerceAtLeast(0) * loop
         (first until sp.end step loop).take(256).flatMap { at ->
-            fades(at, at + minOf(length, loop), length <= loop, maxOf(at, sp.start).toFloat()..minOf(at + loop, sp.end).toFloat())
+            // S-n7-6: a take longer than its loop is cut by it, its fade out heard as far as the cut when it has begun.
+            fades(at, at + length, length - steps(clip.fadeOut) < loop, maxOf(at, sp.start).toFloat()..minOf(at + loop, sp.end).toFloat())
         }
     }
 }

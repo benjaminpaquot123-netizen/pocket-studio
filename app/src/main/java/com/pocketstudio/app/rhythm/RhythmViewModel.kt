@@ -313,6 +313,8 @@ enum class ExportFade(val seconds: Int) {
 }
 
 data class ExportUi(
+    /** V2-412: the song's parts by their names, in order (« 2. Refrain · 0:12 »); empty until they are read. */
+    val partNames: List<String> = emptyList(),
     /** Length of « La scène », in bars: the scene's own ([sceneBars]) until the user picks one. */
     val bars: Int = 4,
     val barsChosen: Boolean = false,
@@ -3043,7 +3045,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** The export settings, « La scène » as long as the current scene unless a length was picked. */
     val export: StateFlow<ExportUi> = combine(_export, project, remixSeconds, exportPartTick) { e, p, _, _ ->
         withExportPart(e, p).forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p))
-            .copy(parts = p.song.size, songBars = (p.song.sumOf { p.partSteps(it).toLong() } / p.stepsPerBar.coerceAtLeast(1)).toInt())
+            .copy(parts = p.song.size, partNames = com.pocketstudio.app.export.video.videoPartLabels(p), songBars = (p.song.sumOf { p.partSteps(it).toLong() } / p.stepsPerBar.coerceAtLeast(1)).toInt())
     }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ExportUi().forProject(sceneBars(project.value), project.value.song.isNotEmpty()))
     internal var running: OfflineExport? = null

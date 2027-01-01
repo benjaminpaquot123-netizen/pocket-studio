@@ -98,8 +98,6 @@ class P20MixFaderTest {
                 com.pocketstudio.model.Mixer.isPad(ch) -> "mix_pad_fader_${ch - com.pocketstudio.model.Mixer.padChannel(0)}"
                 else -> "mix_fader_$ch"
             }
-            System.getenv("P20_SHOT")?.let { d -> com.github.takahirom.roborazzi.captureScreenRoboImage(java.io.File(d, "mix-$style-$level-$letters-$time.png").path, com.github.takahirom.roborazzi.RoborazziOptions(taskType = com.github.takahirom.roborazzi.RoborazziTaskType.Record)) }
-            System.getenv("P20_SHOT")?.let { println("PAGE " + nodes("simple_mix").map { it.boundsInRoot }) }
             wholeOverThePanel(tag, "$style $level, letters $letters, fader $time")
             compose.runOnIdle { h.vm.session.edit { it.copy(mixer = it.mixer.copy(channels = it.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(volume = c.volume * 0.7f) else c })) } }
             repeat(20) { tick() }

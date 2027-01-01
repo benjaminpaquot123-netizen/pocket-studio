@@ -468,6 +468,8 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
     androidx.compose.runtime.LaunchedEffect(sung == null) { if (sung == null) dropping = false }
     val keptInSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val kept = keptTake(t, sung != null, ui, keptInSight)
+    val editsInSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // Lot C02, CMA-86: the track touched in « Mon morceau » is brought into sight as the page opens.
     val inSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     if (ui.shownTrack == t.id) {
@@ -537,10 +539,10 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
             // (« précédente » then the next one); the take picker below numbers them all, one touch each.
         }
         // C18-morceau-21: an emptied track still shows its other takes, one touch away.
-        if (t.otherTakes.isNotEmpty()) TakePicker(t, busy, ui.aloneTrack == t.id, actions)
+        if (t.otherTakes.isNotEmpty()) TakePicker(t, busy, ui.aloneTrack == t.id, actions) { scope.launch { editsInSight.bringIntoView() } }
         val clip = t.clip ?: return@NeonCard
         ClipEditor(t.id, clip, ui.info[clip.file], color, actions, ui, t.takesInOrder().firstOrNull { it.first.file == clip.file }?.second ?: 1,
-            keptOn = shownName.takeIf { kept == clip.file }, inSight = keptInSight)
+            keptOn = shownName.takeIf { kept == clip.file }, inSight = keptInSight, editsInSight = editsInSight)
     }
     if (dropping && sung != null) DropTakeDialog(sung, onDrop = { dropping = false; actions.cancel(); actions.remove(t.id) }, onGoOn = { dropping = false })
     if (renaming) {
@@ -610,7 +612,7 @@ private fun keptTake(t: AudioTrack, recording: Boolean, ui: AudioTracksUi, inSig
  * deleted (Annuler brings it back).
  */
 @Composable
-private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: AudioTracksActions) {
+private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: AudioTracksActions, showActions: () -> Unit) {
     val chip = pillColors()
     val takes = t.takesInOrder()
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -636,7 +638,8 @@ private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: Au
                 FilterChip(
                     selected = playing, enabled = playing || !busy, onClick = {
                         // Lot C02, CMA-85: a take touched is chosen, it does not start playing (« Écouter seule » does).
-                        if (!busy && !playing && other >= 0) actions.chooseTake(t.id, other)
+                        // V2-223: the one in place shows what can be done to it, far below the picker.
+                        if (playing) showActions() else if (!busy && other >= 0) actions.chooseTake(t.id, other)
                     },
                     // V1-231: two takes of the same length read the same: the time each was sung, and which is the latest.
                     label = {
@@ -720,7 +723,7 @@ fun clipBarMarks(clip: AudioClip, tempoBpm: Double, stepsPerBar: Int): List<Pair
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: androidx.compose.ui.graphics.Color, actions: AudioTracksActions, ui: AudioTracksUi, number: Int, keptOn: String?, inSight: androidx.compose.foundation.relocation.BringIntoViewRequester) {
+private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: androidx.compose.ui.graphics.Color, actions: AudioTracksActions, ui: AudioTracksUi, number: Int, keptOn: String?, inSight: androidx.compose.foundation.relocation.BringIntoViewRequester, editsInSight: androidx.compose.foundation.relocation.BringIntoViewRequester) {
     val per = ui.stepsPerBar
     val chip = pillColors()
     // The cut's handles, kept when a tablet turns.
@@ -758,7 +761,7 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     com.pocketstudio.ui.LeftToRight {
         RangeSlider(value = range, onValueChange = { rangeStart = it.start; rangeEnd = it.endInclusive }, modifier = Modifier.testTag("audio_trim_$id").named(tr("Garder la sélection")))
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.bringIntoViewRequester(editsInSight).fadingHorizontalScroll()) {
         OutlinedButton(onClick = { actions.trim(id, range.start, range.endInclusive) }, enabled = range.start > 0.001f || range.endInclusive < 0.999f) {
             Text(tr("Garder la sélection"))
         }

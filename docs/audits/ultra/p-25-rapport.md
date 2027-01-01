@@ -1,6 +1,6 @@
 # P-25 : rapport (annuler, écouter, enregistrer les gestes)
-Branche `eq/p-25`, base `7532a51fc00bac5adec343ef11dfbbf95f9881fd` (tête finie de REP-GEL), puis `98ec2f9c8f2e1c2ce7b73f4b4808287ba5f703b7` fusionné (b8fb00178c). Dernier code : `4a835ce473a6872131fad6abf9f245fc88b67d79`.
-État : 20 défauts ; 13 tentés en entier, 1 partiel (M-06-4), 6 « déjà fait » ; en plus, S-mix-2 : non pris pour son reste.
+Branche `eq/p-25`, base `7532a51fc00bac5adec343ef11dfbbf95f9881fd` (tête finie de REP-GEL), puis `98ec2f9c8f2e1c2ce7b73f4b4808287ba5f703b7` fusionné (b8fb00178c). Dernier code : `f0ea14393942bfcf965eb3238d92cdf820847f83`.
+État : 20 défauts ; 12 tentés en entier, 2 partiels (M-06-4, R-56-lufs), 6 « déjà fait » ; en plus, S-mix-2 : non pris pour son reste.
 
 tests: P25AnnulerDitTest, P25BandeauTempoTest, P25CourbesPisteTest, P25DepartAvantDropTest, P25GesteCourtTest, P25GesteDitTest, P25MessageMorceauTest, P25NoteTenueTest, P25NotesTrouveesTest, P25PartieNommeeTest, P25PisteGeleeTest, P25PriseTest, P25RefusRepeteTest, P25SonManquantTest, P25VolumeAnnonceTest, P25VolumeGeneralTest
 fichiers: app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt, app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt, app/src/main/java/com/pocketstudio/app/mixer/Console.kt, app/src/main/java/com/pocketstudio/app/mixer/MixerScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmAutomationRecord.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmListenChoice.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmNoteTakes.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmPadsPush.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStemToNotes.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmTogglePlay.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmToggleRecord.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmWholeSong.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmWriteNoteOff.kt, project-model/src/main/resources/i18n/ar/p_25.json, project-model/src/main/resources/i18n/ar/remixvoix.json, project-model/src/main/resources/i18n/de/p_25.json, project-model/src/main/resources/i18n/de/remixvoix.json, project-model/src/main/resources/i18n/en/p_25.json, project-model/src/main/resources/i18n/en/remixvoix.json, project-model/src/main/resources/i18n/es/p_25.json, project-model/src/main/resources/i18n/es/remixvoix.json, project-model/src/main/resources/i18n/hi/p_25.json, project-model/src/main/resources/i18n/hi/remixvoix.json, project-model/src/main/resources/i18n/id/p_25.json, project-model/src/main/resources/i18n/id/remixvoix.json, project-model/src/main/resources/i18n/it/p_25.json, project-model/src/main/resources/i18n/it/remixvoix.json, project-model/src/main/resources/i18n/ja/p_25.json, project-model/src/main/resources/i18n/ja/remixvoix.json, project-model/src/main/resources/i18n/ko/p_25.json, project-model/src/main/resources/i18n/ko/remixvoix.json, project-model/src/main/resources/i18n/nl/p_25.json, project-model/src/main/resources/i18n/nl/remixvoix.json, project-model/src/main/resources/i18n/pl/p_25.json, project-model/src/main/resources/i18n/pl/remixvoix.json, project-model/src/main/resources/i18n/pt-BR/p_25.json, project-model/src/main/resources/i18n/pt-BR/remixvoix.json, project-model/src/main/resources/i18n/tr/p_25.json, project-model/src/main/resources/i18n/tr/remixvoix.json, project-model/src/main/resources/i18n/zh-CN/p_25.json, project-model/src/main/resources/i18n/zh-CN/remixvoix.json
@@ -10,7 +10,7 @@ fichiers: app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt, app/sr
 |---|---|---|
 | M-06-4 | « Dans une partie de 12 mesures, la courbe que j’enregistre rejoue au même endroit que mon geste. » | **partiel** : tenté quand tout le morceau joue (le geste va sur la ligne du morceau) ; partie seule, ou courbe de partie déjà là : au-delà de la mesure 8 rien n'est écrit, et l'appli le dit ; point laissé 1 |
 | C18-remix-66 | « Refaire » ne retire que les notes de ma prise, jamais une note que j'ai redessinée. | tenté |
-| R-56-lufs | « J'exporte : le volume annoncé avant est celui du fichier rendu. » | tenté par les mots : l'appli dit que le volume visé est celui du passage le plus fort, et que le fichier entier mesure un peu moins ; le son ne change pas |
+| R-56-lufs | « J'exporte : le volume annoncé avant est celui du fichier rendu. » | **partiel**, par les mots seulement : le chiffre annoncé n'est toujours pas celui du fichier entier ; l'appli dit que le volume visé est celui du passage le plus fort, et que le fichier entier mesure un peu moins ; le son ne change pas |
 | V2-247 | « Je touche Annuler : je lis ce qui a été défait (volume, couche, rythme). » | tenté |
 | C18-live-10 | « J'annule le son qui a calé le tempo : le bandeau du tempo s'en va avec lui. » | **déjà fait** : P25BandeauTempoTest, vert d'emblée |
 | V2-314 | « Je lance tout le morceau comme demandé : le message disparaît. » | tenté |
@@ -30,9 +30,7 @@ fichiers: app/src/main/java/com/pocketstudio/app/export/ExportOptions.kt, app/sr
 | C18-rythme-427 | (le geste sur une boucle longue) | **déjà fait** : C18t86GesteLongueBoucleTest |
 | S-mix-2 (ajouté) | « Tu recevras… » nomme aussi les fichiers de réverbe et d'écho. | déjà branché pour les pistes ; **non pris** pour l'envoi propre à une couche, point laissé 5 |
 
-corrige: M-06-4 | gravité: mineur
 corrige: C18-remix-66 | gravité: mineur
-corrige: R-56-lufs | gravité: mineur
 corrige: V2-247 | gravité: mineur
 corrige: V2-314 | gravité: mineur
 corrige: C18-remix-103 | gravité: mineur
@@ -63,6 +61,7 @@ chemin: prise au clavier, piste gelée | test: P25PisteGeleeTest#theFrozenTrackI
 chemin: son qui cale le tempo | test: P25BandeauTempoTest#theTempoBannerGoesWithTheSoundUndone
 chemin: note tenue à l'arrêt | test: P25NoteTenueTest#aKeyHeldAsTheMusicStopsKeepsItsLength
 chemin: morceau, geste puis partie suivante, annuler | test: P25GesteCourtTest#aGestureIsUndoneInOneTouchOnceTheSongWentOnToItsNextPart
+chemin: pavé XY touché très bref, annuler | test: P25GesteCourtTest#aVeryShortTouchOfTheXyPadIsUndoneInOneTouch
 chemin: mélodie, note de prise posée là où une note dessinée était | test: P25PriseTest#aTakesNoteBroughtWhereADrawnOneWasGoesWithTheTake
 chemin: refus répété | test: P25RefusRepeteTest#theSameRefusalIsSaidAgainOnceClosed
 
@@ -97,18 +96,21 @@ chemin: refus répété | test: P25RefusRepeteTest#theSameRefusalIsSaidAgainOnce
 - `27fc3eaf70` vert: S-61-3, a gesture is undone in one touch once the song went on to its next part (P25GesteCourtTest#aGestureIsUndoneInOneTouchOnceTheSongWentOnToItsNextPart)
 - `313aad95f6` rouge: C18-remix-66, a take's note brought where a drawn one was goes with the take (P25PriseTest#aTakesNoteBroughtWhereADrawnOneWasGoesWithTheTake)
 - `5a0f1399eb` vert: C18-remix-66, a take's note brought where a drawn one was goes with the take (P25PriseTest#aTakesNoteBroughtWhereADrawnOneWasGoesWithTheTake)
+- `61da78dd54` rouge: S-61-3, one touch of the XY pad is one touch of undo (P25GesteCourtTest#aVeryShortTouchOfTheXyPadIsUndoneInOneTouch)
+- `fabceaa937` vert: S-61-3, one touch of the XY pad is one touch of undo (P25GesteCourtTest#aVeryShortTouchOfTheXyPadIsUndoneInOneTouch)
 
 ### Preuves rejouées
-13 verts sur 15 ont leur preuve dans `rouges-constates/`, rejouée sur leur parent exact. **Deux n'en ont pas** : `983ae6a414` (C18-remix-103, M-06-4) et `45b013ccd1` (C18-remix-66). Raison, une erreur du lot : le vert `c64a146fb9` appelle `followTake`, une fonction livrée seulement deux commits plus loin, dans `45b013ccd1`. `c64a146fb9` et `983ae6a414` **ne compilent donc pas seuls** (`RhythmViewModel.kt:2834 Unresolved reference 'followTake'`), et ce sont les parents de ces deux verts. L'histoire n'est pas réécrite (interdit).
+14 verts sur 16 ont leur preuve dans `rouges-constates/`, rejouée sur leur parent exact. **Deux n'en ont pas** : `983ae6a414` (C18-remix-103, M-06-4) et `45b013ccd1` (C18-remix-66). Raison, une erreur du lot : le vert `c64a146fb9` appelle `followTake`, une fonction livrée seulement deux commits plus loin, dans `45b013ccd1`. `c64a146fb9` et `983ae6a414` **ne compilent donc pas seuls** (`RhythmViewModel.kt:2834 Unresolved reference 'followTake'`), et ce sont les parents de ces deux verts. L'histoire n'est pas réécrite (interdit).
 Ce qui a été vu à la place : les deux tests rejoués sur `d9519547e7`, le dernier rouge avant ces verts, qui compile et ne contient aucune des deux corrections :
 - `aKnobTurnedPastTheCurvesEndIsSaid` : rouge, « nothing said » ; `aGestureInBarNineOfASongIsReplayedThere` : rouge, « expected:<2> but was:<0> » ;
 - `aNoteDrawnAgainStaysWhenTheTakeIsDoneAgain` : rouge, « expected:<[Note(start=192, length=17…)]> but was:<[]> ».
 Les mêmes tests sont verts sur la tête.
 
 ### Trouvé en route
-- Première relecture (jusqu'à `77a18b9295`) : 0 bloquant, 0 grave. Deux vrais manques corrigés par les deux dernières paires : le geste qui demandait deux appuis quand le morceau était passé à la partie suivante ; la note de prise posée à la place d'une note dessinée.
+- Première relecture (jusqu'à `77a18b9295`) : 0 bloquant, 0 grave. Deux vrais manques corrigés par les deux paires suivantes : le geste qui demandait deux appuis quand le morceau était passé à la partie suivante ; la note de prise posée à la place d'une note dessinée.
 - `:project-model:test` en entier : deux « bar » anglais dans nos phrases en indonésien, devenus « birama » (`Tour6LanguagesTest`).
 - Garde transverse : l'icône des courbes déclarait l'aide de sa voisine ; elle déclare la sienne (`ScreenScanTest`, aucun plafond relevé).
+- Deuxième relecture (jusqu'à `2d539050df`) : 0 bloquant, 0 grave. Corrigés : le pavé XY touché très bref, qui demandait deux ↶ (dernière paire) ; « volume » en hindi, qui se disait comme « son » ; le nom technique de l'icône des courbes, le même que celui du bouton de la fiche de piste. Son doute sur une modification faite hors du fil principal à l'ouverture de « Découper » est levé par lecture : `CutScreen.kt` l. 484 part d'un `LaunchedEffect`, donc du fil principal.
 
 ### Rouges refaits
 - V2-412 et V2-315 : le test rouge regardait au mauvais endroit de l'écran ; corrigé avant le vert, dans un commit « tests: ». M-06-4 : `aGestureInBarNineOfASongIsReplayedThere` attendait 0,4 sur une courbe qui va de 0 à 1 (un panoramique de 0,4 y vaut 0,7). La preuve rejouée est celle du parent de chaque vert, donc du test corrigé.
@@ -129,10 +131,12 @@ Les mêmes tests sont verts sur la tête.
 9. **V1-159** : la phrase du départ remplace le message qui était affiché à ce moment.
 10. **M-06-4** : un geste fait aux mesures 1 à 4 d'une partie de 12 rejoue aussi aux mesures 9 à 12, car la courbe boucle sur 8. Déjà là avant le lot ; se règle avec le point 1.
 11. **Tests plus faibles que les autres** : P25NotesTrouveesTest lit le source ; P25CourbesPisteTest prouve l'appel, pas la fenêtre ouverte ; P25MessageMorceauTest pose lui-même le message ; P25RefusRepeteTest ferme le message entre les deux refus ; P25VolumeGeneralTest ne couvre pas le grand texte couché.
+12. **C18-remix-66, cas rare** : effacer une note de la prise, en dessiner une exactement pareille, puis ↶ et ↷ : elle compte de nouveau comme une note de la prise, et « Refaire » l'enlève (↶ la rend). Voulu, dans `TakeTrail.follow` (`RvmNoteTakes.kt`) : retenir au ↷ si la note était dessinée.
+13. **Coût non mesuré** : `TakeTrail.follow` compare les notes enlevées et ajoutées deux à deux ; changer la force de centaines de notes d'un coup, carte de prise ouverte, pourrait saccader.
 
 ## Vérifications
 - Cœur du moteur, `./scripts/host-tests.sh` : tout passe (le moteur n'est pas touché).
-- `*P25*`, tout `com.pocketstudio.app.mixer`, `ScreenScanTest`, `HelpCoverageTest` sur `4a835ce473` : tout vert.
+- `*P25*`, tout `com.pocketstudio.app.mixer`, `ScreenScanTest`, `HelpCoverageTest` les tests des courbes, des macros et de l'annulation, `SpacesTest` et `RepT17MixConsoleTest`, sur `f0ea143939` : tout vert.
 - Anciens tests des fichiers touchés, et RepGel*, P58*, P44*, P47*, P55*, P57*, P14* (1 514 tests, sur `5a0f1399eb`, avant les deux petites corrections de mots et d'étiquette) : 3 rouges, tous sur la base, nommés plus bas.
 - `:project-model:test` en entier (2 745 tests, mots indonésiens corrigés) : 1 rouge, sur la base.
 - `scripts/bench/garde-transverse.sh` (48 classes, 757 tests, sur `5a0f1399eb`) : 1 rouge du lot, `ScreenScanTest` au mixeur, corrigé puis rejoué vert seul ; « ROUGE langues » vient du rouge de base du catalogue. La garde entière n'a pas été relancée après cette correction d'une étiquette.

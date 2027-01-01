@@ -127,9 +127,9 @@ internal class P65CopyNameTest : P65Screen() {
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
 
-    /** « mesure 9/16 » then « mesure 10/16 », a short track name or a long one: the words may take one line or two, not the grid. */
+    /** A short track name or a long one: the words may take one line or two, the grid stays where it is. */
     @Test
-    fun theLineKeepsItsHeightWhateverTheBarReads() {
+    fun theLineKeepsItsHeightWhateverTheTrackName() {
         val asked = Note(0, NoteClip.TICKS_PER_STEP, 48)
         var name by mutableStateOf("")
         var copy by mutableStateOf(false)
@@ -149,6 +149,35 @@ internal class P65CopyNameTest : P65Screen() {
                 }
             }
             if (seen.toSet().size > 1) wrong += "$l at $f: $seen px high"
+        }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
+
+    /** Further in a long loop, the track under its name in each language: « Baixo · compasso 10/16 » is read beside the button. */
+    @Test
+    fun aFarBarIsReadWholeBesideTheButton() {
+        val wrong = ArrayList<String>()
+        for ((bar, bars) in listOf(2 to 8, 10 to 16)) {
+            val asked = Note((bar - 1) * 16 * NoteClip.TICKS_PER_STEP, NoteClip.TICKS_PER_STEP, 48)
+            var copy by mutableStateOf(false)
+            for (l in Lang.entries) for (f in sizes) {
+                copy = false
+                show(l, f) { Box(Modifier.padding(12.dp)) { com.pocketstudio.ui.NeonCard {
+                    PianoRoll(NoteClip(steps = bars * 16, notes = if (copy) listOf(asked) else emptyList()), emptyList(), -1, PianoRollActions(), hints = listOf(asked), trackName = com.pocketstudio.model.i18n.I18n.t("Basse"), copyMotif = if (copy) ({}) else null)
+                } } }
+                compose.waitForIdle()
+                TutoHints.focusTouched = ++TutoHints.focus // as a touch on the line: the note comes in sight
+                compose.mainClock.advanceTimeBy(1_500)
+                compose.waitForIdle()
+                val before = nodes("tuto_notes_left").single().size.height
+                copy = true
+                compose.waitForIdle()
+                val line = nodes("tuto_roll_where").single().words()
+                if ("$bar/$bars" !in line) wrong += "$l at $f: « $line », bar $bar expected"
+                if (layouts().filter { it.layoutInput.text.text == line }.let { seen -> seen.isEmpty() || seen.any { r -> r.didOverflowHeight || (0 until r.lineCount).any(r::isLineEllipsized) } }) wrong += "$l at $f: « $line » is cut"
+                val after = nodes("tuto_notes_left").single().size.height
+                if (after != before) wrong += "$l at $f, bar $bar: $before then $after px high"
+            }
         }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }

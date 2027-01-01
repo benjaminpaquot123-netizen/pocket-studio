@@ -1,6 +1,6 @@
 # P-55 : relecture neuve
 
-relu : 81274735c270d62c4fab42302538a8d4cb6a4d7b
+relu : e87813a855f00b50d6a8f7e29afa557c2db1a484
 Faite par un lecteur neuf, en lecture seule, en trois passes : le lot entier sur `072c0f3576`, puis les corrections jusqu'à `723d89c938`, puis `eef3a01e44`. Après, seul le rapport a changé : aucun code. Les rouges ont été joués par le correcteur ; le lecteur a lu les preuves et vérifié les parents, sans rejouer les tests.
 
 ## Trouvailles, toutes mineures

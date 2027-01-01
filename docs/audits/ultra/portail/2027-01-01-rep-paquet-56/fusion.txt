@@ -1,0 +1,22 @@
+fusion: f8121a47c55cb725d88c894ac2a084352d96159b
+branche: eq/rep-paquet-56
+tete: 7e3ff0bb6d03027ce1f795339796772ddf832c81
+relecture: docs/audits/ultra/rep-paquet-56-relecture.md
+relu: 08800e04c2fdc00dc1e83b93757e5a4b67476e46
+filtres: RepPaquet56BoardTest RepPaquet56CutTest C18t85GelTest C18t89LimitsTest CutShelfWiredTest ShelfUndoTest BoutStaysUntilPlacedTest HumanRemixJourneyTest P35EmptyTrackTest P41SonsGardesTest P49BoardTest P49CutModelTest
+paquet: paquet-56
+selftest commun: docs/audits/ultra/portail/2027-01-01-rep-paquet-56
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

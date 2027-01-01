@@ -655,12 +655,13 @@ private fun SoundCard(
             @Composable {
                 Row(Modifier.fillMaxWidth().then(if (i == focus) Modifier.focusGlow(glow, amber) else Modifier), verticalAlignment = Alignment.CenterVertically) {
                     Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = if (i == focus) Neon.Amber else Neon.TextPrimary)
-                    Text("${(values[i] * 100).roundToInt()}", style = MonoStyle, color = Neon.Cyan)
+                    // P-11, V2-177: as on the panel (the tuning in semitones, the wave by its name).
+                    Text(knobText(i, values[i]), style = MonoStyle, color = Neon.Cyan)
                 }
                 ProSlider(
                     value = values[i],
                     onValueChange = { actions.setSound(i, it) },
-                    label = label, valueText = "${(values[i] * 100).roundToInt()}",
+                    label = label, valueText = knobText(i, values[i]),
                     modifier = Modifier.holding { actions.holdSound(i, it) }.touchedTwice { actions.setSound(i, AcidSound().values()[i]) }.testTag("acid_sound_$i"),
                 )
             }

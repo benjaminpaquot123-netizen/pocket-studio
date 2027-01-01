@@ -366,10 +366,11 @@ private fun androidx.compose.foundation.layout.BoxScope.TakeLineOver(shell: Shel
     // V2-357: read, it goes by itself; it lies over the tracks' buttons.
     val grown by rhythmVm.takeLoopGrown.collectAsStateWithLifecycle()
     val taking by rhythmVm.recording.collectAsStateWithLifecycle()
-    // Its time runs while it shows ([TakeLoopOver]), not under the Live or the big view.
+    // Its time runs while it shows ([TakeLoopOver]), not under the Live, the big view or « Mes projets ».
     val timeline by shell.showTimelineState
     val livePads by shell.showLivePadsState
-    val shown = grown && taking && !shell.showLive && !timeline && !livePads
+    val projects by shell.showProjectsState
+    val shown = grown && taking && !shell.showLive && !timeline && !livePads && !projects
     LaunchedEffect(shown) {
         if (!shown) return@LaunchedEffect
         delay(TAKE_LINE_MS)

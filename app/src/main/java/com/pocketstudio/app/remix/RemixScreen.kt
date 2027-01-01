@@ -793,12 +793,13 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
                 SeparationBar.fraction(s), actions.cancel,
             )
             is SeparationState.Separating -> {
-                // Lot remix-1214, B3: the four stems appear while the model works.
-                SeparationAnim(s.progress)
                 Progress(
                     tr("Séparation de « %s »… %d %%", s.name, (s.progress * 100).roundToInt()) + " · " + timeLeft(s),
                     SeparationBar.fraction(s), actions.cancel,
-                )
+                ) {
+                    // Lot remix-1214, B3: the four stems appear while the model works.
+                    SeparationAnim(s.progress)
+                }
             }
             is SeparationState.Analysing -> Progress(tr("Tempo et tonalité de « %s »…", s.name), SeparationBar.fraction(s), actions.cancel)
             else -> {
@@ -932,7 +933,12 @@ private fun timeLeft(s: SeparationState.Separating): String {
 }
 
 @Composable
-private fun Progress(text: String, fraction: Float?, cancel: () -> Unit) {
+private fun Progress(text: String, fraction: Float?, cancel: () -> Unit, picture: @Composable () -> Unit = {}) {
+    // V2-267: first of them all: the words, the picture and the bar change from step to step, « Annuler » stays where it is.
+    // Lot F21, DIALOG-53: the service is asked to stop first (it checks the job is still running), then the screen
+    // says « annulé » at once instead of keeping the bar until the model's next checkpoint.
+    OutlinedButton(onClick = { cancel(); SeparationJob.cancelled() }, modifier = Modifier.fillMaxWidth().testTag("remix_cancel")) { Text(tr("Annuler")) }
+    picture()
     // Lot REMIX-BANC-V36 (DIALOG-57): TalkBack says the progress as it changes.
     Text(SeparationProgressLink.whole(text), modifier = Modifier.testTag("remix_progress").semantics { liveRegion = LiveRegionMode.Polite })
     // Remix testers: the part still to go in a plain grey (it was the accent too: 0 % looked full).
@@ -941,9 +947,6 @@ private fun Progress(text: String, fraction: Float?, cancel: () -> Unit) {
     } else {
         LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Cyan, trackColor = Neon.SurfaceHigh)
     }
-    // Lot F21, DIALOG-53: the service is asked to stop first (it checks the job is still running), then the screen
-    // says « annulé » at once instead of keeping the bar until the model's next checkpoint.
-    OutlinedButton(onClick = { cancel(); SeparationJob.cancelled() }, modifier = Modifier.fillMaxWidth().testTag("remix_cancel")) { Text(tr("Annuler")) }
 }
 
 /** The colour of stem [i], beside its name. */

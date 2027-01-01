@@ -226,14 +226,15 @@ internal fun RhythmViewModel.endCellRecording(launch: Boolean) {
 
 /**
  * S-80-2: two keys of a controller that give the same note: the cell counts one key a note, and lost the first
- * press. The memory of what is played has both: where it knows more of a note than the cell, its notes are the cell's.
+ * press; on a MIDI keyboard it kept both, the second cut by the first key let go. The memory of what is played has
+ * both whole: where it knows at least as much of a note played more than once, its notes are the cell's.
  */
 private fun RhythmViewModel.twinKeysFromMemory(id: Int, now: Double) {
     val known = played.notesSince(id, cellArmedAt, now).groupBy { it.pitch }
     val taken = cellNotes.groupBy { it.pitch }
     known.forEach { (pitch, notes) ->
         val own = taken[pitch] ?: return@forEach
-        if (notes.size <= own.size) return@forEach
+        if (notes.size < maxOf(own.size, 2)) return@forEach
         cellNotes.removeAll { it.pitch == pitch }
         cellNotes += notes
     }

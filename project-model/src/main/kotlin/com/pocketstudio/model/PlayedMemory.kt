@@ -29,8 +29,8 @@ class PlayedMemory(val capacity: Int = 2048) {
     private var head = 0  // the next slot written
     private var count = 0
 
-    /** Keys up on their track (as the app names them) that the sustain pedal still holds: their notes end with it. */
-    val pedalled = HashSet<Long>()
+    /** Keys up on their track (as the app names them) that the sustain pedal still holds: their notes end with it. One entry a key let go: two of the same note end both (S-80-2). */
+    val pedalled = ArrayList<Long>()
 
     /** Where each key was last pressed, on the clock of [epoch] (NaN: not on this one, or its note is written). */
     val downAt = DoubleArray(128) { Double.NaN }

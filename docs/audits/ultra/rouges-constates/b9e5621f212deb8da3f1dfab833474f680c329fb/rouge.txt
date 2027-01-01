@@ -1,0 +1,3 @@
+parent: ff6dcd97d903687a0b714ec97db1b022a6bc37f8
+test: P20TakeBackTest#theWordOfABrickIsNotSaidAgainOnTheWayBack, P20TakeBackTest#aMessageSeenBeforeLeavingIsNotSaidAgainOnTheWayBack
+rejoué : 2027-01-01, arbre au commit ff6dcd97d903687a0b714ec97db1b022a6bc37f8, gradle-file.sh, la classe entière : 8 tests, 2 rouges : theWordOfABrickIsNotSaidAgainOnTheWayBack : « java.lang.AssertionError: an old message: Ta prise est dans une brique du Live (Plus › Briques). » ; aMessageSeenBeforeLeavingIsNotSaidAgainOnTheWayBack : « java.lang.AssertionError: an old message: Ta prise est sur le pad A2. »

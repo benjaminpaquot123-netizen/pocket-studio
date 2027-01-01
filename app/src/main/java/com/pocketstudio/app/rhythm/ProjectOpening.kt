@@ -114,7 +114,7 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             // AIL-37: the takes the new ones push out of those kept (a take finished in the open app names it the same way).
             val forgotten = mutableListOf<com.pocketstudio.model.AudioClip>()
             val p = takes.fold(loaded) { p, t ->
-                val next = if (t.punch != null) p.withWaitingPassage(folder, t) else p.withWaitingTake(t)
+                val next = if (p.holdsSoundOf(folder, t)) p else if (t.punch != null) p.withWaitingPassage(folder, t) else p.withWaitingTake(t)
                 val kept = next.takesKept().map { it.file }.toSet()
                 forgotten += p.takesKept().filter { it.file !in kept }
                 next
@@ -137,6 +137,31 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
     }
 
     private fun Project.takesKept() = audioTracks.flatMap { t -> listOfNotNull(t.clip) + t.otherTakes }
+
+    /**
+     * S-02-3: the waiting [take] is on its track already, its sound made louder in the app meanwhile (« Normaliser »
+     * writes another file; the save that named the take had failed, its note stayed). Its very sound is compared, at
+     * another volume: a take that only has its name or its length is another one.
+     */
+    private fun Project.holdsSoundOf(folder: java.io.File, take: com.pocketstudio.model.PendingTake): Boolean {
+        val track = audioTracks.firstOrNull { it.id == take.track } ?: return false
+        val clips = listOfNotNull(track.clip) + track.otherTakes
+        // A passage joined to its voice before the app closed is told by the joined sound.
+        val sound = if (take.punch == null) take.file else take.spliced ?: return false
+        if (clips.any { it.file == sound }) return false  // (there as it is: the usual way says so)
+        val samples = java.io.File(folder, "samples")
+        val size = java.io.File(samples, sound).length()
+        val alike = clips.filter { (take.punch != null || (it.name == take.name && it.song == take.song)) && java.io.File(samples, it.file).length() == size }
+        if (size == 0L || alike.isEmpty()) return false
+        return try {
+            val sung = com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, sound))
+            alike.any { sameSound(sung, com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, it.file))) }
+        } catch (e: Throwable) {
+            // Out of memory included: kept twice rather than not at all.
+            AppLog.add("Prise en attente : son pas comparé (${e.message ?: e.javaClass.simpleName})")
+            false
+        }
+    }
 
     /**
      * The passage [take] put into its voice, as the screen does it (C18-remix-196: the voice stays
@@ -233,8 +258,21 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
     }
 }
 
-/** The sounds of [pads] ([clips] by pad) as the engine plays them (Pad Live B2: pitch, reverse, attack); one that cannot be read is left out. Blocking. */
-internal fun padSoundsOf(pads: List<Int>, clips: List<com.pocketstudio.model.LiveClip?>, read: (String) -> com.pocketstudio.app.audio.Pcm): Map<Int, com.pocketstudio.app.audio.Pcm> =
+/** Whether [b] is [a] at another volume, and nothing else (a silence is no sound: never). */
+internal fun sameSound(a: com.pocketstudio.app.audio.Pcm, b: com.pocketstudio.app.audio.Pcm): Boolean {
+    if (a.data.size != b.data.size || a.channels != b.channels || a.sampleRate != b.sampleRate) return false
+    val loud = com.pocketstudio.app.audio.AudioEdits.peak(a)
+    val other = com.pocketstudio.app.audio.AudioEdits.peak(b)
+    if (loud < 1e-4f || other < 1e-4f) return false
+    val gain = other / loud
+    return a.data.indices.all { kotlin.math.abs(b.data[it] - gain * a.data[it]) <= 1e-3f * other }
+}
+
+/**
+ * The sounds of [pads] ([clips] by pad) as the engine plays them (Pad Live B2: pitch, reverse, attack); one that cannot
+ * be read is left out, one the memory has no room for too ([full] tells its pad). Blocking.
+ */
+internal fun padSoundsOf(pads: List<Int>, clips: List<com.pocketstudio.model.LiveClip?>, full: (Int) -> Unit = {}, read: (String) -> com.pocketstudio.app.audio.Pcm): Map<Int, com.pocketstudio.app.audio.Pcm> =
     pads.distinct().mapNotNull { pad ->
         clips.getOrNull(pad)?.let { c -> runCatching { pad to com.pocketstudio.app.padlive.PadSound.shaped(read(c.file), c) }.getOrNull() }
     }.toMap()

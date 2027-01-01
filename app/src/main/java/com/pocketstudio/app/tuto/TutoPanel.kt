@@ -593,6 +593,23 @@ private fun Text(
     )
 }
 
+/** [com.pocketstudio.ui.WholeWordsText] with its words [glued], as [Text]. */
+@Composable
+private fun WholeWordsText(
+    text: String,
+    modifier: Modifier = Modifier,
+    style: androidx.compose.ui.text.TextStyle = androidx.compose.material3.LocalTextStyle.current,
+    fontWeight: FontWeight? = null,
+    textAlign: TextAlign? = null,
+    maxLines: Int = 2,
+) {
+    val drawn = remember(text, com.pocketstudio.model.i18n.I18n.lang) { glued(text) }
+    com.pocketstudio.ui.WholeWordsText(
+        drawn, if (drawn == text) modifier else modifier.semantics { this.text = androidx.compose.ui.text.AnnotatedString(text) },
+        style = style, fontWeight = fontWeight, textAlign = textAlign, maxLines = maxLines,
+    )
+}
+
 /** Zero width, no line break on either side of it. */
 private const val GLUE = "\uFEFF"
 
@@ -602,12 +619,53 @@ private val COUNTED = Regex("第? ?\\d+ ?(?:小节|小節目?|[\\u3040-\\u30FF\\
 /** Two hangul syllables of one word: Korean breaks its lines at the spaces. */
 private val IN_HANGUL = Regex("(?<=[\\uAC00-\\uD7A3])(?=[\\uAC00-\\uD7A3])")
 
+/**
+ * A word in katakana, its long vowels with it (« シンプル », « オープンハイハット »), which the dictionary cuts anywhere.
+ * « エフェクト… » (effect send, return, chain) is two words: together they are wider than the chooser's column at 130 %.
+ */
+private val KATAKANA = Regex("エフェクト(?=[\\u30A1-\\u30FA\\u30FC]{3})|[\\u30A1-\\u30FA\\u30FC]{2,}")
+
+/** The course's own words the dictionary does not know (« dotted line », at each step that places notes). */
+private val COURSE_WORDS = Regex("虚线")
+
 /** [text] with what a line must not cut held together, in the languages whose lines break inside the words. */
 internal fun glued(text: String): String = when (com.pocketstudio.model.i18n.I18n.lang) {
-    com.pocketstudio.model.i18n.Lang.ZH_CN, com.pocketstudio.model.i18n.Lang.JA, com.pocketstudio.model.i18n.Lang.KO ->
-        COUNTED.replace(text) { m -> m.value.trimStart().let { w -> m.value.dropLast(w.length) + w.replace(' ', '\u00A0').toList().joinToString(GLUE) } }
-            .replace(IN_HANGUL, GLUE)
+    com.pocketstudio.model.i18n.Lang.ZH_CN, com.pocketstudio.model.i18n.Lang.JA -> held(text, wordsOf(text) + (KATAKANA.findAll(text) + COURSE_WORDS.findAll(text)).map { it.range })
+    com.pocketstudio.model.i18n.Lang.KO -> held(text, emptyList()).replace(IN_HANGUL, GLUE)
     else -> text
+}
+
+/** [text] with each of [words], and each number with its counter ([COUNTED]), in one piece. */
+private fun held(text: String, words: List<IntRange>): String {
+    val counted = COUNTED.findAll(text).map { m -> m.range.first + m.value.indexOfFirst { it != ' ' }..m.range.last }.toList()
+    val inside = (words + counted).flatMapTo(HashSet()) { it.first + 1..it.last }
+    val joined = counted.flatMapTo(HashSet<Int>()) { it }
+    return buildString {
+        text.forEachIndexed { i, c ->
+            if (i in inside) append(GLUE)
+            append(if (c == ' ' && i in joined) '\u00A0' else c)
+        }
+    }
+}
+
+/**
+ * P-65, S-tuto2-3: the words of a Chinese or Japanese [text], which no space parts, as the phone's dictionary finds them
+ * (« 打|开 », « 虚|线 » were cut at the end of a line).
+ */
+private fun wordsOf(text: String): List<IntRange> {
+    val breaks = android.icu.text.BreakIterator.getWordInstance(
+        if (com.pocketstudio.model.i18n.I18n.lang == com.pocketstudio.model.i18n.Lang.JA) java.util.Locale.JAPANESE else java.util.Locale.SIMPLIFIED_CHINESE,
+    )
+    breaks.setText(text)
+    val words = ArrayList<IntRange>()
+    var from = breaks.first()
+    var to = breaks.next()
+    while (to != android.icu.text.BreakIterator.DONE) {
+        if (to - from > 1 && text[from].isLetter() && text[from] !in '\u30A1'..'\u30FC') words += from until to
+        from = to
+        to = breaks.next()
+    }
+    return words
 }
 
 /** As [com.pocketstudio.ui.splitsAWord], in a [glued] text: a word wider than its line is cut in spite of the glue. */
@@ -1305,16 +1363,16 @@ fun TutoPanel(
                         // « … »): the head sheds its third line only when the title still fits whole on two.
                         val titleLines = if (headShed >= 2 && remember(title, width, density, titleStyle) {
                                 !measurer.measure(
-                                    title, titleStyle.copy(fontWeight = FontWeight.Bold), maxLines = 2,
+                                    glued(title), titleStyle.copy(fontWeight = FontWeight.Bold), maxLines = 2,
                                     constraints = androidx.compose.ui.unit.Constraints(maxWidth = width),
                                 ).hasVisualOverflow
                             }
                         ) 2 else 3
                         val withCount = headShed >= 1 && !end && remember(title, count, width, density, titleLines) {
-                            countFits(measurer, density, title, titleStyle, count, countStyle, width, titleLines)
+                            countFits(measurer, density, glued(title), titleStyle, count, countStyle, width, titleLines)
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            com.pocketstudio.ui.WholeWordsText(
+                            WholeWordsText(
                                 title, style = titleStyle, fontWeight = FontWeight.Bold, maxLines = titleLines,
                                 modifier = Modifier.weight(1f, fill = false).testTag("tuto_chapter_title"),
                             )
@@ -2224,7 +2282,7 @@ internal fun ActionBar(ui: TutoUi, canShow: Boolean, actions: TutoActions, mine:
             onClick = actions.next, colors = ButtonDefaults.buttonColors(containerColor = Neon.Acid, contentColor = Neon.OnAccent),
             contentPadding = SECONDARY_PADDING, modifier = m.heightIn(min = 48.dp).testTag("tuto_next_big"),
         ) {
-            com.pocketstudio.ui.WholeWordsText("$nextWords ", textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
+            WholeWordsText("$nextWords ", textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
         }
     }
@@ -2339,7 +2397,7 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
         // N13: framed too (the end's card, one look for its buttons).
         if (ui.atEnd && left.isNotEmpty()) OutlinedButton(onClick = actions.leaveEnd, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_end_back")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-            com.pocketstudio.ui.WholeWordsText(" " + tr("Revenir à l'étape"), textAlign = TextAlign.Center)
+            WholeWordsText(" " + tr("Revenir à l'étape"), textAlign = TextAlign.Center)
         }
     }
 }
@@ -2443,7 +2501,7 @@ private val SNUG_PADDING = androidx.compose.foundation.layout.PaddingValues(hori
 @Composable
 private fun SnugLabel(text: String, under: String? = null) {
     val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale)
-    @Composable fun line(words: String, base: androidx.compose.ui.text.TextStyle, tag: String?) = com.pocketstudio.ui.WholeWordsText(
+    @Composable fun line(words: String, base: androidx.compose.ui.text.TextStyle, tag: String?) = WholeWordsText(
         words, if (tag != null) Modifier.testTag(tag) else Modifier,
         style = base.copy(fontSize = base.fontSize * cap, lineHeight = base.lineHeight * cap, letterSpacing = 0.sp),
         fontWeight = if (tag == null) FontWeight.Bold else null, textAlign = TextAlign.Center,
@@ -2463,7 +2521,7 @@ private fun ListenContent(ui: TutoUi, busy: Boolean, shared: SharedLabelSize? = 
         else -> Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
     }
     val label = " " + if (busy) tr("Arrêter l'écoute") else tr("Écouter l'exemple")
-    if (shared != null) SecondaryLabel(label, shared, 1) else com.pocketstudio.ui.WholeWordsText(label, textAlign = TextAlign.Center)
+    if (shared != null) SecondaryLabel(label, shared, 1) else WholeWordsText(label, textAlign = TextAlign.Center)
 }
 
 /** The sizes the secondary buttons' words were shrunk to, by button (0 its result, 1 the example, 2 the third). */
@@ -2485,7 +2543,7 @@ private fun SecondaryLabel(text: String, shared: SharedLabelSize, slot: Int) {
         merged.copy(lineHeight = (merged.lineHeight.value / merged.fontSize.value).em)
     } else merged
     if (!style.fontSize.isSp) {
-        com.pocketstudio.ui.WholeWordsText(text, textAlign = TextAlign.Center)
+        WholeWordsText(text, textAlign = TextAlign.Center)
         return
     }
     val own = style.fontSize.value

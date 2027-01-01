@@ -45,7 +45,8 @@ class WaitingStretch {
 
 /** P-47, S-13-3: two sounds put in the same empty cell at once: each on its own track, and the second says where it went. */
 @RunWith(RobolectricTestRunner::class)
-@Config(shadows = [WaitingStretch::class], instrumentedPackages = ["com.pocketstudio.engine.NativeEngine"])
+// Its own package: a sandbox of its own, where the engine is not yet another test's stand-in (as P41BanquesTest).
+@Config(shadows = [WaitingStretch::class], instrumentedPackages = ["com.pocketstudio.engine.NativeEngine", "com.pocketstudio.p47"])
 class P47PoseDeuxSonsTest {
     private val app: Application get() = ApplicationProvider.getApplicationContext()
     private val key = SongPart.audio(0)

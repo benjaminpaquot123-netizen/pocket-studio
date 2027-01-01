@@ -27,7 +27,7 @@ import java.io.File
 import java.time.Duration
 import kotlin.math.sin
 
-/** Lot T18-15, V2-051: « → Live » on the Remix page, its answer given to the page itself, beside the button. */
+/** P-47, C18-remix-96: « → Live » on the Remix page that makes the grid bigger: one undo step. */
 @RunWith(RobolectricTestRunner::class)
 class P47EnvoiUnPasTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
@@ -133,18 +133,6 @@ class P47EnvoiUnPasTest {
         vm.useSong(set, heard)
         waitUntil("the stems never loaded") { vm.stemOverview.value != null }
         return set
-    }
-
-    private fun ready(): RhythmViewModel {
-        val vm = open(beat())
-        vm.session.edit { p -> p.copy(live = p.live.with(0, LiveClip("a.wav", "A")).with(1, LiveClip("b.wav", "B"))) }
-        return vm
-    }
-
-    private fun landed(vm: RhythmViewModel): String? {
-        waitUntil("the loop never landed") { vm.project.value.live.at(2) != null && vm.sampleTask.value == SampleTask.Idle }
-        idle()
-        return vm.done.value
     }
 
     /** A grid of 8 pads, all taken: the loop goes on the ninth, the grid grows; one « Annuler » takes both back. */

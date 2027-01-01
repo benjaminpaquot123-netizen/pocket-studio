@@ -33,7 +33,7 @@ import java.io.File
 import java.time.Duration
 import kotlin.math.sin
 
-/** Lot P-10, S-n3-1: a separated song placed on the Drop stays on it, even when the Drop was the first part for a while. */
+/** P-47, S-19-1: a part heard alone, then another part of the song: the Remix song follows what is heard. */
 @RunWith(RobolectricTestRunner::class)
 class P47PartieSeuleTest {
     private val app: Application = ApplicationProvider.getApplicationContext()

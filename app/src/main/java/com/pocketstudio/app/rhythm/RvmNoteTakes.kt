@@ -208,13 +208,25 @@ internal class TakeTrail {
     /** A clip's notes went from [old] to [new] in one edit; [back]: by « Annuler » or « Rétablir ». */
     fun follow(where: Pair<Int, Int>, old: List<Note>, new: List<Note>, back: Boolean) {
         val added = new.toMutableList().also { l -> old.forEach { l.remove(it) } }
-        if (added.isEmpty()) return
         val gone = old.toMutableList().also { l -> new.forEach { l.remove(it) } }
         val known = forms.getOrPut(where) { HashMap() }
         val own = drawn.getOrPut(where) { HashSet() }
+        val mine = own.toHashSet()
+        // A drawn note moved or taken out leaves its place free: a note of the take brought there is still the take's.
+        own -= gone.filterTo(HashSet()) { it !in new }
+        if (added.isEmpty()) return
         // A form it had, brought again by « Annuler », is the note again.
         if (back) added.removeAll { n -> (n in known).also { if (it) own -= n } }
         if (gone.isEmpty()) { own += added; return }
+        // Dragged together, all alike: each one's place is known, without trying every pair (hundreds of notes a notch).
+        val order = compareBy<Note>({ it.playedStart }, { it.pitch }, { it.length })
+        val dragged = alike(old, new) ?: alike(gone.sortedWith(order), added.sortedWith(order))
+        if (dragged != null) {
+            val was = dragged.map { (g, _) -> known[g] }
+            dragged.forEach { (g, n) -> if (g !in mine) own -= n }
+            dragged.forEachIndexed { i, (g, n) -> was[i]?.let { known[n] = it }; if (g in mine) own += n }
+            return
+        }
         fun like(a: Note, b: Note) = listOf(a.playedStart == b.playedStart, a.pitch == b.pitch, a.velocity == b.velocity, a.length == b.length).count { it }
         val pairs = gone.flatMap { g -> added.map { Triple(g, it, like(g, it)) } }.filter { it.third >= 2 }
             .sortedWith(compareBy({ -it.third }, { (g, n) -> kotlin.math.abs(g.playedStart - n.playedStart) + kotlin.math.abs(g.pitch - n.pitch) }))
@@ -223,7 +235,18 @@ internal class TakeTrail {
             gone -= g
             added -= n
             known[g]?.let { known[n] = it }
-            if (g in own) own += n
+            if (g in mine) own += n
+        }
+    }
+
+    /** The notes of [from] changed in [to], each with what it became, when they all moved by the same steps and pitches; null otherwise. */
+    private fun alike(from: List<Note>, to: List<Note>): List<Pair<Note, Note>>? {
+        if (from.size != to.size) return null
+        val moved = from.zip(to).filter { (a, b) -> a != b }
+        val (first, its) = moved.firstOrNull() ?: return null
+        return moved.takeIf { l ->
+            l.all { (a, b) -> a.length == b.length && a.velocity == b.velocity &&
+                b.playedStart - a.playedStart == its.playedStart - first.playedStart && b.pitch - a.pitch == its.pitch - first.pitch }
         }
     }
 }

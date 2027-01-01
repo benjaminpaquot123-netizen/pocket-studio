@@ -90,4 +90,13 @@ class P20PaceTest {
         assertEquals("90, 90, 69 ms", -1, rolled(120.0, 0, 500, 1000, 1500, 1590, 1680, 1749))
         assertEquals("135, 135, 100 ms", -1, rolled(80.0, 0, 750, 1500, 2250, 2385, 2520, 2620))
     }
+
+    /** At 120 BPM a written sixteenth lasts 125 ms, hardly more than a bounce: a whole try a little fast has none in it. */
+    @Test
+    fun aWholeTryALittleFastIsStillSaidTooFast() {
+        assertEquals("level 5", -1, rolled(120.0, 0, 475, 950, 1425, 1544, 1662, 1781))
+        val c = PadChallenge.make(6, listOf(0, 1, 2), 120.0)!!
+        val ms = listOf(0L, 356, 475, 712, 1069, 1425, 1662, 1781)
+        assertEquals("level 6", -1, tendency(c, ms.mapIndexed { i, t -> PadChallenge.Tap(c.hits[i].pad, t) }))
+    }
 }

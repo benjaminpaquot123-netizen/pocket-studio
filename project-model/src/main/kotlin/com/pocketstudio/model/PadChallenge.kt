@@ -225,9 +225,9 @@ object PadChallenge {
 
     /**
      * P-20: a gap between two touches against its written length, once the bounce is left out. Tighter below: a squeezed roll
-     * has short gaps (tried on rolls at 65 % and on bounces, the hand up to 18 ms off: about one in a hundred taken wrongly).
+     * has short gaps. Higher than 0.8, a bounce in an unsteady roll is said « trop vite » more often; lower, a squeezed roll is not.
      */
-    private val BOUNCE_GAP = 0.75..1.3
+    private val BOUNCE_GAP = 0.8..1.3
 
     /**
      * The touches (their places in [at]) that did not bounce: within [BOUNCE_MS] of the one before, and under half the closest two hits the

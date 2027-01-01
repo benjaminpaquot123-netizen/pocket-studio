@@ -88,6 +88,8 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.sounds.SoundLooks
@@ -256,7 +258,7 @@ fun StemBoard(
                 val hint = rememberScrollHint()
                 var actionsHeight by remember { mutableIntStateOf(0) }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BoardHeader(ui, state, grid, onClose)
+                    BoardHeader(ui, state, grid, onClose) { place.buttons = place.at(it) }
                     ScrollHintBox(hint, Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { place.zone = place.at(it) }, bottom = 0.dp) {
                         BoxWithConstraints(Modifier.fillMaxSize()) {
                             val room = maxHeight - with(LocalDensity.current) { actionsHeight.toDp() } - 8.dp
@@ -268,7 +270,7 @@ fun StemBoard(
                                 Box(Modifier.onSizeChanged { actionsHeight = it.height }.onGloballyPositioned { place.tools = place.at(it) }) {
                                     BoardActionsBar(ui, state, actions, work, hint, onCut, { place.fades = place.at(it) }) { place.places = place.at(it) }
                                 }
-                                if (answering && room < BOARD_MIN_HEIGHT) Spacer(Modifier.height(with(LocalDensity.current) { place.height.toDp() }.coerceAtLeast(ANSWER_LEAST) + 8.dp))
+                                if (answering && room < BOARD_MIN_HEIGHT) Spacer(Modifier.height(with(LocalDensity.current) { place.height.toDp().coerceAtLeast(answerLeast()) + 8.dp }))
                             }
                         }
                     }
@@ -277,7 +279,7 @@ fun StemBoard(
             val beside = maxWidth > maxHeight && maxWidth >= 600.dp
             val chosen = state.selection(ui.setId) != null
             BoardAnswer(actions, work, answerRoom, onSee, onLive, onDrums, Modifier.layout { m, c ->
-                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt()) else place.spot(chosen, 8.dp.roundToPx(), ANSWER_LEAST.roundToPx())
+                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt()) else place.spot(chosen, 8.dp.roundToPx(), answerLeast().roundToPx())
                 val wide = if (beside && place.zone.width > 0) place.zone.width.toInt() else c.maxWidth
                 val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = (spot.bottom - spot.top).coerceIn(0, c.maxHeight)))
                 layout(c.maxWidth, c.maxHeight) { p.place(if (beside) place.zone.left.toInt() else 0, spot.bottom - p.height) }
@@ -292,8 +294,8 @@ private fun StemSelection.sameStretch(other: StemSelection?): Boolean =
 /** The project's own board behind [beforePlay]'s wrappers (null: a stand-in, that knows no mix). */
 private tailrec fun router(actions: StemBoardActions): StemBoardRouter? = if (actions is PlayFirst) router(actions.base) else actions as? StemBoardRouter
 
-/** The least height worth laying the board's answer in. */
-private val ANSWER_LEAST = 96.dp
+/** The least height worth laying the board's answer in: a line of it over its buttons, both as tall as the phone's text asks. */
+private fun Density.answerLeast(): Dp = 56.dp + 20.sp.toDp() * 2
 
 /**
  * V1-077: where the board's answer is laid, over the curves. On a page too short for that it is over the actions, never
@@ -310,6 +312,8 @@ private class AnswerPlace {
     var places by mutableStateOf(Rect.Zero)
     /** The fades, just above them. */
     var fades by mutableStateOf(Rect.Zero)
+    /** The header's buttons, « Retour » first. */
+    var buttons by mutableStateOf(Rect.Zero)
     /** How tall the answer is, once laid. */
     var height by mutableIntStateOf(0)
 
@@ -318,11 +322,12 @@ private class AnswerPlace {
     /**
      * Above the actions; with no room there (a short screen, or scrolled), at the bottom under « Sur un pad » ([chosen]:
      * it is there), then above the fades, then above « Sur un pad »; with no room anywhere, at the bottom over
-     * the actions, that slide clear of it. Never over the header and its « Retour ».
+     * the actions, that slide clear of it. Never over the header; only where the largest text leaves the page less than
+     * [least] is it over the title under the buttons, and never over those (« Retour »).
      */
     fun spot(chosen: Boolean, gap: Int, least: Int): Spot {
-        val top = zone.top.toInt()
         val bottom = zone.bottom.toInt()
+        val top = minOf(zone.top.toInt(), maxOf(buttons.bottom.toInt(), bottom - least))
         val overTools = minOf(tools.top.toInt() - gap, bottom)
         if (overTools - top >= least) return Spot(top, overTools)
         if (!chosen) return Spot(top, maxOf(overTools, top + least))
@@ -347,7 +352,7 @@ internal fun stemColor(stem: String): Color = when (stem) {
 private val TITLE_LEAST = 11.sp
 
 @Composable
-private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, onClose: () -> Unit) = Column {
+private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, onClose: () -> Unit, onButtons: (LayoutCoordinates) -> Unit = {}) = Column {
     val details = listOfNotNull(ui.name, ui.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }).joinToString(" · ")
     val small = MaterialTheme.typography.bodySmall
     // V1-109, V1-202: the song's name whole: under the title while it holds there on one line, else on its own, full width.
@@ -365,7 +370,7 @@ private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, 
     val heading: @Composable (Modifier) -> Unit = { m ->
         Text(name, m, style = title, maxLines = 2, overflow = TextOverflow.Ellipsis, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(TITLE_LEAST, title.fontSize))
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(Modifier.onGloballyPositioned(onButtons), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         IconButton(onClick = onClose, modifier = Modifier.testTag("board_close")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
         }

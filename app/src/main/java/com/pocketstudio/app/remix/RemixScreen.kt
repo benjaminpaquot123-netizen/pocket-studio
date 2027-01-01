@@ -933,7 +933,7 @@ private fun timeLeft(s: SeparationState.Separating): String {
 @Composable
 private fun Progress(text: String, fraction: Float?, cancel: () -> Unit) {
     // Lot REMIX-BANC-V36 (DIALOG-57): TalkBack says the progress as it changes.
-    Text(text, modifier = Modifier.testTag("remix_progress").semantics { liveRegion = LiveRegionMode.Polite })
+    Text(SeparationProgressLink.whole(text), modifier = Modifier.testTag("remix_progress").semantics { liveRegion = LiveRegionMode.Polite })
     // Remix testers: the part still to go in a plain grey (it was the accent too: 0 % looked full).
     if (fraction == null) {
         LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Cyan, trackColor = Neon.SurfaceHigh)

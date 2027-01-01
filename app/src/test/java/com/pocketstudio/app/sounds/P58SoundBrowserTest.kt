@@ -83,4 +83,28 @@ class P58SoundBrowserTest {
         compose.onNodeWithTag("synth_sounds_0").assertExists()
     }
 
+    /**
+     * S-89-3: « Le bouton pour regarder un ancien son avec ses effets dit ce qu'il fait, pas « Déjà dans tes favoris ». »
+     * A sound kept before its effects were: the touch writes down that it has none.
+     */
+    @Test
+    fun anOldSoundsButtonSaysWhatItDoes() {
+        var saved = 0
+        show(listOf(ready.copy(name = "Mon son 1")), keptAs = "Mon son 1", save = { saved++ })
+        compose.onNodeWithTag("synth_sounds_save").performScrollTo().assertTextEquals("Le garder sans effets")
+        compose.onNodeWithTag("synth_sounds_save").performClick()
+        assertEquals(1, saved)
+    }
+
+    @Test
+    fun control_aSoundKeptWithOrWithoutItsEffectsIsThereAlready() {
+        show(listOf(ready.copy(name = "Mon son 1", dry = true)), keptAs = "Mon son 1")
+        compose.onNodeWithTag("synth_sounds_save").performScrollTo().assertTextEquals("Déjà dans tes favoris")
+    }
+
+    @Test
+    fun control_aSoundKeptWithItsEffectsIsThereAlready() {
+        show(listOf(ready.copy(name = "Mon son 1", fx = Channel())), keptAs = "Mon son 1")
+        compose.onNodeWithTag("synth_sounds_save").performScrollTo().assertTextEquals("Déjà dans tes favoris")
+    }
 }

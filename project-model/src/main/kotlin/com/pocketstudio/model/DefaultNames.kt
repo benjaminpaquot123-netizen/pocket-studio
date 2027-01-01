@@ -231,10 +231,10 @@ object DefaultNames {
      * a part of the song, then what the piece is and its number, in any language); any other name is the user's, as it is.
      */
     fun shownPiece(name: String): String {
-        val stem = stemWords[name.substringBefore(JOIN)] ?: return name
+        val first = stemWords[name.substringBefore(JOIN)] ?: return name
         val rest = name.substringAfter(JOIN, "")
-        val (match, kind) = pieces.firstNotNullOfOrNull { (r, fr) -> r.matchEntire(rest)?.let { it to fr } } ?: return name
-        return tr(stem) + JOIN + tr(kind, match.groupValues[1].toInt()) + match.groupValues[2]
+        val (match, fr) = pieces.firstNotNullOfOrNull { (r, fr) -> r.matchEntire(rest)?.let { it to fr } } ?: return name
+        return tr(first) + JOIN + tr(fr, match.groupValues[1].toInt()) + match.groupValues[2]
     }
 
     /** « Kick 2 (pad 5) »: a sound put on pad 5 while another pad shows its name (RhythmViewModel.nameOfItsOwn). */

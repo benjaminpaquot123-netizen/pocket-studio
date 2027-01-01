@@ -1,5 +1,6 @@
 {
   "Ta prise est maintenant au volume le plus fort.": "你的录音现在是最大音量。",
   "Ta prise joue maintenant dans l'autre sens.": "你的录音现在朝另一个方向播放。",
-  "À ce volume, cette prise sature : baisse-le un peu.": "在这个音量下，这段录音会失真：调低一点。"
+  "À ce volume, cette prise sature : baisse-le un peu.": "在这个音量下，这段录音会失真：调低一点。",
+  "toutes les %s mesures": "每 %s 小节"
 }

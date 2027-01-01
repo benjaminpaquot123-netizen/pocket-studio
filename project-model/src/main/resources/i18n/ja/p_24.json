@@ -1,5 +1,6 @@
 {
   "Ta prise est maintenant au volume le plus fort.": "テイクを最大の音量にしました。",
   "Ta prise joue maintenant dans l'autre sens.": "テイクの再生の向きを逆にしました。",
-  "À ce volume, cette prise sature : baisse-le un peu.": "この音量ではテイクが歪みます。少し下げてね。"
+  "À ce volume, cette prise sature : baisse-le un peu.": "この音量ではテイクが歪みます。少し下げてね。",
+  "toutes les %s mesures": "%s 小節ごと"
 }

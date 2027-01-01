@@ -4,6 +4,7 @@ import com.pocketstudio.ui.named
 import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.ScaledDropdownMenu
 
+import com.pocketstudio.ui.fadingEdges
 import com.pocketstudio.ui.fadingHorizontalScroll
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -61,6 +62,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -703,6 +706,35 @@ private fun bpmText(bpm: Number): String =
     String.format(I18n.lang.locale, "%.1f", bpm.toDouble()).let { it.removeSuffix("${it[it.length - 2]}0") }
 
 /**
+ * A row of choices that opens on the one in place (V2-251): the chip given `inPlace(true)` is brought into sight when the
+ * row has no room for all. One touched is in sight already: nothing moves under the finger.
+ */
+@Composable
+private fun ChoiceRow(content: @Composable androidx.compose.foundation.layout.RowScope.(inPlace: (Boolean) -> Modifier) -> Unit) {
+    val scroll = androidx.compose.foundation.rememberScrollState()
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    var at by remember { mutableStateOf<IntRange?>(null) }
+    androidx.compose.runtime.LaunchedEffect(at, scroll.maxValue, scroll.viewportSize, rtl) {
+        val chip = at ?: return@LaunchedEffect
+        val room = scroll.viewportSize
+        // From the left edge, which the scroll counts from the right in Arabic.
+        val left = if (rtl) scroll.maxValue - scroll.value else scroll.value
+        if (scroll.maxValue == 0 || chip.first >= left && chip.last <= left + room) return@LaunchedEffect
+        val to = ((chip.first + chip.last - room) / 2).coerceIn(0, scroll.maxValue)
+        scroll.scrollTo(if (rtl) scroll.maxValue - to else to)
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingEdges(scroll).horizontalScroll(scroll)) {
+        content { lit ->
+            if (!lit) Modifier else Modifier.onGloballyPositioned { c -> c.positionInParent().x.toInt().let { x -> at = x..x + c.size.width } }
+        }
+    }
+}
+
+/** [steps] counted in bars of [per] steps, as the language writes it: « 11 », « 2,25 ». */
+private fun barsText(steps: Int, per: Int): String =
+    if (steps % per == 0) "${steps / per}" else String.format(I18n.lang.locale, "%.2f", steps.toDouble() / per).let { if (it.last().digitToIntOrNull() == 0) it.dropLast(1) else it }
+
+/**
  * Where each bar line falls in [clip]'s sound, as (fraction of the sound, bar number from 1): of
  * the song for a song clip, of the part otherwise, at [tempoBpm]. 64 at most.
  */
@@ -777,14 +809,14 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     val ownScene = clip.scene ?: ui.scene
     if (ui.songParts.isNotEmpty() || clip.song) {
         Text(tr("Où elle joue"), style = MaterialTheme.typography.bodyMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {
-            FilterChip(selected = clip.song, onClick = { actions.setSong(id, true) }, label = { Text(tr("Tout le morceau")) }, colors = chip, modifier = Modifier.testTag("audio_song_$id"))
+        ChoiceRow {
+            FilterChip(selected = clip.song, onClick = { actions.setSong(id, true) }, label = { Text(tr("Tout le morceau")) }, colors = chip, modifier = it(clip.song).testTag("audio_song_$id"))
             FilterChip(
                 selected = !clip.song && clip.scene != null, onClick = { actions.setScene(id, ownScene) },
-                label = { Text(tr("La partie %s", ui.sceneTitles.getOrElse(ownScene) { "?" })) }, colors = chip, modifier = Modifier.testTag("audio_scene_$id"),
+                label = { Text(tr("La partie %s", ui.sceneTitles.getOrElse(ownScene) { "?" })) }, colors = chip, modifier = it(!clip.song && clip.scene != null).testTag("audio_scene_$id"),
             )
             FilterChip(selected = !clip.song && clip.scene == null, onClick = { actions.setScene(id, null) }, label = { Text(tr("Toutes les parties")) }, colors = chip,
-                modifier = Modifier.testTag("audio_every_$id"))
+                modifier = it(!clip.song && clip.scene == null).testTag("audio_every_$id"))
         }
     }
     if (clip.song) {
@@ -807,28 +839,36 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
         }
         if (ui.partStarts.isNotEmpty()) {
             Text(tr("Mettre au début de"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {
+            ChoiceRow { inPlace ->
                 ui.partStarts.forEachIndexed { i, step ->
                     FilterChip(selected = clip.start == step, onClick = { actions.setStart(id, step / per + 1) },
-                        label = { Text("${i + 1}. ${ui.songParts.getOrElse(i) { "?" }}") }, colors = chip, modifier = Modifier.testTag("audio_part_${id}_$i"))
+                        label = { Text("${i + 1}. ${ui.songParts.getOrElse(i) { "?" }}") }, colors = chip, modifier = inPlace(clip.start == step).testTag("audio_part_${id}_$i"))
                 }
             }
         }
     } else {
         Text(tr("Commence à la mesure"), style = MaterialTheme.typography.bodyMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {
+        ChoiceRow { inPlace ->
             val heard = ui.startBars(id)
             (1..8).forEach { bar ->
-                FilterChip(selected = clip.start == (bar - 1) * per, enabled = heard == null || bar in heard, onClick = { actions.setStart(id, bar) }, label = { Text("$bar") }, colors = chip)
+                val here = clip.start == (bar - 1) * per
+                FilterChip(selected = here, enabled = heard == null || bar in heard, onClick = { actions.setStart(id, bar) }, label = { Text("$bar") }, colors = chip, modifier = inPlace(here))
             }
+            // V2-251: the start in place is always lit, one the chips do not offer (bar 11, or inside a bar) too.
+            if (clip.start % per != 0 || clip.start / per >= 8) FilterChip(selected = true, onClick = {}, label = { Text(barsText(clip.start + per, per)) }, colors = chip, modifier = inPlace(true))
         }
         Text(tr("Elle rejoue"), style = MaterialTheme.typography.bodyMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {
-            FilterChip(selected = clip.once, onClick = { actions.setOnce(id, true) }, label = { Text(tr("une fois par partie")) }, colors = chip, modifier = Modifier.testTag("audio_once_$id"))
+        ChoiceRow { inPlace ->
+            FilterChip(selected = clip.once, onClick = { actions.setOnce(id, true) }, label = { Text(tr("une fois par partie")) }, colors = chip, modifier = inPlace(clip.once).testTag("audio_once_$id"))
             LOOP_BARS.forEach { bars ->
-                FilterChip(selected = !clip.once && clip.loopSteps == bars * per, onClick = { actions.setLoopBars(id, bars) },
-                    label = { Text(trCount(bars, "à chaque mesure", "toutes les %d mesures")) }, colors = chip)
+                val here = !clip.once && clip.loopSteps == bars * per
+                FilterChip(selected = here, onClick = { actions.setLoopBars(id, bars) },
+                    label = { Text(trCount(bars, "à chaque mesure", "toutes les %d mesures")) }, colors = chip, modifier = inPlace(here))
             }
+            // V2-251: so is the loop in place (3 bars, a bar and a half).
+            if (!clip.once && LOOP_BARS.none { it * per == clip.loopSteps }) FilterChip(selected = true, onClick = {}, colors = chip, modifier = inPlace(true), label = {
+                Text(if (clip.loopSteps % per == 0) trCount(clip.loopSteps / per, "à chaque mesure", "toutes les %d mesures") else tr("toutes les %s mesures", barsText(clip.loopSteps, per)))
+            })
         }
     }
     if (ui.songParts.isNotEmpty() && ui.recording == null && !justKept) {

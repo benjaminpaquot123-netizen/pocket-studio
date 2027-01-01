@@ -19,6 +19,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.audit.CutWords
 import com.pocketstudio.app.rhythm.SampleInfo
@@ -85,7 +86,11 @@ class RepMotsAudioTracksTest {
             val inCard = hasAnyAncestor(hasTestTag("audio_track_0")) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)
             val nodes = compose.onAllNodes(inCard, useUnmergedTree = true)
             for (i in nodes.fetchSemanticsNodes().indices) {
-                val b = nodes[i].getUnclippedBoundsInRoot()
+                // V2-251, « Sous « Joue », je vois quel choix est en place avant de toucher. »: a row that scrolls opens on the
+                // choice in place, so its first ones may be past its left edge. It cuts them there: what must stay in the card is the row.
+                val text = nodes[i].fetchSemanticsNode()
+                val row = generateSequence(text) { it.parent }.firstOrNull { SemanticsProperties.HorizontalScrollAxisRange in it.config } ?: text
+                val b = with(compose.density) { DpRect(row.positionInRoot.x.toDp(), row.positionInRoot.y.toDp(), (row.positionInRoot.x + row.size.width).toDp(), (row.positionInRoot.y + row.size.height).toDp()) }
                 if (b.top < card.top - 1.dp || b.bottom > card.bottom + 1.dp || b.left < card.left - 1.dp) {
                     problems += "$where: ${nodes[i].fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)} leaves the card ($b, card $card)"
                 }

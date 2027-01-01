@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65CopyNameTest" tests="6" skipped="0" failures="1" errors="0" timestamp="2027-01-01T19:13:26.207Z" hostname="vm" time="22.421">
+  <properties/>
+  <testcase name="theLineKeepsItsHeightWhateverTheBarReads" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="16.435">
+    <failure message="java.lang.AssertionError: FR at 2.0: « Motif posé ! » is cut&#10;FR at 2.0: « Motif posé ! » is cut&#10;FR at 2.0: « Motif posé ! » is cut&#10;FR at 2.0: « Motif posé ! » is cut&#10;EN at 1.29: [75, 96, 96, 96, 75, 96, 96, 96] px high&#10;EN at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high&#10;EN at 2.0: « Pattern placed! » is cut&#10;EN at 2.0: « Pattern placed! » is cut&#10;EN at 2.0: « Pattern placed! » is cut&#10;EN at 2.0: « Pattern placed! » is cut&#10;NL at 1.0: [56, 56, 72, 72, 56, 56, 72, 72] px high&#10;NL at 1.15: [67, 86, 86, 86, 67, 86, 86, 86] px high&#10;NL at 1.29: [85, 96, 96, 96, 85, 96, 96, 96] px high&#10;NL at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high&#10;NL at 2.0: « Patroon staat erin! » is cut&#10;NL at 2.0: « Patroon staat erin! » is cut&#10;NL at 2.0: « Patroon staat erin! » is cut&#10;NL at 2.0: « Patroon staat erin! » is cut&#10;ES at 1.0: [64, 72, 72, 72, 64, 72, 72, 72] px high&#10;ES at 1.15: [76, 86, 86, 86, 76, 86, 86, 86] px high&#10;ES at 2.0: « ¡Patrón colocado! » is cut&#10;ES at 2.0: « ¡Patrón colocado! » is cut&#10;ES at 2.0: « ¡Patrón colocado! » is cut&#10;ES at 2.0: « ¡Patrón colocado! » is cut&#10;PT_BR at 2.0: « Padrão feito! » is cut&#10;PT_BR at 2.0: « Padrão feito! » is cut&#10;PT_BR at 2.0: « Padrão feito! » is cut&#10;PT_BR at 2.0: « Padrão feito! » is cut&#10;DE at 1.15: [67, 86, 86, 86, 67, 86, 86, 86] px high&#10;DE at 1.29: [85, 96, 96, 96, 85, 96, 96, 96] px high&#10;DE at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high&#10;DE at 2.0: « Pattern gesetzt! » is cut&#10;DE at 2.0: « Pattern gesetzt! » is cut&#10;DE at 2.0: « Pattern gesetzt! » is cut&#10;DE at 2.0: « Pattern gesetzt! » is cut&#10;IT at 2.0: « Pattern messo! » is cut&#10;IT at 2.0: « Pattern messo! » is cut&#10;IT at 2.0: « Pattern messo! » is cut&#10;IT at 2.0: « Pattern messo! » is cut&#10;PL at 1.0: [56, 56, 72, 72, 56, 56, 72, 72] px high&#10;PL at 1.15: [67, 67, 86, 86, 67, 67, 86, 86] px high&#10;PL at 1.29: [75, 96, 96, 96, 75, 96, 96, 96] px high&#10;PL at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high&#10;PL at 2.0: « Motyw położony! » is cut&#10;PL at 2.0: « Motyw położony! » is cut&#10;PL at 2.0: « Motyw położony! » is cut&#10;PL at 2.0: « Motyw położony! » is cut&#10;TR at 1.29: [85, 96, 96, 96, 85, 96, 96, 96] px high&#10;TR at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high&#10;TR at 2.0: « Motif yerleşti! » is cut&#10;TR at 2.0: « Motif yerleşti! » is cut&#10;TR at 2.0: « Motif yerleşti! » is cut&#10;TR at 2.0: « Motif yerleşti! » is cut&#10;ID at 1.15: [67, 86, 86, 86, 67, 86, 86, 86] px high&#10;ID at 2.0: « Pola terpasang! » is cut&#10;ID at 2.0: « Pola terpasang! » is cut&#10;ID at 2.0: « Pola terpasang! » is cut&#10;ID at 2.0: « Pola terpasang! » is cut&#10;JA at 1.0: [58, 58, 74, 74, 58, 58, 74, 74] px high&#10;JA at 1.15: [67, 67, 86, 86, 67, 67, 86, 86] px high&#10;JA at 1.29: [76, 97, 97, 97, 76, 97, 97, 97] px high&#10;JA at 1.3: « パターンを置いたよ！ » is cut&#10;JA at 1.3: « パターンを置いたよ！ » is cut&#10;JA at 1.3: « パターンを置いたよ！ » is cut&#10;JA at 1.3: « パターンを置いたよ！ » is cut&#10;JA at 1.3: [88, 97, 97, 97, 88, 97, 97, 97] px high&#10;JA at 2.0: « パターンを置いたよ！ » is cut&#10;JA at 2.0: « パターンを置いたよ！ » is cut&#10;JA at 2.0: « パターンを置いたよ！ » is cut&#10;JA at 2.0: « パターンを置いたよ！ » is cut&#10;ZH_CN at 1.15: [67, 86, 86, 86, 67, 86, 86, 86] px high&#10;ZH_CN at 1.29: [76, 97, 97, 97, 76, 97, 97, 97] px high&#10;ZH_CN at 1.3: [88, 97, 97, 97, 88, 97, 97, 97] px high&#10;ZH_CN at 2.0: « Pattern 放好了！ » is cut&#10;ZH_CN at 2.0: « Pattern 放好了！ » is cut&#10;ZH_CN at 2.0: « Pattern 放好了！ » is cut&#10;ZH_CN at 2.0: « Pattern 放好了！ » is cut" type="java.lang.AssertionError">java.lang.AssertionError: FR at 2.0: « Motif posé ! » is cut
+FR at 2.0: « Motif posé ! » is cut
+FR at 2.0: « Motif posé ! » is cut
+FR at 2.0: « Motif posé ! » is cut
+EN at 1.29: [75, 96, 96, 96, 75, 96, 96, 96] px high
+EN at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high
+EN at 2.0: « Pattern placed! » is cut
+EN at 2.0: « Pattern placed! » is cut
+EN at 2.0: « Pattern placed! » is cut
+EN at 2.0: « Pattern placed! » is cut
+NL at 1.0: [56, 56, 72, 72, 56, 56, 72, 72] px high
+NL at 1.15: [67, 86, 86, 86, 67, 86, 86, 86] px high
+NL at 1.29: [85, 96, 96, 96, 85, 96, 96, 96] px high
+NL at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high
+NL at 2.0: « Patroon staat erin! » is cut
+NL at 2.0: « Patroon staat erin! » is cut
+NL at 2.0: « Patroon staat erin! » is cut
+NL at 2.0: « Patroon staat erin! » is cut
+ES at 1.0: [64, 72, 72, 72, 64, 72, 72, 72] px high
+ES at 1.15: [76, 86, 86, 86, 76, 86, 86, 86] px high
+ES at 2.0: « ¡Patrón colocado! » is cut
+ES at 2.0: « ¡Patrón colocado! » is cut
+ES at 2.0: « ¡Patrón colocado! » is cut
+ES at 2.0: « ¡Patrón colocado! » is cut
+PT_BR at 2.0: « Padrão feito! » is cut
+PT_BR at 2.0: « Padrão feito! » is cut
+PT_BR at 2.0: « Padrão feito! » is cut
+PT_BR at 2.0: « Padrão feito! » is cut
+DE at 1.15: [67, 86, 86, 86, 67, 86, 86, 86] px high
+DE at 1.29: [85, 96, 96, 96, 85, 96, 96, 96] px high
+DE at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high
+DE at 2.0: « Pattern gesetzt! » is cut
+DE at 2.0: « Pattern gesetzt! » is cut
+DE at 2.0: « Pattern gesetzt! » is cut
+DE at 2.0: « Pattern gesetzt! » is cut
+IT at 2.0: « Pattern messo! » is cut
+IT at 2.0: « Pattern messo! » is cut
+IT at 2.0: « Pattern messo! » is cut
+IT at 2.0: « Pattern messo! » is cut
+PL at 1.0: [56, 56, 72, 72, 56, 56, 72, 72] px high
+PL at 1.15: [67, 67, 86, 86, 67, 67, 86, 86] px high
+PL at 1.29: [75, 96, 96, 96, 75, 96, 96, 96] px high
+PL at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high
+PL at 2.0: « Motyw położony! » is cut
+PL at 2.0: « Motyw położony! » is cut
+PL at 2.0: « Motyw położony! » is cut
+PL at 2.0: « Motyw położony! » is cut
+TR at 1.29: [85, 96, 96, 96, 85, 96, 96, 96] px high
+TR at 1.3: [88, 96, 96, 96, 88, 96, 96, 96] px high
+TR at 2.0: « Motif yerleşti! » is cut
+TR at 2.0: « Motif yerleşti! » is cut
+TR at 2.0: « Motif yerleşti! » is cut
+TR at 2.0: « Motif yerleşti! » is cut
+ID at 1.15: [67, 86, 86, 86, 67, 86, 86, 86] px high
+ID at 2.0: « Pola terpasang! » is cut
+ID at 2.0: « Pola terpasang! » is cut
+ID at 2.0: « Pola terpasang! » is cut
+ID at 2.0: « Pola terpasang! » is cut
+JA at 1.0: [58, 58, 74, 74, 58, 58, 74, 74] px high
+JA at 1.15: [67, 67, 86, 86, 67, 67, 86, 86] px high
+JA at 1.29: [76, 97, 97, 97, 76, 97, 97, 97] px high
+JA at 1.3: « パターンを置いたよ！ » is cut
+JA at 1.3: « パターンを置いたよ！ » is cut
+JA at 1.3: « パターンを置いたよ！ » is cut
+JA at 1.3: « パターンを置いたよ！ » is cut
+JA at 1.3: [88, 97, 97, 97, 88, 97, 97, 97] px high
+JA at 2.0: « パターンを置いたよ！ » is cut
+JA at 2.0: « パターンを置いたよ！ » is cut
+JA at 2.0: « パターンを置いたよ！ » is cut
+JA at 2.0: « パターンを置いたよ！ » is cut
+ZH_CN at 1.15: [67, 86, 86, 86, 67, 86, 86, 86] px high
+ZH_CN at 1.29: [76, 97, 97, 97, 76, 97, 97, 97] px high
+ZH_CN at 1.3: [88, 97, 97, 97, 88, 97, 97, 97] px high
+ZH_CN at 2.0: « Pattern 放好了！ » is cut
+ZH_CN at 2.0: « Pattern 放好了！ » is cut
+ZH_CN at 2.0: « Pattern 放好了！ » is cut
+ZH_CN at 2.0: « Pattern 放好了！ » is cut
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.app.tuto.P65CopyNameTest.theLineKeepsItsHeightWhateverTheBarReads(P65CopyNameTest.kt:153)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="theStepNamesTheButtonOfTheRoll" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="0.316"/>
+  <testcase name="theLineNeverMovesFromTheFirstNoteToTheLast" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="2.453"/>
+  <testcase name="theBarIsStillReadBesideTheButton" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="0.948"/>
+  <testcase name="theRollAndTheGridGiveTheSameName" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="0.495"/>
+  <testcase name="theNameIsWholeAndTheLineKeepsItsHeight" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="1.103"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P65CopyNameTest.theStepNamesTheButtonOfTheRoll
+BenchPristine: Compose's state pump revived before P65CopyNameTest.theLineNeverMovesFromTheFirstNoteToTheLast
+BenchPristine: Compose's state pump revived before P65CopyNameTest.theBarIsStillReadBesideTheButton
+BenchPristine: Compose's state pump revived before P65CopyNameTest.theRollAndTheGridGiveTheSameName
+BenchPristine: Compose's state pump revived before P65CopyNameTest.theNameIsWholeAndTheLineKeepsItsHeight
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

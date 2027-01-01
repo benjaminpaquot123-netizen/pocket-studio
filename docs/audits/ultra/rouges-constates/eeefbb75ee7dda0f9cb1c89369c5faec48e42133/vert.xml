@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65CopyNameTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2027-01-01T19:14:25.955Z" hostname="vm" time="20.234">
+  <properties/>
+  <testcase name="theLineKeepsItsHeightWhateverTheBarReads" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="14.592"/>
+  <testcase name="theStepNamesTheButtonOfTheRoll" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="0.25"/>
+  <testcase name="theLineNeverMovesFromTheFirstNoteToTheLast" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="2.217"/>
+  <testcase name="theBarIsStillReadBesideTheButton" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="1.012"/>
+  <testcase name="theRollAndTheGridGiveTheSameName" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="0.449"/>
+  <testcase name="theNameIsWholeAndTheLineKeepsItsHeight" classname="com.pocketstudio.app.tuto.P65CopyNameTest" time="1.119"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P65CopyNameTest.theStepNamesTheButtonOfTheRoll
+BenchPristine: Compose's state pump revived before P65CopyNameTest.theLineNeverMovesFromTheFirstNoteToTheLast
+BenchPristine: Compose's state pump revived before P65CopyNameTest.theBarIsStillReadBesideTheButton
+BenchPristine: Compose's state pump revived before P65CopyNameTest.theRollAndTheGridGiveTheSameName
+BenchPristine: Compose's state pump revived before P65CopyNameTest.theNameIsWholeAndTheLineKeepsItsHeight
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

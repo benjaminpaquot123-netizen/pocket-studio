@@ -65,7 +65,8 @@ class RetouchAsksTest {
         val (board, model) = retouched(PieceUse(PieceUse.PAD, pad = 4), PieceUse(PieceUse.TRACK, part = "Refrain"))
         val id = model.span!!.id
         compose.onNodeWithTag("cut_span_uses").performScrollTo().assertTextContains("Il sert à 2 endroits", substring = true)
-        compose.onNodeWithTag("cut_span_uses").assertTextContains("Pad 5", substring = true)
+        // S-55-3 (lot P-55, replaces « Pad 5 »): « Les messages sur un pad du Live me disent sa page et son numéro (« pad B3 »), jamais « pad 19 » seul. »
+        compose.onNodeWithTag("cut_span_uses").assertTextContains("Pad A5", substring = true)
         // Nothing moved yet: nothing to bring up to date.
         compose.onNodeWithTag("cut_span_update").assertDoesNotExist()
 

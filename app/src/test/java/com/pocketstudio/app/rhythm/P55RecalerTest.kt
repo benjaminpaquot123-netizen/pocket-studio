@@ -16,6 +16,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -23,31 +24,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import org.robolectric.annotation.Implementation
-import org.robolectric.annotation.Implements
 import java.io.File
 import java.time.Duration
 
-/** The phone's library for « Recaler »: it gives the length asked and notes the one it was given. */
-@Implements(NativeEngine::class)
-class P55Stretching {
-    @Implementation
-    fun isNative(): Boolean = true
-
-    @Implementation
-    fun stretchPcm(data: FloatArray, channels: Int, outFrames: Long, sampleRate: Int): FloatArray {
-        given += data.size / channels
-        return FloatArray((outFrames * channels).toInt()) { 0.1f }
-    }
-
-    companion object {
-        val given = java.util.concurrent.CopyOnWriteArrayList<Int>()
-    }
-}
-
 /** Lot P-55, S-74-5: « Je change le tempo après « Recaler » : la boucle est étirée depuis le son d'origine, pas depuis le son déjà étiré. » */
 @RunWith(RobolectricTestRunner::class)
-@Config(shadows = [P55Stretching::class], instrumentedPackages = ["com.pocketstudio.engine.NativeEngine"])
+@Config(shadows = [StretchingEngine::class], instrumentedPackages = ["com.pocketstudio.engine.NativeEngine"])
 class P55RecalerTest {
     @get:Rule
     val pristine = BenchPristineRule()
@@ -69,14 +51,16 @@ class P55RecalerTest {
         }
     }
 
-    /** A loop of two bars at 100 BPM (4.8 s) in a song at 120. */
+    /**
+     * A loop of two bars at 100 BPM (4.8 s) in a song at 120. One point in six is louder: [StretchingEngine] keeps five points
+     * in six from 100 to 120, never those. They are heard again only if the next stretch starts from the sound as recorded.
+     */
     private fun open(): RhythmViewModel {
         NativeEngine.sink = BenchEngine()
-        P55Stretching.given.clear()
         val store = ProjectStore(File(app.filesDir, "projects"))
         val clip = AudioClip("a.wav", "Boucle", loopSteps = 32, offsetMs = 40f, bpm = 100.0, fit = true, scene = 0, seconds = 4.8)
         store.save("p55", Project(name = "p55", tempoBpm = 120.0, drums = DrumPattern(steps = 32), audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))))
-        FloatWav.write(File(File(store.folder("p55"), "samples").apply { mkdirs() }, "a.wav"), Pcm(FloatArray(LENGTH) { 0.1f }, 1, 48_000))
+        FloatWav.write(File(File(store.folder("p55"), "samples").apply { mkdirs() }, "a.wav"), Pcm(FloatArray(LENGTH) { if (it % 6 == 5) MARK else 0.1f }, 1, 48_000))
         CurrentProject.set(app, "p55")
         val vm = RhythmViewModel(app)
         waitFor("the song open") { vm.project.value.name == "p55" && vm.padSamples.native("a.wav") != null }
@@ -84,6 +68,8 @@ class P55RecalerTest {
     }
 
     private fun clip(vm: RhythmViewModel) = vm.project.value.audioTracks[0].clip!!
+
+    private fun marked(vm: RhythmViewModel) = vm.padSamples.read(clip(vm).file).data.any { it > MARK - 0.05f }
 
     private fun realign(vm: RhythmViewModel, tempo: Double) {
         val was = clip(vm).file
@@ -96,9 +82,9 @@ class P55RecalerTest {
     fun aSecondRecalerStretchesTheSoundAsRecorded() {
         val vm = open()
         realign(vm, 120.0)
+        assertFalse("control: the first one loses the marks", marked(vm))
         realign(vm, 90.0)
-        val asked = P55Stretching.given.toList()
-        assertEquals("the sound given to each « Recaler »", listOf(LENGTH, LENGTH), asked)
+        assertTrue("stretched from the sound as recorded", marked(vm))
         // The length is the one of the two bars at 90 BPM, from the sound as recorded.
         assertEquals(LENGTH * 100.0 / 90.0 / 48_000, clip(vm).seconds, 0.01)
     }
@@ -115,11 +101,12 @@ class P55RecalerTest {
         }
         realign(vm, 90.0)
         realign(vm, 110.0)
-        assertEquals("the sound given to each « Recaler »", listOf(LENGTH, LENGTH / 2, LENGTH / 2), P55Stretching.given.toList())
+        assertTrue("stretched from the sound as recorded", marked(vm))
         assertEquals(LENGTH / 2 * 100.0 / 110.0 / 48_000, clip(vm).seconds, 0.01)
     }
 
     private companion object {
         const val LENGTH = 230_400
+        const val MARK = 0.5f
     }
 }

@@ -997,6 +997,7 @@ dc9ad4e34b « rouge: the second cut of a part, checked at the bar where it is re
 007b091d22 « rouge: a piece that landed before the copy was made is said missing (S » : rouge sans vert du même test après lui
 e2c76f12cc « rouge: the same test, with the import it lacked (S-21-5) » : rouge sans vert du même test après lui
 fe1558db47 « rouge: S-91-11 an old take pushed out as the project closes is said (P » : rouge sans vert du même test après lui
+f8121a47c5 « Merge team paquet-56 of rep (audit ultra) » : fusion sans trace du portail
 5f27c2c54b « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
 8681637250 « Merge team paquet 26 (REMIX-CODE, MODE-1215, MENU-TEST-1215) [skip ci] » : fusion sans trace du portail
 0a4d97fb2d « Merge team paquet 25 (BANC-FILE-LENTE-1215) [skip ci] » : fusion sans trace du portail
@@ -1173,4 +1174,4 @@ d656ce34a4 « Merge team paquet-t2 (tutorial T2, CI 46781144780 green) » : fusi
 9fee269afd « Merge team paquet-p2c (L4 shell, tour 10) » : fusion sans trace du portail
 e57e378037 « Merge team paquet-projets (project stability, tour 10) » : fusion sans trace du portail
 270 écarts écrits comme voulus dans scripts/bench/juge-ecarts-voulus.tsv (134 bouchés à la main, 136 gardés avec leur raison)
-chantier : 1174 écarts
+chantier : 1175 écarts

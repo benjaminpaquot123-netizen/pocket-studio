@@ -22,6 +22,7 @@ Branche `eq/paquet-56`, départ b83ea458bee0c79d4fc3f63b1be56fdafc7a8f71 (paquet
 | P-36 | `2c4baa84b13286b81d32bca958ea6587d1b7ee34` |
 | P-10 | `d5923decd4adfc41341074df5a66ae52b5dc9643` |
 | P-42 | `b33834fcb6e2e84def02a9682945b6b513b89d2e` |
+| P-57 (ajouté par le chef en route) | `34713fdd33bd2e9a6feb1244a830b9c13a08bf7b` |
 
 ## Ascendance constatée
 T18-12 contient T18-09 ; P-49 contient T18-15 et P-68 ; P-14 contient les huit autres lots de la pile. Les cinq lots à part n'en contiennent aucun.
@@ -52,6 +53,8 @@ Une porte lit d'abord les branches distantes : celle de T18-09, seule, a été r
 | 10 | P-41 | `06b894d45d` | oui : 103 tests, 0 rouge | idem |
 | 11 | P-10 | `65075a1d46` | oui : 109 tests, 0 rouge, 1 sauté (`RemixLeftThumbSeatTest`) | idem |
 | 12 | P-68 | `77dea8c4d9` | oui : 31 tests et 120 du modèle, 0 rouge ; balayage du tuto neuf, 0 bloqué, 0 grave | 1208 : 12 « fusion sans trace » et 16 dettes |
+| 13 | P-49 | `dc857fc72f` | oui : 62 tests, 0 rouge | mesuré avec le suivant |
+| 14 | P-14 | `d5c0e1240e` | oui : 279 tests, 0 rouge, 1 sauté ; 17 du modèle, 2 rouges attendus (formes plurielles pl et ar, ôtées par P-57) | 1210 : 14 « fusion sans trace » et les 16 mêmes dettes |
 
 Chaque relais a sa relecture neuve (0 bloquant, 0 grave), écrite dans la relecture du lot, « Relais du paquet 56 ».
 

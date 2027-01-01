@@ -159,4 +159,36 @@ class P24PageVoixTest {
     /** « Une fois par partie »: no loop is shown as the choice in place. */
     @Test
     fun control_aTakePlayedOnceShowsNoLoop() = assertEquals(listOf("1", "une fois par partie"), placed(first.copy(loopSteps = 48, once = true)))
+
+    // V2-355: « J'enregistre à partir de la partie C : l'écran dit « à partir de C, mesure 9 ». »
+
+    private fun singing(from: Int, song: Boolean = true, clip: AudioClip? = null) = AudioTracksUi(
+        listOf(AudioTrack(0, "Voix", clip = clip)), recording = AudioRecordingUi(0, waiting = false, seconds = 2f, song = song), target = RecordTarget(song, from),
+        songParts = listOf("A", "B", "C"), songBars = 12, partStarts = listOf(0, 64, 128),
+    )
+
+    @Test
+    fun aTakeFromPartCSaysWhereItStarts() {
+        show(singing(2))
+        compose.onNodeWithText("Voix · à partir de C, mesure 9").assertExists()
+        compose.onNode(hasText("tout le morceau", substring = true) and !isSelected() and hasText("sur", substring = true)).assertDoesNotExist()
+    }
+
+    @Test
+    fun control_aTakeFromTheTopIsOnTheWholeSong() {
+        show(singing(0))
+        compose.onNodeWithText("Voix · sur tout le morceau").assertExists()
+    }
+
+    /** « Refaire » starts where its bars are, not at the part chosen for the next take. */
+    @Test
+    fun control_aPassageSungAgainDoesNotSayThePartOfTheNextTake() {
+        val clip = first.copy(song = true, bpm = 120.0)
+        val before = singing(2, clip = clip)
+        show(AudioTracksUi(before.tracks, target = before.target, songParts = before.songParts, songBars = 12, partStarts = before.partStarts))
+        compose.onNodeWithTag("audio_punch_0").performScrollTo().performClick()
+        ui.value = before
+        compose.waitForIdle()
+        compose.onNodeWithText("à partir de C", substring = true).assertDoesNotExist()
+    }
 }

@@ -20,9 +20,12 @@ object SimpleMelody {
      * the user's). Null when the eight tracks are taken.
      */
     fun add(p: Project, like: Int?, style: StarterWizard.Style?): Project? {
-        val next = (if (like != null && p.instrumentTracks.any { it.id == like }) p.duplicateTrack(like) else NewTracks.add(p, TrackKind.Melody, style))
+        val model = like?.takeIf { p.instrumentTracks.any { t -> t.id == it } }
+        // C18-rythme-137: only the deleted first track's place is left, where no copy goes: a new track, then the model's sound.
+        val next = model?.let { p.duplicateTrack(it) }
+            ?: NewTracks.add(p, TrackKind.Melody, style)?.let { q -> if (model == null) q else withSoundOf(q, model, newIn(p, q)) }
             ?: return null
-        val id = next.tracks.first { t -> p.tracks.none { it.id == t.id } }.id
+        val id = newIn(p, next)
         val t = next.track(id)
         // C18-rythme-139: no longer than the part shown (the first track added has 16 steps, more than a 3/4 bar).
         val steps = p.currentSceneContent().emptyClip(t.notes.steps).steps
@@ -30,11 +33,17 @@ object SimpleMelody {
         return next.withTrack(t.copy(name = NAME, notes = NoteClip(steps = steps), followChords = false))
             .copy(
                 // C18-rythme-139: each part stays as long as it was before the track (the copy of a track without notes there has 16 steps, more than a 3/4 bar).
-                scenes = next.scenes.mapIndexed { i, s -> s.copy(trackNotes = s.trackNotes + (id to (p.scenes.getOrNull(i) ?: s).emptyClip(s.trackNotes[id]?.steps ?: steps))) },
+                scenes = next.scenes.mapIndexed { i, s ->
+                    val of = p.scenes.getOrNull(i) ?: s
+                    if (id == 0) s.copy(synthNotes = of.emptyClip(s.synthNotes.steps)) else s.copy(trackNotes = s.trackNotes + (id to of.emptyClip(s.trackNotes[id]?.steps ?: steps)))
+                },
                 // Lot C18T-61 (C18-rythme-286): the song's melody muted to play one's own: this one is heard at once.
                 mixer = next.mixer.copy(channels = next.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(mute = false) else c }),
             )
     }
+
+    /** The track of [next] that [p] has not: 0, the first one, when it took a deleted first track's place. */
+    private fun newIn(p: Project, next: Project): Int = next.tracks.firstOrNull { t -> p.tracks.none { it.id == t.id } }?.id ?: 0
 
     /**
      * [p] with track [to] sounding as track [from] (its engine, patches, instrument and layers);

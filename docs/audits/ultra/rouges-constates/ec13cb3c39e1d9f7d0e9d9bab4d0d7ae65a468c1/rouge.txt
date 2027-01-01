@@ -1,0 +1,11 @@
+com.pocketstudio.app.remix.P14BoardTest#aPieceMovedSinceItWasSentLosesItsMark : VERT
+
+com.pocketstudio.app.remix.P14BoardTest#aVoiceOnFullPadsSpeaksOfThePhrasesReallyLeft : ROUGE
+org.junit.ComparisonFailure: expected:<...ns Sons › Batterie. [1 phrase plus courte est restée de côté].> but was:<...ns Sons › Batterie. [Plus de pad libre pour la dernière].>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.remix.P14BoardTest.aVoiceOnFullPadsSpeaksOfThePhrasesReallyLeft(P14BoardTest.kt:97)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+
+com.pocketstudio.app.remix.P14BoardTest#anUndoStoppedOnItsWaySaysWhatIsLeft : VERT

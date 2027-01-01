@@ -21,7 +21,13 @@ import kotlin.random.Random
 internal fun RhythmViewModel.applySynthPresetBody(patch: SynthPatch, key: String?, name: String?, say: Boolean, hear: Boolean) {
     if (refusedFrozen(track)) return
     val other = currentTrack.engine != InstrumentTrack.ENGINE_SYNTH || currentTrack.instrument != null
-    editTrack(key) { it.copy(synth = patch, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
+    // C18-rythme-392: the volume set by the user stays; a sound of theirs (none of the library's) comes back as they kept it.
+    val mine = _favorites.value.synth.any { it.sound == patch } && SoundLibrary.SYNTH.none { it.sound == patch }
+    val own = withOwnLevel(track, currentTrack.synth)
+    val next = if (mine) patch else SoundLibrary.withSynthPreset(patch, own)
+    // The volume set by the user is noted as theirs too: this sound, kept later, does not make it its own.
+    if (mine || next != patch) keptLevels.getOrPut(track) { HashMap() }[next.get(SynthPatch.LEVEL)] = own.get(SynthPatch.LEVEL)
+    editTrack(key) { it.copy(synth = next, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it, n) } ?: it.name) }
     soundChosenOn(track)
     pushSynth(currentTrack.synth)
     if (other) {
@@ -40,6 +46,16 @@ internal fun RhythmViewModel.applySynthPresetBody(patch: SynthPatch, key: String
         }
     }
     if (say && name != null) saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
+}
+
+/**
+ * C18-rythme-392: track [id]'s [synth] with the volume the user set there: a kept sound's own volume is not one they
+ * set, so the one before it comes back, or none when that is not known (a song opened, a track copied with it).
+ */
+internal fun RhythmViewModel.withOwnLevel(id: Int, synth: SynthPatch): SynthPatch {
+    val before = keptLevels[id]?.get(synth.get(SynthPatch.LEVEL))
+    val kept = before == null && _favorites.value.synth.any { it.sound == synth } && tunedSynth[id]?.contains(synth) != true
+    return synth.with(SynthPatch.LEVEL, before ?: if (kept) SynthPatch.DEFAULTS[SynthPatch.LEVEL] else return synth)
 }
 
 /** V1-242: named after the library's sound it is drawn from, which is said at once. */

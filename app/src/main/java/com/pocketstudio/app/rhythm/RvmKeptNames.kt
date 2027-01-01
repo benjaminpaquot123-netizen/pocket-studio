@@ -4,11 +4,16 @@ import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.GIVEN_MAX
 import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.GIVEN_NAMES
 import com.pocketstudio.app.rhythm.RhythmViewModel.Companion.NAME_MAX
 import com.pocketstudio.app.rhythm.RhythmViewModel.KeptNameClash
+import com.pocketstudio.app.synth.TURNED_KNOBS
+import com.pocketstudio.app.synth.nearLibrarySound
+import com.pocketstudio.app.synth.turnedKnobs
 import com.pocketstudio.model.Favorites
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.NamedSound
+import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.SoundCategories
 import com.pocketstudio.model.SoundLibrary
+import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.keptFx
 import com.pocketstudio.model.track
@@ -100,17 +105,53 @@ internal fun RhythmViewModel.keptPlaitsNameBody(id: Int): String? {
     return _favorites.value.plaits.firstOrNull { k -> k.fx == fx && k.sound.sanitized() == t.plaits.sanitized() }?.name
 }
 
-/** DIALOG-82: the name track [id]'s sound was kept under, synth or Plaits (null: not a kept sound). */
+/**
+ * DIALOG-82: the name track [id]'s sound was kept under, synth or Plaits (null: not a kept sound). V2-345: a few settings
+ * turned since, it is still said, marked « modifié » by [EDITED] ([nearKeptName]); [keptSynthNameBody] stays the exact sound's.
+ */
 internal fun RhythmViewModel.keptSoundNameBody(id: Int): String? {
     if (!hasTrack(id)) return null
     val t = project.value.track(id)
     if (t.instrument != null) return null
     return when (t.engine) {
-        InstrumentTrack.ENGINE_SYNTH -> keptSynthName(id)
-        InstrumentTrack.ENGINE_PLAITS -> keptPlaitsName(id)
+        InstrumentTrack.ENGINE_SYNTH -> keptSynthName(id) ?: nearKeptName(t, _favorites.value.synth) { k ->
+            // A library sound, whatever its volume, is that one: only a kept sound no further from it than its volume is near.
+            val same = turnedKnobs(k.tone(), t.synth.tone()) == 0
+            if (!same && SoundLibrary.SYNTH.any { turnedKnobs(it.sound.tone(), t.synth.tone()) == 0 }) Int.MAX_VALUE
+            else turnedKnobs(k.sanitized().values, t.synth.sanitized().values)
+        }
+        // Another Plaits model is another sound.
+        InstrumentTrack.ENGINE_PLAITS -> keptPlaitsName(id) ?: nearKeptName(t, _favorites.value.plaits) { k ->
+            if (k.model != t.plaits.model) Int.MAX_VALUE else turnedKnobs(k.sanitized().engineValues(), t.plaits.sanitized().engineValues())
+        }
         else -> null
     }
 }
+
+/** A synth sound's settings, its volume aside. */
+private fun SynthPatch.tone(): List<Float> = sanitized().with(SynthPatch.LEVEL, 0.5f).with(SynthPatch.GAIN, 0.5f).values
+
+/**
+ * V2-345: the kept sound track [t]'s is but for [TURNED_KNOBS] settings at most ([turned]: how many differ), [EDITED]
+ * before its name; other effects count as one of them. None for a sound never set, nor when a library sound is nearer
+ * (that one is said, as before; always when it is that very sound), unless the track has the kept sound's own effects, set otherwise.
+ */
+private fun <T> RhythmViewModel.nearKeptName(t: InstrumentTrack, kept: List<NamedSound<T>>, turned: (T) -> Int): String? {
+    if (kept.isEmpty()) return null
+    val library = nearLibrarySound(t)?.second ?: if (t.engine == InstrumentTrack.ENGINE_PLAITS && t.plaits != PlaitsPatch()) Int.MAX_VALUE else return null
+    if (library == 0) return null
+    val fx = keptFxOf(t.id)
+    return kept.mapNotNull { k ->
+        val knobs = turned(k.sound)
+        if (knobs > TURNED_KNOBS) return@mapNotNull null
+        val far = knobs + if (k.fx != fx) 1 else 0
+        val sameChain = fx != null && k.fx?.inserts?.map { it.type } == fx.inserts.map { it.type }
+        if (far > TURNED_KNOBS || (far > library && !sameChain)) null else k.name to far
+    }.minByOrNull { it.second }?.let { (name, _) -> EDITED + name }
+}
+
+/** V2-345: the mark of a kept sound with settings turned since, before its name: a tab cuts the end of what is too long. */
+internal const val EDITED = "✎ "
 
 /** The name of the kept 303 sound that is the acid's now (null: none is). */
 internal fun RhythmViewModel.keptAcidNameBody(): String? = _favorites.value.acid.firstOrNull { it.sound.sanitized() == project.value.acid.sound.sanitized() }?.name

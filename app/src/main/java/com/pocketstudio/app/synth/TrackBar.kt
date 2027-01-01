@@ -60,9 +60,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.rhythm.EDITED
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.TrackColors
@@ -77,8 +79,17 @@ import kotlinx.coroutines.launch
 internal fun trackSoundName(t: com.pocketstudio.model.InstrumentTrack): String {
     val exact = com.pocketstudio.model.guide.GuideSheets.soundName(t)
     if (exact != t.soundLabel || t.instrument != null) return exact
-    fun moved(a: List<Float>, b: List<Float>) = a.zip(b).count { (x, y) -> kotlin.math.abs(x - y) > 1e-4f }
-    val near = when (t.engine) {
+    val near = nearLibrarySound(t)?.takeIf { it.second <= TURNED_KNOBS }?.first
+    return near?.let { tr(it) } ?: exact
+}
+
+/** How many settings differ between two sounds. */
+internal fun turnedKnobs(a: List<Float>, b: List<Float>): Int = a.zip(b).count { (x, y) -> kotlin.math.abs(x - y) > 1e-4f }
+
+/** The library sound nearest track [t]'s synth or Plaits sound, and how many settings are turned since (null: a fresh sound, another engine). */
+internal fun nearLibrarySound(t: InstrumentTrack): Pair<String, Int>? {
+    val moved = ::turnedKnobs
+    return when (t.engine) {
         com.pocketstudio.model.InstrumentTrack.ENGINE_SYNTH -> {
             fun com.pocketstudio.model.SynthPatch.knobs() = sanitized().with(com.pocketstudio.model.SynthPatch.GAIN, 0.5f).values
             val mine = t.synth.knobs()
@@ -94,12 +105,11 @@ internal fun trackSoundName(t: com.pocketstudio.model.InstrumentTrack): String {
             else com.pocketstudio.model.SoundLibrary.PLAITS.filter { it.sound.model == mine.model }.map { it.name to moved(mine.knobs(), it.sound.knobs()) }
         }
         else -> emptyList()
-    }.filter { it.second <= TURNED_KNOBS }.minByOrNull { it.second }?.first
-    return near?.let { tr(it) } ?: exact
+    }.minByOrNull { it.second }
 }
 
-/** How many of a library sound's settings may be turned while the track still shows its name ([trackSoundName]). */
-private const val TURNED_KNOBS = 3
+/** How many of a library sound's settings may be turned while the track still shows its name ([trackSoundName]); a kept sound's too (V2-345). */
+internal const val TURNED_KNOBS = 3
 
 
 /** The instrument tracks for the synth screen's track bar. */
@@ -166,6 +176,10 @@ fun TrackBar(
     var menuFor by remember { mutableStateOf<InstrumentTrack?>(null) }
     // The dialogs stay open when the screen turns: kept by track id, then looked up.
     var renamingId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
+    // V2-360: a name typed then left with Retour (or a touch beside) is there again; « Annuler » and « OK » leave none.
+    // [draftOf]: the track and the name it had, so that a draft never shows on another track, nor over a name given since.
+    var draft by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var draftOf by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     var colouringId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Int?>(null) }
     val renaming = renamingId?.let { id -> ui.tracks.firstOrNull { it.id == id } }
     val colouring = colouringId?.let { id -> ui.tracks.firstOrNull { it.id == id } }
@@ -180,7 +194,10 @@ fun TrackBar(
         val seen = scroll.viewportSize
         if (seen <= 0) return@LaunchedEffect
         if (revealed[0] >= 0 && t == reveal.lastShown && scroll.value != revealed[0]) return@LaunchedEffect
-        if (t.first < scroll.value) scroll.animateScrollTo(t.first)
+        // V2-310: too wide for the row with its « Son » button, the chip comes first and whole, « Son » as far as it goes.
+        val chip = reveal.chip?.takeIf { t.last - t.first > seen && it.first >= t.first && it.last <= t.last }
+        if (chip != null) scroll.animateScrollTo(if (chip.first == t.first) chip.first else (chip.last - seen).coerceIn(t.first, chip.first))
+        else if (t.first < scroll.value) scroll.animateScrollTo(t.first)
         else if (t.last > scroll.value + seen) scroll.animateScrollTo(t.last - seen)
         reveal.lastShown = t
         revealed[0] = scroll.value
@@ -206,6 +223,8 @@ fun TrackBar(
         ui.tracks.forEach { t ->
             val selected = t.id == ui.selected
             val color = trackColor(t.color)
+            // V2-345: a kept sound with settings turned since: the tab has room for a sign, its menu and TalkBack say it in words.
+            val edited = ui.keptNames[t.id]?.takeIf { it.startsWith(EDITED) && t.id != ui.freezing && t.id !in ui.frozen }?.let { tr("%s · modifié", it.removePrefix(EDITED)) }
             Box(Modifier.shownWhen(selected)) {
                 // Hands-on audit G7: the shared chip, as tall as its two lines need at any font (it was 44 dp fixed).
                 com.pocketstudio.ui.TrackChip(
@@ -219,7 +238,7 @@ fun TrackBar(
                     },
                     color, selected,
                     touch = Modifier.combinedClickable(onClick = { if (selected) menuFor = t else ui.select(t.id) }, onLongClick = { menuFor = t }),
-                    modifier = Modifier.testTag("track_${t.id}"),
+                    modifier = Modifier.testTag("track_${t.id}").then(if (edited == null) Modifier else Modifier.semantics { stateDescription = edited }),
                     subColor = if (t.id in ui.frozen) Neon.Cyan else Neon.TextSecondary,
                     subModifier = if (t.id in ui.frozen) Modifier.testTag("track_frozen_${t.id}") else Modifier,
                     endPadding = 4.dp,
@@ -228,9 +247,12 @@ fun TrackBar(
                     } else null,
                 )
                 ScaledDropdownMenu(expanded = menuFor?.id == t.id, onDismissRequest = { menuFor = null }) {
+                    edited?.let { MenuLine(it, "track_menu_edited") }
                     ui.sheet?.let { open ->
                         DropdownMenuItem(text = { Text(tr("Fiche de la piste (couches, historique)")) }, onClick = { menuFor = null; open(t.id) }, modifier = Modifier.testTag("track_menu_sheet"))
                     }
+                    // V2-365: the Mode simple has no sheet: where the layers are is said, in place of the line that opens it.
+                    if (ui.simple && ui.sheet == null) MenuLine(tr("Les couches d'une piste sont en Mode Pro, dans « Fiche de la piste »."), "track_menu_layers")
                     ui.changeSound?.let { change ->
                         DropdownMenuItem(text = { Text(tr("Changer le son")) }, onClick = { menuFor = null; change(t.id) }, modifier = Modifier.testTag("track_menu_sound"))
                     }
@@ -308,16 +330,18 @@ fun TrackBar(
         }
     }
     renaming?.let { t ->
-        var name by androidx.compose.runtime.saveable.rememberSaveable(t.id) { mutableStateOf(com.pocketstudio.model.DefaultNames.shown(t.name)) }
+        val was = "${t.id} ${t.name}"
+        val name = if (draftOf == was) draft else com.pocketstudio.model.DefaultNames.shown(t.name)
+        val leave = { draftOf = null; renamingId = null }
         ScaledAlertDialog(
             onDismissRequest = { renamingId = null },
             title = { Text(tr("Renommer la piste")) },
             text = {
                 // n° 26 (seat E b): the name selected, so what is typed replaces it; its limit said before it cuts.
-                com.pocketstudio.app.ui.NameField(name, { name = it }, InstrumentTrack.MAX_NAME, tr("Nom"), modifier = Modifier.testTag("track_name_field"), autoFocus = true)
+                com.pocketstudio.app.ui.NameField(name, { draft = it; draftOf = was }, InstrumentTrack.MAX_NAME, tr("Nom"), modifier = Modifier.testTag("track_name_field"), autoFocus = true)
             },
-            confirmButton = { TextButton(onClick = { ui.rename(t.id, name); renamingId = null }, enabled = name.isNotBlank()) { Text(tr("OK")) } },
-            dismissButton = { TextButton(onClick = { renamingId = null }) { Text(tr("Annuler")) } },
+            confirmButton = { TextButton(onClick = { ui.rename(t.id, name); leave() }, enabled = name.isNotBlank()) { Text(tr("OK")) } },
+            dismissButton = { TextButton(onClick = leave) { Text(tr("Annuler")) } },
         )
     }
     colouring?.let { t ->
@@ -441,3 +465,10 @@ internal fun Modifier.revealEnd(): Modifier = composed {
 /** C18-rythme-339: a filter or an envelope to set: the synth, Plaits and a sound file have theirs; an instrument and the 808 none. */
 private fun hasOwnSettings(t: InstrumentTrack): Boolean = t.instrument == null &&
     (t.engine <= InstrumentTrack.ENGINE_SAMPLED || (t.engine == InstrumentTrack.ENGINE_MULTI && t.multi.pack == null))
+
+/** A line of a track's menu that is read, not touched. */
+@Composable
+private fun MenuLine(text: String, tag: String) = Text(
+    text, color = Neon.TextSecondary, style = MaterialTheme.typography.bodySmall,
+    modifier = Modifier.widthIn(max = 240.dp).padding(horizontal = 12.dp, vertical = 8.dp).testTag(tag),
+)

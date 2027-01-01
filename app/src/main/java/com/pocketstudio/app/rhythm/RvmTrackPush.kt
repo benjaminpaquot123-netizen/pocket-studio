@@ -28,7 +28,9 @@ internal fun RhythmViewModel.pushTracks(p: Project = project.value) {
         // C18-rythme-72, 434: a deleted first track is on no list, the next one is.
         val to = if (p.firstTrackDeleted) p.tracks.firstOrNull()?.id ?: 0 else 0
         _selectedTrack.value = to
+        forgetRootNotFound()  // C18-rythme-153: it was about the track gone
         if (NativeEngine.isAvailable) NativeEngine.liveTrack = to
+        movePlay(shown, to)  // C18-rythme-115: the arpeggiator shown on plays on it, as on a track touched
     }
     if (!NativeEngine.isAvailable) return
     for (id in 1 until InstrumentTrack.MAX) {

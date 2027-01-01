@@ -363,6 +363,10 @@ fun SynthScreen(
         val screenWide = maxWidth
         Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
+        // V2-334: a track just added opens at the top of its page, whichever page is shown.
+        val sidePage = rememberScrollState()
+        val page = rememberScrollState()
+        TopForAddedTrack(tracks, notesScroll, sidePage, page)
         if (notes != null && showNotes) {
             Column(
                 Modifier.fillMaxSize().verticalScroll(notesScroll).padding(if (landscape) 8.dp else 12.dp),
@@ -508,7 +512,7 @@ fun SynthScreen(
                     ChordPadsChip(chordPads) { chordPads = it }
                     OctaveControl(octave, actions)
                 }
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(if (tall) 10.dp else 8.dp)) {
+                Column(Modifier.weight(1f).verticalScroll(sidePage), verticalArrangement = Arrangement.spacedBy(if (tall) 10.dp else 8.dp)) {
                     // C18T-04 (V1-061): in the part that scrolls: above it, the key's choice squeezed the keys.
                     if (tall && !chordPads && keyLayout == KeyLayout.Scale) notes?.actions?.setHarmony?.let { KeyChooser(harmony, english, it) }
                     if (!simple) play?.let { PlayPanel(it, playActions, compact = true, modulates = modulates) }
@@ -547,7 +551,6 @@ fun SynthScreen(
             val bigLetters = simple && !tabletUpright && LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f) >= BIG_LETTERS
             var recordTall by remember { mutableStateOf(0) }
             var barTall by remember { mutableStateOf(0) }
-            val page = rememberScrollState()
             // SYNTH-6 (SONS-32): down in the sound's settings, Back takes the page up to the keys first (it left the
             // project at once); with the keys in sight, Back goes on as before.
             androidx.activity.compose.BackHandler(enabled = backOn && page.value > 0 && !keyboardInView && keyboardAbove) {
@@ -957,15 +960,27 @@ private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: Sound
     }
 }
 
+/** V2-334: the [pages] at their top when the track chosen is one that was just added; choosing or renaming a track leaves them where they are. */
+@Composable
+private fun TopForAddedTrack(tracks: TracksUi?, vararg pages: androidx.compose.foundation.ScrollState) {
+    val ids = tracks?.tracks.orEmpty().map { it.id }
+    val selected = tracks?.selected
+    var known by rememberSaveable { mutableStateOf(ids) }
+    LaunchedEffect(ids, selected) {
+        if (selected in ids && selected !in known) pages.forEach { it.scrollTo(0) }
+        known = ids
+    }
+}
+
 /**
  * SYNTH-6 (SONS-35): a slider moved makes the sound none of the presets: the browser then stays on the family it
  * showed (it opened the track's, changed height, and the sliders under it jumped away from the finger).
  */
 @Composable
 internal fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
-    // Keyed by the track's family: another track starts afresh (never the folder left open for the previous one).
+    // Keyed by the track and its family (N-76b-1: two tracks of one family are two): another track starts afresh (never the folder left open for the previous one).
     // [0] the family of the last preset shown, [1] the last favorite shown (RESTES-3: « Favoris » stays open too).
-    val last = androidx.compose.runtime.remember(ui.family) { arrayOfNulls<String>(2) } // a plain box: written while composing, read alone
+    val last = androidx.compose.runtime.remember(ui.family, ui.owner) { arrayOfNulls<String>(2) } // a plain box: written while composing, read alone
     val preset = ui.sounds.firstOrNull { it.name == ui.current }
     val favorite = ui.favorites.firstOrNull { it.name == ui.current }
     if (preset != null) { last[0] = preset.category; last[1] = null }
@@ -978,7 +993,7 @@ internal fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
     return SoundBrowserUi(
         ui.categories, ui.sounds, ui.favorites, ui.current ?: kept, ui.pick, ui.pickFavorite, ui.deleteFavorite, ui.random, ui.save,
         ui.tag, ui.describe, ui.extras, family = keep ?: ui.family, saveNamed = ui.saveNamed, nextName = ui.nextName, keptAs = ui.keptAs,
-        rename = ui.rename,
+        rename = ui.rename, owner = ui.owner,
     )
 }
 

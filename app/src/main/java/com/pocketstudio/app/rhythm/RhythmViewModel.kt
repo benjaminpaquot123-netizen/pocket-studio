@@ -851,6 +851,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         set.add(sound)
         while (set.size > TUNED_KEPT) set.remove(set.first())
     }
+    /** C18-rythme-392: track id → each volume a kept sound came with there, and the volume before it ([withOwnLevel]). */
+    internal val keptLevels = HashMap<Int, HashMap<Float, Float>>()
     fun dismissKeptAsk() { dismissKeptAskBody() }
 
     /** COQUILLE-6, DIALOG-90: a name typed for a kept sound that another one has: « Remplacer » offered, the name kept. */
@@ -2872,6 +2874,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // The scenes alone moved: the song's parts name them anew, and stay where they are.
         followPlaybackAfterHistory(if (back != null) heard?.let(back) else heard, if (back != null) null else before)
         warnLongFxOverLimit(before)
+        chooseTrackBack(before)
         loadTrackFonts()
         reloadMissingSamples()
         followCutsBack(before)

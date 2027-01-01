@@ -20,6 +20,8 @@ import com.pocketstudio.model.remixSecondsPerStep
 import com.pocketstudio.model.remixTimeAtStep
 import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.switchScene
+import com.pocketstudio.model.track
+import com.pocketstudio.model.withTrack
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -110,29 +112,27 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: I
                 _notice.value = tr("La basse de %1\$s sur l'Acid 303 : %2\$d notes.", song, notes.size)
             } else {
                 val q = project.value.on(target)
-                val style = com.pocketstudio.app.library.styleOfProject(q.name)?.let(com.pocketstudio.model.StarterWizard::style)
+                val style = (q.style ?: com.pocketstudio.app.library.styleOfProject(q.name))?.let(com.pocketstudio.model.StarterWizard::style)
                 val kind = if (voice) com.pocketstudio.model.TrackKind.Melody else com.pocketstudio.model.TrackKind.Bass
                 val next = com.pocketstudio.model.NewTracks.add(q, kind, style, false) ?: run {
                     _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")
                     return@launch
                 }
-                val added = next.tracks.first { t -> q.tracks.none { it.id == t.id } }.id
+                val added = next.tracks.firstOrNull { t -> q.tracks.none { it.id == t.id } }?.id ?: 0
                 // The first track deleted from « Mes pistes »: this one takes its place (as « Ajouter une piste »).
-                val reuse = q.firstTrackDeleted
+                val reuse = q.firstTrackDeleted && added != 0
                 val id = if (reuse) 0 else added
                 val name = com.pocketstudio.model.DefaultNames.stemTrack(if (voice) VOICE_LABEL else "Basse", song)
                 session.edit {
                     userTrack(next, added).let { r ->
                         // n° 23: the voice sings with a soft, voice-like sound at first (not the melody's test-like lead).
-                        r.copy(tracks = r.tracks.map { t ->
-                            if (t.id == added) t.copy(name = name, notes = com.pocketstudio.model.NoteClip(steps = steps, notes = notes))
-                                .let { if (voice) it.copy(synth = com.pocketstudio.model.SongMatter.VOICE_SOUND) else it } else t
-                        })
+                        r.withTrack(r.track(added).copy(name = name, notes = com.pocketstudio.model.NoteClip(steps = steps, notes = notes))
+                            .let { if (voice) it.copy(synth = com.pocketstudio.model.SongMatter.VOICE_SOUND) else it })
                     }.let { if (reuse) it.intoFirstTrack(added) else it }.on(shown)
                 }
                 pushTracks()
                 pushMixer()
-                if (reuse) pushAutomation()
+                if (id == 0) pushAutomation()
                 selectTrack(id)
                 _notice.value = if (voice) tr("La voix de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux.", song, notes.size)
                 else tr("La basse de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux.", song, notes.size)

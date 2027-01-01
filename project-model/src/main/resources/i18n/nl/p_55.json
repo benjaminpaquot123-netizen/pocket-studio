@@ -1,3 +1,7 @@
 {
-  "Place %1$d sur %2$d dans le morceau": "Plaats %1$d van %2$d in het nummer"
+  "Place %1$d sur %2$d dans le morceau": "Plaats %1$d van %2$d in het nummer",
+  "Choisis le son du pad %s et sa longueur, puis « Terminé ».": "Kies het geluid van pad %s en de lengte, dan ‘Klaar’.",
+  "Pad %s du Live : qu'est-ce que tu mets dessus ?": "Live-pad %s: wat zet je erop?",
+  "Déjà sur le pad %s : « %s ».": "Pad %s heeft al ‘%s’.",
+  "Pad %1$s : %2$s": "Pad %1$s: %2$s"
 }

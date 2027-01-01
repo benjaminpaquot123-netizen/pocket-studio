@@ -1,3 +1,7 @@
 {
-  "Place %1$d sur %2$d dans le morceau": "गाने में जगह %1$d / %2$d"
+  "Place %1$d sur %2$d dans le morceau": "गाने में जगह %1$d / %2$d",
+  "Choisis le son du pad %s et sa longueur, puis « Terminé ».": "पैड %s का साउंड और उसकी लंबाई चुनो, फिर “हो गया”।",
+  "Pad %s du Live : qu'est-ce que tu mets dessus ?": "लाइव पैड %s: इस पर क्या रखोगे?",
+  "Déjà sur le pad %s : « %s ».": "पैड %s पर पहले से “%s” है।",
+  "Pad %1$s : %2$s": "पैड %1$s: %2$s"
 }

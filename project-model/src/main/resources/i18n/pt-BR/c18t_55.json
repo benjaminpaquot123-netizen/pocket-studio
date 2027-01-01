@@ -16,7 +16,6 @@
   "Tu écoutes sans le master : le fichier, lui, passera par le master.": "Você está ouvindo sem o master: o arquivo vai passar pelo master.",
   "Pad %d de Batterie": "Pad %d da Bateria",
   "Pad %d du Live": "Pad %d do Live",
-  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "Pad %d do Live: o que você coloca nele?",
   "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "Gravado a %1$s BPM, a música está a %2$s BPM: ele não cai mais certinho no tempo.",
   "Recaler sur le tempo (%s BPM)": "Ajustar ao andamento (%s BPM)"
 }

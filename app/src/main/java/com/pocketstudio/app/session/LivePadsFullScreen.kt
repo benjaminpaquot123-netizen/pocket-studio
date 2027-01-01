@@ -263,7 +263,7 @@ private fun PadChooser(
     com.pocketstudio.ui.ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("live_pad_chooser"), scrolls = true) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             WholeWordsText(
-                tr("Pad %d du Live : qu'est-ce que tu mets dessus ?", pad + 1),
+                tr("Pad %s du Live : qu'est-ce que tu mets dessus ?", com.pocketstudio.app.padlive.padName(pad)),
                 style = MaterialTheme.typography.titleLarge, color = Neon.TextPrimary, fontWeight = FontWeight.Bold,
             )
             if (clip != null) {

@@ -1,3 +1,7 @@
 {
-  "Place %1$d sur %2$d dans le morceau": "Posto %1$d di %2$d nel brano"
+  "Place %1$d sur %2$d dans le morceau": "Posto %1$d di %2$d nel brano",
+  "Choisis le son du pad %s et sa longueur, puis « Terminé ».": "Scegli il suono del pad %s e la sua lunghezza, poi “Fatto”.",
+  "Pad %s du Live : qu'est-ce que tu mets dessus ?": "Pad live %s: cosa ci metti sopra?",
+  "Déjà sur le pad %s : « %s ».": "Il pad %s ha già “%s”.",
+  "Pad %1$s : %2$s": "Pad %1$s: %2$s"
 }

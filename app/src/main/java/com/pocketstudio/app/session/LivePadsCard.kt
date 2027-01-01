@@ -165,7 +165,7 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
         }
         Text(
             if (ui.editing == null) tr("Touche un pad pour lancer son son, retouche-le pour l'arrêter. Tout reste calé sur le temps.")
-            else tr("Choisis le son du pad %d et sa longueur, puis « Terminé ».", ui.editing + 1),
+            else tr("Choisis le son du pad %s et sa longueur, puis « Terminé ».", com.pocketstudio.app.padlive.padName(ui.editing)),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -280,7 +280,7 @@ private fun RecordingRow(secs: Float, stop: () -> Unit) {
 @Composable
 private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, String>>, actions: LivePadsActions, beatsPerBar: Int) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.testTag("live_editor")) {
-        Text(tr("Pad %1\$d : %2\$s", pad + 1, clip?.name?.let { com.pocketstudio.model.DefaultNames.shownSample(it) } ?: tr("vide")), style = MaterialTheme.typography.titleSmall)
+        Text(tr("Pad %1\$s : %2\$s", com.pocketstudio.app.padlive.padName(pad), clip?.name?.let { com.pocketstudio.model.DefaultNames.shownSample(it) } ?: tr("vide")), style = MaterialTheme.typography.titleSmall)
         Button(onClick = { actions.library(pad) }, modifier = Modifier.pressScale().fillMaxWidth().testTag("live_library")) {
             Icon(Icons.Filled.LibraryMusic, contentDescription = null)
             Text("  " + tr("Bibliothèque de sons"))

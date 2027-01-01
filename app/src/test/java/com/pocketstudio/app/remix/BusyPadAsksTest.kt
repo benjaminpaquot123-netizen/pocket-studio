@@ -62,7 +62,8 @@ class BusyPadAsksTest {
         compose.onNodeWithTag("workshop_pad_0").performClick()
         compose.onNodeWithTag("workshop_pad_busy").assertExists()
         // Was « Le pad 1 a déjà « Kick ». »: reworded so the pad number is not read as a count (CountWordsTest).
-        compose.onNodeWithText("Déjà sur le pad 1 : « Kick ».").assertExists()
+        // S-55-3 (P-55) replaces « pad 1 »: « Les messages sur un pad du Live me disent sa page et son numéro (« pad B3 ») ».
+        compose.onNodeWithText("Déjà sur le pad A1 : « Kick ».").assertExists()
         assertEquals(0, board.sent.size)
         compose.onNodeWithTag("workshop_pad_replace").performClick()
         assertEquals(sel to StemDestination.LivePad(0), board.sent.last())
@@ -94,7 +95,7 @@ class BusyPadAsksTest {
         compose.onNodeWithTag("workshop_tile_${piece.id}").performScrollTo().performClick()
         compose.onNodeWithTag("workshop_to_pads").performClick()
         compose.onNodeWithTag("workshop_pad_3").performClick()
-        compose.onNodeWithText("Déjà sur le pad 4 : « Son 4 ».").assertExists()
+        compose.onNodeWithText("Déjà sur le pad A4 : « Son 4 ».").assertExists()
         compose.onNodeWithTag("workshop_pad_next").assertDoesNotExist()
         compose.onNodeWithTag("workshop_pad_replace").performClick()
         assertEquals(StemDestination.LivePad(3), board.sent.single().second)

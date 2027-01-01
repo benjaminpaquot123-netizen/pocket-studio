@@ -302,17 +302,19 @@ private fun PadChooser(
                         androidx.compose.material3.OutlinedButton(
                             onClick = { close(); leave(); actions.edit(pad) },
                             modifier = Modifier.weight(1f).testTag("live_chooser_settings"),
+                            contentPadding = SHEET_BUTTON_PADDING,
                         ) {
-                            Icon(Icons.Filled.Tune, contentDescription = null)
-                            Text(" " + tr("Régler"), maxLines = 1)
+                            Icon(Icons.Filled.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
+                            SheetButtonWord(tr("Régler"))
                         }
                         // Step 7e: the pad's sound for every project.
                         androidx.compose.material3.OutlinedButton(
                             onClick = { actions.keep(pad); close() },
                             modifier = Modifier.weight(1f).testTag("live_chooser_keep"),
+                            contentPadding = SHEET_BUTTON_PADDING,
                         ) {
-                            Icon(Icons.Filled.BookmarkAdd, contentDescription = null)
-                            Text(" " + tr("Garder"), maxLines = 1)
+                            Icon(Icons.Filled.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+                            SheetButtonWord(tr("Garder"))
                         }
                         ClearPadButton(pad, Modifier.weight(1f).testTag("live_chooser_clear")) { actions.clear(pad); close() }
                     }
@@ -733,28 +735,38 @@ private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean, bea
         else -> Neon.TextPrimary
     }
     val name = DefaultNames.shownSample(clip.name)
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 3.dp, vertical = 8.dp)) {
-        Icon(
-            looksOf(PadLooks.nameFor(clip)).icon, contentDescription = null,
-            tint = if (state == 2) ink.copy(alpha = 0.8f) else color,
-            modifier = Modifier.size(if (big) 30.dp else 22.dp),
-        )
-        WholeWordsText(
-            // The line under it takes its room first (C18T-36, C18-langues-09).
-            name, Modifier.weight(1f, fill = false).padding(start = 7.dp, end = 7.dp, top = 4.dp), color = ink, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleMedium.copy(fontSize = if (big) 22.sp else 16.sp, lineHeight = if (big) 25.sp else 18.sp), maxLines = 2,
-        )
-        // V2-270: nearer the pad's edges than its name: « 6 Schläge » was cut in large letters.
-        com.pocketstudio.ui.FitText(
-            when {
-                state == 1 -> tr("en attente")
-                clip.oneShot -> tr("une fois")
-                else -> loopLabel(clip.beats, beatsPerBar)
-            },
-            color = ink.copy(alpha = 0.72f), style = MaterialTheme.typography.labelMedium, maxLines = 1,
-        )
+    val lineHeight = if (big) 25.sp else 18.sp
+    val iconSize = if (big) 30.dp else 22.dp
+    val lengthStyle = MaterialTheme.typography.labelMedium
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.padding(horizontal = 3.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+        // A low pad (16 of them on a small phone): the name's line comes before the icon, it was sliced in two under it.
+        val iconFits = with(androidx.compose.ui.platform.LocalDensity.current) { maxHeight >= iconSize + NAME_TOP + (lineHeight.toPx() + lengthStyle.lineHeight.toPx()).toDp() }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            if (iconFits) Icon(
+                looksOf(PadLooks.nameFor(clip)).icon, contentDescription = null,
+                tint = if (state == 2) ink.copy(alpha = 0.8f) else color,
+                modifier = Modifier.size(iconSize),
+            )
+            WholeWordsText(
+                // The line under it takes its room first (C18T-36, C18-langues-09).
+                name, Modifier.weight(1f, fill = false).padding(start = 7.dp, end = 7.dp, top = NAME_TOP), color = ink, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleMedium.copy(fontSize = if (big) 22.sp else 16.sp, lineHeight = lineHeight), maxLines = 2,
+            )
+            // V2-270: nearer the pad's edges than its name: « 6 Schläge » was cut in large letters.
+            com.pocketstudio.ui.FitText(
+                when {
+                    state == 1 -> tr("en attente")
+                    clip.oneShot -> tr("une fois")
+                    else -> loopLabel(clip.beats, beatsPerBar)
+                },
+                color = ink.copy(alpha = 0.72f), style = lengthStyle, maxLines = 1,
+            )
+        }
     }
 }
+
+/** Over a pad's name. */
+private val NAME_TOP = 4.dp
 
 /** AIL-39: in bars of the song's own measure (three beats are a bar in 3/4). */
 private fun loopLabel(beats: Int, beatsPerBar: Int) = when {

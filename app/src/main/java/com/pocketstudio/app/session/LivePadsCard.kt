@@ -373,8 +373,15 @@ private val EDITOR_BUTTON = androidx.compose.foundation.layout.PaddingValues(hor
 internal fun ClearPadButton(pad: Int, modifier: Modifier, clear: () -> Unit) {
     var asked by androidx.compose.runtime.remember(pad) { androidx.compose.runtime.mutableStateOf(false) }
     val tint = if (asked) Neon.RedText else androidx.compose.ui.graphics.Color.Unspecified
-    OutlinedButton(onClick = { if (asked) { asked = false; clear() } else asked = true }, modifier = modifier) {
-        Icon(Icons.Filled.Delete, contentDescription = null, tint = if (asked) Neon.RedText else androidx.compose.material3.LocalContentColor.current)
-        com.pocketstudio.ui.FitText(" " + if (asked) tr("Vider ?") else tr("Vider"), style = MaterialTheme.typography.labelLarge, color = tint)
+    OutlinedButton(onClick = { if (asked) { asked = false; clear() } else asked = true }, modifier = modifier, contentPadding = SHEET_BUTTON_PADDING) {
+        Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(18.dp), tint = if (asked) Neon.RedText else androidx.compose.material3.LocalContentColor.current)
+        SheetButtonWord(if (asked) tr("Vider ?") else tr("Vider"), tint)
     }
 }
+
+/** The word of a button beside its icon in a pad's sheet: three buttons a row, whole (« Régler » was left out, its icon alone). */
+@Composable
+internal fun SheetButtonWord(word: String, tint: androidx.compose.ui.graphics.Color = androidx.compose.ui.graphics.Color.Unspecified) =
+    com.pocketstudio.ui.FitText(word, Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelLarge, color = tint)
+
+internal val SHEET_BUTTON_PADDING = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 8.dp)

@@ -260,4 +260,17 @@ class P24PageVoixTest {
         compose.waitForIdle()
         compose.onNodeWithTag("audio_stretched_0").assertDoesNotExist()
     }
+
+    // V2-252, already done: « Chaque passage se distingue par son numéro. »
+
+    @Test
+    fun partsOfTheSameNameReadByTheirNumber() {
+        val page = AudioTracksUi(listOf(AudioTrack(0, "Voix", clip = first.copy(song = true))), target = RecordTarget(true, 0),
+            songParts = listOf("Refrain", "Couplet", "Refrain"), songBars = 12, partStarts = listOf(0, 64, 128))
+        show(page)
+        // Once in « Enregistrer sur », once in the take's own « Mettre au début de ».
+        for (name in listOf("1. Refrain", "2. Couplet", "3. Refrain")) {
+            assertEquals(name, 2, compose.onAllNodes(hasText(name)).fetchSemanticsNodes().size)
+        }
+    }
 }

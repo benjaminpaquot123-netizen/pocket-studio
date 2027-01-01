@@ -1,3 +1,4 @@
 {
-  "Écris des cases : la piste apparaît, et « Annuler » la retire.": "写入步进后音轨就会出现，“撤销”可将其移除。"
+  "Écris des cases : la piste apparaît, et « Annuler » la retire.": "写入步进后音轨就会出现，“撤销”可将其移除。",
+  "La boucle s'arrête quand tu quittes la grande vue : ▶ joue de nouveau tout le morceau.": "离开大视图时循环会停止：▶ 会重新播放整首歌曲。"
 }

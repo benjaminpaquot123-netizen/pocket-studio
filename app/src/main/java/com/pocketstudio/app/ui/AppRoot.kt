@@ -323,6 +323,7 @@ fun AppRoot() {
 
     LaunchPrompts(mainVm)
     PhoneLibrary(rhythmVm)
+    SmallAnswers(shell)
     val bugProject by rhythmVm.project.collectAsStateWithLifecycle()
     com.pocketstudio.app.report.BugReportHost(bugVm, com.pocketstudio.model.DefaultNames.shown(bugProject.name))
 }
@@ -348,6 +349,12 @@ private fun PhoneLibrary(rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel) 
     }
 }
 
+/** Lot P-26: what the shell does on its own after a touch on one of its pages. */
+@Composable
+private fun SmallAnswers(shell: Shell) {
+    BigViewLoopSaid(shell)
+}
+
 /** The line of a take that grows its loop. */
 @Composable
 private fun androidx.compose.foundation.layout.BoxScope.TakeLineOver(shell: Shell) {
@@ -368,3 +375,19 @@ private fun androidx.compose.foundation.layout.BoxScope.TakeLineOver(shell: Shel
 
 private const val TAKE_LINE_MS = 12_000L
 private const val TAKE_LINE_LETTERS = 1.15f
+
+/** V2-202: the big view's loop ends with it; said, never silently. */
+@Composable
+private fun BigViewLoopSaid(shell: Shell) {
+    val rhythmVm = shell.rhythmVm
+    val open by shell.showTimelineState
+    val loop by rhythmVm.songLoop.collectAsStateWithLifecycle()
+    val lit = remember { booleanArrayOf(false) }
+    LaunchedEffect(open, loop) {
+        if (open) { lit[0] = loop != null; return@LaunchedEffect }
+        if (!lit[0]) return@LaunchedEffect
+        lit[0] = false
+        val words = com.pocketstudio.model.i18n.tr("La boucle s'arrête quand tu quittes la grande vue : ▶ joue de nouveau tout le morceau.")
+        rhythmVm._notice.update { on -> if (on != null && words in on) on else listOfNotNull(on, words).joinToString("\n\n") }
+    }
+}

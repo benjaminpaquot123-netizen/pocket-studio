@@ -1,0 +1,3 @@
+parent: 7a2a2241918f6016bd8f593b97ecf7e4a1966cd9
+test: P20ChallengePanelTest#theReasonIsTheTrysOwnTempoWhenTheProjectsWouldDo, P20PaceTest#aSqueezedRollIsStillSaidTooFast
+rejoué : 2027-01-01, arbre au commit 7a2a2241918f6016bd8f593b97ecf7e4a1966cd9, gradle-file.sh, les classes entières : 12 tests, 2 rouges : P20ChallengePanelTest#theReasonIsTheTrysOwnTempoWhenTheProjectsWouldDo : « java.lang.AssertionError: expected:<[Joué à 120 BPM : cet essai garde son tempo.]> but was:<[Joué à 120 BPM : un défi va de 80 à 120.]> » ; P20PaceTest#aSqueezedRollIsStillSaidTooFast : « java.lang.AssertionError: 1 pads, 80.0 BPM, 103 ms expected:<-1> but was:<0> »

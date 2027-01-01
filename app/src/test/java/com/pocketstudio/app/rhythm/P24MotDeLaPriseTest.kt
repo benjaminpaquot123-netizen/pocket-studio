@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.human.BenchPristineRule
 import com.pocketstudio.model.AudioClip
 import org.junit.After
@@ -35,5 +36,13 @@ class P24MotDeLaPriseTest {
         val vm = open()
         P24Voice.edited(vm, "« À l'envers »") { vm.reverseAudio(0) }
         assertNotNull("nothing says the take changed", vm.done.value)
+    }
+
+    /** Nothing can be made louder in a silence: no word says it was. */
+    @Test
+    fun aSilentTakeIsNotSaidLouder() {
+        val vm = P24Voice.open(AudioClip("a.wav", "Voix", 4.0, loopSteps = 32, bpm = 120.0), Pcm(FloatArray(192_000), 1, 48_000))
+        P24Voice.edited(vm, "« Volume au max »") { vm.normalizeAudio(0) }
+        assertNull(vm.done.value)
     }
 }

@@ -92,6 +92,28 @@ class P31BibliothequeTest {
         assertEquals(listOf("e", "f", "z"), listOf("z", "e", "f").sortedBy { top("library_pack_$it") })
     }
 
+    /** V2-350: « Je rouvre la bibliothèque : la tuile des favoris est à la même place qu'avant. » */
+    @Test
+    fun openedAgainTheFavouritesAreWhereTheyWere() {
+        val style = StarterWizard.STYLES.first { it.packs.isNotEmpty() }
+        val ready = PacksUi(IndexState.Ready(PackIndex(style.packs.map { entry(it) })))
+        var opening by mutableStateOf(0)
+        ui = ui.copy(styleId = style.id)
+        compose.setContent {
+            androidx.compose.runtime.key(opening) {
+                CompositionLocalProvider(LocalFoldStore provides remember { MemoryFoldStore() }) { PocketStudioTheme { LibraryScreen(ui, LibraryActions()) } }
+            }
+        }
+        compose.waitForIdle()
+        val first = top("library_sounds")
+        ui = ui.copy(packs = ready)
+        compose.waitForIdle()
+        opening++
+        compose.waitForIdle()
+        assertTrue("control: the news are there", there("library_news"))
+        assertEquals(first, top("library_sounds"), 0.5f)
+    }
+
     private val ids = listOf("a", "b", "c", "d", "e", "f")
     private fun places() = ids.associateWith { top("library_pack_$it") }
 

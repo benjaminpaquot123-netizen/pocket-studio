@@ -162,6 +162,40 @@ class P20TakeBackTest {
         assertTrue("« annuler » asks first", there("padlive_undo_confirm"))
     }
 
+    /** Its brick, reached meanwhile: asked too. */
+    @Test
+    fun leftWhileTheLoopGoesToItsBrickUndoStillAsks() {
+        val vm = shown()
+        take(vm)
+        val free = slowPhone()
+        assertTrue(vm.padLive.played.placeInBrick())
+        compose.waitForIdle()
+        show(false)
+        free.countDown()
+        until("in its brick") { vm.project.value.audioTracks.any { it.clip != null } }
+        show(true)
+        undo()
+        assertTrue("« annuler » asks first", there("padlive_undo_confirm"))
+    }
+
+    /** Witness: something else was done after the take was on its pad: « annuler » takes that back, no take. */
+    @Test
+    fun anotherStepMadeMeanwhileIsNotTakenForTheTake() {
+        val vm = shown()
+        take(vm)
+        val free = slowPhone()
+        assertTrue(vm.padLive.played.placeOnPad())
+        compose.waitForIdle()
+        show(false)
+        free.countDown()
+        onItsPad(vm)
+        vm.session.edit { it.copy(tempoBpm = it.tempoBpm + 7) }
+        show(true)
+        undo()
+        assertTrue("no question about a take", !there("padlive_undo_confirm"))
+        assertTrue("the take stays", vm.project.value.live.at(1) != null)
+    }
+
     /** Witness: the take went to a brick meanwhile, then a sound comes on a pad: that sound is no take. */
     @Test
     fun aSoundPutOnAPadAfterABrickIsNotTakenForTheTake() {

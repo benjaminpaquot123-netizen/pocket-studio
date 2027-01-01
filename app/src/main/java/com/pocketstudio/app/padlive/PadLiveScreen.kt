@@ -57,6 +57,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -272,6 +273,8 @@ fun PadLiveScreen(
     val keptTake = LocalViewModelStoreOwner.current?.let { viewModel<KeptTakeUndo>(it) }
     val takeUndo = remember(keptTake) { keptTake?.again(ui) ?: TakeUndo() }
     LaunchedEffect(ui.takeDone, ui.played, ui.pads, ui.message, ui.canUndo, ui.tempoBpm, ui.song) { takeUndo.follow(ui) }
+    val atLeaving by androidx.compose.runtime.rememberUpdatedState(ui to actions)
+    DisposableEffect(keptTake) { onDispose { keptTake?.left(atLeaving.first) } }
     LaunchedEffect(takeUndo.placing) {
         if (takeUndo.placing) {
             kotlinx.coroutines.delay(TAKE_PLACING_MS)
@@ -1674,10 +1677,51 @@ internal object KeptPerf {
 internal class KeptTakeUndo : androidx.lifecycle.ViewModel() {
     private var kept = TakeUndo()
 
+    /** P-20: Pad Live as it was left while a take went to its place. */
+    private var left: PadLiveUi? = null
+
+    /** Pad Live is left on [ui]. */
+    fun left(ui: PadLiveUi) {
+        kept.follow(ui)
+        left = ui.takeIf { kept.placing }
+    }
+
     /** The take noted before Pad Live was left, as long as [ui] is still the song it was put in; else a new page. */
     fun again(ui: PadLiveUi): TakeUndo {
-        if (kept.what != null) kept.follow(ui)
-        if (kept.what == null || kept.placing) kept = TakeUndo()
+        if (kept.placing) arrived(ui) else if (kept.what != null) kept.follow(ui)
+        left = null
+        if (kept.what == null && !kept.placing) kept = TakeUndo()
         return kept
+    }
+
+    /**
+     * P-20, R-n12-padlive: the take left on its way is on its pad now, in its brick (its word was said elsewhere), or still
+     * on its way. Anything else changed meanwhile: « annuler » would take that back, not the take.
+     */
+    private fun arrived(ui: PadLiveUi) {
+        val from = left
+        when {
+            from == null || from.tempoBpm != ui.tempoBpm -> kept.stopPlacing()
+            sameStep(from.song?.undoKey(), ui.song?.undoKey()) -> kept.follow(ui)
+            ui.canUndo && from.pads == ui.pads && onlyABrickMore(from.song, ui.song) ->
+                kept.follow(
+                    PadLiveUi(
+                        pads = ui.pads, states = ui.states, page = ui.page, pack = ui.pack, playing = ui.playing, tempoBpm = ui.tempoBpm,
+                        beatsPerBar = ui.beatsPerBar, canUndo = true, played = ui.played, takeDone = ui.takeDone, perfSeconds = ui.perfSeconds,
+                        takeSeconds = ui.takeSeconds, reserved = ui.reserved,
+                        // In the words [TakeUndo.follow] knows a brick by: said on another screen, not here.
+                        message = tr("Ta prise est dans une brique du Live (Plus › Briques)."),
+                    ),
+                )
+            else -> kept.stopPlacing()
+        }
+    }
+
+    private fun onlyABrickMore(from: com.pocketstudio.model.Project?, now: com.pocketstudio.model.Project?): Boolean {
+        if (from == null || now == null) return false
+        fun clips(p: com.pocketstudio.model.Project) = p.audioTracks.mapNotNull { it.clip?.file }
+        // All else as it was (a brick writes its track, its strip and its scene).
+        val was = now.copy(audioTracks = from.audioTracks, mixer = from.mixer, scenes = from.scenes, live = from.live, livePadsPending = from.livePadsPending)
+        return (clips(now) - clips(from).toSet()).size == 1 && sameStep(from.undoKey(), was.undoKey())
     }
 }

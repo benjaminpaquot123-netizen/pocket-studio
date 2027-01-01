@@ -114,4 +114,26 @@ Restes mineurs, aucun corrigé ici :
 - P-41 : S-76-1 (`LibraryScreen.kt:617`) et S-44-3 (`LaunchChoice.kt:389`, 28.dp) sont toujours là.
 - P-10 et P-49 : commentaires périmés (`RemixScreen.kt:354`, `CutModel.kt` vers 291 et 742) ; `P49CutAskTest.kt:160` ne dit pas pourquoi `halved = false` ; un bout coché puis coupé reste coché à l'écran sans que le projet le garde (ancien).
 
-Pré-vol, captures et CI : écrits après le verdict, pour ne pas périmer les morceaux.
+## Pré-vol large, premier passage
+Tête `983207cc3f` (traces posées), juge **1175**, 0 fusion sans trace.
+
+| Morceau | Résultat |
+|---|---|
+| `rejeux-1` | vert, 2445 s |
+| `filtres` | vert, 575 s (87 filtres, 120 classes, 633 tests, 2 sautés) |
+| `traces` | vert, 1551 s |
+| `prevol-modele` | vert, 365 s |
+| `prevol-controles` | vert, 689 s |
+| `prevol-garde` | vert, 1032 s |
+| `prevol-classes` | **rouge**, 1356 s : 1 test sur 944 |
+
+Le rouge : `RepPadliveCoucheTest#aLargeTextCutsNothingNewOnAnotherScreen`, « cut in a large text (1): [692x336 2.0 ar: حلقة Acid 303] ».
+Mesuré par rejeu de la classe (6 tests) : tête du paquet rouge ; `bf0b5b7fa5` (P-68) rouge ; son parent `b79d728304` vert.
+Cause : P-68 remplace « لوب Acid 303 » par « حلقة Acid 303 » (S-63-4, un seul mot arabe pour la boucle) ; ce nom ne tient plus sur le pad 2 de Pad Live, téléphone couché de 692x336, texte à 200 %.
+P-68 ne peut pas être décroché seul : P-49 et P-14 le contiennent.
+
+Remède proposé, essayé sans être commité (6 tests, 0 rouge) : dans ce test, ligne « 692x336 2.0 », `ar=7` devient `ar=2,7`. La coupe reste à l'écran : c'est une tolérance de plus, comme celle déjà écrite pour l'arabe à 752x336 et 640x336 au même texte. L'autre voie est une correction d'appli (place du nom ou mot plus court). Au chef de trancher.
+
+## Ce qui n'est pas vert
+- `prevol-classes`, ci-dessus. Toute correction change le code : les morceaux sont à rejouer.
+- CI complète : pas lancée. Captures périmées : pas encore comptées.

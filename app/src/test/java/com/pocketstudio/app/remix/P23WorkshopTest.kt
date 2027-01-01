@@ -106,6 +106,34 @@ class P23WorkshopTest {
         return board.store.pieces("a").first().id
     }
 
+    /** V2-233: « En arabe, le nom de mes bouts est en arabe, « Voix » compris. » */
+    @Test
+    fun theNameThatTheAppGaveIsSaidInArabic() {
+        val id = arabic()
+        val mine = board.store.pieces("a")[1].id
+        board.store.rename("a", mine, "Voix de Léa")
+        show(listOf(WorkshopTestKit.song(tmp.root, "a", "Une chanson")))
+        assertTrue("« ${words("workshop_tile_$id")} »", "الغناء · الجملة 1" in words("workshop_tile_$id"))
+        assertTrue("a name of one's own is left as it is", "Voix de Léa" in words("workshop_tile_$mine"))
+    }
+
+    /** V2-233: the piece's sheet and the search say the same name; opened and closed, it renames nothing. */
+    @Test
+    fun theSheetAndTheSearchSayTheArabicName() {
+        val id = arabic()
+        val stored = board.store.pieces("a").first().name
+        show(listOf(WorkshopTestKit.song(tmp.root, "a", "Une chanson")))
+        compose.onNodeWithTag("workshop_more_$id").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue("« ${words("piece_sheet_name")} »", "الغناء · الجملة 1" in words("piece_sheet_name"))
+        compose.onNodeWithTag("piece_sheet_close").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals("opened and closed, the sheet renamed the piece", stored, board.store.pieces("a").first().name)
+        compose.onNodeWithTag("workshop_search").performTextReplacement("الجملة 1")
+        compose.waitForIdle()
+        assertTrue("not found by the name it shows", there("workshop_tile_$id"))
+    }
+
     /** The card is green while its piece plays (beside its colour, clear of the outline and of the words). */
     private fun lit(tag: String): Boolean {
         val map = compose.onNodeWithTag(tag).captureToImage().toPixelMap()

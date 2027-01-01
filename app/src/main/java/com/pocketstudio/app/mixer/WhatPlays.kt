@@ -128,6 +128,25 @@ fun laneModeText(lane: AutomationLane): String {
 }
 
 /**
+ * Strip [ch] is not heard: muted, or another one soloed. The engine's rule (Mixer.cpp updateTargets): a pad is heard through
+ * the drums' strip, a soloed pad keeps the drums' strip on; the master and the buses are never « muted » here.
+ */
+private fun silentStrip(channels: List<com.pocketstudio.model.Channel>, ch: Int): Boolean {
+    val anyPadSolo = channels.indices.any { Mixer.isPad(it) && channels[it].solo }
+    val anySolo = anyPadSolo || channels.indices.any { !Mixer.isPad(it) && it != Mixer.MASTER && channels[it].solo }
+    val drums = channels.getOrNull(0)
+    if (ch == Mixer.MASTER || ch < 0) return false
+    val s = channels.getOrNull(ch) ?: return false
+    if (s.mute) return true
+    return when {
+        Mixer.isPad(ch) -> drums?.mute == true ||
+            !(if (anyPadSolo) s.solo || drums?.solo == true else !anySolo || drums?.solo == true)
+        ch == 0 -> anySolo && !s.solo && !anyPadSolo
+        else -> anySolo && !s.solo
+    }
+}
+
+/**
  * F38-B, DIALOG-140: who plays where, each part of the song in order with the tracks heard in it: lit there, and with
  * notes or a sound in that part (lot REP-MIX, T12-74: an empty track was said to play); the remix by its song's name.
  */
@@ -140,13 +159,15 @@ fun whoPlaysWhere(p: Project): List<Pair<String, List<String>>> {
     ) + p.instrumentTracks.map { com.pocketstudio.model.SongPart.inst(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) } +
         p.audioTracks.map { com.pocketstudio.model.SongPart.audio(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) } +
         listOfNotNull((com.pocketstudio.model.SongPart.REMIX to listOf(tr("Remix"), p.remix.name).filter { it.isNotBlank() }.joinToString(" · ")).takeIf { p.remix.setId != null })
+    // S-mix-2: a track muted in the Mix, or left out by another one's solo, is not heard: not said to play.
+    val heard = tracks.filter { (key, _) -> com.pocketstudio.model.channelOfKey(key)?.let { silentStrip(p.mixer.channels, it) } != true }
     val remix = p.remixSpans()
     val spans = p.audioTracks.associate { it.id to p.audioSpans(it.id) }
     return p.song.mapIndexed { i, part ->
         val filled = filledKeys(p, part, spans.filterValues { it.getOrNull(i).orEmpty().isNotEmpty() }.keys) +
             listOfNotNull(com.pocketstudio.model.SongPart.REMIX.takeIf { remixPlays(p, part, remix.getOrNull(i).orEmpty()) })
         val label = all.getOrNull(part.scene)?.label?.takeIf { it.isNotBlank() }?.let { " · " + com.pocketstudio.model.Scene.shownLabel(it) }.orEmpty()
-        "${i + 1}. " + com.pocketstudio.model.Scene.NAMES.getOrElse(part.scene) { "?" } + label to tracks.filter { part.plays(it.first) && it.first in filled }.map { it.second }
+        "${i + 1}. " + com.pocketstudio.model.Scene.NAMES.getOrElse(part.scene) { "?" } + label to heard.filter { part.plays(it.first) && it.first in filled }.map { it.second }
     }
 }
 
@@ -213,22 +234,7 @@ fun whatPlaysGroups(p: Project, scene: Int?, strips: List<StripInfo>, onlyCh: In
             Where.Lane(i), false, "act_lane_$i", elsewhere = true,
         )
     }.groupBy({ it.first }, { it.second })
-    // The engine's rule (Mixer.cpp updateTargets): a pad is heard through the drums' strip, a
-    // soloed pad keeps the drums' strip on; the master and the buses are never « muted » here.
-    val anyPadSolo = channels.indices.any { Mixer.isPad(it) && channels[it].solo }
-    val anySolo = anyPadSolo || channels.indices.any { !Mixer.isPad(it) && it != Mixer.MASTER && channels[it].solo }
-    val drums = channels.getOrNull(0)
-    fun silent(ch: Int): Boolean {
-        if (ch == Mixer.MASTER || ch < 0) return false
-        val s = channels.getOrNull(ch) ?: return false
-        if (s.mute) return true
-        return when {
-            Mixer.isPad(ch) -> drums?.mute == true ||
-                !(if (anyPadSolo) s.solo || drums?.solo == true else !anySolo || drums?.solo == true)
-            ch == 0 -> anySolo && !s.solo && !anyPadSolo
-            else -> anySolo && !s.solo
-        }
-    }
+    fun silent(ch: Int): Boolean = silentStrip(channels, ch)
     val byCh = acts.groupBy { it.ch }
     return (byCh.keys + elsewhere.keys).distinct().mapNotNull { ch ->
         val list = byCh[ch].orEmpty()

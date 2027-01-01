@@ -123,6 +123,6 @@ class P25GesteDitTest {
         vm.setChannelPan(1, 0.4f)
         val lane = vm.project.value.automation.single()
         assertEquals(AutomationLane.SONG, lane.mode)
-        assertEquals(0.4f, lane.songValues.getOrNull(140 / (if (lane.songPerBeat) 4 else 16)) ?: -9f, 1e-6f)
+        assertEquals("a pan of 0.4 on a curve of 0 to 1", 0.7f, lane.songValues.getOrNull(140 / (if (lane.songPerBeat) 4 else 16)) ?: -9f, 1e-6f)
     }
 }

@@ -1,0 +1,4 @@
+rejoué sur e989acc82e4975bf12bfeb11ff70e5e70d8e9bef (parent de 48c14ed0a291ce5232f49d891b8d05b138c9b07b) : :app:testDebugUnitTest --tests *.P17LoopNameTest
+ROUGE P17LoopNameTest#onItSaysWhichPartsItLoops : org.junit.ComparisonFailure: expected:<[Boucle de A à B]> but was:<[]>
+ROUGE P17LoopNameTest#onItSaysWhichPartItLoops : org.junit.ComparisonFailure: expected:<[Boucle sur B]> but was:<[]>
+ROUGE P17LoopNameTest#offItSaysItLoopsAPart : org.junit.ComparisonFailure: expected:<[Boucler une partie du morceau]> but was:<[]>

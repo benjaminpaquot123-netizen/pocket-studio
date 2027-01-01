@@ -143,4 +143,13 @@ class P44OpeningTest {
 
     @Test
     fun control_nothingMissing() = assertEquals(came, back(song(2)))
+
+    @Test
+    fun aSoundOnlyAKeptVersionNamesIsSaidToo() {
+        val p = song(1)
+        val version = SongVersion(song = listOf(SongPart(0)), scenes = listOf(Scene("A", drums = DrumPattern().let { d -> d.copy(lanes = d.lanes.mapIndexed { i, l -> if (i == 0) l.copy(sample = PadSample("vieux.wav", "Vieux")) else l }) })))
+        val q = p.copy(songVersions = listOf(version))
+        assertTrue("control", "vieux.wav" in q.sanitized().versionSampleFiles && "vieux.wav" !in q.sanitized().sampleFiles)
+        assertEquals("$came $oneSound", back(q))
+    }
 }

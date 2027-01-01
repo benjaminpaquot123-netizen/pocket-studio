@@ -628,11 +628,12 @@ private val KATAKANA = Regex("エフェクト(?=[\\u30A1-\\u30FA\\u30FC]{3})|[\\
 /** The course's own words the dictionary does not know (« dotted line », at each step that places notes). */
 private val COURSE_WORDS = Regex("虚线")
 
-/** [text] with what a line must not cut held together, in the languages whose lines break inside the words. */
+/** [text] with what a line must not cut held together, in the languages whose lines break inside the words, or what must read in order. */
 internal fun glued(text: String): String = when (com.pocketstudio.model.i18n.I18n.lang) {
     com.pocketstudio.model.i18n.Lang.ZH_CN, com.pocketstudio.model.i18n.Lang.JA -> held(text, wordsOf(text) + (KATAKANA.findAll(text) + COURSE_WORDS.findAll(text)).map { it.range })
     com.pocketstudio.model.i18n.Lang.KO -> held(text, emptyList()).replace(IN_HANGUL, GLUE)
-    else -> text
+    // P-65, N-5-partage-2: in an Arabic sentence, « 84 BPM » read « BPM 84 ».
+    else -> com.pocketstudio.app.export.wholeFigures(text)
 }
 
 /** [text] with each of [words], and each number with its counter ([COUNTED]), in one piece. */

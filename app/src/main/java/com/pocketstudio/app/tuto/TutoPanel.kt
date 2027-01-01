@@ -1704,8 +1704,13 @@ private val CHAPTERS_WIDTH = 78.dp
 private const val WHY_PINNED_SCREEN = 480
 
 /** L29-TUTO-2, TUTOA-50: in Facile, the trade words of the step's words explained, one plain line each, under them. */
-private fun plainNotes(ui: TutoUi): String =
-    TutoKit.plainNotes(ui.current.textFor(ui.progress.level), ui.progress.level).joinToString("") { "\n" + tr(it) }
+private fun plainNotes(ui: TutoUi): String {
+    val level = ui.progress.level
+    fun of(s: com.pocketstudio.model.tuto.TutoStep) = TutoKit.plainNotes(s.textFor(level), level)
+    // P-65, S-56-8: « 909, 808… : des machines… » was read at up to 17 steps of one course: at the first that names one.
+    val machinesSaid by lazy { ui.chapters.asSequence().flatMap { it.steps }.firstOrNull { TutoKit.PLAIN_MACHINES in of(it) }?.id != ui.current.id }
+    return of(ui.current).filterNot { it == TutoKit.PLAIN_MACHINES && machinesSaid }.joinToString("") { "\n" + tr(it) }
+}
 
 /** The courses' first step, « ton kit est déjà celui du style… Tu n'as rien à régler »: no kit offer under it. */
 private const val READY_STEP = "ready"

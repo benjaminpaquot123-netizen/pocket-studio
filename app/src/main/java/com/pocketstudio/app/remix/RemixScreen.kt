@@ -1061,7 +1061,8 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         }
         ui.plan?.takeIf { it.parts.isNotEmpty() }?.let { plan -> Placement(plan, r.atStep, ui.songSteps, actions.setAt) }
         // The song's own start (its bar heard first): not where it comes in, said so.
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // C18-remix-191: with no tempo there are no bars to count: no false number, the reason instead.
+        if (r.songBpm > 0) Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 tr("Partir de la mesure %d de la chanson", r.startBar + 1),
                 Modifier.weight(1f).testTag("remix_start_bar"), style = MaterialTheme.typography.bodyMedium,
@@ -1074,7 +1075,10 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
             IconButton(onClick = { actions.setStartBar(r.startBar + 1) }, enabled = r.startBar < last, modifier = Modifier.testTag("remix_bar_next")) {
                 Icon(Icons.Filled.Add, contentDescription = tr("Mesure suivante"))
             }
-        }
+        } else Text(
+            tr("Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début."),
+            style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("remix_start_unknown"),
+        )
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(tr("Vers le pad :"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             listOf(1, 2, 4).forEach { b ->
@@ -1128,7 +1132,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         // Said where the user just touched: the cut's progress, its pad, or why it failed.
         if (sent == null) PadAnswer(ui, actions, follow = false)
         Text(
-            tr("La chanson part de la mesure choisie (trait vert) : touche une forme d'onde pour partir de là.") + " " +
+            (if (r.songBpm > 0) tr("La chanson part de la mesure choisie (trait vert) : touche une forme d'onde pour partir de là.") + " " else "") +
                 tr("« → Pad » copie les mesures choisies sur un pad libre (jamais sur un son que ton rythme joue), « → Live » sur un pad live libre (Live › Pads) pour lancer et couper chaque partie en rythme."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )

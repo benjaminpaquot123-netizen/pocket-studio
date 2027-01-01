@@ -113,5 +113,19 @@ class P11AcidScreenTest {
 
     private fun nodes(tag: String) = nodes().any { it.config.getOrNull(SemanticsProperties.TestTag) == tag }
 
+    /** V2-178: « J'arme l'enregistrement pendant la lecture : la consigne dit seulement de tourner un bouton. » */
+    @Test
+    fun armedWhilePlayingItOnlyAsksForAKnob() {
+        show(playing = true, recording = true)
+        assertFalse("it still asks to start the playback", says("Lance la lecture"))
+        assertTrue(says("Tourne un bouton : son mouvement s'enregistre"))
+    }
+
+    @Test
+    fun control_armedWhileStoppedItAsksToPlay() {
+        show(recording = true)
+        assertTrue(says("Lance la lecture et tourne un bouton"))
+    }
+
     private fun distance(a: Int, b: Int) = listOf(16, 8, 0).sumOf { kotlin.math.abs(((a shr it) and 255) - ((b shr it) and 255)) }
 }

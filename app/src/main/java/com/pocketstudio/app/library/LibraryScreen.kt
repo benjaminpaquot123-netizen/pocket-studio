@@ -610,6 +610,12 @@ private fun StylePackOffer(ui: LibraryUi, actions: LibraryActions, arrived: Set<
     }
 }
 
+/** V2-295: by the names as shown, in the alphabetical order of the language read (É with E). */
+private fun sortedForReading(packs: List<com.pocketstudio.model.PackEntry>): List<com.pocketstudio.model.PackEntry> {
+    val order = java.text.Collator.getInstance(com.pocketstudio.model.i18n.I18n.lang.locale)
+    return packs.sortedWith { a, b -> order.compare(packShown(a.name), packShown(b.name)) }
+}
+
 /** Every pack of the index: installed (its size, delete), downloading, or to download. */
 @Composable
 private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String>, show: (String) -> Unit = {}) {
@@ -638,7 +644,7 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String
                         Text(" " + if (all.size == 1) tr("Tout télécharger (1 pack, %s)", size) else tr("Tout télécharger (%1\$d packs, %2\$s)", all.size, size))
                     }
                 }
-                index.index.packs.sortedBy { it.name.lowercase() }.forEach { entry ->
+                sortedForReading(index.index.packs).forEach { entry ->
                     val installed = packs.installed.any { it.id == entry.id }
                     val progress = packs.downloading[entry.id]
                     val outdated = entry.id in packs.outdated

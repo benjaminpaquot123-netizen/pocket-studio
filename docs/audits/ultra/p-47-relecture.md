@@ -1,10 +1,10 @@
 # P-47 : relecture neuve
 
-relu : a84efc138b5e89a67a38ec2e6d1b6682c7945995
+relu : db71934a8c8cd4e24fb55bf4c366bcd472833611
 Faite par des lecteurs neufs, en lecture seule : un premier sur le lot, un second sur `90d3ae4a67` (lot entier), puis les corrections jusqu'à `8de3382504`, puis `475d176501`, le dernier code. Après ce commit, seuls des textes et des preuves ont changé, relus par le correcteur et non par le lecteur neuf. Les rouges ont été rejoués par le correcteur, sur le parent de chaque vert, dans un arbre à part.
 
 ## Trouvailles
-1. Grave, S-13-4 : une prise allant au bout de ses mesures perdait jusqu'à une seconde (né du lot) : corrigé, `54b9169c85`.
+1. Grave, **corrigé** (54b9169c85). S-13-4 : une prise allant au bout de ses mesures perdait jusqu'à une seconde (né du lot). Rejeu : `P47DecompteRalentiTest#theLastBarIsRecordedToItsEnd`.
 2. S-17-2 : un toucher très court allumait et éteignait d'un coup, peut-être muet : corrigé, `8de3382504`.
 3. S-17-2, « Répéter » : le second doigt posé juste après un toucher court était perdu (né de la correction 2) : corrigé, `475d176501`.
 4. S-80-2, deux touches MIDI ou sous la pédale : corrigé, `79840fde0b`.

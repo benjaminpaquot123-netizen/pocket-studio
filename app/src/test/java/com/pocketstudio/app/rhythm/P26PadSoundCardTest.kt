@@ -58,6 +58,7 @@ class P26PadSoundCardTest {
                         importZip = on("import_zip"), importFolder = on("import_folder"),
                         openSlicer = on("open_slicer"), removeSample = on("remove_sample"), openLibrary = on("open_library"),
                         keepInLibrary = on("pad_keep_library"), toKeyboard = on("pad_to_keyboard"), openPadEffects = on("pad_effects"),
+                        resampleSong = { bars -> done += "resample $bars on $selected" },
                         editSample = { _, _ -> done += "edit on $selected" },
                     ),
                     simple = simple,
@@ -114,5 +115,17 @@ class P26PadSoundCardTest {
         slider.performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(width / 4f, 0f)); up() }
         compose.waitForIdle()
         assertEquals("[edit on 0]", done.distinct().toString())
+    }
+
+    /** « Capturer tout le morceau » asks first: the question is for the pad held too. */
+    @Test
+    fun theWholeSongIsCapturedOnThePadHeld() {
+        card()
+        compose.onNodeWithTag("edit_sample").performClick()
+        compose.waitForIdle()
+        heldThenTouched("resample_2")
+        compose.onNodeWithTag("resample_confirm").performClick()
+        compose.waitForIdle()
+        assertEquals("[resample 2 on 0]", done.toString())
     }
 }

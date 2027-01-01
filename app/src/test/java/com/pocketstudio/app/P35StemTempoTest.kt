@@ -93,7 +93,8 @@ class P35StemTempoTest {
         val dir = oldSong()
         finds(0.0, 0.0)
         StemStore.touch(StemStore.read(dir)!!)
-        assertEquals(124.0, finerSet { "analysis" in File(dir, "stems.json").readText() }.info.bpm, 0.0)
+        // touch() already writes « "analysis":1 »: only version 2 says that the analysis behind the list is over.
+        assertEquals(124.0, finerSet { "\"analysis\":2" in File(dir, "stems.json").readText() }.info.bpm, 0.0)
         assertEquals(1, analyses)
         StemStore.commit(dir, "Neuve", 60.0, SongInfo(bpm = 90.0))
         assertEquals(90.0, StemStore.list(app).single().info.bpm, 0.0)

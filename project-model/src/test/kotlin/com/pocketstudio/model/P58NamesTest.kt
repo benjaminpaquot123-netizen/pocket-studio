@@ -92,6 +92,18 @@ class P58NamesTest {
         }
     }
 
+    /** S-assistant-1: « Loop » and « Double », typed by the user. */
+    @Test
+    fun aTrackTheUserCallsLoopStaysLoop() {
+        for (l in Lang.entries) for (name in listOf("Loop", "Double", "Loop 2")) assertEquals(l.code, name, speaking(l) { DefaultNames.shown(name) })
+    }
+
+    /** The assistant's own tracks are still said in every language. */
+    @Test
+    fun control_theAssistantsTracksFollowTheLanguage() {
+        for (l in others) for (fr in listOf(StarterWizard.LOOP_TRACK, StarterWizard.DOUBLE_TRACK)) assertEquals(said(l, fr), speaking(l) { DefaultNames.shown(fr) })
+    }
+
     private companion object {
         val MARKS = setOf(Character.NON_SPACING_MARK.toInt(), Character.COMBINING_SPACING_MARK.toInt())
     }

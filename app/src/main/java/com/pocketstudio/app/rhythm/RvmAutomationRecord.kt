@@ -23,10 +23,47 @@ internal class CurveMemory {
     var was: Project? = null
     /** Each setting's last move written along the song (its step): the next one soon after goes on with the same gesture. */
     val lastMoves = HashMap<AutoTarget, Int>()
+    /** S-61-3: the gestures that wrote a curve, oldest first: « Annuler » and « Rétablir » go through each in one touch. */
+    private val gestures = ArrayDeque<Gesture>()
+    /** An undo or a redo is under way: it changes the project, and ends no gesture. */
+    var stepping = false
 
-    /** [p] is about to change. */
-    fun seen(p: Project) {
+    /** [p] is about to change, [depth] undo steps behind it. */
+    fun seen(p: Project, depth: Int) {
         before = p
+        // A gesture undone, then another edit: it cannot be redone any more.
+        if (!stepping) gestures.removeAll { it.depth >= depth }
+    }
+
+    /** A move of [target] wrote a curve: from [before] ([depth] undo steps) to [after] ([depthAfter]), [was] the project just before the move. */
+    fun moved(target: AutoTarget, was: Project?, before: Project, depth: Int, after: Project, depthAfter: Int) {
+        val at = android.os.SystemClock.uptimeMillis()
+        val last = gestures.lastOrNull()?.takeIf { was === it.after && at - it.at <= GESTURE_MS }
+        if (last != null && (target in last.targets || target in last.beside)) {
+            last.targets += target
+            last.after = after
+            last.depthAfter = depthAfter
+            last.at = at
+            return
+        }
+        // Another knob turned with it: its own touch, the two turned together stay two at most.
+        gestures += Gesture(before, depth, after, depthAfter, at, mutableSetOf(target), last?.let { it.targets + it.beside }.orEmpty())
+        if (gestures.size > GESTURES) gestures.removeFirst()
+    }
+
+    /** The gesture [p] ends, [depth] undo steps behind it. */
+    fun endedAt(p: Project, depth: Int): Gesture? = gestures.lastOrNull { it.depthAfter == depth && it.after == p }
+
+    /** The gesture undone that starts from [p]. */
+    fun startedAt(p: Project, depth: Int): Gesture? = gestures.firstOrNull { it.depth == depth && it.before == p }
+
+    /** One gesture: the project [before] it ([depth] undo steps) and [after] it; [beside]: the settings moved along with it. */
+    class Gesture(val before: Project, val depth: Int, var after: Project, var depthAfter: Int, var at: Long, val targets: MutableSet<AutoTarget>, val beside: Set<AutoTarget>)
+
+    private companion object {
+        /** As long without a move, the next one is a new gesture (as the undo steps of one knob). */
+        const val GESTURE_MS = 600L
+        const val GESTURES = 32
     }
 }
 
@@ -61,12 +98,18 @@ internal fun RhythmViewModel.recordAutomation(target: AutoTarget, value: Float, 
     if (curvesHidden(target)) return
     gestureOn = true
     curveMemory.was = was
+    val now = project.value
+    val depth = session.undoDepth
+    // The move itself is a step of its own already, or went into the one before it.
+    val own = was != null && was !== now && (session.undoTop as? Pair<*, *>)?.first === was
     try {
         recordGesture(target, value, drumLoopStep(target), NativeEngine.songStep())
     } finally {
         gestureOn = false
         curveMemory.was = null
     }
+    if (!_recording.value && project.value !== now)
+        curveMemory.moved(target, was, if (own && was != null) was else now, if (own) depth - 1 else depth, project.value, session.undoDepth)
 }
 
 /** The Mode simple shows neither the curves nor their « Enregistrer », left on in the Mode Pro: only the 303's own take writes some (C18-rythme-297). */

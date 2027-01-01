@@ -634,7 +634,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Lot 1: no project open (the last one deleted): a blank one in memory, never written.
         // REV-L680: nor over a project that could be neither read nor moved aside.
         persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
-    ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value) } }
+    ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value, session.undoDepth) } }
     val project: StateFlow<Project> = session.project.also { com.pocketstudio.app.mixer.SongCurves.song = it }
 
     /**
@@ -2826,12 +2826,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!session.canUndo.value) return session.undo()
         if (!session.canRedo.value) redoTakes.clear()  // an edit since dropped the redo steps
         redoTakes.addLast(takeSteps.remove(session.undoDepth))
-        return session.undo()
+        return stepping { session.undo() }
+    }
+
+    private fun stepping(step: () -> Any?): Any? {
+        curveMemory.stepping = true
+        return try { step().also { followTake(project.value, back = true) } } finally { curveMemory.stepping = false }
     }
 
     private fun stepForward(): Any? {
         val take = session.canRedo.value && redoTakes.removeLastOrNull() == true
-        val tag = session.redo()
+        val tag = stepping { session.redo() }
         if (take) takeSteps += session.undoDepth else takeSteps -= session.undoDepth
         return tag
     }
@@ -2856,7 +2861,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             (choice != com.pocketstudio.model.TargetChoice.FREE || before.mixer.pro?.targetLufs?.toDouble() == e.targetLufs)
         val exported = before.mixer.takeIf { fresh && sameTarget }
         // A scene move undone: the scene playing goes on from its old place (not the one now there).
+        // S-61-3: a knob's move and the curve it drew are one gesture: one touch takes them back.
+        val gesture = curveMemory.endedAt(before, session.undoDepth)
         var tag = stepBack()
+        if (gesture != null) while (session.undoDepth > gesture.depth && session.canUndo.value && project.value != gesture.before) tag = stepBack()
         if (exported != null) {
             while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = stepBack()
             if (ExportUi.withTargetOf(project.value, exported) != project.value) session.editQuietly { ExportUi.withTargetOf(it, exported) }
@@ -2899,7 +2907,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         keepNoteTake()
         val heard = sceneHeard()
         val before = project.value
-        val forward = when (val t = stepForward()) {
+        val gesture = curveMemory.startedAt(before, session.undoDepth)  // S-61-3: and one brings it again
+        var tag = stepForward()
+        if (gesture != null) while (session.undoDepth < gesture.depthAfter && session.canRedo.value && project.value != gesture.after) tag = stepForward()
+        val forward = when (val t = tag) {
             is SceneMove -> t::forward
             is EmptySceneGone -> t::forward
             else -> null

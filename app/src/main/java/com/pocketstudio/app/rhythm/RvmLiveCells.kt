@@ -327,7 +327,7 @@ internal fun RhythmViewModel.placeInCellBody(key: String, scene: Int, pcm: Pcm, 
         if (lead != null) tempoLed(lead, p.tempoBpm)
         pushMixer()
         pushAudio()
-        val landed = audioLandedIn(p, key, scene)
+        val landed = audioLandedIn(before, key, scene)
         restageCell(landed, scene)
         sayWhereItLanded(key, landed)
         pruneSounds()

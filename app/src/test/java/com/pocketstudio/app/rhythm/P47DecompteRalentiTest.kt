@@ -131,6 +131,18 @@ class P47DecompteRalentiTest {
         assertNotNull("the take ended too early", vm.audioRecording.value)
     }
 
+    /** 64 bars at 90 BPM last 170.67 s: the end of the last one is recorded too. */
+    @Test
+    fun theLastBarIsRecordedToItsEnd() {
+        val vm = open().countingIn()
+        vm.setTempo(90.0)
+        until("never recorded") { vm.audioRecording.value?.waiting == false }
+        pass(170_300)
+        assertNotNull("the end of the last bar is cut", vm.audioRecording.value)
+        pass(3_000)
+        assertNull("the take never ends", vm.audioRecording.value)
+    }
+
     /** Control: a take still ends by itself once its bars are full. */
     @Test
     fun control_aTakeStillEndsOnceItsBarsAreFull() {

@@ -199,6 +199,22 @@ class P31BibliothequeTest {
         assertEquals("« Tout arrêter »", before, gap(), 0.5f)
     }
 
+    /** V2-372: nor does the new version of a pack, stopped or failed. */
+    @Test
+    fun aNewVersionThatDoesNotComeLeavesNoHole() {
+        val index = PackIndex(ids.map { if (it == "b") entry(it).copy(version = 2) else entry(it) })
+        ui = ui.copy(packs = PacksUi(IndexState.Ready(index), installed = listOf(manifest("b", "Boum")), seen = ids.toSet()))
+        show(LibraryActions(useKit = {}))
+        fun gap() = top("library_pack_c") - top("library_pack_b")
+        val before = gap()
+        ui = ui.copy(packs = ui.packs.copy(downloading = mapOf("b" to 0.4f)))
+        compose.waitForIdle()
+        assertTrue("control: its room is held while it comes", gap() > before)
+        ui = ui.copy(packs = ui.packs.copy(downloading = emptyMap()))
+        compose.waitForIdle()
+        assertEquals("stopped", before, gap(), 0.5f)
+    }
+
     /** V2-372: nothing is held for a « C'est prêt » that the queue never says. */
     @Test
     fun afterTheQueueNoHoleIsLeftUnderThePacks() {

@@ -580,6 +580,7 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
     val locking by rememberUpdatedState(state.locked)
     val act by rememberUpdatedState(actions)
     val isRolling by rememberUpdatedState(rolling != null)
+    val pageScrolls by rememberUpdatedState(LocalPageScrolls.current)
     // A finger rolls it, and the roll was seen on since.
     val touching = remember { booleanArrayOf(false) }
     val heard = remember { booleanArrayOf(false) }
@@ -613,9 +614,26 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                     heard[0] = false
                     touching[0] = true
                     var released = false
+                    // S-17-2: on a page that scrolls, the finger stays a moment before it rolls: a scroll leaves it sooner.
+                    var short = false
+                    if (pageScrolls()) {
+                        var scrolled = false
+                        withTimeoutOrNull(PRESS_MS) {
+                            while (!short && !scrolled) {
+                                val change = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == down.id }
+                                if (change == null || change.isConsumed) scrolled = true else if (!change.pressed) short = true
+                            }
+                        }
+                        if (scrolled) {
+                            touching[0] = false
+                            return@awaitEachGesture
+                        }
+                    }
                     current?.let { act.roll(it) }
                     try {
-                        while (true) {
+                        // A short touch is still one: let go already.
+                        released = short
+                        while (!short) {
                             val e = awaitPointerEvent()
                             val change = e.changes.firstOrNull { it.id == down.id }
                             if (change == null || !change.pressed) {

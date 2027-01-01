@@ -9,5 +9,6 @@
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Neues Pattern: Es ersetzt das alte, außer deinen 🔒-Kästchen, die gleich geblieben sind.",
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Tippe auf ein durchgestrichenes Kästchen, um es zu leeren, auf ein anderes, um es zu ändern. Volle Farbe = lauter, ⌒ = die Note gleitet zur nächsten, – = Pause.",
   "Le bouton « %s » écrit la ligne demandée.": "Die Taste „%s“ schreibt die verlangte Linie.",
-  "n° %s": "Nr. %s"
+  "n° %s": "Nr. %s",
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la rend).": "Deine 303-Linie wird ersetzt. Tippe noch einmal auf „%s“, um weiterzumachen („Abbrechen“ holt sie zurück)."
 }

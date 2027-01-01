@@ -9,5 +9,6 @@
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "نمط جديد: حلّ محل القديم، ما عدا خاناتك 🔒 التي لم تتغيّر.",
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "المس خانة مشطوبة لإفراغها، وأي خانة أخرى لتغييرها. لون ممتلئ = أقوى، ⌒ = تنزلق النوتة إلى التالية، – = صمت.",
   "Le bouton « %s » écrit la ligne demandée.": "زر « %s » يكتب الخط المطلوب.",
-  "n° %s": "رقم %s"
+  "n° %s": "رقم %s",
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la rend).": "سيُستبدل خط 303 الخاص بك. المس « %s » مرة أخرى للمتابعة (« إلغاء » يعيده)."
 }

@@ -9,5 +9,6 @@
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "新 Pattern：已替换旧的，你的 🔒 格子没有变。",
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "点一下划掉的格子即可清空，点其他格子可以更改。实心颜色 = 更响，⌒ = 这个音滑向下一个，– = 休止。",
   "Le bouton « %s » écrit la ligne demandée.": "“%s”按钮会写入所需的旋律线。",
-  "n° %s": "%s 号"
+  "n° %s": "%s 号",
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la rend).": "你的 303 旋律线将被替换。再点一次“%s”继续（“撤销”可恢复）。"
 }

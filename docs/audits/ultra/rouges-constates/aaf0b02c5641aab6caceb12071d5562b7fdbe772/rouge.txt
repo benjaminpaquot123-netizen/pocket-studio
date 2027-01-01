@@ -1,0 +1,4 @@
+parent: 3db02a1428b623d2da5925475f7705e2c17c2dfa
+test: P23SongLoadTest#theSongTakenOutSaysWhereItStaysAndHowItComesBack
+rejoué : 2027-01-01, sur le commit 3db02a1428b623d2da5925475f7705e2c17c2dfa lui-même, gradle-file.sh, les classes P23 entières : 18 tests 1 red
+P23SongLoadTest#theSongTakenOutSaysWhereItStaysAndHowItComesBack : « java.lang.AssertionError: expected:<« Ma chanson » est retirée du morceau. Elle reste dans Remix ; « Annuler » la remet.> but was:<null> »

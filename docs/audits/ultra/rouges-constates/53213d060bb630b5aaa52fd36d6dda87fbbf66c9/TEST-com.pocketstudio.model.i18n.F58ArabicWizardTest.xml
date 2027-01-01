@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.i18n.F58ArabicWizardTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2027-01-01T02:57:24.638Z" hostname="vm" time="0.343">
+  <properties/>
+  <testcase name="theWizardInArabicSpeaksArabicOnly" classname="com.pocketstudio.model.i18n.F58ArabicWizardTest" time="0.297">
+    <failure message="java.lang.AssertionError: 116 texts:&#10;simple: « music » in « Bass music » → « باص music »&#10;simple: « Acid » in « Ligne acide » → « خط Acid »&#10;simple: « Rumble » in « Rumble (grondement) » → « Rumble (هدير منخفض) »&#10;simple: « Rumble » in « Un grondement grave, saturé et accordé a » → « Rumble عميق، مشوَّه ومضبوط مع الطبل الكبير، يتدحرج بين الضرب »&#10;simple: « Pump » in « Une basse sourde qui roule entre les cou » → « باص مكتوم يتدحرج بين ضربات الطبل الكبير، لا معها أبدًا: تبقى »&#10;simple: « Reese » in « Basse reese » → « باص Reese »&#10;simple: « Reese » in « Reese moderne » → « Reese حديث »&#10;simple: « Reese » in « Reese DnB » → « Reese ‏DnB »&#10;simple: « Neuro » in « Basse neuro » → « باص Neuro »&#10;simple: « Donk » in « Donk » → « Donk »&#10;simple: « Log » in « Log drum » → « Log طبل »&#10;simple: « Future » in « Accords future bass » → « كوردات Future باص »&#10;simple: « Supersaw » in « Supersaw » → « Supersaw »&#10;simple: « Hoover » in « Hoover » → « Hoover »&#10;simple: « Arpeggio » in « Arpège » → « Arpeggio »&#10;simple: « Chiptune » in « Lead chiptune » → « لحن Chiptune »&#10;simple: « Rhodes » in « Rhodes FM » → « FM Rhodes »&#10;simple: « vibraphone » in « Vibraphone FM » → « FM vibraphone »&#10;simple: « Acid » in « Pas besoin au départ : la vraie basse, c » → « غير ضروري للبداية: الباص الحقيقي هو خط الـAcid ‏(الـ303). هذ »&#10;simple: « Acid » in « Un accord frappé de temps en temps pour  » → « كورد مضروب بين حين وآخر للتنقيط: خط الـAcid يتكفّل بالباقي. »&#10;simple: « Rumble » in « La techno des soirées d'aujourd'hui, plu » → « Techno الحفلات اليوم، أسرع وأقسى: طبل كبير مشوَّه يتبعه Rumb »&#10;simple: « Rumble » in « En option : une basse très grave et satu » → « اختياري: باص عميق جدًا ومشوَّه يتدحرج بين ضربات الطبل الكبير »&#10;simple: « Hoover » in « Le synthé « aspirateur » (hoover) frappé » → « سينث «المكنسة الكهربائية» (Hoover) مضروبًا على دفعات: صفارة  »&#10;simple: « Motif » in « Un gros synthé épais emprunté à la hard  » → « سينث ضخم سميك مستعار من الـHard trance، يصرخ بـMotif قصير لي »&#10;simple: « Hoover » in « Les raves belges et hollandaises de 1991 » → « حفلات الـRave البلجيكية والهولندية عام 1991: سينث ضخم صارخ ( »&#10;simple: « Hoover » in « À la place du riff : le « hoover » tenu  » → « بدل الريف: الـ«Hoover» ممدودًا على نوتة واحدة، ضخمًا، كما في »&#10;simple: « Hoover » in « Le riff ! Un accord frappé (ou le « hoov » → « الريف! كورد مضروب (أو الـ«Hoover») يتكرر طوال المقطوعة: القا »&#10;simple: « Acid » in « Le hardcore acide : la 303 en furie sur  » → « الـAcid hardcore: الـ303 يجنّ فوق طبل كبير ‏Gabber مشوَّه عل »&#10;simple: « Hoover » in « Un accord « aspirateur » (hoover) frappé » → « كورد «مكنسة كهربائية» (Hoover) يُضرب مرة في كل مازورة، ليجعل »&#10;simple: « Acid » in « Une deuxième ligne acide, plus aiguë, qu » → « خط Acid ثانٍ أعلى يقفز بين النوتة الجذر وأوكتافها: أضفه بعد  »&#10;simple: « Pump » in « Une note de basse entre chaque kick, qui » → « نوتة باص بين كل طبل كبير، تنخفض عندما يضرب الطبل الكبير (الـ »&#10;simple: « Supersaw » in « Des accords de supersaw hachés en rythme » → « كوردات Supersaw مقطّعة على الإيقاع (الـ«Trance gate») تتنفّس »&#10;simple: « gate » in « Des accords de supersaw hachés en rythme » → « كوردات Supersaw مقطّعة على الإيقاع (الـ«Trance gate») تتنفّس »&#10;simple: « Arpeggio » in « Une petite boucle de notes rapides (un a » → « تكرار صغير من نوتات سريعة (Arpeggio)، كما في «Your Love» لـF »&#10;simple: « Pump » in « Une basse ronde et liée qui se glisse en » → « باص مستدير وناعم ينسلّ بين ضربات الطبل الكبير وينخفض مع كل ط »&#10;simple: « Pump » in « C'est elle, le refrain : deux notes cour » → « إنه الهوك: نوتتان قصيرتان بعد كل طبل كبير مباشرة، تنخفضان مع »&#10;simple: « Reese » in « Une basse « reese » : deux synthés un pe » → « باص ‏«Reese»: سينثان منحرفان قليلًا يزمجران معًا. يمتد فوق ا »&#10;simple: « Hoover » in « La vedette : une basse grasse qui grogne » → « النجم: باص سمين مزمجر، كما في الـDubstep. يضرب مع الطبل الكب »&#10;simple: « Hoover » in « Ici, la mélodie est un « hoover » : un s » → « هنا اللحن «Hoover»: صوت Rave يهدر ويغوص، يردّ على الباص في ف »&#10;simple: « Square » in « Un synthé carré qui pique, joué vite en  » → « سينث ‏Square لاذع، يُعزف بسرعة في حلقة فوق النوتة الأساسية ن »&#10;simple: « Pump » in « Une basse ronde et grave, entre les coup » → « باص مستدير وعميق بين ضربات الطبل الكبير، ينخفض مع كل ضربة (ت »&#10;simple: « Log » in « La house sud-africaine plus lente : une  » → « House جنوب أفريقي أبطأ: باص يرتد كطبلة خشبية (الـ«Log طبل»)  »&#10;simple: « Log » in « Le log drum : un tambour grave qui joue  » → « الـLog طبل: طبلة عميقة تعزف نوتات الباص، دائمًا بين ضربات ال »&#10;simple: « Log » in « Une petite phrase de piano qui répond au » → « جملة بيانو صغيرة تردّ على الـLog طبل. »&#10;simple: « Reese » in « La basse est la vedette : une « reese »  » → « الباص هو النجم: «Reese» متكلم، مقطّع إلى ستابات قصيرة وجافة  »&#10;simple: « Hoover » in « Un « hoover », le synthé qui hurle des r » → « «Hoover»، السينث العاوي في حفلات الـRave أوائل التسعينيات: ن »&#10;simple: « Square » in « Le rap électronique de Londres, rapide e » → « الراب الإلكتروني اللندني، سريع وخام: طبول جافة مليئة بالفراغ »&#10;simple: « Square » in « Une onde carrée brute, sans arrondi : la » → « موجة Square خام، بلا تنعيم: باص الـGrime المزمجر. »&#10;simple: « Supersaw » in « Le « Supersaw », un son large et froid,  » → « «Supersaw»، صوت عريض وبارد، يعيد ريف الباص أعلى بثلاثة أوكتا »&#10;simple: « Vinyl » in « Des accords jazz au piano électrique, av » → « كوردات جاز على بيانو كهربائي مع طقطقة Vinyl: تتكرر من البداي »&#10;simple: « Cuatro » in « Le riff de cuatro : deux mesures en 3-3- » → « ريف الـCuatro: مازورتان بنمط 3-3-2، السؤال ثم الجواب المنتهي »&#10;simple: « Arpeggio » in « L'arpège : les accords joués note à note » → « الـArpeggio: الكوردات تُعزف نوتة نوتة بنمط ثابت يصعد ويهبط ع »&#10;simple: « Accent » in « L'arpège : les accords joués note à note » → « الـArpeggio: الكوردات تُعزف نوتة نوتة بنمط ثابت يصعد ويهبط ع »&#10;simple: « Arpeggio » in « La mélodie chantable au-dessus de l'arpè » → « اللحن القابل للغناء فوق الـArpeggio: جملتان تصعدان، واثنتان  »&#10;pro: « music » in « Bass music » → « باص music »&#10;pro: « Acid » in « Ligne acide » → « خط Acid »&#10;pro: « Rumble » in « Rumble (grondement) » → « Rumble (هدير منخفض) »&#10;pro: « Rumble » in « Un grondement grave, saturé et accordé a » → « Rumble عميق، مشوَّه ومضبوط مع الطبل الكبير، يتدحرج بين الضرب »&#10;pro: « Pump » in « Une basse sourde qui roule entre les cou » → « باص مكتوم يتدحرج بين ضربات الطبل الكبير، لا معها أبدًا: تبقى »&#10;pro: « Reese » in « Basse reese » → « باص Reese »&#10;pro: « Reese » in « Reese moderne » → « Reese حديث »&#10;pro: « Reese » in « Reese DnB » → « Reese ‏DnB »&#10;pro: « Neuro » in « Basse neuro » → « باص Neuro »&#10;pro: « Donk » in « Donk » → « Donk »&#10;pro: « Log » in « Log drum » → « Log drum »&#10;pro: « drum » in « Log drum » → « Log drum »&#10;pro: « Future » in « Accords future bass » → « كوردات Future bass »&#10;pro: « bass » in « Accords future bass » → « كوردات Future bass »&#10;pro: « Square » in « Lead carré » → « اللحن ‏Square »&#10;pro: « Acid » in « Lead acide » → « لحن Acid »&#10;pro: « Supersaw » in « Supersaw » → « Supersaw »&#10;pro: « Hoover » in « Hoover » → « Hoover »&#10;pro: « Future » in « Pluck future » → « بلك Future »&#10;pro: « Arpeggio » in « Arpège » → « Arpeggio »&#10;pro: « Chiptune » in « Lead chiptune » → « اللحن ‏Chiptune »&#10;pro: « Rhodes » in « Rhodes FM » → « FM Rhodes »&#10;pro: « vibraphone » in « Vibraphone FM » → « FM vibraphone »&#10;pro: « Acid » in « Pas besoin au départ : la vraie basse, c » → « غير ضروري للبداية: الباص الحقيقي هو خط الـAcid ‏(الـ303). هذ »&#10;pro: « Acid » in « Un accord frappé de temps en temps pour  » → « كورد مضروب بين حين وآخر للتنقيط: خط الـAcid يتكفّل بالباقي. »&#10;pro: « Rumble » in « La techno des soirées d'aujourd'hui, plu » → « Techno الحفلات اليوم، أسرع وأقسى: طبل كبير مشوَّه يتبعه Rumb »&#10;pro: « Rumble » in « En option : une basse très grave et satu » → « اختياري: باص عميق جدًا ومشوَّه يتدحرج بين ضربات الطبل الكبير »&#10;pro: « Hoover » in « Le synthé « aspirateur » (hoover) frappé » → « سينث «المكنسة الكهربائية» (Hoover) مضروبًا على دفعات: صفارة  »&#10;pro: « Motif » in « Un gros synthé épais emprunté à la hard  » → « سينث ضخم سميك مستعار من الـHard trance، يصرخ بـMotif قصير لي »&#10;pro: « Hoover » in « Les raves belges et hollandaises de 1991 » → « حفلات الـRave البلجيكية والهولندية عام 1991: سينث ضخم صارخ ( »&#10;pro: « Hoover » in « À la place du riff : le « hoover » tenu  » → « بدل الريف: الـ«Hoover» ممدودًا على نوتة واحدة، ضخمًا، كما في »&#10;pro: « Hoover » in « Le riff ! Un accord frappé (ou le « hoov » → « الريف! كورد مضروب (أو الـ«Hoover») يتكرر طوال المقطوعة: القا »&#10;pro: « Acid » in « Le hardcore acide : la 303 en furie sur  » → « الـAcid hardcore: الـ303 يجنّ فوق طبل كبير ‏Gabber مشوَّه عل »&#10;pro: « Hoover » in « Un accord « aspirateur » (hoover) frappé » → « كورد «مكنسة كهربائية» (Hoover) يُضرب مرة في كل مازورة، ليجعل »&#10;pro: « Acid » in « Une deuxième ligne acide, plus aiguë, qu » → « خط Acid ثانٍ أعلى يقفز بين النوتة الجذر وأوكتافها: أضفه بعد  »&#10;pro: « Pump » in « Une note de basse entre chaque kick, qui » → « نوتة باص بين كل طبل كبير، تنخفض عندما يضرب الطبل الكبير (الـ »&#10;pro: « Supersaw » in « Des accords de supersaw hachés en rythme » → « كوردات Supersaw مقطّعة على الإيقاع (الـ«Trance gate») تتنفّس »&#10;pro: « gate » in « Des accords de supersaw hachés en rythme » → « كوردات Supersaw مقطّعة على الإيقاع (الـ«Trance gate») تتنفّس »&#10;pro: « Arpeggio » in « Une petite boucle de notes rapides (un a » → « تكرار صغير من نوتات سريعة (Arpeggio)، كما في «Your Love» لـF »&#10;pro: « Pump » in « Une basse ronde et liée qui se glisse en » → « باص مستدير وناعم ينسلّ بين ضربات الطبل الكبير وينخفض مع كل ط »&#10;pro: « Pump » in « C'est elle, le refrain : deux notes cour » → « إنه الهوك: نوتتان قصيرتان بعد كل طبل كبير مباشرة، تنخفضان مع »&#10;pro: « Reese » in « Une basse « reese » : deux synthés un pe » → « باص ‏«Reese»: سينثان منحرفان قليلًا يزمجران معًا. يمتد فوق ا »&#10;pro: « Hoover » in « La vedette : une basse grasse qui grogne » → « النجم: باص سمين مزمجر، كما في الـDubstep. يضرب مع الطبل الكب »&#10;pro: « Hoover » in « Ici, la mélodie est un « hoover » : un s » → « هنا اللحن «Hoover»: صوت Rave يهدر ويغوص، يردّ على الباص في ف »&#10;pro: « Square » in « Un synthé carré qui pique, joué vite en  » → « سينث ‏Square لاذع، يُعزف بسرعة في حلقة فوق النوتة الأساسية ن »&#10;pro: « Pump » in « Une basse ronde et grave, entre les coup » → « باص مستدير وعميق بين ضربات الطبل الكبير، ينخفض مع كل ضربة (ت »&#10;pro: « Log » in « La house sud-africaine plus lente : une  » → « House جنوب أفريقي أبطأ: باص يرتد كطبلة خشبية (الـ«Log drum») »&#10;pro: « drum » in « La house sud-africaine plus lente : une  » → « House جنوب أفريقي أبطأ: باص يرتد كطبلة خشبية (الـ«Log drum») »&#10;pro: « Log » in « Le log drum : un tambour grave qui joue  » → « الـLog drum: طبلة عميقة تعزف نوتات الباص، دائمًا بين ضربات ا »&#10;pro: « drum » in « Le log drum : un tambour grave qui joue  » → « الـLog drum: طبلة عميقة تعزف نوتات الباص، دائمًا بين ضربات ا »&#10;pro: « Log » in « Une petite phrase de piano qui répond au » → « جملة بيانو صغيرة تردّ على الـLog drum. »&#10;pro: « drum » in « Une petite phrase de piano qui répond au » → « جملة بيانو صغيرة تردّ على الـLog drum. »&#10;pro: « Reese » in « La basse est la vedette : une « reese »  » → « الباص هو النجم: «Reese» متكلم، مقطّع إلى ستابات قصيرة وجافة  »&#10;pro: « Hoover » in « Un « hoover », le synthé qui hurle des r » → « «Hoover»، السينث العاوي في حفلات الـRave أوائل التسعينيات: ن »&#10;pro: « Square » in « Le rap électronique de Londres, rapide e » → « الراب الإلكتروني اللندني، سريع وخام: طبول جافة مليئة بالفراغ »&#10;pro: « Square » in « Une onde carrée brute, sans arrondi : la » → « موجة Square خام، بلا تنعيم: باص الـGrime المزمجر. »&#10;pro: « Supersaw » in « Le « Supersaw », un son large et froid,  » → « «Supersaw»، صوت عريض وبارد، يعيد ريف الباص أعلى بثلاثة أوكتا »&#10;pro: « Vinyl » in « Des accords jazz au piano électrique, av » → « كوردات جاز على بيانو كهربائي مع طقطقة Vinyl: تتكرر من البداي »&#10;pro: « Cuatro » in « Le riff de cuatro : deux mesures en 3-3- » → « ريف الـCuatro: مازورتان بنمط 3-3-2، السؤال ثم الجواب المنتهي »&#10;pro: « Arpeggio » in « L'arpège : les accords joués note à note » → « الـArpeggio: الكوردات تُعزف نوتة نوتة بنمط ثابت يصعد ويهبط ع »&#10;pro: « Accent » in « L'arpège : les accords joués note à note » → « الـArpeggio: الكوردات تُعزف نوتة نوتة بنمط ثابت يصعد ويهبط ع »&#10;pro: « Arpeggio » in « La mélodie chantable au-dessus de l'arpè » → « اللحن القابل للغناء فوق الـArpeggio: جملتان تصعدان، واثنتان  »" type="java.lang.AssertionError">java.lang.AssertionError: 116 texts:
+simple: « music » in « Bass music » → « باص music »
+simple: « Acid » in « Ligne acide » → « خط Acid »
+simple: « Rumble » in « Rumble (grondement) » → « Rumble (هدير منخفض) »
+simple: « Rumble » in « Un grondement grave, saturé et accordé a » → « Rumble عميق، مشوَّه ومضبوط مع الطبل الكبير، يتدحرج بين الضرب »
+simple: « Pump » in « Une basse sourde qui roule entre les cou » → « باص مكتوم يتدحرج بين ضربات الطبل الكبير، لا معها أبدًا: تبقى »
+simple: « Reese » in « Basse reese » → « باص Reese »
+simple: « Reese » in « Reese moderne » → « Reese حديث »
+simple: « Reese » in « Reese DnB » → « Reese ‏DnB »
+simple: « Neuro » in « Basse neuro » → « باص Neuro »
+simple: « Donk » in « Donk » → « Donk »
+simple: « Log » in « Log drum » → « Log طبل »
+simple: « Future » in « Accords future bass » → « كوردات Future باص »
+simple: « Supersaw » in « Supersaw » → « Supersaw »
+simple: « Hoover » in « Hoover » → « Hoover »
+simple: « Arpeggio » in « Arpège » → « Arpeggio »
+simple: « Chiptune » in « Lead chiptune » → « لحن Chiptune »
+simple: « Rhodes » in « Rhodes FM » → « FM Rhodes »
+simple: « vibraphone » in « Vibraphone FM » → « FM vibraphone »
+simple: « Acid » in « Pas besoin au départ : la vraie basse, c » → « غير ضروري للبداية: الباص الحقيقي هو خط الـAcid ‏(الـ303). هذ »
+simple: « Acid » in « Un accord frappé de temps en temps pour  » → « كورد مضروب بين حين وآخر للتنقيط: خط الـAcid يتكفّل بالباقي. »
+simple: « Rumble » in « La techno des soirées d'aujourd'hui, plu » → « Techno الحفلات اليوم، أسرع وأقسى: طبل كبير مشوَّه يتبعه Rumb »
+simple: « Rumble » in « En option : une basse très grave et satu » → « اختياري: باص عميق جدًا ومشوَّه يتدحرج بين ضربات الطبل الكبير »
+simple: « Hoover » in « Le synthé « aspirateur » (hoover) frappé » → « سينث «المكنسة الكهربائية» (Hoover) مضروبًا على دفعات: صفارة  »
+simple: « Motif » in « Un gros synthé épais emprunté à la hard  » → « سينث ضخم سميك مستعار من الـHard trance، يصرخ بـMotif قصير لي »
+simple: « Hoover » in « Les raves belges et hollandaises de 1991 » → « حفلات الـRave البلجيكية والهولندية عام 1991: سينث ضخم صارخ ( »
+simple: « Hoover » in « À la place du riff : le « hoover » tenu  » → « بدل الريف: الـ«Hoover» ممدودًا على نوتة واحدة، ضخمًا، كما في »
+simple: « Hoover » in « Le riff ! Un accord frappé (ou le « hoov » → « الريف! كورد مضروب (أو الـ«Hoover») يتكرر طوال المقطوعة: القا »
+simple: « Acid » in « Le hardcore acide : la 303 en furie sur  » → « الـAcid hardcore: الـ303 يجنّ فوق طبل كبير ‏Gabber مشوَّه عل »
+simple: « Hoover » in « Un accord « aspirateur » (hoover) frappé » → « كورد «مكنسة كهربائية» (Hoover) يُضرب مرة في كل مازورة، ليجعل »
+simple: « Acid » in « Une deuxième ligne acide, plus aiguë, qu » → « خط Acid ثانٍ أعلى يقفز بين النوتة الجذر وأوكتافها: أضفه بعد  »
+simple: « Pump » in « Une note de basse entre chaque kick, qui » → « نوتة باص بين كل طبل كبير، تنخفض عندما يضرب الطبل الكبير (الـ »
+simple: « Supersaw » in « Des accords de supersaw hachés en rythme » → « كوردات Supersaw مقطّعة على الإيقاع (الـ«Trance gate») تتنفّس »
+simple: « gate » in « Des accords de supersaw hachés en rythme » → « كوردات Supersaw مقطّعة على الإيقاع (الـ«Trance gate») تتنفّس »
+simple: « Arpeggio » in « Une petite boucle de notes rapides (un a » → « تكرار صغير من نوتات سريعة (Arpeggio)، كما في «Your Love» لـF »
+simple: « Pump » in « Une basse ronde et liée qui se glisse en » → « باص مستدير وناعم ينسلّ بين ضربات الطبل الكبير وينخفض مع كل ط »
+simple: « Pump » in « C'est elle, le refrain : deux notes cour » → « إنه الهوك: نوتتان قصيرتان بعد كل طبل كبير مباشرة، تنخفضان مع »
+simple: « Reese » in « Une basse « reese » : deux synthés un pe » → « باص ‏«Reese»: سينثان منحرفان قليلًا يزمجران معًا. يمتد فوق ا »
+simple: « Hoover » in « La vedette : une basse grasse qui grogne » → « النجم: باص سمين مزمجر، كما في الـDubstep. يضرب مع الطبل الكب »
+simple: « Hoover » in « Ici, la mélodie est un « hoover » : un s » → « هنا اللحن «Hoover»: صوت Rave يهدر ويغوص، يردّ على الباص في ف »
+simple: « Square » in « Un synthé carré qui pique, joué vite en  » → « سينث ‏Square لاذع، يُعزف بسرعة في حلقة فوق النوتة الأساسية ن »
+simple: « Pump » in « Une basse ronde et grave, entre les coup » → « باص مستدير وعميق بين ضربات الطبل الكبير، ينخفض مع كل ضربة (ت »
+simple: « Log » in « La house sud-africaine plus lente : une  » → « House جنوب أفريقي أبطأ: باص يرتد كطبلة خشبية (الـ«Log طبل»)  »
+simple: « Log » in « Le log drum : un tambour grave qui joue  » → « الـLog طبل: طبلة عميقة تعزف نوتات الباص، دائمًا بين ضربات ال »
+simple: « Log » in « Une petite phrase de piano qui répond au » → « جملة بيانو صغيرة تردّ على الـLog طبل. »
+simple: « Reese » in « La basse est la vedette : une « reese »  » → « الباص هو النجم: «Reese» متكلم، مقطّع إلى ستابات قصيرة وجافة  »
+simple: « Hoover » in « Un « hoover », le synthé qui hurle des r » → « «Hoover»، السينث العاوي في حفلات الـRave أوائل التسعينيات: ن »
+simple: « Square » in « Le rap électronique de Londres, rapide e » → « الراب الإلكتروني اللندني، سريع وخام: طبول جافة مليئة بالفراغ »
+simple: « Square » in « Une onde carrée brute, sans arrondi : la » → « موجة Square خام، بلا تنعيم: باص الـGrime المزمجر. »
+simple: « Supersaw » in « Le « Supersaw », un son large et froid,  » → « «Supersaw»، صوت عريض وبارد، يعيد ريف الباص أعلى بثلاثة أوكتا »
+simple: « Vinyl » in « Des accords jazz au piano électrique, av » → « كوردات جاز على بيانو كهربائي مع طقطقة Vinyl: تتكرر من البداي »
+simple: « Cuatro » in « Le riff de cuatro : deux mesures en 3-3- » → « ريف الـCuatro: مازورتان بنمط 3-3-2، السؤال ثم الجواب المنتهي »
+simple: « Arpeggio » in « L'arpège : les accords joués note à note » → « الـArpeggio: الكوردات تُعزف نوتة نوتة بنمط ثابت يصعد ويهبط ع »
+simple: « Accent » in « L'arpège : les accords joués note à note » → « الـArpeggio: الكوردات تُعزف نوتة نوتة بنمط ثابت يصعد ويهبط ع »
+simple: « Arpeggio » in « La mélodie chantable au-dessus de l'arpè » → « اللحن القابل للغناء فوق الـArpeggio: جملتان تصعدان، واثنتان  »
+pro: « music » in « Bass music » → « باص music »
+pro: « Acid » in « Ligne acide » → « خط Acid »
+pro: « Rumble » in « Rumble (grondement) » → « Rumble (هدير منخفض) »
+pro: « Rumble » in « Un grondement grave, saturé et accordé a » → « Rumble عميق، مشوَّه ومضبوط مع الطبل الكبير، يتدحرج بين الضرب »
+pro: « Pump » in « Une basse sourde qui roule entre les cou » → « باص مكتوم يتدحرج بين ضربات الطبل الكبير، لا معها أبدًا: تبقى »
+pro: « Reese » in « Basse reese » → « باص Reese »
+pro: « Reese » in « Reese moderne » → « Reese حديث »
+pro: « Reese » in « Reese DnB » → « Reese ‏DnB »
+pro: « Neuro » in « Basse neuro » → « باص Neuro »
+pro: « Donk » in « Donk » → « Donk »
+pro: « Log » in « Log drum » → « Log drum »
+pro: « drum » in « Log drum » → « Log drum »
+pro: « Future » in « Accords future bass » → « كوردات Future bass »
+pro: « bass » in « Accords future bass » → « كوردات Future bass »
+pro: « Square » in « Lead carré » → « اللحن ‏Square »
+pro: « Acid » in « Lead acide » → « لحن Acid »
+pro: « Supersaw » in « Supersaw » → « Supersaw »
+pro: « Hoover » in « Hoover » → « Hoover »
+pro: « Future » in « Pluck future » → « بلك Future »
+pro: « Arpeggio » in « Arpège » → « Arpeggio »
+pro: « Chiptune » in « Lead chiptune » → « اللحن ‏Chiptune »
+pro: « Rhodes » in « Rhodes FM » → « FM Rhodes »
+pro: « vibraphone » in « Vibraphone FM » → « FM vibraphone »
+pro: « Acid » in « Pas besoin au départ : la vraie basse, c » → « غير ضروري للبداية: الباص الحقيقي هو خط الـAcid ‏(الـ303). هذ »
+pro: « Acid » in « Un accord frappé de temps en temps pour  » → « كورد مضروب بين حين وآخر للتنقيط: خط الـAcid يتكفّل بالباقي. »
+pro: « Rumble » in « La techno des soirées d'aujourd'hui, plu » → « Techno الحفلات اليوم، أسرع وأقسى: طبل كبير مشوَّه يتبعه Rumb »
+pro: « Rumble » in « En option : une basse très grave et satu » → « اختياري: باص عميق جدًا ومشوَّه يتدحرج بين ضربات الطبل الكبير »
+pro: « Hoover » in « Le synthé « aspirateur » (hoover) frappé » → « سينث «المكنسة الكهربائية» (Hoover) مضروبًا على دفعات: صفارة  »
+pro: « Motif » in « Un gros synthé épais emprunté à la hard  » → « سينث ضخم سميك مستعار من الـHard trance، يصرخ بـMotif قصير لي »
+pro: « Hoover » in « Les raves belges et hollandaises de 1991 » → « حفلات الـRave البلجيكية والهولندية عام 1991: سينث ضخم صارخ ( »
+pro: « Hoover » in « À la place du riff : le « hoover » tenu  » → « بدل الريف: الـ«Hoover» ممدودًا على نوتة واحدة، ضخمًا، كما في »
+pro: « Hoover » in « Le riff ! Un accord frappé (ou le « hoov » → « الريف! كورد مضروب (أو الـ«Hoover») يتكرر طوال المقطوعة: القا »
+pro: « Acid » in « Le hardcore acide : la 303 en furie sur  » → « الـAcid hardcore: الـ303 يجنّ فوق طبل كبير ‏Gabber مشوَّه عل »
+pro: « Hoover » in « Un accord « aspirateur » (hoover) frappé » → « كورد «مكنسة كهربائية» (Hoover) يُضرب مرة في كل مازورة، ليجعل »
+pro: « Acid » in « Une deuxième ligne acide, plus aiguë, qu » → « خط Acid ثانٍ أعلى يقفز بين النوتة الجذر وأوكتافها: أضفه بعد  »
+pro: « Pump » in « Une note de basse entre chaque kick, qui » → « نوتة باص بين كل طبل كبير، تنخفض عندما يضرب الطبل الكبير (الـ »
+pro: « Supersaw » in « Des accords de supersaw hachés en rythme » → « كوردات Supersaw مقطّعة على الإيقاع (الـ«Trance gate») تتنفّس »
+pro: « gate » in « Des accords de supersaw hachés en rythme » → « كوردات Supersaw مقطّعة على الإيقاع (الـ«Trance gate») تتنفّس »
+pro: « Arpeggio » in « Une petite boucle de notes rapides (un a » → « تكرار صغير من نوتات سريعة (Arpeggio)، كما في «Your Love» لـF »
+pro: « Pump » in « Une basse ronde et liée qui se glisse en » → « باص مستدير وناعم ينسلّ بين ضربات الطبل الكبير وينخفض مع كل ط »
+pro: « Pump » in « C'est elle, le refrain : deux notes cour » → « إنه الهوك: نوتتان قصيرتان بعد كل طبل كبير مباشرة، تنخفضان مع »
+pro: « Reese » in « Une basse « reese » : deux synthés un pe » → « باص ‏«Reese»: سينثان منحرفان قليلًا يزمجران معًا. يمتد فوق ا »
+pro: « Hoover » in « La vedette : une basse grasse qui grogne » → « النجم: باص سمين مزمجر، كما في الـDubstep. يضرب مع الطبل الكب »
+pro: « Hoover » in « Ici, la mélodie est un « hoover » : un s » → « هنا اللحن «Hoover»: صوت Rave يهدر ويغوص، يردّ على الباص في ف »
+pro: « Square » in « Un synthé carré qui pique, joué vite en  » → « سينث ‏Square لاذع، يُعزف بسرعة في حلقة فوق النوتة الأساسية ن »
+pro: « Pump » in « Une basse ronde et grave, entre les coup » → « باص مستدير وعميق بين ضربات الطبل الكبير، ينخفض مع كل ضربة (ت »
+pro: « Log » in « La house sud-africaine plus lente : une  » → « House جنوب أفريقي أبطأ: باص يرتد كطبلة خشبية (الـ«Log drum») »
+pro: « drum » in « La house sud-africaine plus lente : une  » → « House جنوب أفريقي أبطأ: باص يرتد كطبلة خشبية (الـ«Log drum») »
+pro: « Log » in « Le log drum : un tambour grave qui joue  » → « الـLog drum: طبلة عميقة تعزف نوتات الباص، دائمًا بين ضربات ا »
+pro: « drum » in « Le log drum : un tambour grave qui joue  » → « الـLog drum: طبلة عميقة تعزف نوتات الباص، دائمًا بين ضربات ا »
+pro: « Log » in « Une petite phrase de piano qui répond au » → « جملة بيانو صغيرة تردّ على الـLog drum. »
+pro: « drum » in « Une petite phrase de piano qui répond au » → « جملة بيانو صغيرة تردّ على الـLog drum. »
+pro: « Reese » in « La basse est la vedette : une « reese »  » → « الباص هو النجم: «Reese» متكلم، مقطّع إلى ستابات قصيرة وجافة  »
+pro: « Hoover » in « Un « hoover », le synthé qui hurle des r » → « «Hoover»، السينث العاوي في حفلات الـRave أوائل التسعينيات: ن »
+pro: « Square » in « Le rap électronique de Londres, rapide e » → « الراب الإلكتروني اللندني، سريع وخام: طبول جافة مليئة بالفراغ »
+pro: « Square » in « Une onde carrée brute, sans arrondi : la » → « موجة Square خام، بلا تنعيم: باص الـGrime المزمجر. »
+pro: « Supersaw » in « Le « Supersaw », un son large et froid,  » → « «Supersaw»، صوت عريض وبارد، يعيد ريف الباص أعلى بثلاثة أوكتا »
+pro: « Vinyl » in « Des accords jazz au piano électrique, av » → « كوردات جاز على بيانو كهربائي مع طقطقة Vinyl: تتكرر من البداي »
+pro: « Cuatro » in « Le riff de cuatro : deux mesures en 3-3- » → « ريف الـCuatro: مازورتان بنمط 3-3-2، السؤال ثم الجواب المنتهي »
+pro: « Arpeggio » in « L'arpège : les accords joués note à note » → « الـArpeggio: الكوردات تُعزف نوتة نوتة بنمط ثابت يصعد ويهبط ع »
+pro: « Accent » in « L'arpège : les accords joués note à note » → « الـArpeggio: الكوردات تُعزف نوتة نوتة بنمط ثابت يصعد ويهبط ع »
+pro: « Arpeggio » in « La mélodie chantable au-dessus de l'arpè » → « اللحن القابل للغناء فوق الـArpeggio: جملتان تصعدان، واثنتان  »
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.model.i18n.F58ArabicWizardTest.theWizardInArabicSpeaksArabicOnly(F58ArabicWizardTest.kt:68)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <testcase name="aSoundHasOneArabicName" classname="com.pocketstudio.model.i18n.F58ArabicWizardTest" time="0.042"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

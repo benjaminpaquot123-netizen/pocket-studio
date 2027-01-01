@@ -213,7 +213,7 @@ fun AcidScreen(
     }, second = {
         StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring))
         record?.invoke()
-        SoundCard(acid, actions, browser, recording, automated, focusKnob, onFocused, simple)
+        SoundCard(acid, actions, browser, recording, automated, focusKnob, onFocused, simple, playing)
         effects?.let { com.pocketstudio.app.mixer.EffectsCard(it) }
     })
     }
@@ -597,7 +597,7 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
 @Composable
 private fun SoundCard(
     acid: AcidPattern, actions: AcidActions, browser: SoundBrowserUi?, recording: Boolean = false, automated: Set<Int> = emptySet(),
-    focus: Int? = null, onFocused: () -> Unit = {}, simple: Boolean = false,
+    focus: Int? = null, onFocused: () -> Unit = {}, simple: Boolean = false, playing: Boolean = false,
 ) {
     val values = acid.sound.values()
     val context = LocalContext.current
@@ -640,8 +640,12 @@ private fun SoundCard(
                 modifier = Modifier.testTag("acid_record"),
             )
             Text(
-                if (recording) tr("Lance la lecture et tourne un bouton : son mouvement s'enregistre (Mix › Courbes).")
-                else tr("Enregistre tes mouvements de bouton pendant la lecture."),
+                when {
+                    // P-11, V2-178: it plays already: only the knob is left to turn.
+                    recording && playing -> tr("Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).")
+                    recording -> tr("Lance la lecture et tourne un bouton : son mouvement s'enregistre (Mix › Courbes).")
+                    else -> tr("Enregistre tes mouvements de bouton pendant la lecture.")
+                },
                 Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         }

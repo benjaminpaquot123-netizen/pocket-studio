@@ -1131,7 +1131,8 @@ private fun TimelineBody(
                 RulerCorner(headerW, colors)
                 TimelineRuler(ui, actions, view, spans, colors, Modifier.weight(1f).fillMaxHeight().clipToBounds().then(scrolls), pinch)
             }
-            Row(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(bottom = zoomRoom)) {
+            // V2-173: the zoom's place is kept outside what scrolls, so its buttons never lie over a track.
+            Row(Modifier.fillMaxWidth().weight(1f).padding(bottom = zoomRoom).verticalScroll(rememberScrollState())) {
                 Column(Modifier.width(headerW).zIndex(1f).background(colors.header)) {
                     lines.forEach { line ->
                         when {

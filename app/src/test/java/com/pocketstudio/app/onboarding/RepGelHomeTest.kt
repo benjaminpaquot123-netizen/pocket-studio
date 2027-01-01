@@ -178,11 +178,19 @@ class RepGelHomeTest {
         assertEquals(0f, height(), 1f)
     }
 
-    /** The song of before opens again under the home, once it shows (« Continuer »): the home stays where it is. */
+    /** The song of before opens again under the home once it shows (« Continuer »; the list of songs read late): the home stays where it is. */
     @Test
     fun theSongOfBeforeOpenedAgainUnderTheHomeMovesNothing() {
         val (left, song) = fromTheHomeToPadLive()
+        lateinit var songs: com.pocketstudio.app.projects.ProjectsViewModel
+        scenario!!.onActivity { songs = ViewModelProvider(it)[com.pocketstudio.app.projects.ProjectsViewModel::class.java] }
+        songs.listNotReadYetForTest()
+        await("set up: the list not read") { songs.state.value.loading }
         tap("padlive_back")
+        await("the home again") { shown("launch") }
+        assertEquals("as soon as it shows", left, height(), 1f)
+        assertTrue("set up: the song of before is open already", vm().projectId != song)
+        songs.refresh()
         await("the home, the song of before under it") { shown("launch") && vm().projectId == song && !shown("project_opening") }
         assertEquals(left, height(), 1f)
     }

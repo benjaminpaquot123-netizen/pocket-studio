@@ -1,0 +1,4 @@
+parent: 4dd2c1965ab9c9018f292c1eba102e95055b8b34
+test: P55VoixEnAvanceTest#aVoiceAheadOfThePartNowFirstKeepsItsLead
+rejoué : 2027-01-01, dépôt propre à 4dd2c1965ab9c9018f292c1eba102e95055b8b34, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s) :
+- aVoiceAheadOfThePartNowFirstKeepsItsLead : « java.lang.AssertionError: 1 sixteenths ahead of the part expected:<-125.0> but was:<0.0> »

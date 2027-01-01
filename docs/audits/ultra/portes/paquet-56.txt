@@ -35,3 +35,10 @@ filtre: p 08 *P08PriseTest
 filtre: p 08 *P08GarderTest
 filtre: p 08 *P08OctaveTest
 filtre: p 08 *P08VolumeLiveTest
+zone: p 41 7a598d4daf3a1122a5d1fa3f1491d7dc363c9764
+filtre: p 41 *P41*
+filtre: p 41 *KeptSoundTest
+filtre: p 41 *T1804PageNamedTest
+filtre: p 41 *C18t07CopiePendantPriseTest
+filtre: p 41 *C18t02PassageFermeTest
+filtre: p 41 *TakeVaultTest

@@ -14,6 +14,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
 /** C18-remix-11 and C18-remix-12: an update asks before covering another sound, a batch asks for every piece left. */
+// S-55-3 (REP-GEL): a Live pad is said by its page and number (« pad A1 »), no more « pad live 1 ».
 class C18t03EnvoisTest {
     @get:Rule val tmp = TemporaryFolder()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
@@ -55,7 +56,7 @@ class C18t03EnvoisTest {
         assertEquals(listOf(4), host.livePuts.map { it.first })
         assertEquals("mine.wav", host.p.live.at(6)?.file)
         val said = r.state.value.message!!
-        assertTrue(said, "pad live 5" in said && "Le pad live 7 : il tient maintenant « Mon solo »" in said)
+        assertTrue(said, "pad A5" in said && "Le pad A7 tient maintenant « Mon solo »" in said)
         assertEquals(1, r.state.value.pick?.sels?.size)
     }
 

@@ -1,1 +1,4 @@
-{}
+{
+  "« %1$s » est déjà sur le pad %2$s : pas de copie.": "“%1$s”은(는) 이미 패드 %2$s에 있어요: 복사하지 않아요.",
+  "%1$s vers le pad %2$s…": "%1$s: 패드 %2$s로…"
+}

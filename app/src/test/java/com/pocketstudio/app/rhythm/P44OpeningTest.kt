@@ -152,4 +152,25 @@ class P44OpeningTest {
         assertTrue("control", "vieux.wav" in q.sanitized().versionSampleFiles && "vieux.wav" !in q.sanitized().sampleFiles)
         assertEquals("$came $oneSound", back(q))
     }
+
+    // --- The live pads of a take cut short: S-81-6, S-n10-5, S-20-2
+
+    private fun journal() {
+        val pads = PadTakeRecord(0, 0, 16, 120.0, listOf(PadSpanRecord(0, 0.0, 8.0), PadSpanRecord(1, 0.0, 8.0)), mapOf(0 to LiveClip("a.wav", "A"), 1 to LiveClip("b.wav", "B")))
+        val j = TakeJournalStore(app.filesDir)
+        j.write(TakeJournal(id, takeId = "t1", start = 0, row = 0, playing = List(LiveSlots.COUNT) { 0 }, starts = List(LiveSlots.COUNT) { 0 }, end = 32, pads = pads))
+    }
+
+    private val where = "Les pads live de ta prise sont sur la piste audio « Pads live »."
+
+    @Test
+    fun theTrackOfTheLivePadsIsSaidBesideTheOtherWords() {
+        store.save(id, song(1))
+        listOf("neuve.wav", "a.wav", "b.wav").forEach { sound(it) }
+        PendingTakes.write(folder, waiting())
+        journal()
+        val said = open().notice.orEmpty()
+        assertTrue("the take: $said", "Ta dernière prise a été gardée" in said && "Ta prise Live a été gardée" in said)
+        assertTrue("where the pads are: $said", where in said)
+    }
 }

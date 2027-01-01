@@ -716,7 +716,8 @@ fun TimelineScreen(
         val landscape = maxWidth > maxHeight && maxWidth >= 600.dp
         val headerW = if (maxWidth >= 600.dp) 188.dp else 116.dp
         // L-M1: an unfolded phone, told once for the opening zoom and the rows, so both grow together.
-        val roomy = maxWidth >= 600.dp && maxHeight >= 600.dp
+        // S-morceau-1: from 532 dp high, as its rows always were.
+        val roomy = maxWidth >= 600.dp && maxHeight >= 532.dp
         val gridWidth = maxWidth - headerW
         val bars = p.songBars.coerceAtLeast(1)
         // F41-B (SEA-51): a long song still fits on a phone (« Voir tout le morceau », the zoom out): under 6 dp a bar

@@ -1,6 +1,5 @@
 {
   "%1$s : %2$s": "%1$s: %2$s",
-  "%1$s vers le pad live %2$d…": "%1$s लाइव पैड %2$d पर…",
   "%d fichier(s) illisible(s) ignoré(s).": "%d न पढ़ी जा सकने वाली फ़ाइलें छोड़ दी गईं।",
   "%d temps": "%d बीट",
   "%s temps": "%s बीट",
@@ -214,7 +213,6 @@
   "Plus que %d parties possibles : la prise s'arrêtera ensuite.": "सिर्फ़ %d और पार्ट हो सकते हैं: उसके बाद टेक रुक जाएगा।",
   "Pont": "ब्रिज",
   "Pose du son sur le pad %d…": "साउंड पैड %d पर लग रहा है…",
-  "Pose du son sur le pad live %d…": "साउंड लाइव पैड %d पर लग रहा है…",
   "Pose du son…": "साउंड लग रहा है…",
   "Prise %s": "टेक %s",
   "Prise trop courte : rien n'a été écrit.": "टेक बहुत छोटा: कुछ नहीं लिखा गया।",
@@ -302,7 +300,6 @@
   "joue": "बज रहा है",
   "la piste « %s »": "“%s” ट्रैक",
   "le pad %1$d (%2$s)": "पैड %1$d (%2$s)",
-  "le pad live %d": "लाइव पैड %d",
   "les effets restent après le doigt": "उँगली हटने के बाद भी इफ़ेक्ट्स रहते हैं",
   "les effets s'arrêtent quand le doigt part": "उँगली हटते ही इफ़ेक्ट्स रुक जाते हैं",
   "mélange": "मिक्स",

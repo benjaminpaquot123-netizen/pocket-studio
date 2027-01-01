@@ -915,7 +915,9 @@ private fun Choices(title: String, key: String, chosen: Int, labels: List<String
         val oneLine = remember(title, room, style) { measurer.measure(title, style.copy(fontSize = 10.sp), maxLines = 1, softWrap = false).size.width <= room }
         Layout({
             // The title says what its choices set: no « ? » to add (ScreenScanTest census, HELP).
-            com.pocketstudio.ui.FitText(title, Modifier.semantics { set(com.pocketstudio.ui.HelpAbout, listOf("live_set_${key}_#")) }, style, color = Neon.TextPrimary, maxLines = if (oneLine) 1 else 2, min = 10.sp)
+            com.pocketstudio.ui.FitText(title, Modifier.semantics { set(com.pocketstudio.ui.HelpAbout, listOf("live_set_${key}_#")) }
+                // S-51-4: over the empty top of the first choices: a finger on the words chooses none of them.
+                .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false) } }, style, color = Neon.TextPrimary, maxLines = if (oneLine) 1 else 2, min = 10.sp)
             Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 labels.forEachIndexed { i, label ->
                     val on = i == chosen

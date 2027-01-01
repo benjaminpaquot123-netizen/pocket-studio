@@ -93,4 +93,70 @@ class P24PageVoixTest {
 
     @Test
     fun myTakeTouchedShowsItsActionsInBigLetters() = myTakeShowsWhatCanBeDone(1.3f, 520)
+
+    // V2-251: « Sous « Joue », je vois quel choix est en place avant de toucher. »
+
+    private fun placed(clip: AudioClip): List<String> {
+        show(AudioTracksUi(listOf(AudioTrack(0, "Voix", clip = clip))))
+        return lit()
+    }
+
+    @Test
+    fun aLoopOfThreeBarsIsLit() {
+        val now = placed(first.copy(loopSteps = 48))
+        assertTrue("lit: $now", "toutes les 3 mesures" in now)
+    }
+
+    @Test
+    fun aLoopOfHalfABarIsLit() {
+        val now = placed(first.copy(loopSteps = 24))
+        assertTrue("lit: $now", "toutes les 1,5 mesures" in now)
+    }
+
+    @Test
+    fun aStartOnBarElevenIsLit() {
+        val now = placed(first.copy(start = 160))
+        assertTrue("lit: $now", "11" in now)
+    }
+
+    @Test
+    fun aStartInsideABarIsLit() {
+        val now = placed(first.copy(start = 20))
+        assertTrue("lit: $now", "2,25" in now)
+    }
+
+    /** Lit is not enough: the chip in place is inside the page, whole, in every row that has no room for all. */
+    private fun everyLitChipIsInSight(lang: Lang, fontScale: Float) {
+        I18n.lang = lang
+        fun song(clip: AudioClip) = AudioTracksUi(listOf(AudioTrack(0, "Voix", clip = clip)), songParts = listOf("A", "B", "C"), sceneTitles = listOf("A", "B", "C"), songBars = 12)
+        show(song(first), fontScale, 700)
+        for (clip in listOf(first.copy(start = 160, loopSteps = 48), first.copy(start = 112, loopSteps = 128), first.copy(start = 20, loopSteps = 24))) {
+            ui.value = song(clip)
+            compose.waitForIdle()
+            val chips = compose.onAllNodes(isSelected()).fetchSemanticsNodes()
+            assertTrue("control: ${chips.size} lit", chips.size >= 3)
+            for (n in chips) {
+                val from = n.positionInRoot.x / compose.density.density
+                val to = from + n.size.width / compose.density.density
+                assertTrue("$clip: « ${n.config[SemanticsProperties.Text]} » from $from to $to dp", from >= 28f && to <= 332f)
+            }
+        }
+    }
+
+    @Test
+    fun theChoiceInPlaceIsInSight() = everyLitChipIsInSight(Lang.FR, 1f)
+
+    @Test
+    fun theChoiceInPlaceIsInSightInArabic() = everyLitChipIsInSight(Lang.AR, 1f)
+
+    /** A choice offered is lit as before, and nothing is added beside it. */
+    @Test
+    fun control_aChoiceOfferedIsLitAlone() {
+        assertEquals(listOf("3", "toutes les 2 mesures"), placed(first.copy(start = 32, loopSteps = 32)))
+        compose.onNodeWithText("toutes les 3 mesures").assertDoesNotExist()
+    }
+
+    /** « Une fois par partie »: no loop is shown as the choice in place. */
+    @Test
+    fun control_aTakePlayedOnceShowsNoLoop() = assertEquals(listOf("1", "une fois par partie"), placed(first.copy(loopSteps = 48, once = true)))
 }

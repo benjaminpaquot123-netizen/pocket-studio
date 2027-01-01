@@ -1,0 +1,4 @@
+parent: 67adb68fe2326bf378cb8c853d5ed5e4de5bbf08
+test: P57FermeSansMemoireTest#theAppKilledWhileThePadsAreWrittenSaysIt
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57FermeSansMemoireTest#theAppKilledWhileThePadsAreWrittenSaysIt : « java.lang.AssertionError: not a word: «  » »

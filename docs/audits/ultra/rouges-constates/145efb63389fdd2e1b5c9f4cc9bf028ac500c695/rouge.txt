@@ -1,0 +1,4 @@
+parent: a60c8a3c188d8f8e21a853c4e524dc29a7f8876d
+test: P57OccupeeTest#theAppStaysBusyUntilTheBrickIsThere
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57OccupeeTest#theAppStaysBusyUntilTheBrickIsThere : « java.lang.AssertionError: the app says it is done before the brick is there »

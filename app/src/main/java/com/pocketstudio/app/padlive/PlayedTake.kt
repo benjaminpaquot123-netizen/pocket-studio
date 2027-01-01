@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
+import com.pocketstudio.app.rhythm.keepPadsAtClose
 import com.pocketstudio.app.rhythm.ClosingSaves
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.SampleTask
@@ -107,9 +108,10 @@ class PlayedTake(private val vm: RhythmViewModel) {
     /** The takes placed or thrown away on this page: one still being read from the phone is not shown again. */
     private val over = HashSet<String>()
 
-    /** T18-01: a take on its way to a pad or a brick: in none yet, no longer waiting. Kept until it is there. */
-    private class Placing(val take: KeptTake, val name: String)
-    private var placing: Placing? = null
+    /** T18-01: a take on its way to a pad ([pad]) or a brick: in none yet, no longer waiting. Kept until it is there. */
+    private class Placing(val take: KeptTake, val name: String, val pad: Int?)
+    /** S-t1801-2: more than one when the phone writes slower than the player places. */
+    private val placings = ArrayList<Placing>()
 
     /** S-t1801-1: where the takes of this project wait on the phone. */
     private val folder get() = File(vm.store.folder(vm.projectId), KeptTake.FOLDER)
@@ -127,13 +129,14 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
             // Those in memory are taken here, where nothing can cut in: one the phone could not write is nowhere else.
             val found = KeptTake.again(vm.projectId) + written
-            val here = (others + listOfNotNull(take, placing?.take)).mapTo(HashSet(over)) { it.id }
+            val here = (others + listOfNotNull(take) + placings.map { it.take }).mapTo(HashSet(over)) { it.id }
             val names = namesUsed()
             for (k in found.filter { here.add(it.id) }) if (k.name != null && k.name in names) forget(k) else others += k
             nextWaiting()
         }
         // S-n10-7: what the project just closed ended with it.
-        KeptTake.lastWord(vm.projectId)?.let { said -> vm._notice.value = listOfNotNull(vm._notice.value, said).joinToString("\n\n") }
+        val sounds = vm.project.value.audioTracks.flatMapTo(HashSet()) { t -> (listOfNotNull(t.clip) + t.otherTakes).map { it.file } }
+        KeptTake.lastWord(vm.projectId, sounds, vm.store.folder(vm.projectId))?.let { said -> vm._notice.value = listOfNotNull(vm._notice.value, said).joinToString("\n\n") }
     }
 
     /** [k] waits for its place, as its sheet shows it. */
@@ -426,9 +429,11 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val bpm = vm.project.value.tempoBpm
         val recording = _ui.value is PlayedTakeUi.Recording || _ui.value == PlayedTakeUi.Ending
         // T18-01: the take waiting for its place, or cut on its way there, waits for this project to open again.
-        val left = listOfNotNull(take, placing?.takeIf { it.name !in namesUsed() }?.take) + others
+        val names = namesUsed()
+        val left = listOfNotNull(take) + placings.filter { it.name !in names }.map { it.take } + others
         left.forEach { KeptTake.keep(it); write(it) }
         KeptTake.closed(project, com.pocketstudio.model.DefaultNames.shown(vm.project.value.name), wordAtClose(h != 0L && recording, at.wholeBars() >= 1, left.isNotEmpty()))
+        vm.keepPadsAtClose()
         if (h != 0L) {
             KeptTake.end(project)
             ClosingSaves.launch {
@@ -442,7 +447,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
             }
         }
         take = null
-        placing = null
+        placings.clear()
         others.clear()
     }
 
@@ -462,6 +467,16 @@ class PlayedTake(private val vm: RhythmViewModel) {
         }
     }
 
+    /**
+     * S-50-8: « Écouter » ([listen]) stops the song, and with it a take ● REC had armed: said here (the one « Enregistrer
+     * ce que je joue » armed says so itself, [endNow]).
+     */
+    internal fun sayingArmedOff(listen: () -> Unit) {
+        val armed = vm.take.value is com.pocketstudio.app.live.TakeUi.Armed
+        listen()
+        if (armed && vm.take.value !is com.pocketstudio.app.live.TakeUi.Armed) _message.value = tr("La prise qui attendait est annulée : retouche ● REC pour la relancer.")
+    }
+
     /** The first empty pad of the page shown (else of any page), or null: every pad is taken. */
     fun emptyPad(): Int? {
         val p = vm.project.value
@@ -470,12 +485,17 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val all = shown + (0 until LivePads.ALL)
         // T17-87: a page whose pack is still to come plays at the first touch: its pads are not « vides », they come last.
         val reserved = reservedPages(p)
-        return all.firstOrNull { p.live.at(it) == null && it / PadLive.PAGE_SIZE !in reserved } ?: all.firstOrNull { p.live.at(it) == null }
+        // S-t1801-2: a pad another take is on its way to is no longer free.
+        val free = all.filter { p.live.at(it) == null && !awaited(it) }
+        return free.firstOrNull { it / PadLive.PAGE_SIZE !in reserved } ?: free.firstOrNull()
     }
 
-    /** C18-live-85: a name no pad, brick, take or audio track has. */
+    /** A take is on its way to [pad]. */
+    private fun awaited(pad: Int) = placings.any { it.pad == pad }
+
+    /** C18-live-85: a name no pad, brick, take or audio track has, nor a take on its way there. */
     private fun takeName(): String {
-        val names = namesUsed()
+        val names = namesUsed() + placings.map { it.name }
         return (1..999).map { tr("Ma prise %d", it) }.first { it !in names }
     }
 
@@ -495,7 +515,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
      * comes back after that one.
      */
     private fun keeper(k: KeptTake, here: Boolean): (String) -> Unit = { why ->
-        placing = null
+        placings.removeAll { it.take === k }
         k.name = null
         k.cut = true
         k.why = why
@@ -505,12 +525,12 @@ class PlayedTake(private val vm: RhythmViewModel) {
         say(why, here)
     }
 
-    /** [k] goes to a pad or a brick under [name]: closed on the way, it waits again unless the project has that name. */
-    private fun leaves(k: KeptTake, name: String) {
+    /** [k] goes to pad [pad] (null: a brick) under [name]: closed on the way, it waits again unless the project has that name. */
+    private fun leaves(k: KeptTake, name: String, pad: Int? = null) {
         k.cut = true
         k.why = null
         k.name = name
-        placing = Placing(k, name)
+        placings += Placing(k, name, pad)
         take = null
         _ui.value = PlayedTakeUi.Ready
         write(k)
@@ -518,7 +538,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
 
     /** [k] is on its pad or in its brick. */
     private fun placed(k: KeptTake) {
-        placing = null
+        placings.removeAll { it.take === k }
         forget(k, saved = true)
         nextWaiting()
     }
@@ -531,7 +551,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val k = take ?: return false
         val pcm = k.pcm
         val target = pad ?: emptyPad()
-        if (target == null || vm.project.value.live.at(target) != null) {
+        if (target == null || awaited(target) || vm.project.value.live.at(target) != null) {
             _message.value = tr("Aucun pad vide : vide un pad, ou mets la prise dans une brique.")
             return false
         }
@@ -541,7 +561,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val beats = (bars * k.beats).coerceIn(1, LivePads.MAX_BEATS)
         val here = vm.padLive.shown
         val back = keeper(k, here)
-        leaves(k, name)
+        leaves(k, name, target)
         vm.viewModelScope.launch {
             // C18-live-75: a full phone cannot write it: said, and the take waits again.
             val (sample, prepared) = try {
@@ -556,15 +576,22 @@ class PlayedTake(private val vm: RhythmViewModel) {
                 back(tr("Pas assez de mémoire pour enregistrer : ferme d'autres applis et réessaie."))
                 return@launch
             }
+            // S-t1801-2: a pad filled meanwhile (another sound put there) is not covered: the take goes to the next empty one.
+            val on = target.takeIf { vm.project.value.live.at(it) == null } ?: emptyPad()
+            if (on == null) {
+                prepared.native?.close()
+                back(tr("Aucun pad vide : vide un pad, ou mets la prise dans une brique."))
+                return@launch
+            }
             vm.padSamples.register(prepared)
-            vm.session.edit { q -> q.copy(live = q.live.withAt(target, LiveClip(sample.file, name, beats, oneShot = false, bpm = bpm).sanitized())) }
+            vm.session.edit { q -> q.copy(live = q.live.withAt(on, LiveClip(sample.file, name, beats, oneShot = false, bpm = bpm).sanitized())) }
             placed(k)
             vm.pushLive()
-            val said = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(target)], target % PadLive.PAGE_SIZE + 1)
+            val said = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(on)], on % PadLive.PAGE_SIZE + 1)
             say(said, here)
-            AppLog.add("Pad Live : prise sur le pad $target ($bars mesures)")
+            AppLog.add("Pad Live : prise sur le pad $on ($bars mesures)")
             // LP-40: undone (or emptied), the take is on no pad: its word goes with it.
-            vm.project.first { it.live.at(target)?.file != sample.file }
+            vm.project.first { it.live.at(on)?.file != sample.file }
             unsay(said)
         }
         return true
@@ -681,6 +708,9 @@ internal class KeptTake(
     companion object {
         /** In the project's folder, beside its sounds. */
         const val FOLDER = "take"
+
+        /** The start of the marks of a closing, in the project's folder. */
+        private const val MARK = "pads-closing-"
         private const val ABOUT = ".take"
         private val files = Any()
 
@@ -731,15 +761,103 @@ internal class KeptTake(
         }
 
         private var last: Triple<String, String, ClosedWord>? = null
+        /** S-20-7: what projects closed still write, or could not. */
+        private val closings = ArrayList<Closing>()
 
         /** The project [project], called [name], closed: [word] waits for the next one opened. Main thread, as [lastWord]. */
+        @Synchronized
         fun closed(project: String, name: String, word: ClosedWord?) {
             last = word?.let { Triple(project, name, it) }
         }
 
-        /** What the project closed last has to say on [project], once. */
-        fun lastWord(project: String): String? = last?.also { last = null }
-            ?.takeIf { (from, _, word) -> from != project || !word.elsewhere }?.let { (_, name, word) -> word.words.format(name) }
+        /**
+         * S-20-7: the project closed still writes something: [here] is said when it is opened again, [elsewhere] on another
+         * one opened first, after what [closed] had to say, unless it is [Closing.written] (or taken back) before. A mark
+         * in the project's [folder] says it too: the app may be swept away before the end.
+         */
+        @Synchronized
+        fun closing(project: String, folder: File, here: String, elsewhere: String): Closing =
+            Closing(project, File(folder, MARK + System.nanoTime() + ".txt"), here, elsewhere).also {
+                closings += it
+                it.mark()
+            }
+
+        /** What [closing] has to say. */
+        class Closing internal constructor(internal val project: String, internal val disk: File, internal var here: String, internal var elsewhere: String) {
+            /** The sound it wrote: the project opened again must hold it (it may have been read just before). */
+            internal var file: String? = null
+
+            /** On the disk, as in memory; a project thrown away meanwhile is never made again. */
+            internal fun mark() {
+                if (disk.parentFile?.isDirectory != true) return
+                try {
+                    disk.writeText(file.orEmpty() + "\n" + here)
+                } catch (e: java.io.IOException) {
+                    AppLog.add("Pad Live : marque de fermeture non écrite (${e.message ?: e.javaClass.simpleName})")
+                }
+            }
+
+            /** Nothing to say after all. */
+            fun unsay(): Unit = synchronized(KeptTake) {
+                closings -= this
+                kept()
+            }
+
+            /** It is in the project, on the disk. */
+            fun kept() {
+                disk.delete()
+            }
+
+            /** [sound] is about to be in the project; false: a project was opened meanwhile, that heard it was not. */
+            fun written(sound: String): Boolean = synchronized(KeptTake) {
+                (this in closings).also {
+                    if (it) {
+                        file = sound
+                        mark()
+                    }
+                }
+            }
+
+            /** It was not, after all, or [instead] is to be said, [there] on another project. */
+            fun say(instead: String? = null, there: String? = instead): Unit = synchronized(KeptTake) {
+                file = null
+                if (instead != null) here = instead
+                if (there != null) elsewhere = there
+                if (this !in closings) closings += this
+                mark()
+            }
+        }
+
+        /** What the marks of [folder] say, left by an app swept away as the project closed; [sounds] tells those that ended well. */
+        private fun marked(folder: File?, sounds: Set<String>): List<String> {
+            val live = closings.mapTo(HashSet()) { it.disk.name }
+            return folder?.listFiles { f -> f.name.startsWith(MARK) && f.name !in live }.orEmpty().sortedBy { it.name }.mapNotNull { f ->
+                val lines = try {
+                    f.readText().split("\n", limit = 2)
+                } catch (e: java.io.IOException) {
+                    AppLog.add("Pad Live : marque de fermeture illisible (${e.message ?: e.javaClass.simpleName})")
+                    return@mapNotNull null
+                }
+                f.delete()
+                // Cut short (the phone full, or swept away in the middle of it): its words are lost, not what they were about.
+                val words = lines.getOrNull(1)?.takeIf { it.isNotBlank() } ?: tr("Les pads live de cette prise n'ont pas pu être écrits.")
+                words.takeIf { lines[0] !in sounds }
+            }
+        }
+
+        /** What the projects closed have to say on [project], once; [sounds]: those of its audio tracks; [folder]: its own. */
+        @Synchronized
+        fun lastWord(project: String, sounds: Set<String>, folder: File? = null): String? {
+            val word = last?.takeIf { (from, _, word) -> from != project || !word.elsewhere }?.let { (_, name, word) -> word.words.format(name) }
+            val lost = closings.filter { c -> c.file.let { it == null || (c.project == project && it !in sounds) } }
+                .map {
+                    it.disk.delete()
+                    if (it.project == project) it.here else it.elsewhere
+                } + marked(folder, sounds)
+            last = null
+            closings.clear()
+            return (listOfNotNull(word) + lost.distinct()).takeIf { it.isNotEmpty() }?.joinToString(" ")
+        }
     }
 }
 

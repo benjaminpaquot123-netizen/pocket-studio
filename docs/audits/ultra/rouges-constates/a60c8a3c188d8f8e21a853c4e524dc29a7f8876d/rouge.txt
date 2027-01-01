@@ -1,0 +1,4 @@
+parent: 58d2d8343432a2ed2eb53baeb24bbc01931f2b20
+test: P57PadsRemplacesTest#aTakeReplacedDoesNotSayItsPadsAreOnTheirTrack
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57PadsRemplacesTest#aTakeReplacedDoesNotSayItsPadsAreOnTheirTrack : « java.lang.AssertionError: [Les pads live de ta prise sont sur la piste audio « Pads live ».] »

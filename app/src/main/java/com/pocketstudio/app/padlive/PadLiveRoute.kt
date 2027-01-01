@@ -113,11 +113,26 @@ fun PadLiveRoute(
     // Unconfined: leaving ends a take and lets its line go in one go (leaveLiveEndingTake), before any frame could see it.
     LaunchedEffect(vm) {
         launch(kotlinx.coroutines.Dispatchers.Unconfined) {
-            vm.take.collect { if (it is com.pocketstudio.app.live.TakeUi.Done) KeptPerf.note(vm.projectId, it, vm.project.value.song) }
+            vm.take.collect {
+                if (it is com.pocketstudio.app.live.TakeUi.Done) {
+                    KeptPerf.note(vm.projectId, it, vm.project.value.song)
+                    LastPerf.note(vm.projectId, it.firstPart, vm.project.value.song)
+                }
+            }
         }
     }
     val perf = KeptPerf.follow(vm.projectId, live.take, p.song)
+    // Kept from before the app was started again: its place too, for when its message is closed.
+    androidx.compose.runtime.SideEffect { if (perf != null) LastPerf.note(vm.projectId, perf.firstPart, p.song) }
     val perfAgain = perf != null && live.take !is com.pocketstudio.app.live.TakeUi.Done
+    val listenPerf = {
+        if (live.take is com.pocketstudio.app.live.TakeUi.Done) vm.listenPerformance()
+        else vm.padLive.played.sayingArmedOff {
+            // S-50-3: its message closed, the perf is heard from where it was kept, or from the song's start once it changed.
+            if (vm.transport.value.playing) vm.toggleTransport()
+            vm.playSongFrom((perf?.firstPart ?: LastPerf.first(vm.projectId, p.song) ?: 0).coerceIn(0, (p.song.size - 1).coerceAtLeast(0)))
+        }
+    }
     val ui = PadLiveUi(
         pads = p.live, states = states, page = p.padLive.shownPage,
         pack = shownPack(p),
@@ -174,7 +189,8 @@ fun PadLiveRoute(
                     riser = { vm.liveRiser() },
                     brake = { on -> vm.liveHold(AutoTarget.LIVE_TAPE_STOP, on) },
                     stutter = { on -> vm.liveHold(AutoTarget.LIVE_CHOP, on) },
-                    undo = vm::undo,
+                    // S-feuilles-1: says what it took back, as ↶ does everywhere else.
+                    undo = { com.pocketstudio.app.ui.undoAndSay(vm, context) },
                     openLive = openLive,
                     effects = { openEffects(EFFECTS_CHANNEL) },
                     launchRow = { row -> vm.padLive.launchRow(p.padLive.shownPage, row) },
@@ -195,7 +211,7 @@ fun PadLiveRoute(
                     },
                     challenge = { if (vm.padLive.challenge.open) vm.padLive.challenge.close() else vm.padLive.challenge.open() },
                     challengeActions = ChallengeActions(
-                        listen = vm.padLive.challenge::listen,
+                        listen = { vm.padLive.played.sayingArmedOff(vm.padLive.challenge::listen) },
                         yourTurn = vm.padLive.challenge::yourTurn,
                         finish = vm.padLive.challenge::finish,
                         again = vm.padLive.challenge::again,
@@ -204,12 +220,7 @@ fun PadLiveRoute(
                         pick = { level -> vm.padLive.challenge.open(level) },
                     ),
                     share = { perfOpen = true },
-                    listenTake = {
-                        if (perfAgain && perf != null) {
-                            if (vm.transport.value.playing) vm.toggleTransport()
-                            vm.playSongFrom(perf.firstPart.coerceIn(0, (p.song.size - 1).coerceAtLeast(0)))
-                        } else vm.listenPerformance()
-                    },
+                    listenTake = listenPerf,
                     dismissTake = {
                         KeptPerf.forget(vm.projectId)
                         vm.dismissPerformance()
@@ -225,11 +236,16 @@ fun PadLiveRoute(
     if (perfOpen) {
         PerfShareSheet(
             PerfShareUi(
-                seconds = perfSeconds(p), pads = PerfExport.takeOf(p)?.pads?.size ?: 0, format = sharePrefs.format, stems = stems,
+                seconds = perfSeconds(p), pads = PerfExport.takeOf(p)?.let(PerfExport::padsPlayed) ?: 0, format = sharePrefs.format, stems = stems,
                 soundRunning = export.running,
             ),
             PerfShareActions(
                 setFormat = sharePrefs::choose,
+                listen = {
+                    perfOpen = false
+                    vm.padLive.perf.reset()
+                    listenPerf()
+                },
                 shareSound = {
                     perfOpen = false
                     vm.padLive.perf.shareSound(sharePrefs.format)

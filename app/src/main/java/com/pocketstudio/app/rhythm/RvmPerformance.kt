@@ -130,9 +130,14 @@ internal fun RhythmViewModel.followHeldPads(p: Project) {
     for ((pad, h) in padsHeld) {
         val old = h.clip ?: continue
         val now = p.live.at(pad)
-        if (now?.file == old.file) continue
         val at = takePosition()
-        livePadTapped(pad, cut = true)
+        if (now?.file == old.file) {
+            // N-20-2: its length changed: what the engine plays from here on.
+            if (!now.oneShot && !old.oneShot && now.beats != old.beats) com.pocketstudio.model.LivePadTake.resized(pad, h, old, now, at).forEach(::keepPadTap)
+            continue
+        }
+        // S-20-6: cut at once, its « Fin » not heard.
+        keepPadTap(com.pocketstudio.model.LivePadTake.Tap(pad, at, clip = old, cut = true, gone = true))
         if (now == null || now.oneShot || old.oneShot) continue
         keepPadTap(com.pocketstudio.model.LivePadTake.refilled(pad, h, old, now, at))
     }
@@ -195,10 +200,17 @@ internal fun RhythmViewModel.finishPerformance(end: Int) {
     }
     if (written.parts == 0) {
         // C18T-80: the notes played meanwhile are in the scenes: one undo step of their own.
-        session.commitQuietEdits(project.value.takeUndoTarget(before, t.gestureTargets), performanceDepth)
+        val undoTo = project.value.takeUndoTarget(before, t.gestureTargets)
+        // S-80-8: « rien n'a été écrit » only when nothing was.
+        val nothing = project.value == undoTo
+        session.commitQuietEdits(undoTo, performanceDepth)
         dropTakeJournal(t)
         _take.value = com.pocketstudio.app.live.TakeUi.Ready
-        _notice.value = if (written.cut) tr("Le morceau est plein : choisis « Nouvelle version » pour enregistrer.") else tr("Prise trop courte : rien n'a été écrit.")
+        _notice.value = when {
+            written.cut -> tr("Le morceau est plein : choisis « Nouvelle version » pour enregistrer.")
+            nothing -> tr("Prise trop courte : rien n'a été écrit.")
+            else -> tr("Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).")
+        }
         return
     }
     // Its undo step takes the take back, not the tempo, mixer or effects changed meanwhile.
@@ -227,6 +239,8 @@ internal fun RhythmViewModel.finishPerformance(end: Int) {
         else tr("Plus de place pour d'autres réglages (16 au plus) : %d n'ont pas été écrits.", written.skipped)).takeIf { written.skipped > 0 },
         tr("Les effets joués après la mesure %d n'ont pas été écrits (les lancements, si).", effectsEndBar(project.value)).takeIf { written.late > 0 },
         padsLost,
+        // The pads of the version before, set aside, may push the oldest take of their track out.
+        takeForgotten(undoTo, project.value),
     )
     takeLossNotice = lost.takeIf { it.isNotEmpty() }?.joinToString(" ")
     takeLossNotice?.let { _notice.value = it }
@@ -288,10 +302,25 @@ internal fun RhythmViewModel.tickPerformanceBody() {
                 }
             }
             val bar = songBarOf(p, elapsed)
-            _take.value = ui.copy(seconds = (elapsed * 15.0 / p.tempoBpm).toInt(), bar = bar, warning = takeWarning(p, bar))
+            _take.value = ui.copy(seconds = takeSeconds(t.id, elapsed, p.tempoBpm), bar = bar, warning = takeWarning(p, bar))
         }
         else -> Unit
     }
+}
+
+/** C18-live-130: the clock of take [take]: [seconds] up to its step [step], each stretch at the tempo it was played at. */
+private class TakeClock(val take: String, var step: Int = 0, var seconds: Double = 0.0)
+
+/** Main thread only: one take runs at a time. */
+private var takeClockNow: TakeClock? = null
+
+private fun takeSeconds(take: String, elapsed: Int, bpm: Double): Int {
+    val c = takeClockNow?.takeIf { it.take == take } ?: TakeClock(take).also { takeClockNow = it }
+    if (elapsed > c.step) {
+        c.seconds += (elapsed - c.step) * 15.0 / bpm
+        c.step = elapsed
+    }
+    return (c.seconds + 1e-6).toInt()
 }
 
 /**
@@ -356,6 +385,8 @@ internal fun RhythmViewModel.restoreSongVersionBody(index: Int) {
     if (_take.value is com.pocketstudio.app.live.TakeUi.Done) _take.value = com.pocketstudio.app.live.TakeUi.Ready
     dropTakeCard()
     val before = project.value
+    // S-t1804-4: deleted, brought back by ↶, then made the song: it is no longer to be brought back.
+    if (before.songVersions[index] == (versionDropped ?: com.pocketstudio.app.record.DroppedVersion.read(store.folder(projectId)))?.second) forgetDroppedVersion()
     session.edit { it.restoreVersion(index, System.currentTimeMillis()) }
     forgetGoneTracks(before)
     // The places are those of the other version (Annuler brings them back with it).
@@ -373,24 +404,44 @@ internal fun RhythmViewModel.restoreSongVersionBody(index: Int) {
     _done.value = tr("Fait : version remise. L'autre est gardée dans les versions.")
 }
 
-/** Version [index] forgotten (one undo step). */
+/** The last version deleted is back, or is the song: nothing left to bring back. */
+private fun RhythmViewModel.forgetDroppedVersion() {
+    versionDropStep = null
+    versionDropped = null
+    com.pocketstudio.app.record.DroppedVersion.forget(store.folder(projectId))
+}
+
+/** Version [index] forgotten (one undo step); [com.pocketstudio.app.record.UNDO_DROP]: the last one forgotten comes back. */
 internal fun RhythmViewModel.dropSongVersionBody(index: Int) {
     if (index == com.pocketstudio.app.record.UNDO_DROP) {
-        // V2-066: « Annuler » in the sheet: only while the version dropped is still the last change.
         val step = versionDropStep
-        val gone = versionDropped
-        versionDropStep = null
-        versionDropped = null
+        // S-t1804-4: forgotten before the app was closed, it is on the phone.
+        val gone = versionDropped ?: com.pocketstudio.app.record.DroppedVersion.read(store.folder(projectId))
         val top = step != null && step === session.undoTop
-        // A take being sung or written holds ↶ back: the version comes back by a step of its own.
-        if (top && gone != null && (_recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking)) {
-            session.edit { p -> p.copy(songVersions = p.songVersions.toMutableList().apply { add(gone.first.coerceAtMost(size), gone.second) }) }
-        } else if (top) undo() else _notice.value = tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.")
+        val taking = _recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking
+        val now = project.value.songVersions
+        val full = now.size >= com.pocketstudio.model.SongVersion.MAX
+        val oldest = gone != null && full && (gone.first >= now.lastIndex || now.none { it.at < gone.second.at })
+        when {
+            top && !(taking && gone != null) -> undo()
+            // V2-066, S-t1804-4: a take holds ↶ back, or other changes followed: it comes back by a step of its own. On a full
+            // list the oldest makes room for it, unless it is the oldest itself; ↶ may have brought it back already.
+            gone != null && !oldest && gone.second !in now ->
+                session.edit { p -> p.copy(songVersions = p.songVersions.toMutableList().apply { add(gone.first.coerceAtMost(size), gone.second) }.take(com.pocketstudio.model.SongVersion.MAX)) }
+            else -> {
+                _notice.value = tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.")
+                // No room for it now: it waits for some.
+                if (gone != null && gone.second !in now) return
+            }
+        }
+        forgetDroppedVersion()
         return
     }
     if (index !in project.value.songVersions.indices) return
     val since = versionsDroppedSinceTake()
-    versionDropped = index to project.value.songVersions[index]
+    val gone = index to project.value.songVersions[index]
+    versionDropped = gone
+    com.pocketstudio.app.record.DroppedVersion.keep(store.folder(projectId), gone) { versionDropped === gone }
     session.edit { it.dropVersion(index) }
     versionDropStep = session.undoTop
     if (since != null) {

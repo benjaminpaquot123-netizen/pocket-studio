@@ -1,1 +1,6 @@
-{}
+{
+  "La prise qui attendait est annulée : retouche ● REC pour la relancer.": "A gravação que esperava foi cancelada: toque de novo em ● REC para reiniciá-la.",
+  "Prise trop courte : aucune partie ajoutée, mais les notes jouées sont gardées (↶ les enlève).": "Take curto demais: nenhuma parte adicionada, mas as notas tocadas foram mantidas (↶ as remove).",
+  "Les pads live de ta prise n'ont pas pu être écrits dans « %s ».": "Não foi possível gravar os pads live do seu take em “%s”.",
+  "Dans « %s » : %s": "Em “%s”: %s"
+}

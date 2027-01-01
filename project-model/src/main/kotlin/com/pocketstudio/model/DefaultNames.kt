@@ -174,13 +174,19 @@ object DefaultNames {
     /** « Nuit (copie 2) », the only form [ProjectCatalog.copyName] saves for a second copy. */
     private val numberedCopy = Regex("""^(.+) \(copie (\d{1,6})\)$""")
 
+    /**
+     * S-assistant-1: names no version ever saved but in French: « Loop » and « Double » are words the user types, never
+     * read back as « Boucle » and « Doublure ».
+     */
+    private val FRENCH_ONLY = setOf(StarterWizard.DOUBLE_TRACK, StarterWizard.TEXTURE_TRACK, StarterWizard.LOOP_TRACK)
+
     /** The translations (in every language) of the whole names, back to their French. */
     private val fromTranslation: Map<String, String> by lazy {
         val map = HashMap<String, String>()
         Lang.entries.filter { it != Lang.FR }.forEach { lang ->
             val table = I18n.table(lang)
             // S-90-4: in Arabic « Mélodie » and « Lead » are one word: the track the app adds wins.
-            (TrackKind.entries.map { it.trackName } + EXACT).forEach { fr -> table[fr]?.takeIf { it.isNotBlank() && it !in EXACT }?.let { map.putIfAbsent(it, fr) } }
+            (TrackKind.entries.map { it.trackName } + (EXACT - FRENCH_ONLY)).forEach { fr -> table[fr]?.takeIf { it.isNotBlank() && it !in EXACT }?.let { map.putIfAbsent(it, fr) } }
         }
         map
     }

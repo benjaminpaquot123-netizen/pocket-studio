@@ -343,7 +343,7 @@ private fun PhoneLibrary(rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel) 
         // A library only rebuilt by Android (the system's text size) is back meanwhile.
         delay(300)
         val words = com.pocketstudio.app.library.troubleNotice(t)
-        rhythmVm._notice.update { listOfNotNull(it, words).distinct().joinToString("\n\n") }
+        rhythmVm._notice.update { on -> if (on != null && words in on) on else listOfNotNull(on, words).joinToString("\n\n") }
         sounds.troubleRead()
     }
 }

@@ -157,4 +157,26 @@ class P23RemixPageTest {
         compose.waitForIdle()
         assertEquals(listOf(true), asked)
     }
+
+    /** V2-267: « Pendant la séparation, « Annuler » ne bouge pas et arrête au premier toucher. » */
+    @Test
+    fun cancelDoesNotMoveWhileTheSongIsSeparated() {
+        var state by mutableStateOf<SeparationState>(SeparationState.Decoding("Une chanson au nom assez long"))
+        var stopped = 0
+        page({ RemixUi(true, state, emptyList()) }, RemixActions(cancel = { stopped++ }))
+        fun top() = compose.onNodeWithTag("remix_cancel").fetchSemanticsNode().positionInRoot.y
+        val first = top()
+        listOf(
+            SeparationState.Separating("Une chanson au nom assez long", 0.02f),
+            SeparationState.Separating("Une chanson au nom assez long", 0.5f, android.os.SystemClock.elapsedRealtime() - 60_000),
+            SeparationState.Analysing("Une chanson au nom assez long"),
+        ).forEach {
+            state = it
+            compose.waitForIdle()
+            assertEquals("« Annuler » moved with $it", first, top(), 0.5f)
+        }
+        compose.onNodeWithTag("remix_cancel").performClick()
+        compose.waitForIdle()
+        assertEquals(1, stopped)
+    }
 }

@@ -260,7 +260,7 @@ fun AppRoot() {
                             AcideTab(kept)
                         }
                         AppTab.Synthe -> {
-                            NotesTab(kept)
+                            NamedNotesTab(kept)
                         }
                         // The Mode simple's « Mix »: the same mixer, in big faders and words.
                         AppTab.Mixeur -> if (simple) SimpleMixTab(rhythmVm) else androidx.compose.runtime.key(mixerVisit, mixRetaps) {
@@ -367,11 +367,23 @@ private fun SmallAnswers(shell: Shell) {
 private fun NamedEffectsWindow(shell: Shell) {
     val project by shell.rhythmVm.project.collectAsStateWithLifecycle()
     val named = com.pocketstudio.app.mixer.LocalFxTrackName providesComputed {
-        val ch = shell.fxChannelState.value
-        if (shell.fxFromPadLiveState.value) null else mixerStrips(project).firstOrNull { it.ch == ch }?.let { com.pocketstudio.model.DefaultNames.shown(it.name) }
+        if (shell.fxFromPadLiveState.value) null else stripShown(project, shell.fxChannelState.value)
     }
     androidx.compose.runtime.CompositionLocalProvider(named) { EffectsWindow(shell) }
 }
+
+/** V2-280: the effects card under a sound says its track's name too, as the window it opens. */
+@Composable
+private fun NamedNotesTab(shell: Shell) {
+    val project by shell.rhythmVm.project.collectAsStateWithLifecycle()
+    val track by shell.rhythmVm.selectedTrack.collectAsStateWithLifecycle()
+    val name = stripShown(project, com.pocketstudio.model.InstrumentTrack.mixerChannel(track))
+    androidx.compose.runtime.CompositionLocalProvider(com.pocketstudio.app.mixer.LocalFxTrackName provides name) { NotesTab(shell) }
+}
+
+/** The name of strip [ch] as the screen says it, null when it is no track's. */
+private fun stripShown(project: com.pocketstudio.model.Project, ch: Int): String? =
+    mixerStrips(project).firstOrNull { it.ch == ch }?.let { com.pocketstudio.model.DefaultNames.shown(it.name) }
 
 /** The line of a take that grows its loop. */
 @Composable

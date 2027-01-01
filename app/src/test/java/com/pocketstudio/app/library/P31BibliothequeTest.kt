@@ -84,6 +84,14 @@ class P31BibliothequeTest {
         assertEquals(1, compose.onAllNodesWithText("Houden", useUnmergedTree = true).fetchSemanticsNodes().size)
     }
 
+    /** V2-295: « Je lis les packs dans l'ordre alphabétique de ma langue. » */
+    @Test
+    fun thePacksAreInTheAlphabeticalOrderOfMyLanguage() {
+        ui = ui.copy(packs = PacksUi(IndexState.Ready(PackIndex(listOf(entry("z", "Zoulou"), entry("e", "Éthiopie"), entry("f", "Fanfare"))))))
+        show()
+        assertEquals(listOf("e", "f", "z"), listOf("z", "e", "f").sortedBy { top("library_pack_$it") })
+    }
+
     private val ids = listOf("a", "b", "c", "d", "e", "f")
     private fun places() = ids.associateWith { top("library_pack_$it") }
 

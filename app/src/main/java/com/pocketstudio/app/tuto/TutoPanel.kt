@@ -3051,7 +3051,11 @@ private fun TutoCellRing() {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit, demo: Boolean = false) {
+fun TutoKeySheetContent(
+    harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit, demo: Boolean = false,
+    /** False: « Revenir au tuto » stands under the content, pinned ([TutoKeySheet]). */
+    withWayBack: Boolean = true,
+) {
     val english = com.pocketstudio.app.settings.englishNotes()
     // Tour 9, F018 (t9-11: « G » touched first, « Dorian » was chosen by itself): on a song without a key, the scale and
     // the root are chosen one by one, each shown chosen at once, and the key is set only once both are.
@@ -3085,7 +3089,7 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.testTag("tuto_key_now"),
         )
         // Tour 11 (seat Ca, screen 18): the key « Montre-moi » shows is its own, put back after: not said done.
-        val reached = !demo && harmony.scale == wanted.scale && harmony.root == wanted.root
+        val reached = keyReached(harmony, wanted, demo)
         // REP-TUTO-2, T17-76: another key than the step's is taken at once, and the one it asks for is said. Its place is
         // kept once reached (nothing to read), so no chip moves.
         val asks = !demo && !reached
@@ -3135,13 +3139,21 @@ fun TutoKeySheetContent(harmony: com.pocketstudio.model.Harmony, wanted: com.poc
                 Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = Neon.Acid, modifier = Modifier.size(22.dp))
                 Text(tr("Réussi ! La couleur du morceau est choisie."), color = Neon.Acid, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
             }
-            Button(
-                onClick = close, enabled = reached, colors = ButtonDefaults.buttonColors(containerColor = Neon.Acid, contentColor = Neon.OnAccent),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).then(if (reached) Modifier.testTag("tuto_key_continue") else Modifier),
-            ) { Text(tr("Revenir au tuto"), fontWeight = FontWeight.Bold) }
+            if (withWayBack) KeyWayBack(reached, close)
         }
     }
 }
+
+/** The key the step asks for is the song's (the one « Montre-moi » shows is its own, put back after: not said done). */
+private fun keyReached(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, demo: Boolean): Boolean =
+    !demo && harmony.scale == wanted.scale && harmony.root == wanted.root
+
+/** The way back to the course, one big button, off until the key asked for is there. */
+@Composable
+private fun KeyWayBack(reached: Boolean, close: () -> Unit, modifier: Modifier = Modifier) = Button(
+    onClick = close, enabled = reached, colors = ButtonDefaults.buttonColors(containerColor = Neon.Acid, contentColor = Neon.OnAccent),
+    modifier = modifier.fillMaxWidth().heightIn(min = 52.dp).then(if (reached) Modifier.testTag("tuto_key_continue") else Modifier),
+) { Text(tr("Revenir au tuto"), fontWeight = FontWeight.Bold) }
 
 /** The key a step asks for, by name. */
 internal fun keyAsked(wanted: com.pocketstudio.model.Harmony, english: Boolean): String =
@@ -3152,8 +3164,13 @@ internal fun keyAsked(wanted: com.pocketstudio.model.Harmony, english: Boolean):
 @Composable
 fun TutoKeySheet(harmony: com.pocketstudio.model.Harmony, wanted: com.pocketstudio.model.Harmony, set: (com.pocketstudio.model.Harmony) -> Unit, close: () -> Unit, demo: Boolean = false) {
     com.pocketstudio.ui.ScaledBottomSheet(
-        onDismissRequest = close, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Neon.Surface, scrolls = true,
-    ) { TutoKeySheetContent(harmony, wanted, set, close, demo) }
+        onDismissRequest = close, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Neon.Surface,
+    ) {
+        // P-65, S-tuto5-3: the way back was under the sheet's edge until the key was right: pinned under the choices, which
+        // scroll above it, it is there from the opening (off until then).
+        Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())) { TutoKeySheetContent(harmony, wanted, set, close, demo, withWayBack = false) }
+        KeyWayBack(keyReached(harmony, wanted, demo), close, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp))
+    }
 }
 
 /**

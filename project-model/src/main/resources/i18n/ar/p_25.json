@@ -2,5 +2,7 @@
   "La basse de %1$s sur l'Acid 303 : %2$s.": "باص %1$s على Acid 303: %2$s.",
   "La voix de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "الغناء في %1$s في %2$s على مسار خاص به: غيّر صوته كما تريد.",
   "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "باص %1$s في %2$s على مسار خاص به: غيّر صوته كما تريد.",
-  "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "تستمع من المازورة %1$d، قبل «%2$s» بقليل."
+  "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "تستمع من المازورة %1$d، قبل «%2$s» بقليل.",
+  "le volume": "مستوى الصوت",
+  "le rythme": "النمط الإيقاعي"
 }

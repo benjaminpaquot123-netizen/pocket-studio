@@ -3508,6 +3508,21 @@ internal fun undoneWhat(before: Project, after: Project): String {
         // A part copied, moved or taken away takes its curves along: that is the structure alone.
         tr("l'automation").takeIf { !moved && was.size == now.size && before.automation != after.automation },
     )
+    // V2-247: one thing changed: the word for it alone (the strips' volumes, the sounds' layers, the drums' steps).
+    val precise = when (all.singleOrNull()) {
+        tr("la batterie") -> tr("le rythme").takeIf {
+            !edited { it.drums.copy(steps = 0, metreBefore = null, lanes = it.drums.lanes.map { l -> l.copy(hits = emptyMap(), length = 0) }) }
+        }
+        tr("le son") -> tr("les couches").takeIf {
+            !acidSound && !firstSound && sounds.all { id -> sound(had.getValue(id).copy(layers = emptyList())) == sound(has.getValue(id).copy(layers = emptyList())) }
+        }
+        tr("le mixage") -> tr("le volume").takeIf {
+            fun level(p: Project) = mix(p).let { m -> m.copy(channels = m.channels.map { c -> c.copy(volume = 0f) }) }
+            level(before) == level(after)
+        }
+        else -> null
+    }
+    if (precise != null) return precise
     return if (all.isEmpty()) tr("la dernière action") else all.joinToString(com.pocketstudio.model.i18n.listComma())
 }
 

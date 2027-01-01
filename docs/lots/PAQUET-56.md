@@ -47,9 +47,18 @@ Une porte lit d'abord les branches distantes : celle de T18-09, seule, a été r
 | 5 | T18-12 | `3ce4687357` | oui : 119 tests, 0 rouge, 1 sauté ; balayage du tuto neuf, 0 bloqué, 0 grave | idem |
 | 6 | T18-18 | `b6f82cc938` | oui, joué avec T18-15 | idem |
 | 7 | T18-15 | `3bb91b7e17` | oui : 150 tests, 0 rouge, 1 sauté | 1196 : 7 « fusion sans trace » et 9 dettes |
-| 8 | P-35 | `c36963eb2b` | oui : 55 tests, 0 rouge, 0 sauté | |
+| 8 | P-35 | `c36963eb2b` | oui : 55 tests, 0 rouge, 0 sauté | mesuré avec les suivants |
+| 9 | P-08 | `9d39b7e54b` | oui : 128 tests, 0 rouge, 0 sauté | idem |
+| 10 | P-41 | `06b894d45d` | oui : 103 tests, 0 rouge | idem |
+| 11 | P-10 | `65075a1d46` | oui : 109 tests, 0 rouge, 1 sauté (`RemixLeftThumbSeatTest`) | idem |
+| 12 | P-68 | `77dea8c4d9` | oui : 31 tests et 120 du modèle, 0 rouge ; balayage du tuto neuf, 0 bloqué, 0 grave | 1208 : 12 « fusion sans trace » et 16 dettes |
 
 Chaque relais a sa relecture neuve (0 bloquant, 0 grave), écrite dans la relecture du lot, « Relais du paquet 56 ».
+
+P-68 : première porte refusée, rien fusionné. `garde-classes.txt`, touché par ses seules fusions, manquait à sa liste « fichiers: » ; déclaré avec sa raison, puis PRÊT.
+
+### Croisement trouvé au relais de P-49
+Deux rouges dans `P49CutAskTest` (`#turnedInTheWorkshopTheCutComesBackWithItsTicks`, `#theTicksOfASongGoneAreNotPutOnAnother`). P-10 a voulu qu'un toucher sur la courbe ne coche plus rien (`06b4e61c65`) ; ces deux tests cochaient par là. L'appli garde les deux comportements ; seul le geste des tests change : ils cochent par le numéro du bout.
 
 ## Juge : les dettes
 Mesuré sur la pile entière (tête relayée de P-14, avec P-35, P-41, P-08, P-10, P-68) : 16 dettes neuves, hors fusions.

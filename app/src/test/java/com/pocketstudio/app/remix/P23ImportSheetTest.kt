@@ -88,6 +88,14 @@ class P23ImportSheetTest {
         assertTrue("« ${notes()} »", "1 piste vide" in notes())
     }
 
+    /** V1-225: a song is there already: its empty tracks went with the first one. */
+    @Test
+    fun aProjectThatHasASongSaysNothingOfThem() {
+        val p = Project(song = listOf(SongPart(scene = 0, bars = 8)))
+        show(p.copy(remix = p.remix.copy(setId = "before", name = "Avant")))
+        assertFalse("« ${notes()} »", "vide" in notes())
+    }
+
     private fun bounds(tag: String): Rect = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
 
     private fun wordsWhole(tag: String): Boolean {
@@ -107,5 +115,36 @@ class P23ImportSheetTest {
         val px = compose.density.density
         assertTrue("$what: « Annuler » is cut: $no", no.height >= 40 * px && no.width >= 48 * px)
         assertTrue("$what: words cut inside a button", wordsWhole("import_go") && wordsWhole("import_cancel"))
+    }
+
+    /** V2-244: « Je lis « Annuler » en entier à côté de « Mettre dans mon projet ». » */
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-xhdpi")
+    fun cancelIsWholeOnASmallScreen() {
+        show(Project(song = listOf(SongPart(scene = 0, bars = 8))))
+        twoButtonsApart("small screen")
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-xhdpi")
+    fun cancelIsWholeWithLargeLetters() {
+        show(Project(song = listOf(SongPart(scene = 0, bars = 8))), big = 2f)
+        twoButtonsApart("large letters")
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-xhdpi")
+    fun cancelIsWholeInEveryLanguage() {
+        var lang by mutableStateOf(Lang.FR)
+        RuntimeEnvironment.setFontScale(1.3f)
+        compose.setContent {
+            I18n.lang = lang
+            key(lang) { PocketStudioTheme { SongImportSheet(set, Project(song = listOf(SongPart(scene = 0, bars = 8))), sections = { emptyList() }, put = { _, _ -> }, cancel = {}) } }
+        }
+        Lang.entries.forEach {
+            lang = it
+            compose.waitForIdle()
+            twoButtonsApart("$it")
+        }
     }
 }

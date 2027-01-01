@@ -145,4 +145,39 @@ class P23SongLoadTest {
         assertEquals("« Annuler » puts it back", "song-p23", vm.project.value.remix.setId)
         waitUntil("its stems loaded again") { vm.stemOverview.value != null }
     }
+
+    /** C18-remix-54: « Le message de calage s'en va dès qu'il n'y a plus rien à caler. » */
+    @Test
+    fun theFittingMessageGoesAtOnceWhenTheTempoIsTooFar() {
+        val vm = openWithSong()
+        vm.setRemixFollowTempo(true)
+        vm.setTempo(105.0)
+        assertTrue("a fit starts", vm.remixStretching.value)
+        vm.setTempo(300.0)
+        assertFalse("« Calage de la chanson au tempo… » is still there, past what can be fitted", vm.remixStretching.value)
+    }
+
+    /** C18-remix-54: back at the song's own tempo, nothing is left to fit. */
+    @Test
+    fun theFittingMessageGoesAtTheSongsOwnTempo() {
+        val vm = openWithSong()
+        vm.setRemixFollowTempo(true)
+        vm.setTempo(105.0)
+        assertTrue("a fit starts", vm.remixStretching.value)
+        vm.setTempo(120.0)
+        idle(40)
+        assertFalse("the message stays with nothing left to fit", vm.remixStretching.value)
+    }
+
+    /** C18-remix-143: « La chanson que je choisis se charge, même si celle d'avant était abîmée. » */
+    @Test
+    fun theSongChosenLoadsThoughTheOneBeforeIsDamaged() {
+        val vm = open()
+        val broken = song("song-broken", "Abîmée")
+        sink.unreadable = broken.dir.path
+        vm.useSong(broken)
+        vm.useSong(song("song-good", "Bonne"))
+        waitUntil("the song chosen loaded") { vm.stemOverview.value != null }
+        assertEquals("song-good", vm.project.value.remix.setId)
+    }
 }

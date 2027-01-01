@@ -94,6 +94,14 @@ class P23RemixPageTest {
         assertFalse("the help still promises it", "touche une forme d'onde" in everyWord())
     }
 
+    /** C18-remix-191, the other side: with a tempo, the bar is chosen as before. */
+    @Test
+    fun aKnownTempoKeepsTheChoiceOfTheBar() {
+        page(inSong.copy(startBar = 4))
+        assertEquals("Partir de la mesure 5 de la chanson", words("remix_start_bar"))
+        assertFalse(there("remix_start_unknown"))
+    }
+
     /** V2-218: « Je regarde les quatre pistes de la chanson dans Mix : chaque curseur écrit sa valeur. » */
     @Test
     fun eachOfTheFourSlidersWritesItsValue() {
@@ -157,6 +165,18 @@ class P23RemixPageTest {
         }
     }
 
+    /** V2-235: « … et la barre part de la droite. » */
+    @Test
+    fun theBarStartsFromTheRightInArabic() {
+        I18n.lang = Lang.AR
+        page({ RemixUi(true, SeparationState.DownloadingModel(0.25f), emptyList()) })
+        val bar = compose.onNode(SemanticsMatcher("a bar") { (it.config.getOrNull(SemanticsProperties.ProgressBarRangeInfo) ?: ProgressBarRangeInfo.Indeterminate) != ProgressBarRangeInfo.Indeterminate })
+        val map = bar.captureToImage().toPixelMap()
+        val y = map.height / 2
+        val left = map[map.width / 10, y]; val right = map[map.width * 9 / 10, y]
+        assertTrue("left $left, right $right", right.green > 0.6f && left.green < 0.4f)
+    }
+
     /** V2-243: « Je touche les mots « Caler au tempo » : le réglage change. » */
     @Test
     fun theWordsOfTheSwitchChangeIt() {
@@ -202,5 +222,53 @@ class P23RemixPageTest {
             val help = everyWord().lines().filter { it != button }.joinToString("\n")
             assertTrue("$l: « $button » is not in the help", button in help)
         }
+    }
+
+    /** V2-415: « Je mets une chanson « Dans un nouveau morceau » : l'écran dit que ses pistes sont coupées et comment les entendre. » */
+    @Test
+    fun theNewProjectSaysItsSongIsSilentAndHowToHearIt() {
+        page(RemixFromHome.projectFor(set, RemixWay.Source, null).remix)
+        assertEquals("La chanson est en silence ici : elle sert de réserve de sons. Touche un haut-parleur pour l'entendre.", words("remix_all_muted"))
+    }
+
+    /** V2-416: « « Faire un morceau… » : l'écran dit que « Reste » est coupé, comme à l'écoute. » */
+    @Test
+    fun theProjectBuiltSaysWhichPartWasOffWhileListening() {
+        page(RemixFromHome.projectFor(set, RemixWay.Build, listOf(true, true, false, true)).remix)
+        assertEquals("Coupé dans la chanson : Reste. Touche le haut-parleur pour l'entendre.", words("remix_some_muted"))
+    }
+
+    /** C18-parcours-04: « J'ai retiré une chanson de mon morceau : … l'appli me dit quelle copie la garde encore. » */
+    @Test
+    fun theWindowNamesTheCopyThatKeepsTheSong() {
+        val catalog = projectCatalog(app)
+        val dir = StemStore.dirFor(app, "p23-kept").apply { mkdirs() }
+        listOf("drums", "bass", "other", "vocals").forEach { File(dir, "$it.wav").writeBytes(ByteArray(44)) }
+        val kept = StemStore.commit(dir, "Ma chanson", 180.0, info)
+        val base = Project(name = "Nuit")
+        val id = catalog.create(base.copy(remix = base.remix.copy(setId = "p23-kept")))
+        catalog.store.keepOpening(id)
+        catalog.store.save(id, base)
+        page({ RemixUi(true, SeparationState.Idle, listOf(kept.copy(usedBy = StemStore.usersOf(app, "p23-kept").orEmpty()))) })
+        compose.onNodeWithTag("delete_p23-kept").performScrollTo().performClick()
+        compose.waitForIdle()
+        val said = words("delete_stems_dialog")
+        assertTrue("« $said »", "Nuit" in said && "Copie d'avant la dernière séance" in said)
+    }
+
+    /** C18-parcours-04: no copy holds it: it goes. */
+    @Test
+    fun aSongNoCopyHoldsCanBeThrownAway() {
+        val dir = StemStore.dirFor(app, "p23-free").apply { mkdirs() }
+        listOf("drums", "bass", "other", "vocals").forEach { File(dir, "$it.wav").writeBytes(ByteArray(44)) }
+        val free = StemStore.commit(dir, "Ma chanson", 180.0, info)
+        var gone: StemSet? = null
+        page({ RemixUi(true, SeparationState.Idle, listOf(free)) }, RemixActions(delete = { gone = it }))
+        compose.onNodeWithTag("delete_p23-free").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("delete_stems_confirm").performClick()
+        compose.waitForIdle()
+        assertEquals("p23-free", gone?.id)
+        assertTrue(StemStore.delete(app, free) && !dir.exists())
     }
 }

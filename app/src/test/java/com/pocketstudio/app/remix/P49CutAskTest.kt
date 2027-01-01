@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.remix.WorkshopTestKit.FRAMES
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.Remix
@@ -104,15 +105,27 @@ class P49CutAskTest {
 
     private fun inPhrases(page: Page) = names.keys.forEach { CutVisits.keep(page.board, it, AutoCut.Phrases, VOCALS_STEM) }
 
-    /** The cut of b, its first piece chosen by a touch on the curve (kept by the page alone), left for the workshop; the ticks as they were. */
-    private fun leftForTheWorkshop(page: Page): List<Boolean> {
+    /**
+     * The cut of b, a piece ticked by its number, left for the workshop; the ticks as they were. [halved]: the piece is then cut
+     * in two at the play head; both halves are ticked and the project does not keep them: the page alone knows.
+     */
+    private fun leftForTheWorkshop(page: Page, halved: Boolean): List<Boolean> {
         inPhrases(page)
         ask(page, "b")
-        compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(width * 0.4f, height * 0.6f)) }
+        // A touch on the curve itself ticks nothing any more (P10CutTouchTest): the number does, the curve places the play head.
+        compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(width * 0.4f, 20.dp.toPx())) }
+        compose.mainClock.advanceTimeBy(1_000)
+        if (halved) {
+            compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(width * 0.4f, height * 0.6f)) }
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.onNodeWithTag("cut_here").performClick()
+        }
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
         val left = ticks()
         assertTrue("some ticked, some not: $left", true in left && false in left)
+        val saved = page.board.savedCuts("b", FRAMES).of(VOCALS_STEM)!!.chosen.size
+        assertEquals("ticks the project keeps", if (halved) 0 else 1, saved)
         compose.onNodeWithTag("cut_shelved_see").performClick()
         compose.waitForIdle()
         assertTrue("the workshop is open", there("workshop"))
@@ -124,7 +137,7 @@ class P49CutAskTest {
         val page = Page()
         val turn = StateRestorationTester(compose)
         turn.setContent { page.Show() }
-        val left = leftForTheWorkshop(page)
+        val left = leftForTheWorkshop(page, halved = true)
         turn.emulateSavedInstanceStateRestore()
         compose.waitForIdle()
         compose.onNodeWithTag("workshop_back").performClick()
@@ -144,7 +157,7 @@ class P49CutAskTest {
         val own = ticks()
         compose.onNodeWithTag("cut_close").performClick()
         compose.waitForIdle()
-        leftForTheWorkshop(page)
+        leftForTheWorkshop(page, halved = false)
         compose.runOnIdle { page.sets = page.sets.filter { it.id == "a" } }
         compose.waitForIdle()
         compose.onNodeWithTag("workshop_back").performClick()

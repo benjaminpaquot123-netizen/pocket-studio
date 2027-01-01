@@ -388,6 +388,20 @@ internal fun accentSwitched(step: AcidStep): AcidStep = step.copy(accent = !step
 /** The slide switched, as [accentSwitched]. */
 internal fun slideSwitched(step: AcidStep): AcidStep = step.copy(slide = !step.slide, gate = step.gate || !step.slide)
 
+/** The dashed edge of a cell the tutorial asks (P-11, V2-282), inside its rounded corners. */
+private fun Modifier.dashedEdge(color: Color): Modifier = drawWithContent {
+    drawContent()
+    val wide = 2.dp.toPx()
+    val dash = 4.dp.toPx()
+    drawRoundRect(
+        color,
+        topLeft = androidx.compose.ui.geometry.Offset(wide / 2, wide / 2),
+        size = androidx.compose.ui.geometry.Size(size.width - wide, size.height - wide),
+        cornerRadius = androidx.compose.ui.geometry.CornerRadius(5.dp.toPx()),
+        style = androidx.compose.ui.graphics.drawscope.Stroke(wide, pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(dash, dash))),
+    )
+}
+
 /** Whether step [s] is not yet the one the tutorial asks there ([hint]). */
 private fun toWriteAt(s: AcidStep, hint: AcidStep): Boolean =
     !s.gate || s.note + 12 * s.octave != hint.note + 12 * hint.octave || s.accent != hint.accent || s.slide != hint.slide
@@ -413,15 +427,18 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
             .aspectRatioAtMost(0.7f, 76.dp)
             .clip(RoundedCornerShape(6.dp))
             .background(fill)
-            .border(
-                width = if (selected || playing || todo != null) 2.dp else 1.dp,
-                color = when {
-                    playing -> Neon.TextPrimary
-                    selected -> Neon.Magenta
-                    todo != null -> Neon.Amber
-                    else -> Neon.Outline
-                },
-                shape = RoundedCornerShape(6.dp),
+            .then(
+                // P-11, V2-282: a note to write is dashed, told at a glance from those written.
+                if (todo != null && !playing && !selected) Modifier.dashedEdge(Neon.Amber)
+                else Modifier.border(
+                    width = if (selected || playing) 2.dp else 1.dp,
+                    color = when {
+                        playing -> Neon.TextPrimary
+                        selected -> Neon.Magenta
+                        else -> Neon.Outline
+                    },
+                    shape = RoundedCornerShape(6.dp),
+                ),
             )
             .then(modifier),
         contentAlignment = Alignment.Center,

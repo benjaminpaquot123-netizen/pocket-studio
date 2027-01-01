@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -1043,7 +1044,11 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
                 // Remix testers (Mehdi): the switch had no name until it was on.
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(start = 8.dp)) {
                     Switch(checked = r.followTempo, onCheckedChange = actions.setFollowTempo, modifier = Modifier.testTag("remix_follow_tempo").named(tr("Caler au tempo")))
-                    Text(tr("Caler au tempo"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, modifier = Modifier.testTag("remix_follow_tempo_label"))
+                    // V2-243: the words change the setting too.
+                    Text(
+                        tr("Caler au tempo"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary,
+                        modifier = Modifier.clickable { actions.setFollowTempo(!r.followTempo) }.testTag("remix_follow_tempo_label"),
+                    )
                 }
             }
             if (ui.stretching) {

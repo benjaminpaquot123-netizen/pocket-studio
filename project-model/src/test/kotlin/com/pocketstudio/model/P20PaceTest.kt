@@ -55,4 +55,17 @@ class P20PaceTest {
         val fast = played(c, speed = 1.6)
         assertEquals(-1, tried(c, fast + PadChallenge.Tap(fast[1].pad, fast[1].ms + 62)))
     }
+
+    /** The hits before the roll in time, the whole roll squeezed (103 ms for 188): no touch of it is a bounce. */
+    @Test
+    fun aSqueezedRollIsStillSaidTooFast() {
+        for (pads in 1..3) for ((bpm, gap) in listOf(80.0 to 103L, 100.0 to 80L, 100.0 to 95L)) {
+            val c = PadChallenge.make(5, (0 until pads).toList(), bpm) ?: continue
+            val good = played(c)
+            // The roll begins where the written gap first falls to a quarter of a beat.
+            val from = (1 until c.hits.size).first { c.hits[it].beat - c.hits[it - 1].beat < 0.3 } - 1
+            val taps = good.mapIndexed { i, t -> if (i <= from) t else t.copy(ms = good[from].ms + (i - from) * gap) }
+            assertEquals("$pads pads, $bpm BPM, $gap ms", -1, tried(c, taps))
+        }
+    }
 }

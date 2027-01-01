@@ -161,6 +161,10 @@ class P20ChallengePanelTest {
         now = ui(bpm = 150.0, challenge = ChallengeUi.YourTurn(made, 0))
         compose.waitForIdle()
         assertTrue(words(node("padlive_challenge_why")), "un défi va de 80 à 120" in words(node("padlive_challenge_why")))
+        // Out of the range, yet the range would make it 80: the try's own tempo is why it is 120.
+        now = ui(bpm = 60.0, challenge = ChallengeUi.YourTurn(made, 0))
+        compose.waitForIdle()
+        assertEquals(listOf("Joué à 120 BPM : cet essai garde son tempo."), nodes("padlive_challenge_why").map { words(it) })
     }
 
     // --- S-15-2 -------------------------------------------------------------------------------------------------------

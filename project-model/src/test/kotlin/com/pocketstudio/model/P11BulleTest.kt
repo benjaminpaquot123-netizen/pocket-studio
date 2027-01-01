@@ -18,6 +18,18 @@ class P11BulleTest {
         }
     }
 
+    /** Half of its knobs put back where the 303 starts: still « Bulle » as much as the 303, its volume does not jump. */
+    @Test
+    fun threeKnobsPutBackKeepItsVolume() {
+        val start = AcidSound().values()
+        val turned = bulle.values().indices.filter { it != bulle.values().lastIndex && bulle.values()[it] != start[it] }
+        assertEquals("witness", 6, turned.size)
+        for (a in turned) for (b in turned.filter { it > a }) for (c in turned.filter { it > b }) {
+            val s = listOf(a, b, c).fold(bulle) { x, i -> x.with(i, start[i]) }
+            assertEquals("knobs $a $b $c", s, reopened(of(s)).acid.sound)
+        }
+    }
+
     /** Another part's 303 too, and opened again and again. */
     @Test
     fun inAnotherPartAndReopenedTwice() {
@@ -31,6 +43,9 @@ class P11BulleTest {
     fun control_anOldSilentSoundIsStillCalibrated() {
         for (s in listOf(AcidSound(), AcidSound(cutoff = 0.9f), AcidSound(resonance = 0.2f), AcidSound(decay = 0.15f), AcidSound(drive = 0.6f)))
             assertEquals(AcidSound.DEFAULT_LEVEL, reopened(of(s.copy(level = AcidSound.OLD_LEVEL))).acid.sound.level, 0f)
+        // Another ready-made sound of that time, as far from « Bulle » as from the start.
+        for (s in SoundLibrary.ACID.map { it.sound }.filter { it != bulle && it.level != AcidSound.OLD_LEVEL })
+            assertEquals("$s", AcidSound.DEFAULT_LEVEL, reopened(of(s.copy(level = AcidSound.OLD_LEVEL))).acid.sound.level, 0f)
     }
 
     /** A project already saved opens the same, whatever its 303 plays; once calibrated, it does not move any more. */

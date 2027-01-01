@@ -93,10 +93,10 @@ class RepGelTwinKeysTest {
     fun inTheLivesTakeEachMidiKeyIsWritten() = assertEquals(each, take(midi = true))
 
     @Test
-    fun inTheAcidsCellEachKeyIsWritten() = assertEquals(listOf(0, 2), acid(midi = false).take(2))
+    fun inTheAcidsCellEachKeyIsWritten() = assertEquals(listOf(0, 2), acid(midi = false))
 
     @Test
-    fun inTheAcidsCellEachMidiKeyIsWritten() = assertEquals(listOf(0, 2), acid(midi = true).take(2))
+    fun inTheAcidsCellEachMidiKeyIsWritten() = assertEquals(listOf(0, 2), acid(midi = true))
 
     /** One key after the other: two notes as long as they were held. */
     @Test

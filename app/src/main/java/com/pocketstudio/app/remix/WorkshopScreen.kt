@@ -333,7 +333,7 @@ internal fun PieceUse.label(): String = when (kind) {
 
 /**
  * V2-124: everywhere [this] piece serves, the latest first; a place in another song than [open] says its name
- * (« Pad 5 du Live (Matin) »). [open] null: no song is open, each says its own. A song not known is not said.
+ * (« Pad A5 du Live (Matin) »). [open] null: no song is open, each says its own. A song not known is not said.
  */
 @Composable
 internal fun ShelfPiece.usesSaid(open: PieceSong?): String = uses.reversed().map { use ->

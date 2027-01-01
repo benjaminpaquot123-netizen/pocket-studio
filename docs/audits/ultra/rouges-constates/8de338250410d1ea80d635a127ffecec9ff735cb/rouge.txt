@@ -1,0 +1,5 @@
+parent: 54b9169c851cdccad2a75c214fc0de8ecaf3e017
+test: P47EffetsTest#aQuickTouchOnAScrollingPageIsHeardAMoment
+rejoué : 2027-01-01, sur 54b9169c851cdccad2a75c214fc0de8ecaf3e017 (arbre de travail à part), gradle-file.sh, la classe entière : 10 tests, 2 rouges :
+- aQuickTouchOnAScrollingPageIsHeardAMoment : « java.lang.AssertionError: an effect »
+- aQuickTouchOnTheRepeatIsHeardAMoment : « java.lang.AssertionError: the repeat »

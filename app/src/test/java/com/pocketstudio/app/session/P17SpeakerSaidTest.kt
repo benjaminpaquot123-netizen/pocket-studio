@@ -52,4 +52,16 @@ class P17SpeakerSaidTest {
         compose.waitForIdle()
         assertEquals(listOf("${row.name} : piste remise dans tout le morceau."), said())
     }
+
+    /** The speaker touched twice in a row: the second touch must fall on the same one. */
+    @Test
+    fun theWordMovesNothingUnderTheFinger() {
+        compose.setContent { PocketStudioTheme { TimelineScreen(TimelineUi(p, timelineRows(p)), TimelineActions(toggleMute = {}), barDp = 40.dp) } }
+        fun top() = compose.onNodeWithTag("timeline_mute_${SongPart.DRUMS}", useUnmergedTree = true).fetchSemanticsNode().positionInRoot.y
+        val before = top()
+        compose.onNodeWithTag("timeline_mute_${SongPart.DRUMS}", useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+        assertEquals(1, said().size)
+        assertEquals(before, top(), 0.5f)
+    }
 }

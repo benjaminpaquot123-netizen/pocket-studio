@@ -50,6 +50,33 @@ class P58TracksTest {
         assertTrue("the copy, part 2", back.song[1].plays(copy))
     }
 
+    /** A track with a curve on an effect, its song kept, then another effect there ([swapped]), copied; the version back: the copy's curves. */
+    private fun copyCurves(swapped: Boolean): List<AutomationLane> {
+        val (base, id) = withTrack()
+        val ch = InstrumentTrack.mixerChannel(id)
+        fun Project.on(type: EffectType) = copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c ->
+            if (i == ch) c.copy(inserts = listOf(Insert.of(type)) + c.inserts.drop(1)) else c
+        }))
+        val curve = AutomationLane(AutoTarget(AutoTarget.INSERT_PARAM, ch, 0, 0), songValues = listOf(0.2f, 0.8f))
+        val kept = base.on(EffectType.EQ).copy(song = listOf(SongPart(0)), automation = listOf(curve)).sanitized().withVersionKept(SongVersion.BEFORE_TAKE, 1L)
+        val now = if (swapped) kept.on(EffectType.CHORUS).copy(automation = emptyList()) else kept
+        val d = now.copy(song = listOf(SongPart(0), SongPart(0))).duplicateTrackInSong(id)!!
+        val copy = InstrumentTrack.mixerChannel(d.tracks.map { it.id }.first { n -> kept.tracks.none { it.id == n } })
+        return d.restoreVersion(0, 2L).automation.filter { it.target.ch == copy }
+    }
+
+    /** S-90-3: the curve of an effect replaced since does not come back on the copy's new effect, as on the model. */
+    @Test
+    fun theCopyKeepsNoCurveOfAnEffectReplacedSince() {
+        assertEquals(emptyList<AutomationLane>(), copyCurves(swapped = true))
+    }
+
+    /** The effect still there: its curve comes back on the copy too. */
+    @Test
+    fun control_theCopyHasTheCurveOfAnEffectStillThere() {
+        assertEquals(1, copyCurves(swapped = false).size)
+    }
+
     /** S-70-1: in 3/4 and in 2/4, the first track added to an empty project loops over the part, not over 16 steps. */
     @Test
     fun theFirstTrackAddedIsAsLongAsThePart() {

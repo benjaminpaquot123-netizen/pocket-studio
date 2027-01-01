@@ -1,3 +1,0 @@
-parent: 83274a1298d571a56edf41b1e64156f1ca1192be
-test: T1812AcidVmTest#aLongerLineSaysTheSongsNewLength
-rejoué : 2026-12-31, sur 83274a1298 même, gradle-file.sh : « java.lang.AssertionError: expected:<Ton morceau dure maintenant 0:16.> but was:<null> » ; vert.xml : la classe entière rejouée (sur fb06b5253a, qui contient ce vert)

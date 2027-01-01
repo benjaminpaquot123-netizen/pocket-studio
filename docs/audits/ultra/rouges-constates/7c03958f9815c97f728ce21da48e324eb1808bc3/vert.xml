@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.P68RecetteHindiTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-31T09:05:04.025Z" hostname="vm" time="4.65">
-  <properties/>
-  <testcase name="theHindiMilestoneSaysWhatTheFrenchOneSays" classname="com.pocketstudio.app.P68RecetteHindiTest" time="4.059"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

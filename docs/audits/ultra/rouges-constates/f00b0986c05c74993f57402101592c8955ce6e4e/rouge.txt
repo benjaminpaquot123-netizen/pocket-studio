@@ -1,4 +1,0 @@
-parent: cbb64bc8a9aa7c867fac59274faa62812a192122
-test: P57NomsPistesTest#bothSoundsOfAPadSayTheirPad
-rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
-vu : P57NomsPistesTest#bothSoundsOfAPadSayTheirPad : « java.lang.AssertionError: [Mon-premier-rythme-a1-cloche-20261231-215058.wav, Mon-premier-rythme-d1-son-0-20261231-215058.wav] »

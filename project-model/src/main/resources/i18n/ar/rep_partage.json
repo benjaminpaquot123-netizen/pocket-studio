@@ -1,9 +1,0 @@
-{
-  "%s LUFS intégrés · crête non mesurée dans ce fichier": "%s LUFS متكامل · لم تُقَس الذروة في هذا الملف",
-  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · الذروة: المس «استمع» لقياسها",
-  "%s LUFS · crête pas encore mesurée": "%s LUFS · لم تُقَس الذروة بعد",
-  "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "قِيس أثناء الاستماع: %s LUFS · لم تُقَس الذروة بعد",
-  "Partager de nouveau un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "لمشاركة ملف من جديد: «مشاركة» في سطره. لحذفه: افتح تطبيق الملفات في جهازك، وادخل إلى مجلده، واضغط مطولًا على الملف، ثم «حذف».",
-  "Volume et crête : touche ▶ pour les mesurer": "المستوى والذروة: المس ▶ لقياسهما",
-  "Volume pas encore mesuré · crête %s dBTP": "لم يُقَس المستوى بعد · الذروة %s dBTP"
-}

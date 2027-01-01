@@ -1,3 +1,0 @@
-parent: e63853d569b0c55682c7dd3838784ede44cdf2d3
-test: T11FillShowCountTest#theDemoLightsTheCellsTheWordsCount
-rejoué : 2026-12-31, worktree jetable détaché à e63853d569b0c55682c7dd3838784ede44cdf2d3, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: expected:<[]> but was:<[reggaeton/Facile/fill: 4 cells lit, the words ask 3, synthwave/Facile/fill: 4 cells lit, the words ask 3, synthwave/Pro/fill: 4 cells lit, the words ask 3]> » ; vert.xml : la même classe sur d9485ae0b43e2dab71decc7818074d7e8f35d52c

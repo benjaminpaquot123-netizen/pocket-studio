@@ -1,3 +1,0 @@
-parent: 5c13b02b8cf6a2de72f5ea73d569d9724f173e28
-test: F58ArabicWizardTest#theWizardInArabicSpeaksArabicOnly
-rejoué : 2027-01-01, worktree jetable détaché à 5c13b02b8cf6a2de72f5ea73d569d9724f173e28, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s) : « java.lang.AssertionError: 116 texts: simple: « music » in « Bass music » → « باص music » simple: « Acid » in « Ligne acide » → « خط Acid » simple: « Rumble » in « Rumble (grondement) » → « Rumble (هدير منخفض) » simple: « Rumble » in « Un grondement grave, saturé et accordé a » → « Rumble عميق، مشوَّ » ; vert.xml : la même classe sur 53213d060bb630b5aaa52fd36d6dda87fbbf66c9, 2027-01-01, 2 tests, 0 rouge.

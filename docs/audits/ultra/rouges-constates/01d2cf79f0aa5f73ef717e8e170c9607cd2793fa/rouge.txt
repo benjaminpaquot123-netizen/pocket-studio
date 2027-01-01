@@ -1,3 +1,0 @@
-parent: 62e97afad5405891a7081c7b19fd54dff2af0746
-test: T1811CutTest#theFilesBeingMadeAreSaidOverTheCut
-rejoué : 2026-12-31, worktree jetable détaché à 62e97afad5405891a7081c7b19fd54dff2af0746, gradle-file.sh, la classe entière : 6 tests, 1 rouge(s) : « java.lang.AssertionError: a sign over the cut » ; vert.xml : la même classe sur 01d2cf79f0aa5f73ef717e8e170c9607cd2793fa

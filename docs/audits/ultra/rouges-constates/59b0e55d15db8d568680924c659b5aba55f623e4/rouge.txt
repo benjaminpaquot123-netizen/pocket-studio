@@ -1,3 +1,0 @@
-parent: f7d080616d8ec60df77326b95c4b6036aeeebd65
-test: P06LegendeTest#eachWordIsUnderItsZone
-rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: 135: FR × 1.0: « Graves » is written 0 times on its own FR × 1.0: « Médiums » is written 0 times on its own FR × 1.0: « Aigus » is written 0 times on its own EN × 1.0: « Low » is written 0 times on its ow » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot

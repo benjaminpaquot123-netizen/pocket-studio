@@ -1,3 +1,0 @@
-parent: be78acfddf3c739afb2d17076e66c4519df16f73
-test: T1815RemixTest#aTrackSentToTheLiveIsAnsweredBesideItsButton
-rejoué : 2027-01-01, worktree jetable détaché à be78acfddf3c739afb2d17076e66c4519df16f73, gradle-file.sh, la classe entière : 6 tests, 4 rouge(s) : « java.lang.AssertionError: Assert failed: The component with TestTag = 'remix_cut_message' is not displayed! » ; vert.xml : la même classe sur 88af8f7793af345f78ca02879191fb3eacb9354c, 2027-01-01, 6 tests, 0 rouge.

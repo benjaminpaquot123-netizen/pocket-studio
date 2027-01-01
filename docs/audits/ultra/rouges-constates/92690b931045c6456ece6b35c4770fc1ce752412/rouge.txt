@@ -1,3 +1,0 @@
-parent: fb06b5253aa13adbb7163fe56dcdffb63cd881c9
-test: T1812AcidSlidersTest#twoTouchesPutASliderBack
-rejoué : 2026-12-31, sur fb06b5253a même, gradle-file.sh : « java.lang.AssertionError: slider 0 did not come back to its starting value expected:<0.35> but was:<0.99701303> » ; vert.xml : la classe au rejeu suivant (sur 80504b12bd, qui contient ce vert)

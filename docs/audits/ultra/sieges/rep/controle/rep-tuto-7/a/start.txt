@@ -1,8 +1,0 @@
-lang=fr
-device=phoneLand
-font=100
-mode=pro
-amenee=tuto:techno:1
-gestes.max=300
-mission=tuto-pro
-timeout.minutes=120

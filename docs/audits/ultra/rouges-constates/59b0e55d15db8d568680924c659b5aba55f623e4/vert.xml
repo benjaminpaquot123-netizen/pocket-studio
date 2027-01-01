@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.analysis.P06LegendeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-30T20:24:20.732Z" hostname="vm" time="8.001">
-  <properties/>
-  <testcase name="eachWordIsUnderItsZone" classname="com.pocketstudio.app.analysis.P06LegendeTest" time="7.424"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

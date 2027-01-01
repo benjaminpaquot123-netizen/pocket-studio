@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.acid.T1812AcidSmallScreenTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:55:05.668Z" hostname="vm" time="7.665">
-  <properties/>
-  <testcase name="garderAndGlisseReadWhole" classname="com.pocketstudio.app.acid.T1812AcidSmallScreenTest" time="6.742"/>
-  <testcase name="verrouAndSlideReadWhole" classname="com.pocketstudio.app.acid.T1812AcidSmallScreenTest" time="0.347"/>
-  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812AcidSmallScreenTest.verrouAndSlideReadWhole
-]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

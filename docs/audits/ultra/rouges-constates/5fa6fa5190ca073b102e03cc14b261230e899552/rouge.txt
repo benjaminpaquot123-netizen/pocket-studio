@@ -1,3 +1,0 @@
-parent: 8a046749c42b371cfd6a57ceade0e622bb2847d7
-test: P68BoutonsTest#theSentencesNameTheButtonTheyQuote
-rejoué : 2026-12-31, le test seul sur le parent, gradle-file.sh : « org.junit.ComparisonFailure: « Arrêt » expected:<[]> but was:<[ko: the button says « 정지 », the sentence « 테이프를 끈 것처럼 소리가 느려지다 멈춰요. “Stop”을 중간 너머로 밀면 (또는 오토메이션으로 그리면) 작동해요. »]> » ; vert.xml : le même test sur 5fa6fa5190ca073b102e03cc14b261230e899552

@@ -1,0 +1,13 @@
+paquet: eq/paquet-56
+morceau: rejeux-1
+tete: 91494326090542b0b89f2982899785d6924f828d
+code: 346c3a1907527ad3cf0d7c0dceead35ad8f69395
+verdict: vert
+fichier: joue.txt 92b7d70d89259739b7a1e53e2d3a61ffb8c5525fafc1b8014dfa81c7fd5a4b45
+fichier: junit.tar.gz 7c87f55725b6a245204b01911d1ded5365ac1050cc091ad385a92affd6c2a6ef
+fichier: rejeux.txt a89a24909aee3b897f130364fe19806e8e22ac843576a828e04446ad03906b10
+fichier: selftest-chantier.txt dcc536ebea51f7bef9eea1d36d3d764d3be39a666ef4f780649d0bc1d3f8c29d
+fichier: selftest-resume.txt 79575f86ac17be3ed1c905f2cf8e65a64db5f1a9fe1d34c591f6b108e3c1abff
+fichier: selftest.ok 2c73a2cc3ef4a9cb11bfa3f692ae05988a41687aa82cc5b55e4fb4699b1411ee
+date: 2027-01-01T03:57:00Z
+sceau: c30bdc8194e3d713c8e29c3ae26645a37965b06bc308621f6b462b7ea0e0e8fe

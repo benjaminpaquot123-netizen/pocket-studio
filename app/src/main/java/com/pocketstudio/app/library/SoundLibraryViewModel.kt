@@ -922,17 +922,25 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             }
         }
         unstarred = stars.indexOf(key).takeIf { it >= 0 }?.let { key to it }
-        // The stars of a deleted pack wait for it without taking the room of the others.
-        val packs = HashMap<String, Boolean>()
+        // The stars of a deleted pack wait for it without taking the room of the others. S-n10-4: nor do those of a sound
+        // its pack no longer has, or of a sound of mine deleted.
+        val packed by lazy { PackStore.installed(getApplication()).flatMap { p -> p.sounds.map { "pack:${p.id}/${it.file}" } }.toSet() }
+        val kept by lazy { MySoundLibrary.store(getApplication()).list().map { "mine:${it.id}" }.toSet() }
         val here = { k: String ->
-            !k.startsWith("pack:") || k.removePrefix("pack:").substringBefore('/').let { id -> packs.getOrPut(id) { PackStore.isInstalled(getApplication(), id) } }
+            when (k.substringBefore(':')) {
+                "pack" -> k in packed
+                "mine" -> k in kept
+                else -> true
+            }
         }
-        if (key !in _favorites.value && com.pocketstudio.model.SoundMarks.isFull(_favorites.value, here)) {
-            val full = tr("Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.", com.pocketstudio.model.SoundMarks.MAX_FAVORITES)
+        val marks = com.pocketstudio.model.SoundMarks
+        val limit = if (marks.isFull(stars, here)) marks.MAX_FAVORITES else marks.MAX_KEPT.takeIf { stars.size >= it }
+        if (key !in stars && limit != null) {
+            val full = tr("Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.", limit)
             android.widget.Toast.makeText(getApplication(), full, android.widget.Toast.LENGTH_LONG).show()
             return
         }
-        keepStars(com.pocketstudio.model.SoundMarks.toggled(_favorites.value, key, here))
+        keepStars(com.pocketstudio.model.SoundMarks.toggled(stars, key, here))
     }
 
     /** The star last taken off and its place, until another ☆ is touched (main thread). */

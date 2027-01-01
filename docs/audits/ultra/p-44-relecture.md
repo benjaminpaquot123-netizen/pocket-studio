@@ -1,7 +1,7 @@
 # P-44 : relecture neuve
 
-relu : 9083e60932afb4396655b0142066a4d36a316ff4
-Faite par des lecteurs neufs, en lecture seule : un premier sur le lot entier (`0d5abb492a..a10080fe17`), un second sur les corrections (`a10080fe17..df18446315`), puis sur le rapport et les dernières preuves (`df18446315..9083e60932`). Dernier code : `2101100be1`.
+relu : c0eb018f69e366b613785ef720c47ab54b242ccf
+Faite par des lecteurs neufs, en lecture seule : un premier sur le lot entier (`0d5abb492a..a10080fe17`), un second sur les corrections (`a10080fe17..df18446315`), puis sur le rapport et les dernières preuves (`df18446315..c0eb018f69`). Dernier code : `2101100be1`.
 
 ## Trouvailles
 1. N-06-1, second changement non gardé avant que l'avis soit fermé : la phrase s'écrivait deux fois. Corrigé, `2101100be1`.

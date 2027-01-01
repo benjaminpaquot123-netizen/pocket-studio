@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -88,6 +89,22 @@ class P24DernierCoupTest {
 
     @Test
     fun theArrowSaysWhatItTakesAwayInHugeText() = check(2f)
+
+    /** TalkBack says the same thing as the words: a hit on the pads, a note on the keyboard. */
+    @Test
+    fun theArrowIsReadAloudWithWhatItTakesAway() {
+        show()
+        val wrong = ArrayList<String>()
+        for (l in Lang.entries) for ((source, french) in listOf(TakeSource.PADS to "Annuler le dernier coup joué", TakeSource.KEYS to "Annuler la dernière note jouée")) {
+            I18n.lang = l
+            lang = l
+            bar = if (source == TakeSource.PADS) take(source, hits = 2) else take(source, notes = 2)
+            compose.waitForIdle()
+            val said = compose.onNodeWithTag("record_undo_last").fetchSemanticsNode().config[SemanticsProperties.ContentDescription].joinToString()
+            if (said != tr(french) || l != Lang.FR && said == french) wrong += "$l, $source: « $said »"
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
 
     @Test
     fun control_aTouchTakesTheLastOneAway() {

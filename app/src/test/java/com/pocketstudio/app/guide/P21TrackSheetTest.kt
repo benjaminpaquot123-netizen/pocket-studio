@@ -246,6 +246,8 @@ class P21TrackSheetTest {
         assertEquals(GuideChange.SOUND, line!!.kind)
         until("its line") { shown("track_sheet_line_${line.id}") }
         tap("track_sheet_revert_${line.id}")
+        // The Guide works it out on another thread.
+        until("brought back") { lines(key).any { it.reverted } }
         pass(10)
         val now = vm.project.value.instrumentTracks.first { it.id == p.bass.id }
         assertEquals(before.engine to before.synth, now.engine to now.synth)

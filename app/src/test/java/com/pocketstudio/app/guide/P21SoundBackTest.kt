@@ -58,6 +58,8 @@ class P21SoundBackTest {
 
     @After
     fun tearDown() {
+        // The engine's memory is swept twice after a sound left, the second time 11 s later: over before the next test.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(12))
         NativeEngine.sink = null
         files.forEach { it.delete() }
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)

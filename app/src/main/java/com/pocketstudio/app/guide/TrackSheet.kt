@@ -55,6 +55,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.learn.spot
 import com.pocketstudio.app.mixer.whoPlaysWhere
 import com.pocketstudio.app.rhythm.EDITED
@@ -62,6 +63,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.rhythm.loadMultiBanks
 import com.pocketstudio.app.rhythm.loadTrackFonts
 import com.pocketstudio.app.rhythm.liveColumnName
+import com.pocketstudio.app.rhythm.reloadMissingSamples
 import com.pocketstudio.app.rhythm.saidDone
 import com.pocketstudio.app.rhythm.stageSongPart
 import com.pocketstudio.app.sounds.SoundBrowser
@@ -107,7 +109,9 @@ import com.pocketstudio.model.togglePartTrack
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withPartScene
 import com.pocketstudio.model.withTrack
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ProSlider
@@ -587,9 +591,7 @@ internal fun TrackSheetRoute(
             copyTo = { to -> vm.copyChain(key, to) },
             revert = { id ->
                 vm.guide.revert(id)
-                // A sound brought back may play a bank let go since.
-                vm.loadTrackFonts()
-                vm.loadMultiBanks()
+                vm.loadSoundsOnceBack(id)
             },
             dismissNotice = { guideNotice = null; vm.dismissNotice() },
             listenAlone = if (aloneTarget.isEmpty) null else ({ vm.toggleAlone(aloneTarget) }),
@@ -597,6 +599,22 @@ internal fun TrackSheetRoute(
         ),
     )
 }
+
+/**
+ * V2-391: the sound the history's line [id] brings back may play a bank or a file that left memory since: asked for
+ * again once it is back in the project (the Guide writes it a moment after the touch); refused, nothing is.
+ */
+private fun RhythmViewModel.loadSoundsOnceBack(id: String) {
+    viewModelScope.launch {
+        withTimeoutOrNull(BACK_WITHIN_MS) { project.first { p -> p.guide.history.any { it.id == id && it.reverted } } } ?: return@launch
+        loadTrackFonts()
+        loadMultiBanks()
+        reloadMissingSamples()
+    }
+}
+
+/** How long « Ramener » may take to be written, at most. */
+private const val BACK_WITHIN_MS = 10_000L
 
 /** V2-396: the name instrument track [t]'s sound has on its tab: the one it was kept under (« modifié » once turned since), else the library's or its engine's. */
 internal fun RhythmViewModel.soundSaid(t: InstrumentTrack): String {

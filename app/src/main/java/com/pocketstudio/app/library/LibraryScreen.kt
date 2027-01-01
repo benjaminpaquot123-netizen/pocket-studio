@@ -368,6 +368,8 @@ private class HeldRoom {
     var width = 0
     /** The packs on the phone when it was that tall. */
     var packs: List<String> = emptyList()
+    /** Its pack was on its way. */
+    var awaited = false
 }
 
 /** V2-372: keeps the [room] it once took: what goes away at the end of a download lets nothing under it move up. */
@@ -745,10 +747,11 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String
                     val outdated = entry.id in packs.outdated
                     val shows = installed && progress == null && !(outdated && packs.queue == null)
                     // V2-372: what a pack brings (its links, « C'est prêt ») has its room as soon as it is asked for: its
-                    // end moves no other pack. Deleted, stopped or failed: the room goes, no hole stays.
+                    // end moves no other pack. Deleted, stopped or failed (a new version too): the room goes, no hole stays.
                     val room = remember(entry.id) { HeldRoom() }
                     val awaited = progress != null || entry.id in coming
-                    if (!installed && !awaited) room.height = 0
+                    if (!awaited && (!installed || outdated && room.awaited)) room.height = 0
+                    room.awaited = awaited
                     Column(Modifier.fillMaxWidth().holdsRoom(room), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 48.dp).testTag("library_pack_${entry.id}")) {
                         Column(Modifier.weight(1f)) {

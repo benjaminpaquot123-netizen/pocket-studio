@@ -79,6 +79,7 @@ internal class P65KeySheetTest : P65Screen() {
 
     /** Off until the key asked for is there, then one touch goes back; the chips did not move. */
     @Test
+    @Config(fontScale = 1.3f)
     fun theWayBackWorksOnceTheKeyIsRight() {
         open(Lang.FR, 1.3f)
         assertTrue("off at opening", button().single().config.getOrNull(SemanticsProperties.Disabled) != null)

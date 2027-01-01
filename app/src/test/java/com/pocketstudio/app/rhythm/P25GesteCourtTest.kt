@@ -76,6 +76,23 @@ class P25GesteCourtTest {
         pass(500)
     }
 
+    /** The XY pad moves two settings with one finger: both curves go in one touch of ↶, and come back in one of ↷. */
+    @Test
+    fun aVeryShortTouchOfTheXyPadIsUndoneInOneTouch() {
+        val vm = armed()
+        val before = vm.project.value
+        vm.setMacroPair(2, Macros.DIRT, 0.7f, Macros.COLOR, 0.2f)
+        val after = vm.project.value
+        assertEquals(2, after.automation.size)
+        vm.undo()
+        assertEquals("one touch of ↶", 0, vm.project.value.automation.size)
+        assertEquals(before, vm.project.value)
+        vm.redo()
+        assertEquals("one touch of ↷", after, vm.project.value)
+        vm.stop()
+        pass(500)
+    }
+
     /** A step made before the gesture stays. */
     @Test
     fun theStepBeforeTheGestureStays() {

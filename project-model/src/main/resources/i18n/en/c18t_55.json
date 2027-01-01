@@ -15,7 +15,6 @@
   "Réécouter avec le master": "Listen with the master",
   "Tu écoutes sans le master : le fichier, lui, passera par le master.": "You are listening without the master: the file will go through the master.",
   "Pad %d de Batterie": "Drums pad %d",
-  "Pad %d du Live": "Live pad %d",
   "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "Recorded at %1$s BPM, the song is at %2$s BPM: it no longer lands right on the beat.",
   "Recaler sur le tempo (%s BPM)": "Fit to the tempo (%s BPM)"
 }

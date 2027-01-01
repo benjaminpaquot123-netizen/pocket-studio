@@ -175,6 +175,7 @@ class RepGelAcidTest {
         pass(200)
         val kept = line.root
         vm.launchPad(LiveSlots.key(LiveSlots.ACID), 1)
+        vm.liveLaunchedForTest(LiveSlots.ACID, 1, 32)
         pass(50)
         val next = line.root
         val written = vm.project.value.acid.root

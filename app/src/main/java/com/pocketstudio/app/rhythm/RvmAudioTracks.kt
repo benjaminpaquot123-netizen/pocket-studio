@@ -160,7 +160,7 @@ internal fun RhythmViewModel.setAudioGainBody(id: Int, gain: Float) {
     val clip = project.value.audioTracks.firstOrNull { it.id == id }?.clip
     editClip(id, "audio-gain-$id") { it.copy(gain = gain) }
     // C18-rythme-374: the volume asked is kept, and the voice that starts to saturate says so, once, as it gets there.
-    val peak = clip?.let { sampleInfo.value[it.file] }?.peaks?.maxOrNull() ?: return
+    val peak = clip?.let { sampleInfo.value[it.file] }?.peaks?.maxOfOrNull { kotlin.math.abs(it) } ?: return
     val most = AudioEdits.VOICE_PEAK * 1.02f / peak.coerceAtLeast(1e-6f)
     if (gain > most && clip.gain <= most) _notice.value = tr("À ce volume, cette prise sature : baisse-le un peu.")
 }

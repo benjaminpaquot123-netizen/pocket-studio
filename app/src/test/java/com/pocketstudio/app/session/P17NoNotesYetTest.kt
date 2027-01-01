@@ -41,4 +41,12 @@ class P17NoNotesYetTest {
         assertEquals("$titles", 1, titles.size)
         assertTrue("$titles", titles[0].endsWith("trouvés dans tes notes"))
     }
+
+    /** The 303's line is notes too, for who wrote it. */
+    @Test
+    fun aPartWithA303LineIsNotSaidEmpty() {
+        val acid = AcidPattern(steps = List(AcidPattern.MAX_STEPS) { AcidStep(gate = it % 4 == 0) })
+        val titles = titles(Project(acid = acid, song = listOf(SongPart(0, 2))).sanitized())
+        assertEquals("$titles", emptyList<String>(), titles.filter { it.endsWith("pas encore de notes") })
+    }
 }

@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -104,6 +105,27 @@ class P58SoundBrowserTest {
         compose.runOnIdle { kept = kept.map { it.copy(fx = Channel()) } }
         compose.waitForIdle()
         compose.onNodeWithTag("synth_sounds_0").assertExists()
+    }
+
+    /** Another engine's sounds in the same browser (a layer's choice), a starred one at the same place: its own name shows. */
+    @Test
+    fun theStarredSoundOfAnotherListHasItsOwnName() {
+        val two = SoundLibrary.SYNTH.take(2)
+        var sounds by mutableStateOf(two.take(1))
+        compose.setContent {
+            PocketStudioTheme {
+                CompositionLocalProvider(LocalPresetStars provides SoundMarksUi(favorites = two.map { keyOf(presetMark(it))!! }, toggle = {})) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        SoundBrowser(SoundBrowserUi(SoundCategories.SYNTH, sounds, emptyList(), current = null, tag = "synth_sounds", save = {}))
+                    }
+                }
+            }
+        }
+        favorites()
+        compose.onNodeWithTag("synth_sounds_0").assertTextContains(two[0].name, substring = true)
+        compose.runOnIdle { sounds = two.drop(1) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("synth_sounds_0").assertTextContains(two[1].name, substring = true)
     }
 
     /** Another sound starred, or this one kept once changed: both stay. */

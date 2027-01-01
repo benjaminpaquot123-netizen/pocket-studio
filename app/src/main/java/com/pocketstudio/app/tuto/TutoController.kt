@@ -347,6 +347,8 @@ class TutoController(
     private var softSaid: String? = null
     /** Lot L01, SONS-05: what the 303 step said to fix in the line written ([acidFixText]), to follow it and take it back. */
     private var acidSaid: String? = null
+    /** P-11, S-56-9: the 303 step whose « Montre-moi » was launched, even stopped on the way ([acidHints]). */
+    private var acidShown: String? = null
 
     /** The user folded the panel ([toggleOpen]): a new step keeps it folded (an automatic fold does not count). */
     private var userFolded = false
@@ -1004,6 +1006,7 @@ class TutoController(
         val demo = TutoPlay.showMe(step, before, t, u.progress.level) ?: return false
         // Testers: the notes went by too fast to follow; a note at a time, slower (at most about 8 s in all).
         val each = demoFrameMs(step.check.startsWith("notes:") || step.check == "track:sub", demo.frames.size, frameMs)
+        if (step.check == "notes:acid") acidShown = step.id
         stopListening()
         pauseMusic()
         // Folded: the demonstration is seen where it happens (its caption on the folded line).
@@ -1173,7 +1176,10 @@ class TutoController(
         val t = target
         TutoAcidLine.write = if (u == null || t == null || u.current.check != "notes:acid" || TutoPlay.done(u.current, p, t, null)) null else ::writeAcid
         TutoAcidLine.erase = if (u == null || t == null) emptySet() else TutoChecks.acidToEmpty(u.current, p, t)
-        return if (u == null || t == null) null else TutoPlay.acid(u.current, p, t)
+        if (u == null || t == null) return null
+        // P-11, S-56-9: in « Facile », the line to write shows once « Montre-moi » has played it, or a line begun is to fix.
+        if (u.current.check == "notes:acid" && u.progress.level == TutoLevel.Facile && acidShown != u.current.id && TutoChecks.acidToFix(p, t) == null) return null
+        return TutoPlay.acid(u.current, p, t)
     }
 
     /**

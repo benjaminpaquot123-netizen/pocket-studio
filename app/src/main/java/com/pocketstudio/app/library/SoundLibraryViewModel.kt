@@ -574,6 +574,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             // A pack that came: the network is back.
             if (error == null) listOffline(false)
             val ready = readyWords(arrivedTogether)
+            if (error == null) unread = !_wizard.value.open
             _packs.update {
                 it.copy(
                     installed = installed,
@@ -666,12 +667,16 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** The library opens: answers of another time go. What could not be fetched while it was closed is still to be read (C18-fichiers-17). */
     fun dismissMessage() {
         showing = true
-        forgetAnswers()
+        // S-57-5: « Mes projets » closes its own message with this: news the library has not shown yet stays to be read.
+        forgetAnswers(keepNews = unread)
     }
 
-    private fun forgetAnswers() {
+    /** S-57-5: « C'est prêt » came and neither the library nor the assistant has shown it yet (main thread). */
+    private var unread = false
+
+    private fun forgetAnswers(keepNews: Boolean = false) {
         trouble = null
-        _packs.update { it.copy(message = said(), readyNote = null) }
+        _packs.update { it.copy(message = said(), readyNote = if (keepNews) it.readyNote else null) }
     }
 
     // --- « Ma bibliothèque » ---------------------------------------------------------------------
@@ -826,6 +831,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             saidBefore = null
             failedTogether.clear()
         }
+        if (showing) unread = false
         showing = false
         trouble = null
         _packs.update { it.copy(message = said()) }

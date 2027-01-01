@@ -356,8 +356,8 @@ class TutoController(
     /** P-11, S-n11-4: the step and the user's line [warnsAcid] spoke of, and what it said. */
     private var acidWarned: Pair<String, com.pocketstudio.model.AcidPattern>? = null
     private var acidWarning: String? = null
-    /** P-11, S-n11-4: the line the button has just invented ([writeAgain]): another touch replaces it without a word. */
-    private var acidInvented: com.pocketstudio.model.AcidPattern? = null
+    /** P-11, S-n11-4: the notes a button of the lesson has just written, not the user's own: [writeAgain] replaces them without a word. */
+    private var acidWritten: List<com.pocketstudio.model.AcidStep>? = null
     /** P-11, S-56-9: the 303 step whose « Montre-moi » was launched, even stopped on the way ([acidHints]). */
     private var acidShown: String? = null
 
@@ -1076,6 +1076,7 @@ class TutoController(
                     restored = true
                     kept = true
                     edit { TutoChecks.show(step, this, t, u.progress.level) ?: this }
+                    acidWritten = acidNotes()
                     return@launch
                 }
                 _ui.value = _ui.value?.copy(demo = TutoDemoPhase.HOLDING, gesture = 0, gestureCell = null, gestureDrag = null)
@@ -1196,7 +1197,7 @@ class TutoController(
         val u = _ui.value?.takeIf { it.current.check != "notes:acid" || it.current.id !in it.progress.done }
         val t = target
         TutoAcidLine.write = if (u == null || t == null || u.current.check != "notes:acid" || TutoPlay.done(u.current, p, t, null)) null else ::writeAcid
-        TutoAcidLine.again = if (u == null && t != null && _ui.value?.current?.check == "notes:acid") ::writeAgain else null
+        TutoAcidLine.again = if (TutoAcidLine.write == null && t != null && _ui.value?.current?.check == "notes:acid") ::writeAgain else null
         TutoAcidLine.erase = if (u == null || t == null) emptySet() else TutoChecks.acidToEmpty(u.current, p, t)
         if (u == null || t == null) return null
         // P-11, S-56-9: in « Facile », the line to write shows once « Montre-moi » has played it, or a line begun is to fix.
@@ -1253,28 +1254,35 @@ class TutoController(
         endDemoNow()
         if (warnsAcid(u.current, t, u.progress.level, acidButton())) return
         edit { TutoChecks.show(u.current, this, t, u.progress.level) ?: this }
+        acidWritten = acidNotes()
         look()
     }
+
+    /** The cells of the 303 line played now. */
+    private fun acidNotes(): List<com.pocketstudio.model.AcidStep> = project.value.acid.let { it.steps.take(it.length) }
 
     /** P-11, S-n11-4: the step done, [invent] writes a line of the 303's own, once the user's is said lost. */
     private fun writeAgain(invent: () -> Unit) {
         val u = _ui.value ?: return invent()
         val t = target ?: return invent()
         endDemoNow()
-        if (project.value.acid != acidInvented && warnsAcid(u.current, t, u.progress.level, acidButton())) return
+        // Any note of the user's is lost there, the very line asked as well: another one is invented over it.
+        val lost = acidNotes().let { own -> own.any { it.gate } && own != acidWritten }
+        if (warnsAcid(u.current, t, u.progress.level, acidButton(), lost)) return
         invent()
-        acidInvented = project.value.acid
+        acidWritten = acidNotes()
     }
 
     /**
      * P-11, S-n11-4: whether the line written by the user would lose notes to the one asked: said once, naming the
-     * button touched ([button]); the next touch, the line the same and the words still there, goes on. False when nothing is lost.
+     * button touched ([button]); the next touch, the line the same and the words still there, goes on. False when nothing is lost
+     * ([losing]: the caller knows, it writes another line than the one asked).
      */
-    private fun warnsAcid(step: TutoStep, t: TutoTarget, level: TutoLevel, button: String): Boolean {
+    private fun warnsAcid(step: TutoStep, t: TutoTarget, level: TutoLevel, button: String, losing: Boolean? = null): Boolean {
         if (step.check != "notes:acid") return false
         val own = project.value.acid
         val asked = TutoChecks.show(step, project.value, t, level)?.acid ?: return false
-        val lost = (0 until own.length).any { own.steps[it].gate && (it >= asked.length || asked.steps[it] != own.steps[it]) }
+        val lost = losing ?: (0 until own.length).any { own.steps[it].gate && (it >= asked.length || asked.steps[it] != own.steps[it]) }
         val warned = acidWarned
         if (!lost || (warned == step.id to own && _ui.value?.made == acidWarning)) {
             acidWarned = null

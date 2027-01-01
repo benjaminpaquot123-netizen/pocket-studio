@@ -4,5 +4,6 @@
   "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "O baixo de %1$s em %2$s numa faixa só dele: troque o som como quiser.",
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "Você ouve a partir do compasso %1$d, um pouco antes de “%2$s”.",
   "le volume": "o volume",
-  "le rythme": "o ritmo"
+  "le rythme": "o ritmo",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Gesto não guardado: depois do compasso %d, uma curva desta parte não tem mais espaço."
 }

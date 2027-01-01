@@ -174,6 +174,21 @@ private fun RhythmViewModel.gestureLoopSteps(songStep: Int): Int {
 }
 
 /**
+ * C18-remix-103, M-06-4: where a gesture goes in a curve of the part that loops over [own] steps (0: the drums' loop, at [step]),
+ * the part heard longer than what a curve holds; null past its end: written at the curve's start, it would replay elsewhere.
+ */
+private fun RhythmViewModel.placeInPart(target: AutoTarget, own: Int, step: Int, songStep: Int): Int? {
+    if (own <= 0) return step.takeIf { it < AutomationLane.STEPS }
+    val at = partCurveStep(target)
+    val part = partHeardSteps(songStep)
+    if (own == AutomationLane.STEPS && part > own) return Math.floorMod(at, part).takeIf { it < own }
+    return Math.floorMod(at, own)
+}
+
+/** The length of the part heard: the song's at [songStep], else the one on screen. */
+private fun RhythmViewModel.partHeardSteps(songStep: Int): Int = project.value.let { p -> p.sceneSteps(p.song.getOrNull(p.partAtStep(songStep))?.scene ?: p.scene) }
+
+/**
  * A gesture on [target] recorded at pattern [step] (song lanes: on the bar of [songStep], the
  * engine's song position): into its lane, made when there is none yet.
  */
@@ -185,7 +200,16 @@ internal fun RhythmViewModel.recordGestureBody(target: AutoTarget, value: Float,
             sayOnce(tr("%d réglages bougent déjà : retires-en un dans Mix pour en automatiser un autre.", AutomationLane.MAX_LANES))
             return
         }
-        addAutomationBody(target, gestureLoopSteps(songStep))
+        val loop = gestureLoopSteps(songStep)
+        // M-06-4: a part longer than a curve of the part holds, heard in the song: a point a beat on the song's line, where the gesture is.
+        if (songStep >= 0 && songPlaying() && partHeardSteps(songStep) > AutomationLane.STEPS) {
+            addAutomationBody(target)
+            session.edit { p -> p.copy(automation = p.automation.map { if (it.target == target && it.mode != AutomationLane.SONG) AutomationLane(target, mode = AutomationLane.SONG, songPerBeat = true) else it }) }
+            pushAutomation()
+        } else {
+            if (placeInPart(target, loop, step, songStep) == null) return sayPastTheCurve()
+            addAutomationBody(target, loop)
+        }
         index = project.value.automation.indexOfFirst { it.target == target }
     }
     // A song curve records on the bar the song is at.
@@ -202,12 +226,15 @@ internal fun RhythmViewModel.recordGestureBody(target: AutoTarget, value: Float,
         }
     } else {
         // A curve over the whole part: on its step from its track's start (audit 06).
-        val own = project.value.automation[index].loopSteps
-        val at = if (own > 0) Math.floorMod(partCurveStep(target), own) else step
-        // Past the curves' 128 steps of a longer drum loop, the engine reads nothing: nothing to write.
-        if (at in 0 until AutomationLane.STEPS) setAutomationPoint(index, at, value)
+        // Past the curves' 128 steps of a longer part, the engine has no point of its own to read: nothing to write, and it is said.
+        val at = placeInPart(target, project.value.automation[index].loopSteps, step, songStep) ?: return sayPastTheCurve()
+        if (at >= 0) setAutomationPoint(index, at, value)
     }
 }
+
+/** C18-remix-103: why the gesture just made is not kept. */
+private fun RhythmViewModel.sayPastTheCurve() =
+    sayOnce(tr("Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.", AutomationLane.STEPS / project.value.stepsPerBar))
 
 /** After a stop, settings left where the automation put them go back to the project's values. */
 internal fun RhythmViewModel.restoreAfterAutomation() {

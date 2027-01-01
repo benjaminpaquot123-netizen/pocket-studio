@@ -4,5 +4,6 @@
   "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "%1$s का बेस %2$s में, अपने ट्रैक पर: इसकी आवाज़ जैसी चाहो बदलो।",
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "बार %1$d से सुन रहे हो, “%2$s” से थोड़ा पहले।",
   "le volume": "आवाज़",
-  "le rythme": "रिदम"
+  "le rythme": "रिदम",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "मूव सेव नहीं हुआ: बार %d के बाद इस हिस्से के कर्व में जगह नहीं बचती।"
 }

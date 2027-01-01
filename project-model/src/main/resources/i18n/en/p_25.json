@@ -4,5 +4,6 @@
   "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "The bass of %1$s as %2$s on its own track: change its sound as you like.",
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "Playing from bar %1$d, a little before “%2$s”.",
   "le volume": "the volume",
-  "le rythme": "the rhythm"
+  "le rythme": "the rhythm",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Move not kept: after bar %d, a curve of this part has no room left."
 }

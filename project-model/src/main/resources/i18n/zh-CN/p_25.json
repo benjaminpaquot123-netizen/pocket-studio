@@ -4,5 +4,6 @@
   "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "%1$s的贝斯变成 %2$s，放在单独的轨道上：音色随你换。",
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "从第 %1$d 小节开始播放，在“%2$s”前一点。",
   "le volume": "音量",
-  "le rythme": "节奏"
+  "le rythme": "节奏",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "动作没有保存：第 %d 小节之后，这个段落的曲线没有空间了。"
 }

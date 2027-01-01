@@ -4,5 +4,6 @@
   "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "%1$s 베이스를 %2$s로 전용 트랙에: 소리는 마음대로 바꿔요.",
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "%1$d번째 마디부터 재생해요. “%2$s” 조금 전이에요.",
   "le volume": "볼륨",
-  "le rythme": "리듬"
+  "le rythme": "리듬",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "동작이 저장되지 않았어요: %d번째 마디 뒤로는 이 파트의 곡선에 자리가 없어요."
 }

@@ -4,5 +4,6 @@
   "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "De bas van %1$s als %2$s op een eigen spoor: verander de klank zoals je wilt.",
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "Je luistert vanaf maat %1$d, net voor “%2$s”.",
   "le volume": "het volume",
-  "le rythme": "het ritme"
+  "le rythme": "het ritme",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Beweging niet bewaard: na maat %d heeft een curve van dit deel geen plaats meer."
 }

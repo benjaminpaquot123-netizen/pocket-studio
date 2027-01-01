@@ -4,5 +4,6 @@
   "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "Der Bass von %1$s als %2$s auf einer eigenen Spur: wähl den Sound, wie du willst.",
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "Du hörst ab Takt %1$d, kurz vor „%2$s“.",
   "le volume": "die Lautstärke",
-  "le rythme": "der Rhythmus"
+  "le rythme": "der Rhythmus",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Bewegung nicht behalten: Nach Takt %d hat eine Kurve in diesem Teil keinen Platz mehr."
 }

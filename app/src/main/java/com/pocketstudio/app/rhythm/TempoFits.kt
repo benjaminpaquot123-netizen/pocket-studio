@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.engine.NativeSample
 import com.pocketstudio.model.AutoTempo
 
@@ -30,13 +31,44 @@ class TempoFits {
     // Copies that could not be made: not tried again on every push.
     private val failed = HashSet<String>()
 
+    /**
+     * S-74-5: the sound a « Recaler » started from: its [file], at [bpm], read by [read] (blocking, worker thread). [loaded]: the
+     * recalled sound as the engine holds it now.
+     */
+    class Origin(val file: String, val bpm: Double, val loaded: () -> NativeSample?, val read: () -> Pcm)
+
+    // By the file « Recaler » made. Kept until the app closes; a loop opened again later starts from the recalled sound.
+    private val origins = HashMap<String, Origin>()
+    // The recalled sounds being stretched, by the engine's sample (read by [compute], on its worker thread).
+    private val from = java.util.Collections.synchronizedMap(java.util.IdentityHashMap<NativeSample, Origin>())
+
+    /** [file] was made from [origin] by « Recaler »: the next stretches start from it, never from a sound already stretched. */
+    fun madeFrom(file: String, origin: Origin) {
+        origins[file] = origin
+    }
+
+    /** What « Recaler » made [file] from, or null. */
+    fun originOf(file: String): Origin? = origins[file]
+
     /** The copies still to make for [wants]. */
-    fun missing(wants: List<Want>): List<Want> =
-        wants.filter { !it.asStored && it.key !in copies && it.key !in failed }.distinctBy { it.key }
+    fun missing(wants: List<Want>): List<Want> {
+        val missing = wants.filter { !it.asStored && it.key !in copies && it.key !in failed }.distinctBy { it.key }
+        from.clear()
+        for (w in missing) origins[w.file]?.let { o -> o.loaded()?.let { from[it] = o } }
+        return missing
+    }
 
     /** Blocking (worker thread): [source] lasting [frames], or null (too short, too long, let go meanwhile). */
     fun compute(source: NativeSample, frames: Long): NativeSample? =
-        runCatching { source.stretched(0f, 1f, frames, 0f) }.getOrNull()
+        from[source]?.let { o -> runCatching { fromOrigin(o, frames) }.getOrNull() }
+            ?: runCatching { source.stretched(0f, 1f, frames, 0f) }.getOrNull()
+
+    /** The same loop from the sound as it was before « Recaler » (null: its file is gone, the recalled one is used). */
+    private fun fromOrigin(origin: Origin, frames: Long): NativeSample? {
+        val pcm = origin.read()
+        val sound = NativeSample.create(pcm.data, pcm.channels, pcm.sampleRate) ?: return null
+        return try { sound.stretched(0f, 1f, frames, 0f) } finally { sound.close() }
+    }
 
     fun register(key: String, sample: NativeSample?) {
         if (sample == null) {

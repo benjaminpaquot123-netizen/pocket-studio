@@ -63,8 +63,9 @@ object LiveCells {
     fun keptBars(key: String, bars: Int, stepsPerBar: Int): Int = bars.coerceIn(1, maxBars(key, stepsPerBar))
 
     /**
-     * A sound of the library on a cell: a loop (half a bar or more at [bpm]) is fitted to the
-     * nearest power-of-two count of whole bars (1, 2, 4, 8 ... up to 64) so it follows the tempo;
+     * A sound of the library on a cell: a loop (half a bar or more at [bpm]) that lasts whole bars
+     * keeps them, 3 or 5 included (S-05-1: no empty bar, none cut); any other is fitted to the nearest
+     * power-of-two count of whole bars (1, 2, 4, 8 ... up to 64) so it follows the tempo;
      * a short sound (a hit) gets null: it plays once per bar, as it is.
      */
     fun loopBars(seconds: Double, bpm: Double, beatsPerBar: Int): Int? {

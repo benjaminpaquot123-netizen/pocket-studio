@@ -142,8 +142,18 @@ class P20ChallengePanelTest {
         for ((name, state) in listOf("before" to ChallengeUi.Ready(made), "the try" to ChallengeUi.YourTurn(made, 0), "the result" to result(0))) {
             now = ui(challenge = state)
             compose.waitForIdle()
-            val seen = nodes("padlive_challenge_title").maxOfOrNull { it.boundsInRoot.height / density } ?: 0f
-            if (seen < 20f) wrong += "$name: the title $seen dp seen"
+            // Said from the screen: a panel left no height is not placed, its words keep a size all the same.
+            val panel = node("padlive_challenge")
+            val room = panel.boundsInRoot
+            if (!panel.layoutInfo.isPlaced) { wrong += "$name: no panel on the screen"; continue }
+            if (room.height / density < SEEN) { wrong += "$name: ${room.height / density} dp of the panel seen"; continue }
+            val title = node("padlive_challenge_title")
+            val whole = title.positionInRoot.y + title.size.height
+            if (whole > room.bottom + 1f) wrong += "$name: the title ends at $whole, the room at ${room.bottom}"
+            val pads = (0 until LivePads.MAX).map { node("padlive_pad_$it").boundsInRoot }
+            if (pads.maxOf { it.bottom } > room.top) wrong += "$name: the panel over the pads"
+            pads.minOf { it.height / density }.let { if (it < 47.9f) wrong += "$name: pads $it dp high" }
+            if (room.bottom > node("padlive_stop_all").boundsInRoot.top) wrong += "$name: the panel under the red button"
         }
         assertEquals(emptyList<String>(), wrong)
     }
@@ -158,4 +168,9 @@ class P20ChallengePanelTest {
     @Test
     @Config(qualifiers = "w411dp-h891dp-xxhdpi")
     fun thePanelIsSeenAt200OnALargePhone() = thePanelIsSeen()
+
+    private companion object {
+        /** The title and the start of what comes under it, which says that the panel scrolls (dp). */
+        const val SEEN = 72f
+    }
 }

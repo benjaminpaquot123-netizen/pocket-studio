@@ -1,6 +1,6 @@
 # T18-12 : relecture
 
-relu : 0efa58cd3b2489faba63793ea9734d2b96959939
+relu : 62045764b09c09806f9b67f3306fd37557414d70
 
 Relu par deux agents neufs qui n'ont pas écrit le code : le premier sur `2b83647f43`, le second sur `afac23d859`, puis le même second sur la correction de son grave (`afac23d859..2ce2062b03`), enfin sur la dernière preuve et le rapport (`2ce2062b03..0efa58cd3b`). Après `2ce2062b03`, seuls des textes ont changé.
 Lecture seule : aucun test, compilation ni capture lancé par la relecture.
@@ -44,5 +44,9 @@ rouge constaté : d3dca3a531fcf7eaff6d0030ff798affe09016b8 : rejoué sur a8e8007
 rouge constaté : a1672e1ed6dbb7200ffd412041d62bcc660ae894 : rejoué sur b7a554e297d2c4252cd76eebd0f885def697d7d5 : T1812AcidGridTest#aLockedSilenceHeldStaysSilent : java.lang.AssertionError: the locked silence plays expected:<AcidStep(note=5, octave=0, accent=false, slide=false, gate=false)> but was:<AcidStep(note=5, octave=0, accent=true, slide=false, gate=true)&
 rouge constaté : afac23d859dcd27c37a8a3b5ad60598eaa7cff72 : rejoué sur 580858deed944a2828358d9d30e811b52c46b38c : T1812AcidSlidersTest#twoTouchesPutTheDensityBack : java.lang.AssertionError: it did not come back to its starting value expected:<0.8> but was:<0.99701303>; T1812AcidSlidersTest#twoTouchesSideBySideStillSet : java.lang.AssertionError: two small set
 rouge constaté : 2ce2062b0387aafd27164c8a7355b4fcdf6503a0 : rejoué sur 7a59cde03b03a17fe7c55af678dde5cca7354579 : T1812DrumStepsTest#aHitForcedOnAnotherPadIsThatPads : no slider for the hit forced
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Deux sous-agents neufs, en lecture seule. Le premier a relu la fusion ae7ae77970 (`eq/paquet-56` dans ce lot) : les comportements des deux côtés sont gardés. Le second a relu le balayage du tuto et le rapport : comptes recalculés, identiques à la sortie brute, aucune finition neuve ; tests, fichiers et commits cités existent. Mineurs, de papier : le rapport dit encore « pas de ligne controle » plus haut que cette ligne ; ses 411 tests et sa garde datent d'avant la fusion. Joués sur la fusion : 119 tests ciblés, 0 rouge, et le balayage. L'exception du tuto de V2-017 est écrite dans les décisions du lot, pas dans le rapport.
 
 Verdict : 0 bloquant, 0 grave

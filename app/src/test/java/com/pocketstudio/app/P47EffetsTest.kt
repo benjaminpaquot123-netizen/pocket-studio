@@ -184,6 +184,36 @@ class P47EffetsTest {
         assertTrue("let go", !vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
     }
 
+    /** A touch shorter than the wait is heard for a moment: on and off at once would be silent. */
+    @Test
+    fun aQuickTouchOnAScrollingPageIsHeardAMoment() {
+        val vm = freshVm()
+        onTheDrums(vm)
+        quickTouch("live_track_kill_drums_0")
+        assertTrue("an effect", vm.liveFx.value.trackKills.isNotEmpty())
+        compose.mainClock.advanceTimeBy(300)
+        assertTrue("an effect, let go", vm.liveFx.value.trackKills.isEmpty())
+    }
+
+    @Test
+    fun aQuickTouchOnTheRepeatIsHeardAMoment() {
+        val vm = freshVm()
+        showVm(vm)
+        page("ROLLS")
+        quickTouch("live_rolls")
+        assertTrue("the repeat", vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
+        compose.mainClock.advanceTimeBy(300)
+        assertTrue("the repeat, let go", !vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
+    }
+
+    private fun quickTouch(tag: String) {
+        compose.onNodeWithTag(tag).performScrollTo()
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag(tag).performTouchInput { down(center); up() }
+        compose.mainClock.advanceTimeBy(40)
+    }
+
     /** « Répéter » kept rolling, on a page that scrolls. */
     @Test
     fun aScrollFromTheLockedRepeatLeavesItLocked() {

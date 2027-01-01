@@ -1,10 +1,10 @@
 # P-25 : relecture neuve
-relu : c73eda709c2e981911da13fed956ffb059e46026
+relu : 0479c5c6d4ed5884be15eeca273ff3d5e6c4fe6c
 
 Trois relectures, chacune par un lecteur neuf qui n'avait pas écrit le lot, sans rien lancer.
 - Première, jusqu'à `77a18b9295` : tout le lot.
 - Deuxième, de `b8fb00178c` à `2d539050df91049171151590476b8c947e9e194e` : le code de l'appli, les 14 langues, les tests P25, le rapport, les décisions, les interdits, et cinq preuves ouvertes sur treize.
-- Troisième, de `2d539050df` à `9ff4f43c76c5daaf7c87054b6863eb05fa2088ba` : les corrections faites après la deuxième. Depuis, seul le rapport a changé (résultats du self-test et de la garde) ; ce dernier texte n'a pas été relu par un autre lecteur.
+- Troisième, de `2d539050df` à `9ff4f43c76c5daaf7c87054b6863eb05fa2088ba` : les corrections faites après la deuxième. Depuis, seul le rapport a changé (résultats du self-test et de la garde, liste des fichiers de test) ; ce dernier texte n'a pas été relu par un autre lecteur.
 - Pas lu : huit preuves de rouges (rejouées par le correcteur), les `remixvoix.json` hors anglais et polonais, le moteur (le lot n'y touche pas). Aucune capture regardée par les lecteurs.
 
 ## Trouvailles

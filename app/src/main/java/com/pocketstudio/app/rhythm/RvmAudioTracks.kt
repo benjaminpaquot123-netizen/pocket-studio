@@ -32,8 +32,8 @@ internal fun RhythmViewModel.foldSubIntoBassBody(sub: Int): Boolean {
     return true
 }
 
-/** Every audio track's clip and settings to the engine; free slots play nothing. */
-internal fun RhythmViewModel.pushAudio(p: Project = project.value) {
+/** Every audio track's clip and settings to the engine; free slots play nothing. [refitted]: a track whose clip only changed speed: its pass sounding carries on. */
+internal fun RhythmViewModel.pushAudio(p: Project = project.value, refitted: Int? = null) {
     if (!NativeEngine.isAvailable) return
     val part = if (NativeEngine.isCapturing) null else playingPart()
     // A "once" clip comes back with its scene played alone; in a song part, with the next part.
@@ -55,7 +55,7 @@ internal fun RhythmViewModel.pushAudio(p: Project = project.value) {
                 song = clip.song, offsetFrames = clip.offsetFrames(OfflineExport.SAMPLE_RATE),
             )
         }
-        NativeEngine.setAudioClip(id, native, refit = pick.refit)
+        NativeEngine.setAudioClip(id, native, refit = pick.refit || id == refitted)
     }
     fitLoops(p)
 }

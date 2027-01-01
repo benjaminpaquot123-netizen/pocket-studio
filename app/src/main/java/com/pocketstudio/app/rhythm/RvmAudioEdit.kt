@@ -39,26 +39,30 @@ internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (Audi
                 tempoFits.madeFrom(new, TempoFits.Origin(o.bpm, { padSamples.native(new) }, { transform(o.read()) }))
             } ?: Unit
         }
-        putEdited(track, clip, pcm, made, change)
+        putEdited(track, clip, pcm, made, change = change)
     }
 }
 
 /**
  * The edited sound [pcm] of [source], the clip of [touched] when the edit was asked, onto the
  * track as it is now: what was set meanwhile stays, a take chosen or sung meanwhile stays in
- * « Prises », a track emptied stays empty (C18-remix-129).
+ * « Prises », a track emptied stays empty (C18-remix-129). [refit]: the same sound at another
+ * speed: the pass sounding carries on, the next one is the new sound (S-74-4).
  */
-internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, made: (String) -> Unit = {}, change: (AudioClip) -> AudioClip) {
+internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, made: (String) -> Unit = {}, refit: Boolean = false, change: (AudioClip) -> AudioClip) {
     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, source.name) }
     padSamples.register(prepared)
     made(sample.file)
     levelAfterEdit(source)?.let { takeLevels[sample.file] = it }
     val known = touched.otherTakes.map { it.file }.toSet()
+    var inPlace = false
     session.edit { p ->
+        inPlace = false
         val t = p.audioTracks.firstOrNull { it.id == touched.id } ?: return@edit p
         val playing = t.clip ?: return@edit p
         fun edited(c: AudioClip) = change(c).copy(file = sample.file, seconds = pcm.seconds)
-        if (playing.file == source.file) return@edit p.withAudioTrack(t.copy(clip = edited(playing)))
+        inPlace = playing.file == source.file
+        if (inPlace) return@edit p.withAudioTrack(t.copy(clip = edited(playing)))
         val aside = t.otherTakes.firstOrNull { it.file == source.file } ?: return@edit p
         if (playing.file in known) {
             // Another take was chosen: the edit asked for is heard, the one chosen is a touch away.
@@ -70,7 +74,7 @@ internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: Audi
             p.withAudioTrack(t.copy(previous = kept.first(), older = kept.drop(1)))
         }
     }
-    pushAudio()
+    pushAudio(refitted = touched.id.takeIf { refit && inPlace })
     pruneSounds()
 }
 
@@ -112,7 +116,7 @@ internal fun RhythmViewModel.realignTakeBody(id: Int) {
             ?: throw UserMessage(tr("Cette prise n'a pas pu être recalée (trop courte ou trop longue)."))
         AppLog.add("Piste audio ${id + 1} : recalée de ${clip.bpm.toInt()} à ${bpm.toInt()} BPM")
         val made = { new: String -> tempoFits.madeFrom(new, TempoFits.Origin(from, { padSamples.native(new) }, read)) }
-        putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate), made) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }
+        putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate), made, refit = true) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }
     }
 }
 

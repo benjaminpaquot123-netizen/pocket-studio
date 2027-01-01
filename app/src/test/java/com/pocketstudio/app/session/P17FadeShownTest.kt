@@ -115,4 +115,11 @@ class P17FadeShownTest {
         val take = AudioClip("voix.wav", "Voix", seconds = 3.0, loopSteps = 16, fadeOut = 0f)
         assertEquals(emptyList<Int>(), changed(looped(take), looped(take.copy(fadeOut = 0.5f)), voice))
     }
+
+    /** A finger drew a point of the rise and its loud end: the one before the end stands a little over it. */
+    @Test
+    fun aFadeInWithAPointOverItsLoudEndStillShows() {
+        val x = changed(song, song.fadeIn(0).touched { v -> v[2] = 0.8f; v[3] = 0.65f }, drums)
+        assertTrue("$x", x.size > 30 && x.first() < 5 && x.last() <= 160)
+    }
 }

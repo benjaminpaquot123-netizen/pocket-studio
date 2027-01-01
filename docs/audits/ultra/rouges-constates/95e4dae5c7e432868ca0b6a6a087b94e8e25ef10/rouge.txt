@@ -1,0 +1,3 @@
+parent: 1b7df69c9d51753a82871e569ef64e28dead2034
+test: RepGelChordsSaidTest#theLinesMadeByHandAreNamed, RepGelChordsSaidTest#the808OfASongMadeByHandIsNamed, RepGelChordsSaidTest#itIsSaidOnceAndNotForATrackIUntickMyself
+rejoué : 2027-01-01, arbre propre à 1b7df69c9d51753a82871e569ef64e28dead2034 (le commit « rouge: »), gradle-file.sh, la classe entière : 4 tests, 3 rouges, java.lang.AssertionError: expected:<Ces accords ne changent pas les notes de : Synthé, Basse, Ligne acide (Acid 303).> but was:<null>

@@ -240,6 +240,22 @@ internal class P11TutoAcidTest : P11Tuto() {
         assertTrue(c.ticked)
     }
 
+    /** The very line asked, written by hand: the button invents another one over it there, so it warns too. */
+    @Test
+    fun theLineAskedWrittenByHandIsWarnedOfToo() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        flow.value = flow.value.copy(acid = asked(c))
+        open(c)
+        settle()
+        assertTrue("witness: the step is done by hand", c.ticked)
+        val own = flow.value.acid
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+        touchWrite()
+        assertEquals("the second touch invents", 1, random)
+    }
+
     /** Warned, the step left then come back to: the words are gone, so they are said again before anything is lost. */
     @Test
     fun aStepComeBackToWarnsAgain() {

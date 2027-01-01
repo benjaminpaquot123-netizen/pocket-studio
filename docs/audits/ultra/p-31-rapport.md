@@ -96,7 +96,7 @@ Trois tours : les dix premiers verts, puis quatre après la première relecture,
 
 ## Points laissés, avec la ligne voulue
 - **S-n10-6** (`instruments/RealInstruments.kt:184`, hors de la fiche) : `tr("Arrêter le téléchargement") + " : " + tr(e.name)` devient `tr("Arrêter le téléchargement : %s", tr(e.name))`, avec la phrase dans les 14 langues.
-- **S-26-2** (hors de la fiche) : `liveStarter(bpm)` rend des boucles à quatre temps même dans un morceau à trois temps. Voulu : `liveStarter(bpm, beatsPerBar)`, donné par `AppRootLivePadsPage.kt:35`, `AppRootLivePage.kt:54`, `AppRootTabMorceau.kt:175`, `AppRootPadLivePage.kt:67`, `PadLiveController.kt` et `RvmLiveStarter.kt`.
+- **S-26-2** (hors de la fiche) : `liveStarter(bpm)` rend des boucles à quatre temps même dans un morceau à trois temps. Voulu : `liveStarter(bpm, beatsPerBar)`, donné par `AppRootLivePadsPage.kt:35`, `AppRootLivePage.kt:54`, `AppRootTabMorceau.kt:175`, `AppRootPadLivePage.kt:67`, `PadLiveController.kt` et `RvmLiveStarter.kt` (`PadLiveRoute.kt` et `RhythmViewModel.kt` le nomment aussi, à vérifier).
 - **V1-055** (`rhythm/RvmUseInstrument.kt:15-27`, hors de la fiche) : au second choix, retour sans un mot. Voulu, avant ce `return`, quand le fichier manquait : `saidDone(tr("Nouveau son : %s", DefaultNames.shown(name)))` ; ou montrer aussi `packs.readyNote` dans `AppRootSounds.kt` (interdit).
 - **V1-168** (`AppRootPadLivePick.kt:152`, `AppRootWizard.kt:122`, interdits ; `sounds/SoundBrowser.kt:74`, hors de la fiche) : le même message « retiré des favoris / Annuler » que `library_unstarred`, qui rappelle `toggleFavorite`.
 - **S-76-4** (`AppRootPadLivePick.kt:83-89`, interdit) : chercher le son joué avec la même règle que `lastUsed` de `LibraryScreen.kt`, au lieu du premier du même nom.
@@ -104,7 +104,7 @@ Trois tours : les dix premiers verts, puis quatre après la première relecture,
 
 ## À savoir
 - V2-372 : un peu de vide reste sous un pack fini, et là où étaient « Nouveaux sons » et « Tout télécharger », jusqu'à la prochaine ouverture. Un pack arrêté, raté ou supprimé rend sa place : ceux du dessous remontent alors. Cas rare où un vide reste (`LibraryScreen.kt:753`) : « Mettre à jour » un pack, puis « Tout télécharger », et la mise à jour échoue pendant la file ; il part à la prochaine ouverture.
-- S-57-5 : une nouvelle lue dans l'assistant est redite une fois dans la bibliothèque si on a posé un son entre les deux (`SoundLibraryViewModel.kt:690`). Rien n'est perdu.
+- S-57-5 : une nouvelle lue dans l'assistant est redite une fois dans la bibliothèque (`SoundLibraryViewModel.kt:690`). Rien n'est perdu.
 - S-n10-2 : le message d'une file ratée dit toujours « touche « Tout compléter » pour réessayer » (texte ancien). Si les packs qui restent ont déjà été vus, c'est « Télécharger » ou « Tout télécharger » qui les reprend.
 - S-76-4 : un morceau ne garde que le nom du son. De deux sons du même nom jamais choisis sur ce téléphone, c'est le premier qui est coché.
 - V1-168 : tourner le téléphone fait partir le message ; l'étoile reste ôtée.

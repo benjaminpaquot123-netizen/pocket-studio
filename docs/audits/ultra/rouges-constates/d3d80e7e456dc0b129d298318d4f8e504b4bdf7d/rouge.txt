@@ -1,0 +1,4 @@
+parent: c1c5eab613fad01ce79002ba54c3db68e6d5935d
+test: P55DoigtPoseTest#aFingerLetGoInALoopedSongTheScreensFollowAgain
+rejoué : 2027-01-01, code de l'appli identique à c1c5eab613fad01ce79002ba54c3db68e6d5935d (le test joué puis commité tel quel), gradle-file.sh, la classe entière : 6 tests, 1 rouge :
+- aFingerLetGoInALoopedSongTheScreensFollowAgain : « java.lang.AssertionError: is shown expected:<1> but was:<0> »

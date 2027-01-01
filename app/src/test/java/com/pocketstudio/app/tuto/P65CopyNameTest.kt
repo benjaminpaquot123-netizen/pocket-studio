@@ -1,10 +1,14 @@
 package com.pocketstudio.app.tuto
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.synth.PianoRoll
 import com.pocketstudio.app.synth.PianoRollActions
 import com.pocketstudio.model.Note
@@ -28,14 +32,17 @@ internal class P65CopyNameTest : P65Screen() {
     /** The roll of a step whose one dotted note is written ([done], « Copier » ready) or not yet. */
     private fun showRoll(l: Lang, f: Float, done: Boolean) { written = done; show(l, f) { Roll(written) } }
 
+    /** The phone's text sizes, and the last one before the line changes its layout. */
+    private val sizes = listOf(1f, 1.15f, 1.29f, 1.3f, 2f)
+
     /** Turned on with the roll on the screen: the last note goes in, the button comes. */
     private var written by mutableStateOf(false)
 
     @Composable
-    private fun Roll(done: Boolean) {
+    private fun Roll(done: Boolean) = Box(Modifier.padding(12.dp)) { com.pocketstudio.ui.NeonCard { // as wide as on the synth's page
         val asked = Note(0, NoteClip.TICKS_PER_STEP, 48)
         PianoRoll(NoteClip(steps = 16, notes = if (done) listOf(asked) else emptyList()), emptyList(), -1, PianoRollActions(), hints = listOf(asked), trackName = "Basse", copyMotif = if (done) ({}) else null)
-    }
+    } }
 
     private fun wordsIn(tag: String): String = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().single().words()
 
@@ -66,7 +73,7 @@ internal class P65CopyNameTest : P65Screen() {
     @Test
     fun theNameIsWholeAndTheLineKeepsItsHeight() {
         val wrong = ArrayList<String>()
-        for (l in Lang.entries) for (f in listOf(1f, 1.3f, 2f)) {
+        for (l in Lang.entries) for (f in sizes) {
             showRoll(l, f, done = false)
             val before = nodes("tuto_notes_left").single().size.height
             written = true
@@ -86,7 +93,7 @@ internal class P65CopyNameTest : P65Screen() {
     @Test
     fun theBarIsStillReadBesideTheButton() {
         val wrong = ArrayList<String>()
-        for (l in Lang.entries) for (f in listOf(1f, 1.3f, 2f)) {
+        for (l in Lang.entries) for (f in sizes) {
             showRoll(l, f, done = true)
             val line = nodes("tuto_roll_where").single().words()
             if (layouts().filter { it.layoutInput.text.text == line }.let { seen -> seen.isEmpty() || seen.any { r -> r.didOverflowHeight || (0 until r.lineCount).any(r::isLineEllipsized) } }) wrong += "$l at $f: « $line » is cut"

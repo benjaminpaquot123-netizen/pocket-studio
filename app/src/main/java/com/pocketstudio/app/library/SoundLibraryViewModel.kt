@@ -388,10 +388,8 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         viewModelScope.launch {
             val app = getApplication<Application>()
             val idle = _packs.value.downloading.isEmpty() && _packs.value.queue == null
-            val installed = withContext(Dispatchers.IO) {
-                if (idle) PackStore.cleanLeftovers(app)
-                PackStore.installed(app)
-            }
+            if (idle) withContext(Dispatchers.IO) { PackStore.cleanLeftovers(app) }
+            val installed = readInstalled()
             _packs.update { it.copy(installed = installed, seen = seenPacks() ?: it.seen) }
             // The assistant given back after the phone closed the app: its sounds, now that the packs are known.
             restoreSounds(last = true)
@@ -437,6 +435,21 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
 
     private fun prefs() = getApplication<Application>().getSharedPreferences("packs", android.content.Context.MODE_PRIVATE)
 
+    /** Bumped each time a pack came or went (main thread). */
+    private var packChanges = 0
+
+    /** R-32-16: the packs on the phone, read again when one came or went meanwhile: an old list never takes a new pack back. */
+    private suspend fun readInstalled(): List<PackManifest> {
+        while (true) {
+            val before = packChanges
+            val installed = withContext(Dispatchers.IO) { PackStore.installed(getApplication()) }
+            if (before == packChanges) return installed
+        }
+    }
+
+    /** R-32-16: [e] is among [installed], as new as the list has it: nothing to fetch, whatever the screen still showed. */
+    private fun already(e: com.pocketstudio.model.PackEntry, installed: List<PackManifest>) = installed.any { it.id == e.id && it.version >= e.version }
+
     private fun seenPacks(): Set<String>? = runCatching { prefs().getStringSet("seen", null)?.toSet() }.getOrNull()
 
     private fun markSeen(ids: Collection<String>) {
@@ -465,13 +478,15 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f), message = said()) }
         viewModelScope.launch {
             val app = getApplication<Application>()
-            val queue = com.pocketstudio.model.PackQueue({ e, progress, cancelled -> PackStore.install(app, e, progress, cancelled) })
+            val there = readInstalled()
+            val queue = com.pocketstudio.model.PackQueue({ e, progress, cancelled -> if (!already(e, there)) PackStore.install(app, e, progress, cancelled) })
             val result = withContext(Dispatchers.IO + NonCancellable) {
                 queue.run(entries, queueStop::get) { p ->
                     _packs.update { it.copy(queue = QueueUi(p.done, p.count, p.current?.name, p.fraction)) }
                 }
             }
-            val installed = withContext(Dispatchers.IO) { PackStore.installed(app) }
+            packChanges++
+            val installed = readInstalled()
             // Only what got in: a pack that failed stays offered by « Tout compléter ».
             markSeen(installed.map { it.id })
             val names = entries.associate { it.id to packShown(it.name) }
@@ -541,11 +556,14 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             val app = getApplication<Application>()
             val error = withContext(Dispatchers.IO + NonCancellable) {
                 runCatching {
-                    PackStore.install(app, entry, { p -> _packs.update { it.copy(downloading = it.downloading + (id to p)) } }, stop::get)
+                    if (!already(entry, PackStore.installed(app))) {
+                        PackStore.install(app, entry, { p -> _packs.update { it.copy(downloading = it.downloading + (id to p)) } }, stop::get)
+                    }
                 }.exceptionOrNull()
             }
             cancelled.remove(id)
-            val installed = withContext(Dispatchers.IO) { PackStore.installed(app) }
+            packChanges++
+            val installed = readInstalled()
             if (error == null) arrivedTogether += entry.name
             else if (error !is VerifiedDownload.CancelledException) {
                 failedTogether[id] = tr("Le pack « %s » n'a pas pu être téléchargé : %s.", packShown(entry.name), error.forUser()).also { m ->
@@ -629,10 +647,9 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         stopPreview()
         viewModelScope.launch {
             val app = getApplication<Application>()
-            val installed = withContext(Dispatchers.IO) {
-                PackStore.delete(app, id)
-                PackStore.installed(app)
-            }
+            withContext(Dispatchers.IO) { PackStore.delete(app, id) }
+            packChanges++
+            val installed = readInstalled()
             _packs.update { it.copy(installed = installed) }
             // Lines of the assistant that pointed at the deleted pack go back to a sound that exists.
             _wizard.update { w ->

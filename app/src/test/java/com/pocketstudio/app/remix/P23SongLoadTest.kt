@@ -122,4 +122,14 @@ class P23SongLoadTest {
         // Eight bars of three beats, at 120 BPM: twelve seconds of the song, from its 24th beat.
         assertEquals("the song's steps played", 8L * p.stepsPerBar, p.remixSteps().toLong())
     }
+
+    /** C18-remix-191: « Tempo de la chanson inconnu : je choisis le départ ou on me dit que c'est impossible. » */
+    @Test
+    fun theStartOfASongWithNoTempoIsRefusedWithWords() {
+        val vm = openWithSong(SongInfo(bpm = 0.0, firstBeat = 0.0, root = 9, minor = true))
+        vm.dismissNotice()
+        vm.setRemixStartAt(0.5f)
+        assertEquals("nothing moved", 0, vm.project.value.remix.startBar)
+        assertEquals("Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.", vm.notice.value)
+    }
 }

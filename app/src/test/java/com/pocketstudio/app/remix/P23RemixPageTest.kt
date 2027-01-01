@@ -85,6 +85,15 @@ class P23RemixPageTest {
     private fun everyWord(): String = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
         .fetchSemanticsNodes().flatMap { it.config[SemanticsProperties.Text] }.joinToString("\n") { it.text }
 
+    /** C18-remix-191: « … aucune mesure fausse n'est montrée. » */
+    @Test
+    fun aBarThatIsNotHeardIsNotShown() {
+        page(inSong.copy(songBpm = 0.0, startBar = 4))
+        assertFalse("« Partir de la mesure 5 » is shown, though the song starts at its beginning", there("remix_start_bar") || there("remix_bar_next"))
+        assertEquals("Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.", words("remix_start_unknown"))
+        assertFalse("the help still promises it", "touche une forme d'onde" in everyWord())
+    }
+
     /** V2-218: « Je regarde les quatre pistes de la chanson dans Mix : chaque curseur écrit sa valeur. » */
     @Test
     fun eachOfTheFourSlidersWritesItsValue() {

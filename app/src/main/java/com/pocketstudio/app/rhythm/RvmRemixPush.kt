@@ -102,10 +102,11 @@ private fun RhythmViewModel.pushCellsOnceRead() {
 /**
  * S-03-1: a cell kept before its beats were written, once its sound is read: as many beats a bar as it holds, in every
  * undo step too, so its ring, and a recording's length, follow what is heard (C18-live-110 taught it to the sound alone).
+ * Four beats, the usual bar, stay unwritten ([com.pocketstudio.model.RemixCell.beats]).
  */
 private fun RhythmViewModel.learnCellBeats() {
     fun Project.learnt() = copy(remix = remix.copy(cells = remix.cells.map { c ->
-        if (c.beats > 0) c else padSamples.native(c.file)?.let { c.withBeatsOf(it.frames.toLong(), OfflineExport.SAMPLE_RATE) } ?: c
+        if (c.beats > 0) c else padSamples.native(c.file)?.let { c.withBeatsOf(it.frames.toLong(), OfflineExport.SAMPLE_RATE) }?.takeIf { it.loopSteps(0) != c.loopSteps(0) } ?: c
     }))
     if (project.value.learnt() == project.value) return
     viewModelScope.launch {

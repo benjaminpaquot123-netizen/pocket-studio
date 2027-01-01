@@ -147,9 +147,9 @@ internal fun RhythmViewModel.normalizeTakeBody(id: Int) {
         val put = putEdited(track, clip, pcm) { it }
         val made = clips().firstOrNull { it.file !in before && it.seconds == pcm.seconds }
         if (made != null && level != null) takeLevels[made.file] = level
-        // V2-253: a silence has no louder; a take turned up past what it bears comes down.
+        // V2-253: a silence has no louder; a take turned up past what it bears, or a file above -1 dBFS, comes down.
         val down = peak > AudioEdits.normalizedPeak(gain) * 1.02f
-        if (put && peak > 1e-6f) saidDone(if (down) tr("Ta prise est un peu moins forte : elle ne sature plus.") else tr("Ta prise est maintenant au volume le plus fort."))
+        if (put && peak > 1e-6f) saidDone(if (down) tr("Ta prise est moins forte : elle ne sature pas.") else tr("Ta prise est maintenant au volume le plus fort."))
     }
 }
 

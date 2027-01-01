@@ -52,7 +52,7 @@ class P24MotDeLaPriseTest {
         val vm = open()
         vm.setAudioGain(0, 3.6f)
         P24Voice.edited(vm, "« Volume au max »") { vm.normalizeAudio(0) }
-        assertEquals("Ta prise est un peu moins forte : elle ne sature plus.", vm.done.value)
+        assertEquals("Ta prise est moins forte : elle ne sature pas.", vm.done.value)
     }
 
     /** A file already very loud (loudest point 1) also comes down a little. It did not saturate before: it is not said to « no longer » do so. */

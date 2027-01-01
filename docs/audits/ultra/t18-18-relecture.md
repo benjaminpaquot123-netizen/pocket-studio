@@ -1,4 +1,4 @@
-relu : 6498f76428f643828a9035ace70a7b22f07cac4d
+relu : 4c8cbb1a5f956b62cc2968472ec7c55dd93bb385
 
 # Relecture du lot T18-18
 
@@ -18,5 +18,9 @@ Relecture neuve, en trois passages, par des sous-agents qui n'ont pas écrit le 
 - Moyen, ouvert : V2-135 par l'appui long sur la puce (ligne voulue dans le rapport, limite 1) ; à donner à un lot qui a le droit de toucher `TrackBar.kt`.
 - T1818CutKeysTest ouvre la découpe à la main : le branchement de la page Remix est lu, pas joué.
 - Les limites 3 et 4 du rapport n'ont pas été confirmées par le second relecteur.
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Un sous-agent neuf, en lecture seule, a relu la seule ligne ajoutée au rapport (4c8cbb1a5f) : les trois classes de test citées existent, avec leurs chemins exacts, et sont créées par le rouge du lot e0edd9bb10. Le code n'a pas bougé depuis la relecture ci-dessus.
 
 Verdict : 0 bloquant, 0 grave

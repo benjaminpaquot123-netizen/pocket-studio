@@ -106,3 +106,16 @@ filtre: p 57 P57VersionRevientTest
 correction: abd00e129a3a026387ccad3e344c0aca0b867c33 limite en minutes dans CountWordsTest (rouge venu de P-41) et durées des 105 classes neuves, demandé par le chef, relu dans paquet-56-corrections-relecture.md
 correction: 70e1fae2c02772c4e954c4ead1b052068e84a743 remède de P38MidiImportTest (test seul), permis par la fiche, relu dans paquet-56-corrections-relecture.md
 correction: 5b01d10ca392a70d891f812f06a47dce8cd2e355 nom arabe coupé sur Pad Live (rouge venu de P-68), réparation demandée par le chef, relu dans paquet-56-corrections-relecture.md
+zone: rep paquet-56 f8121a47c55cb725d88c894ac2a084352d96159b
+filtre: rep paquet-56 RepPaquet56BoardTest
+filtre: rep paquet-56 RepPaquet56CutTest
+filtre: rep paquet-56 C18t85GelTest
+filtre: rep paquet-56 C18t89LimitsTest
+filtre: rep paquet-56 CutShelfWiredTest
+filtre: rep paquet-56 ShelfUndoTest
+filtre: rep paquet-56 BoutStaysUntilPlacedTest
+filtre: rep paquet-56 HumanRemixJourneyTest
+filtre: rep paquet-56 P35EmptyTrackTest
+filtre: rep paquet-56 P41SonsGardesTest
+filtre: rep paquet-56 P49BoardTest
+filtre: rep paquet-56 P49CutModelTest

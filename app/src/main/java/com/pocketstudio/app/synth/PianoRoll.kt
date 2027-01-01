@@ -2473,17 +2473,20 @@ private fun TutoNotesLeft(
     ) {
         val stacked = LocalDensity.current.fontScale >= 1.3f
         // P-65, S-48-1: the line never moves under the finger, in any language and at any text size. The room of the count at
-        // its tallest (two lines, an arrow, « Touche ici ») and that of « Motif posé ! » with its button are always kept, unseen.
+        // its tallest (two lines, an arrow, « Touche ici ») and that of « Motif posé ! » with its button, the bar on two lines
+        // (« 9/16 » may take one and « 10/16 » two), are always kept, unseen.
         Column(Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {}) {
             Row(Modifier.then(if (stacked) Modifier.heightIn(min = 34.dp) else Modifier), verticalAlignment = Alignment.CenterVertically) {
-                Text(com.pocketstudio.app.tuto.tutoMotifDone(), style = MaterialTheme.typography.labelSmall, maxLines = 1, modifier = Modifier.weight(1f))
+                Text(com.pocketstudio.app.tuto.tutoMotifDone().take(1), style = MaterialTheme.typography.labelSmall, maxLines = 1, modifier = Modifier.weight(1f))
                 if (stacked) TutoTouchHere(Modifier)
             }
             val tall = "↑↓←→ " + com.pocketstudio.app.tuto.tutoMotifDone()
+            // « minLines » as on the count itself: two lines kept that way measure taller than two lines written.
             Text("$tall\n$tall", style = MaterialTheme.typography.labelLarge, minLines = 2, maxLines = 2)
         }
-        TutoMotifDone(where, copy, if (copy == null) Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {} else Modifier)
-        if (copy == null) Row(verticalAlignment = Alignment.CenterVertically) {
+        TutoMotifDone("$where\n$where", null, Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {})
+        if (copy != null) TutoMotifDone(where, copy)
+        else Row(verticalAlignment = Alignment.CenterVertically) {
             // Tour 9 (D06): at a large font « Touche ici » beside the line cut it to « ↑ Encor… », the count unread. There it
             // goes up beside the bar, and the count gets the whole width. Tour 9 T2: from 130 % on (it was « > 1.3 », and 130 %
             // went « Encore 4 notes en p… »), and the count takes a second line when the width is not enough.
@@ -2525,8 +2528,8 @@ private fun TutoTouchHere(modifier: Modifier) = Text(
 
 /**
  * P-65, S-48-1: the motif is in: where it is, « Motif posé ! », and the button under the name the step and the drum grid
- * give it. Each takes the lines it needs, and grows up to 130 % only, so the grid keeps its room. Without [copy], it is only
- * the room it will take.
+ * give it. The words take two lines at most and grow up to 130 % only, so the grid keeps its room. Without [copy], it is only
+ * the room it takes at its tallest.
  */
 @Composable
 private fun TutoMotifDone(where: String, copy: (() -> Unit)?, modifier: Modifier = Modifier) {

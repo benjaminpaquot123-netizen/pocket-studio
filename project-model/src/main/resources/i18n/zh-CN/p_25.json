@@ -5,5 +5,6 @@
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "从第 %1$d 小节开始播放，在“%2$s”前一点。",
   "le volume": "音量",
   "le rythme": "节奏",
-  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "动作没有保存：第 %d 小节之后，这个段落的曲线没有空间了。"
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "动作没有保存：第 %d 小节之后，这个段落的曲线没有空间了。",
+  "Volume visé : %1$s sur le passage le plus fort, %2$s. Le fichier entier mesure un peu moins.": "目标响度：最响的段落 %1$s，%2$s。整个文件测得会低一点。"
 }

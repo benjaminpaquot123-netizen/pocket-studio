@@ -5,5 +5,6 @@
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "Você ouve a partir do compasso %1$d, um pouco antes de “%2$s”.",
   "le volume": "o volume",
   "le rythme": "o ritmo",
-  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Gesto não guardado: depois do compasso %d, uma curva desta parte não tem mais espaço."
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Gesto não guardado: depois do compasso %d, uma curva desta parte não tem mais espaço.",
+  "Volume visé : %1$s sur le passage le plus fort, %2$s. Le fichier entier mesure un peu moins.": "Volume-alvo: %1$s no trecho mais forte, %2$s. O arquivo inteiro mede um pouco menos."
 }

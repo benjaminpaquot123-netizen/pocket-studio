@@ -5,5 +5,6 @@
   "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "%1$d번째 마디부터 재생해요. “%2$s” 조금 전이에요.",
   "le volume": "볼륨",
   "le rythme": "리듬",
-  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "동작이 저장되지 않았어요: %d번째 마디 뒤로는 이 파트의 곡선에 자리가 없어요."
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "동작이 저장되지 않았어요: %d번째 마디 뒤로는 이 파트의 곡선에 자리가 없어요.",
+  "Volume visé : %1$s sur le passage le plus fort, %2$s. Le fichier entier mesure un peu moins.": "목표 음량: 가장 큰 구간에서 %1$s, %2$s. 파일 전체는 조금 더 낮게 측정돼요."
 }

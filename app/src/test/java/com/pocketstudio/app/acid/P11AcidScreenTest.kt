@@ -193,6 +193,29 @@ class P11AcidScreenTest {
         assertEquals("a written one's is", 0, gaps(2))
     }
 
+    /** The step chosen (the first one, as the screen opens) keeps its dashes, and TalkBack says what it waits for. */
+    @Test
+    fun aNoteToWriteThatIsChosenIsDashedToo() {
+        TutoHints.active = true
+        TutoHints.acid = mapOf(0 to AcidStep(note = 3, gate = true))
+        show(selected = 0)
+        val b = compose.onNodeWithTag("acid_step_0", useUnmergedTree = true).captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
+        val column = (b.height / 5..b.height * 4 / 5).map { y -> b.getPixel(1, y) }
+        val gaps = column.zipWithNext().count { (a, c) -> a != c && distance(a, c) > 60 }
+        assertTrue("the edge of the note to write is one line: $gaps", gaps >= 3)
+    }
+
+    @Test
+    fun aNoteToWriteIsSaidToWrite() {
+        acid = acid.copy(steps = acid.steps.toMutableList().also { it[2] = AcidStep(note = 0, gate = true) })
+        TutoHints.active = true
+        TutoHints.acid = mapOf(2 to AcidStep(note = 0, gate = true), 5 to AcidStep(note = 3, gate = true))
+        show()
+        fun state(step: Int) = compose.onNodeWithTag("acid_step_$step", useUnmergedTree = true).fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
+        assertEquals("en pointillé : à écrire", state(5))
+        assertEquals("a written one", null, state(2))
+    }
+
     private fun distance(a: Int, b: Int) = listOf(16, 8, 0).sumOf { kotlin.math.abs(((a shr it) and 255) - ((b shr it) and 255)) }
 
     /** V2-398: « Je trouve « Note de base » près du titre de la ligne. » */

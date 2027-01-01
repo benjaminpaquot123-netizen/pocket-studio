@@ -3,5 +3,6 @@
   "Ta prise joue maintenant dans l'autre sens.": "Your take now plays the other way round.",
   "À ce volume, cette prise sature : baisse-le un peu.": "At this volume, this take distorts: turn it down a little.",
   "toutes les %s mesures": "every %s bars",
-  "à partir de %1$s, mesure %2$d": "from %1$s, bar %2$d"
+  "à partir de %1$s, mesure %2$d": "from %1$s, bar %2$d",
+  "Cette boucle est étirée pour suivre le tempo du morceau. Recale-la pour pouvoir y refaire un passage.": "This loop is stretched to follow the song's tempo. Fit it to the tempo to be able to retake a passage in it."
 }

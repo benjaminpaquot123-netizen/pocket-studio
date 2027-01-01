@@ -794,6 +794,11 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     }
     // Wherever « Refaire » asks for it ([PunchRow]), a loop stretched to the tempo included.
     if (clip.offTempo(ui.tempoBpm)) {
+        // S-74-6: such a loop is heard on the beat: what the button is for has to be said.
+        if (!clip.tempoDiffers(ui.tempoBpm)) Text(
+            tr("Cette boucle est étirée pour suivre le tempo du morceau. Recale-la pour pouvoir y refaire un passage."),
+            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("audio_stretched_$id"),
+        )
         // Stretched to the song's tempo, its pitch kept (Annuler brings it back as it was).
         OutlinedButton(onClick = { actions.realign(id) }, enabled = ui.recording == null && !ui.saving, modifier = Modifier.testTag("audio_realign_$id")) {
             Text(tr("Recaler sur le tempo (%s BPM)", bpmText(ui.tempoBpm)))

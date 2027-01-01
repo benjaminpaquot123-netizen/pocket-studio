@@ -157,8 +157,8 @@ class LaunchGate(open: Boolean, back: Boolean = false) {
 
     /** Something done in the project itself (another project opened, the song shared): no way back here. */
     fun settled() {
+        HomeHeight.settled(page = back)
         back = false
-        HomeHeight.settled()
     }
 
     companion object {
@@ -368,13 +368,25 @@ internal object HomeHeight {
     /** The home closes: [comeBack] when « Retour » leads back to it. */
     fun leaving(comeBack: Boolean) { height = 0; leaving = comeBack; wanted = false; kept = false; known = true }
 
-    /** Settled while the home still shows: the page it opens changes project ([LaunchGate.settled] right after [LaunchGate.choose]). */
-    fun settled() { if (leaving) kept = true }
+    /** Where the height was written down, to forget it there too. */
+    private var written: LaunchPrefs? = null
+
+    /**
+     * Settled while the home still shows: the page it opens changes project ([LaunchGate.settled] right after
+     * [LaunchGate.choose]). Settled from the [page] it opened (a song of « Mes projets »): no return, no height left.
+     */
+    fun settled(page: Boolean) {
+        if (leaving) { kept = true; return }
+        if (!page) return
+        leaving(false)
+        written?.homeHeight = 0
+    }
 
     /** The home left the screen, scrolled to [at]. */
     fun left(at: Int, prefs: LaunchPrefs) {
         if (leaving) height = at
         leaving = false
+        written = prefs
         if (known) prefs.homeHeight = height
     }
 

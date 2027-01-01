@@ -192,6 +192,35 @@ class P24PageVoixTest {
         compose.onNodeWithText("à partir de C", substring = true).assertDoesNotExist()
     }
 
+    private fun notSinging(song: AudioTracksUi) =
+        AudioTracksUi(song.tracks, target = song.target, songParts = song.songParts, songBars = song.songBars, partStarts = song.partStarts)
+
+    /** Once the passage is sung, the next take says its own place again. */
+    @Test
+    fun theTakeAfterAPassageSaysWhereItStarts() {
+        val song = singing(2, clip = first.copy(song = true, bpm = 120.0))
+        show(notSinging(song))
+        compose.onNodeWithTag("audio_punch_0").performScrollTo().performClick()
+        for (page in listOf(song, notSinging(song), song)) {
+            ui.value = page
+            compose.waitForIdle()
+        }
+        compose.onNodeWithText("Voix · à partir de C, mesure 9").assertExists()
+    }
+
+    /** A passage refused (no microphone) was never sung: the take started from the top bar says its own place. */
+    @Test
+    fun theTakeAfterAPassageRefusedSaysWhereItStarts() {
+        val song = singing(2, clip = first.copy(song = true, bpm = 120.0))
+        show(notSinging(song))
+        compose.onNodeWithTag("audio_punch_0").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(3_000)
+        compose.waitForIdle()
+        ui.value = song
+        compose.waitForIdle()
+        compose.onNodeWithText("Voix · à partir de C, mesure 9").assertExists()
+    }
+
     // S-02-5: « Je finis une prise : « Ta prise est gardée » s'affiche à chaque fois, même si l'écriture tarde. »
 
     /** The take ends, « saving » comes [late] frames after, then its sound. */

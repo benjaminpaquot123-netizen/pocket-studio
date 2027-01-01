@@ -1,0 +1,4 @@
+parent: 4c6d48531447367072600b269b00aeb63401e185
+test: P55RecalerTest#aRecalerAfterOtherToolsStillStartsFromTheSoundAsRecorded
+rejoué : 2027-01-01, code de l'appli identique à 4c6d48531447367072600b269b00aeb63401e185 (le test joué puis commité tel quel), gradle-file.sh, la classe entière : 2 tests, 1 rouge :
+- aRecalerAfterOtherToolsStillStartsFromTheSoundAsRecorded : « java.lang.AssertionError: stretched from the sound as recorded »

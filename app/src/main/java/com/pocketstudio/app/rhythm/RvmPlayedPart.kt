@@ -160,7 +160,8 @@ internal fun RhythmViewModel.screensFollow(ui: SessionUi): Boolean {
     HeldCells.afterwards {
         val heard = heardScene
         // The hit just put loops the part shown ([loopOnEdit]): the music comes back to it, the screens stay there.
-        val comesBack = _sessionUi.value.pending == project.value.scene
+        // (In the song, pending is only the part to come.)
+        val comesBack = _sessionUi.value.let { it.songIndex < 0 && it.pending == project.value.scene }
         if (_transport.value.playing && heard != null && heard != project.value.scene && !comesBack && screensFollow(_sessionUi.value)) {
             session.showQuietly { it.switchScene(heard) }
         }

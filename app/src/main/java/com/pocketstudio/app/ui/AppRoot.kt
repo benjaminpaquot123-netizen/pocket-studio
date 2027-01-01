@@ -61,7 +61,7 @@ fun AppRoot() {
     LibraryState(shell)
     val asks = shell.asks
     LibraryDialogs(shell)
-    EffectsWindow(shell)
+    NamedEffectsWindow(shell)
     WizardState(shell)
     WizardPages(shell)
     TutoOpening(shell)
@@ -357,6 +357,20 @@ private fun SmallAnswers(shell: Shell) {
     GuideInWizard(shell)
     NewRemixMade(shell)
     StyledEmptyMade(shell)
+}
+
+/**
+ * V2-280: the effects' window tells its ambiences the track's name, the one of its title (« Pour : Mélodie »). Read
+ * from inside the window, as the window itself holds the strip it is open on. A pad keeps the family of its sound.
+ */
+@Composable
+private fun NamedEffectsWindow(shell: Shell) {
+    val project by shell.rhythmVm.project.collectAsStateWithLifecycle()
+    val named = com.pocketstudio.app.mixer.LocalFxTrackName providesComputed {
+        val ch = shell.fxChannelState.value
+        if (shell.fxFromPadLiveState.value) null else mixerStrips(project).firstOrNull { it.ch == ch }?.let { com.pocketstudio.model.DefaultNames.shown(it.name) }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(named) { EffectsWindow(shell) }
 }
 
 /** The line of a take that grows its loop. */

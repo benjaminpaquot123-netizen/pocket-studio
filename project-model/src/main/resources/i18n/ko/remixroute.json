@@ -16,8 +16,6 @@
   "Déplier %s": "%s 펼치기",
   "Les 4 pistes de %s": "%s의 트랙 4개",
   "Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.": "이 곡의 트랙이 더 이상 기기에 없어요. 다시 분리하세요.",
-  "Plus de pad libre pour la dernière.": "마지막 하나에 쓸 빈 패드가 없어요.",
-  "Plus de pad libre pour les %d dernières.": "마지막 %d개에 쓸 빈 패드가 없어요.",
   "Replier %s": "%s 접기",
   "Trop long pour un pad : %d secondes au plus. Choisis un morceau plus court.": "패드에 넣기엔 너무 길어요: 최대 %d초. 더 짧은 구간을 고르세요.",
   "Trop long pour une piste : %d minutes au plus. Choisis un morceau plus court.": "트랙에 넣기엔 너무 길어요: 최대 %d분. 더 짧은 구간을 고르세요.",

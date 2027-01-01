@@ -1,0 +1,3 @@
+parent: dd11afda94cb920e7a7bbafd80dc035506513d41
+test: P42RumbleKitTest#theRumbleThatStaysIsSaid
+rejoué : 2026-12-31, sources de dd11afda94cb920e7a7bbafd80dc035506513d41, gradle-file.sh : « Fait : kit House sur les 16 pads » au lieu de « Fait : kit House. Ton « Rumble » reste sur le pad 8. » ; aussi rouges : the808AndTheRumbleThatStayAreBothSaid et theRumbleIsSaidInEveryLanguage ; vert.xml : le même test sur 662ac655419b0ae59fecf2e04f133ac905a6fddc

@@ -98,20 +98,22 @@ private fun TrackInstrument(ui: InstrumentUi, trackKey: Any?, glides: MutableMap
     var showLibrary by rememberSaveable(ui.synthEngine, ui.current == null) { mutableIntStateOf(if (ui.current != null) 1 else 0) }
     val real = showLibrary == 2 || (showLibrary == 0 && ui.current == null && ui.synthEngine >= 3)
     val banks = showLibrary == 1 || (showLibrary == 0 && ui.current != null)
+    // S-89-4: the engine already on is only shown again, not chosen again.
+    fun engine(n: Int) { showLibrary = 0; if (ui.current != null || ui.synthEngine != n) ui.selectEngine(n) }
     NeonCard(modifier = Modifier.testTag("instrument_panel")) {
         SectionLabel(tr("Instrument"), help = Glossary.SOURCE, foldKey = "Instrument")
         Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FamilyChip(
                 tr("Synthé"), Icons.Filled.Tune, Neon.Cyan, selected = ui.current == null && showLibrary == 0 && ui.synthEngine == 0,
-                onClick = { showLibrary = 0; ui.selectEngine(0) },
+                onClick = { engine(0) },
             )
             FamilyChip(
                 tr("Plaits"), Icons.Filled.Hub, Neon.Cyan, selected = ui.current == null && showLibrary == 0 && ui.synthEngine == 1,
-                onClick = { showLibrary = 0; ui.selectEngine(1) }, modifier = Modifier.testTag("source_plaits"),
+                onClick = { engine(1) }, modifier = Modifier.testTag("source_plaits"),
             )
             FamilyChip(
                 tr("Sample"), Icons.Filled.GraphicEq, Neon.Cyan, selected = ui.current == null && showLibrary == 0 && ui.synthEngine == 2,
-                onClick = { showLibrary = 0; ui.selectEngine(2) }, modifier = Modifier.testTag("source_sampled"),
+                onClick = { engine(2) }, modifier = Modifier.testTag("source_sampled"),
             )
             if (ui.real != null) FamilyChip(
                 tr("Instruments réels"), Icons.Filled.Piano, Neon.Cyan,
@@ -127,7 +129,7 @@ private fun TrackInstrument(ui: InstrumentUi, trackKey: Any?, glides: MutableMap
         if (showLibrary == 0 && ui.current == null && ui.synthEngine == 1) PlaitsPanel(ui)
         if (showLibrary == 0 && ui.current == null && ui.synthEngine == 2) SampledPanel(ui, glides, "$trackKey")
         if (banks) {
-            LaunchedEffect(Unit) { ui.open() }
+            LaunchedEffect(ui.current?.bankId) { ui.open() }  // S-82-3: « Annuler » brings back an instrument of another bank
             val bank = InstrumentLibrary.bank(ui.bankId)
             Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 InstrumentLibrary.BANKS.forEach { b ->

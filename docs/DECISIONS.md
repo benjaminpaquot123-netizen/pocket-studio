@@ -2432,7 +2432,24 @@
 - 2026-12-31 · Accord du chef à PAQUET-55 pour un commit de durées (`scripts/ci/test-durations.tsv`) et une seconde CI complète : le lot 6/9 de la CI 1252 a été coupé à 45 min parce que SimuCma47EtatsTest (22 min) comptait pour 3 s. Aucun test retiré, aucune limite allongée. Retour arrière : annuler ce commit.
 - 2026-12-31 · Le paquet 55 entre bien que la porte finisse « ROUGE : n'entre pas » : CI 1253 verte 23/23, seul motif 942 captures périmées contre 921 au paquet 54 (précédents : paquets 49, 52 et 53). Les 21 de plus n'ont pas été regardées ; REP-CAPTURES doit les regarder avant de les réenregistrer. Aucun script changé. Retour arrière : `git revert -m 1` de la fusion.
 - 2026-12-31 · P-57 ajoutée à PAQUET-56 déjà ouvert (raison : elle contient P-14, P-41 et P-08, et corrige leurs rouges de textes ; retour arrière : la laisser au paquet 57) ; P-55 ouverte dans la place libre, plafond de deux tenu.
+- 2027-01-01 · lot « 40 » (p) : 16 décision(s) dans `docs/decisions/p-40.md`
+- 2027-01-01 · lot « 36 » (p) : 11 décision(s) dans `docs/decisions/p-36.md`
+- 2027-01-01 · lot « 42 » (p) : 6 décision(s) dans `docs/decisions/p-42.md`
+- 2027-01-01 · lot « 35 » (p) : 8 décision(s) dans `docs/decisions/p-35.md`
+- 2027-01-01 · lot « 08 » (p) : 16 décision(s) dans `docs/decisions/p-08.md`
+- 2027-01-01 · lot « 41 » (p) : 10 décision(s) dans `docs/decisions/p-41.md`
+- 2027-01-01 · lot « 10 » (p) : 10 décision(s) dans `docs/decisions/p-10.md`
+- 2027-01-01 · lot « 49 » (p) : 9 décision(s) dans `docs/decisions/p-49.md`
+- 2027-01-01 · lot « 14 » (p) : 14 décision(s) dans `docs/decisions/p-14.md`
+- 2027-01-01 · lot « 57 » (p) : 22 décision(s) dans `docs/decisions/p-57.md`
+- 2027-01-01 · lot « 09 » (t18) : 20 décision(s) dans `docs/decisions/t18-09.md`
+- 2027-01-01 · lot « 12 » (t18) : 12 décision(s) dans `docs/decisions/t18-12.md`
+- 2027-01-01 · lot « 18 » (t18) : 9 décision(s) dans `docs/decisions/t18-18.md`
+- 2027-01-01 · lot « 15 » (t18) : 8 décision(s) dans `docs/decisions/t18-15.md`
 - 2027-01-01 · P-47 (Live, prises et cellules, 14 défauts) ouvert avant P-44 et P-58 : il porte un défaut moyen (S-67-1). Il part de la tête finie de P-55 (relais) ; P-55 entre au paquet 57, pour ne pas rouvrir le pré-vol du 56. Retour arrière : fermer eq/p-47.
 - 2027-01-01 · Paquet 56, RepPadliveCoucheTest rouge (mot arabe de P-68 trop long sur le pad 2) : on répare l'appli (nom arabe plus court), on n'élargit pas la tolérance du test. Raison : un vrai défaut vu de l'utilisateur, apporté par un lot du paquet. Retour arrière : l'ancien mot dans la zone de textes.
 - 2027-01-01 · Les sept rouges du paquet 56 vont à une seule discussion neuve (REP-PAQUET-56), pas aux trois discussions d'auteur (P-35, P-41, P-49). Raison : plafond de deux discussions au travail, une seule place libre ; trois auteurs passeraient l'un après l'autre. P-49 et P-35 ne se décrochent pas : ils sont dans la pile de P-14, qui porte neuf lots. Retour arrière : rendre chaque point à son auteur.
 - 2027-01-01 · C18t85GelTest : changement de geste accepté (ancien « addTrack », nouveau « toggleHit puis addTrack ») : l'ancien faisait boucler la partie par une piste vide, ce que S-85-1 interdit. La vérification reste la même. Ce que le test ne couvre pas (un temps touché seul laisse l'instrument gelé muet) devient un défaut grave ouvert, lot REP-GEL. Retour arrière : annuler c5783bda3b.
+- 2027-01-01 · lot « paquet-56 » (rep) : 4 décision(s) dans `docs/decisions/rep-paquet-56.md`
+- 2027-01-01 · Le paquet 56 entre bien que la porte finisse « ROUGE » : CI 1255 verte 24/24, seul motif 973 captures périmées (précédents : paquets 49, 52, 53 et 55). Une seule relance, pour un émulateur décroché avant le premier test. Aucun script changé. Retour arrière : `git revert -m 1` de la fusion.
+- 2027-01-01 · Plafond : Benjamin a dit « Tu peux lancer dix équipes en tout. Et toi encore plus », puis, sept discussions étant au travail, « Reste ainsi c'est assez ». Lu : sept au plus, paquet compris, en plus du chef. Écrit dans CLAUDE.md par une ligne neuve ; la ligne « Passe à 2 » du 2026-12-31 reste écrite mais ne s'applique plus. Retour arrière : un mot de Benjamin.

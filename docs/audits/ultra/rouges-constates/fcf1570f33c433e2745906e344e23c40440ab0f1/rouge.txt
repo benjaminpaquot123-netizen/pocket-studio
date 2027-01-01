@@ -1,0 +1,5 @@
+parent: 00d66c0690810c463313da70f87403ffa97fc3a9
+test: P10StretchTest#aTempoNearlyTheSongsDoesNotDrift
+test: RemixTempoTest#stretchOnlyWhenFollowingAnotherTempo
+rejoué : 2026-12-31, worktree jetable détaché à 00d66c069, gradle-file.sh : aTempoNearlyTheSongsDoesNotDrift « java.lang.AssertionError: the song is 0.10000000000002274 s off after five minutes »
+rejoué : 2026-12-31, worktree jetable détaché à 00d66c069, gradle-file.sh : stretchOnlyWhenFollowingAnotherTempo « java.lang.AssertionError: expected:<0.9998333611064822> but was:<1.0> »

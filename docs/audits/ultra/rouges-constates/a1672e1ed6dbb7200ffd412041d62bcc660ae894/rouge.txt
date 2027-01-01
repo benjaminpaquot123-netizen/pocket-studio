@@ -1,0 +1,5 @@
+parent: b7a554e297d2c4252cd76eebd0f885def697d7d5
+test: T1812AcidGridTest#aLockedSilenceHeldStaysSilent
+rejoué : 2026-12-31, sur b7a554e297 même, gradle-file.sh :
+- T1812AcidGridTest#aLockedSilenceHeldStaysSilent : « java.lang.AssertionError: the locked silence plays expected:<AcidStep(note=5, octave=0, accent=false, slide=false, gate=false)> but was:<AcidStep(note=5, octave=0, accent=true, slide=false, gate=true)> »
+vert.xml : rejoué sur afac23d859 (code final)

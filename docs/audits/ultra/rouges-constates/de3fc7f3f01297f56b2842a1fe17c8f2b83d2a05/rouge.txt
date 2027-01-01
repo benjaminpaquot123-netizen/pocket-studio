@@ -1,0 +1,3 @@
+parent: 51b44ce5edfba55688e46c5d42f2e82c07e565aa
+test: P10SliderRtlTest#inArabicTheColourRunsFromTheRightEdge
+rejoué : 2026-12-31, worktree jetable détaché à 51b44ce5e, gradle-file.sh : inArabicTheColourRunsFromTheRightEdge « java.lang.AssertionError: left 274, right 0 »

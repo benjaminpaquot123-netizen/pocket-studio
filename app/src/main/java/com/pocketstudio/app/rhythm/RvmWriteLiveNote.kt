@@ -27,6 +27,11 @@ internal fun RhythmViewModel.writeLiveNote(id: Int, pitch: Int, from: Double, to
     val step = NoteClip.TICKS_PER_STEP
     val tick = Math.floorMod(Math.round(from - start).toInt() * step, clip.ticks.coerceAtLeast(step))
     val length = Math.round((to - from) * step).toInt().coerceIn(step / 2, NoteClip.MAX_TICKS)
+    // C18-remix-93: on a full loop, one more note pushed another out without a word: it stays out, and it is said.
+    if (clip.room == 0 && clip.notes.none { it.start == tick && it.pitch == pitch }) {
+        _notice.value = fullWords(clip.hidden.isNotEmpty())
+        return
+    }
     session.editQuietly { q ->
         inScene(q, scene) { r ->
             val t = r.track(id)

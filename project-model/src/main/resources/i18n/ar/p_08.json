@@ -1,1 +1,5 @@
-{}
+{
+  "Ta prise a changé la force de ce qui était déjà dans la grille.": "غيّر تسجيلك قوة ما كان موجودًا في الشبكة.",
+  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "الحلقة ممتلئة (%s): احذف نغمات لتضيف غيرها.",
+  "La boucle est pleine (%s), et des notes cachées après sa fin comptent aussi : allonge la boucle pour les voir et les effacer.": "الحلقة ممتلئة (%s)، والنغمات المخفية بعد نهايتها محسوبة أيضًا: أطِل الحلقة لتراها وتحذفها."
+}

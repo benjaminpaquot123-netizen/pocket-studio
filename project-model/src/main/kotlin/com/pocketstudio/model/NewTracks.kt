@@ -109,14 +109,14 @@ object NewTracks {
     }
 
     /**
-     * [project] with a new [kind] track (null when all eight exist): its name, its sound, an
+     * [project] with a new [kind] track (null when all eight exist; the first one's place, id 0, when it was deleted and no other is left): its name, its sound, an
      * arpeggiator for [TrackKind.Arp]; with [write], four bars of melody ([melody]) in the scene
      * shown, none of [written]; the project's scale is never changed.
      */
     fun add(project: Project, kind: TrackKind, style: StarterWizard.Style?, write: Boolean = false, written: List<NoteClip> = emptyList()): Project? {
         val sound = sound(kind, style)
-        val added = project.addTrack(kind.trackName) ?: return null
-        val track = added.tracks.first { t -> project.tracks.none { it.id == t.id } }
+        val added = project.addTrackOrFirst(kind.trackName) ?: return null
+        val track = added.tracks.firstOrNull { t -> project.tracks.none { it.id == t.id } } ?: added.track(0)
         val line = if (write) melody(project, style, written) else null
         var notes = line?.first ?: track.notes
         if (kind == TrackKind.Arp) notes = notes.copy(performance = notes.performance.copy(arp = ArpMode.UpDown, arpRate = style?.melody?.arpRate ?: NoteClip.TICKS_PER_STEP))

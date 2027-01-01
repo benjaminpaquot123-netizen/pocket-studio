@@ -1,1 +1,6 @@
-{}
+{
+  "Le morceau est vide : c'est la partie « %s » qui joue.": "歌曲是空的：正在播放段落「%s」。",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : « Mon morceau ».": "「%s」已建好，是空的。要加进歌曲：「我的歌曲」。",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : Structure › Parties.": "「%s」已建好，是空的。要加进歌曲：结构 › 段落。",
+  "Toujours avec les anciens accords : %s.": "仍是旧和弦：%s。"
+}

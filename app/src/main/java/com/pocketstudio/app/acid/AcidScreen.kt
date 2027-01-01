@@ -8,6 +8,11 @@ import com.pocketstudio.app.learn.spot
 import com.pocketstudio.model.i18n.tr
 
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.composed
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.FlowRow
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.app.help.Glossary
@@ -165,13 +170,17 @@ fun AcidScreen(
     // T17-04: the touched step's « Accent », « Slide » and « Note » opened under the screen's edge: the page comes to them.
     // Never while the tutorial waits for steps on the grid (it would move under the finger).
     val marksBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // V2-112: once the finger has left the page alone for a moment, and once a visit; never under a finger put back.
+    val rest = remember(scope) { FingerRest(scope, GRID_REST_MS) }
+    var marksShown by remember { mutableStateOf(false) }
     val gridActions = actions.copy(selectStep = { step ->
         actions.selectStep(step)
-        if (!toWrite) {
-            scope.launch { kotlinx.coroutines.delay(150); marksBring.bringIntoView() }
+        if (!toWrite && !marksShown) rest.then {
+            marksShown = true
+            marksBring.bringIntoView()
         }
     })
-    Column(modifier.fillMaxSize().testTag("acid")) {
+    Column(modifier.fillMaxSize().testTag("acid").restWatched(rest)) {
     // Lot C18T-48 (V1-092: « « Génère-moi un pattern » reste visible en entier à l'écran pendant que je règle la 303. »):
     // over the page that scrolls, not in it. At the top: the tutorial's card stands at the bottom.
     // At least 56 dp, taller when the words need two lines (a big interface size): never « pattern » cut.
@@ -196,7 +205,8 @@ fun AcidScreen(
                 // Bold: the first line of its card now, on the lightest of its shade (4.37:1; AA asks 3:1 of bold words this size).
                 Text(com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()), style = MonoStyle.copy(fontWeight = FontWeight.Bold), color = Neon.Cyan)
             }
-            ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
+            ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()),
+                modifier = Modifier.touchedTwice { actions.setDensity(AcidPattern().density) })
         }
         StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, stepsPerBar = stepsPerBar,
             Modifier.bringIntoViewRequester(gridBring).then(if (toWrite) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
@@ -331,12 +341,14 @@ private fun StepGrid(
                             onLongClickLabel = if (simple) tr("Plus fort") else tr("Accent"),
                             onLongClick = {
                                 actions.selectStep(i)
-                                actions.editStep(::accentSwitched)
+                                // V2-017: a silence kept (« Verrou ») does not start to play.
+                                if (acid.steps[i].gate || hint != null || i !in acid.locked) actions.editStep(::accentSwitched)
                             },
                         ) {
                             actions.selectStep(i)
                             if (crossed) actions.editStep { it.copy(gate = false) }
-                            else acidCellTap(acid.steps[i], hint)?.let { now -> actions.editStep { now } }
+                            // V2-017: a step kept (« Verrou ») is only chosen by a touch; the tutorial's own step still gets its note.
+                            else if (hint != null || i !in acid.locked) acidCellTap(acid.steps[i], hint)?.let { now -> actions.editStep { now } }
                         }.testTag("acid_step_$i"),
                     )
                 }
@@ -441,14 +453,100 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
     }
 }
 
+/** How long the grid is left alone after a touch before the page may come to the step's buttons (V2-112). */
+private const val GRID_REST_MS = 500L
+
+/**
+ * V2-112: what the page does by itself once the finger has left it alone for [restMs]. A finger put down again
+ * anywhere on the page gives it up: the page never moves under it, nor after it went elsewhere.
+ */
+internal class FingerRest(private val scope: kotlinx.coroutines.CoroutineScope, private val restMs: Long) {
+    private var held = false
+    private var next: (suspend () -> Unit)? = null
+    private var job: kotlinx.coroutines.Job? = null
+
+    /** [act] once at rest; null: nothing more to do. */
+    fun then(act: (suspend () -> Unit)?) {
+        next = act
+        restart()
+    }
+
+    fun down() {
+        held = true
+        then(null)
+    }
+
+    fun up() {
+        held = false
+        restart()
+    }
+
+    private fun restart() {
+        job?.cancel()
+        val act = next ?: return
+        if (!held) job = scope.launch {
+            kotlinx.coroutines.delay(restMs)
+            next = null
+            act()
+        }
+    }
+}
+
+/** Tells [rest] of every finger on this page, taking no touch from it. */
+internal fun Modifier.restWatched(rest: FingerRest): Modifier = pointerInput(rest) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        rest.down()
+        try {
+            do { val event = awaitPointerEvent(PointerEventPass.Final) } while (event.changes.any { it.pressed })
+        } finally {
+            rest.up()
+        }
+    }
+}
+
+/**
+ * V2-023: two quick touches at the same place on a slider put its setting back ([back]), as on the Panel's knobs.
+ * Read after the slider itself (final pass), whose own touch would set the value again.
+ */
+private fun Modifier.touchedTwice(back: () -> Unit): Modifier = composed {
+    val latest by androidx.compose.runtime.rememberUpdatedState(back)
+    pointerInput(Unit) {
+        var lastUp = 0L
+        var lastAt: androidx.compose.ui.geometry.Offset? = null
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Final)
+            val before = lastAt
+            lastAt = null
+            val second = before != null && down.uptimeMillis - lastUp <= viewConfiguration.doubleTapTimeoutMillis &&
+                (down.position - before).getDistance() <= 24.dp.toPx()
+            var still = true
+            while (true) {
+                val event = awaitPointerEvent(PointerEventPass.Final)
+                if (event.changes.size > 1 || (event.changes[0].position - down.position).getDistance() > viewConfiguration.touchSlop) still = false
+                if (event.changes.none { it.pressed }) {
+                    val up = event.changes[0]
+                    if (still && up.uptimeMillis - down.uptimeMillis < viewConfiguration.longPressTimeoutMillis) {
+                        if (second) latest() else { lastUp = up.uptimeMillis; lastAt = down.position }
+                    }
+                    break
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, english: Boolean, simple: Boolean = false, marksModifier: Modifier = Modifier) {
     val s = acid.steps[index]
     val chipColors = pillColors()
     NeonCard(accent = Neon.Magenta) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(if (simple) tr("Case %d", index + 1) else tr("Pas %d", index + 1), color = Neon.Magenta, help = Glossary.ACID_STEP, foldKey = "Pas de la basse acide")
-            Box(Modifier.weight(1f))
+        // T18-12: these buttons wrap: in big text on a small screen « Verrou » and « Slide » broke letter by letter.
+        FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            SectionLabel(
+                if (simple) tr("Case %d", index + 1) else tr("Pas %d", index + 1), Modifier.weight(1f),
+                color = Neon.Magenta, help = Glossary.ACID_STEP, foldKey = "Pas de la basse acide",
+            )
             FilterChip(
                 selected = index in acid.locked,
                 onClick = actions.toggleLock,
@@ -468,7 +566,7 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
             english = english,
             onPick = { pc -> actions.editStep { it.copy(note = Math.floorMod(pc - acid.root, 12), gate = true) } },
         )
-        Row(marksModifier.testTag("acid_step_marks"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(marksModifier.testTag("acid_step_marks"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = s.gate, onClick = { actions.editStep { it.copy(gate = !it.gate) } }, label = { Text(tr("Note")) }, colors = chipColors)
             FilterChip(selected = s.accent, onClick = { actions.editStep(::accentSwitched) }, label = { Text(if (simple) tr("Plus fort") else tr("Accent")) }, colors = chipColors)
             FilterChip(selected = s.slide, onClick = { actions.editStep(::slideSwitched) }, label = { Text(if (simple) tr("Glisse") else tr("Slide")) }, colors = chipColors)
@@ -560,7 +658,7 @@ private fun SoundCard(
                     value = values[i],
                     onValueChange = { actions.setSound(i, it) },
                     label = label, valueText = "${(values[i] * 100).roundToInt()}",
-                    modifier = Modifier.holding { actions.holdSound(i, it) }.testTag("acid_sound_$i"),
+                    modifier = Modifier.holding { actions.holdSound(i, it) }.touchedTwice { actions.setSound(i, AcidSound().values()[i]) }.testTag("acid_sound_$i"),
                 )
             }
         }, minCellWidth = 240.dp)

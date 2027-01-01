@@ -1,1 +1,6 @@
-{}
+{
+  "Le morceau est vide : c'est la partie « %s » qui joue.": "The song is empty: part “%s” is playing.",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : « Mon morceau ».": "“%s” is ready, empty. To add it to the song: “My song”.",
+  "« %s » est prête, vide. Pour l'ajouter au morceau : Structure › Parties.": "“%s” is ready, empty. To add it to the song: Structure › Parts.",
+  "Toujours avec les anciens accords : %s.": "Still on the old chords: %s."
+}

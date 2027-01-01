@@ -1,0 +1,25 @@
+com.pocketstudio.app.rhythm.P14EditedMarkTest#theSoundItselfBearsNoMark : VERT
+
+com.pocketstudio.app.rhythm.P14EditedMarkTest#theNameAndItsMarkAreReadWholeOnTheTab : ROUGE
+java.lang.AssertionError: « Ma basse · modifié » is cut on the tab at font 1.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.pocketstudio.app.rhythm.P14EditedMarkTest.readWhole(P14EditedMarkTest.kt:62)
+	at com.pocketstudio.app.rhythm.P14EditedMarkTest.theNameAndItsMarkAreReadWholeOnTheTab(P14EditedMarkTest.kt:66)
+
+com.pocketstudio.app.rhythm.P14EditedMarkTest#theMenuAndTheScreenReaderSayTheMarkInWords : ROUGE
+java.lang.AssertionError: expected:<Ma basse · modifié> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.rhythm.P14EditedMarkTest.theMenuAndTheScreenReaderSayTheMarkInWords(P14EditedMarkTest.kt:75)
+
+com.pocketstudio.app.rhythm.P14EditedMarkTest#theNameAndItsMarkAreReadWholeInBigLetters : ROUGE
+java.lang.AssertionError: « Ma basse · modifié » is cut on the tab at font 2.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.pocketstudio.app.rhythm.P14EditedMarkTest.readWhole(P14EditedMarkTest.kt:62)
+	at com.pocketstudio.app.rhythm.P14EditedMarkTest.theNameAndItsMarkAreReadWholeInBigLetters(P14EditedMarkTest.kt:69)

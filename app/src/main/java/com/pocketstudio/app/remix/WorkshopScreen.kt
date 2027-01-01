@@ -70,7 +70,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.CutShelf
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LivePads
+import com.pocketstudio.model.PieceSong
 import com.pocketstudio.model.PieceUse
 import com.pocketstudio.model.SaveRefusal
 import com.pocketstudio.model.ShelfEdit
@@ -126,6 +128,8 @@ fun WorkshopScreen(
     onRetouch: ((String, ShelfPiece) -> Unit)? = null,
     /** X3: the half sheet over the song (« Mes bouts »): no search, no filters, ✕ to put it away. */
     half: Boolean = false,
+    /** V2-124: the song open behind the workshop; null from the home, where no song is. */
+    openSong: PieceSong? = actions.router()?.openSong(),
 ) {
     // C18-remix-34: the button that stops the piece leaves with the page, so the piece stops too.
     val leave = {
@@ -204,7 +208,7 @@ fun WorkshopScreen(
                 val set = sets.firstOrNull { it.id == id }
                 val unfolded = sorting || shownOpen == id
                 WorkshopSong(
-                    song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag, compact = half,
+                    song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag, openSong = openSong, compact = half,
                     // V1-035: looked for, a piece is shown wherever it is.
                     older = if (sorting || store == null) emptyList() else pieces.filter(store::older),
                     onLift = { p -> chosen = p.id },
@@ -221,7 +225,9 @@ fun WorkshopScreen(
     BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { drag.origin = it.positionInRoot() }.testTag("workshop")) {
         // W11: a landscape phone puts the targets on the right of the shelf, never under it.
         val wide = maxWidth > maxHeight && maxWidth >= 600.dp
-        val dockRoom = maxHeight * if (half) 0.4f else 0.55f
+        // V2-008: with its pads or its parts open, the dock takes most of the page: they are what is looked at.
+        // Not while a piece is in the air: the shelf it is lifted from must not shrink under the finger.
+        val dockRoom = maxHeight * if (panel.value != null && picked != null && drag.piece == null) 0.75f else if (half) 0.4f else 0.55f
         Column(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 IconButton(onClick = leave, modifier = Modifier.testTag("workshop_back")) {
@@ -274,7 +280,7 @@ fun WorkshopScreen(
         if (store != null && open != null) {
             val (id, p) = open
             PieceSheet(
-                store, id, p, heard(id, p), onHear = { hear(id, p) },
+                store, id, p, heard(id, p), openSong = openSong, onHear = { hear(id, p) },
                 onRemoved = { gone ->
                     if (heard(id, p)) actions.stop()
                     removed = gone.name to store.lastRemoved
@@ -325,6 +331,16 @@ internal fun PieceUse.label(): String = when (kind) {
     PieceUse.TRACK -> part.ifBlank { tr("Morceau") }
     else -> tr("Live")
 }
+
+/**
+ * V2-124: everywhere [this] piece serves, the latest first; a place in another song than [open] says its name
+ * (« Pad 5 du Live (Matin) »). [open] null: no song is open, each says its own. A song not known is not said.
+ */
+@Composable
+internal fun ShelfPiece.usesSaid(open: PieceSong?): String = uses.reversed().map { use ->
+    val song = songOf(use)?.takeIf { it.name.isNotBlank() && (open == null || !it.isSame(open)) }
+    if (song == null) use.label() else "${use.label()} (${DefaultNames.shown(song.name)})"
+}.joinToString(" · ")
 
 /** The shelf's list was found broken: said, never a quiet empty workshop (taken back from its backup, or lost). */
 @Composable
@@ -422,6 +438,7 @@ private fun WorkshopSong(
     playing: StemSelection?,
     chosen: String?,
     drag: WorkshopDrag,
+    openSong: PieceSong?,
     /** The half sheet: the count sits beside the song's name, its line goes to the pieces (lot REMIX-SON-V377, D3). */
     compact: Boolean = false,
     /** V1-035: those of [pieces] an earlier version cut and that serve nowhere: under the others, folded. */
@@ -469,7 +486,7 @@ private fun WorkshopSong(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         two.forEach { p ->
                             val heard = playing != null && playing.setId == id && playing.stem == p.stem && playing.startFrame == p.start && playing.endFrame == p.end
-                            WorkshopTile(p, heard, p.id == chosen, Modifier.weight(1f), drag, onLift = { onLift(p) }, onMore = { onMore(p) }) { onPlay(p) }
+                            WorkshopTile(p, heard, p.id == chosen, Modifier.weight(1f), drag, openSong, onLift = { onLift(p) }, onMore = { onMore(p) }) { onPlay(p) }
                         }
                         if (two.size == 1) Spacer(Modifier.weight(1f))
                     }
@@ -508,6 +525,7 @@ private fun WorkshopTile(
     picked: Boolean,
     modifier: Modifier,
     drag: WorkshopDrag,
+    openSong: PieceSong?,
     onLift: () -> Unit,
     onMore: () -> Unit,
     onClick: () -> Unit,
@@ -563,7 +581,7 @@ private fun WorkshopTile(
             )
             if (p.uses.isNotEmpty()) {
                 Text(
-                    p.uses.reversed().map { it.label() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                    p.usesSaid(openSong), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("workshop_badge_${p.id}"),
                 )

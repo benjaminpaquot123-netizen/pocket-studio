@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ContentCut
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
@@ -45,6 +46,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -86,6 +88,8 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.sounds.SoundLooks
@@ -101,6 +105,7 @@ import com.pocketstudio.ui.ScrollHintState
 import com.pocketstudio.ui.pillColors
 import com.pocketstudio.ui.rememberScrollHint
 import com.pocketstudio.ui.scrollHintItem
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.abs
@@ -198,6 +203,7 @@ fun StemBoard(
     CompositionLocalProvider(LocalFolding provides false, LocalBoardSongFrame provides song) {
         BoxWithConstraints(modifier.fillMaxSize().padding(12.dp).testTag("board")) {
             val place = remember { AnswerPlace() }
+            val answering by remember(work) { derivedStateOf { work.value.let { it.busy != null || it.message != null } } }
             Spacer(Modifier.fillMaxSize().onGloballyPositioned { place.page = it })
             val board: @Composable (Modifier) -> Unit = { m ->
                 NeonCard(m) {
@@ -205,6 +211,13 @@ fun StemBoard(
                         Column(Modifier.fillMaxWidth().weight(1f).boardPinch(state, fingers), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             BoardRuler(state, fingers, grid, work, Modifier.fillMaxWidth().height(28.dp))
                             Demucs.STEMS.forEachIndexed { i, stem ->
+                                // S-42-8: muted elsewhere (the mixer, ↶) while the board is open: looked at again.
+                                val muted by produceState(router(actions)?.stemCut(ui.setId, i) == true, actions, ui.setId) {
+                                    while (router(actions) != null) {
+                                        value = router(actions)?.stemCut(ui.setId, i) == true
+                                        kotlinx.coroutines.delay(200)
+                                    }
+                                }
                                 BoardTrack(
                                     stem = i,
                                     label = StemStore.label(stem),
@@ -214,7 +227,7 @@ fun StemBoard(
                                     levels = levels,
                                     grid = grid,
                                     work = work,
-                                    cut = router(actions)?.stemCut(ui.setId, i) == true,
+                                    cut = muted,
                                     modifier = Modifier.fillMaxWidth().weight(1f).heightIn(min = 48.dp),
                                 )
                             }
@@ -232,7 +245,7 @@ fun StemBoard(
                     Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         board(Modifier.weight(1f).fillMaxHeight().onGloballyPositioned { place.zone = place.at(it) })
                         Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                            BoardActionsBar(ui, state, actions, work, null, onCut) {}
+                            BoardActionsBar(ui, state, actions, work, null, onCut, {}) {}
                         }
                     }
                 }
@@ -245,7 +258,7 @@ fun StemBoard(
                 val hint = rememberScrollHint()
                 var actionsHeight by remember { mutableIntStateOf(0) }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BoardHeader(ui, state, grid, onClose)
+                    BoardHeader(ui, state, grid, onClose) { place.back = place.at(it) }
                     ScrollHintBox(hint, Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { place.zone = place.at(it) }, bottom = 0.dp) {
                         BoxWithConstraints(Modifier.fillMaxSize()) {
                             val room = maxHeight - with(LocalDensity.current) { actionsHeight.toDp() } - 8.dp
@@ -255,8 +268,9 @@ fun StemBoard(
                             ) {
                                 board(Modifier.height(room.coerceAtLeast(BOARD_MIN_HEIGHT)))
                                 Box(Modifier.onSizeChanged { actionsHeight = it.height }.onGloballyPositioned { place.tools = place.at(it) }) {
-                                    BoardActionsBar(ui, state, actions, work, hint, onCut) { place.places = place.at(it) }
+                                    BoardActionsBar(ui, state, actions, work, hint, onCut, { place.fades = place.at(it) }) { place.places = place.at(it) }
                                 }
+                                if (answering && room < BOARD_MIN_HEIGHT) Spacer(Modifier.height(with(LocalDensity.current) { place.height.toDp().coerceAtLeast(answerLeast()) + 8.dp }))
                             }
                         }
                     }
@@ -265,11 +279,15 @@ fun StemBoard(
             val beside = maxWidth > maxHeight && maxWidth >= 600.dp
             val chosen = state.selection(ui.setId) != null
             BoardAnswer(actions, work, answerRoom, onSee, onLive, onDrums, Modifier.layout { m, c ->
-                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt(), false) else place.spot(chosen, 8.dp.roundToPx(), 96.dp.roundToPx())
-                val wide = if (beside && place.zone.width > 0) place.zone.width.toInt() else c.maxWidth
+                val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+                val low = (if (whereToSee(actions, work.value, onSee, onLive, onDrums) == null) answerLow() else answerLeast()).roundToPx()
+                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt()) else place.spot(chosen, 8.dp.roundToPx(), answerLeast().roundToPx(), low, 48.dp.roundToPx())
+                // Up in the header it is laid beside « Retour », never over it.
+                val aside = if (!beside && spot.top < place.back.bottom) (if (rtl) c.maxWidth - place.back.left.toInt() else place.back.right.toInt()) + 4.dp.roundToPx() else 0
+                val wide = if (beside && place.zone.width > 0) place.zone.width.toInt() else (c.maxWidth - aside).coerceAtLeast(0)
                 val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = (spot.bottom - spot.top).coerceIn(0, c.maxHeight)))
-                layout(c.maxWidth, c.maxHeight) { p.place(if (beside) place.zone.left.toInt() else 0, if (spot.fromTop) spot.top else spot.bottom - p.height) }
-            })
+                layout(c.maxWidth, c.maxHeight) { p.place(if (beside) place.zone.left.toInt() else if (rtl) 0 else aside, spot.bottom - p.height) }
+            }.onSizeChanged { place.height = it.height })
         }
     }
 }
@@ -280,33 +298,58 @@ private fun StemSelection.sameStretch(other: StemSelection?): Boolean =
 /** The project's own board behind [beforePlay]'s wrappers (null: a stand-in, that knows no mix). */
 private tailrec fun router(actions: StemBoardActions): StemBoardRouter? = if (actions is PlayFirst) router(actions.base) else actions as? StemBoardRouter
 
-/** V1-077: where the board's answer is laid, over the curves: the actions never move and are never under it. */
+/** The least height worth laying the board's answer in: a line of it, as tall as the phone's text asks, over its buttons. */
+private fun Density.answerLeast(): Dp = 32.dp + maxOf(48.dp, 20.dp + 20.sp.toDp()) + 20.sp.toDp()
+
+/** The same with « OK » alone, beside the text: two lines of it. */
+private fun Density.answerLow(): Dp = minOf(answerLeast(), 32.dp + maxOf(48.dp, 40.sp.toDp()))
+
+/**
+ * V1-077: where the board's answer is laid, over the curves. On a page too short for that it goes up
+ * over the header, beside « Retour »: the page has room under the actions ([height]) to slide each one clear of it (S-46-5).
+ */
 private class AnswerPlace {
-    class Spot(val top: Int, val bottom: Int, val fromTop: Boolean)
+    /** The room there; the answer is laid at its bottom. */
+    class Spot(val top: Int, val bottom: Int)
 
     var page: LayoutCoordinates? = null
     /** What the page scrolls in; the actions' card and, in it, « Sur un pad » and its neighbours. */
     var zone by mutableStateOf(Rect.Zero)
     var tools by mutableStateOf(Rect.Zero)
     var places by mutableStateOf(Rect.Zero)
+    /** The fades, just above them. */
+    var fades by mutableStateOf(Rect.Zero)
+    /** « Retour », in the header: never under the answer. */
+    var back by mutableStateOf(Rect.Zero)
+    /** How tall the answer is, once laid. */
+    var height by mutableIntStateOf(0)
 
     fun at(c: LayoutCoordinates): Rect = page?.takeIf { it.isAttached && c.isAttached }?.localBoundingBoxOf(c, clipBounds = false) ?: Rect.Zero
 
     /**
-     * Above the actions; with no room there (a short screen, or scrolled), above « Sur un pad » ([chosen]: it is there),
-     * then under it, then over the header: never over it.
+     * Above the actions; with no room there (a short screen, or scrolled), at the bottom under « Sur un pad » ([chosen]:
+     * it is there), then up over the header, the actions still clear, the fades at least; then above « Sur un pad ».
+     * A page that shows little more than an action at a time (Pro with the Guide open) keeps the answer up in the header,
+     * [low] tall or as far as the header goes, whatever is slid under it: « Sur un pad » too, on its way up, while there is not
+     * yet [least] under it ([row]: how tall it is); then the answer goes there.
      */
-    fun spot(chosen: Boolean, gap: Int, least: Int): Spot {
+    fun spot(chosen: Boolean, gap: Int, least: Int, low: Int, row: Int): Spot {
         val top = zone.top.toInt()
         val bottom = zone.bottom.toInt()
         val overTools = minOf(tools.top.toInt() - gap, bottom)
-        if (overTools - top >= least) return Spot(top, overTools, false)
-        if (!chosen) return Spot(top, maxOf(overTools, top + least), false)
+        if (overTools - top >= least) return Spot(top, overTools)
+        val under = maxOf(places.bottom.toInt() + gap, top)
+        if (bottom - top < least * 3) {
+            val padThere = chosen && places.top < low && places.top + row > top
+            return if (padThere && bottom - under >= least) Spot(under, bottom) else Spot(0, maxOf(low, top))
+        }
+        if (!chosen) return Spot(top, maxOf(overTools, top + least))
+        if (bottom - under >= least) return Spot(under, bottom)
+        if (overTools >= least) return Spot(0, overTools)
+        val overFades = minOf(fades.top.toInt() - gap, bottom)
+        if (overFades >= least) return Spot(0, overFades)
         val overPlaces = minOf(places.top.toInt() - gap, bottom)
-        if (overPlaces - top >= least) return Spot(top, overPlaces, false)
-        val under = places.bottom.toInt() + gap
-        if (bottom - under >= least) return Spot(under, bottom, true)
-        return Spot(0, maxOf(overPlaces, least), false)
+        return Spot(if (overPlaces - top >= least) top else 0, maxOf(overPlaces, least))
     }
 }
 
@@ -322,7 +365,7 @@ internal fun stemColor(stem: String): Color = when (stem) {
 private val TITLE_LEAST = 11.sp
 
 @Composable
-private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, onClose: () -> Unit) = Column {
+private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, onClose: () -> Unit, onBack: (LayoutCoordinates) -> Unit = {}) = Column {
     val details = listOfNotNull(ui.name, ui.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }).joinToString(" · ")
     val small = MaterialTheme.typography.bodySmall
     // V1-109, V1-202: the song's name whole: under the title while it holds there on one line, else on its own, full width.
@@ -341,7 +384,7 @@ private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, 
         Text(name, m, style = title, maxLines = 2, overflow = TextOverflow.Ellipsis, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(TITLE_LEAST, title.fontSize))
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        IconButton(onClick = onClose, modifier = Modifier.testTag("board_close")) {
+        IconButton(onClick = onClose, modifier = Modifier.onGloballyPositioned(onBack).testTag("board_close")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
         }
         Column(Modifier.weight(1f).onSizeChanged { width = it.width }) {
@@ -639,7 +682,8 @@ private class BoardFingers {
 
 /**
  * Two fingers anywhere on the ruler and the curves, on the same one or not: pinch to zoom, move to scroll. Seen before
- * the curves see them; what the first finger had begun to choose goes back as it was (C18-remix-164).
+ * the curves see them; what the first finger had begun to choose goes back as it was (C18-remix-164). So it does when the
+ * phone takes the gesture away (a call, its own edge gesture: S-42-7), which comes as every finger up, already consumed.
  */
 private fun Modifier.boardPinch(state: StemBoardView, fingers: BoardFingers): Modifier =
     pointerInput(state, fingers) {
@@ -651,13 +695,17 @@ private fun Modifier.boardPinch(state: StemBoardView, fingers: BoardFingers): Mo
                 val stem = state.selStem
                 val from = state.selStart
                 val to = state.selEnd
+                fun back() {
+                    fingers.pinch = true
+                    if (stem >= 0) state.select(stem, from, to) else state.clearSelection()
+                }
                 while (true) {
                     val e = awaitPointerEvent(PointerEventPass.Initial)
-                    if (!fingers.pinch && e.changes.count { it.pressed } > 1) {
-                        fingers.pinch = true
-                        if (stem >= 0) state.select(stem, from, to) else state.clearSelection()
+                    if (!fingers.pinch && e.changes.count { it.pressed } > 1) back()
+                    if (e.changes.none { it.pressed }) {
+                        if (e.changes.any { it.isConsumed }) back()
+                        break
                     }
-                    if (e.changes.none { it.pressed }) break
                     if (fingers.pinch) transform(state, e)
                 }
             } finally {
@@ -669,7 +717,8 @@ private fun Modifier.boardPinch(state: StemBoardView, fingers: BoardFingers): Mo
 /**
  * The board's gestures. On a curve ([stem] >= 0): sliding chooses a stretch (or moves the handle
  * under the finger), a touch clears it, a long press then a slide scrolls; sliding up or down is
- * the page's, that scrolls (C18-remix-163). On the ruler ([stem] -1): sliding scrolls. Two fingers: [boardPinch].
+ * the page's, that scrolls (C18-remix-163), from the ruler too (S-42-6). On the ruler ([stem] -1): sliding sideways
+ * scrolls the song. Two fingers: [boardPinch].
  */
 private fun Modifier.boardGestures(state: StemBoardView, fingers: BoardFingers, stem: Int, snap: () -> BeatGrid?, onLongPress: () -> Unit): Modifier =
     pointerInput(state, fingers, stem) {
@@ -692,7 +741,7 @@ private fun Modifier.boardGestures(state: StemBoardView, fingers: BoardFingers, 
                         (c.position - down.position).getDistance() > slop -> {
                             val moved = c.position - down.position
                             // Left unconsumed, the page scrolls; sideways it is ours, the page never takes it.
-                            if (stem >= 0 && abs(moved.y) > abs(moved.x)) Gesture.Page else Gesture.Slide.also { c.consume() }
+                            if (abs(moved.y) > abs(moved.x)) Gesture.Page else Gesture.Slide.also { c.consume() }
                         }
                         else -> null
                     }
@@ -772,7 +821,8 @@ private fun transform(state: StemBoardView, e: PointerEvent) {
 @Composable
 private fun BoardActionsBar(
     ui: StemBoardUi, state: StemBoardView, actions: StemBoardActions, work: State<StemBoardState>, hint: ScrollHintState?, onCut: ((Int) -> Unit)?,
-    /** Where « Sur un pad » and its neighbours are. */
+    /** Where the fades are; then « Sur un pad » and its neighbours. */
+    onFades: (LayoutCoordinates) -> Unit,
     onPlaces: (LayoutCoordinates) -> Unit,
 ) {
     // Each action is one of the things « ↓ N autres » counts, under the board on a phone.
@@ -812,6 +862,7 @@ private fun BoardActionsBar(
                 }
             }
             FlowRow(
+                Modifier.onGloballyPositioned(onFades),
                 itemVerticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -873,7 +924,8 @@ private fun BoardActionsBar(
 /**
  * T12-51, T12-57: what is being prepared, then what was done (or why not), until « OK ». Over the page that scrolls,
  * never in it: it was the last line under a dozen actions, out of sight on every phone (V1-077: where, [AnswerPlace]). « Voir » goes where the
- * piece went: the song's timeline ([onSee]) the Live ([onLive]) or the kit's pads ([onDrums]). A text over [room] scrolls; its buttons never leave.
+ * piece went: the song's timeline ([onSee]) the Live ([onLive]) or the kit's pads ([onDrums]). A text over [room] scrolls, and
+ * « ↓ » beside its buttons says it goes on and takes one there (S-planche-2); its buttons never leave.
  */
 @Composable
 private fun BoardAnswer(
@@ -889,8 +941,20 @@ private fun BoardAnswer(
     NeonCard(accent = Neon.Cyan, modifier = modifier.testTag("board_answer").pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } }) {
         busy?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("board_busy")) }
         message?.let { said ->
+            val scroll = remember(said) { androidx.compose.foundation.ScrollState(0) }
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            val overflows by remember(scroll) { derivedStateOf { scroll.maxValue in 1 until Int.MAX_VALUE } }
+            // Its place stays once the end is read: the words do not wrap anew under the eye.
+            val more: @Composable () -> Unit = {
+                if (overflows) Box(Modifier.width(40.dp)) {
+                    if (scroll.canScrollForward) IconButton(
+                        onClick = { scope.launch { scroll.animateScrollTo(scroll.value + (scroll.viewportSize * 3 / 4).coerceAtLeast(1)) } },
+                        modifier = Modifier.testTag("board_message_more"),
+                    ) { Icon(Icons.Filled.KeyboardArrowDown, contentDescription = tr("La suite"), tint = Neon.Cyan) }
+                }
+            }
             val text: @Composable (Modifier) -> Unit = { m ->
-                Box(m.heightIn(max = room).verticalScroll(remember(said) { androidx.compose.foundation.ScrollState(0) })) {
+                Box(m.heightIn(max = room).verticalScroll(scroll)) {
                     Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.testTag("board_message"))
                 }
             }
@@ -901,15 +965,20 @@ private fun BoardAnswer(
             if (see == null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     text(Modifier.weight(1f))
+                    more()
                     ok()
                 }
             } else {
                 // Two buttons beside the text left it a third of a phone: nine short lines at a large text size.
                 // The weight measures the buttons first: at 200 % on a short board the text gives way, not « Voir » and « OK ».
-                text(Modifier.fillMaxWidth().weight(1f, fill = false))
-                Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { actions.dismissMessage(); see() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
-                    ok()
+                // No gap of the card's between the two: on a short page it is half a line of the text.
+                Column(Modifier.fillMaxWidth().weight(1f, fill = false)) {
+                    text(Modifier.fillMaxWidth().weight(1f, fill = false))
+                    Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        more()
+                        TextButton(onClick = { actions.dismissMessage(); see() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
+                        ok()
+                    }
                 }
             }
         }

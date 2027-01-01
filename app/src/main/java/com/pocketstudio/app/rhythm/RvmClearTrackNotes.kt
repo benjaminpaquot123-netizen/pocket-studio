@@ -42,5 +42,7 @@ internal fun RhythmViewModel.clearTrackNotesBody(id: Int) {
     if (project.value.instrumentTracks.none { it.id == id }) return
     // C18-notes-14: a frozen track plays its sound, not its notes: they wait for « Dégeler », as on the notes page.
     if (refusedFrozen(id, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return
+    val gone = project.value.track(id).notes.notes.size
     editTrackNotes(null, id) { it.cleared() }
+    if (gone > 0) saidDone(tr("Notes effacées : %d", gone))  // V2-195, as on the notes page
 }

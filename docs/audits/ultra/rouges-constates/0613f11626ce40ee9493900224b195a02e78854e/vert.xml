@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.nav.T1812DrumsLyingTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:44:24.069Z" hostname="vm" time="18.849">
+  <properties/>
+  <testcase name="bigPhoneSimple" classname="com.pocketstudio.app.nav.T1812DrumsLyingTest" time="9.801"/>
+  <testcase name="phoneSimple" classname="com.pocketstudio.app.nav.T1812DrumsLyingTest" time="1.616"/>
+  <testcase name="phone" classname="com.pocketstudio.app.nav.T1812DrumsLyingTest" time="1.557"/>
+  <testcase name="smallPhoneBigText" classname="com.pocketstudio.app.nav.T1812DrumsLyingTest" time="1.404"/>
+  <testcase name="bigPhone" classname="com.pocketstudio.app.nav.T1812DrumsLyingTest" time="1.338"/>
+  <testcase name="smallPhoneSimple" classname="com.pocketstudio.app.nav.T1812DrumsLyingTest" time="1.345"/>
+  <testcase name="smallPhone" classname="com.pocketstudio.app.nav.T1812DrumsLyingTest" time="1.199"/>
+  <system-out><![CDATA[V2-149 page Rect.fromLTRB(160.0, 192.0, 1782.0, 726.0) step_0 Rect.fromLTRB(1015.0, 360.0, 1096.0, 461.0) of 81 x 101
+V2-149 page Rect.fromLTRB(160.0, 192.0, 1782.0, 726.0) step_8 Rect.fromLTRB(1015.0, 471.0, 1096.0, 572.0) of 81 x 101
+BenchPristine: Compose's state pump revived before T1812DrumsLyingTest.phoneSimple
+V2-149 page Rect.fromLTRB(160.0, 192.0, 1560.0, 624.0) step_0 Rect.fromLTRB(904.0, 360.0, 972.0, 445.0) of 68 x 85
+V2-149 page Rect.fromLTRB(160.0, 192.0, 1560.0, 624.0) step_8 Rect.fromLTRB(904.0, 453.0, 972.0, 538.0) of 68 x 85
+BenchPristine: Compose's state pump revived before T1812DrumsLyingTest.phone
+V2-149 page Rect.fromLTRB(160.0, 288.0, 1560.0, 624.0) step_0 Rect.fromLTRB(904.0, 446.0, 972.0, 531.0) of 68 x 85
+V2-149 page Rect.fromLTRB(160.0, 288.0, 1560.0, 624.0) step_8 Rect.fromLTRB(904.0, 539.0, 972.0, 624.0) of 68 x 85
+BenchPristine: Compose's state pump revived before T1812DrumsLyingTest.smallPhoneBigText
+V2-149 page Rect.fromLTRB(208.0, 374.0, 1280.0, 595.0) step_0 Rect.fromLTRB(281.0, 415.0, 388.0, 500.0) of 107 x 85
+V2-149 page Rect.fromLTRB(208.0, 374.0, 1280.0, 595.0) step_8 Rect.fromLTRB(281.0, 510.0, 388.0, 595.0) of 107 x 85
+BenchPristine: Compose's state pump revived before T1812DrumsLyingTest.bigPhone
+V2-149 page Rect.fromLTRB(160.0, 288.0, 1782.0, 726.0) step_0 Rect.fromLTRB(1015.0, 456.0, 1096.0, 557.0) of 81 x 101
+V2-149 page Rect.fromLTRB(160.0, 288.0, 1782.0, 726.0) step_8 Rect.fromLTRB(1015.0, 567.0, 1096.0, 668.0) of 81 x 101
+BenchPristine: Compose's state pump revived before T1812DrumsLyingTest.smallPhoneSimple
+V2-149 page Rect.fromLTRB(160.0, 192.0, 1280.0, 624.0) step_0 Rect.fromLTRB(676.0, 360.0, 737.0, 436.0) of 61 x 76
+V2-149 page Rect.fromLTRB(160.0, 192.0, 1280.0, 624.0) step_8 Rect.fromLTRB(676.0, 446.0, 737.0, 522.0) of 61 x 76
+BenchPristine: Compose's state pump revived before T1812DrumsLyingTest.smallPhone
+V2-149 page Rect.fromLTRB(160.0, 288.0, 1280.0, 624.0) step_0 Rect.fromLTRB(676.0, 456.0, 737.0, 532.0) of 61 x 76
+V2-149 page Rect.fromLTRB(160.0, 288.0, 1280.0, 624.0) step_8 Rect.fromLTRB(676.0, 542.0, 737.0, 618.0) of 61 x 76
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.AudioRecordingUi
 import com.pocketstudio.app.rhythm.RhythmViewModel
@@ -29,12 +30,12 @@ class RepRestesFilVersionsTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    /** The sheet over a song with two versions, a take at the microphone running. */
-    private fun duringATake(): RhythmViewModel {
+    /** The sheet over a song with [count] versions, a take at the microphone running. */
+    private fun duringATake(count: Int = 2): RhythmViewModel {
         val app: Application = ApplicationProvider.getApplicationContext()
         File(app.filesDir, "projects").deleteRecursively()
         val vm = RhythmViewModel(app)
-        vm.session.edit { p -> p.copy(songVersions = (1..2).map { SongVersion(at = it.toLong(), song = listOf(SongPart(0))) }) }
+        vm.session.edit { p -> p.copy(songVersions = (1..count).map { SongVersion(at = it.toLong(), song = listOf(SongPart(0))) }) }
         vm._audioRecording.value = AudioRecordingUi(0, waiting = false, seconds = 3f, beatsLeft = 0)
         compose.setContent {
             val p by vm.project.collectAsState()
@@ -46,18 +47,22 @@ class RepRestesFilVersionsTest {
     private fun RhythmViewModel.ats() = project.value.songVersions.map { it.at }
     private val late get() = tr("D'autres changements ont suivi : utilise ↶ en haut pour revenir en arrière pas à pas.")
 
-    /** Something else changed since the ✕: « Annuler » cannot, and says it in the sheet. */
+    /**
+     * « Annuler » cannot, and says it in the sheet. P-57, S-t1804-4 « Je supprime une version puis « Annuler » : elle revient,
+     * même après une prise ou un redémarrage. »: another change since the ✕ holds it back no longer ([P57VersionRevientTest]);
+     * the oldest version, on a list a take filled again meanwhile, still has no room.
+     */
     @Test
     fun anUndoThatCannotIsSaidInTheSheet() {
-        val vm = duringATake()
-        compose.onNodeWithTag("version_drop_0").performClick()
-        compose.runOnIdle { vm.toggleHit(3, 6) }
+        val vm = duringATake(SongVersion.MAX)
+        compose.onNodeWithTag("version_drop_${SongVersion.MAX - 1}").performScrollTo().performClick()
+        compose.runOnIdle { vm.session.edit { p -> p.copy(songVersions = listOf(SongVersion(at = 9L, song = listOf(SongPart(0)))) + p.songVersions) } }
         compose.onNodeWithTag("versions_undo_drop").performClick()
         compose.waitForIdle()
-        assertEquals("the version is still gone", listOf(2L), vm.ats())
+        assertEquals("the version is still gone", listOf(9L) + (1L until SongVersion.MAX), vm.ats())
         compose.onNodeWithText(late).assertIsDisplayed()
         // Another ✕: its own « Annuler » again.
-        compose.onNodeWithTag("version_drop_0").performClick()
+        compose.onNodeWithTag("version_drop_0").performScrollTo().performClick()
         compose.onNodeWithText(late).assertDoesNotExist()
         compose.onNodeWithTag("versions_undo_drop").assertIsDisplayed()
         vm._audioRecording.value = null

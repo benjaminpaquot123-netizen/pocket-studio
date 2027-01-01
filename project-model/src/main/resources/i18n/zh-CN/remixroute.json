@@ -16,8 +16,6 @@
   "Déplier %s": "展开 %s",
   "Les 4 pistes de %s": "%s 的 4 条音轨",
   "Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.": "这首歌的分轨已不在设备上：请重新分离。",
-  "Plus de pad libre pour la dernière.": "最后一个没有空的打击垫了。",
-  "Plus de pad libre pour les %d dernières.": "最后 %d 个没有空的打击垫了。",
   "Replier %s": "收起 %s",
   "Trop long pour un pad : %d secondes au plus. Choisis un morceau plus court.": "对打击垫来说太长：最多 %d 秒。请选短一点的片段。",
   "Trop long pour une piste : %d minutes au plus. Choisis un morceau plus court.": "对音轨来说太长：最多 %d 分钟。请选短一点的片段。",

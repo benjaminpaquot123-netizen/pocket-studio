@@ -7,6 +7,7 @@ import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.editedShownScene
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.songStepOf
@@ -56,8 +57,26 @@ internal fun RhythmViewModel.sendSongPlaces() {
 
 internal fun RhythmViewModel.lengthsOf(p: Project) = listOf(p.allScenes.indices.map(p::sceneSteps), p.song.map(p::partSteps))
 
+/**
+ * S-85-1: a track without a note, added or taken away, changes nothing heard in the part: the edit is counted as seen
+ * before [loopOnEdit] looks at it, so the song goes on. Runs on every edit, just before it. Only while the part shown
+ * is the one heard: a take on a melody of its own makes such a track, and must still bring the sound to the part shown.
+ */
+private fun RhythmViewModel.skipEmptyTracks() {
+    val before = lastEdited
+    val now = project.value
+    if (before === now || before.tracks.size == now.tracks.size) return
+    if (now.song.getOrNull(_sessionUi.value.songIndex)?.scene != now.scene) return
+    fun Project.without(other: Project): Project {
+        val ids = other.tracks.map { it.id }.toSet()
+        return copy(tracks = tracks.filter { it.id in ids || it.notes.notes.isNotEmpty() })
+    }
+    if (!editedShownScene(before.without(now), now.without(before))) lastEdited = now
+}
+
 /** C18-rythme-368: whatever made a part longer or shorter while it plays (a take that makes room, « Annuler »...). */
 internal fun RhythmViewModel.followLengths() {
+    skipEmptyTracks()
     if (lengthsOf(project.value) == lengthsSent) return
     // Posted: this runs inside the edit, before its gesture has said which part plays now ([followSongEdit]).
     viewModelScope.launch(Dispatchers.Main) {

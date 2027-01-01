@@ -71,6 +71,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.geometry.Offset
@@ -334,8 +335,14 @@ fun RemixScreen(
         left
     }
     val cutSong: (StemSet) -> Unit = { set ->
-        if (ui.board?.setId == set.id) cutOpen = true
-        else {
+        if (ui.board?.setId == set.id) {
+            cutOpen = true
+            // S-33-4: another song asked for just before is still loading: nobody waits for it, it does not come into this cut.
+            if (cutFor != null && cutFor != set.id) {
+                cutFor = null
+                if (ui.remix.setId == set.id) actions.cutClosed() else actions.cutSong(set)
+            }
+        } else {
             cutFor = set.id
             actions.cutSong(set)
         }
@@ -345,28 +352,33 @@ fun RemixScreen(
     // V1-036: the song whose cut was left for the workshop; the workshop's « Retour » comes back to that cut.
     var cutAgain by rememberSaveable { mutableStateOf<String?>(null) }
     // V1-036: the pieces ticked as that cut was left. Those the play head ticked are not saved with the project (CutModel).
-    var cutTicks by remember { mutableStateOf<List<LongRange>>(emptyList()) }
+    // S-33-4: as « start, end » in turn, saved with the song they are of: the phone turned loses none, no other song takes them.
+    var cutTicks by rememberSaveable { mutableStateOf(longArrayOf()) }
+    var cutTicksOf by rememberSaveable { mutableStateOf<String?>(null) }
     if (workshopIn != projectNow) {
         workshopOpen = null
         cutBack = null
         cutAgain = null
-        cutTicks = emptyList()
+        cutTicksOf = null
         workshopIn = projectNow
     }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         if (cutLeft) cutBack = null
         // C18-rythme-322: a song cut apart stayed open after « Accueil », and its board opened in place of the project's
-        // song. Closed as the page opens, once the cut has saved: never while a cut is open or asked for.
-        if (cutLeft || (!cutOpen && cutFor == null && cutAsked == null)) actions.cutClosed()
+        // song. Closed as the page opens, once the cut has saved: never while a cut is open or asked for (N-77-1: the same
+        // song asked for again after « Accueil » closed under its own cut, which then showed the project's song).
+        if (cutAsked == null && (cutLeft || (!cutOpen && cutFor == null))) actions.cutClosed()
     }
     // V1-053: before the pages below, which take the whole screen and never reached it: the cut asked for goes over them.
     androidx.compose.runtime.LaunchedEffect(cutAsked) {
         val asked = cutAsked ?: return@LaunchedEffect
-        ui.sets.firstOrNull { it.id == asked }?.let { set ->
+        val set = ui.sets.firstOrNull { it.id == asked }
+        // The song asked for is gone: what « Accueil » left open is closed, as above.
+        if (set == null) { if (cutLeft && !cutOpen) actions.cutClosed() } else {
             workshopOpen = null
             cutBack = null
             cutAgain = null
-            cutTicks = emptyList()
+            cutTicksOf = null
             // Another song is on the board: neither its cut nor its board waits in front of the one asked for.
             // A library song's cut is closed for good: its board would stay in front of the project's own song.
             if (ui.board?.setId != asked) { cutOpen = false; boardOpen = false; actions.cutClosed() }
@@ -385,10 +397,11 @@ fun RemixScreen(
                 cutAgain = null
             },
             first = asked.ifEmpty { null }, projectSong = project,
+            openSong = if (ui.home) null else actions.board.router()?.openSong(),
             onCut = {
                 workshopOpen = null
                 cutAgain = null
-                cutTicks = emptyList()
+                cutTicksOf = null
                 when {
                     ui.board != null -> cutOpen = true
                     ui.sets.isEmpty() -> if (ui.modelInstalled) actions.pickSong() else modelAsk = MODEL_ASK_PICK
@@ -404,7 +417,7 @@ fun RemixScreen(
                 CutVisits.keep(actions.board, setId, com.pocketstudio.model.AutoCut.Selection, piece.stem)
                 workshopOpen = null
                 cutAgain = null
-                cutTicks = emptyList()
+                cutTicksOf = null
                 cutBack = setId
                 ui.sets.firstOrNull { it.id == setId }?.let(cutSong)
             },
@@ -420,11 +433,13 @@ fun RemixScreen(
         CutWithStructure(structure, onRoom = { if (it < CUT_NEEDS_DP.dp) squeezed = true }) { WhenShelfRead(remember(actions.board) { actions.board.cutShelf() }) {
             val cut = rememberCutModel(board, actions.board)
             androidx.compose.runtime.LaunchedEffect(cut) {
-                val pieces = cut.pieces.map { it.start until it.end }
-                cutTicks.filter { it in pieces }.forEach { cut.choosePieceAt(it.first) }
-                cutTicks = emptyList()
+                if (cutTicksOf == board.setId) {
+                    val pieces = cut.pieces.map { it.start to it.end }
+                    cutTicks.toList().chunked(2) { (start, end) -> start to end }.filter { it in pieces }.forEach { cut.choosePieceAt(it.first) }
+                }
+                cutTicksOf = null
             }
-            CutScreen(
+            androidx.compose.runtime.CompositionLocalProvider(LocalPlayedPads provides remember(actions.board) { { actions.board.router()?.playedPads().orEmpty() } }) { CutScreen(
                 board, actions.board,
                 model = cut,
                 onClose = { cutOpen = false; actions.cutClosed(); cutBack?.let { workshopOpen = it }; cutBack = null },
@@ -432,14 +447,15 @@ fun RemixScreen(
                 onLive = actions.openLive,
                 onDrums = actions.openDrums,
                 onWorkshop = {
-                    cutTicks = cut.chosen.mapNotNull { cut.pieces.getOrNull(it) }.map { it.start until it.end }
+                    cutTicks = cut.chosen.mapNotNull { cut.pieces.getOrNull(it) }.flatMap { listOf(it.start, it.end) }.toLongArray()
+                    cutTicksOf = board.setId
                     cutOpen = false
                     actions.cutClosed()
                     cutBack = null
                     cutAgain = board.setId
                     workshopOpen = board.setId
                 },
-            )
+            ) }
         } }
         return
     }
@@ -477,21 +493,25 @@ fun RemixScreen(
     // 0: nothing asked; 1: download asked; 2: the download was seen under way (only a real download ends in the choice).
     var pickWhenReady by rememberSaveable { mutableStateOf(0) }
     // C18-remix-78: the last try's failure is still on screen when the download is asked again: it is not this one's.
-    var endedBefore by remember { mutableStateOf<SeparationState?>(null) }
-    val downloadThenPick: () -> Unit = { endedBefore = ui.state; pickWhenReady = 1; actions.downloadModel() }
+    // S-33-4: known by its words, kept when the phone is turned (another object then says the same failure).
+    var endedBefore by rememberSaveable { mutableStateOf("") }
+    val downloadThenPick: () -> Unit = { endedBefore = ui.state.toString(); pickWhenReady = 1; actions.downloadModel() }
     val download: () -> Unit = { if (onMobileData(context)) modelAsk = MODEL_ASK_DOWNLOAD else downloadThenPick() }
     androidx.compose.runtime.LaunchedEffect(pickWhenReady, ui.modelInstalled, ui.state) {
         if (pickWhenReady == 0) return@LaunchedEffect
         when {
-            ui.state is SeparationState.Failed || ui.state is SeparationState.Cancelled ->
-                if (pickWhenReady == 2 || ui.state !== endedBefore) pickWhenReady = 0
+            ui.state is SeparationState.Failed || ui.state is SeparationState.Cancelled -> {
+                // S-33-4: a new try that fails in the same words changes nothing here: still so after a while, it is over too.
+                if (pickWhenReady != 2 && ui.state.toString() == endedBefore) kotlinx.coroutines.delay(MODEL_TRY_MS)
+                pickWhenReady = 0
+            }
             ui.state is SeparationState.DownloadingModel -> pickWhenReady = 2
             pickWhenReady == 2 && ui.modelInstalled && ui.state == SeparationState.Idle -> { pickWhenReady = 0; actions.pickSong() }
         }
     }
     modelAsk?.let { asked ->
         ModelAskDialog(
-            pick = asked == MODEL_ASK_PICK, mobileData = onMobileData(context), online = isOnline(context),
+            pick = asked == MODEL_ASK_PICK,
             confirm = { modelAsk = null; if (asked == MODEL_ASK_PICK) actions.pickSong() else downloadThenPick() },
             dismiss = { modelAsk = null },
         )
@@ -532,6 +552,9 @@ fun RemixScreen(
         }
     }
 }
+
+/** How long the last try's failure may stay on screen after a new download was asked for: past it, the new one failed alike. */
+private const val MODEL_TRY_MS = 5_000L
 
 /** Under this page height (times the font's size), the thumb row scrolls with the page instead of staying under it. */
 private val SHORT_PAGE = 300.dp
@@ -691,6 +714,7 @@ private fun RemixPanes(
                 cut = { cutSong(set) }.takeIf { !ui.home && !thumbCuts && !(ui.remix.setId == set.id && ui.board?.setId == set.id) },
                 cutWaiting = cutFor == set.id && ui.remix.setId == set.id,
                 cutAtThumb = set.id == thumbSong,
+                songPlaying = !ui.home && ui.remix.setId == set.id && ui.transportPlaying,
                 buildAtThumb = set.id == thumbBuild,
                 workshop = shelf.song(set.id)?.pieces?.size ?: 0,
                 openWorkshop = { openWorkshop(set.id) },
@@ -846,9 +870,28 @@ private fun onMobileData(context: android.content.Context): Boolean {
 private fun isOnline(context: android.content.Context): Boolean =
     context.getSystemService(android.net.ConnectivityManager::class.java)?.activeNetwork != null
 
+/** The network in use is a Wi-Fi one: not everything unmetered is (a cable), and a Wi-Fi can be metered (S-33-3). */
+private fun isOnWifi(context: android.content.Context): Boolean {
+    val cm = context.getSystemService(android.net.ConnectivityManager::class.java) ?: return false
+    return cm.getNetworkCapabilities(cm.activeNetwork ?: return false)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+}
+
+/** What the model's window says of the connection (S-33-3). */
+private data class Connection(val online: Boolean, val metered: Boolean, val wifi: Boolean)
+
+private fun connection(context: android.content.Context) = Connection(isOnline(context), onMobileData(context), isOnWifi(context))
+
 /** « D'abord le modèle de séparation »: its size, Wi-Fi or mobile data, then the download (and the song's choice). */
 @Composable
-private fun ModelAskDialog(pick: Boolean, mobileData: Boolean, online: Boolean, confirm: () -> Unit, dismiss: () -> Unit) {
+private fun ModelAskDialog(pick: Boolean, confirm: () -> Unit, dismiss: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    // S-33-3: the Wi-Fi may come or go while the window is open: looked at again.
+    val net by androidx.compose.runtime.produceState(connection(context)) {
+        while (true) {
+            kotlinx.coroutines.delay(500)
+            value = connection(context)
+        }
+    }
     val size = SeparationModel.SPEC.sizeLabel
     ScaledAlertDialog(
         onDismissRequest = dismiss,
@@ -858,8 +901,9 @@ private fun ModelAskDialog(pick: Boolean, mobileData: Boolean, online: Boolean, 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("Pour séparer une chanson, l'appli télécharge d'abord son modèle : %s, une seule fois.", size))
                 Text(tr("Ensuite, l'appli sépare ta chanson en batterie, basse, voix et le reste : de quoi faire ton remix."))
-                if (mobileData) Text(tr("Tu n'es pas en Wi-Fi : ces %s seront pris sur ton forfait mobile.", size), color = Neon.Amber)
-                else if (online) Text(tr("Tu es en Wi-Fi."), color = Neon.TextSecondary)
+                if (net.metered && net.wifi) Text(tr("Ton Wi-Fi est compté : ces %s seront pris sur un forfait.", size), color = Neon.Amber)
+                else if (net.metered) Text(tr("Tu n'es pas en Wi-Fi : ces %s seront pris sur ton forfait mobile.", size), color = Neon.Amber)
+                else if (net.online) Text(if (net.wifi) tr("Tu es en Wi-Fi.") else tr("Ta connexion est illimitée."), color = Neon.TextSecondary)
                 else Text(tr("Tu n'as pas de réseau : connecte-toi avant de télécharger."), color = Neon.Amber)
             }
         },
@@ -910,6 +954,12 @@ private fun StemDot(i: Int) {
 @Composable
 private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit) {
     val r = ui.remix
+    // V2-051, V2-058: the part whose « → Pad » or « → Live » was touched last: the answer is under its buttons (null: at the end).
+    var sent by rememberSaveable(r.setId) { mutableStateOf<Int?>(null) }
+    // « → Pad » asks which pad first: the answer moves under this part once a pad is picked, not before.
+    var asking by rememberSaveable(r.setId) { mutableStateOf<Int?>(null) }
+    // Brought into sight only when it answers a touch, never when the page opens on an old one.
+    var asked by remember { mutableStateOf(false) }
     NeonCard(modifier = Modifier.testTag("remix_project")) {
         // Lot CODE-REMIX (v36), D3: the panel took three lines (the title, then « Jouer », the time, « Effets »). One row
         // now: the title on one line (cut with « … » when long) over the time, the actions on its right. The title is no
@@ -1034,9 +1084,10 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StemDot(i)
                 Text(StemStore.label(Demucs.STEMS[i]), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
-                TextButton(onClick = { actions.stemToPad(i, ui.padBars) }, modifier = Modifier.testTag("stem_pad_$i")) { Text("→ Pad") }
-                TextButton(onClick = { actions.stemToLive(i, ui.padBars) }, modifier = Modifier.testTag("stem_live_$i")) { Text("→ Live") }
+                TextButton(onClick = { asking = i; actions.stemToPad(i, ui.padBars) }, modifier = Modifier.testTag("stem_pad_$i")) { Text("→ Pad") }
+                TextButton(onClick = { sent = i; asked = true; actions.stemToLive(i, ui.padBars) }, modifier = Modifier.testTag("stem_live_$i")) { Text("→ Live") }
             }
+            if (sent == i) PadAnswer(ui, actions, follow = asked)
             ui.overview?.let { ov ->
                 Waveform(
                     peaks = ov.peaks[i],
@@ -1053,22 +1104,21 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         // song's stems turned into pads, a kit, notes, one touch each; each button says what it does.
         Text(tr("Piocher dans la chanson"), style = MaterialTheme.typography.titleSmall, color = Neon.Cyan, modifier = Modifier.padding(top = 8.dp).testTag("remix_matter"))
         Text(tr("Ses phrases de voix sur tes pads, sa batterie en kit, sa basse et sa voix en notes"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-        OutlinedButton(onClick = actions.splitVoice, modifier = Modifier.fillMaxWidth().testTag("remix_split_voice")) {
+        OutlinedButton(onClick = { sent = null; actions.splitVoice() }, modifier = Modifier.fillMaxWidth().testTag("remix_split_voice")) {
             Icon(Icons.Filled.ContentCut, contentDescription = null)
             Text(" " + tr("Mettre la voix sur les pads"))
         }
-        OutlinedButton(onClick = actions.drumsToKit, modifier = Modifier.fillMaxWidth().testTag("remix_drum_kit")) {
+        OutlinedButton(onClick = { sent = null; actions.drumsToKit() }, modifier = Modifier.fillMaxWidth().testTag("remix_drum_kit")) {
             Text(tr("Faire un kit avec la batterie"))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { actions.bassToNotes(false) }, modifier = Modifier.weight(1f).testTag("remix_bass_notes")) { Text(tr("Rejouer la basse en notes")) }
-            OutlinedButton(onClick = { actions.bassToNotes(true) }, modifier = Modifier.weight(1f).testTag("remix_bass_acid")) { Text(tr("Rejouer la basse sur l'Acid 303")) }
+            OutlinedButton(onClick = { sent = null; actions.bassToNotes(false) }, modifier = Modifier.weight(1f).testTag("remix_bass_notes")) { Text(tr("Rejouer la basse en notes")) }
+            OutlinedButton(onClick = { sent = null; actions.bassToNotes(true) }, modifier = Modifier.weight(1f).testTag("remix_bass_acid")) { Text(tr("Rejouer la basse sur l'Acid 303")) }
         }
         // Step 7f: the sung melody too, on a melody track.
-        OutlinedButton(onClick = actions.voiceToNotes, modifier = Modifier.fillMaxWidth().testTag("remix_voice_notes")) { Text(tr("Rejouer la voix en notes")) }
+        OutlinedButton(onClick = { sent = null; actions.voiceToNotes() }, modifier = Modifier.fillMaxWidth().testTag("remix_voice_notes")) { Text(tr("Rejouer la voix en notes")) }
         // Said where the user just touched: the cut's progress, its pad, or why it failed.
-        ui.padTask?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("remix_pad_task")) }
-        ui.cut?.let { CutCard(it, actions) }
+        if (sent == null) PadAnswer(ui, actions, follow = false)
         Text(
             tr("La chanson part de la mesure choisie (trait vert) : touche une forme d'onde pour partir de là.") + " " +
                 tr("« → Pad » copie les mesures choisies sur un pad libre (jamais sur un son que ton rythme joue), « → Live » sur un pad live libre (Live › Pads) pour lancer et couper chaque partie en rythme."),
@@ -1077,7 +1127,9 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
     }
     // Audit ultra round 1, n° 2: no pad free: the user picks it (never « replace the selected pad? »).
     ui.padAsk?.let { ask ->
-        PadPickDialog(ask.names.ifEmpty { List(16) { if (it == ask.lane) ask.name else "" } }, actions.confirmPad, actions.dismissPadAsk)
+        androidx.compose.runtime.CompositionLocalProvider(LocalPlayedPads provides { actions.board.router()?.playedPads().orEmpty() }) {
+            PadPickDialog(ask.names.ifEmpty { List(16) { if (it == ask.lane) ask.name else "" } }, { sent = asking; asked = true; actions.confirmPad(it) }, actions.dismissPadAsk)
+        }
     }
 }
 
@@ -1142,7 +1194,12 @@ private fun SongStrip(plan: SongPlan, atStep: Int, songSteps: Int, setAt: (Int) 
     val latest = androidx.compose.runtime.rememberUpdatedState(atStep)
     // C18-remix-73: the strip's scale follows the song's place, and the gestures below outlive both.
     val scale = androidx.compose.runtime.rememberUpdatedState(total)
-    val put = androidx.compose.runtime.rememberUpdatedState { step: Int -> touched = step to total; setAt(step) }
+    val put = androidx.compose.runtime.rememberUpdatedState { step: Int ->
+        // S-33-5: put at the very right, a twelfth of the strip stays for it (all of it, if it takes less), never a mere line.
+        val sight = minOf(step + songSteps.coerceAtLeast(spb), kotlin.math.ceil(step * 12 / 11f).toInt())
+        touched = step to maxOf(total, sight)
+        setAt(step)
+    }
     val colors = listOf(Neon.SurfaceHigh, Neon.Surface)
     val band = Neon.Magenta
     fun snap(step: Float): Int = ((step / spb).roundToInt() * spb).coerceIn(0, (plan.steps / spb) * spb)
@@ -1183,10 +1240,23 @@ private fun SongStrip(plan: SongPlan, atStep: Int, songSteps: Int, setAt: (Int) 
     }
 }
 
+/**
+ * What the last sound sent became: its progress, why it failed, the pad it is on and the sound it replaced (V2-051,
+ * V2-058). [follow]: just asked for, its words are brought into sight.
+ */
+@Composable
+private fun PadAnswer(ui: RemixUi, actions: RemixActions, follow: Boolean) {
+    val words = ui.padTask ?: ui.cut?.message ?: return
+    val sight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    androidx.compose.runtime.LaunchedEffect(words) { if (follow) sight.bringIntoView() }
+    ui.padTask?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.bringIntoViewRequester(sight).testTag("remix_pad_task")) }
+    ui.cut?.let { CutCard(it, actions, if (ui.padTask == null) Modifier.bringIntoViewRequester(sight) else Modifier) }
+}
+
 /** The last cut on a pad: its start, its end and a fade, heard with ▶. */
 @Composable
-private fun CutCard(cut: RemixCutUi, actions: RemixActions) {
-    Text(cut.message, style = MaterialTheme.typography.bodyMedium, color = Neon.Acid, modifier = Modifier.testTag("remix_cut_message"))
+private fun CutCard(cut: RemixCutUi, actions: RemixActions, words: Modifier = Modifier) {
+    Text(cut.message, style = MaterialTheme.typography.bodyMedium, color = Neon.Acid, modifier = words.testTag("remix_cut_message"))
     val s = cut.sample ?: return
     if (cut.seconds <= 0) return
     if (cut.peaks.isNotEmpty()) com.pocketstudio.app.rhythm.Waveform(cut.peaks, Neon.Magenta, Modifier.testTag("remix_cut_wave"), region = s.start to s.end)
@@ -1230,14 +1300,19 @@ private fun pageCovered(root: android.view.View): Boolean {
     return !shown(owner.rootSemanticsNode)  // the unmerged tree keeps what the cover clears
 }
 
-/** What to do for each project playing [song]: [users] by saved name (the bin's say so), plus the open one when [open]. */
-private fun songInUse(song: String, users: List<String>, open: Boolean): String {
+/**
+ * What to do for each project playing [song]: [users] by saved name (the bin's say so), plus the open one when [open]
+ * ([openName], as its file names it: its own copy from before is it again, not named a second time, S-24-2).
+ */
+private fun songInUse(song: String, users: List<String>, open: Boolean, openName: String? = null): String {
     // C18-remix-89: the version kept from before the last session holds the song after « Retirer du morceau »: not asked again.
     val before = tr("Copie d'avant la dernière séance")
     val held = users.count { before in it }
     val binned = users.count { before !in it && it.endsWith(tr(" (corbeille)")) }
     val alive = users.size - held - binned + if (open) 1 else 0
-    val names = (listOfNotNull(tr("le morceau ouvert").takeIf { open }) + users.map { tr("« %s »", com.pocketstudio.model.DefaultNames.shown(it)) })
+    val ownCopy = openName.takeIf { open }?.let { "${com.pocketstudio.model.DefaultNames.shown(it)} ($before)" }
+    val named = if (ownCopy == null) users else users - ownCopy
+    val names = (listOfNotNull(tr("le morceau ouvert").takeIf { open }) + named.map { tr("« %s »", com.pocketstudio.model.DefaultNames.shown(it)) })
         .distinct().joinToString(", ")
     if (alive == 1 && binned == 0 && held == 0) {
         return tr("« %s » joue dans %s. Retire-le d'abord de ce morceau (« Retirer du morceau ») pour pouvoir le supprimer.", song, names)
@@ -1290,7 +1365,7 @@ private fun DeleteStemsDialog(set: StemSet, inProject: Boolean, pieces: Int?, on
             onDismissRequest = onDismiss,
             title = { Text(tr("Morceau utilisé")) },
             text = {
-                Text(songInUse(set.name, others, open = inProject))
+                Text(songInUse(set.name, others, open = inProject, openName = openName))
             },
             confirmButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("delete_stems_ok")) { Text(tr("OK")) } },
             modifier = Modifier.testTag("delete_stems_dialog"),
@@ -1337,6 +1412,8 @@ private fun StemCard(
     cutWaiting: Boolean = false,
     /** F53-C, SONS-60: [cut]'s button is the thumb row's; the card keeps the line saying what it does. */
     cutAtThumb: Boolean = false,
+    /** V2-042: the project plays, this song in it: the card stops it, as the song's own panel does. */
+    songPlaying: Boolean = false,
     /** DIALOG-55: the home's « Faire un morceau avec cette chanson » is the thumb row's; the card keeps « Autres choix… ». */
     buildAtThumb: Boolean = false,
     /** Remix audit 1215, W1: how many of this song's pieces wait in the workshop (0: no door). */
@@ -1362,6 +1439,20 @@ private fun StemCard(
         }
         if (confirmDelete) DeleteStemsDialog(set, inProject, workshop.takeIf { actions.board.cutShelf() != null }, onDelete = { actions.delete(set) }, onDismiss = { confirmDelete = false })
         val kept by KeptSongs.said.collectAsState()
+        // S-33-6: the reason followed on disk while it is said: another one is said in its place, none and the words go.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        androidx.compose.runtime.LaunchedEffect(set, kept?.first == set.id) {
+            while (KeptSongs.said.value?.first == set.id) {
+                kotlinx.coroutines.delay(500)
+                val said = KeptSongs.said.value?.takeIf { it.first == set.id } ?: break
+                val (onDisk, why) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    (StemStore.dirFor(context, set.id) == set.dir && set.dir.isDirectory) to StemStore.refusal(context, set)
+                }
+                if (!onDisk) break
+                val now = why?.takeIf { (it as? Kept.Until)?.let { u -> u.at <= System.currentTimeMillis() } != true }
+                KeptSongs.said.compareAndSet(said, now?.let { set.id to it })
+            }
+        }
         kept?.takeIf { it.first == set.id && (it.second as? Kept.Until)?.let { u -> u.at <= System.currentTimeMillis() } != true }?.let { (_, why) ->
             Text(
                 keptWhy(set.name, why), style = MaterialTheme.typography.bodyMedium, color = Neon.Amber,
@@ -1404,14 +1495,15 @@ private fun StemCard(
             else Button(onClick = { actions.useSong(set) }, modifier = Modifier.fillMaxWidth().testTag("use_${set.id}")) { use() }
         }
         val playing = preview?.playing == true
+        val heard = playing || songPlaying
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
-                onClick = { if (playing) actions.pause() else actions.playAll(set) },
-                enabled = preview?.loading != true,
+                onClick = { if (playing) actions.pause() else if (songPlaying) actions.togglePlay() else actions.playAll(set) },
+                enabled = heard || preview?.loading != true,
                 modifier = Modifier.testTag("listen_${set.id}"),
             ) {
-                Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = if (playing) Neon.Acid else Neon.Cyan)
-                Text(" " + if (playing) tr("Arrêter") else tr("Écouter"), color = if (playing) Neon.Acid else Neon.Cyan)
+                Icon(if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, tint = if (heard) Neon.Acid else Neon.Cyan)
+                Text(" " + if (heard) tr("Arrêter") else tr("Écouter"), color = if (heard) Neon.Acid else Neon.Cyan)
             }
             val clockText = when {
                 preview?.loading == true -> tr("Chargement…")

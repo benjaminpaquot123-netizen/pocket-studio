@@ -98,7 +98,7 @@ fun StudioScreen(
                         color = Neon.Cyan,
                     )
                 }
-                ProSlider(value = hzToSlider(state.frequencyHz), onValueChange = { onFrequency(sliderToHz(it)) }, label = "Fréquence", valueText = "${state.frequencyHz.roundToInt()} Hz")
+                ProSlider(value = hzToSlider(state.frequencyHz), onValueChange = { onFrequency(sliderToHz(it)) }, label = tr("Fréquence"), valueText = "${state.frequencyHz.roundToInt()} Hz")
 
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(tr("Volume"), Modifier.weight(1f))
@@ -116,7 +116,7 @@ fun StudioScreen(
                 StatRow(tr("Fréquence du flux"), if (stream.sampleRate > 0) "${stream.sampleRate} Hz" else "–")
                 StatRow(tr("Taille de burst"), if (stream.framesPerBurst > 0) tr("%d éch.", stream.framesPerBurst) else "–")
                 StatRow(
-                    "Buffer",
+                    tr("Mémoire tampon"),
                     if (stream.bufferSize > 0) {
                         tr("%d éch. (%.1f ms)", stream.bufferSize, 1000.0 * stream.bufferSize / stream.sampleRate)
                     } else "–",

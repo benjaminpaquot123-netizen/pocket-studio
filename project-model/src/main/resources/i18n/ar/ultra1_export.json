@@ -32,8 +32,8 @@
   "Niveau : plus fort que la cible · %s": "المستوى: أعلى من الهدف · %s",
   "Prêt, mais moins fort que la cible (%s LU)": "جاهز، لكنه أخفض من الهدف (%s LU)",
   "Prêt, mais plus fort que la cible (%s LU)": "جاهز، لكنه أعلى من الهدف (%s LU)",
-  "Pas copié dans Musique › BenStudio : touche « Partager » pour l'envoyer ou l'enregistrer (%s).": "لم يُنسخ إلى Music › BenStudio: المس «مشاركة» لإرساله أو حفظه (%s).",
-  "Rapport dans Documents › BenStudio : %s": "التقرير في Documents › BenStudio: %s",
+  "Pas copié dans Musique › BenStudio : touche « Partager » pour l'envoyer ou l'enregistrer (%s).": "لم يُنسخ إلى الموسيقى › BenStudio: المس «مشاركة» لإرساله أو حفظه (%s).",
+  "Rapport dans Documents › BenStudio : %s": "التقرير في المستندات › BenStudio: %s",
   "Fabrication du son": "صنع الصوت",
   "Auto (%s)": "تلقائي (%s)"
 }

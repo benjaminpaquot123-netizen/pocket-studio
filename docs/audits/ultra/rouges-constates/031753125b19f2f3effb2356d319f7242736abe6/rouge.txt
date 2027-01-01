@@ -1,0 +1,7 @@
+parent: 4484bc84e827abbc2410ae98b9f9027370694658
+test: P10AnchoredSongTest#theSongStaysOnTheDropWhenItsIntroGoesAndAnotherComes
+test: P10SongPlaceTest#theSongStaysOnTheDropWhenAPartComesBackBeforeIt
+test: P10AnchoredSongTest#theSongStaysOnTheDropAfterTheProjectWasClosed
+rejoué : 2026-12-31, worktree jetable détaché à 4484bc84e, gradle-file.sh : theSongStaysOnTheDropWhenItsIntroGoesAndAnotherComes « java.lang.AssertionError: the song is on the Drop still expected:<16> but was:<0> »
+rejoué : 2026-12-31, worktree jetable détaché à 4484bc84e, gradle-file.sh : theSongStaysOnTheDropWhenAPartComesBackBeforeIt « java.lang.AssertionError: expected:<0> but was:<-16> »
+rejoué : 2026-12-31, worktree jetable détaché à 4484bc84e, gradle-file.sh : theSongStaysOnTheDropAfterTheProjectWasClosed « java.lang.AssertionError: expected:<16> but was:<0> »

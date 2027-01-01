@@ -5,6 +5,8 @@ import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.pocketstudio.app.session.LivePadsActions
+import com.pocketstudio.app.rhythm.saidDone
+import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.launch
 
 // The Live over the studio. Out of AppRoot.kt (lot decoupe-approot).
@@ -61,7 +63,7 @@ internal fun LivePage(shell: Shell) {
                 if (rhythmVm.performanceTaking) rhythmVm.togglePerformance()
                 liveEditing = null; liveFromPadLive = false; closeLive(); trail.leave(here(), AppTab.Audio); tab = AppTab.Audio; audioPage = 3
             },
-            fromDrumPad = rhythmVm::liveFromDrumPad,
+            fromDrumPad = { pad, drum -> drumPadOnThisLivePad(rhythmVm, pad, drum) },
             setBeats = rhythmVm.padLive::setBeats,
             setOneShot = rhythmVm::setLiveOneShot,
             setGain = rhythmVm::setLiveGain,
@@ -73,4 +75,15 @@ internal fun LivePage(shell: Shell) {
         liveEditing = liveEditing,
         onImmersive = { liveImmersive = it },
     )
+}
+
+/**
+ * V1-269: drum pad [drum]'s sound put on live pad [pad] from that pad's own menu, and said there. Not in
+ * [com.pocketstudio.app.rhythm.liveFromDrumPadBody]: the drum pad's sheet says its own ([drumPadToLive]).
+ */
+internal fun drumPadOnThisLivePad(vm: com.pocketstudio.app.rhythm.RhythmViewModel, pad: Int, drum: Int) {
+    val p = vm.project.value
+    if (p.drums.lanes.getOrNull(drum)?.sample == null) return
+    vm.liveFromDrumPad(pad, drum)
+    vm.saidDone(tr("« %1\$s » est sur le pad live %2\$d.", com.pocketstudio.app.rhythm.padName(p, drum), pad + 1))
 }

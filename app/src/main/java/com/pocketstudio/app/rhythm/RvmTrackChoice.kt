@@ -19,6 +19,7 @@ internal fun RhythmViewModel.selectTrackBody(id: Int) {
     pedal.forEach { writeNoteOff(it) }
     val from = track
     _selectedTrack.value = id
+    forgetRootNotFound()
     NativeEngine.liveTrack = id
     movePlay(from, id)
     if (followTrackBank()) showBank()

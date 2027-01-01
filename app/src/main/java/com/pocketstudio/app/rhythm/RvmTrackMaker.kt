@@ -20,14 +20,14 @@ private val melodiesWritten = java.util.WeakHashMap<RhythmViewModel, List<com.po
  */
 internal fun RhythmViewModel.addTrackOfBody(kind: com.pocketstudio.model.TrackKind, write: Boolean) {
     val p = project.value
-    val style = com.pocketstudio.app.library.styleOfProject(p.name)?.let(com.pocketstudio.model.StarterWizard::style)
+    val style = (p.style ?: com.pocketstudio.app.library.styleOfProject(p.name))?.let(com.pocketstudio.model.StarterWizard::style)
     val next = com.pocketstudio.model.NewTracks.add(p, kind, style, write, melodiesWritten[this].orEmpty()) ?: run {
         _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.")
         return
     }
-    val added = next.tracks.first { t -> p.tracks.none { it.id == t.id } }.id
+    val added = next.tracks.firstOrNull { t -> p.tracks.none { it.id == t.id } }?.id ?: 0  // 0: it took the deleted first one's place (C18-rythme-137)
     if (write) melodiesWritten[this] = melodiesWritten[this].orEmpty() + next.track(added).notes
-    val reuse = p.firstTrackDeleted
+    val reuse = p.firstTrackDeleted && added != 0
     val id = if (reuse) 0 else added
     session.edit { userTrack(next, added).let { if (reuse) it.intoFirstTrack(added) else it } }
     pushTracks()

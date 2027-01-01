@@ -202,7 +202,7 @@ fun Project.withRecordedCell(
             val mine = notes.filter { it.track == id && it.start >= from }
             if (mine.isEmpty()) return null
             val ticks = steps * NoteClip.TICKS_PER_STEP
-            val written = mine.take(NoteClip.MAX_NOTES).map { n ->
+            val written = mine.takeLast(NoteClip.MAX_NOTES).map { n ->
                 // Played a hair before the first bar line: on it.
                 val at = Math.floorMod(((n.start - start).coerceAtLeast(0.0) * NoteClip.TICKS_PER_STEP).roundToInt(), ticks)
                 Note(at, (n.length * NoteClip.TICKS_PER_STEP).roundToInt().coerceIn(1, NoteClip.MAX_TICKS), n.pitch, n.velocity.coerceIn(0f, 1f))

@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material3.Button
@@ -53,6 +54,7 @@ import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePadTake
+import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.PadSpanRecord
 import com.pocketstudio.model.PadTakeRecord
@@ -78,6 +80,22 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+/** S-50-3: where the last perf kept starts in its song, while that song stays as it was, once its message is closed. */
+internal object LastPerf {
+    private var project = ""
+    private var first = 0
+    private var song: List<com.pocketstudio.model.SongPart>? = null
+
+    fun note(project: String, first: Int, song: List<com.pocketstudio.model.SongPart>) {
+        this.project = project
+        this.first = first
+        this.song = song
+    }
+
+    /** Null: no perf known in [project], or its song is another one now. */
+    fun first(project: String, song: List<com.pocketstudio.model.SongPart>): Int? = first.takeIf { this.project == project && this.song == song }
+}
+
 /**
  * The export of a performance (lot B3): the pads a Live take kept, one file per pad. The take's
  * « Pads live » audio track holds them mixed; its [PadTakeRecord] (kept with the project, undone
@@ -93,9 +111,15 @@ object PerfExport {
         return PadTakeRecord(track, start, end, bpm, kept.map(PadSpanRecord::of), used)
     }
 
+    /** How many pads [take] played: one whose sound changed meanwhile has a file for each sound, and counts once. */
+    fun padsPlayed(take: PadTakeRecord): Int = take.pads.distinctBy { it % LivePads.ALL }.size
+
     /** The take of [p] that can be split into pads (its track still there, still playing the pads: C18-live-84), or null. */
     fun takeOf(p: Project): PadTakeRecord? =
-        p.padLive.take?.takeIf { r -> r.spans.isNotEmpty() && p.audioTracks.any { it.id == r.track && it.clip?.name == DefaultNames.PADS_LIVE } }
+        p.padLive.take?.takeIf { r -> r.spans.isNotEmpty() && p.audioTracks.any { t ->
+            // S-20-8: a track holds the pads of several takes: those playing are the ones told.
+            t.id == r.track && t.clip?.name == DefaultNames.PADS_LIVE && r.clips[LivePadTake.WHOLE].let { it == null || it.file == t.clip?.file }
+        } }
 
     /**
      * [pcm] at [gain] and placed at [pan] (-1 left, 1 right), as the mixer's strip plays it
@@ -122,12 +146,12 @@ object PerfExport {
     fun padSound(r: PadTakeRecord, pad: Int, sounds: Map<Int, Pcm>, rate: Int = ResampleSource.RATE): Pcm? =
         PadBounce.render(r.spans.filter { it.pad == pad }.map { it.span() }, r.clipList(), sounds, r.start, r.end, r.bpm, rate)
 
-    /** A pad's file name: « a1-kick » (its page and place, then its sound). */
+    /** A pad's file name: « a1-kick » (its page and place, then its sound). [pad] past the last: a further sound of the same pad ([LivePadTake.settled]). */
     fun label(pad: Int, clip: LiveClip?): String {
         val name = clip?.let { DefaultNames.shownSample(it.name) }.orEmpty().lowercase()
             // \p{M}: Hindi's or Arabic's vowel signs are part of their letter (C18-live-86).
             .replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), "-").trim('-').takeWhole(20).trim('-')
-        val where = padName(pad).lowercase()
+        val where = padName(pad % LivePads.ALL).lowercase()
         return if (name.isEmpty()) "pad-$where" else "$where-$name"
     }
 }
@@ -244,6 +268,7 @@ class PerfShare(private val vm: RhythmViewModel) {
             val made = ArrayList<File>()
             // C18-live-81: the pads whose sound is gone, said by their names.
             val missing = ArrayList<Int>()
+            val named = HashMap<String, Int>()
             var ending: String? = null
             try {
                 var music = true
@@ -261,10 +286,12 @@ class PerfShare(private val vm: RhythmViewModel) {
                         missing += pad
                         continue
                     }
+                    // S-20-1: two sounds of one name on one pad: the second says « 2 ».
+                    val label = PerfExport.label(pad, clip).let { l -> (named.merge(l, 1, Int::plus) ?: 1).let { n -> if (n == 1) l else "$l-$n" } }
                     val file = withContext(Dispatchers.IO) {
                         val pcm = PerfExport.padSound(record, pad, mapOf(pad to src))?.let { PerfExport.placed(it, gain, pan) } ?: return@withContext null
                         if (!isActive) return@withContext null
-                        val out = WavExporter.newFile(app, "${DefaultNames.shown(p.name).take(24)}-${PerfExport.label(pad, clip)}")
+                        val out = WavExporter.newFile(app, "${DefaultNames.shown(p.name).take(24)}-$label")
                         FloatWav.write(out, pcm)
                         out
                     } ?: continue
@@ -276,7 +303,7 @@ class PerfShare(private val vm: RhythmViewModel) {
                     say(PerfStemsUi.Done(made.toList(), music), p, record)
                     ending = tr("Pistes prêtes (fichiers : %d)", made.size)
                 } else {
-                    val said = tr("Pads sans leur son : %s. Les autres pistes sont prêtes.", missing.joinToString(", ") { padName(it) })
+                    val said = tr("Pads sans leur son : %s. Les autres pistes sont prêtes.", missing.map { it % LivePads.ALL }.distinct().joinToString(", ") { padName(it) })
                     say(PerfStemsUi.Failed(said), p, record)
                     ending = said
                 }
@@ -334,6 +361,8 @@ class PerfShareActions(
     val setFormat: (ExportFormat) -> Unit = {},
     val shareSound: () -> Unit = {},
     val shareStems: () -> Unit = {},
+    /** S-50-3: the perf heard again once its « Perf gardée » message is gone. */
+    val listen: () -> Unit = {},
     val close: () -> Unit = {},
 )
 
@@ -376,6 +405,10 @@ fun PerfShareContent(ui: PerfShareUi, actions: PerfShareActions) {
                 tr("Ta perf : %s", "%d:%02d".format(ui.seconds / 60, ui.seconds % 60)) + if (ui.pads > 0) " · " + tr("pads joués : %d", ui.pads) else "",
                 style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("perf_share_what"),
             )
+            FilledTonalButton(onClick = actions.listen, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("perf_share_listen")) {
+                Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+                Text("  " + tr("Écouter"), fontWeight = FontWeight.Bold)
+            }
             Card {
                 Text(tr("Le son"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(tr("Un seul fichier avec tes effets, prêt à partager."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)

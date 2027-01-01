@@ -60,6 +60,8 @@ import com.pocketstudio.ui.ScaledAlertDialog
 fun SongImportSheet(
     set: StemSet, project: Project, sections: suspend () -> List<SongSection>,
     put: (SongImport, List<SongSection>) -> Unit, cancel: () -> Unit,
+    /** V2-092: « Nouveau morceau », a new song made with this one, the open project untouched; null: not offered. */
+    toNew: (() -> Unit)? = null,
 ) {
     val info = set.info
     var choice by remember(set.id) { mutableStateOf(SongImport.defaults(project, songBeats(set))) }
@@ -73,12 +75,29 @@ fun SongImportSheet(
     val missing = remember(project, parts) { partsWithoutBrick(project, asked) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var going by remember(set.id) { mutableStateOf(false) }
+    // V2-092: a new song made with this one instead of the open one.
+    var fresh by remember(set.id) { mutableStateOf(false) }
     ScaledAlertDialog(
         onDismissRequest = cancel,
         modifier = Modifier.testTag("song_import"),
-        title = { Text(tr("Mettre %s dans mon projet", set.name)) },
+        title = { Text(if (fresh) tr("Faire un morceau avec cette chanson") else tr("Mettre %s dans mon projet", set.name)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (toNew != null) {
+                    Heading(tr("Dans quel morceau ?"))
+                    Choice(com.pocketstudio.model.DefaultNames.shown(project.name), !fresh, "import_here") { fresh = false }
+                    Choice(tr("Nouveau morceau"), fresh, "import_new") { fresh = true }
+                }
+                if (fresh) {
+                    // Nothing else to choose: it is made at the song's tempo and in its key.
+                    val what = listOfNotNull(info.bpm.takeIf { it > 0 }?.let(::bpmText), info.keyLabel).joinToString(" · ")
+                    Text(
+                        if (what.isEmpty()) tr("Un nouveau morceau avec la chanson et ses pistes prêtes.")
+                        else tr("Un nouveau morceau à son tempo et dans sa tonalité (%s), avec ses pistes prêtes.", what),
+                        style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("import_new_words"),
+                    )
+                    return@Column
+                }
                 if (tempoToChoose(info, project)) {
                     Heading(tr("Tempo"))
                     Choice(tr("Mon projet prend le tempo de %1\$s (%2\$s)", set.name, "%.0f BPM".format(info.bpm)), choice.takeTempo, "import_tempo_song") {
@@ -157,6 +176,7 @@ fun SongImportSheet(
                     val found = parts
                     if (going) return@Button
                     going = true
+                    if (fresh && toNew != null) return@Button toNew()
                     val asked = passage.asked(choice)
                     if (choice.bricks && bricksPossible && found == null) {
                         // The parts still being read: they are waited for, then it goes in (unless « Annuler » closed the sheet).
@@ -166,7 +186,7 @@ fun SongImportSheet(
                     }
                 },
                 modifier = Modifier.testTag("import_go"),
-            ) { Text(tr("Mettre dans mon projet")) }
+            ) { Text(if (fresh) tr("Créer le morceau") else tr("Mettre dans mon projet")) }
         },
         dismissButton = { TextButton(onClick = cancel, modifier = Modifier.testTag("import_cancel")) { Text(tr("Annuler")) } },
     )

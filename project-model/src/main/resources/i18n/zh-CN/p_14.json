@@ -1,1 +1,6 @@
-{}
+{
+  "Piste « %s » ajoutée.": "已添加音轨“%s”。",
+  "Bouts encore en place : %d.": "仍在原位的片段：%d 个。",
+  "Les couches d'une piste sont en Mode Pro, dans « Fiche de la piste ».": "音轨的层在专业模式的“音轨面板”里。",
+  "%s · modifié": "%s · 已修改"
+}

@@ -15,7 +15,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.RootNote
 import com.pocketstudio.model.SampledPatch
 import com.pocketstudio.model.addAudioTrack
-import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.addTrackOrFirst
 import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.intoFirstTrack
 import com.pocketstudio.model.track
@@ -67,9 +67,11 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
         }
     }
 
-    override fun busy(): Boolean = remixCopyToCome() ||
-        _sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording ||
+    // S-28b-2: a song being fitted holds only its own pieces cut at the tempo ([copyToCome]), not the whole board.
+    override fun busy(): Boolean = _sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording ||
             _audioRecording.value != null || _trackSoundBusy.value == BUSY_TRACK_SOUND
+
+    override fun copyToCome(setId: String): Boolean = project.value.remix.setId == setId && remixCopyToCome()
 
     override suspend fun putOnPads(cuts: List<com.pocketstudio.app.remix.PadCut>) {
         if (cuts.isEmpty()) return
@@ -83,7 +85,7 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
     }
 
     override suspend fun putOnNewInstrument(pcm: Pcm, name: String): Int? {
-        if (project.value.addTrack() == null) return null
+        if (project.value.addTrackOrFirst() == null) return null
         val root = withContext(Dispatchers.Default) {
             val ch = pcm.channels
             RootNote.detect(FloatArray(pcm.frames) { i -> (0 until ch).sumOf { c -> pcm.data[i * ch + c].toDouble() }.toFloat() / ch }, pcm.sampleRate)
@@ -93,10 +95,10 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
         var id: Int? = null
         // One undo step: the track and its sound together.
         session.edit { p ->
-            val next = p.addTrack(name) ?: return@edit p
-            val added = next.tracks.first { t -> p.tracks.none { it.id == t.id } }
+            val next = p.addTrackOrFirst(name) ?: return@edit p
+            val added = next.tracks.firstOrNull { t -> p.tracks.none { it.id == t.id } } ?: next.track(0)
             // The first track deleted from « Mes pistes »: this one takes its place (as « Ajouter une piste »).
-            val reuse = p.firstTrackDeleted
+            val reuse = p.firstTrackDeleted && added.id != 0
             id = if (reuse) 0 else added.id
             userTrack(next, added.id).let { q ->
                 q.withTrack(q.track(added.id).copy(
@@ -164,7 +166,8 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
         padSamples.register(prepared)
         // One undo step: the grid grown to show the pad, and its sound.
         session.edit { p ->
-            val size = if (p.live.size <= pad) LivePads.SIZES.first { it > pad } else p.live.size
+            // S-42-1: the pads past the sixteenth are on pages B to D, whatever the size shown.
+            val size = if (pad < LivePads.MAX && p.live.size <= pad) LivePads.SIZES.first { it > pad } else p.live.size
             val seconds = prepared.info.seconds
             val old = p.live.at(pad)
             // Step 4f: a loop of the song (cut at [bpm]) follows the project's tempo, as a library loop.
@@ -172,7 +175,7 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
             // Remix audit 1215, X7: the workshop piece's colour, kept by the pad.
             val clip = if (follows) LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, bpm, p.beatsPerBar), bpm = bpm, color = color)
             else LiveClip(sample.file, sample.name, LivePads.beatsFor(seconds, p.tempoBpm, p.beatsPerBar), color = color)
-            p.copy(live = p.live.copy(size = size).with(pad, clip.onPadOf(old).let { if (update && old != null) it.copy(oneShot = old.oneShot) else it }))
+            p.copy(live = p.live.copy(size = size).withAt(pad, clip.onPadOf(old).let { if (update && old != null) it.copy(oneShot = old.oneShot) else it }))
         }
         pushLive()
         AppLog.add("Tableau des pistes : « $name » sur le pad live ${pad + 1}")

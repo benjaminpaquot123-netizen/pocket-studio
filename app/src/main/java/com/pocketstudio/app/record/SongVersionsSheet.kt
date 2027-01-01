@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -34,12 +35,14 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.rhythm.ClosingSaves
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongVersion
 import com.pocketstudio.model.i18n.I18n
@@ -48,6 +51,8 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.songBars
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
+import kotlinx.serialization.json.Json
+import java.io.File
 
 /** One line of « Versions du morceau »: its title (when and why it was put aside) and its size. */
 data class VersionRow(val title: String, val detail: String)
@@ -93,6 +98,43 @@ internal fun versionSizeWords(song: List<com.pocketstudio.model.SongPart>, bars:
 /** V2-066: [SongVersionsActions.drop] with this index brings the version just dropped back. */
 internal const val UNDO_DROP = -1
 
+/**
+ * S-t1804-4: the last version forgotten, and its place in the list, beside its project on the phone: « Annuler » brings it
+ * back even once the app was closed. One at most, gone once it came back.
+ */
+internal object DroppedVersion {
+    private const val NAME = "version-drop.json"
+
+    /** Away from the screen; [still]: it was not brought back meanwhile. */
+    fun keep(folder: File, gone: Pair<Int, SongVersion>, still: () -> Boolean) = ClosingSaves.launch {
+        synchronized(this@DroppedVersion) {
+            if (!still() || !folder.isDirectory) return@synchronized
+            val part = File(folder, "$NAME.part")
+            part.writeText("${gone.first}\n" + Json.encodeToString(SongVersion.serializer(), gone.second))
+            if (!part.renameTo(File(folder, NAME))) part.delete()
+        }
+    }
+
+    /** Null: none, or it cannot be read. */
+    fun read(folder: File): Pair<Int, SongVersion>? = synchronized(this) {
+        val f = File(folder, NAME)
+        if (!f.isFile) return null
+        runCatching {
+            val (at, version) = f.readText().split("\n", limit = 2)
+            at.toInt().coerceAtLeast(0) to Json.decodeFromString(SongVersion.serializer(), version).sanitized()
+        }.getOrNull()
+    }
+
+    fun forget(folder: File) = ClosingSaves.launch { synchronized(this@DroppedVersion) { File(folder, NAME).delete() } }
+
+    /** One waits for the open project, and is not back in [p]. */
+    fun waits(context: android.content.Context, p: Project): Boolean {
+        val id = com.pocketstudio.app.projects.CurrentProject.get(context)
+        val gone = read(com.pocketstudio.app.rhythm.ProjectOpening.projectStore(context).folder(id)) ?: return false
+        return gone.second !in p.songVersions
+    }
+}
+
 class SongVersionsActions(
     val restore: (Int) -> Unit = {},
     val drop: (Int) -> Unit = {},
@@ -116,16 +158,20 @@ fun SongVersionsSheet(p: Project, actions: SongVersionsActions) {
 /** The sheet's body (drawn alone in the screenshots). */
 @Composable
 fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersionsActions) {
-    var dropped by rememberSaveable { mutableStateOf(false) }
+    // S-t1804-4: forgotten on an earlier visit (a take or the app closed since): « Annuler » is still there.
+    val context = LocalContext.current
+    var dropped by rememberSaveable { mutableStateOf(DroppedVersion.waits(context, p)) }
     // V2-066: « Annuler » touched with this many versions (-1: not touched). None came back (something else changed
     // since, a take going on for one): said here, its notice waits under the sheet.
     var askedAt by rememberSaveable { mutableStateOf(-1) }
     var tooLate by rememberSaveable { mutableStateOf(false) }
-    val count by rememberUpdatedState(p.songVersions.size)
+    var askedOf by remember { mutableStateOf<List<SongVersion>?>(null) }
+    val versions by rememberUpdatedState(p.songVersions)
     LaunchedEffect(askedAt) {
         if (askedAt < 0) return@LaunchedEffect
         repeat(2) { withFrameNanos { } }
-        if (count > askedAt) dropped = false else tooLate = true
+        // On a full list the oldest makes room: as many as before, not the same ones.
+        if (askedOf?.let { it != versions } ?: (versions.size > askedAt)) dropped = false else tooLate = true
         askedAt = -1
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
@@ -213,7 +259,7 @@ fun SongVersionsContent(p: Project, rows: List<VersionRow>, actions: SongVersion
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f).padding(vertical = if (tooLate) 12.dp else 0.dp).semantics { liveRegion = LiveRegionMode.Polite },
             )
-            if (!tooLate) TextButton(onClick = { askedAt = p.songVersions.size; actions.undoDrop() }, modifier = Modifier.heightIn(min = 48.dp).testTag("versions_undo_drop")) {
+            if (!tooLate) TextButton(onClick = { askedOf = p.songVersions; askedAt = p.songVersions.size; actions.undoDrop() }, modifier = Modifier.heightIn(min = 48.dp).testTag("versions_undo_drop")) {
                 Text(tr("Annuler"), color = Neon.TextPrimary)
             }
         }

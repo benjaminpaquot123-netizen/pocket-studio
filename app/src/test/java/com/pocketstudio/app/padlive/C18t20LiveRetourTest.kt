@@ -178,12 +178,13 @@ class C18t20LiveRetourTest {
         assertTrue("two takes", first != second)
         fun tracks() = vm.project.value.audioTracks.filter { it.name == "Pads live" }
         assertTrue("both still being written", tracks().isEmpty())
-        settle { tracks().size == 2 }
-        assertEquals("both written", 2, tracks().size)
+        // P-57, S-20-8: « Je refais une version avec des pads : elle ne prend pas chaque fois une nouvelle piste audio sur les huit. »
+        settle { tracks().sumOf { t -> listOfNotNull(t.clip).size + t.otherTakes.size } == 2 }
+        assertEquals("both written, on one track", 1, tracks().size)
         val heard = tracks().filter { it.clip != null }
         assertEquals("one is heard", 1, heard.size)
         assertTrue("the new version's own: ${heard[0].clip!!.seconds} s", heard[0].clip!!.seconds < 20.0)
-        assertTrue("the other waits in « Prises »", tracks().first { it.clip == null }.previous!!.seconds > 60.0)
+        assertTrue("the other waits in « Prises »", tracks().single().otherTakes.single().seconds > 60.0)
         assertEquals("« Pistes séparées » is the new version's", heard[0].id, vm.project.value.padLive.take?.track)
         // ↶ until the new version goes: the take before is still the song.
         repeat(4) { if (vm.project.value.liveTake == second) vm.undo() }

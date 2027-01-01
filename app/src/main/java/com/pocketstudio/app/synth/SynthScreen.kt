@@ -236,6 +236,23 @@ fun SynthScreen(
             notesSeen = notesRequest
         }
     }
+    // T18-18, V2-132: « Une mélodie au clavier » asked from the Notes: the keys come back, in sight before the first bar.
+    val keysRequester = remember { BringIntoViewRequester() }
+    val notesKeysRequester = remember { BringIntoViewRequester() }
+    // V2-062: ● leads to « Importer des notes »: the Notes, that card open and at the page's top.
+    val importRequester = remember { BringIntoViewRequester() }
+    var importAsked by remember { mutableStateOf(false) }
+    val folds = com.pocketstudio.ui.LocalFoldStore.current
+    LaunchedEffect(NotesImportInView.asked) {
+        if (!NotesImportInView.take()) return@LaunchedEffect
+        folds.setFolded(IMPORT_FOLD, false)
+        showNotes = true
+        importAsked = true
+    }
+    // V2-027: the Notes page's own place (a new one each time that page opens, as before), read by the foot too.
+    val notesScroll = rememberSaveable(showNotes, saver = androidx.compose.foundation.ScrollState.Saver) { androidx.compose.foundation.ScrollState(0) }
+    val topAway = with(LocalDensity.current) { TOP_AWAY.toPx() }
+    val farDown by remember(notesScroll, topAway) { androidx.compose.runtime.derivedStateOf { notesScroll.value > topAway } }
     var chordKeys by rememberSaveable { mutableStateOf(false) }
     var chordPads by rememberSaveable { mutableStateOf(false) }
     // The keyboard layout and the note names are the user's, for every project.
@@ -265,7 +282,7 @@ fun SynthScreen(
         val top = c.positionInWindow().y
         return minOf(top + c.size.height, box[1]) - maxOf(top, box[0])
     }
-    val trackKeyboard = Modifier.onGloballyPositioned {
+    val trackKeyboard = Modifier.bringIntoViewRequester(keysRequester).onGloballyPositioned {
         keyboardInView = seen(it) >= it.size.height * 0.5f
         keyboardAbove = it.positionInWindow().y < box[0]
     }
@@ -280,7 +297,9 @@ fun SynthScreen(
     // C18T-04 (V1-176): « Gamme et accords ↓ », from the grid to that card in one touch.
     val harmonyRequester = remember { BringIntoViewRequester() }
     var harmonyBelow by remember(showNotes) { mutableStateOf(false) }
-    val harmonyFoot = with(LocalDensity.current) { 48.dp.toPx() }
+    // The foot's own height (two lines in big text), never less than a button's.
+    val footLeast = with(LocalDensity.current) { 48.dp.toPx() }
+    var harmonyFoot by remember { mutableStateOf(footLeast) }
     val settingsShown = !(simple && tracks != null) && hasSettings(instrument, tracks)
     val glides = com.pocketstudio.app.instruments.rememberGlides()
     val modulates = modulates(instrument, tracks)
@@ -319,6 +338,17 @@ fun SynthScreen(
         val hasSounds = instrument != null || browser != null
         // Round 1 integration: not on the Mode simple's Clavier, whose sound is one « Changer le son » (a sheet): the
         // following keyboard came over that very button once the thumb's bar made the page shorter.
+        LaunchedEffect(KeysInView.asked) {
+            if (!KeysInView.take()) return@LaunchedEffect
+            // A tablet held upright has a keyboard under the notes, there to record while they are seen: the notes stay.
+            val underNotes = tabletUpright && notes != null && showNotes
+            if (!underNotes) pickMode(false)
+            // Folded one day, it opens: a melody is about to be played on it.
+            folds.setFolded(if (underNotes) "Clavier des notes" else "Clavier", false)
+            // The keys' page is laid out first.
+            kotlinx.coroutines.delay(120)
+            (if (underNotes) notesKeysRequester else keysRequester).bringIntoView()
+        }
         val follows = hasSounds && ((notes != null && showNotes) || (!landscape && !simple))
         val floatKeys = if (landscape) 96.dp else 120.dp
         // Round 2, n° 25: the floating keyboard is under the page, never over it: no room to keep for it in the page.
@@ -333,9 +363,13 @@ fun SynthScreen(
         val screenWide = maxWidth
         Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
+        // V2-334: a track just added opens at the top of its page, whichever page is shown.
+        val sidePage = rememberScrollState()
+        val page = rememberScrollState()
+        TopForAddedTrack(tracks, notesScroll, sidePage, page)
         if (notes != null && showNotes) {
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(if (landscape) 8.dp else 12.dp),
+                Modifier.fillMaxSize().verticalScroll(notesScroll).padding(if (landscape) 8.dp else 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 tracks?.takeIf { it.showBar }?.let { TrackBar(it) }
@@ -366,22 +400,36 @@ fun SynthScreen(
                         rollRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, -toolsRoom, 1f, rollTall.toFloat()))
                     }
                 }
-                // Not under the tutorial (it places its own marks), nor where the whole page has the room.
-                val toGrid = !landscape && !tabletUpright && !dotted && !com.pocketstudio.app.tuto.TutoHints.active
+                // Not under the tutorial (it places its own marks), nor where the whole page has the room (a tablet).
+                val toGrid = !tablet && !tabletUpright && !dotted && !com.pocketstudio.app.tuto.TutoHints.active
+                // T18-18, V2-134: how much of the page the tools above the grid take.
+                val rollAt = remember { floatArrayOf(0f, 0f) }
+                val gridSeen = with(LocalDensity.current) { GRID_SEEN.toPx() }
+                val numbersRow = with(LocalDensity.current) { 38.dp.toPx() }
                 LaunchedEffect(gridAsked) {
                     if (!gridAsked) return@LaunchedEffect
                     if (toGrid) {
                         kotlinx.coroutines.delay(120)
                         // A page high from the first row of tools: that row comes to the page's top.
-                        rollTools.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0]))
+                        // On a short page those rows left one line of notes in sight: the grid itself then, its bars' numbers first.
+                        val page = box[1] - box[0]
+                        val left = page - (rollAt[1] - rollAt[0]) - numbersRow
+                        val first = if (left < minOf(gridSeen, page / 2)) rollRequester else rollTools
+                        first.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, page))
                     }
                     gridAsked = false
+                }
+                LaunchedEffect(importAsked) {
+                    if (!importAsked) return@LaunchedEffect
+                    kotlinx.coroutines.delay(120)
+                    importRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0]))
+                    importAsked = false
                 }
                 NeonCard {
                     rollState.SaveableStateProvider("roll") {
                     PianoRoll(
                         notes.clip, notes.ghosts, notes.playStep, notes.actions,
-                        modifier = Modifier.bringIntoViewRequester(rollTools),
+                        modifier = Modifier.bringIntoViewRequester(rollTools).onGloballyPositioned { rollAt[0] = it.positionInWindow().y },
                         gridHeight = rollHeight,
                         frameAllAsked = notesAsked, framed = { notesAsked = false },
                         harmony = notes.harmony,
@@ -399,7 +447,8 @@ fun SynthScreen(
                         stepsPerBar = notes.stepsPerBar,
                         playStepOf = notes.playStepOf,
                         hints = notes.hints,
-                        gridModifier = Modifier.bringIntoViewRequester(rollRequester).onSizeChanged { rollTall = it.height },
+                        gridModifier = Modifier.bringIntoViewRequester(rollRequester).onSizeChanged { rollTall = it.height }
+                            .onGloballyPositioned { rollAt[1] = it.positionInWindow().y },
                         trackName = notes.trackName,
                         copyMotif = notes.copyMotif,
                         trackKey = tracks?.selected,
@@ -408,7 +457,7 @@ fun SynthScreen(
                 }
                 if (tabletUpright) {
                     // A pianist plays what she sees placed (and records it with ●) without leaving the notes.
-                    NeonCard(modifier = Modifier.testTag("notes_keyboard")) {
+                    NeonCard(modifier = Modifier.bringIntoViewRequester(notesKeysRequester).testTag("notes_keyboard")) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             SectionLabel(if (chordPads) tr("Pads d'accords") else tr("Clavier"), foldKey = "Clavier des notes")
                             Box(Modifier.weight(1f))
@@ -418,7 +467,7 @@ fun SynthScreen(
                         else PlayKeys(keyLayout, octave, uprightOctaves, harmony, english, keyOn, keyOff, 120.dp, tag = "notes_keyboard_keys", keyTag = "notes_key")
                     }
                 }
-                transcribe?.let { TranscribeCard(it) }
+                transcribe?.let { Box(Modifier.bringIntoViewRequester(importRequester)) { TranscribeCard(it) } }
                 NeonCard(modifier = Modifier.bringIntoViewRequester(harmonyRequester).onGloballyPositioned {
                     // Read against the whole box, not the page the foot shortens: the foot cannot hide and show itself in turn.
                     harmonyBelow = it.positionInWindow().y > box[1] - harmonyFoot
@@ -463,7 +512,7 @@ fun SynthScreen(
                     ChordPadsChip(chordPads) { chordPads = it }
                     OctaveControl(octave, actions)
                 }
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(if (tall) 10.dp else 8.dp)) {
+                Column(Modifier.weight(1f).verticalScroll(sidePage), verticalArrangement = Arrangement.spacedBy(if (tall) 10.dp else 8.dp)) {
                     // C18T-04 (V1-061): in the part that scrolls: above it, the key's choice squeezed the keys.
                     if (tall && !chordPads && keyLayout == KeyLayout.Scale) notes?.actions?.setHarmony?.let { KeyChooser(harmony, english, it) }
                     if (!simple) play?.let { PlayPanel(it, playActions, compact = true, modulates = modulates) }
@@ -502,7 +551,6 @@ fun SynthScreen(
             val bigLetters = simple && !tabletUpright && LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f) >= BIG_LETTERS
             var recordTall by remember { mutableStateOf(0) }
             var barTall by remember { mutableStateOf(0) }
-            val page = rememberScrollState()
             // SYNTH-6 (SONS-32): down in the sound's settings, Back takes the page up to the keys first (it left the
             // project at once); with the keys in sight, Back goes on as before.
             androidx.activity.compose.BackHandler(enabled = backOn && page.value > 0 && !keyboardInView && keyboardAbove) {
@@ -554,21 +602,32 @@ fun SynthScreen(
             }
         }
         }
+        // In Notes mode on an upright tablet the keyboard under the roll is there already.
+        val wanted = soundsInView && (showNotes && notes != null && !tabletUpright || !keyboardInView)
         // C18T-04 (V1-176): the grid fills the page, that card is under it: a foot leads there while it is still below. At the
         // foot, not above the grid's tools: the grid keeps its place. Not under the tutorial (it leads by itself), nor on a phone
         // lying down (the page is too short).
-        if (notes != null && showNotes && harmonyBelow && (!landscape || screenHigh >= TALL_LANDSCAPE) && !com.pocketstudio.app.tuto.TutoHints.active) {
-            androidx.compose.material3.TextButton(
+        // Nor on a short page over the keyboard that follows, open: both left the sound's settings one line.
+        val feet = notes != null && showNotes && !com.pocketstudio.app.tuto.TutoHints.active &&
+            !(follows && wanted && !floatFolded && screenHigh < SHORT_PAGE)
+        val toHarmony = feet && harmonyBelow && (!landscape || screenHigh >= TALL_LANDSCAPE)
+        // T18-18, V2-027: past that card (the sound's settings, on a phone lying down too), the same foot leads back to the
+        // page's top. Both ways at once on a page the grid fills: it takes the finger's drags, nothing else shows the way up.
+        val toTop = feet && farDown && (!harmonyBelow || screenHigh < SHORT_PAGE)
+        if (toHarmony || toTop) Row(Modifier.fillMaxWidth().onSizeChanged { harmonyFoot = maxOf(footLeast, it.height.toFloat()) }, verticalAlignment = Alignment.CenterVertically) {
+            if (toTop) androidx.compose.material3.TextButton(
+                onClick = { scope.launch { notesScroll.animateScrollTo(0) } },
+                modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("synth_to_top"),
+            ) { Text(tr("Haut de la page") + " ↑", textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+            if (toHarmony) androidx.compose.material3.TextButton(
                 // A page high: the card's top comes to the page's top.
                 onClick = { scope.launch { harmonyRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0])) } },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).testTag("synth_to_harmony"),
-            ) { Text(tr("Gamme et accords") + " ↓") }
+                modifier = Modifier.weight(1f).heightIn(min = 40.dp).testTag("synth_to_harmony"),
+            ) { Text(tr("Gamme et accords") + " ↓", textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
         }
         // Testers (lot « tuto 4 »): it opened by itself over the settings the tutorial rings; while the tutorial
         // runs, its panel has the bottom of the screen (the keyboard stays in « Clavier »).
         if (follows && !com.pocketstudio.app.tuto.TutoHints.active) {
-            // In Notes mode on an upright tablet the keyboard under the roll is there already.
-            val wanted = soundsInView && (showNotes && notes != null && !tabletUpright || !keyboardInView)
             // Lot F49, SONS-36 (a small phone, a foldable between the app's bars): a page too short for the keyboard and
             // the settings both keeps the settings' room; the keyboard comes folded (its « Clavier » button), on a touch.
             val roomy = landscape || screenHigh - floatKeys - FLOAT_HEAD >= SETTINGS_ROOM
@@ -805,6 +864,33 @@ internal val TABLET_WIDTH = 600.dp
 /** Lying down, a keyboard at least this wide shows three octaves (narrower: two, keys still wide enough for a finger). */
 private val LANDSCAPE_THREE_OCTAVES = 600.dp
 
+/** T18-18, V2-134: the grid to be seen at a touch on « Notes » (half the page on a page shorter than twice this). */
+private val GRID_SEEN = 200.dp
+
+/** V2-134: on a page shorter than this, the grid asked for fills it, its tools above. */
+private val SHORT_PAGE = 430.dp
+
+/** V2-027: scrolled past this, the Notes page's top (its switch) is out of sight. */
+private val TOP_AWAY = 120.dp
+
+/** The fold of « Importer des notes » ([TranscribeCard]). */
+private const val IMPORT_FOLD = "Importer des notes"
+
+/** Something another screen asks this page to show, once per request (as the pads' [com.pocketstudio.app.rhythm.PadsInView]). */
+internal class ShowOnce {
+    var asked by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+    private var done = 0
+    fun ask() { asked++ }
+    fun take(): Boolean = (asked != done).also { done = asked }
+}
+
+/** T18-18, V2-132: a melody recorded on the keys: the keys in sight. */
+internal val KeysInView = ShowOnce()
+
+/** T18-18, V2-062: a melody sung or picked: « Importer des notes » in sight. */
+internal val NotesImportInView = ShowOnce()
+
 /**
  * SONS-38 (F17): the key the « Gamme » keys play, set right there (its root, then its scale): the
  * same harmony as « Gamme et accords » in Notes, so the chords and the notes' grid follow it. A root
@@ -832,6 +918,11 @@ private fun KeyChooser(harmony: Harmony, english: Boolean, onHarmony: (Harmony) 
             label = { Text(tr("Verrouiller la gamme")) }, colors = colors, modifier = Modifier.testTag("key_lock"),
             leadingIcon = { androidx.compose.material3.Icon(if (harmony.lock) Icons.Filled.Lock else Icons.Filled.LockOpen, contentDescription = null) })
     }
+    // T18-18, V2-057: said here too, as in « Gamme et accords ».
+    if (harmony.scale != Scale.Off) Text(
+        tr("Changer de gamme ne déplace pas les notes déjà posées."),
+        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("key_scale_keeps_notes"),
+    )
     if (harmony.scale != Scale.Off && !harmony.lock) Text(
         tr("Verrou éteint : sur les autres claviers, toutes les notes jouent."),
         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
@@ -869,15 +960,27 @@ private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: Sound
     }
 }
 
+/** V2-334: the [pages] at their top when the track chosen is one that was just added; choosing or renaming a track leaves them where they are. */
+@Composable
+private fun TopForAddedTrack(tracks: TracksUi?, vararg pages: androidx.compose.foundation.ScrollState) {
+    val ids = tracks?.tracks.orEmpty().map { it.id }
+    val selected = tracks?.selected
+    var known by rememberSaveable { mutableStateOf(ids) }
+    LaunchedEffect(ids, selected) {
+        if (selected in ids && selected !in known) pages.forEach { it.scrollTo(0) }
+        known = ids
+    }
+}
+
 /**
  * SYNTH-6 (SONS-35): a slider moved makes the sound none of the presets: the browser then stays on the family it
  * showed (it opened the track's, changed height, and the sliders under it jumped away from the finger).
  */
 @Composable
 internal fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
-    // Keyed by the track's family: another track starts afresh (never the folder left open for the previous one).
+    // Keyed by the track and its family (N-76b-1: two tracks of one family are two): another track starts afresh (never the folder left open for the previous one).
     // [0] the family of the last preset shown, [1] the last favorite shown (RESTES-3: « Favoris » stays open too).
-    val last = androidx.compose.runtime.remember(ui.family) { arrayOfNulls<String>(2) } // a plain box: written while composing, read alone
+    val last = androidx.compose.runtime.remember(ui.family, ui.owner) { arrayOfNulls<String>(2) } // a plain box: written while composing, read alone
     val preset = ui.sounds.firstOrNull { it.name == ui.current }
     val favorite = ui.favorites.firstOrNull { it.name == ui.current }
     if (preset != null) { last[0] = preset.category; last[1] = null }
@@ -890,7 +993,7 @@ internal fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
     return SoundBrowserUi(
         ui.categories, ui.sounds, ui.favorites, ui.current ?: kept, ui.pick, ui.pickFavorite, ui.deleteFavorite, ui.random, ui.save,
         ui.tag, ui.describe, ui.extras, family = keep ?: ui.family, saveNamed = ui.saveNamed, nextName = ui.nextName, keptAs = ui.keptAs,
-        rename = ui.rename,
+        rename = ui.rename, owner = ui.owner,
     )
 }
 

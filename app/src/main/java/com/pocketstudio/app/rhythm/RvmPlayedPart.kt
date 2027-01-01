@@ -131,20 +131,19 @@ internal fun RhythmViewModel.engineScene(p: Project): Int = if (editsWait) heard
 
 /**
  * S-36-1: a finger on the grid's cells. The hit is put when it lifts: until then the screens stay on the part where the touch
- * began; they catch up once it is up. Main thread.
+ * began; they catch up once it is up (every finger, when several hold the page). Main thread.
  */
 internal object HeldCells {
-    var down: Boolean = false
-        private set
+    private var fingers = 0
+    val down: Boolean get() = fingers > 0
     private var onceUp: (() -> Unit)? = null
 
     fun press() {
-        down = true
-        onceUp = null
+        if (fingers++ == 0) onceUp = null
     }
 
     fun letGo() {
-        down = false
+        if (--fingers > 0) return
         onceUp.also { onceUp = null }?.invoke()
     }
 
@@ -160,7 +159,9 @@ internal fun RhythmViewModel.screensFollow(ui: SessionUi): Boolean {
     if (!follow || !HeldCells.down) return follow
     HeldCells.afterwards {
         val heard = heardScene
-        if (_transport.value.playing && heard != null && heard != project.value.scene && screensFollow(_sessionUi.value)) {
+        // The hit just put loops the part shown ([loopOnEdit]): the music comes back to it, the screens stay there.
+        val comesBack = _sessionUi.value.pending == project.value.scene
+        if (_transport.value.playing && heard != null && heard != project.value.scene && !comesBack && screensFollow(_sessionUi.value)) {
             session.showQuietly { it.switchScene(heard) }
         }
     }

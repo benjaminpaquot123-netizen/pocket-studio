@@ -204,4 +204,22 @@ class P11AcidScreenTest {
         assertTrue("« Note de base » at $root, under the cells at $first", root < first)
         assertEquals("said once", 1, texts().count { it == "Note de base" })
     }
+
+    /** S-n11-8: « En mode Simple, « Touche une case pour la changer » dit vrai pendant le tuto de la 303. » */
+    @Test
+    fun whileACellIsToEmptyTheHelpSaysSo() {
+        acid = acid.copy(steps = acid.steps.toMutableList().also { it[2] = AcidStep(note = 0, gate = true) })
+        TutoHints.active = true
+        TutoHints.acid = mapOf(5 to AcidStep(note = 3, gate = true))
+        TutoAcidLine.erase = setOf(2)
+        show(simple = true)
+        assertFalse("it still says a touch changes any cell", says("Touche une case pour la changer."))
+        assertTrue(texts().filter { "case" in it }.toString(), says("Touche une case barrée pour la vider, une autre pour la changer."))
+    }
+
+    @Test
+    fun control_withNothingToEmptyTheHelpIsTheUsualOne() {
+        show(simple = true)
+        assertTrue(says("Touche une case pour la changer."))
+    }
 }

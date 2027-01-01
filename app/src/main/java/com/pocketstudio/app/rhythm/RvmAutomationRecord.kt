@@ -11,6 +11,7 @@ import com.pocketstudio.model.partAtStep
 import com.pocketstudio.model.partSpans
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.settingOf
+import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.i18n.tr
 
 // Automation curves: recorded gestures. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -38,7 +39,7 @@ internal class CurveMemory {
     /** A move of [target] wrote a curve: from [before] ([depth] undo steps) to [after] ([depthAfter]), [was] the project just before the move. */
     fun moved(target: AutoTarget, was: Project?, before: Project, depth: Int, after: Project, depthAfter: Int) {
         val at = android.os.SystemClock.uptimeMillis()
-        val last = gestures.lastOrNull()?.takeIf { was === it.after && at - it.at <= GESTURE_MS }
+        val last = gestures.lastOrNull()?.takeIf { was != null && same(it.after, was) && at - it.at <= GESTURE_MS }
         if (last != null && (target in last.targets || target in last.beside)) {
             last.targets += target
             last.after = after
@@ -52,10 +53,14 @@ internal class CurveMemory {
     }
 
     /** The gesture [p] ends, [depth] undo steps behind it. */
-    fun endedAt(p: Project, depth: Int): Gesture? = gestures.lastOrNull { it.depthAfter == depth && it.after == p }
+    fun endedAt(p: Project, depth: Int): Gesture? = gestures.lastOrNull { it.depthAfter == depth && same(it.after, p) }
 
     /** The gesture undone that starts from [p]. */
-    fun startedAt(p: Project, depth: Int): Gesture? = gestures.firstOrNull { it.depth == depth && it.before == p }
+    fun startedAt(p: Project, depth: Int): Gesture? = gestures.firstOrNull { it.depth == depth && same(it.before, p) }
+
+    /** The same project, whichever scene is shown: the song going on to its next part changes the one on screen, and no step. */
+    fun same(kept: Project, p: Project): Boolean =
+        kept === p || kept == p || kept.scene != p.scene && p.switchScene(kept.scene) == kept
 
     /** One gesture: the project [before] it ([depth] undo steps) and [after] it; [beside]: the settings moved along with it. */
     class Gesture(val before: Project, val depth: Int, var after: Project, var depthAfter: Int, var at: Long, val targets: MutableSet<AutoTarget>, val beside: Set<AutoTarget>)

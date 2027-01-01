@@ -2865,7 +2865,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // S-61-3: a knob's move and the curve it drew are one gesture: one touch takes them back.
         val gesture = curveMemory.endedAt(before, session.undoDepth)
         var tag = stepBack()
-        if (gesture != null) while (session.undoDepth > gesture.depth && session.canUndo.value && project.value != gesture.before) tag = stepBack()
+        if (gesture != null) while (session.undoDepth > gesture.depth && session.canUndo.value && !curveMemory.same(gesture.before, project.value)) tag = stepBack()
         if (exported != null) {
             while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = stepBack()
             if (ExportUi.withTargetOf(project.value, exported) != project.value) session.editQuietly { ExportUi.withTargetOf(it, exported) }
@@ -2910,7 +2910,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val before = project.value
         val gesture = curveMemory.startedAt(before, session.undoDepth)  // S-61-3: and one brings it again
         var tag = stepForward()
-        if (gesture != null) while (session.undoDepth < gesture.depthAfter && session.canRedo.value && project.value != gesture.after) tag = stepForward()
+        if (gesture != null) while (session.undoDepth < gesture.depthAfter && session.canRedo.value && !curveMemory.same(gesture.after, project.value)) tag = stepForward()
         val forward = when (val t = tag) {
             is SceneMove -> t::forward
             is EmptySceneGone -> t::forward

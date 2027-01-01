@@ -196,6 +196,23 @@ class P31TelechargementTest {
         waitFor("z is there") { vm.packs.value.downloading.isEmpty() }
     }
 
+    /** S-n10-2: read on its page, what « Tout télécharger » could not bring stays there when one of its packs is asked for again. */
+    @Test
+    fun whatIsLeftOfTheQueuesFailureStaysOnItsPage() {
+        vm.openWizard("jump_up")
+        offer(publish("a", there = false), publish("b", there = false))
+        vm.downloadAll(complete = false)
+        waitFor("queue over") { vm.packs.value.queue == null }
+        assertTrue("control: $said", "Pack a" in said && "Pack b" in said)
+        vm.next()
+        assertEquals("control: left behind", "", said)
+        offer(publish("a"), publish("b", there = false))
+        download("a")
+        assertEquals("nothing old on this page", "", said)
+        vm.back()
+        assertTrue("on its own page: $said", "Pack b" in said && "Pack a" !in said)
+    }
+
     /** S-n3-2: « Un téléchargement a raté, je fais Suivant puis Retour : le message d'erreur est encore là. » */
     @Test
     fun theFailureIsThereAfterNextThenBack() {

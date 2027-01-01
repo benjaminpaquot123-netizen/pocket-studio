@@ -1,7 +1,7 @@
 # P-48 : relecture neuve
-Relu : a979cda7693005f1374d7ba7cc1c3f54f371c68c
+Relu : 65cfef8bda77c6b28e1f534c30dabd1177ab5c57
 
-Faite par un lecteur neuf, en lecture seule, en trois passages : le lot entier (`bf1869b8b8..80b2b3e8ee`), les corrections (`80b2b3e8ee..bb828830ee`), puis la dernière correction et le rapport (`bb828830ee..a979cda769`). Dernier code : `dc9a7f00b3`. Après `a979cda769`, seuls trois détails du rapport et le résultat du self-test ont été écrits.
+Faite par un lecteur neuf, en lecture seule, en quatre passages : le lot entier (`bf1869b8b8..80b2b3e8ee`), les corrections (`80b2b3e8ee..bb828830ee`), la dernière correction et le rapport (`bb828830ee..a979cda769`), puis les derniers détails du rapport (`a979cda769..65cfef8bda`). Dernier code : `dc9a7f00b3`. Depuis `a979cda769`, tête du self-test vert, seuls le rapport et cette relecture ont changé.
 
 ## Trouvailles
 1. Moyen, S-49-3, un envoi coupé depuis l'atelier n'était ni marqué ni dit : corrigé, `781d127cc9`.
@@ -12,7 +12,8 @@ Faite par un lecteur neuf, en lecture seule, en trois passages : le lot entier (
 6. Mineur, courte lecture sur le fil de l'écran à l'ouverture : laissé, dit dans le rapport.
 7. Mineur, deux commentaires de suite au-dessus de `launchWork` : corrigé, `781d127cc9`.
 8. Mineur, le test de l'envoi depuis l'atelier pose la marque à la main : laissé, le lien entre envoi et marque est couvert par `P48UpdateTest`.
-9. Mineur, trois détails du rapport (marque laissée, chemin manquant, captures) : corrigés.
+9. Mineur, trois détails du rapport (marque laissée, chemin manquant, captures) : corrigés, `3d330472fc`.
+10. Mineur, rapport et décisions pas encore à jour au deuxième passage : corrigé, `a979cda769`.
 
 ## Rouges constatés
 rouge constaté : 8cc65efcd06bfd4d6702369547fffab3696065f6 : rejoué sur 9e2f68dea036e0aa6720c931cf4a77ebfc05e57e : 13 tests, 8 rouges, java.lang.AssertionError: the attacks asked for wait on their stem expected:<[(0, 48000), (48000, 96000), (96000, 144000), (144000, 192000), (192000, 240000), (240000, 288000)]> but was:<[(0, 192000),

@@ -69,6 +69,32 @@ class P47DeuxTouchesTest {
         assertEquals(each, vm.cell().notes.sortedBy { it.start }.map { it.length })
     }
 
+    /** The same two keys on a MIDI keyboard. */
+    @Test
+    fun inACellBeingRecordedTwoMidiKeysAreWritten() {
+        val vm = open()
+        vm.at(20.0) { if (!transport.value.playing) togglePlay(); recordCell(SongPart.inst(0), 1) }
+        vm.at(32.0) { midiNote(0, 60, 0.8f, true) }
+        vm.at(34.0) { midiNote(0, 60, 0.8f, true) }
+        vm.at(36.0) { midiNote(0, 60, 0f, false) }
+        vm.at(40.0) { midiNote(0, 60, 0f, false) }
+        vm.at(48.0) { stopCellRecording() }
+        assertEquals(each, vm.cell().notes.sortedBy { it.start }.map { it.length })
+    }
+
+    /** Both let go under the pedal: both end with it, and the note played next is as long as it was held. */
+    @Test
+    fun underThePedalBothKeysEndWithIt() {
+        val vm = open()
+        vm.at(31.0) { recordSustain(true) }
+        vm.twoKeys()
+        vm.at(42.0) { recordSustain(false) }
+        vm.at(44.0) { liveNoteOn(0, 60, 0.8f) }
+        vm.at(45.0) { liveNoteOff(0, 60) }
+        vm.at(47.0) { keepPlayed() }
+        assertEquals(listOf(2 * t, 8 * t, t), vm.project.value.synthNotes.notes.sortedBy { it.start }.map { it.length })
+    }
+
     @Test
     fun inWhatIsKeptAfterwardsEachKeyIsWritten() {
         val vm = open()

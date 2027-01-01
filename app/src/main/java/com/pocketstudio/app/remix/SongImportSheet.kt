@@ -40,6 +40,8 @@ import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongImport
 import com.pocketstudio.model.SongPlace
 import com.pocketstudio.model.SongSection
+import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.remixSteps
 import com.pocketstudio.model.withRemixPlaced
@@ -259,8 +261,11 @@ private fun noBrickWords(found: List<SongSection>, missing: Int): String =
  */
 internal fun importNotes(set: StemSet, project: Project, choice: SongImport): List<String> {
     val info = set.info
-    if (info.bpm <= 0) return emptyList()
     val notes = ArrayList<String>()
+    val empty = emptyTracks(project)
+    // Two at most, the drums and the first instrument: the plural says 2 itself.
+    if (empty > 0) notes += trCount(empty, "1 piste vide sera masquée : elle revient dès que tu écris dedans.", "2 pistes vides seront masquées : elles reviennent dès que tu écris dedans.")
+    if (info.bpm <= 0) return notes
     val far = !choice.takeTempo && tooFarToFit(info, project)
     if (tempoToChoose(info, project)) notes += if (choice.takeTempo) tr("Ton projet passera à %s.", bpmText(info.bpm))
     else if (far) tr("Le tempo de ton morceau est trop loin de celui de la chanson pour la caler (de la moitié au double).")
@@ -289,6 +294,14 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     val over = steps - projectSteps
     if (over > 1) notes += tr("La fin de %1\$s sera coupée : elle dure %2\$s de plus que ton morceau.", set.name, clockOf(over * 15.0 / tempo))
     return notes
+}
+
+/** V1-225: the tracks with nothing written that leave the list when the project's first song comes in: the drums, the first instrument. */
+private fun emptyTracks(project: Project): Int {
+    if (project.remix.setId != null) return 0
+    val noBeat = (project.allScenes.map { it.drums } + project.drums).none { d -> d.lanes.any { it.hits.isNotEmpty() } }
+    val noTune = !project.firstTrackDeleted && com.pocketstudio.model.tuto.TutoChecks.blankFirst(project)
+    return listOf(noBeat, noTune).count { it }
 }
 
 /** The sixteenths of the song part made for [set] in a project that keeps its tempo and has no part yet (RhythmViewModel.useSong). */

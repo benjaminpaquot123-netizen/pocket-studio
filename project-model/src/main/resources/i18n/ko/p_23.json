@@ -1,4 +1,6 @@
 {
   "→ Live": "→ Live",
-  "Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.": "이 곡의 템포를 알 수 없어 시작 마디를 고를 수 없어요. 곡은 처음부터 시작해요."
+  "Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.": "이 곡의 템포를 알 수 없어 시작 마디를 고를 수 없어요. 곡은 처음부터 시작해요.",
+  "1 piste vide sera masquée : elle revient dès que tu écris dedans.": "빈 트랙 1개가 숨겨져요. 뭔가 쓰면 바로 다시 나타나요.",
+  "2 pistes vides seront masquées : elles reviennent dès que tu écris dedans.": "빈 트랙 2개가 숨겨져요. 뭔가 쓰면 바로 다시 나타나요."
 }

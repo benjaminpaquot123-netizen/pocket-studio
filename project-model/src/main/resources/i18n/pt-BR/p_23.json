@@ -1,4 +1,6 @@
 {
   "→ Live": "→ Live",
-  "Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.": "O andamento desta música é desconhecido: não dá para escolher o compasso inicial, ela começa do início."
+  "Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.": "O andamento desta música é desconhecido: não dá para escolher o compasso inicial, ela começa do início.",
+  "1 piste vide sera masquée : elle revient dès que tu écris dedans.": "1 faixa vazia será ocultada: ela volta assim que você escrever nela.",
+  "2 pistes vides seront masquées : elles reviennent dès que tu écris dedans.": "2 faixas vazias serão ocultadas: elas voltam assim que você escrever nelas."
 }

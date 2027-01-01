@@ -81,4 +81,16 @@ internal class P65CopyNameTest : P65Screen() {
         }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
+
+    /** Seen on a screenshot of the lot at 130 %: the long name left « Basse · mesur… », the bar no longer read. */
+    @Test
+    fun theBarIsStillReadBesideTheButton() {
+        val wrong = ArrayList<String>()
+        for (l in Lang.entries) for (f in listOf(1f, 1.3f, 2f)) {
+            showRoll(l, f, done = true)
+            val line = nodes("tuto_roll_where").single().words()
+            if (layouts().filter { it.layoutInput.text.text == line }.let { seen -> seen.isEmpty() || seen.any { r -> r.didOverflowHeight || (0 until r.lineCount).any(r::isLineEllipsized) } }) wrong += "$l at $f: « $line » is cut"
+        }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
 }

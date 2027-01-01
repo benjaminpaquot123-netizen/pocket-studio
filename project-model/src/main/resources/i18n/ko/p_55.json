@@ -1,6 +1,7 @@
 {
   "Place %1$d sur %2$d du morceau": "곡의 %2$d개 자리 중 %1$d번째",
   "Choisis le son du pad %s et sa longueur, puis « Terminé ».": "패드 %s의 사운드와 길이를 고르고 “완료”를 누르세요.",
+  "Pad %s du Live": "라이브 패드 %s",
   "Pad %s du Live : qu'est-ce que tu mets dessus ?": "라이브 패드 %s: 무엇을 올릴까요?",
   "Déjà sur le pad %s : « %s ».": "패드 %s에 이미 “%s”가 있어요.",
   "Pad %1$s : %2$s": "패드 %1$s: %2$s",

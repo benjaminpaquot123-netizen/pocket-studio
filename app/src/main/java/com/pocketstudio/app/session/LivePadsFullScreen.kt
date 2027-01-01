@@ -690,7 +690,7 @@ private fun StagePad(
                     state == 1 -> tr("en attente")
                     else -> tr("prêt")
                 }
-                contentDescription = "${clip?.name?.let(DefaultNames::shownSample) ?: tr("Pad %d du Live", i + 1)} · $what"
+                contentDescription = "${clip?.name?.let(DefaultNames::shownSample) ?: tr("Pad %s du Live", com.pocketstudio.app.padlive.padName(i))} · $what"
                 role = Role.Button
                 onClick { tap(); true }
                 onLongClick(tr("Changer le son")) { long(); true }

@@ -1,6 +1,7 @@
 {
   "Place %1$d sur %2$d du morceau": "歌曲中第 %1$d 处，共 %2$d 处",
   "Choisis le son du pad %s et sa longueur, puis « Terminé ».": "选择打击垫 %s 的声音和长度，然后点“完成”。",
+  "Pad %s du Live": "Live 打击垫 %s",
   "Pad %s du Live : qu'est-ce que tu mets dessus ?": "Live 打击垫 %s：放什么上去？",
   "Déjà sur le pad %s : « %s ».": "打击垫 %s 已经有“%s”。",
   "Pad %1$s : %2$s": "打击垫 %1$s：%2$s",

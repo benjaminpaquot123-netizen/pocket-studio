@@ -40,6 +40,7 @@ class P58HomeTest {
         when (f.type) {
             Int::class.javaPrimitiveType -> f.setInt(null, 0)
             Boolean::class.javaPrimitiveType -> f.setBoolean(null, false)
+            else -> f.set(null, null)
         }
     }
 
@@ -87,6 +88,21 @@ class P58HomeTest {
         compose.runOnIdle { assertTrue(gate.returned()) }
         compose.waitForIdle()
         assertEquals(left, height(), 1f)
+    }
+
+    /** « Mes projets », then a song: the home left for good. The app ended there, the home asked for again is at its top. */
+    @Test
+    fun aSongOpenedFromMyProjectsLeavesNoHeight() {
+        scrolled()
+        compose.runOnIdle { gate.choose(comeBack = true) }
+        compose.waitForIdle()
+        compose.runOnIdle { gate.settled() }
+        newProcess()
+        compose.runOnIdle { gate = LaunchGate(open = false) }
+        compose.waitForIdle()
+        compose.runOnIdle { gate.ask() }
+        compose.waitForIdle()
+        assertEquals(0f, height(), 1f)
     }
 
     /** A song opened from the home, the app ended there: nothing to come back to, the top. */

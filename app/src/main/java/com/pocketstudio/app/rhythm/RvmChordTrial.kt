@@ -5,8 +5,10 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.Progression
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.mapInserts
 import com.pocketstudio.model.track
 import kotlinx.coroutines.flow.map
 
@@ -40,7 +42,14 @@ internal fun RhythmViewModel.takeChordsBack(p: Project, tried: Project, from: Pr
         else (from ?: NoteClip()).copy(performance = now.performance)
     val triedScenes = tried.allScenes
     val fromScenes = from.allScenes
-    val scenes = p.allScenes.mapIndexed { i, now ->
+    // The crashes and fills the try wrote apart for a part ([ChordTrack.withChordsOf]): their parts play the first one
+    // again, and their scenes, always the last ones, go unless something was written or shown there since.
+    val parted = tried.song.zip(from.song).mapNotNull { (t, f) ->
+        val now = t.play[SongPart.DRUMS] ?: return@mapNotNull null
+        f.play[SongPart.DRUMS]?.takeIf { now >= fromScenes.size && p.allScenes.getOrNull(now) == triedScenes.getOrNull(now) && now != p.scene }?.let { now to it }
+    }.toMap()
+    val gone = p.allScenes.indices.reversed().takeWhile { it in parted }.toSet()
+    val scenes = p.allScenes.filterIndexed { i, _ -> i !in gone }.mapIndexed { i, now ->
         val t = triedScenes.getOrNull(i) ?: return@mapIndexed now
         val f = fromScenes.getOrNull(i) ?: return@mapIndexed now
         val sameAcid = now.acid.steps == t.acid.steps && now.acid.length == t.acid.length && now.acid.locked == t.acid.locked
@@ -62,6 +71,15 @@ internal fun RhythmViewModel.takeChordsBack(p: Project, tried: Project, from: Pr
     }
     val shown = scenes.getOrNull(p.scene) ?: return p
     return p.copy(
+        song = if (gone.isEmpty()) p.song else p.song.map { part ->
+            part.play[SongPart.DRUMS]?.takeIf { it in gone }?.let { part.copy(play = part.play + (SongPart.DRUMS to parted.getValue(it))) } ?: part
+        },
+        automation = if (gone.isEmpty()) p.automation else p.automation.map { it.copy(sceneValues = it.sceneValues - gone) },
+        mixer = if (gone.isEmpty()) p.mixer else p.mixer.mapInserts { ins -> ins.scenes?.let { ins.copy(scenes = it - gone) } ?: ins },
+        metreBefore = if (gone.isEmpty()) p.metreBefore else p.metreBefore.copy(
+            lengths = p.metreBefore.lengths.filter { it.scene !in gone }, grown = p.metreBefore.grown.filter { it.scene !in gone },
+        ),
+        remix = if (gone.isEmpty()) p.remix else p.remix.copy(cells = p.remix.cells.filter { it.scene !in gone }),
         scenes = if (p.scenes.isEmpty() || from.scenes.isEmpty() && scenes.size == 1 && shown.label.isEmpty()) emptyList() else scenes,
         acidFollowChords = if (p.acidFollowChords == tried.acidFollowChords) from.acidFollowChords else p.acidFollowChords,
         synthFollowChords = if (p.synthFollowChords == tried.synthFollowChords) from.synthFollowChords else p.synthFollowChords,

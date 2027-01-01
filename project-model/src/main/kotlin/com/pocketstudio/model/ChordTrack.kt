@@ -493,7 +493,6 @@ object ChordTrack {
     fun withChordsOf(p: Project, chords: Map<Int, List<Int>>, followers: Set<Int> = followers(p)): Project {
         val synced = p.syncScenes()
         val list = synced.allScenes.toMutableList()
-        val copies = HashSet<Int>()
         for ((scene, wanted) in chords) {
             if (scene !in list.indices || wanted.isEmpty()) continue
             val bars = bars(synced, scene)
@@ -502,12 +501,40 @@ object ChordTrack {
             val before = list[scene]
             val s = movedFromStart(synced, before, followers, old, new)
             list[scene] = (if (follows808(synced)) moved808FromStart(synced, s, s.stepsFor(synced.stepsPerBar), old, new) else s).copy(chords = clean(compact(new)))
-            if (follows808(synced)) barCopies(synced, scene).filter { (copy, _) -> copy !in chords && copies.add(copy) }.forEach { (copy, bar) ->
-                val at = listOf(Math.floorMod(bar, bars))
-                list[copy] = moved808FromStart(synced, list[copy], synced.stepsPerBar, at.map { old[it] }, at.map { new[it] })
+        }
+        return withCopiesMoved(synced, synced.showing(relinked(synced, list, followers), synced.scene), chords)
+    }
+
+    /**
+     * [after] ([before] on [chords]) with the 808 of the crashes and the fills on the chord their part now plays at their
+     * bar. Parts that share one and now want different notes get one each (S-59-1): the first keeps the scene, each
+     * other result goes in a new one, as long as there is room for a scene ([Scene.MAX]).
+     */
+    private fun withCopiesMoved(before: Project, after: Project, chords: Map<Int, List<Int>>): Project {
+        if (!follows808(before)) return after
+        var out = after
+        for ((copy, parts) in barCopies(before).filterKeys { it !in chords }) {
+            if (parts.none { !chords[before.song[it].scene].isNullOrEmpty() }) continue
+            val moves = parts.groupBy { i ->
+                val part = before.song[i]
+                val old = chordsOf(before, part.scene)
+                val bar = Math.floorMod(hostBar(part, SongPart.DRUMS), old.size)
+                val new = chords[part.scene].orEmpty().let { if (it.isEmpty()) old[bar] else Math.floorMod(it[bar % it.size], 7) }
+                moved808FromStart(before, before.allScenes[copy], before.stepsPerBar, listOf(old[bar]), listOf(new))
+            }.entries.groupBy { it.key.drums }.values
+            moves.forEachIndexed { n, same ->
+                val moved = same.first().key
+                val slot = if (n == 0) copy else out.allScenes.size
+                if (slot >= Scene.MAX) return@forEachIndexed
+                if (n > 0) {
+                    val users = same.flatMap { it.value }.toSet()
+                    out = out.copyScene(copy, slot, moved.label)
+                    out = out.copy(song = out.song.mapIndexed { i, part -> if (i in users) part.copy(play = part.play + (SongPart.DRUMS to slot)) else part })
+                }
+                out = out.editScene(slot) { it.copy(drums = moved.drums, chordStarts = moved.chordStarts) }
             }
         }
-        return synced.showing(relinked(synced, list, followers), synced.scene)
+        return out
     }
 
     /** The notes of the tracks [ids] of scene [s] moved from chords [old] to [new]. */
@@ -603,10 +630,10 @@ object ChordTrack {
         return out
     }
 
-    /** The crashes and fills played for one bar of scene [scene]: their scene, and the bar of [scene] each stands for. */
-    private fun barCopies(p: Project, scene: Int): List<Pair<Int, Int>> = p.song.filter { it.scene == scene }.mapNotNull { part ->
-        part.play[SongPart.DRUMS]?.takeIf { p.allScenes.getOrNull(it)?.let(::isBarCopy) == true }?.let { it to hostBar(part, SongPart.DRUMS) }
-    }
+    /** The crashes and fills the song plays: their scene, and the parts of the song that play it. */
+    private fun barCopies(p: Project): Map<Int, List<Int>> = p.song.indices.groupBy { i ->
+        p.song[i].play[SongPart.DRUMS]?.takeIf { p.allScenes.getOrNull(it)?.let(::isBarCopy) == true } ?: -1
+    }.filterKeys { it >= 0 }
 
     /**
      * [scenes] ([before]'s, moved to new chords) with the Sub and the second bass that doubled a bass

@@ -528,7 +528,8 @@ internal fun MySoundEditor(s: com.pocketstudio.model.MySound, actions: LibraryAc
                         if (kind != s.kind) actions.setMineKind(s.id, kind)
                     },
                     modifier = Modifier.testTag("library_mine_save"),
-                ) { Text(tr("Enregistrer"), maxLines = 1, softWrap = false) }
+                    // AIL-46: « Enregistrer » is the microphone's word in some languages.
+                ) { Text(tr("Garder"), maxLines = 1, softWrap = false) }
             }
         }
     }

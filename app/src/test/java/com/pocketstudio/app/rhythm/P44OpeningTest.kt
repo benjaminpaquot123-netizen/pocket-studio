@@ -109,4 +109,38 @@ class P44OpeningTest {
 
     @Test
     fun control_aPassageJoinedForTheFirstTimeLeavesNothing() = assertEquals(emptySet<String>(), joinedFiles { it })
+
+    // --- The song back from its copy: S-76-2, N-n10-1, S-n4-3
+
+    /** [p] back from its copy, its files damaged. */
+    private fun back(p: Project): String {
+        store.save(id, p)
+        for (f in listOf(ProjectStore.MAIN, ProjectStore.BACKUP)) File(folder, f).writeText("{\"name\":")
+        return open().notice.orEmpty()
+    }
+
+    private val came = "« Voix » était abîmé : il est revenu, repris de sa dernière sauvegarde."
+    private val oneSound = "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau."
+
+    private fun Project.pad(file: String) = copy(drums = drums.copy(lanes = drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(sample = PadSample(file, "Coup")) else l }))
+
+    @Test
+    fun aSoundAndAnOldTakeMissingAreBothSaid() {
+        val p = song(2).pad("coup.wav")
+        File(samples, "take1.wav").delete()
+        assertEquals("$came $oneSound ${ProjectOpening.takesGoneNotice(1)}", back(p))
+    }
+
+    @Test
+    fun onlyASoundMissing() = assertEquals("$came $oneSound", back(song(2).pad("coup.wav")))
+
+    @Test
+    fun twoSoundsMissing() {
+        val p = song(2).pad("coup.wav")
+        File(samples, "take2.wav").delete()
+        assertEquals("$came 2 sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.", back(p))
+    }
+
+    @Test
+    fun control_nothingMissing() = assertEquals(came, back(song(2)))
 }

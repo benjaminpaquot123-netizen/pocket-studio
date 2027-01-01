@@ -700,6 +700,8 @@ fun TimelineScreen(
     // V2-201, V2-420: the part asked for while the song plays, named until it starts, as in the plain view.
     var asked by remember { mutableStateOf(-1) }
     LaunchedEffect(ui.playing, ui.upcoming) { if (!ui.playing || ui.upcoming != asked) asked = -1 }
+    // Looped alone, it is still the one that comes next once it plays: its start drops the word all the same.
+    LaunchedEffect(ui.songIndex) { if (ui.songIndex == asked) asked = -1 }
     // The part playing asked again may be all the song: the word then goes by itself.
     LaunchedEffect(asked) { if (asked >= 0 && asked == ui.songIndex) { kotlinx.coroutines.delay(GESTURE_SAID_MS); asked = -1 } }
     // The word said after a touch, with its turn: the same word said again stays as long as a new one.

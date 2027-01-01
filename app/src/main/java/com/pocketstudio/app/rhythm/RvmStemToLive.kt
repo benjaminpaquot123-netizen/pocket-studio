@@ -9,7 +9,6 @@ import com.pocketstudio.app.rhythm.RhythmViewModel.RemixCut
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.DefaultNames
-import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -35,7 +34,7 @@ internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
         return
     }
     val label = tr(STEM_LABELS.getOrElse(stem) { "Piste" })
-    if (project.value.live.size <= pad) setLiveSize(LivePads.SIZES.first { it > pad })
+    // C18-remix-96: the grid grows with the sound that lands on it ([putOnLivePad]), so one « Annuler » takes both back.
     _sampleTask.value = SampleTask.Busy(tr("%1\$s vers le pad live %2\$d…", label, pad + 1), false)
     viewModelScope.launch {
         try {

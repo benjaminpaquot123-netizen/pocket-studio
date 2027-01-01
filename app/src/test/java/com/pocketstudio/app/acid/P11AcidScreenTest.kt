@@ -176,5 +176,22 @@ class P11AcidScreenTest {
         assertTrue("the title: ${texts().filter { "CASE" in it }}", "MESURE 2 · CASE 1" in texts())
     }
 
+    /** V2-282: « Je distingue d'un coup d'œil les notes à écrire de celles déjà écrites » : their edge is dashed. */
+    @Test
+    fun aNoteToWriteHasADashedEdge() {
+        acid = acid.copy(steps = acid.steps.toMutableList().also { it[2] = AcidStep(note = 0, gate = true) })
+        TutoHints.active = true
+        TutoHints.acid = mapOf(5 to AcidStep(note = 3, gate = true))
+        show()
+        fun gaps(step: Int): Int {
+            val b = compose.onNodeWithTag("acid_step_$step", useUnmergedTree = true).captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
+            // Along the left edge, between the round corners: how often the colour of the line comes and goes.
+            val column = (b.height / 5..b.height * 4 / 5).map { y -> b.getPixel(1, y) }
+            return column.zipWithNext().count { (a, c) -> a != c && distance(a, c) > 60 }
+        }
+        assertTrue("the edge of a note to write is one line: ${gaps(5)}", gaps(5) >= 3)
+        assertEquals("a written one's is", 0, gaps(2))
+    }
+
     private fun distance(a: Int, b: Int) = listOf(16, 8, 0).sumOf { kotlin.math.abs(((a shr it) and 255) - ((b shr it) and 255)) }
 }

@@ -8,6 +8,7 @@ import com.pocketstudio.model.heardSceneSteps
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.sceneSteps
+import com.pocketstudio.model.switchScene
 import kotlinx.coroutines.flow.map
 
 // Which part is heard and which one is shown. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -128,8 +129,43 @@ internal fun RhythmViewModel.barNow(): Int {
 /** The scene the engine plays now (another one than [p]'s while staying on a scene during the song). */
 internal fun RhythmViewModel.engineScene(p: Project): Int = if (editsWait) heardScene ?: p.scene else p.scene
 
-/** The screens follow the scene the engine swaps in (always, except while staying on a scene during the song). */
-internal fun RhythmViewModel.screensFollow(ui: SessionUi): Boolean = _followSong.value || (ui.songIndex < 0 && ui.queued < 0)
+/**
+ * S-36-1: a finger on the grid's cells. The hit is put when it lifts: until then the screens stay on the part where the touch
+ * began; they catch up once it is up. Main thread.
+ */
+internal object HeldCells {
+    var down: Boolean = false
+        private set
+    private var onceUp: (() -> Unit)? = null
+
+    fun press() {
+        down = true
+        onceUp = null
+    }
+
+    fun letGo() {
+        down = false
+        onceUp.also { onceUp = null }?.invoke()
+    }
+
+    /** [then] runs once the finger is up (the last one asked only). */
+    fun afterwards(then: () -> Unit) {
+        onceUp = then
+    }
+}
+
+/** The screens follow the scene the engine swaps in (always, except while staying on a scene during the song, or a finger on a cell). */
+internal fun RhythmViewModel.screensFollow(ui: SessionUi): Boolean {
+    val follow = _followSong.value || (ui.songIndex < 0 && ui.queued < 0)
+    if (!follow || !HeldCells.down) return follow
+    HeldCells.afterwards {
+        val heard = heardScene
+        if (_transport.value.playing && heard != null && heard != project.value.scene && screensFollow(_sessionUi.value)) {
+            session.showQuietly { it.switchScene(heard) }
+        }
+    }
+    return false
+}
 
 /**
  * Stopped: ▶ then plays the song from where scene [index] first plays in it (the start point the top indicator

@@ -1007,10 +1007,13 @@ private fun StepGrid(
             // Seen before the cells, let go after them: a cell's tap or long press still finds its own bar.
             awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
             heldBar = barNow
+            // S-36-1: the song may change part under the finger: the hit goes to the part where the touch began.
+            HeldCells.press()
             try {
                 do { val event = awaitPointerEvent(PointerEventPass.Final) } while (event.changes.any { it.pressed })
             } finally {
                 heldBar = -1
+                HeldCells.letGo()
             }
         }
     }

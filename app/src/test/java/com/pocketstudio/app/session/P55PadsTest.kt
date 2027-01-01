@@ -48,4 +48,18 @@ class P55PadsTest {
         compose.onNodeWithTag("live_card_stop").assertIsDisplayed().performClick()
         assertEquals(1, stopped)
     }
+
+    @Test
+    fun thePadBeingChosenIsNamedByItsPageAndNumber() {
+        card(32, editing = 18)
+        assertTrue("the pad by its page", says("son du pad B3"))
+        assertTrue("« pad 19 » is still said", !says("pad 19") && !says("Pad 19"))
+    }
+
+    @Test
+    fun theOpenPadIsNamedByItsPageAndNumber() {
+        card(32, editing = 31)
+        assertTrue("the pad by its page", says("Pad B16"))
+        assertTrue("« pad 32 » is still said", !says("ad 32"))
+    }
 }

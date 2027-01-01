@@ -117,7 +117,13 @@ class LivePadsActions(
     /** « Enregistrer »: the microphone onto this pad until [stopRecord] (null: not offered). */
     val record: ((Int) -> Unit)? = null,
     val stopRecord: () -> Unit = {},
+    /** V1-140: silences a hit that left with the finger, when the same touch opens the pad's settings (null: only one still waiting is taken back). */
+    val cut: ((Int) -> Unit)? = null,
 )
+
+/** V2-335: why the pads cannot be fewer: the next smaller size would hide a sound (null: nothing to explain). */
+internal fun whyNotFewer(pads: LivePads): String? =
+    if (pads.size > LivePads.SIZES.first() && pads.stepped(-1) == pads.size) tr("La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.") else null
 
 /** A pad's length in the project's bars, in Pad Live's words (« 1 mes. », « 3 temps » when it is not whole bars). */
 private fun beatsLabel(beats: Int, beatsPerBar: Int): String {
@@ -179,6 +185,9 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
                     modifier = Modifier.testTag("live_size_$size"),
                 )
             }
+        }
+        whyNotFewer(ui.pads)?.let {
+            Text(it, Modifier.testTag("live_pads_why"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
         (0 until ui.pads.size step 4).forEach { start ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

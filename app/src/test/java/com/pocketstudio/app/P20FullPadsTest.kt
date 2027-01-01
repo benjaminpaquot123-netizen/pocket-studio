@@ -56,6 +56,7 @@ class P20FullPadsTest {
     private val calls = ArrayList<String>()
     private var pads by mutableStateOf(LivePads(8))
     private var states by mutableStateOf(List(LivePads.ALL) { 0 })
+    private var cut: ((Int) -> Unit)? = null
     private var playing by mutableStateOf(true)
 
     private fun full(card: Boolean = false) {
@@ -63,7 +64,7 @@ class P20FullPadsTest {
             androidx.compose.runtime.key(shownLang) {
                 PocketStudioTheme {
                     val ui = LivePadsUi(pads, states, editing = null)
-                    val actions = LivePadsActions(tap = { calls += "tap $it" }, stopAll = { calls += "stop all" }, edit = { calls += "edit $it" }, setSize = { calls += "size $it" })
+                    val actions = LivePadsActions(tap = { calls += "tap $it" }, stopAll = { calls += "stop all" }, edit = { calls += "edit $it" }, setSize = { calls += "size $it" }, cut = cut)
                     if (card) LivePadsCard(ui, actions)
                     else LivePadsFullScreen(ui, actions, close = {}, tempoBpm = 120.0, beatsPerBar = 4, playing = playing, clockOf = { 45 }, effects = { m -> Box(m) })
                 }
@@ -156,6 +157,21 @@ class P20FullPadsTest {
         compose.waitForIdle()
         assertEquals("its settings", 1, nodes("live_pad_chooser").size)
         assertEquals("struck, then taken back before it sounds", listOf("tap 2", "tap 2"), calls)
+    }
+
+    /** A page that can silence one pad ([LivePadsActions.cut]): the hit is cut, sounding or not, never struck again. */
+    @Test
+    fun aHitHeldForItsSettingsIsSilencedWhenThePageCan() {
+        cut = { calls += "cut $it" }
+        pads = LivePads(8).with(2, LiveClip("c.wav", "Impact", 4, oneShot = true))
+        full()
+        compose.onNodeWithTag("live_full_pad_2").performTouchInput { down(center) }
+        states = states.toMutableList().also { it[2] = 2 }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.onNodeWithTag("live_full_pad_2").performTouchInput { up() }
+        compose.waitForIdle()
+        assertEquals("its settings", 1, nodes("live_pad_chooser").size)
+        assertEquals(listOf("tap 2", "cut 2"), calls)
     }
 
     /** Witness: already sounding, a second touch would strike it again. */

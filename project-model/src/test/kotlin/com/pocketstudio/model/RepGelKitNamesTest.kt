@@ -7,7 +7,7 @@ import org.junit.Test
 
 /** REP-GEL, S-n9-2: « Le nom de mon kit se lit en entier sur sa puce et sur ses pads. », live pads, audio takes and layers too. */
 class RepGelKitNamesTest {
-    private val kit = "Ma grosse batterie du dimanche"
+    private val kit = "Ma très grosse batterie du dimanche"
     private val name = DefaultNames.kitPad(kit, 0)
 
     @Test

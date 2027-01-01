@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertTextEquals
@@ -80,6 +83,26 @@ class P58SoundBrowserTest {
         show(listOf(ready.copy(name = "Mon son 1", fx = Channel())), starred = listOf(ready))
         favorites()
         compose.onNodeWithTag("synth_sounds_fav_0").assertExists()
+        compose.onNodeWithTag("synth_sounds_0").assertExists()
+    }
+
+    /** « Remplacer » on the sound kept, its name unchanged, the list on screen: the starred one comes back at once. */
+    @Test
+    fun aKeptSoundReplacedWithEffectsGivesTheStarredOneBack() {
+        var kept by mutableStateOf(listOf(ready.copy(name = "Mon son 1")))
+        compose.setContent {
+            PocketStudioTheme {
+                CompositionLocalProvider(LocalPresetStars provides SoundMarksUi(favorites = listOf(keyOf(presetMark(ready))!!), toggle = {})) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        SoundBrowser(SoundBrowserUi(SoundCategories.SYNTH, SoundLibrary.SYNTH, kept, current = null, tag = "synth_sounds", save = {}))
+                    }
+                }
+            }
+        }
+        favorites()
+        compose.onAllNodesWithTag("synth_sounds_0").assertCountEquals(0)
+        compose.runOnIdle { kept = kept.map { it.copy(fx = Channel()) } }
+        compose.waitForIdle()
         compose.onNodeWithTag("synth_sounds_0").assertExists()
     }
 

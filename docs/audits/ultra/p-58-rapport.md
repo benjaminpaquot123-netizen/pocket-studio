@@ -1,5 +1,5 @@
 # P-58 : rapport (noms donnés par l'appli, barres, volets)
-Branche `eq/p-58`, base `c9d7cb613453f79c805df867be5529ade65857cd`. Dernier code : `d0d7128f7eb08bf57cd7b02d5b3a142c0fd5b21d`.
+Branche `eq/p-58`, base `c9d7cb613453f79c805df867be5529ade65857cd`. Dernier code : `c9e305a09876e47a353f48bc2d9bc257e395b627`.
 État : 21 points ; 17 tentés, dont 3 partiels ; 3 déjà faits ; 1 non pris.
 
 tests: P58DownloadTest, P58FirstOpeningTest, P58FoldTitleTest, P58HomeTest, P58SoundBrowserTest, P58WordsTest
@@ -22,14 +22,14 @@ Tests du modèle, à part : `P58NamesTest`, `P58TracksTest`.
 | S-30-2 | « Deux téléchargements du même modèle partent ensemble : le fichier obtenu est bon. » | tenté |
 | S-89-3 | « Le bouton pour regarder un ancien son avec ses effets dit ce qu'il fait, pas « Déjà dans tes favoris ». » | tenté (le message qui suit la touche n'a pas changé, voir plus bas) |
 | S-n7-5 | « Je déplace la lecture au milieu d'une mesure : la barre du haut dit aussi le temps. » | non pris : la cause est dans `PlayStrip.kt` et `RvmPlayedPart.kt`, hors de la fiche |
-| S-accueil-2 | « Je reviens à l'accueil après un arrêt de l'appli ou un changement de projet dans Pad Live : la page est à la même hauteur. » | tenté |
+| S-accueil-2 | « Je reviens à l'accueil après un arrêt de l'appli ou un changement de projet dans Pad Live : la page est à la même hauteur. » | tenté (un reste mineur, voir plus bas) |
 | S-mots-1 | « Japonais et chinois à 130 % : le titre du volet des pas n'est pas coupé. » | tenté |
 | S-planche-1 | « Le Guide écrit le vrai chemin des sons du mode où je suis. » | déjà fait, preuve : `P58WordsTest#theGuideWritesThePathOfTheMode`, vert d'emblée |
 | S-retour-1 | « Le bouton « ← » dit où il me ramène vraiment (Mix, Rythme, Synthé, Envoyer, Timeline). » | tenté |
 | N-tuto4-2 | « Page Live, musique arrêtée : « départ » nomme la partie que ▶ de cette page va jouer. » | déjà fait, preuve : `P58WordsTest#theLivePageNamesThePartItsButtonPlays`, vert d'emblée |
 | N-approot-2 | « J'étoile un son tout fait puis je le garde : il n'est qu'une fois dans « Favoris ». » | tenté |
 | S-70-1 | « En 3/4 ou en 2/4, j'ajoute ma première piste : sa boucle fait la longueur de la partie, pas 16 pas. » | tenté |
-| S-n9-2 | « Le nom de mon kit se lit en entier sur sa puce et sur ses pads. » | partiel : les pads live et les pistes audio gardent 40 lettres au plus |
+| S-n9-2 | « Le nom de mon kit se lit en entier sur sa puce et sur ses pads. » | partiel : les pads live et les pistes audio gardent 40 lettres au plus, et la tuile d'un ancien kit n'est plus cochée |
 
 corrige: S-66-4 | gravité: mineur
 corrige: S-66-5 | gravité: mineur
@@ -93,12 +93,30 @@ chemin: Rythme, volet des pas | test: P58FoldTitleTest#theStepsTitleIsWholeWithT
 - `165cfe8c59` rouge: the steps' title is not cut in Japanese and Chinese at 130 % (S-mots-1, P58FoldTitleTest#theStepsTitleIsWholeWithThePhonesLargeFont)
 - `d0d7128f7e` vert: the steps' title is not cut in Japanese and Chinese at 130 % (S-mots-1, P58FoldTitleTest#theStepsTitleIsWholeWithThePhonesLargeFont)
 - `0b61895904` docs: red seen for the 17 greens of P-58, and its decisions
+- `169f3b6b6d` docs: P-58 report
+- `e59c48af4a` rouge: a copied track gets no curve of an effect replaced since (S-90-3, P58TracksTest#theCopyKeepsNoCurveOfAnEffectReplacedSince)
+- `7a061da8bb` vert: a copied track gets no curve of an effect replaced since (S-90-3, P58TracksTest#theCopyKeepsNoCurveOfAnEffectReplacedSince)
+- `f5c51a33ee` rouge: a song opened from My projects leaves no height to the home (S-accueil-2, P58HomeTest#aSongOpenedFromMyProjectsLeavesNoHeight)
+- `16d8a63f62` vert: a song opened from My projects leaves no height to the home (S-accueil-2, P58HomeTest#aSongOpenedFromMyProjectsLeavesNoHeight)
+- `a181283c11` rouge: a starred sound kept with effects stays in Favoris (N-approot-2, P58SoundBrowserTest#aStarredSoundKeptWithEffectsStaysInFavoris)
+- `b9e0c05965` vert: a starred sound kept with effects stays in Favoris (N-approot-2, P58SoundBrowserTest#aStarredSoundKeptWithEffectsStaysInFavoris)
+- `6b6ba8a837` docs: red seen for 3 more greens of P-58, decisions corrected
+- `9d14682711` rouge: the starred sound is back when its kept one is replaced (N-approot-2, P58SoundBrowserTest#aKeptSoundReplacedWithEffectsGivesTheStarredOneBack)
+- `e095cd0d57` vert: the starred sound is back when its kept one is replaced (N-approot-2, P58SoundBrowserTest#aKeptSoundReplacedWithEffectsGivesTheStarredOneBack)
+- `39a4d5ed2d` docs: red seen for the last green of P-58, decisions
+- `05fb2ec3b9` test: the kit's name rules tried on names longer than the new room (S-n9-2)
+- `536775b358` test: a kit name saved ended at eighteen signs is not cut again (S-n9-2)
+- `8a67e6b0aa` rouge: a starred sound of another list shows its own name (N-approot-2, P58SoundBrowserTest#theStarredSoundOfAnotherListHasItsOwnName)
+- `c9e305a098` vert: a starred sound of another list shows its own name (N-approot-2, P58SoundBrowserTest#theStarredSoundOfAnotherListHasItsOwnName)
+- `d13b1aeae5` docs: red seen for the last green of P-58, decisions
+- `8ea22653aa` docs: P-58 decision on an older kit's tile
 
-Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une par vert (17), chacun rejoué sur son parent : les tests du modèle entiers du lot pour un défaut du modèle, toutes les classes P58 de l'appli pour les autres. Le rouge écrit en clair est celui du défaut du commit.
+Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une par vert (22), chacun rejoué sur son parent : les tests du modèle entiers du lot pour un défaut du modèle, toutes les classes P58 de l'appli pour les autres. Le rouge écrit en clair est celui du défaut du commit.
 
 ## Ancien test changé
 - `C18t66DefaultNamesTest` : « Snare (pad 9) » et « 클랩 (pad 9) » quittent la liste des noms traduits. Phrase qui les remplace : S-66-5, « Un son que j'ai nommé moi-même « Snare (pad 9) » garde son nom dans toutes les langues. » « Reste 1 » quitte la liste des noms jamais traduits : S-66-4, « Les noms donnés par l'appli (« Sélection Reggaeton », « Reste 1 ») s'affichent dans ma langue. »
 - `C18tN9NamesTest#aKitNameTooLongEndsOnceAfterAWord` et `C18t66KitNameTest` : le nom d'un kit a plus de place. Phrase : S-n9-2, « Le nom de mon kit se lit en entier sur sa puce et sur ses pads. »
+- `C18t65KitTest` : mêmes règles de coupe, essayées sur des noms de plus de 43 lettres, et un test de plus : « Un kit au nom vraiment long » se lit en entier. Un nom enregistré avec l'ancienne place, fini par « … », a aussi son test. Même phrase. Trouvé rouge seulement au dernier tour complet : il manquait à mes listes de classes.
 - `RepApprootPresetStarsTest#theKeptAndTheStarredShareOneFolder` : il étoilait et gardait le même son et l'attendait deux fois. Il garde maintenant un autre son. Phrase : N-approot-2, « J'étoile un son tout fait puis je le garde : il n'est qu'une fois dans « Favoris ». »
 - `RepMotsWholeWordsTest` : l'exception du titre du volet des pas est retirée, le test est plus sévère. Phrase : S-mots-1, « Japonais et chinois à 130 % : le titre du volet des pas n'est pas coupé. »
 
@@ -106,10 +124,24 @@ Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une pa
 - **S-n7-5** (`ui/PlayStrip.kt` et `rhythm/RvmPlayedPart.kt`, hors de la fiche) : `beat: Int? = null` dans `PlayPosition` ; `BarsFitting(pos.bar, pos.bars, pos.beat, color)` dans `PlayStrip.kt` (l. 415, 476, 487, 489) ; dans `RvmPlayedPart.kt`, un flux du temps à côté de `playBar` (`pollPositionBody` l. 105, `barNow` l. 113, où le reste de la division est perdu) ; puis `stripPosition` de `UnderTopBar.kt` (l. 136) le passe.
 - **S-t17sons-3, à la source** (`SoundLibraryViewModel.kt`, l. 1441, hors de la fiche) : il enregistre encore le nom traduit suivi de « + ». Voulu : enregistrer le nom français, que `DefaultNames.shown` traduit. Un seul mot étranger (« Snare + ») ne bouge pas : il peut être de l'utilisateur.
 - **S-89-3, le message après la touche** (`RvmKeptSounds.kt`, l. 62 et 71, hors de la fiche) : il dit encore « Ce son est déjà dans tes favoris ». Voulu, quand `markedDry` vient d’écrire : dire que le son est gardé sans effets.
-- **S-n9-2, pads live et pistes audio** (`LivePads`, `AudioClip`, hors de la fiche) : leur limite de 40 signes devrait passer à 60, comme `PadSample.MAX_NAME`.
+- **S-n9-2, pads live, pistes audio et couches** (`LivePads.kt` l. 58, `AudioTracks.kt` l. 177, `Project.kt` l. 766, hors de la fiche) : leur limite est de 40 signes. Depuis ce lot, un nom « kit · pad » peut aller jusqu'à 60. Au-delà de 40, il y est coupé net : le nom du pad est amputé et ne se traduit plus. Avant ce lot, c'est le nom du kit qui était raccourci. Voulu : `DefaultNames.fitted(name, 40)` à ces trois endroits, ou la limite à 60 comme `PadSample.MAX_NAME`.
+- **S-n9-2, la tuile d'un ancien kit** (`KitAndPadSheets.kt`, l. 194, hors de la fiche ; régression mineure due à ce lot) : un de mes kits de plus de 23 lettres, posé avant ce lot, garde son nom raccourci dans le morceau. Sa puce se lit comme avant, mais sa tuile dans « Kit ▾ » n'est plus cochée, jusqu'à ce que je le repose. Voulu, un repli à part après ce `singleOrNull`, pour ne décocher aucune autre tuile : `?: kits.singleOrNull { current.endsWith("…") && it.name.startsWith(current.removeSuffix("…")) }`.
 - **S-76-5** : une piste ne garde que 24 signes. Au-delà de 23, la marque invisible se perd et le nom reste dans la langue où il a été posé. Voulu : garder la marque à part du nom, dans le projet.
 
 ## À savoir
+- S-90-3 et S-accueil-2 ont deux paires rouge/vert, N-approot-2 quatre : les relectures neuves y avaient trouvé des cas oubliés.
+- **S-accueil-2, reste mineur** : après Pad Live, j'ouvre un morceau depuis « Mes projets », puis l'accueil : il s'ouvre à l'ancienne hauteur, pas en haut. De même si l'appli est arrêtée pendant la page. La cause est dans des fichiers interdits : `AppRootHome.kt` (l. 70) et `AppRootProjects.kt` (l. 124) appellent le même `launch.settled()`. Voulu : dans `switchProject`, un `launch.settled(song = id)` qui oublie la hauteur, sauf quand l'appel vient de `openPadLiveHome`.
 - `RepMotsWholeWordsTest#liveFont` était déjà rouge sur la base `c9d7cb6134`, rejoué avant tout changement : « Pads van het nummer » sur 2 lignes dans `live_tab_Pads` (nl, es, de, ar). Le texte vient de `p_55.json` (P-55). Pas touché.
 - S-mots-1 : le titre d'un volet rapetisse dès que la taille du téléphone multipliée par celle de l'appli atteint 130 %. Cela vaut pour tous les volets.
 - Trois méthodes vertes d'emblée (S-planche-1, N-tuto4-2 et leur contrôle) sont entrées avec le commit rouge de S-retour-1, dans la même classe.
+
+## Vérifications de fin
+- `:project-model:test` en entier (`39a4d5ed2d`, le modèle n'a pas changé depuis) : 2 727 tests, 0 rouge, 1 sauté (`VoiceNotesFileCheck`, pas du lot).
+- Appli, P58 et classes des fichiers touchés (`39a4d5ed2d`) : 995 tests, 4 rouges : `RepMotsWholeWordsTest#liveFont` (base) et trois de `C18t65KitTest`, adaptés depuis (voir « Ancien test changé »).
+- Rejoué sur `d13b1aeae5` : `C18t65KitTest`, `C18t66KitNameTest`, `C18tN9NamesTest`, P58 et toutes les classes qui nomment le navigateur de sons : 280 tests, 0 rouge.
+- `scripts/bench/garde-transverse.sh` sur ce même code : verte, 48 classes, 757 tests.
+- `scripts/bench/selftest.sh` sur `d13b1aeae5` : vert, 401 verts, 0 rouge, 168 sautés (liste connue du banc).
+- Pas vu : aucun siège IA, aucun balayage du tuto, rien sur un vrai téléphone.
+
+## Ce qui n'est pas vert
+- `RepMotsWholeWordsTest#liveFont` (base, P-55).

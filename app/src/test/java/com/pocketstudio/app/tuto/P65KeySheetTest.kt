@@ -47,18 +47,35 @@ internal class P65KeySheetTest : P65Screen() {
         return if (r.height < b.size.height - 1f || b.size.height == 0) "shows $r of ${b.size}" else null
     }
 
-    private fun everywhere() {
+    /** A sheet is a window of its own: it reads the phone's text size ([Config]), never the one [show] gives. */
+    private fun everywhere(f: Float) {
         val wrong = ArrayList<String>()
-        for (l in listOf(Lang.FR, Lang.DE, Lang.KO, Lang.AR)) for (f in listOf(1f, 1.3f, 2f)) { open(l, f); fault()?.let { wrong += "$l at $f: $it" } }
+        for (l in listOf(Lang.FR, Lang.DE, Lang.KO, Lang.AR)) {
+            open(l, f)
+            assertEquals("the sheet's text size", f, layouts().first().layoutInput.density.fontScale, 0.01f)
+            fault()?.let { wrong += "$l at $f: $it" }
+        }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
 
     @Test
-    fun theWayBackIsInSightAtOpening() = everywhere()
+    fun theWayBackIsInSightAtOpening() = everywhere(1f)
+
+    @Test
+    @Config(fontScale = 1.3f)
+    fun theWayBackIsInSightAt130() = everywhere(1.3f)
+
+    @Test
+    @Config(fontScale = 2f)
+    fun theWayBackIsInSightAt200() = everywhere(2f)
 
     @Test
     @Config(qualifiers = "w640dp-h360dp-land-xhdpi")
-    fun theWayBackIsInSightOnItsSide() = everywhere()
+    fun theWayBackIsInSightOnItsSide() = everywhere(1f)
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-xhdpi", fontScale = 2f)
+    fun theWayBackIsInSightOnItsSideAt200() = everywhere(2f)
 
     /** Off until the key asked for is there, then one touch goes back; the chips did not move. */
     @Test

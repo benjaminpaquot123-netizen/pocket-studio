@@ -1564,7 +1564,8 @@ class TutoController(
         // C18T-53, V1-255: the song changed since « Suivant » too soon: the user is on the step again, its instruction back.
         // C18T-N11: worked on since, it is warned of again before it is left.
         // The warning may be off already (the panel folded, « Je le fais »): the change counts all the same.
-        if (skipSaid == now.current.id && warnedAt.let { it !== p && it != p }) {
+        // P-11, S-n11-7: renamed only, it is the song the warning was read on.
+        if (skipSaid == now.current.id && warnedAt.let { it !== p && it?.copy(name = p.name) != p }) {
             if (now.tooSoon) _ui.value = now.copy(made = null)
             skipSaid = null
         }

@@ -1,10 +1,10 @@
 # Relecture P-14
-relu : fd4d0c9d3acb5dea51159ad88e8238e0fe832f7c
+relu : d5007d1d517d39c75373183d81a287f66167b55b
 
 ## Méthode
 Deux relecteurs neufs, en lecture seule, qui n'ont écrit ni le code ni les tests et n'ont lancé aucun test.
 1. Le premier a relu tout le code, les textes et les tests en plusieurs passes : `adb417107f`, puis `3fda44dc0c`, puis chaque correction qui en est sortie, jusqu'à `2a12382bc7`. Aucun code n'a changé depuis.
-2. Le second a relu le rapport, les décisions et les 25 dossiers de preuves sur `55a3b93363`. Depuis, seuls ses constats 2 et 3 ci-dessous ont été repris dans le rapport ; ces retouches n'ont pas été relues, ni le dossier du balayage du tuto (`sieges/petites/controle/tuto-sweep/`), ajouté ensuite à la demande du pré-vol.
+2. Le second a relu le rapport, les décisions et les 25 dossiers de preuves sur `55a3b93363`. Depuis, seuls ses constats 2 et 3 ci-dessous ont été repris dans le rapport ; ces retouches n'ont pas été relues, ni le dossier du balayage du tuto (`sieges/petites/controle/tuto-sweep-14-lot/`), ajouté ensuite à la demande du pré-vol.
 
 ## Constats sur le code
 1. **Moyen, corrigé** (`3452ec740e`), `RvmUseInstrument.kt` : le volume réglé se perdait en passant par un instrument de pack.
@@ -61,5 +61,12 @@ rouge constaté : 45147f64b36f5f62742e0a1ddb4bc9b335868e6f : rejoué sur 14a4c35
 - Les relecteurs n'ont rejoué aucun test : ils ont lu les preuves.
 - Rien n'a été essayé sur un vrai téléphone.
 - N-76b-1 est prouvé sur le composant de recherche, pas sur l'écran entier.
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Relecteurs neufs, en lecture seule, sans rejouer de test.
+1. La fusion `983aa7743c` (P-49 et les lots du paquet 56 repris dans la branche) : 0 bloquant, 0 grave ; les comportements des deux côtés sont gardés.
+2. Le seul code arrivé ensuite est le geste changé de `P49CutAskTest`, relu avec P-49 : 0 bloquant, 0 grave. La dernière fusion n'apporte que des textes (vérifié par comparaison).
+3. La section « Relais du paquet 56 » du rapport, écrite ensuite, n'a pas été relue.
 
 Verdict : 0 bloquant, 0 grave

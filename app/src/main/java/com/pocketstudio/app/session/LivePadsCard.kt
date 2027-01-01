@@ -195,6 +195,8 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
             }
         }
         ui.busy?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        // S-57-6: a pad recorded from this card shows it runs, and stops here, as in the full screen's chooser.
+        ui.recording?.let { RecordingRow(it, actions.stopRecord) }
         if (ui.editing == null) {
             Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { actions.edit(seen ?: 0) }, modifier = Modifier.weight(1f).fillMaxHeight().testTag("live_edit")) {
@@ -256,6 +258,22 @@ private fun LivePad(i: Int, clip: LiveClip?, beatsPerBar: Int, state: Int, selec
                 )
             }
         }
+    }
+}
+
+/** The microphone records a pad: a red dot, the time, and « Arrêter ». */
+@Composable
+private fun RecordingRow(secs: Float, stop: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Neon.SurfaceHigh).padding(12.dp).testTag("live_card_recording"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(14.dp).clip(RoundedCornerShape(7.dp)).background(Neon.Red))
+        Text(
+            tr("Enregistrement… %s s", "%.1f".format(com.pocketstudio.model.i18n.I18n.lang.locale, secs)),
+            Modifier.padding(start = 10.dp).weight(1f), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary,
+        )
+        androidx.compose.material3.Button(onClick = stop, modifier = Modifier.testTag("live_card_stop")) { Text(tr("Arrêter")) }
     }
 }
 

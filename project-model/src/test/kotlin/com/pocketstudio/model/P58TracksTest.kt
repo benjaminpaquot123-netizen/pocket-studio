@@ -50,4 +50,16 @@ class P58TracksTest {
         assertTrue("the copy, part 2", back.song[1].plays(copy))
     }
 
+    /** S-70-1: in 3/4 and in 2/4, the first track added to an empty project loops over the part, not over 16 steps. */
+    @Test
+    fun theFirstTrackAddedIsAsLongAsThePart() {
+        for (beats in 2..3) for (gone in listOf(false, true)) for (bars in 1..2) {
+            val new = Project(firstTrackHidden = gone).withBeatsPerBar(beats)
+            val p = if (bars == 1) new else new.copy(drums = new.drums.copy(steps = beats * 4 * bars))
+            val steps = beats * 4 * bars
+            val q = p.addTrack()!!
+            assertEquals("$beats/4, $bars bar(s), first track gone: $gone", steps, q.tracks.last().notes.steps)
+            assertEquals("$beats/4, $bars bar(s), saved", steps, q.sanitized().tracks.last().notes.steps)
+        }
+    }
 }

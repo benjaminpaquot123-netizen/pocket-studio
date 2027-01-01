@@ -96,7 +96,8 @@ class C18tN11MotsTest {
         val flow = MutableStateFlow(TutoTarget.of("techno")!!.blank())
         val c = warned(flow)
         val step = c.ui.value!!.current.id
-        flow.value = flow.value.copy(name = "x")
+        // P-11, S-n11-7 (« Je renomme mon morceau : « Suivant » ne me redonne pas un avertissement déjà lu. »): a name is no change any more, a tempo is.
+        flow.value = flow.value.copy(tempoBpm = flow.value.tempoBpm + 1)
         await("the look after the change") { !c.ui.value!!.tooSoon }
         c.next(); idle()
         assertEquals("still on the step", step, c.ui.value!!.current.id)
@@ -113,7 +114,7 @@ class C18tN11MotsTest {
         val step = c.ui.value!!.current.id
         c.toggleOpen(); idle()
         assertFalse("witness: the warning is off", c.ui.value!!.tooSoon)
-        flow.value = flow.value.copy(name = "x")
+        flow.value = flow.value.copy(tempoBpm = flow.value.tempoBpm + 1)
         repeat(30) { idle(50); Thread.sleep(5) }
         c.next(); idle()
         assertEquals("still on the step", step, c.ui.value!!.current.id)

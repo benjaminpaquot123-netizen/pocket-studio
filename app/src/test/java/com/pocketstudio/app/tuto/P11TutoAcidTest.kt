@@ -141,6 +141,34 @@ internal abstract class P11Tuto {
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h640dp")
 internal class P11TutoAcidTest : P11Tuto() {
+    /** S-n11-7: « Je renomme mon morceau : « Suivant » ne me redonne pas un avertissement déjà lu. » */
+    @Test
+    fun aSongRenamedIsNotWarnedOfAgain() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        val step = c.u.current.id
+        c.next()
+        assertTrue("witness: warned once", c.u.tooSoon)
+        idle(1_000)
+        flow.value = flow.value.copy(name = "Ma chanson")
+        settleQuiet()
+        c.next()
+        assertTrue("« Suivant » stays on the step, warned of again", c.u.current.id != step)
+    }
+
+    /** Control (C18T-N11): the song worked on since, it is warned of again. */
+    @Test
+    fun control_aNoteWrittenSinceIsWarnedOfAgain() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        val step = c.u.current.id
+        c.next()
+        idle(1_000)
+        flow.value = mine(flow.value).copy(name = "Ma chanson")
+        settleQuiet()
+        c.next()
+        assertEquals(step, c.u.current.id)
+        assertTrue(c.u.tooSoon)
+    }
+
     /** S-n11-4: « « Montre-moi » et « Écris-moi une ligne » me préviennent avant de remplacer ma ligne 303. » */
     @Test
     fun writeMeALineWarnsBeforeReplacingMine() {

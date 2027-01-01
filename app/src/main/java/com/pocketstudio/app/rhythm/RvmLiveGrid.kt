@@ -5,7 +5,9 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LiveCells
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.LiveState
+import com.pocketstudio.model.Scene
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.liveRowsShown
 
 // Live grid: start and stop of the cells. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -66,7 +68,11 @@ internal fun RhythmViewModel.launchPadBody(key: String, scene: Int) {
 
 /** « ▶ A · Refrain »: the whole scene from the next launch line (stopped: it starts now). */
 internal fun RhythmViewModel.launchRowBody(scene: Int) {
-    if (scene !in project.value.allScenes.indices) return
+    if (scene !in project.value.allScenes.indices) {
+        // C18-live-114: a letter with no brick says so, never a silent touch.
+        _notice.value = tr("La brique %s est vide : touche une de ses cases pour la remplir.", Scene.NAMES.getOrElse(scene) { "?" })
+        return
+    }
     if (heldByVoiceTake()) return
     if (!_transport.value.playing) {
         startLive(scene, LiveSlots.ALL)

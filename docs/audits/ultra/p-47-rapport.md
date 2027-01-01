@@ -37,7 +37,6 @@ corrige: S-03-1 | gravité: mineur
 
 ## Chemins
 chemin: Live, case au micro, silence avant d'arrêter | test: P47CaseMicroTest#whatWasSungFirstIsKept
-chemin: Live, prise de 3 ou 5 mesures posée dans une brique | test: P47LoopBarsTest#aTakeOfWholeBarsKeepsItsLength
 chemin: Live, deux sons posés en même temps dans une brique | test: P47PoseDeuxSonsTest#aSoundPlacedWhileAnotherLandsInItsCellSaysWhereItWent
 chemin: Audio, tempo ralenti pendant le décompte | test: P47DecompteRalentiTest#aTempoSlowedInTheCountInLeavesTheTakeItsBars
 chemin: Live, Effets, défilement parti d'un effet | test: P47EffetsTest#aScrollFromAnEffectOfATrackDoesNotTurnItOn
@@ -53,6 +52,8 @@ chemin: Live, case enregistrée au clavier MIDI, même note deux fois | test: P4
 chemin: « Garder », même note deux fois sous la pédale | test: P47DeuxTouchesTest#underThePedalBothKeysEndWithIt
 chemin: Remix, « → Live » puis ↶ | test: P47EnvoiUnPasTest#oneUndoTakesBackTheSoundAndTheBiggerGrid
 chemin: Remix, vieille case en 3/4 | test: P47VieilleCaseTest#aCellCutInThreeTurnsOnSixBeats
+
+Prouvé par un test du modèle (`project-model/src/test`), donc hors de la liste des chemins : Live, prise de 3 ou 5 mesures posée dans une brique, `P47LoopBarsTest#aTakeOfWholeBarsKeepsItsLength`.
 
 ## Rouge puis vert
 - `d0f4e15169` rouge: S-67-1 what is sung first in a cell stays when the take waits (P47CaseMicroTest#whatWasSungFirstIsKept)

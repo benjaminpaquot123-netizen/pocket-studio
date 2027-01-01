@@ -1,0 +1,4 @@
+parent: 7cb013a5d471e3b6079c664da30f1a0b75d45d60
+test: P55PackTest#aSettingChangedWhileAPackIsMadeIsKept
+rejoué : 2027-01-01, dépôt propre à 7cb013a5d471e3b6079c664da30f1a0b75d45d60, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) :
+- aSettingChangedWhileAPackIsMadeIsKept : « java.lang.AssertionError: the pad set meanwhile expected:<(k.wav, 0.5)> but was:<(83c5ccf6-c9c.wav, 1.0)> »

@@ -223,6 +223,9 @@ object PadChallenge {
     /** A pad touched again within this many milliseconds bounced, unless the rhythm itself asks for hits that close. */
     private const val BOUNCE_MS = 120.0
 
+    /** P-20: how far from its written length a gap between two touches may be, once the bounce is left out. */
+    private const val BOUNCE_GAP = 0.3
+
     /**
      * The touches (their places in [at]) that did not bounce: within [BOUNCE_MS] of the one before, and under half the closest two hits the
      * rhythm has there (on that pad for the same pad, anywhere for another). A bounce is an accident: more than one touch in
@@ -243,12 +246,16 @@ object PadChallenge {
 
     /**
      * P-20: one touch right after another on the same pad ([BOUNCE_MS]) left out, the others are the first hits of [c], each
-     * on its pad and in time. A rushed hand is not: its touches do not fall in place by taking one away.
+     * on its pad and in time, as far from the one before as written ([BOUNCE_GAP]): a squeezed roll is near its hits too.
      */
     private fun inTimeButForABounce(c: Challenge, taps: List<Tap>, at: List<Double>): Boolean = (1 until taps.size).any { b ->
         val left = taps.indices - b
         taps[b].pad == taps[b - 1].pad && (at[b] - at[b - 1]) * c.beatMs <= BOUNCE_MS &&
             left.withIndex().all { (i, k) -> taps[k].pad == c.hits[i].pad } &&
+            (1 until left.size).all { i ->
+                val written = c.hits[i].beat - c.hits[i - 1].beat
+                abs(at[left[i]] - at[left[i - 1]] - written) <= written * BOUNCE_GAP
+            } &&
             left.withIndex().map { (i, k) -> at[k] - (c.hits[i].beat - c.hits.first().beat) }.let { off ->
                 val late = off.average()
                 off.all { abs(it - late) <= TIGHT_BEATS }

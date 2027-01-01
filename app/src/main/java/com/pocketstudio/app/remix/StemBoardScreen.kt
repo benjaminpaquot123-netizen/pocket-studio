@@ -268,7 +268,7 @@ fun StemBoard(
                                 Box(Modifier.onSizeChanged { actionsHeight = it.height }.onGloballyPositioned { place.tools = place.at(it) }) {
                                     BoardActionsBar(ui, state, actions, work, hint, onCut, { place.fades = place.at(it) }) { place.places = place.at(it) }
                                 }
-                                if (answering && room < BOARD_MIN_HEIGHT) Spacer(Modifier.height(with(LocalDensity.current) { place.height.toDp() }))
+                                if (answering && room < BOARD_MIN_HEIGHT) Spacer(Modifier.height(with(LocalDensity.current) { place.height.toDp() }.coerceAtLeast(ANSWER_LEAST) + 8.dp))
                             }
                         }
                     }
@@ -277,7 +277,7 @@ fun StemBoard(
             val beside = maxWidth > maxHeight && maxWidth >= 600.dp
             val chosen = state.selection(ui.setId) != null
             BoardAnswer(actions, work, answerRoom, onSee, onLive, onDrums, Modifier.layout { m, c ->
-                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt()) else place.spot(chosen, 8.dp.roundToPx(), 96.dp.roundToPx())
+                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt()) else place.spot(chosen, 8.dp.roundToPx(), ANSWER_LEAST.roundToPx())
                 val wide = if (beside && place.zone.width > 0) place.zone.width.toInt() else c.maxWidth
                 val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = (spot.bottom - spot.top).coerceIn(0, c.maxHeight)))
                 layout(c.maxWidth, c.maxHeight) { p.place(if (beside) place.zone.left.toInt() else 0, spot.bottom - p.height) }
@@ -292,9 +292,12 @@ private fun StemSelection.sameStretch(other: StemSelection?): Boolean =
 /** The project's own board behind [beforePlay]'s wrappers (null: a stand-in, that knows no mix). */
 private tailrec fun router(actions: StemBoardActions): StemBoardRouter? = if (actions is PlayFirst) router(actions.base) else actions as? StemBoardRouter
 
+/** The least height worth laying the board's answer in. */
+private val ANSWER_LEAST = 96.dp
+
 /**
  * V1-077: where the board's answer is laid, over the curves. On a page too short for that it is over the actions, never
- * over « Sur un pad »: the page then has room under them ([height]) to slide each one clear of it (S-46-5).
+ * over the header: the page then has room under them ([height]) to slide each one clear of it (S-46-5).
  */
 private class AnswerPlace {
     /** The room there; the answer is laid at its bottom. */
@@ -314,7 +317,8 @@ private class AnswerPlace {
 
     /**
      * Above the actions; with no room there (a short screen, or scrolled), at the bottom under « Sur un pad » ([chosen]:
-     * it is there), then over the header, the actions still clear, the fades at least; then above « Sur un pad »: never over it.
+     * it is there), then above the fades, then above « Sur un pad »; with no room anywhere, at the bottom over
+     * the actions, that slide clear of it. Never over the header and its « Retour ».
      */
     fun spot(chosen: Boolean, gap: Int, least: Int): Spot {
         val top = zone.top.toInt()
@@ -324,11 +328,10 @@ private class AnswerPlace {
         if (!chosen) return Spot(top, maxOf(overTools, top + least))
         val under = maxOf(places.bottom.toInt() + gap, top)
         if (bottom - under >= least) return Spot(under, bottom)
-        if (overTools >= least) return Spot(0, overTools)
         val overFades = minOf(fades.top.toInt() - gap, bottom)
-        if (overFades >= least) return Spot(0, overFades)
+        if (overFades - top >= least) return Spot(top, overFades)
         val overPlaces = minOf(places.top.toInt() - gap, bottom)
-        return Spot(if (overPlaces - top >= least) top else 0, maxOf(overPlaces, least))
+        return if (overPlaces - top >= least) Spot(top, overPlaces) else Spot(top, bottom)
     }
 }
 

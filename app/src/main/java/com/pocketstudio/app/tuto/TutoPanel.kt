@@ -1386,10 +1386,13 @@ fun TutoPanel(
                     // Tour 6 (N23): the chapter's « Bravo » shown, « Chapitre 7/15 · Fait » (« Étape 1/2 » said a step left).
                     if (headShed < 1) Text(
                         // Tour 9 F019 (t9-10, t9-18): the end, no step counter (« Étape 3/3 » under a finished tutorial).
-                        (if (end) (if (ui.finished) tr("Tuto fini : bravo !") else trCount(ui.left.size, "Il te reste %d étape", "Il te reste %d étapes"))
-                        else if (ui.chapterDoneNext() != null) tr("Chapitre %1\$d/%2\$d · %3\$s", ui.chapter + 1, ui.chapters.size, tr("Fait"))
-                        else ui.stepCount()) + " · " +
+                        // P-65, N-5-53-1: steps left, their count is said once, under it ([EndCard], or the folded line).
+                        listOfNotNull(
+                            if (end) tr("Tuto fini : bravo !").takeIf { ui.finished }
+                            else if (ui.chapterDoneNext() != null) tr("Chapitre %1\$d/%2\$d · %3\$s", ui.chapter + 1, ui.chapters.size, tr("Fait"))
+                            else ui.stepCount(),
                             if (ui.progress.level == TutoLevel.Pro) tr("Pro") else tr("Facile"),
+                        ).joinToString(" · "),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                     )
                 }

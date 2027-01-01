@@ -91,7 +91,8 @@ class C18t53TutoPanelTest {
         assertTrue("many steps left: $left", left > 40)
         val all = texts().map(::said)
         assertEquals("« Presque fini » said with $left steps left", emptyList<String>(), all.filter { "Presque fini" in it })
-        assertTrue("$all", "Il te reste $left étapes" in all.first { "Facile" in it })
+        // P-65, N-5-53-1 « À la fin du tuto, je lis une seule fois combien d'étapes il me reste. »: the head says the level alone.
+        assertEquals("$all", "Facile", all.first { "Facile" in it })
         assertTrue("$all", "Il te reste $left étapes" in said("tuto_left_count"))
     }
 

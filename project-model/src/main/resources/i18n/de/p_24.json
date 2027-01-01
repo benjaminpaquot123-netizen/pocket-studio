@@ -2,5 +2,6 @@
   "Ta prise est maintenant au volume le plus fort.": "Dein Take hat jetzt die höchste Lautstärke.",
   "Ta prise joue maintenant dans l'autre sens.": "Dein Take läuft jetzt andersherum.",
   "À ce volume, cette prise sature : baisse-le un peu.": "Bei dieser Lautstärke übersteuert dieser Take: Mach ihn etwas leiser.",
-  "toutes les %s mesures": "alle %s Takte"
+  "toutes les %s mesures": "alle %s Takte",
+  "à partir de %1$s, mesure %2$d": "ab %1$s, Takt %2$d"
 }

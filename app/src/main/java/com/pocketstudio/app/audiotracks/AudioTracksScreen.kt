@@ -376,7 +376,7 @@ private fun TargetCard(ui: AudioTracksUi, actions: AudioTracksActions) {
 }
 
 @Composable
-private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTracksUi, actions: AudioTracksActions) {
+private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTracksUi, actions: AudioTracksActions, passage: Boolean = false) {
     var confirm by rememberSaveable { mutableStateOf(false) }
     // n° 24 (seat E c): brought into sight as the take starts (the second track's take was off screen, at the page's top).
     val inSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
@@ -424,8 +424,11 @@ private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTr
             if (sideBySide(maxWidth, listOf(tr("Arrêter et garder"), tr("Annuler")))) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { stop(Modifier.weight(1f)); cancel(Modifier.weight(1f)) }
             else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { stop(Modifier.fillMaxWidth()); cancel(Modifier.fillMaxWidth()) }
         }
-        val where = if (rec.song) tr("tout le morceau") else tr("la partie %s", ui.sceneTitle)
-        Text(listOfNotNull(track?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) }, tr("sur %s", where)).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        // V2-355: a take of the song sung from a part on says from where.
+        val from = ui.target.fromPart.takeIf { rec.song && !passage && it > 0 && it < ui.partStarts.size }
+        val where = if (from != null) tr("à partir de %1\$s, mesure %2\$d", ui.songParts.getOrElse(from) { "?" }, ui.partStarts[from] / ui.stepsPerBar + 1)
+        else tr("sur %s", if (rec.song) tr("tout le morceau") else tr("la partie %s", ui.sceneTitle))
+        Text(listOfNotNull(track?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) }, where).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         // n° 20 (round 2, seat B b: a thin green line, no word, nothing for TalkBack): named, thick, with a word.
         com.pocketstudio.app.record.InputLevel(rec.level)
         ListeningAdvice(ui.listening)
@@ -467,6 +470,8 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
     var colouring by rememberSaveable(t.id) { mutableStateOf(false) }
     var dropping by rememberSaveable(t.id) { mutableStateOf(false) }
     val sung = ui.recording?.takeIf { it.track == t.id }
+    // A passage being sung again ([PunchRow]): it starts by its own bars, not by the part chosen for the next take.
+    var passage by rememberSaveable(t.id) { mutableStateOf(false) }
     // The question goes with its take: one that ended by itself leaves none for the next.
     androidx.compose.runtime.LaunchedEffect(sung == null) { if (sung == null) dropping = false }
     val keptInSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
@@ -512,13 +517,13 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
         }
         val busy = ui.recording != null || ui.saving
         // n° 24 (seat E c): count-in, level and « Arrêter et garder » right in the card of the track that records.
-        sung?.let { RecordingCard(it, t, ui, actions) }
+        sung?.let { RecordingCard(it, t, ui, actions, passage) }
         // Tour 10, mo23 (« Geluidsbestand » smaller than « Nieuwe opname »): side by side while both read at full size,
         // else one under the other, each as wide as the card (the same size of words, never shrunk one against the other).
         BoxWithConstraints(Modifier.bringIntoViewRequester(recordInSight)) {
             val record = @Composable { m: Modifier ->
                 Button(
-                    onClick = { actions.record(t.id) }, enabled = !busy,
+                    onClick = { passage = false; actions.record(t.id) }, enabled = !busy,
                     colors = ButtonDefaults.buttonColors(containerColor = Neon.Red),
                     contentPadding = RECORD_PADDING, modifier = m.testTag("audio_record_${t.id}"),
                 ) {
@@ -545,7 +550,7 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
         if (t.otherTakes.isNotEmpty()) TakePicker(t, busy, ui.aloneTrack == t.id, actions) { scope.launch { editsInSight.bringIntoView() } }
         val clip = t.clip ?: return@NeonCard
         ClipEditor(t.id, clip, ui.info[clip.file], color, actions, ui, t.takesInOrder().firstOrNull { it.first.file == clip.file }?.second ?: 1,
-            keptOn = shownName.takeIf { kept == clip.file }, inSight = keptInSight, editsInSight = editsInSight)
+            keptOn = shownName.takeIf { kept == clip.file }, inSight = keptInSight, editsInSight = editsInSight, punching = { passage = true })
     }
     if (dropping && sung != null) DropTakeDialog(sung, onDrop = { dropping = false; actions.cancel(); actions.remove(t.id) }, onGoOn = { dropping = false })
     if (renaming) {
@@ -755,7 +760,7 @@ fun clipBarMarks(clip: AudioClip, tempoBpm: Double, stepsPerBar: Int): List<Pair
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: androidx.compose.ui.graphics.Color, actions: AudioTracksActions, ui: AudioTracksUi, number: Int, keptOn: String?, inSight: androidx.compose.foundation.relocation.BringIntoViewRequester, editsInSight: androidx.compose.foundation.relocation.BringIntoViewRequester) {
+private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: androidx.compose.ui.graphics.Color, actions: AudioTracksActions, ui: AudioTracksUi, number: Int, keptOn: String?, inSight: androidx.compose.foundation.relocation.BringIntoViewRequester, editsInSight: androidx.compose.foundation.relocation.BringIntoViewRequester, punching: () -> Unit) {
     val per = ui.stepsPerBar
     val chip = pillColors()
     // The cut's handles, kept when a tablet turns.
@@ -874,7 +879,7 @@ private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: andro
     if (ui.songParts.isNotEmpty() && ui.recording == null && !justKept) {
         OutlinedButton(onClick = { actions.playFrom(id) }, modifier = Modifier.testTag("audio_play_from_$id")) { Text(tr("▶ Depuis ma prise")) }
     }
-    PunchRow(id, clip, ui, actions)
+    PunchRow(id, clip, ui, actions, punching)
     // Up to ×4 (+12 dB) for a quiet voice; 100 % stays in the middle (03 G2).
     LabeledSlider(tr("Volume"), percent((clip.gain * 100).roundToInt()), kotlin.math.sqrt(clip.gain / AudioClip.MAX_GAIN)) {
         actions.setGain(id, AudioClip.MAX_GAIN * it * it)
@@ -952,7 +957,7 @@ internal fun AudioClip.offTempo(projectBpm: Double): Boolean =
  * otherwise), then « ● Refaire mes. 5-8 »: the music starts from the part holding the bar before (or the part's start), the take stops by itself.
  */
 @Composable
-private fun PunchRow(id: Int, clip: AudioClip, ui: AudioTracksUi, actions: AudioTracksActions) {
+private fun PunchRow(id: Int, clip: AudioClip, ui: AudioTracksUi, actions: AudioTracksActions, punching: () -> Unit) {
     val per = ui.stepsPerBar
     val firstBar = clip.startBar(per)
     val lastBar = (firstBar + kotlin.math.ceil(clip.steps(ui.tempoBpm) / per.toDouble()).toInt() - 1).coerceAtLeast(firstBar)
@@ -967,7 +972,7 @@ private fun PunchRow(id: Int, clip: AudioClip, ui: AudioTracksUi, actions: Audio
     val offTempo = clip.offTempo(ui.tempoBpm)
     val canPunch = !busy && !offTempo
     Button(
-        onClick = { actions.punch(id, from, to) }, enabled = canPunch,
+        onClick = { punching(); actions.punch(id, from, to) }, enabled = canPunch,
         colors = ButtonDefaults.buttonColors(containerColor = Neon.Red),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("audio_punch_$id"),
     ) {

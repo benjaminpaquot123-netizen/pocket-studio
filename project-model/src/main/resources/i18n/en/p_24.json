@@ -2,5 +2,6 @@
   "Ta prise est maintenant au volume le plus fort.": "Your take is now at its loudest.",
   "Ta prise joue maintenant dans l'autre sens.": "Your take now plays the other way round.",
   "À ce volume, cette prise sature : baisse-le un peu.": "At this volume, this take distorts: turn it down a little.",
-  "toutes les %s mesures": "every %s bars"
+  "toutes les %s mesures": "every %s bars",
+  "à partir de %1$s, mesure %2$d": "from %1$s, bar %2$d"
 }

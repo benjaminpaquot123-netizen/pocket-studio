@@ -2,5 +2,6 @@
   "Ta prise est maintenant au volume le plus fort.": "La tua take è ora al volume più forte.",
   "Ta prise joue maintenant dans l'autre sens.": "La tua take ora suona nell'altro senso.",
   "À ce volume, cette prise sature : baisse-le un peu.": "A questo volume questa take satura: abbassalo un po'.",
-  "toutes les %s mesures": "ogni %s battute"
+  "toutes les %s mesures": "ogni %s battute",
+  "à partir de %1$s, mesure %2$d": "da %1$s, battuta %2$d"
 }

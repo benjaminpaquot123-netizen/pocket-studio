@@ -2,5 +2,6 @@
   "Ta prise est maintenant au volume le plus fort.": "तुम्हारा टेक अब सबसे तेज़ वॉल्यूम पर है।",
   "Ta prise joue maintenant dans l'autre sens.": "तुम्हारा टेक अब दूसरी दिशा में बजता है।",
   "À ce volume, cette prise sature : baisse-le un peu.": "इस वॉल्यूम पर ये टेक फटता है: इसे थोड़ा कम करो।",
-  "toutes les %s mesures": "हर %s बार"
+  "toutes les %s mesures": "हर %s बार",
+  "à partir de %1$s, mesure %2$d": "%1$s से, बार %2$d"
 }

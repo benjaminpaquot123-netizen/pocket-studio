@@ -2,5 +2,6 @@
   "Ta prise est maintenant au volume le plus fort.": "Je opname staat nu op het hardste volume.",
   "Ta prise joue maintenant dans l'autre sens.": "Je opname speelt nu de andere kant op.",
   "À ce volume, cette prise sature : baisse-le un peu.": "Op dit volume vervormt deze opname: zet het iets zachter.",
-  "toutes les %s mesures": "om de %s maten"
+  "toutes les %s mesures": "om de %s maten",
+  "à partir de %1$s, mesure %2$d": "vanaf %1$s, maat %2$d"
 }

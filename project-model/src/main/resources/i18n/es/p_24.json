@@ -2,5 +2,6 @@
   "Ta prise est maintenant au volume le plus fort.": "Tu toma está ahora al volumen más fuerte.",
   "Ta prise joue maintenant dans l'autre sens.": "Tu toma suena ahora en el otro sentido.",
   "À ce volume, cette prise sature : baisse-le un peu.": "A este volumen, esta toma satura: bájalo un poco.",
-  "toutes les %s mesures": "cada %s compases"
+  "toutes les %s mesures": "cada %s compases",
+  "à partir de %1$s, mesure %2$d": "desde %1$s, compás %2$d"
 }

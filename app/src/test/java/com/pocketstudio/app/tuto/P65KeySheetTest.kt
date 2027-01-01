@@ -77,7 +77,7 @@ internal class P65KeySheetTest : P65Screen() {
     @Config(qualifiers = "w640dp-h360dp-land-xhdpi", fontScale = 2f)
     fun theWayBackIsInSightOnItsSideAt200() = everywhere(2f)
 
-    /** Off until the key asked for is there, then one touch goes back; the chips did not move. */
+    /** Off until the key asked for is there, then one touch goes back. */
     @Test
     @Config(fontScale = 1.3f)
     fun theWayBackWorksOnceTheKeyIsRight() {

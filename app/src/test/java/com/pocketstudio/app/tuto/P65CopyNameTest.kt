@@ -126,4 +126,30 @@ internal class P65CopyNameTest : P65Screen() {
         }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
+
+    /** « mesure 9/16 » then « mesure 10/16 », a short track name or a long one: the words may take one line or two, not the grid. */
+    @Test
+    fun theLineKeepsItsHeightWhateverTheBarReads() {
+        val asked = Note(0, NoteClip.TICKS_PER_STEP, 48)
+        var name by mutableStateOf("")
+        var copy by mutableStateOf(false)
+        val wrong = ArrayList<String>()
+        for (l in Lang.entries) for (f in sizes) {
+            show(l, f) { Box(Modifier.padding(12.dp)) { com.pocketstudio.ui.NeonCard {
+                PianoRoll(NoteClip(steps = 256, notes = if (copy) listOf(asked) else emptyList()), emptyList(), -1, PianoRollActions(), hints = listOf(asked), trackName = name, copyMotif = if (copy) ({}) else null)
+            } } }
+            val seen = ArrayList<Int>()
+            for (done in listOf(false, true)) for (n in listOf("B", "Basse", "Basse 11", "Basse 1111")) {
+                name = n; copy = done
+                compose.waitForIdle()
+                seen += nodes("tuto_notes_left").single().size.height
+                if (done) {
+                    val said = nodes("tuto_notes_left_text").single().words()
+                    if (layouts().filter { it.layoutInput.text.text == said }.let { all -> all.isEmpty() || all.any { r -> r.didOverflowHeight || (0 until r.lineCount).any(r::isLineEllipsized) } }) wrong += "$l at $f: « $said » is cut"
+                }
+            }
+            if (seen.toSet().size > 1) wrong += "$l at $f: $seen px high"
+        }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
 }

@@ -84,6 +84,21 @@ class P23WorkshopTest {
         compose.onNodeWithTag("workshop_tile_${board.store.pieces(open).first().id}").assertIsDisplayed()
     }
 
+    /** V2-162: « Dans « Mes bouts », je retrouve un bout par son nom. » */
+    @Test
+    fun aPieceIsFoundByItsNameInTheHalfSheet() {
+        shelf()
+        WorkshopTestKit.seed(board.store, "a", "Une chanson", 3)
+        val piece = board.store.pieces("a")[1]
+        board.store.rename("a", piece.id, "Refrain fort")
+        show(listOf(WorkshopTestKit.song(tmp.root, "a", "Une chanson")), half = true)
+        assertTrue("no search in « Mes bouts »", there("workshop_seek"))
+        compose.onNodeWithTag("workshop_seek").performClick()
+        compose.onNodeWithTag("workshop_search").performTextInput("refrain")
+        compose.waitForIdle()
+        assertEquals("the pieces found", listOf(piece.id), board.store.pieces("a").map { it.id }.filter { there("workshop_tile_$it") })
+    }
+
     private fun arabic(): String {
         shelf()
         WorkshopTestKit.seed(board.store, "a", "Une chanson", 3)

@@ -1,7 +1,7 @@
 # REP-GEL-2 : relecture neuve
-relu : 4adfe0f38c4e04726cbfb6e78d02fa964fb51e67
+relu : dc7701ae57bf56e573ba9cb89ef34e973c676b8b
 
-Un lecteur neuf, qui n'avait pas écrit le lot, sans rien lancer, a lu `5650f648155b8eb50e651e7bc7f1425fbc3d585a` : le diff depuis la base, les tests neufs, le rapport, et par tranches le code autour (lancement Live, prise, écoute seule, mixeur, gel, moteur). Depuis, seul le rapport a changé : il dit maintenant les deux trouvailles (points laissés 4 et 5). Cet ajout n'a pas été relu.
+Un lecteur neuf, qui n'avait pas écrit le lot, sans rien lancer, a lu `5650f648155b8eb50e651e7bc7f1425fbc3d585a` : le diff depuis la base, les tests neufs, le rapport, et par tranches le code autour (lancement Live, prise, écoute seule, mixeur, gel, moteur). Depuis, seul le rapport a changé : il dit maintenant les deux trouvailles (points laissés 4 et 5), et sa ligne « fichiers: » nomme aussi les tests. Cet ajout n'a pas été relu.
 
 ## Trouvailles
 1. **Moyen, non corrigé.** « Couper » et « Seule » d'une piste gelée ne suivent pas l'instrument hors du morceau (`RvmLiveLaunch.kt` l. 65 à 68 ; cause : `RvmMixerPush.kt` l. 47 et 48, `Freeze.kt` l. 164). Une piste gelée puis coupée se remet à sonner quand on prend la main dans le Live ou qu'on lance une prise : effet neuf de ce lot sur ces deux chemins, déjà présent sur « ⟳ Partie ». « Seule » et la piste coupée avant le gel : anciens. Prouvé par lecture, pas rejoué. Avis du lecteur : ne bloque pas l'entrée, à corriger pour tous les chemins à la fois.

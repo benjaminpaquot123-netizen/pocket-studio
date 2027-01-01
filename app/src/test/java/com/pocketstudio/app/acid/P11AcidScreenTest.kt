@@ -138,5 +138,28 @@ class P11AcidScreenTest {
         assertTrue("the sliders do not say it", texts().any { "deux touchers" in it.lowercase() && "usine" in it })
     }
 
+    /** V2-181: « Je lis les deux boutons d'enregistrement : chacun dit ce qu'il enregistre. » */
+    @Test
+    fun theRecordChipSaysWhatItRecords() {
+        show()
+        assertEquals(listOf("Enregistrer les mouvements de réglage"), under("acid_record").map { it.trim() }.filter { it.isNotEmpty() })
+    }
+
+    /** V2-181 at a small phone with large letters: the words are whole. */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-xhdpi", fontScale = 1.3f)
+    fun theRecordChipsWordsAreWhole() {
+        show()
+        compose.onNodeWithTag("acid_record", useUnmergedTree = true).performScrollTo()
+        val out = ArrayList<androidx.compose.ui.text.TextLayoutResult>()
+        fun all(n: SemanticsNode): List<SemanticsNode> = listOf(n) + n.children.flatMap(::all)
+        all(compose.onNodeWithTag("acid_record", useUnmergedTree = true).fetchSemanticsNode()).forEach { n ->
+            n.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult)?.action?.invoke(out)
+        }
+        val words = out.single { "Enregistrer" in it.layoutInput.text.text }
+        assertEquals("Enregistrer les mouvements de réglage", words.layoutInput.text.text)
+        assertFalse("cut", words.didOverflowHeight || (0 until words.lineCount).any(words::isLineEllipsized))
+    }
+
     private fun distance(a: Int, b: Int) = listOf(16, 8, 0).sumOf { kotlin.math.abs(((a shr it) and 255) - ((b shr it) and 255)) }
 }

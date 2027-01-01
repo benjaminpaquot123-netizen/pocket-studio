@@ -224,15 +224,18 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     hadMine = mineOfKind
                 }
                 // Audit ultra round 2, zone 1, n° 6: the sound on the pad now, marked where it is in the list.
-                val current = androidx.compose.runtime.remember(shelves, mine, ui.current) {
+                val current = androidx.compose.runtime.remember(shelves, mine, ui.current, ui.recents) {
                     ui.current?.let { now ->
+                        // S-76-4: of several sounds of that name, the one last put somewhere; else the first.
+                        fun lastUsed(same: List<SoundOption>) =
+                            same.minByOrNull { o -> ui.recents.indexOf(keyOf(o.ref)).let { if (it < 0) Int.MAX_VALUE else it } }?.ref
                         // A sound's name as stored on the pad.
                         val sounds = shelves.flatMap { it.all }
-                        (sounds + mine.map { SoundOption(SoundRef.Mine(it.id), it.name) }).firstOrNull { o ->
+                        lastUsed((sounds + mine.map { SoundOption(SoundRef.Mine(it.id), it.name) }).filter { o ->
                             o.name.substringBefore(" · ") == now || o.name == now
-                        }?.ref
+                        })
                             // C18T-N9, V1-150: a sound of the app's has its mark. S-n9-4: never by its name as shown, which a file of mine may have.
-                            ?: sounds.firstOrNull { o -> com.pocketstudio.model.DefaultNames.ofLibrary(o.name.substringBefore(" · ")) == now }?.ref
+                            ?: lastUsed(sounds.filter { o -> com.pocketstudio.model.DefaultNames.ofLibrary(o.name.substringBefore(" · ")) == now })
                     }
                 }
                 val soundsRoom = remember { HeldRoom() }

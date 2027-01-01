@@ -108,7 +108,7 @@ class P24PageVoixTest {
     }
 
     @Test
-    fun aLoopOfHalfABarIsLit() {
+    fun aLoopOfABarAndAHalfIsLit() {
         val now = placed(first.copy(loopSteps = 24))
         assertTrue("lit: $now", "toutes les 1,5 mesures" in now)
     }

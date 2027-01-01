@@ -4,7 +4,7 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.human.BenchPristineRule
 import com.pocketstudio.model.AudioClip
 import org.junit.After
-import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -28,14 +28,14 @@ class P24MotDeLaPriseTest {
         val vm = open()
         assertNull(vm.done.value)
         P24Voice.edited(vm, "« Volume au max »") { vm.normalizeAudio(0) }
-        assertNotNull("nothing says the take changed", vm.done.value)
+        assertEquals("Ta prise est maintenant au volume le plus fort.", vm.done.value)
     }
 
     @Test
     fun theTakePlayedBackwardsIsSaid() {
         val vm = open()
         P24Voice.edited(vm, "« À l'envers »") { vm.reverseAudio(0) }
-        assertNotNull("nothing says the take changed", vm.done.value)
+        assertEquals("Ta prise joue maintenant dans l'autre sens.", vm.done.value)
     }
 
     /** Nothing can be made louder in a silence: no word says it was. */

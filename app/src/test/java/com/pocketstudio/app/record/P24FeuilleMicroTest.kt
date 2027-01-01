@@ -8,7 +8,6 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import com.pocketstudio.app.audio.Headphones
@@ -81,7 +80,7 @@ class P24FeuilleMicroTest {
     fun theSheetSaysToPutHeadphonesOn() {
         Headphones.route(emptyList())
         show()
-        compose.onNodeWithTag("audio_headphones").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("audio_headphones").assertIsDisplayed()
     }
 
     @Test

@@ -88,9 +88,9 @@ class RepMotsAudioTracksTest {
             for (i in nodes.fetchSemanticsNodes().indices) {
                 // V2-251, « Sous « Joue », je vois quel choix est en place avant de toucher. »: a row that scrolls opens on the
                 // choice in place, so its first ones may be past its left edge. It cuts them there: what must stay in the card is the row.
-                val text = nodes[i].fetchSemanticsNode()
-                val row = generateSequence(text) { it.parent }.firstOrNull { SemanticsProperties.HorizontalScrollAxisRange in it.config } ?: text
-                val b = with(compose.density) { DpRect(row.positionInRoot.x.toDp(), row.positionInRoot.y.toDp(), (row.positionInRoot.x + row.size.width).toDp(), (row.positionInRoot.y + row.size.height).toDp()) }
+                val row = generateSequence(nodes[i].fetchSemanticsNode()) { it.parent }.firstOrNull { SemanticsProperties.HorizontalScrollAxisRange in it.config }
+                val whole = nodes[i].getUnclippedBoundsInRoot()
+                val b = if (row == null) whole else DpRect(with(compose.density) { row.positionInRoot.x.toDp() }, whole.top, whole.right, whole.bottom)
                 if (b.top < card.top - 1.dp || b.bottom > card.bottom + 1.dp || b.left < card.left - 1.dp) {
                     problems += "$where: ${nodes[i].fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)} leaves the card ($b, card $card)"
                 }

@@ -155,15 +155,15 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
     val recorded = p.audioTracks.mapNotNull { t -> t.clip?.takeIf { !it.song }?.scene }.toSet()
     val written = if (p.song.isEmpty()) p.allScenes.indices.filter { !p.allScenes[it].isEmpty || it in recorded } else emptyList()
     val writtenSong = written.fold(p) { r, scene -> r.insertAsLongAsItsLoops(r.song.size, scene) }.song
-    // V2-238: an intro asked for by its name opens the song it starts.
-    val place = if (written.isNotEmpty()) (if (asked == "Intro") 0 else writtenSong.size) else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
+    // Lot COQUILLE-5, DIALOG-35: an empty part gets a section name of its own (never a slot's old one, nor the
+    // bare letter), so the part list and the timeline read « C · Pont » and not two « Refrain ».
+    val name = if (copy) null else asked?.let { numberedName(it, written.map { s -> p.allScenes[s].label }) } ?: freshPartName(p, target)
+    // V2-238: an intro asked for by its name opens the song it starts (a second one follows the first).
+    val place = if (written.isNotEmpty()) (if (name == "Intro") 0 else writtenSong.size) else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
     val following = songPlaying()
     val newPart: (Int) -> Int? = { k -> songIndexAfterInsert(k, place) }
     // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene
     // at the end that nothing uses yet is dropped by any other step), then the scene shown before.
-    // Lot COQUILLE-5, DIALOG-35: an empty part gets a section name of its own (never a slot's old one, nor the
-    // bare letter), so the part list and the timeline read « C · Pont » and not two « Refrain ».
-    val name = if (copy) null else asked?.let { numberedName(it, written.map { s -> p.allScenes[s].label }) } ?: freshPartName(p, target)
     fun made(q: Project): Project = (if (copy) q.copySceneWithVoicesTo(target) else q)
         .let { r -> if (written.isNotEmpty()) r.copy(song = writtenSong) else r }
         .switchScene(target).insertAsLongAsItsLoops(place, target)

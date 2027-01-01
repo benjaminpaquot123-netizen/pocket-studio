@@ -41,6 +41,9 @@ class RepPaquet56BoardTest {
 
     @Test fun backStaysClearOfAMessageOnATallPage() = backIsClear(411, 640, 1.3f)
 
+    /** The largest text of the phone: a line of the message is seen wherever the page is slid, « Retour » still clear. */
+    @Test fun theMessageIsReadInProLargestText() = backIsClear(360, BoardTestKit.PRO_GUIDE_HEIGHT_DP, 2f)
+
     private fun page(): SemanticsNode {
         var n: SemanticsNode? = compose.onNodeWithTag("board_to_pad", useUnmergedTree = true).fetchSemanticsNode()
         while (n != null) {
@@ -76,13 +79,17 @@ class RepPaquet56BoardTest {
         val range = page().config[SemanticsProperties.VerticalScrollAxisRange]
         slide(-100_000f)
         val under = mutableListOf<Int>()
+        val squeezed = mutableListOf<Int>()
         var last = -1f
         while (range.value() != last) {
             val back = compose.onNodeWithTag("board_close", useUnmergedTree = true).wholeBox()
             if (back.overlaps(compose.onNodeWithTag("board_answer").wholeBox())) under += range.value().toInt()
+            val seen = compose.onNodeWithTag("board_message", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            if (seen.height < with(compose.density) { 16.dp.toPx() }) squeezed += range.value().toInt()
             last = range.value()
             slide(16 * compose.density.density)
         }
         assertEquals("« Retour » is under the message with the page slid by (px)", emptyList<Int>(), under)
+        assertEquals("the message is squeezed with the page slid by (px)", emptyList<Int>(), squeezed)
     }
 }

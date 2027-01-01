@@ -5,13 +5,13 @@ relu : 3697d6103ab651a24cde46f283ff8f99000f1985
 Huit lecteurs neufs, en lecture seule, chacun sur le morceau écrit depuis le précédent : sept sur le code, le dernier sur le rapport et la décision confrontés au diff entier. Ils n'ont joué aucun test ni vu aucun écran ; les largeurs qu'ils donnent sont calculées, les mesures viennent des tests de l'équipe.
 
 ## Trouvailles
-1. Grave (731fa005c..be58f42c9) : la ligne de la grille disait « Rien à toucher ici » à des étapes qui demandent un appui long sur un coup déjà posé. Corrigé, avec son test (`P65GridLineTest`).
+1. Grave (731fa005c..be58f42c9) : la ligne de la grille disait « Rien à toucher ici » à des étapes qui demandent un appui long sur un coup déjà posé. **corrigé**, avec son test (`P65GridLineTest`).
 2. Mineur : « die Clap » dans six phrases allemandes de la zone p_65. Corrigé. Deux autres, dans `tuto_rep3.json`, sont hors de la fiche : laissées, ligne voulue au rapport.
 3. Mineur : la phrase japonaise disait « passons à la consigne ». Corrigé, sans relecture par un Japonais.
-4. Grave (..2a423170e) : sous 130 %, la mesure restait coupée à côté du bouton et la grille descendait ; le test sautait ces tailles et la vraie largeur. Corrigé, test élargi.
-5. Grave : la ligne changeait encore de hauteur pendant qu'on pose les notes, le compte passant de deux lignes à une. Corrigé (8bf768e9b).
-6. Grave (..1f9c47430) : la hauteur changeait quand la mesure passait d'une ligne à deux. Confirmé par un test rouge, corrigé (eeefbb75e).
-7. Grave (..9673e0e77) : le numéro de mesure coupé en portugais à partir de 130 %, et un test qui ne faisait jamais défiler la grille. Confirmé par un test rouge, corrigé (01b59f4c5).
+4. Grave (..2a423170e) : sous 130 %, la mesure restait coupée à côté du bouton et la grille descendait ; le test sautait ces tailles et la vraie largeur. **corrigé**, test élargi.
+5. Grave : la ligne changeait encore de hauteur pendant qu'on pose les notes, le compte passant de deux lignes à une. **corrigé** (8bf768e9b).
+6. Grave (..1f9c47430) : la hauteur changeait quand la mesure passait d'une ligne à deux. Confirmé par un test rouge, **corrigé** (eeefbb75e).
+7. Grave (..9673e0e77) : le numéro de mesure coupé en portugais à partir de 130 %, et un test qui ne faisait jamais défiler la grille. Confirmé par un test rouge, **corrigé** (01b59f4c5).
 8. Jugé grave par la relecture (..a6d97b432), **reclassé mineur par l'équipe, et laissé** : un nom de piste renommé très long fait encore perdre le numéro de mesure en grands textes, motif posé comme pendant le compte. Raison : la base le coupait déjà, et plus tôt (une seule ligne) ; rien ne bloque ni ne bouge ; c'est hors de la phrase de S-48-1. Estimé, pas mesuré. Ligne voulue au rapport.
 9. Mineur, laissé : le compte coupé à 115 % en polonais, turc et indonésien (mesuré, ancien comportement). Ligne voulue au rapport.
 10. Mineurs, laissés : le contrôle « 1/16 » de `P65CopyNameTest` accepterait aussi « 11/16 » ; un « 4 » est plus large qu'un « 0 » de 0,05 dp dans la place réservée, sans cas réel connu ; les tests ne jouent que 360 dp de large ; le commentaire de tête de `TutoNotesLeft` parle encore du bouton « Copier ».

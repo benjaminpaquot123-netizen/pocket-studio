@@ -56,6 +56,11 @@ fun Project.followArrangement(before: Project, origin: List<Int?>): Project {
     fun follow(clip: AudioClip?, was: AudioClip?): AudioClip? {
         if (clip == null || !clip.song || was == null || !was.song || was.file != clip.file) return clip
         val start = moved(was.start) { part -> was.start + was.seconds / oldSixteenth > part }
+        if (start < 0) {
+            // S-25-3: its part is now the song's first, and nothing plays before it: the lead goes into the sound's own offset.
+            val lead = (clip.offsetMs + start * 15_000.0 / before.tempoBpm.coerceAtLeast(1.0)).toFloat()
+            return clip.copy(start = 0, offsetMs = lead.coerceIn(-AudioClip.MAX_OFFSET_MS, AudioClip.MAX_OFFSET_MS), nudgeMs = clip.manualOffsetMs)
+        }
         return clip.copy(start = start.coerceIn(0, AudioClip.MAX_SONG_START))
     }
     val tracks = audioTracks.map { t ->

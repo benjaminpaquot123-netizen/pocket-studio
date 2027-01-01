@@ -1,4 +1,12 @@
 {
-  "Les bouts placés après sont enlevés : ↶ les remet.": "その後ろにあったパーツは消しました：↶ で元に戻せます。",
-  "Où les poser ?": "どこに置きますか？"
+  "Les bouts placés après sont enlevés : ↶ les remet.": "その後ろにあったパーツは消しました：↶で元に戻せます。",
+  "Où les poser ?": "どこに置きますか？",
+  "%s gardés dans Ma bibliothèque.": "%sをマイライブラリに保存しました。",
+  "%1$s gardés dans Ma bibliothèque, dans le dossier %2$s.": "%1$sをマイライブラリのフォルダ %2$s に保存しました。",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson.": "%1$sを新しいオーディオトラック「%2$s」の曲中の元の位置に置きました。",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$sを新しいオーディオトラック「%2$s」の曲中の元の位置に置きました。最初の1個は%3$d小節目、「%4$s」の途中です。",
+  "Annulé : %s en moins.": "取り消しました。外したもの：%s。",
+  "Encore en place : %s.": "まだ残っているもの：%s。",
+  "Laissé de côté (pas de son) : %s.": "音がないため置かなかったもの：%s。",
+  "À la place de : %s.": "置き換えた音：%s。"
 }

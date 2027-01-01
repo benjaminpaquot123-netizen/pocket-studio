@@ -1,4 +1,12 @@
 {
   "Les bouts placés après sont enlevés : ↶ les remet.": "后面的片段已移除：↶ 可恢复。",
-  "Où les poser ?": "把它们放在哪里？"
+  "Où les poser ?": "把它们放在哪里？",
+  "%s gardés dans Ma bibliothèque.": "%s已保存到我的音色库。",
+  "%1$s gardés dans Ma bibliothèque, dans le dossier %2$s.": "%1$s已保存到我的音色库的 %2$s 文件夹。",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson.": "%1$s已放到新音频轨“%2$s”，位于歌曲中的原位置。",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$s已放到新音频轨“%2$s”，位于歌曲中的原位置：第一段在第 %3$d 小节，在“%4$s”中间。",
+  "Annulé : %s en moins.": "已撤销，拿掉：%s。",
+  "Encore en place : %s.": "仍在原位：%s。",
+  "Laissé de côté (pas de son) : %s.": "没有声音，未放置：%s。",
+  "À la place de : %s.": "替换了：%s。"
 }

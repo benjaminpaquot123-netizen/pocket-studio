@@ -1,4 +1,12 @@
 {
-  "Les bouts placés après sont enlevés : ↶ les remet.": "그 뒤에 있던 조각은 지워졌어요: ↶ 로 되돌려요.",
-  "Où les poser ?": "어디에 놓을까요?"
+  "Les bouts placés après sont enlevés : ↶ les remet.": "그 뒤에 있던 조각은 지워졌어요: ↶로 되돌려요.",
+  "Où les poser ?": "어디에 놓을까요?",
+  "%s gardés dans Ma bibliothèque.": "내 라이브러리에 보관했어요: %s.",
+  "%1$s gardés dans Ma bibliothèque, dans le dossier %2$s.": "내 라이브러리의 %2$s 폴더에 보관했어요: %1$s.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson.": "새 오디오 트랙 \"%2$s\"에 곡 속 원래 자리에 놓았어요: %1$s.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "새 오디오 트랙 \"%2$s\"에 곡 속 원래 자리에 놓았어요: %1$s. 첫 번째는 %3$d마디, \"%4$s\" 중간이에요.",
+  "Annulé : %s en moins.": "취소됨, 뺀 것: %s.",
+  "Encore en place : %s.": "아직 남아 있는 것: %s.",
+  "Laissé de côté (pas de son) : %s.": "소리가 없어 뺀 것: %s.",
+  "À la place de : %s.": "바뀐 소리: %s."
 }

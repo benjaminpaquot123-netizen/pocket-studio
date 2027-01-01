@@ -1,4 +1,12 @@
 {
   "Les bouts placés après sont enlevés : ↶ les remet.": "Kawałki położone dalej zostały usunięte: ↶ je przywraca.",
-  "Où les poser ?": "Gdzie je położyć?"
+  "Où les poser ?": "Gdzie je położyć?",
+  "%s gardés dans Ma bibliothèque.": "Zachowano w Mojej bibliotece: %s.",
+  "%1$s gardés dans Ma bibliothèque, dans le dossier %2$s.": "Zachowano w Mojej bibliotece: %1$s, w folderze %2$s.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson.": "%1$s na nowej ścieżce audio \"%2$s\", na swoim miejscu w piosence.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$s na nowej ścieżce audio \"%2$s\", na swoim miejscu w piosence: pierwszy od taktu %3$d, w środku \"%4$s\".",
+  "Annulé : %s en moins.": "Cofnięto, zabrano: %s.",
+  "Encore en place : %s.": "Nadal na miejscu: %s.",
+  "Laissé de côté (pas de son) : %s.": "Pominięto (brak dźwięku): %s.",
+  "À la place de : %s.": "W miejsce: %s."
 }

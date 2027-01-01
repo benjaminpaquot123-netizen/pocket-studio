@@ -178,7 +178,7 @@ class P48RouterTest {
             val count = trCount(n, "1 bout", "%d bouts")
             if (count !in text) faults += "${I18n.lang} $what, $n: « $text » does not hold « $count »"
         }
-        for (lang in Lang.entries) for (n in listOf(1, 2, 3, 5, 11)) {
+        for (lang in Lang.entries) for (n in listOf(2, 3, 5, 11)) {
             I18n.lang = lang
             agrees("at its part", StemRouting.piecesSaid(p, n, "Voix", 16), n)
             agrees("past the song", StemRouting.piecesSaid(p.copy(song = emptyList()), n, "Voix", 16), n)

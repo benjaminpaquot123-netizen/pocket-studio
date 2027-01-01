@@ -1,4 +1,12 @@
 {
   "Les bouts placés après sont enlevés : ↶ les remet.": "I pezzi posti dopo sono stati tolti: ↶ li rimette.",
-  "Où les poser ?": "Dove li metto?"
+  "Où les poser ?": "Dove li metto?",
+  "%s gardés dans Ma bibliothèque.": "%s in La mia libreria.",
+  "%1$s gardés dans Ma bibliothèque, dans le dossier %2$s.": "%1$s in La mia libreria, nella cartella %2$s.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson.": "%1$s sulla nuova traccia audio \"%2$s\", al loro posto nel brano.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$s sulla nuova traccia audio \"%2$s\", al loro posto nel brano: il primo alla battuta %3$d, dentro \"%4$s\".",
+  "Annulé : %s en moins.": "Annullato: %s in meno.",
+  "Encore en place : %s.": "Ancora al loro posto: %s.",
+  "Laissé de côté (pas de son) : %s.": "Senza suono, lasciato da parte: %s.",
+  "À la place de : %s.": "Al posto di: %s."
 }

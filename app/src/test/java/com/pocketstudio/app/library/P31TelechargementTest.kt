@@ -167,6 +167,35 @@ class P31TelechargementTest {
         assertTrue("no failure left: $said", "n'a pas pu" !in said)
     }
 
+    /** S-n10-2: « Tout compléter » leaves a pack already seen out: its failure stays said. */
+    @Test
+    fun completingWithoutTheFailedPackKeepsItsFailureSaid() {
+        failOn("a")
+        offer(publish("a", there = false), publish("b"), seen = setOf("a"))
+        assertEquals("control: a is not asked for", listOf("b"), vm.packs.value.toComplete.map { it.id })
+        held["b.zip"] = CountDownLatch(1)
+        vm.downloadAll(complete = true)
+        assertTrue("while the others come: $said", "Pack a" in said)
+        held.getValue("b.zip").countDown()
+        waitFor("queue over") { vm.packs.value.queue == null }
+        assertTrue("once they are there: $said", "Pack a" in said)
+    }
+
+    /** S-n10-2: a failed pack asked for again with all the others, while one more comes on its own: its old failure goes. */
+    @Test
+    fun aFailureRetriedByTheQueueGoesEvenWhileAnotherComes() {
+        failOn("a")
+        offer(publish("a"), publish("z"), publish("b"))
+        held["z.zip"] = CountDownLatch(1)
+        vm.downloadPack("z")
+        vm.downloadAll(complete = false)
+        waitFor("queue over") { vm.packs.value.queue == null }
+        assertTrue("control: a is there", vm.packs.value.installed.any { it.id == "a" })
+        assertTrue("its failure is gone: $said", "n'a pas pu" !in said)
+        held.getValue("z.zip").countDown()
+        waitFor("z is there") { vm.packs.value.downloading.isEmpty() }
+    }
+
     /** S-n3-2: « Un téléchargement a raté, je fais Suivant puis Retour : le message d'erreur est encore là. » */
     @Test
     fun theFailureIsThereAfterNextThenBack() {

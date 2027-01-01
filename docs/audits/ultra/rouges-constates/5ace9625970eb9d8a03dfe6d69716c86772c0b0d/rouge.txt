@@ -1,0 +1,9 @@
+com.pocketstudio.app.remix.P49CutAskTest#theSameSongCutAgainAfterHomeIsTheOneThatOpens : ROUGE
+java.lang.AssertionError: it is the song asked for expected:<b> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49CutAskTest.theSameSongCutAgainAfterHomeIsTheOneThatOpens(P49CutAskTest.kt:251)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+
+com.pocketstudio.app.remix.P49CutAskTest#controlAfterHomeThePageShowsTheProjectsSong : VERT

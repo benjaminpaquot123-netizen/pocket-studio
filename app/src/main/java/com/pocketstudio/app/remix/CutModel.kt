@@ -192,10 +192,11 @@ class CutModel(
     /**
      * The cut screen sent [those] somewhere (a pad, the Live, a track, « Garder »): what was sent is in the workshop
      * now. « Un bout » waits for [arrived]: a send refused (no pad free, too long) keeps it the piece it is. A passage
-     * that only followed on this track is put nowhere until then: refused, nothing has moved (COUPE-ENVOI).
+     * that only followed on this track, or bars the screen placed there by itself (S-coupe-2), is put nowhere until
+     * then: refused, nothing has moved (COUPE-ENVOI).
      */
     fun sent(those: List<StemSelection>) {
-        if (single && following() != null) {
+        if (single && (following() != null || span?.placed() == true)) {
             waiting = those.singleOrNull()?.let { Waiting(it, null, cuts.of(stem)?.span) }
             shelf?.expect(waiting?.sel, title, frames)
             return
@@ -550,6 +551,7 @@ class CutModel(
         refused = null
         val p = pieces.getOrNull(Cuts.pieceAt(pieces, at)) ?: return refuse(CutRefusal.Gap)
         if (pieces.size >= Cuts.MAX_PIECES) return refuse(CutRefusal.Full)
+        if (p.frames < 2 * Cuts.MIN_FRAMES) return refuse(CutRefusal.TooShort)
         val f = inside(at, p.start + crumb(p), p.end - crumb(p)) ?: return refuse(CutRefusal.Edge)
         return edit { s -> withPieces(s, Cuts.split(s.pieces, f)) }
     }
@@ -560,6 +562,7 @@ class CutModel(
         if (single) return setSpanEdge(end = false, at = cursor)
         val i = current.takeIf { it >= 0 } ?: return refuse(CutRefusal.Gap)
         val p = pieces[i]
+        if (p.frames <= Cuts.MIN_FRAMES) return refuse(CutRefusal.TooShort)
         val f = inside(cursor, p.start + 1, p.end - crumb(p)) ?: return refuse(CutRefusal.Edge)
         return edit { s -> withPieces(s, Cuts.setStart(s.pieces, i, f)) } || refuse(CutRefusal.Edge)
     }
@@ -570,6 +573,7 @@ class CutModel(
         if (single) return setSpanEdge(end = true, at = cursor)
         val i = current.takeIf { it >= 0 } ?: return refuse(CutRefusal.Gap)
         val p = pieces[i]
+        if (p.frames <= Cuts.MIN_FRAMES) return refuse(CutRefusal.TooShort)
         val f = inside(cursor, p.start + crumb(p), p.end - 1) ?: return refuse(CutRefusal.Edge)
         return edit { s -> withPieces(s, Cuts.setEnd(s.pieces, i, f, frames)) } || refuse(CutRefusal.Edge)
     }
@@ -577,9 +581,14 @@ class CutModel(
     /**
      * « Enlever »: the pieces shown ticked go, all of them and no other (C18-remix-107, 64), however they were ticked and
      * even after their ends moved or an « Annuler »; none ticked: the one under the play head.
+     * [heard]: the piece being heard alone goes, no other, and the others stay ticked (S-39-2).
      */
-    fun remove(): Boolean {
+    fun remove(heard: Int? = null): Boolean {
         refused = null
+        if (heard != null && heard in pieces.indices) {
+            val kept = chosen.filter { it != heard }.map { if (it > heard) it - 1 else it }
+            return edit { s -> s.copy(pieces = Cuts.remove(s.pieces, listOf(heard)), chosen = kept) }
+        }
         val which = chosen.ifEmpty { listOfNotNull(current.takeIf { it >= 0 }) }
         if (which.isEmpty()) return refuse(CutRefusal.Gap)
         return edit { s -> s.copy(pieces = Cuts.remove(s.pieces, which), chosen = emptyList()) }
@@ -638,7 +647,10 @@ class CutModel(
         // The grid's line before the file's start was brought back to 0, which is no beat: the song's first one is.
         val start = (firstBeat - floor(firstBeat / beat) * beat).roundToLong()
         val end = max(placed.end, (start + 4 * beat).roundToLong())
-        return if (end <= frames) placed.copy(start = start, end = end) else placed
+        if (end <= frames) return placed.copy(start = start, end = end)
+        // S-09-6: a song shorter than a bar: the whole beats it holds from there.
+        val beats = floor((frames - start) / beat)
+        return if (beats >= 1) placed.copy(start = start, end = (start + beats * beat).roundToLong().coerceAtMost(frames)) else placed
     }
 
     /**
@@ -880,6 +892,9 @@ class CutModel(
         if (moving == null && movingEdge == null) return null
         // A line brought back where it was: nothing to save, nothing for ↶ to take back (AIL-22).
         if (moved && movingFrom?.pieces == pieces) return null.also { cancelMove() }
+        // The same for a bar of « Un bout » (S-46-4).
+        val from = spanFrom.takeIf { movingEdge != null }
+        if (moved && from != null && from.start == span?.start && from.end == span?.end) return null.also { cancelMove() }
         val edge = movingEdge.takeIf { moved }
         moving = null
         movingEdge = null
@@ -987,6 +1002,9 @@ class CutModel(
 enum class CutRefusal {
     /** No piece under the play head. */
     Gap,
+
+    /** The piece leaves no room for two of [Cuts.MIN_FRAMES] (« Début », « Fin »: it is as short as one gets), S-09-6. */
+    TooShort,
 
     /** The stem has its [Cuts.MAX_PIECES] pieces. */
     Full,

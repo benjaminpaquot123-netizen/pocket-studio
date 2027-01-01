@@ -6,5 +6,6 @@
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Régua de compassos: toque para tocar a partir do começo de uma parte",
   "La lecture part du début de la partie.": "A reprodução começa no início da parte.",
   "%s : piste coupée dans tout le morceau.": "%s: faixa silenciada na música inteira.",
-  "%s : piste remise dans tout le morceau.": "%s: faixa de volta na música inteira."
+  "%s : piste remise dans tout le morceau.": "%s: faixa de volta na música inteira.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Toque na bandeira de uma parte: a ficha dela abre (Virada, Break, Subida…)."
 }

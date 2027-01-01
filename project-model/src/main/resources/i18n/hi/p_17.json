@@ -6,5 +6,6 @@
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "बार रूलर: किसी पार्ट की शुरुआत से बजाने के लिए टैप करो",
   "La lecture part du début de la partie.": "प्लेबैक पार्ट की शुरुआत से होता है।",
   "%s : piste coupée dans tout le morceau.": "%s: ट्रैक पूरे गाने में चुप है।",
-  "%s : piste remise dans tout le morceau.": "%s: ट्रैक पूरे गाने में फिर से चालू है।"
+  "%s : piste remise dans tout le morceau.": "%s: ट्रैक पूरे गाने में फिर से चालू है।",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "किसी पार्ट के झंडे पर टैप: उसकी शीट खुलती है (फ़िल, ब्रेक, बिल्ड-अप…)।"
 }

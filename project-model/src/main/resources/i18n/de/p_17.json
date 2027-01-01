@@ -6,5 +6,6 @@
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Taktlineal: Tippen, um vom Anfang eines Teils zu spielen",
   "La lecture part du début de la partie.": "Die Wiedergabe beginnt am Anfang des Teils.",
   "%s : piste coupée dans tout le morceau.": "%s: Spur im ganzen Song stumm.",
-  "%s : piste remise dans tout le morceau.": "%s: Spur im ganzen Song wieder an."
+  "%s : piste remise dans tout le morceau.": "%s: Spur im ganzen Song wieder an.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Auf die Fahne eines Teils tippen: Sein Blatt geht auf (Fill, Break, Build-up…)."
 }

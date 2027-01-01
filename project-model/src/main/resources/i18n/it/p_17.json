@@ -6,5 +6,6 @@
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Righello delle battute: tocca per suonare dall'inizio di una parte",
   "La lecture part du début de la partie.": "La riproduzione parte dall'inizio della parte.",
   "%s : piste coupée dans tout le morceau.": "%s: traccia muta in tutto il brano.",
-  "%s : piste remise dans tout le morceau.": "%s: traccia riattivata in tutto il brano."
+  "%s : piste remise dans tout le morceau.": "%s: traccia riattivata in tutto il brano.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Tocca la bandierina di una parte: si apre la sua scheda (Fill, Break, Build-up…)."
 }

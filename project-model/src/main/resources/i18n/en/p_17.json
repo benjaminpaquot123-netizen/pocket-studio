@@ -6,5 +6,6 @@
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Bar ruler: tap to play from the start of a part",
   "La lecture part du début de la partie.": "Playback starts at the beginning of the part.",
   "%s : piste coupée dans tout le morceau.": "%s: track muted in the whole song.",
-  "%s : piste remise dans tout le morceau.": "%s: track back on in the whole song."
+  "%s : piste remise dans tout le morceau.": "%s: track back on in the whole song.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Tap a part's flag: its sheet opens (Fill, Break, Build-up…)."
 }

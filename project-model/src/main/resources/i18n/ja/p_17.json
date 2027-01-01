@@ -6,5 +6,6 @@
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "小節ルーラー：タップでパートの頭から再生",
   "La lecture part du début de la partie.": "再生はパートの頭から始まります。",
   "%s : piste coupée dans tout le morceau.": "%s：トラックを曲全体でミュートしました。",
-  "%s : piste remise dans tout le morceau.": "%s：トラックを曲全体でオンに戻しました。"
+  "%s : piste remise dans tout le morceau.": "%s：トラックを曲全体でオンに戻しました。",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "パートのフラグをタップ：そのシートが開きます（フィル、ブレイク、ビルドアップ…）。"
 }

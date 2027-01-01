@@ -6,5 +6,6 @@
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Linijka taktów: dotknij, żeby grać od początku części",
   "La lecture part du début de la partie.": "Odtwarzanie zaczyna się od początku części.",
   "%s : piste coupée dans tout le morceau.": "%s: ścieżka wyciszona w całym utworze.",
-  "%s : piste remise dans tout le morceau.": "%s: ścieżka znów włączona w całym utworze."
+  "%s : piste remise dans tout le morceau.": "%s: ścieżka znów włączona w całym utworze.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Dotknij flagi części: otworzy się jej karta (Przejście, Break, Build-up…)."
 }

@@ -1,3 +1,4 @@
 parent: d4eac507a62b233f2243f6dfb366ce5c039261a5
-test: RepGelKitNamesTest#aKitsNameIsWholeOnAnAudioTake, RepGelKitNamesTest#aKitsNameIsWholeOnALayer, RepGelKitNamesTest#aNameTooLongKeepsItsPad, RepGelKitNamesTest#aKitsNameIsWholeOnALivePad
-rejoué : 2027-01-01, arbre propre à d4eac507a62b233f2243f6dfb366ce5c039261a5 (le commit « rouge: »), gradle-file.sh, la classe entière : 5 tests, 4 rouges, org.junit.ComparisonFailure: expected:<...rie du dimanche · Ki[ck]> but was:<...rie du dimanche · Ki[]>
+test: RepGelImportTest#aSoundOnlyAKeptVersionNamesIsCounted
+rejoué : 2027-01-01, arbre propre à d4eac507a62b233f2243f6dfb366ce5c039261a5 (le parent de ce vert), gradle-file.sh, la classe entière : 2 tests, 1 rouge, java.lang.AssertionError: expected:<1> but was:<0>
+corrigé : le premier dépôt de cette preuve contenait par erreur le rouge de RepGelKitNamesTest (S-n9-2) ; celui-ci a été rejoué après le vert, sur son parent.

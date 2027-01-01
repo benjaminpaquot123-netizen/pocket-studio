@@ -1,0 +1,56 @@
+package com.pocketstudio.model
+
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Lot P-58: the names the app gives are said in the interface's language, the user's own as they wrote them. */
+class P58NamesTest {
+    @After
+    fun french() {
+        I18n.lang = Lang.FR
+    }
+
+    private fun <T> speaking(lang: Lang, read: () -> T): T {
+        I18n.lang = lang
+        return read().also { I18n.lang = Lang.FR }
+    }
+
+    private fun said(lang: Lang, fr: String) = I18n.table(lang).getValue(fr)
+
+    private val others = Lang.entries - Lang.FR
+
+    /** S-66-4: « Reste 1 », the track made of what is left of a separated song. */
+    @Test
+    fun theRestOfASongIsSaidInTheLanguage() {
+        for (l in others) assertEquals(l.code, "${said(l, "Reste")} 1", speaking(l) { DefaultNames.shown("Reste 1") })
+    }
+
+    /** S-66-4: « Sélection Reggaeton… », a pack's kit whose name was cut when it was saved. */
+    @Test
+    fun aPacksCutNameIsSaidInTheLanguage() {
+        val packs = I18n.table(Lang.EN).keys.filter { it.startsWith("Sélection ") }
+        assertTrue("the packs", packs.size > 10)
+        for (l in others) for (pack in packs) {
+            val saved = listOf(DefaultNames.wholeWords(pack, 24), pack.take(18)).distinct().filter { it == pack || it.length >= 18 || it.endsWith("…") }
+            for (cut in saved) assertEquals("${l.code} $cut", said(l, pack), speaking(l) { DefaultNames.shownSample("$cut · Caisse") }.substringBefore(" · "))
+        }
+    }
+
+    /** S-66-7: Hindi's last vowel sign stays on its letter when a name is cut. */
+    @Test
+    fun aHindiNameKeepsItsLastVowel() {
+        for (word in listOf("मेरी", "गाना", "धुनों")) for (max in 3..12) {
+            val cut = DefaultNames.wholeWords("$word $word $word", max).removeSuffix("…").substringAfterLast(' ')
+            val next = word.getOrNull(cut.length)
+            assertTrue("$word $max: $cut", word.startsWith(cut) && (next == null || Character.getType(next) !in MARKS))
+        }
+    }
+
+    private companion object {
+        val MARKS = setOf(Character.NON_SPACING_MARK.toInt(), Character.COMBINING_SPACING_MARK.toInt())
+    }
+}

@@ -51,10 +51,13 @@ class C18t66DefaultNamesTest {
         assertEquals("❄ Bass 2", DefaultNames.shown("❄ Basse 2"))
     }
 
-    /** What the user typed, or a file's name, is never translated. */
+    /**
+     * What the user typed, or a file's name, is never translated. « Reste 1 » left this list for S-66-4: « Les noms donnés
+     * par l'appli (« Sélection Reggaeton », « Reste 1 ») s'affichent dans ma langue. »
+     */
     @Test
     fun namesTheUserTypedAreNeverTranslated() = everyLanguage { l ->
-        listOf("Reste", "Reste 1", "Reste calme", "❄ Tu viens ?", "❄ Ma basse", "Basse gelée", "Rim").forEach { assertEquals("${l.code}: track $it", it, DefaultNames.shown(it)) }
+        listOf("Reste", "Reste calme", "❄ Tu viens ?", "❄ Ma basse", "Basse gelée", "Rim").forEach { assertEquals("${l.code}: track $it", it, DefaultNames.shown(it)) }
         listOf("Reste", "Reste calme", "Mon truc (pad 9)", "Clap de fin (pad 9)", "Clap (pad)", "Clap (pad 9) bis", "Rim", "Ma caisse · prise 2").forEach {
             assertEquals("${l.code}: pad $it", it, DefaultNames.shownOnPad(it))
         }

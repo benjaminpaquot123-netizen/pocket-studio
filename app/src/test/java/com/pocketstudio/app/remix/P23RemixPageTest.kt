@@ -120,4 +120,31 @@ class P23RemixPageTest {
             assertTrue("« $text »: the sign is before its figure", a.left < b.left)
         }
     }
+
+    /** V2-235: « En arabe, « 1 % » reste entier … » (the line seen from every page). */
+    @Test
+    fun onePercentStaysWholeOnTheLineOfTheStudio() {
+        I18n.lang = Lang.AR
+        SeparationJob.set(SeparationState.Separating("أغنية الصيف", 0.01f))
+        compose.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                PocketStudioTheme { Column(Modifier.fillMaxWidth()) { (200..400 step 10).forEach { w -> Box(Modifier.width(w.dp)) { SeparationProgressLink.Show() } } } }
+            }
+        }
+        compose.waitForIdle()
+        onePercentWhole("separation_running")
+    }
+
+    /** V2-235: the same on the Remix page. */
+    @Test
+    fun onePercentStaysWholeOnTheRemixPage() {
+        I18n.lang = Lang.AR
+        var name by mutableStateOf("أغنية")
+        page({ RemixUi(true, SeparationState.Separating(name, 0.01f), emptyList()) })
+        repeat(24) {
+            onePercentWhole("remix_progress")
+            name += "ا"
+            compose.waitForIdle()
+        }
+    }
 }

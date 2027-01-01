@@ -50,6 +50,21 @@ class RepPaquet56CutTest {
         assertEquals("nothing on the rest", 0, count(2))
     }
 
+    /** The voice left before its first bars were placed: the bass is only looked at all the same, and the voice is not. */
+    @Test
+    fun leftBeforeItsFirstBarsTheTrackLookedAtGetsNothing() {
+        val m = CutModel("song", BoardTestKit.FRAMES, 120.0, 0.0, SongCuts("song"), mode = AutoCut.Selection, shelf = shelf, title = "Ma chanson")
+        m.switchStem(1)
+        m.ensureSpan()
+        sendRefused(m)
+        assertEquals("nothing on the bass", 0, count(1))
+        m.switchStem(VOCALS_STEM)
+        m.ensureSpan()
+        sendRefused(m)
+        assertEquals("sent from the voice", 1, count(VOCALS_STEM))
+        assertEquals("still nothing on the bass", 0, count(1))
+    }
+
     /** The bass's bars, moved by hand, are its own piece: no longer only looked at. */
     @Test
     fun barsMovedOnTheTrackLookedAtMakeItItsOwn() {

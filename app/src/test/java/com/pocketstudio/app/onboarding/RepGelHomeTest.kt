@@ -150,7 +150,10 @@ class RepGelHomeTest {
         await("the song open") { vm().projectId == song && shown("thumb_bar") && !shown("projects") && !shown("project_opening") }
     }
 
-    /** [songs] being read again, those it knows still shown (the home keeps its height), until the next refresh. */
+    /**
+     * [songs] being read again, those it knows still shown (the home keeps its height), until the home reads them: the song of before opens
+     * once the home is drawn, as on a phone slow to save.
+     */
     @Suppress("UNCHECKED_CAST")
     private fun reading(songs: com.pocketstudio.app.projects.ProjectsViewModel) {
         val state = songs.javaClass.getDeclaredField("_state").apply { isAccessible = true }.get(songs)
@@ -195,10 +198,6 @@ class RepGelHomeTest {
         reading(songs)
         await("set up: the list not read") { songs.state.value.loading }
         tap("padlive_back")
-        await("the home again") { shown("launch") }
-        assertEquals("as soon as it shows", left, height(), 1f)
-        assertTrue("set up: the song of before is open already", vm().projectId != song)
-        songs.refresh()
         await("the home, the song of before under it") { shown("launch") && vm().projectId == song && !shown("project_opening") }
         assertEquals(left, height(), 1f)
     }

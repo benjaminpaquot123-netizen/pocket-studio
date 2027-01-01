@@ -178,6 +178,15 @@ class RepGelHomeTest {
         assertEquals(0f, height(), 1f)
     }
 
+    /** The song of before opens again under the home, once it shows (« Continuer »): the home stays where it is. */
+    @Test
+    fun theSongOfBeforeOpenedAgainUnderTheHomeMovesNothing() {
+        val (left, song) = fromTheHomeToPadLive()
+        tap("padlive_back")
+        await("the home, the song of before under it") { shown("launch") && vm().projectId == song && !shown("project_opening") }
+        assertEquals(left, height(), 1f)
+    }
+
     /** Pad Live's own project opened is no other song: its « ← » finds the home where it was left. */
     @Test
     fun control_backFromPadLiveTheHomeIsWhereItWasLeft() {

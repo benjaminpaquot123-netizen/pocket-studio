@@ -104,6 +104,16 @@ class P58NamesTest {
         for (l in others) for (fr in listOf(StarterWizard.LOOP_TRACK, StarterWizard.DOUBLE_TRACK)) assertEquals(said(l, fr), speaking(l) { DefaultNames.shown(fr) })
     }
 
+    /** S-t17sons-3: the pad of a layer, in a song made before its name followed the language. */
+    @Test
+    fun anOldSongsLayerIsSaidInTheLanguage() {
+        for (l in others) for (role in StarterWizard.Role.entries) {
+            assertEquals(l.code, "${said(l, role.title)} +", speaking(l) { DefaultNames.shownOnPad("${role.title} +") })
+        }
+        // Saved in English, opened in French.
+        assertEquals("Caisse claire (snare) +", DefaultNames.shownOnPad("${said(Lang.EN, "Caisse claire (snare)")} +"))
+    }
+
     private companion object {
         val MARKS = setOf(Character.NON_SPACING_MARK.toInt(), Character.COMBINING_SPACING_MARK.toInt())
     }

@@ -10,5 +10,6 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Tocca una casella barrata per svuotarla, un'altra per cambiarla. Colore pieno = più forte, ⌒ = la nota scivola verso la successiva, – = pausa.",
   "Le bouton « %s » écrit la ligne demandée.": "Il pulsante “%s” scrive la linea richiesta.",
   "n° %s": "n. %s",
-  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "La tua linea 303 sarà sostituita. Tocca ancora “%s” per continuare (“Annulla” la ripristina)."
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "La tua linea 303 sarà sostituita. Tocca ancora “%s” per continuare (“Annulla” la ripristina).",
+  "en pointillé : à écrire": "tratteggiata: da scrivere"
 }

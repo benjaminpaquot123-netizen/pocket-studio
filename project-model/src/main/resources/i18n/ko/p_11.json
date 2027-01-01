@@ -10,5 +10,6 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "줄 그은 칸을 탭하면 비워지고, 다른 칸을 탭하면 바뀌어요. 꽉 찬 색 = 더 세게, ⌒ = 다음 음으로 미끄러짐, – = 쉼.",
   "Le bouton « %s » écrit la ligne demandée.": "“%s” 버튼이 필요한 라인을 써 줘요.",
   "n° %s": "%s번",
-  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "303 라인이 바뀌어요. 계속하려면 “%s”을(를) 한 번 더 탭하세요 (“실행 취소”로 되돌려요)."
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "303 라인이 바뀌어요. 계속하려면 “%s”을(를) 한 번 더 탭하세요 (“실행 취소”로 되돌려요).",
+  "en pointillé : à écrire": "점선: 쓸 차례"
 }

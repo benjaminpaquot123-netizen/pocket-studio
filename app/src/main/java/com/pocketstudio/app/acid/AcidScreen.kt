@@ -348,11 +348,12 @@ private fun StepGrid(
                     val hint = com.pocketstudio.app.tuto.TutoHints.acid?.get(i)
                     // C18T-N11: a note the tutorial's line leaves silent: crossed out as in Rythme, a touch empties its cell.
                     val crossed = com.pocketstudio.app.tuto.TutoHints.active && i in com.pocketstudio.app.tuto.TutoAcidLine.erase && acid.steps[i].gate
-                    val crossedSaid = tr("barré : à enlever")
+                    // P-11, V2-282: and a note to write is said so.
+                    val marked = if (crossed) tr("barré : à enlever") else if (hint != null && toWriteAt(acid.steps[i], hint)) tr("en pointillé : à écrire") else null
                     AcidStepCell(
                         acid, i, english, selected = i == selected, playing = i == playStep,
                         hint = hint, crossed = crossed,
-                        modifier = Modifier.weight(1f).then(if (crossed) Modifier.semantics { stateDescription = crossedSaid } else Modifier).combinedClickable(
+                        modifier = Modifier.weight(1f).then(if (marked != null) Modifier.semantics { stateDescription = marked } else Modifier).combinedClickable(
                             // Lot C18T-48 (V1-026): the visit's « Appui long sur un pas : plus fort ou plus doux », its note kept.
                             onLongClickLabel = if (simple) tr("Plus fort") else tr("Accent"),
                             onLongClick = {
@@ -446,8 +447,8 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
             .clip(RoundedCornerShape(6.dp))
             .background(fill)
             .then(
-                // P-11, V2-282: a note to write is dashed, told at a glance from those written.
-                if (todo != null && !playing && !selected) Modifier.dashedEdge(Neon.Amber)
+                // P-11, V2-282: a note to write is dashed, told at a glance from those written (chosen or played, its dashes stay).
+                if (todo != null) Modifier.dashedEdge(if (playing) Neon.TextPrimary else if (selected) Neon.Magenta else Neon.Amber)
                 else Modifier.border(
                     width = if (selected || playing) 2.dp else 1.dp,
                     color = when {

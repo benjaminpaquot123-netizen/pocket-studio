@@ -10,5 +10,6 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Toca una casilla tachada para vaciarla, otra para cambiarla. Color lleno = más fuerte, ⌒ = la nota se desliza hacia la siguiente, – = silencio.",
   "Le bouton « %s » écrit la ligne demandée.": "El botón “%s” escribe la línea pedida.",
   "n° %s": "n.º %s",
-  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Tu línea 303 se va a reemplazar. Toca otra vez “%s” para continuar (“Deshacer” la recupera)."
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Tu línea 303 se va a reemplazar. Toca otra vez “%s” para continuar (“Deshacer” la recupera).",
+  "en pointillé : à écrire": "con puntos: por escribir"
 }

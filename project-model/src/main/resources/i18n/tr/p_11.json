@@ -10,5 +10,6 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Boşaltmak için üstü çizili bir kutuya, değiştirmek için başka bir kutuya dokun. Dolu renk = daha güçlü, ⌒ = nota bir sonrakine kayar, – = sessizlik.",
   "Le bouton « %s » écrit la ligne demandée.": "“%s” düğmesi istenen çizgiyi yazar.",
   "n° %s": "no. %s",
-  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "303 çizgin değiştirilecek. Devam etmek için “%s” düğmesine yeniden dokun (“Geri al” onu geri getirir)."
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "303 çizgin değiştirilecek. Devam etmek için “%s” düğmesine yeniden dokun (“Geri al” onu geri getirir).",
+  "en pointillé : à écrire": "kesikli: yazılacak"
 }

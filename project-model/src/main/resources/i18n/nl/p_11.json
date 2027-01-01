@@ -10,5 +10,6 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Tik op een doorgestreept vakje om het leeg te maken, op een ander om het te veranderen. Volle kleur = harder, ⌒ = de noot glijdt naar de volgende, – = rust.",
   "Le bouton « %s » écrit la ligne demandée.": "De knop “%s” schrijft de gevraagde lijn.",
   "n° %s": "nr. %s",
-  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Je 303-lijn wordt vervangen. Tik nog eens op “%s” om door te gaan (“Ongedaan” zet hem terug)."
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Je 303-lijn wordt vervangen. Tik nog eens op “%s” om door te gaan (“Ongedaan” zet hem terug).",
+  "en pointillé : à écrire": "gestippeld: nog te schrijven"
 }

@@ -10,5 +10,6 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "المس خانة مشطوبة لإفراغها، وأي خانة أخرى لتغييرها. لون ممتلئ = أقوى، ⌒ = تنزلق النوتة إلى التالية، – = صمت.",
   "Le bouton « %s » écrit la ligne demandée.": "زر « %s » يكتب الخط المطلوب.",
   "n° %s": "رقم %s",
-  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "سيُستبدل خط 303 الخاص بك. المس « %s » مرة أخرى للمتابعة (« تراجع » يعيده)."
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "سيُستبدل خط 303 الخاص بك. المس « %s » مرة أخرى للمتابعة (« تراجع » يعيده).",
+  "en pointillé : à écrire": "منقّطة: للكتابة"
 }

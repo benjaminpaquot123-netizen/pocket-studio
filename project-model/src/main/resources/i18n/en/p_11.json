@@ -10,5 +10,6 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Tap a crossed-out box to clear it, another one to change it. Full colour = louder, ⌒ = the note glides into the next one, – = rest.",
   "Le bouton « %s » écrit la ligne demandée.": "The “%s” button writes the line you need.",
   "n° %s": "no. %s",
-  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Your 303 line will be replaced. Tap “%s” again to go on (“Undo” brings it back)."
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Your 303 line will be replaced. Tap “%s” again to go on (“Undo” brings it back).",
+  "en pointillé : à écrire": "dashed: to write"
 }

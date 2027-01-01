@@ -1,19 +1,20 @@
 # P-20 : relecture neuve
-relu : 35e7f1a240eef1addd67b4e72ede3fcab694e114
+relu : 3d30d98e9c23e7ea34548761d1979f5b4aa7807c
 
-Cinq sous-agents neufs, en lecture seule, chacun sur le code du moment. Le dernier a aussi relu le dernier code. Les simulations du défi sont un portage Python, pas l'appli.
+Cinq sous-agents neufs, en lecture seule, chacun sur le code du moment. Le dernier a aussi relu le dernier code (`35e7f1a240`), puis le rapport (`b26b4112ab`) ; depuis, seules les deux phrases qu'il a signalées et deux précisions du rapport ont changé, aucun code. Les simulations du défi sont un portage Python, pas l'appli.
 
 ## Trouvailles
 | Relu | Gravité | Trouvaille | Suite |
 |---|---|---|---|
-| `762370d9ef` | moyen ou mineur | cinq : test d'un cas impossible (C18-live-69), carte grisée sans raison (V2-335), « prise » nommée à tort (R-n12-padlive), raison de plage fausse (N-padlive-2), même mot redit (V2-260) | réparées, `997dc4b268` |
-| `997dc4b268` | moyen | un roulement serré en entier ne disait plus « trop vite » | réparée, `bba7d9fad6` |
-| `997dc4b268` | mineur | raison du tempo incomplète ; accord en arabe | réparées, `bba7d9fad6`, `31de061ca4` |
-| `31de061ca4` | moyen | un rebond pris pour un coup juste disait encore « trop vite » ; un roulement serré inégal se taisait | réparées, `d502a3c92a` |
-| `d502a3c92a` | grave | régression de ce vert : un essai entier joué 5 % trop vite à 120 BPM se taisait | réparée, `a7b56b62ae` |
-| `a7b56b62ae` | moyen | un roulement entier serré de 24 % se taisait | réparée, `35e7f1a240` |
-| `a7b56b62ae` | mineur | chiffre faux dans un commentaire | réparée, `35e7f1a240` |
+| `762370d9ef` | moyen ou mineur | cinq : test d'un cas impossible (C18-live-69), carte grisée sans raison (V2-335), « prise » nommée à tort (R-n12-padlive), raison de plage fausse (N-padlive-2), même mot redit (V2-260) | corrigé, `997dc4b268` |
+| `997dc4b268` | moyen | un roulement serré en entier ne disait plus « trop vite » | corrigé, `bba7d9fad6` |
+| `997dc4b268` | mineur | raison du tempo incomplète ; accord en arabe | corrigé, `bba7d9fad6`, `31de061ca4` |
+| `31de061ca4` | moyen | un rebond pris pour un coup juste disait encore « trop vite » ; un roulement serré inégal se taisait | corrigé, `d502a3c92a` |
+| `d502a3c92a` | grave | régression de ce vert : un essai entier joué 5 % trop vite à 120 BPM se taisait | corrigé, `a7b56b62ae` |
+| `a7b56b62ae` | moyen | un roulement entier serré de 24 % se taisait | corrigé, `35e7f1a240` |
+| `a7b56b62ae` | mineur | chiffre faux dans un commentaire | corrigé, `35e7f1a240` |
 | `35e7f1a240` | mineur | un roulement entier serré de 19 à 21 % se tait encore : reste d'un seuil | laissée, écrite au rapport |
+| `b26b4112ab` | mineur | deux renvois inexacts du rapport (V2-263, V1-238) | corrigé, `3d30d98e9c` |
 
 ## Rouges constatés
 rouge constaté : 4d491be16cfb150ca6e91449b856340bdaf2a447 : rejoué sur fab2683897298dabc54a2afe26033aa7d77b1846 : 9 tests, 6 rouges, java.lang.AssertionError: techno Facile, letters 1.0, fader 1: every mix_fader_5 whole over the panel (top 773.0) expected:<[]> but was:<[Rect.fromLTRB(66.0, 49

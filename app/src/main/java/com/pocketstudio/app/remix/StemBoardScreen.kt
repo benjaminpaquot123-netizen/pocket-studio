@@ -258,7 +258,7 @@ fun StemBoard(
                 val hint = rememberScrollHint()
                 var actionsHeight by remember { mutableIntStateOf(0) }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BoardHeader(ui, state, grid, onClose) { place.buttons = place.at(it) }
+                    BoardHeader(ui, state, grid, onClose) { place.back = place.at(it) }
                     ScrollHintBox(hint, Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { place.zone = place.at(it) }, bottom = 0.dp) {
                         BoxWithConstraints(Modifier.fillMaxSize()) {
                             val room = maxHeight - with(LocalDensity.current) { actionsHeight.toDp() } - 8.dp
@@ -279,10 +279,14 @@ fun StemBoard(
             val beside = maxWidth > maxHeight && maxWidth >= 600.dp
             val chosen = state.selection(ui.setId) != null
             BoardAnswer(actions, work, answerRoom, onSee, onLive, onDrums, Modifier.layout { m, c ->
-                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt()) else place.spot(chosen, 8.dp.roundToPx(), answerLeast().roundToPx())
-                val wide = if (beside && place.zone.width > 0) place.zone.width.toInt() else c.maxWidth
+                val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+                val low = (if (whereToSee(actions, work.value, onSee, onLive, onDrums) == null) answerLow() else answerLeast()).roundToPx()
+                val spot: AnswerPlace.Spot = if (beside) AnswerPlace.Spot(place.zone.top.toInt(), place.zone.bottom.toInt()) else place.spot(chosen, 8.dp.roundToPx(), answerLeast().roundToPx(), low, 48.dp.roundToPx())
+                // Up in the header it is laid beside « Retour », never over it.
+                val aside = if (!beside && spot.top < place.back.bottom) (if (rtl) c.maxWidth - place.back.left.toInt() else place.back.right.toInt()) + 4.dp.roundToPx() else 0
+                val wide = if (beside && place.zone.width > 0) place.zone.width.toInt() else (c.maxWidth - aside).coerceAtLeast(0)
                 val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = (spot.bottom - spot.top).coerceIn(0, c.maxHeight)))
-                layout(c.maxWidth, c.maxHeight) { p.place(if (beside) place.zone.left.toInt() else 0, spot.bottom - p.height) }
+                layout(c.maxWidth, c.maxHeight) { p.place(if (beside) place.zone.left.toInt() else if (rtl) 0 else aside, spot.bottom - p.height) }
             }.onSizeChanged { place.height = it.height })
         }
     }
@@ -294,12 +298,15 @@ private fun StemSelection.sameStretch(other: StemSelection?): Boolean =
 /** The project's own board behind [beforePlay]'s wrappers (null: a stand-in, that knows no mix). */
 private tailrec fun router(actions: StemBoardActions): StemBoardRouter? = if (actions is PlayFirst) router(actions.base) else actions as? StemBoardRouter
 
-/** The least height worth laying the board's answer in: a line of it over its buttons, both as tall as the phone's text asks. */
-private fun Density.answerLeast(): Dp = 56.dp + 20.sp.toDp() * 2
+/** The least height worth laying the board's answer in: a line of it, as tall as the phone's text asks, over its buttons. */
+private fun Density.answerLeast(): Dp = 32.dp + maxOf(48.dp, 20.dp + 20.sp.toDp()) + 20.sp.toDp()
+
+/** The same with « OK » alone, beside the text: two lines of it. */
+private fun Density.answerLow(): Dp = minOf(answerLeast(), 32.dp + maxOf(48.dp, 40.sp.toDp()))
 
 /**
- * V1-077: where the board's answer is laid, over the curves. On a page too short for that it is over the actions, never
- * over the header: the page then has room under them ([height]) to slide each one clear of it (S-46-5).
+ * V1-077: where the board's answer is laid, over the curves. On a page too short for that it goes up
+ * over the header, beside « Retour »: the page has room under the actions ([height]) to slide each one clear of it (S-46-5).
  */
 private class AnswerPlace {
     /** The room there; the answer is laid at its bottom. */
@@ -312,8 +319,8 @@ private class AnswerPlace {
     var places by mutableStateOf(Rect.Zero)
     /** The fades, just above them. */
     var fades by mutableStateOf(Rect.Zero)
-    /** The header's buttons, « Retour » first. */
-    var buttons by mutableStateOf(Rect.Zero)
+    /** « Retour », in the header: never under the answer. */
+    var back by mutableStateOf(Rect.Zero)
     /** How tall the answer is, once laid. */
     var height by mutableIntStateOf(0)
 
@@ -321,22 +328,27 @@ private class AnswerPlace {
 
     /**
      * Above the actions; with no room there (a short screen, or scrolled), at the bottom under « Sur un pad » ([chosen]:
-     * it is there), then above the fades, then above « Sur un pad »; with no room anywhere, at the bottom over
-     * the actions, that slide clear of it. Never over the header; only where the largest text leaves the page less than
-     * [least] is it over the title under the buttons, and never over those (« Retour »).
+     * it is there), then up over the header, the actions still clear, the fades at least; then above « Sur un pad »: never over it.
+     * A page that shows little more than an action at a time (Pro with the Guide open) keeps the answer up in the header,
+     * [low] tall or as far as the header goes, whatever is slid under it; it leaves it only for « Sur un pad » ([row] tall) come up there.
      */
-    fun spot(chosen: Boolean, gap: Int, least: Int): Spot {
+    fun spot(chosen: Boolean, gap: Int, least: Int, low: Int, row: Int): Spot {
+        val top = zone.top.toInt()
         val bottom = zone.bottom.toInt()
-        val top = minOf(zone.top.toInt(), maxOf(buttons.bottom.toInt(), bottom - least))
         val overTools = minOf(tools.top.toInt() - gap, bottom)
         if (overTools - top >= least) return Spot(top, overTools)
-        if (!chosen) return Spot(top, maxOf(overTools, top + least))
         val under = maxOf(places.bottom.toInt() + gap, top)
+        if (bottom - top < least * 3) {
+            val padThere = chosen && places.top < low && places.top + row > top
+            return if (padThere && bottom - under >= least) Spot(under, bottom) else Spot(0, maxOf(low, top))
+        }
+        if (!chosen) return Spot(top, maxOf(overTools, top + least))
         if (bottom - under >= least) return Spot(under, bottom)
+        if (overTools >= least) return Spot(0, overTools)
         val overFades = minOf(fades.top.toInt() - gap, bottom)
-        if (overFades - top >= least) return Spot(top, overFades)
+        if (overFades >= least) return Spot(0, overFades)
         val overPlaces = minOf(places.top.toInt() - gap, bottom)
-        return if (overPlaces - top >= least) Spot(top, overPlaces) else Spot(top, bottom)
+        return Spot(if (overPlaces - top >= least) top else 0, maxOf(overPlaces, least))
     }
 }
 
@@ -352,7 +364,7 @@ internal fun stemColor(stem: String): Color = when (stem) {
 private val TITLE_LEAST = 11.sp
 
 @Composable
-private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, onClose: () -> Unit, onButtons: (LayoutCoordinates) -> Unit = {}) = Column {
+private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, onClose: () -> Unit, onBack: (LayoutCoordinates) -> Unit = {}) = Column {
     val details = listOfNotNull(ui.name, ui.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }).joinToString(" · ")
     val small = MaterialTheme.typography.bodySmall
     // V1-109, V1-202: the song's name whole: under the title while it holds there on one line, else on its own, full width.
@@ -370,8 +382,8 @@ private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, 
     val heading: @Composable (Modifier) -> Unit = { m ->
         Text(name, m, style = title, maxLines = 2, overflow = TextOverflow.Ellipsis, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(TITLE_LEAST, title.fontSize))
     }
-    Row(Modifier.onGloballyPositioned(onButtons), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        IconButton(onClick = onClose, modifier = Modifier.testTag("board_close")) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        IconButton(onClick = onClose, modifier = Modifier.onGloballyPositioned(onBack).testTag("board_close")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
         }
         Column(Modifier.weight(1f).onSizeChanged { width = it.width }) {
@@ -958,11 +970,14 @@ private fun BoardAnswer(
             } else {
                 // Two buttons beside the text left it a third of a phone: nine short lines at a large text size.
                 // The weight measures the buttons first: at 200 % on a short board the text gives way, not « Voir » and « OK ».
-                text(Modifier.fillMaxWidth().weight(1f, fill = false))
-                Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    more()
-                    TextButton(onClick = { actions.dismissMessage(); see() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
-                    ok()
+                // No gap of the card's between the two: on a short page it is half a line of the text.
+                Column(Modifier.fillMaxWidth().weight(1f, fill = false)) {
+                    text(Modifier.fillMaxWidth().weight(1f, fill = false))
+                    Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        more()
+                        TextButton(onClick = { actions.dismissMessage(); see() }, modifier = Modifier.testTag("board_message_see")) { Text(tr("Voir")) }
+                        ok()
+                    }
                 }
             }
         }

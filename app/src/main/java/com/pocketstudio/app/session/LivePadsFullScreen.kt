@@ -892,7 +892,8 @@ internal class PadClock {
 private fun looksOf(name: String) = SoundLooks.of(familyOf(name) ?: "")
 
 private fun familyOf(name: String): String? {
-    val words = DefaultNames.shownSample(name).lowercase().split(' ', '-', '_', '·', '.').filter { it.isNotBlank() }
+    // S-n9-3: read in the name as stored, never in the language shown: a pad looks the same in every language.
+    val words = name.lowercase().split(' ', '-', '_', '·', '.').filter { it.isNotBlank() }
     for (w in words) {
         val family = when {
             w.startsWith("batt") || w.startsWith("drum") || w == "beat" || w == "kit" -> "batterie"

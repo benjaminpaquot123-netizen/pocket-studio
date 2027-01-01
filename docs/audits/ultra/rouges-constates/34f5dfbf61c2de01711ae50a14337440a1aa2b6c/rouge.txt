@@ -1,0 +1,4 @@
+parent: d7ecdea851cf2bfa3c4afc377ff5a50f5b82777d
+test: P11TutoAcidTest#theLineAskedWrittenByHandIsWarnedOfToo
+rejoué : 2027-01-01, TutoController.kt remis tel qu'au commit d7ecdea851cf2bfa3c4afc377ff5a50f5b82777d, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=false, gate=true), AcidStep(note=0, octave=-1, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=true, slide=true, gate=true), Acid »
+vert-*.xml : la même classe rejouée au commit 34f5dfbf61c2de01711ae50a14337440a1aa2b6c

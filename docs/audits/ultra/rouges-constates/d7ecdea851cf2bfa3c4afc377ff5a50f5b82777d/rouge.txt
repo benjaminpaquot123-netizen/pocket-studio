@@ -1,0 +1,4 @@
+parent: 1a4778153915e0550af44e199582af62f4c3f161
+test: P11TutoAcidTest#theLineAskedWrittenByHandIsWarnedOfToo
+rejoué : 2027-01-01, arbre de travail au commit 1a4778153915e0550af44e199582af62f4c3f161, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=false, gate=true), AcidStep(note=0, octave=-1, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=true, slide=true, gate=true), Acid »
+Encore rouge après ce vert (correction incomplète) : complété par 34f5dfbf61c2de01711ae50a14337440a1aa2b6c, où la classe est verte.

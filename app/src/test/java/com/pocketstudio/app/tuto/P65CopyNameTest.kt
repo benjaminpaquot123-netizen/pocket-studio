@@ -127,7 +127,7 @@ internal class P65CopyNameTest : P65Screen() {
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
 
-    /** A short track name or a long one: the words may take one line or two, the grid stays where it is. */
+    /** With a short track name or a long one (the words take one line or more), the line keeps its height when the button comes. */
     @Test
     fun theLineKeepsItsHeightWhateverTheTrackName() {
         val asked = Note(0, NoteClip.TICKS_PER_STEP, 48)
@@ -138,8 +138,7 @@ internal class P65CopyNameTest : P65Screen() {
             show(l, f) { Box(Modifier.padding(12.dp)) { com.pocketstudio.ui.NeonCard {
                 PianoRoll(NoteClip(steps = 256, notes = if (copy) listOf(asked) else emptyList()), emptyList(), -1, PianoRollActions(), hints = listOf(asked), trackName = name, copyMotif = if (copy) ({}) else null)
             } } }
-            val seen = ArrayList<Int>()
-            for (done in listOf(false, true)) for (n in listOf("B", "Basse", "Basse 11", "Basse 1111")) {
+            for (n in listOf("B", "Basse", "Basse 11", "Basse 1111")) { val seen = ArrayList<Int>(); for (done in listOf(false, true)) {
                 name = n; copy = done
                 compose.waitForIdle()
                 seen += nodes("tuto_notes_left").single().size.height
@@ -148,16 +147,17 @@ internal class P65CopyNameTest : P65Screen() {
                     if (layouts().filter { it.layoutInput.text.text == said }.let { all -> all.isEmpty() || all.any { r -> r.didOverflowHeight || (0 until r.lineCount).any(r::isLineEllipsized) } }) wrong += "$l at $f: « $said » is cut"
                 }
             }
-            if (seen.toSet().size > 1) wrong += "$l at $f: $seen px high"
+            if (seen.toSet().size > 1) wrong += "$l at $f, « $n »: $seen px high" }
         }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
 
-    /** Further in a long loop, the track under its name in each language: « Baixo · compasso 10/16 » is read beside the button. */
+    /** Further in a long loop, the track under its name in each language: « Baixo · compasso 10/16 » is read beside the button, and the line is as high as at bar 1. */
     @Test
     fun aFarBarIsReadWholeBesideTheButton() {
         val wrong = ArrayList<String>()
-        for ((bar, bars) in listOf(2 to 8, 10 to 16)) {
+        val first = HashMap<String, Int>()
+        for ((bar, bars) in listOf(1 to 8, 2 to 8, 1 to 16, 10 to 16)) {
             val asked = Note((bar - 1) * 16 * NoteClip.TICKS_PER_STEP, NoteClip.TICKS_PER_STEP, 48)
             var copy by mutableStateOf(false)
             for (l in Lang.entries) for (f in sizes) {
@@ -177,6 +177,7 @@ internal class P65CopyNameTest : P65Screen() {
                 if (layouts().filter { it.layoutInput.text.text == line }.let { seen -> seen.isEmpty() || seen.any { r -> r.didOverflowHeight || (0 until r.lineCount).any(r::isLineEllipsized) } }) wrong += "$l at $f: « $line » is cut"
                 val after = nodes("tuto_notes_left").single().size.height
                 if (after != before) wrong += "$l at $f, bar $bar: $before then $after px high"
+                if (first.getOrPut("$l $f $bars") { after } != after) wrong += "$l at $f: ${first["$l $f $bars"]} px at bar 1/$bars, $after at bar $bar/$bars"
             }
         }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())

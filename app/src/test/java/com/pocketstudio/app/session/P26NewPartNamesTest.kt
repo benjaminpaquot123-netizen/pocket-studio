@@ -34,32 +34,45 @@ class P26NewPartNamesTest {
         compose.waitForIdle()
     }
 
-    private fun theSongStartsWith(tag: String, name: String) {
+    private fun theSongTakes(tag: String, name: String) {
         h.start(simple = true) {}
         assertTrue(h.vm.project.value.song.isEmpty())
         compose.onNodeWithTag("tab_simple_Morceau").performClick()
         compose.waitForIdle()
         tap(tag)
         val p = h.vm.project.value
-        // What the song already played comes first (U28); the part asked for follows, under its name.
-        assertEquals(name, p.song.map { p.allScenes[it.scene].label }.last())
+        // What the song already played comes first (U28), the part asked for follows under its name; an intro goes before all.
+        val names = p.song.map { p.allScenes[it.scene].label }
+        assertEquals(names.toString(), name, if (name == "Intro") names.first() else names.last())
     }
 
     @Test
-    fun anEmptySongTakesAnIntro() = theSongStartsWith("add_part_new_intro", "Intro")
+    fun anEmptySongTakesAnIntro() = theSongTakes("add_part_new_intro", "Intro")
 
     @Test
-    fun anEmptySongTakesAVerse() = theSongStartsWith("add_part_new_couplet", "Couplet")
+    fun anEmptySongTakesAVerse() = theSongTakes("add_part_new_couplet", "Couplet")
 
     @Test
-    fun anEmptySongTakesAChorus() = theSongStartsWith("add_part_new_refrain", "Refrain")
+    fun anEmptySongTakesAChorus() = theSongTakes("add_part_new_refrain", "Refrain")
 
     /** The name asked for is for that part alone: the next empty part takes a free name, as before. */
     @Test
     fun theNextEmptyPartTakesAFreeName() {
-        theSongStartsWith("add_part_new_couplet", "Couplet")
+        theSongTakes("add_part_new_couplet", "Couplet")
         tap("add_part_new_empty")
         val p = h.vm.project.value
         assertEquals(listOf("Couplet", "Refrain"), p.song.map { p.allScenes[it.scene].label }.takeLast(2))
+    }
+
+    /** A song whose part is « Couplet » already, with no structure yet: the verse added is the second. */
+    @Test
+    fun aNameTheSongHasIsNumbered() {
+        h.start(simple = true) { renameScene(0, "Couplet") }
+        assertTrue(h.vm.project.value.song.isEmpty())
+        compose.onNodeWithTag("tab_simple_Morceau").performClick()
+        compose.waitForIdle()
+        tap("add_part_new_couplet")
+        val p = h.vm.project.value
+        assertEquals(listOf("Couplet", "Couplet 2"), p.song.map { p.allScenes[it.scene].label })
     }
 }

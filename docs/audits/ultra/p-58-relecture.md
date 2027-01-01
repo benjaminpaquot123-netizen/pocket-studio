@@ -1,7 +1,7 @@
 # P-58 : relecture neuve
 
-relu : 2c8084440258608a914c16ae27ace0527c69cc26
-Faite par des lecteurs neufs, en lecture seule : le lot entier, puis ses corrections, puis l'ensemble du code (`05fb2ec3b9`), puis `05fb2ec3b9..d13b1aeae5`, puis le rapport (`4f2193925e`), puis `4f2193925e..4e11034834`. Le dernier commit, `2c80844402`, ne change que deux phrases du rapport, demandées par le dernier lecteur ; l'auteur les a vérifiées lui-même contre les preuves, aucun lecteur neuf ne les a relues. Dernier code : `c9e305a098` ; après lui, un seul commentaire. Les lecteurs n'ont rejoué aucun test et rien vu à l'écran.
+relu : 3115a06e6037863efb18dca94dfc61b7542efc3a
+Faite par des lecteurs neufs, en lecture seule : le lot entier, puis ses corrections, puis l'ensemble du code (`05fb2ec3b9`), puis `05fb2ec3b9..d13b1aeae5`, puis le rapport (`4f2193925e`), puis `4f2193925e..4e11034834`. Après eux, le rapport seul a changé, vérifié par l'auteur et par aucun lecteur neuf : `2c80844402` (deux phrases demandées par le dernier lecteur) et `3115a06e60` (les 14 fichiers de tests ajoutés à la ligne « fichiers: », vus manquants au pré-vol). Dernier code : `c9e305a098` ; après lui, un seul commentaire. Les lecteurs n'ont rejoué aucun test et rien vu à l'écran.
 
 ## Trouvailles
 1. Premier passage : 5 mineurs, 4 corrigés. Laissé : un nom « kit · pad » de plus de 40 lettres est encore coupé sur un pad du Live, un clip, une couche (fichiers hors de la fiche), dit dans le rapport.

@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.offset
@@ -319,6 +320,9 @@ private val RULER_H = BAND_H + BARS_H
 internal val ROW_MIN = 56.dp
 /** The floating zoom, lying along the grid's bottom, with its margins. */
 private val ZOOM_ROOM = 74.dp
+
+/** The width the floating zoom takes, its margins included. */
+private val ZOOM_WIDTH = 180.dp
 internal val ROW_MAX = 132.dp
 internal val ROW_TALL_MIN = 96.dp
 internal val ROW_TALL_MAX = 200.dp
@@ -830,17 +834,6 @@ fun TimelineScreen(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).testTag("tl_copy_said"),
                 )
             }
-            if (ui.playing && asked in p.song.indices && ui.upcoming == asked) Text(
-                tr("Ensuite : %s", p.sceneTitle(p.song[asked].scene)),
-                style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }.testTag("tl_next_said"),
-            )
-            said?.let { (_, word) ->
-                Text(
-                    word, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }.testTag("tl_said"),
-                )
-            }
             if (gestureSaid > 0 && p.song.isNotEmpty()) Text(
                 tr("Appui long puis glisser : sur un drapeau, déplacer la partie ; sur les mesures, boucler."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
@@ -871,6 +864,23 @@ fun TimelineScreen(
                             .background(Neon.Surface.copy(alpha = 0.92f)).padding(horizontal = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) { zoom() }
+                }
+                // Beside the floating zoom, or over the bars far from the speakers: the word moves nothing under the
+                // finger that made it come.
+                val next = if (ui.playing && asked in p.song.indices && ui.upcoming == asked) tr("Ensuite : %s", p.sceneTitle(p.song[asked].scene)) else null
+                (said?.second ?: next)?.let { word ->
+                    Box(
+                        Modifier.align(androidx.compose.ui.AbsoluteAlignment.run { if (zoomFloats) BottomLeft else BottomRight })
+                            .absolutePadding(left = 12.dp, right = if (zoomFloats) ZOOM_WIDTH else 12.dp, bottom = 12.dp + floatingRoom)
+                            .heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp))
+                            .background(Neon.Surface.copy(alpha = 0.92f)).padding(horizontal = 14.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            word, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag(if (said != null) "tl_said" else "tl_next_said"),
+                        )
+                    }
                 }
             }
         }

@@ -59,8 +59,7 @@ class P26LessonLeftTest {
         }
     }
 
-    @Test
-    fun theExampleStopsAsIGoHome() {
+    private fun lessonSounding() {
         Sounding.on = false
         TutoTestHooks.player = Sounding
         val step = TutoCourse.of("house")!!.chaptersFor(TutoLevel.Facile).flatMap { it.steps }.first { it.listening }
@@ -73,6 +72,11 @@ class P26LessonLeftTest {
         Sounding.on = true
         compose.waitForIdle()
         assertTrue("the example sounds in the lesson", Sounding.on)
+    }
+
+    @Test
+    fun theExampleStopsAsIGoHome() {
+        lessonSounding()
         var backs = 0
         while (!has("launch_new") && backs++ < 6) {
             compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
@@ -80,5 +84,14 @@ class P26LessonLeftTest {
         }
         assertTrue("home after $backs Retour", has("launch_new"))
         assertEquals("the example still sounds on the home page", false, Sounding.on)
+    }
+
+    /** « Mes projets » over the lesson: it sounds no more there either. */
+    @Test
+    fun theExampleStopsAsIOpenMyProjects() {
+        lessonSounding()
+        compose.onNodeWithTag("top_projects").performClick()
+        compose.waitForIdle()
+        assertEquals("the example still sounds on « Mes projets »", false, Sounding.on)
     }
 }

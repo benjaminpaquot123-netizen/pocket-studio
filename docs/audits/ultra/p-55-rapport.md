@@ -41,7 +41,7 @@ corrige: S-live-1 | gravité: mineur
 corrige: S-25-3 | gravité: mineur
 corrige: S-16-3 | gravité: mineur
 corrige: S-mix-2 | gravité: mineur
-corrige: S-36-1 | gravité: gêne
+corrige: S-36-1 | gravité: moyen
 corrige: S-74-5 | gravité: mineur
 corrige: S-n7-1 | gravité: mineur
 corrige: N-padlive-1 | gravité: mineur
@@ -155,6 +155,7 @@ Chacun cite dans son commentaire la phrase qui le remplace.
 Live à 360 dp avec sa barre du bas (texte à 100 %, 130 % et 200 %), scène « Pads du morceau », carte des pads pendant un enregistrement et pendant le choix d'un son, feuille d'une partie, volume du Mix, « Tu recevras… ». Un défaut vu : « morceau » rogné par le coin de l'onglet, corrigé dans `9e8eb0b1bb` et capture refaite : mot entier aux trois tailles.
 
 ## À savoir
+- S-36-1 : « gêne » sur la fiche, écrit « moyen » plus haut, car le pré-vol ne connaît que quatre gravités.
 - S-36-1 : l'écran de la grille attend que le doigt se lève pour passer à la partie suivante ; la musique, elle, n'attend pas.
 - S-live-1 : s'il n'y a pas la place pour tous les mots, la barre du bas montre les icônes seules, comme avant.
 - N-20-3 : un pad dont un réglage a changé pendant la préparation du pack garde son son et son réglage ; le pack ne le recouvre pas.

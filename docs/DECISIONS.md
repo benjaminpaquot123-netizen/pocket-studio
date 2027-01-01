@@ -2445,3 +2445,4 @@
 - 2027-01-01 · lot « 09 » (t18) : 20 décision(s) dans `docs/decisions/t18-09.md`
 - 2027-01-01 · lot « 12 » (t18) : 12 décision(s) dans `docs/decisions/t18-12.md`
 - 2027-01-01 · lot « 18 » (t18) : 9 décision(s) dans `docs/decisions/t18-18.md`
+- 2027-01-01 · lot « 15 » (t18) : 8 décision(s) dans `docs/decisions/t18-15.md`

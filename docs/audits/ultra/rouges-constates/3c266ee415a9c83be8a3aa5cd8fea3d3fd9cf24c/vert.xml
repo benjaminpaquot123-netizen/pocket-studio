@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.app.rhythm.T1812ChokeGroupTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:49:17.613Z" hostname="vm" time="8.647">
-  <properties/>
-  <testcase name="aPadWithItsOwnSoundHasTheGroup" classname="com.pocketstudio.app.rhythm.T1812ChokeGroupTest" time="7.724"/>
-  <testcase name="aPadOnTheKitsSoundSaysWhyItHasNone" classname="com.pocketstudio.app.rhythm.T1812ChokeGroupTest" time="0.306"/>
-  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812ChokeGroupTest.aPadOnTheKitsSoundSaysWhyItHasNone
-]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

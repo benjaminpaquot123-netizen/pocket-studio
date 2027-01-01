@@ -1,4 +1,0 @@
-parent: 977bad3e10e7d4a08e4e9253d4b3da4d0b173eee
-test: P57PistePleineTest#aFullLoopKeepsEveryNoteAndSaysIt
-rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
-vu : P57PistePleineTest#aFullLoopKeepsEveryNoteAndSaysIt : « java.lang.AssertionError: notes taken away by the one played expected:<[]> but was:<[Note(start=6120, length=12, pitch=64, velocity=0.85, played=null)]> »

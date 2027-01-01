@@ -1,3 +1,0 @@
-parent: 0505951b7d8a095345c5fac2f82f587c14223bad
-test: P10SlantTest#aLinePulledAslantUpIsTaken
-rejoué : 2026-12-31, worktree jetable détaché à 0505951b7, gradle-file.sh : aLinePulledAslantUpIsTaken « java.lang.AssertionError: the line at 2880000, was at 2880000 »

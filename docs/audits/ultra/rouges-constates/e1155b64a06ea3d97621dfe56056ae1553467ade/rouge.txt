@@ -1,3 +1,0 @@
-parent: e66e270c60dbda4c9daba78e8b4ed5cdbdca8b0d
-test: T11AppFlacLimiterTextTest#flacSaysTheLimiterStaysEverywhere
-rejoué : 2026-12-31, worktree jetable détaché à e66e270c60dbda4c9daba78e8b4ed5cdbdca8b0d, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s) : « java.lang.AssertionError: Failed to assert the following: (Selected = 'false') Semantics of the node: Node #70 at (l=167.0, t=546.0, r=233.0, b=582.0)px, Tag: 'export_no_limiter' Focused = 'false' Role = 'Checkbox' Selec » ; vert.xml : la même classe sur e1155b64a06ea3d97621dfe56056ae1553467ade

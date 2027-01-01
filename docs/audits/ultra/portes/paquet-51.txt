@@ -1,5 +1,0 @@
-# Porte large : fiche écrite par porte-paquet.sh --large, lue par entree-paquet.sh.
-paquet: eq/paquet-51
-depart: 2eeb2d6538d90572612da617106bc53bf39c46b1
-zone: rep banc-marge f7e71cf2bf2525d9fa681ac966ef3879c2556141
-zone: rep banc-lots 121f5332836faebdb007a1947827cd305261165e

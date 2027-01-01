@@ -1,7 +1,0 @@
-com.pocketstudio.app.remix.P49BinTest#theOpenProjectAndItsOwnCopyFromBeforeAreNamedOnce : ROUGE
-java.lang.AssertionError: and named a second time by its copy: « Boys » joue dans le morceau ouvert, « Mon premier rythme (Copie d'avant la dernière séance) ». Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ». Une copie d'avant la dernière séance la garde encore : elle se libère quand tu modifies ce morceau à une prochaine séance, ou quand tu le supprimes et vides la corbeille.
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertFalse(Assert.java:65)
-	at com.pocketstudio.app.remix.P49BinTest.theOpenProjectAndItsOwnCopyFromBeforeAreNamedOnce(P49BinTest.kt:139)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)

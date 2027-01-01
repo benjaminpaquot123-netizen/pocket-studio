@@ -1,2 +1,0 @@
-route=simple_mix/tab_simple_Mix
-nouvelle=0

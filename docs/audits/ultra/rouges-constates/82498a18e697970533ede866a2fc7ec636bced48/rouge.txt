@@ -1,3 +1,0 @@
-parent: 863d61735637a0c1b8455aa60bdc6ba38d53456c
-test: P10AcidTitleTest#theTitleIsOneLineOnASmallScreenAt200
-rejoué : 2026-12-31, worktree jetable détaché à 863d61735, gradle-file.sh : theTitleIsOneLineOnASmallScreenAt200 « java.lang.AssertionError: fr: « LIGNE DE BASSE » on 2 lines »

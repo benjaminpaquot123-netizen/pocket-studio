@@ -1,3 +1,0 @@
-parent: e2c76f12cc3c15d56c38bb5fb735fa791f4d0a34
-test: P41SonsGardesTest#aKept303SoundTakenOutIsSaidAtOnce
-rejoué : 2027-01-01, worktree jetable détaché à e2c76f12cc3c15d56c38bb5fb735fa791f4d0a34, gradle-file.sh, la classe entière : 10 tests, 1 rouge(s) : « org.junit.ComparisonFailure: expected:<[Favori « Mon acide » supprimé].> but was:<[Son gardé dans tes favoris : « Mon acide »].> » ; vert.xml : la même classe sur 19adf5478ee61d2c00eb08db4bcbb4da3c6cc812, 2027-01-01, 10 tests, 0 rouge.

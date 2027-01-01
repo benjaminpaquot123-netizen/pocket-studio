@@ -1,3 +1,0 @@
-parent: d5b5ffe9017e59f9009da61d85385ba8535aee00
-test: P68DossiersTest#theFoldersHaveOneNameInArabicIndonesianAndItalian
-rejoué : 2026-12-31, le test seul sur le parent, gradle-file.sh : « org.junit.ComparisonFailure: the folder in English expected:<[]> but was:<[ar/extract: « %s, une copie est aussi dans Musique › BenStudio. » → « %s، وتوجد نسخة أيضًا في Music › BenStudio. » ar/mixer: « Sauvegardé dans Musique › BenStudio : %s » → « محفوظ في Music › BenStudio: %s » ar/ultra1_export:  » ; vert.xml : le même test sur 486a42f4d3a2f5c878990185a3319aa815448ba2

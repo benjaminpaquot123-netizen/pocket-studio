@@ -1,7 +1,0 @@
-lang=pl
-device=phone
-font=100
-mode=simple
-gestes.max=90
-mission=libre
-timeout.minutes=30

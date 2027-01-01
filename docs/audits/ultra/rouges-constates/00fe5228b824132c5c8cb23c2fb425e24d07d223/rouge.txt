@@ -1,3 +1,0 @@
-parent: 4c203dbcc71582727e646e8aa780225234722128
-test: T1802AssistantTest#foldingAFamilyStopsTheExcerptAndTheOneBeingPrepared
-rejoué : 2026-12-30, worktree jetable détaché à 4c203dbcc7, gradle-file.sh : « the fold started an excerpt expected:<null> but was:<StyleDemo(styleId=detroit)> » ; vert.xml : le même test sur 00fe5228b8

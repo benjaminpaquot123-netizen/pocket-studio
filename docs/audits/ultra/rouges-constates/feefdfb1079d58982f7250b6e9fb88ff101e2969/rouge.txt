@@ -1,3 +1,0 @@
-parent: deb1942d8a83b1a8a40d9d8b99f54e3a79cec639
-test: KoreanRegisterTest#noFormalEndings
-rejoué : 2026-12-31, worktree jetable détaché à deb1942d8a83b1a8a40d9d8b99f54e3a79cec639, gradle-file.sh, la classe entière : 4 tests, 1 rouge(s) : « java.lang.AssertionError: 합쇼체 in a 해요체 app: Verrou éteint : le clavier joue aussi les notes hors de la gamme.=잠금 꺼짐: 건반이 스케일 밖의 음도 연주합니다. Verrou éteint : sur les autres claviers, toutes les notes jouent.=잠금 꺼짐: 다른 건반에서는  » ; vert.xml : la même classe sur feefdfb1079d58982f7250b6e9fb88ff101e2969

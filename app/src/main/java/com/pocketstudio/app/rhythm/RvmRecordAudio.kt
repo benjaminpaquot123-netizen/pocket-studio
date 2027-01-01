@@ -233,9 +233,9 @@ internal fun RhythmViewModel.recordAudio(id: Int, punch: PunchIn?) {
                 }
                 // Sung already, never shorter than it was: a tempo sped up cuts nothing.
                 seconds = if (waiting) room() else maxOf(seconds, room())
-                val isFull = st[1] >= (seconds - 1) * OfflineExport.SAMPLE_RATE.toFloat()
-                if (st[0] > 1.5f || (!waiting && isFull)) {  // full (or the transport stopped): the take ends by itself
-                    endTake(full = seconds.takeIf { isFull })
+                // Full (or the transport stopped): the take ends by itself, its last bar whole.
+                if (st[0] > 1.5f || (!waiting && st[1] >= seconds * OfflineExport.SAMPLE_RATE.toFloat())) {
+                    endTake(full = seconds.takeIf { st[1] >= (seconds - 1) * OfflineExport.SAMPLE_RATE.toFloat() })
                     break
                 }
                 kotlinx.coroutines.delay(50)

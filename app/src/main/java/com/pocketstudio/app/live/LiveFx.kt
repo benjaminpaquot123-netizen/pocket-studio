@@ -85,6 +85,7 @@ import com.pocketstudio.ui.ProSlider
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.ui.fadingVerticalEdges
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -199,10 +200,20 @@ private class ScrollGuard(private val scope: CoroutineScope) {
     private var waiting: Job? = null
     private var press: (() -> Unit)? = null
 
+    /** A short touch still heard, and its end. */
+    private var ending: Job? = null
+    private var end: (() -> Unit)? = null
+
     /** The scroll came before the press: nothing is on, nothing to let go. */
     private var neverOn = false
 
+    private fun endNow() {
+        ending?.cancel()
+        end?.also { end = null }?.invoke()
+    }
+
     fun down() {
+        endNow()
         scrolled = false
         neverOn = false
     }
@@ -231,9 +242,21 @@ private class ScrollGuard(private val scope: CoroutineScope) {
             }
             on -> send(true)
             else -> {
-                // A short touch is still one.
+                // A short touch is still one: heard a moment, on and off at once would be silent.
+                val short = press != null
                 pressNow()
-                if (!neverOn) send(false)
+                if (short) {
+                    val mine = { send(false) }
+                    end = mine
+                    // Begun at once, so that it ends also when the page goes meanwhile, or is gone.
+                    ending = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                        try {
+                            delay(PRESS_MS)
+                        } finally {
+                            if (end === mine) endNow()
+                        }
+                    }
+                } else if (!neverOn) send(false)
             }
         }
     }
@@ -631,8 +654,9 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                     }
                     current?.let { act.roll(it) }
                     try {
-                        // A short touch is still one: let go already.
+                        // A short touch is still one, let go already: heard a moment, as on and off at once would be silent.
                         released = short
+                        if (short && !locking) withTimeoutOrNull(PRESS_MS) { while (true) awaitPointerEvent() }
                         while (!short) {
                             val e = awaitPointerEvent()
                             val change = e.changes.firstOrNull { it.id == down.id }

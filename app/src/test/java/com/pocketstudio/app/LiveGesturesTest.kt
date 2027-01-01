@@ -70,6 +70,9 @@ class LiveGesturesTest {
         // (Its chip is scrolled out of sight above the chopper: chosen by its click action.)
         compose.onNodeWithTag("live_fx_drums").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("live_track_chop_drums").performScrollTo().performTouchInput { down(center); up() }
+        // P-47, S-17-2, « Je fais défiler les effets du Live en partant d'un bouton : l'effet ne s'allume pas »: on a page that
+        // scrolls a short touch is heard a moment after the finger lifts.
+        compose.mainClock.advanceTimeBy(100)
         assertEquals(listOf("1 true", "1 false", "0 true", "0 false"), calls)
     }
 

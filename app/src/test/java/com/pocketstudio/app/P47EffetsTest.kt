@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.percentOffset
@@ -204,6 +205,21 @@ class P47EffetsTest {
         assertTrue("the repeat", vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
         compose.mainClock.advanceTimeBy(300)
         assertTrue("the repeat, let go", !vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
+    }
+
+    /** Control: the page gone during that moment leaves nothing on. */
+    @Test
+    fun control_aQuickTouchThenThePageGoneLeavesNothingOn() {
+        val vm = freshVm()
+        var shown by androidx.compose.runtime.mutableStateOf(true)
+        compose.setContent { if (shown) Page(vm) }
+        compose.onNodeWithTag("live_fx_drums").performScrollTo().performClick()
+        quickTouch("live_track_kill_drums_0")
+        assertTrue("on", vm.liveFx.value.trackKills.isNotEmpty())
+        shown = false
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertTrue("nothing left on", vm.liveFx.value.trackKills.isEmpty())
     }
 
     private fun quickTouch(tag: String) {

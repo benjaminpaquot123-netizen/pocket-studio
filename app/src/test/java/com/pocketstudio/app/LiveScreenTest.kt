@@ -171,6 +171,9 @@ class LiveScreenTest {
         }
         compose.onNodeWithTag("live_fx_acid").performClick()
         compose.onNodeWithTag("live_track_chop_acid").performScrollTo().performTouchInput { down(center); up() }
+        // P-47, S-17-2, « Je fais défiler les effets du Live en partant d'un bouton : l'effet ne s'allume pas »: on a page that
+        // scrolls a short touch is heard a moment after the finger lifts.
+        compose.mainClock.advanceTimeBy(100)
         assertEquals(listOf("1 true", "1 false"), ch)
     }
 

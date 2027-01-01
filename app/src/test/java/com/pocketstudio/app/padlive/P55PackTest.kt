@@ -94,6 +94,16 @@ class P55PackTest {
         assertEquals("the pad set meanwhile", "k.wav" to 0.5f, vm.project.value.live.at(first).let { it?.file to it?.gain })
     }
 
+    /** Nothing touched meanwhile: the pack's sound takes the pad, with its own settings. */
+    @Test
+    fun aPackSoundOnABusyPadPlaysWithItsOwnSettings() {
+        val vm = open(LiveClip("k.wav", "Kick", 4, gain = 0.3f, pitch = 5, reverse = true, color = 2))
+        vm.padLive.loadPack(PadLive.PACKS.first().id) { emptyMap() }
+        waitFor("the pack on the page") { vm.padLive.busy.value == null && vm.project.value.live.at(first)?.name == "Clap" }
+        val now = vm.project.value.live.at(first)!!
+        assertEquals(LiveClip(now.file, "Clap", 1, oneShot = true), now)
+    }
+
     @Test
     fun aRenamedPadKeepsItsColour() {
         val vm = open(LiveClip("k.wav", "Kick", 4))

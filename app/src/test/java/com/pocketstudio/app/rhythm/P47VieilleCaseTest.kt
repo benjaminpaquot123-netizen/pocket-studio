@@ -73,6 +73,10 @@ class P47VieilleCaseTest {
         assertFalse("nothing to undo", vm.session.canUndo.value)
     }
 
+    /** Four beats are what a cell without them means: nothing is added to the project. */
+    @Test
+    fun aCellCutInFourIsLeftAsItWas() = assertEquals(0, open(seconds = 4).project.value.remix.cells.single().beats)
+
     @Test
     fun control_aCellCutInFourStaysOnEightBeats() = assertEquals(32, open(seconds = 4).project.value.slotLoopSteps(SongPart.REMIX, 0))
 }

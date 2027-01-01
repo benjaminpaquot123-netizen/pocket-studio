@@ -6,7 +6,7 @@
   "à partir de %1$s, mesure %2$d": "从 %1$s 开始，第 %2$d 小节",
   "Cette boucle est étirée pour suivre le tempo du morceau. Recale-la pour pouvoir y refaire un passage.": "这个循环被拉伸以跟随歌曲的速度。把它对齐到速度，就能重录其中一段。",
   "Dernier coup": "最后一击",
-  "Dernière note": "最后一个音符",
+  "Dernière note": "最后一个音",
   "Annuler le dernier coup joué": "撤销刚打的最后一击",
   "Ta prise est un peu moins forte : elle ne sature plus.": "你的录音稍微小声了一点：不再失真。"
 }

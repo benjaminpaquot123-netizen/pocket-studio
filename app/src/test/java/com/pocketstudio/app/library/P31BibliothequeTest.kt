@@ -1,0 +1,111 @@
+package com.pocketstudio.app.library
+
+import android.app.Application
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.settings.SettingsStore
+import com.pocketstudio.model.MySound
+import com.pocketstudio.model.PackEntry
+import com.pocketstudio.model.PackIndex
+import com.pocketstudio.model.PackManifest
+import com.pocketstudio.model.PackSound
+import com.pocketstudio.model.StarterWizard
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.ui.LocalFoldStore
+import com.pocketstudio.ui.MemoryFoldStore
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import androidx.compose.runtime.remember
+import androidx.compose.ui.test.junit4.StateRestorationTester
+import org.robolectric.annotation.GraphicsMode
+
+/** Lot P-31: the screen of the sound library. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h780dp-xhdpi")
+class P31BibliothequeTest {
+    @get:Rule
+    val compose = createComposeRule()
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    @After
+    fun back() {
+        I18n.lang = Lang.FR
+    }
+
+    private fun entry(id: String, name: String = "Pack $id", family: String = "") = PackEntry(id, name, "$id.zip", "a".repeat(64), 1_200_000, 60, family = family)
+
+    private fun manifest(id: String, vararg sounds: String) =
+        PackManifest(id, "Pack $id", sounds = sounds.mapIndexed { i, n -> PackSound("s$i.flac", n, "kick") })
+
+    private var ui by mutableStateOf(LibraryUi(PacksUi(), target = "le pad 1 (Kick)", startKind = "kick"))
+
+    private fun LibraryUi.copy(packs: PacksUi = this.packs, styleId: String? = this.styleId, current: String? = this.current, recents: List<String> = this.recents, favorites: List<String> = this.favorites) =
+        LibraryUi(packs, target = target, startKind = startKind, styleId = styleId, current = current, recents = recents, favorites = favorites)
+
+    private fun show(actions: LibraryActions = LibraryActions()) {
+        compose.setContent {
+            CompositionLocalProvider(LocalFoldStore provides remember { MemoryFoldStore() }) { PocketStudioTheme { LibraryScreen(ui, actions) } }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun top(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot.y
+
+    private fun there(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+
+    /** AIL-46: « En néerlandais, le bouton qui garde mon son ne dit pas « enregistrer au micro ». » */
+    @Test
+    fun inDutchTheButtonThatKeepsMySoundDoesNotSayRecord() {
+        I18n.lang = Lang.NL
+        compose.setContent { PocketStudioTheme { MySoundEditor(MySound("m1", "Stem", "vocal", "m1.wav"), LibraryActions()) {} } }
+        compose.onNodeWithTag("library_mine_save").assertExists()
+        assertEquals("« Opnemen » is the microphone's", 0, compose.onAllNodesWithText("Opnemen", useUnmergedTree = true).fetchSemanticsNodes().size)
+        assertEquals(1, compose.onAllNodesWithText("Houden", useUnmergedTree = true).fetchSemanticsNodes().size)
+    }
+
+    private val ids = listOf("a", "b", "c", "d", "e", "f")
+    private fun places() = ids.associateWith { top("library_pack_$it") }
+
+    private fun endsInPlace(id: String, hasKit: Boolean) {
+        val index = IndexState.Ready(PackIndex(ids.map { entry(it) }))
+        ui = ui.copy(packs = PacksUi(index, seen = ids.toSet()))
+        show(LibraryActions(useKit = {}, download = { asked -> ui = ui.copy(packs = ui.packs.copy(downloading = mapOf(asked to 0.4f))) }))
+        compose.onNodeWithTag("library_download_$id").performScrollTo().performClick()
+        compose.waitForIdle()
+        val before = places()
+        val drums = PackManifest(id, "Pack $id", sounds = listOf("kick", "snare", "hat", "clap").map { PackSound("$it.flac", it, it) })
+        ui = ui.copy(packs = ui.packs.copy(downloading = emptyMap(), installed = listOf(if (hasKit) drums else manifest(id)), readyNote = "C'est prêt"))
+        compose.waitForIdle()
+        assertTrue("control: its sounds are offered", there("library_show_$id"))
+        assertEquals("control: its kit", hasKit, there("library_kit_$id"))
+        assertEquals(before, places())
+        // The next one starts: the line « C'est prêt » goes, nothing moves above it.
+        ui = ui.copy(packs = ui.packs.copy(readyNote = null))
+        compose.waitForIdle()
+        assertEquals("once the news is read", before, places())
+    }
+
+    private fun texts(n: androidx.compose.ui.semantics.SemanticsNode): String =
+        n.config.joinToString { it.value.toString() } + n.children.joinToString { texts(it) }
+}

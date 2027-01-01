@@ -325,6 +325,21 @@ internal fun partNumber(index: Int, song: List<SongPart>, label: (Int) -> String
     return (index + 1).takeIf { n -> song.none { it.scene == n - 1 && label(it.scene).isNullOrBlank() } }
 }
 
+/**
+ * S-annuler-3, S-n7-1: song part [index] in words that no other place of the same part bears: « A · Refrain » laid once, else
+ * its number as its sheet says it, or its place in the song.
+ */
+internal fun partSaid(p: Project, index: Int): String {
+    val part = p.song.getOrNull(index) ?: return ""
+    val title = p.sceneTitle(part.scene)
+    if (p.song.count { it.scene == part.scene } < 2) return title
+    val number = partNumber(index, p.song, p::sceneLabel)?.takeIf { !p.sceneLabel(part.scene).isNullOrBlank() }
+    return if (number != null) tr("Partie %1\$d · %2\$s", number, title) else title + " · " + placeSaid(index, p.song.size)
+}
+
+/** « Place 3 sur 8 dans le morceau »: what tells two places of the same part apart when no number does. */
+internal fun placeSaid(index: Int, size: Int): String = tr("Place %1\$d sur %2\$d dans le morceau", index + 1, size)
+
 /** The sheet of song part [index] of [p] (null: no such part). */
 fun partSheetUi(p: Project, index: Int): PartSheetUi? {
     val part = p.song.getOrNull(index) ?: return null

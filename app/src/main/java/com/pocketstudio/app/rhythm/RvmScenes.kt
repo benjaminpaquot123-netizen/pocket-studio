@@ -159,7 +159,8 @@ internal fun RhythmViewModel.togglePartTrackBody(index: Int, key: String) {
     // T17-38: a touch on the song's drawing turns a track off without a sound to tell it: said, with « Annuler ».
     project.value.song.getOrNull(index)?.takeIf { project.value.song != before.song }?.let { part ->
         val name = if (key == SongPart.REMIX) project.value.remix.name.ifBlank { tr("Remix") } else liveColumnName(project.value, key)
-        val where = project.value.sceneTitle(part.scene)
+        // S-annuler-3: a part laid several times says which of its places.
+        val where = com.pocketstudio.app.session.partSaid(project.value, index)
         saidDone(if (part.plays(key)) tr("« %1\$s » rejoue dans « %2\$s ».", name, where) else tr("« %1\$s » ne joue plus dans « %2\$s ».", name, where))
     }
     // Playing the song: the part on now changes at once, the next one is sent again.

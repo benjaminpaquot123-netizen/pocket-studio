@@ -1,0 +1,150 @@
+package com.pocketstudio.app.tuto
+
+import android.os.Looper
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import com.pocketstudio.app.acid.AcidActions
+import com.pocketstudio.app.acid.AcidScreen
+import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.guide.GuideListenPlayer
+import com.pocketstudio.engine.OfflineExport
+import com.pocketstudio.model.AcidPattern
+import com.pocketstudio.model.AcidStep
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.WizardAcid
+import com.pocketstudio.model.tuto.TutoChecks
+import com.pocketstudio.model.tuto.TutoLevel
+import com.pocketstudio.model.tuto.TutoProgress
+import com.pocketstudio.model.tuto.TutoTarget
+import com.pocketstudio.ui.PocketStudioTheme
+import com.pocketstudio.app.settings.SettingsStore
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.time.Duration
+
+/** Lot P-11: a course open on its 303 step, as in C18t56AcidTest. */
+internal abstract class P11Tuto {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private class MemoryStore : TutoStore {
+        val saved = HashMap<String, TutoProgress>()
+        override fun load(projectId: String) = saved[projectId]
+        override fun save(projectId: String, progress: TutoProgress?) {
+            if (progress == null) saved.remove(projectId) else saved[projectId] = progress
+        }
+    }
+
+    private object Quiet : GuideListenPlayer {
+        override fun play(pcm: Pcm, ended: () -> Unit): Boolean = true
+        override fun stop() {}
+        override fun heard(): Long = 0L
+    }
+
+    private val scope = MainScope()
+    protected lateinit var flow: MutableStateFlow<Project>
+    private var before: Project? = null
+    protected var edits = 0
+    protected var random = 0
+
+    @After
+    fun end() {
+        scope.cancel()
+        TutoHints.reset()
+    }
+
+    protected fun idle(ms: Long = 20) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+
+    protected fun await(what: String, ok: () -> Boolean) {
+        val end = System.currentTimeMillis() + 20_000
+        while (!ok()) {
+            idle(10)
+            check(System.currentTimeMillis() < end) { "$what: not in time" }
+        }
+    }
+
+    /** The course of [style] opened on its first 303 step of [level], nothing written yet. */
+    protected fun at303(style: String, level: TutoLevel): TutoController {
+        flow = MutableStateFlow(TutoTarget.of(style)!!.blank())
+        before = null
+        edits = 0
+        val c = TutoController(
+            scope, "p-$style-$level", flow, edit = { f -> edits++; flow.value = flow.value.f() }, store = MemoryStore(),
+            render = { FloatArray(OfflineExport.SAMPLE_RATE) { 0.1f } }, player = Quiet, debounceMs = 10,
+            demoShow = { frame -> if (frame != null) { if (before == null) before = flow.value; flow.value = frame } else { before?.let { flow.value = it }; before = null } },
+            frameMs = 20, holdMs = 100, fadeMs = 50,
+        )
+        idle()
+        c.start(style, level)
+        val ch = c.ui.value!!.chapters.indexOfFirst { it.steps.any { s -> s.check == "notes:acid" } }
+        c.goTo(ch, c.ui.value!!.chapters[ch].steps.indexOfFirst { it.check == "notes:acid" })
+        idle(100)
+        assertEquals("notes:acid", c.ui.value!!.current.check)
+        return c
+    }
+
+    protected var shown: TutoController? = null
+
+    protected fun open(c: TutoController?) {
+        shown = c
+        TutoHints.active = c != null
+        compose.setContent {
+            val p by flow.collectAsState()
+            val u = c?.ui?.collectAsState()?.value
+            LaunchedEffect(p, u?.current?.id) { TutoHints.acid = c?.acidHints(p) }
+            PocketStudioTheme {
+                AcidScreen(acid = p.acid, playing = false, currentStep = -1, selected = 0,
+                    actions = AcidActions(generate = { random++; flow.value = generated(flow.value) }))
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    protected fun touchWrite() {
+        compose.onNodeWithTag("acid_generate").performClick()
+        compose.waitForIdle()
+        // The look at the song is made on another thread.
+        repeat(20) { idle(50); Thread.sleep(5) }
+        compose.waitForIdle()
+    }
+
+    /** What « Écris-moi une ligne » invents outside the lesson. */
+    protected open fun generated(p: Project): Project = p.copy(acid = WizardAcid.generateFor(p))
+
+    protected fun settleQuiet() = repeat(20) { idle(50); Thread.sleep(5) }
+    protected fun settle() { settleQuiet(); if (shown != null) compose.waitForIdle() }
+    protected val TutoController.u get() = ui.value!!
+    protected val TutoController.ticked get() = u.current.id in u.progress.done
+    protected fun asked(c: TutoController): AcidPattern = TutoChecks.show(c.u.current, flow.value, TutoTarget.of(c.u.progress.style)!!, c.u.progress.level)!!.acid
+
+    /** A line of the user's own, unlike the one asked: every third cell. */
+    protected fun mine(p: Project): Project = p.copy(acid = p.acid.copy(steps = p.acid.steps.mapIndexed { i, s -> if (i % 3 == 1 && i < 12) AcidStep(note = 11, gate = true) else s.copy(gate = false) }))
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h640dp")
+internal class P11TutoAcidTest : P11Tuto() {
+    /** Control: the Pro level, whose words say « en pointillé », keeps them. */
+    @Test
+    fun control_theProLevelKeepsThem() {
+        val c = at303("acid_house", TutoLevel.Pro)
+        assertFalse(c.acidHints(flow.value).isNullOrEmpty())
+    }
+}

@@ -10,6 +10,7 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Dotknij przekreślonego pola, aby je opróżnić, innego, aby je zmienić. Pełny kolor = głośniej, ⌒ = nuta przechodzi płynnie do następnej, – = pauza.",
   "Le bouton « %s » écrit la ligne demandée.": "Przycisk „%s” zapisuje linię, o którą chodzi.",
   "n° %s": "nr %s",
+  "n° %1$s (mesure %2$d)": "nr %1$s (takt %2$d)",
   "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Twoja linia 303 zostanie zastąpiona. Dotknij ponownie „%s”, aby kontynuować („Cofnij” ją przywraca).",
   "en pointillé : à écrire": "przerywana: do wpisania"
 }

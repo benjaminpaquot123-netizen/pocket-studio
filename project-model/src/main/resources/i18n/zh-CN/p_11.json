@@ -10,6 +10,7 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "点一下划掉的格子即可清空，点其他格子可以更改。实心颜色 = 更响，⌒ = 这个音滑向下一个，– = 休止。",
   "Le bouton « %s » écrit la ligne demandée.": "“%s”按钮会写入所需的旋律线。",
   "n° %s": "%s 号",
+  "n° %1$s (mesure %2$d)": "%1$s 号（第 %2$d 小节）",
   "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "你的 303 旋律线将被替换。再点一次“%s”继续（“撤销”可恢复）。",
   "en pointillé : à écrire": "虚线：待写入"
 }

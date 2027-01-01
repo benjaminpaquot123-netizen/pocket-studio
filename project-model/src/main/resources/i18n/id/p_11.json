@@ -10,6 +10,7 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Ketuk kotak yang dicoret untuk mengosongkannya, kotak lain untuk mengubahnya. Warna penuh = lebih keras, ⌒ = not meluncur ke not berikutnya, – = jeda.",
   "Le bouton « %s » écrit la ligne demandée.": "Tombol “%s” menulis baris yang diminta.",
   "n° %s": "no. %s",
+  "n° %1$s (mesure %2$d)": "no. %1$s (birama %2$d)",
   "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Baris 303-mu akan diganti. Ketuk “%s” lagi untuk lanjut (“Urungkan” mengembalikannya).",
   "en pointillé : à écrire": "putus-putus: untuk ditulis"
 }

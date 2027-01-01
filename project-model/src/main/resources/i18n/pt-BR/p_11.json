@@ -10,6 +10,7 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Toque numa casa riscada para esvaziá-la, em outra para mudá-la. Cor cheia = mais forte, ⌒ = a nota desliza para a próxima, – = silêncio.",
   "Le bouton « %s » écrit la ligne demandée.": "O botão “%s” escreve a linha pedida.",
   "n° %s": "nº %s",
+  "n° %1$s (mesure %2$d)": "nº %1$s (compasso %2$d)",
   "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Sua linha 303 vai ser substituída. Toque de novo em “%s” para continuar (“Desfazer” traz ela de volta).",
   "en pointillé : à écrire": "tracejada: para escrever"
 }

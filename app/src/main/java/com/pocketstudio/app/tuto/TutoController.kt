@@ -70,8 +70,8 @@ class PrefsTutoStore(context: Context) : TutoStore {
     }
 }
 
-/** C18T-N11: what « Suivant » said of a step left undone ([said], as it was said), and what its 303 line had to [fix]. */
-data class TutoSoon(val said: String, val fix: TutoChecks.AcidFix? = null)
+/** C18T-N11: what « Suivant » said of a step left undone ([said], as it was said), and what its 303 line had to [fix], in bars of [perBar] steps. */
+data class TutoSoon(val said: String, val fix: TutoChecks.AcidFix? = null, val perBar: Int = 16)
 
 /**
  * Lot C18T-N11: what the 303's « Écris-moi une ligne » writes while the tutorial asks for a line not there yet (that
@@ -576,7 +576,7 @@ class TutoController(
             skipSaid = u.current.id
             warnedAt = project.value
             val fix = if (u.current.check == "notes:acid") target?.let { t -> TutoChecks.acidToFix(project.value, t) } else null
-            val soon = TutoSoon(skipText(u.current, fix), fix)
+            val soon = TutoSoon(skipText(u.current, fix, project.value.stepsPerBar), fix, project.value.stepsPerBar)
             _ui.value = u.copy(made = soon.said, soon = soon, open = true, bravo = false)
             return
         }
@@ -1689,7 +1689,7 @@ class TutoController(
         // Lot L01, SONS-05: a 303 line written, not the one asked: what to fix is said, and follows the line (never over
         // another word); the line right, the step ticks and it is said no more.
         if (u.current.check == "notes:acid" && _ui.value?.current?.id == u.current.id) {
-            val said = if (u.current.id in _ui.value?.progress?.done.orEmpty()) null else TutoChecks.acidToFix(p, t)?.let(::acidFixText)
+            val said = if (u.current.id in _ui.value?.progress?.done.orEmpty()) null else TutoChecks.acidToFix(p, t)?.let { acidFixText(it, p.stepsPerBar) }
             val made = _ui.value?.made
             // The line changed since the warning: what is to fix in it is said again.
             val old = made == acidWarning && acidWarned?.second != p.acid
@@ -1714,15 +1714,22 @@ class TutoController(
         /** Lot L01, TUTOA-26: « mesure 1 » in a card (its French source, what [TutoStep.textFor] gives). */
         private val BAR_NAMED = Regex("""\bmesure (\d+)\b""")
 
+        /** P-11, S-n11-3: the 303's cell [index] as its card is titled: its number in its bar, the bar said from the second one. */
+        private fun cellNumber(index: Int, perBar: Int): String {
+            val (bar, cell) = index / perBar + 1 to index % perBar + 1
+            return if (bar == 1) com.pocketstudio.model.i18n.tr("n° %s", cell.toString())
+            else com.pocketstudio.model.i18n.tr("n° %1\$s (mesure %2\$d)", cell.toString(), bar)
+        }
+
         /** Lot L01, SONS-05: « Ta ligne 303 n'est pas encore celle demandée. À revoir : notes 2, accents 5. » */
-        internal fun acidFixText(f: TutoChecks.AcidFix): String {
+        internal fun acidFixText(f: TutoChecks.AcidFix, perBar: Int = 16): String {
             val items = listOfNotNull(
                 f.notes.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("notes : %d", it) },
                 f.accents.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("accents : %d", it) },
                 f.slides.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("slides : %d", it) },
-                // Lot C18T-53, V1-256: a step to leave silent, by the number its card shows (« Case 32 »).
+                // Lot C18T-53, V1-256: a step to leave silent, by the number its card shows (P-11: « Mesure 2 · case 3 »).
                 f.extra.takeIf { it.isNotEmpty() }?.let { e ->
-                    com.pocketstudio.model.i18n.trCount(e.size, "case à vider : %s", "cases à vider : %s", listedIn(e.map { com.pocketstudio.model.i18n.tr("n° %s", (it + 1).toString()) }))
+                    com.pocketstudio.model.i18n.trCount(e.size, "case à vider : %s", "cases à vider : %s", listedIn(e.map { cellNumber(it, perBar) }))
                 },
             )
             // C18T-N11: a beginner did not find how a cell is emptied: the crossed one, by a touch.
@@ -1763,8 +1770,8 @@ class TutoController(
          * What « Suivant » says on a step left undone: what the song will miss ([TutoStep.skip]), and that a second touch goes on.
          * Lot L01, SONS-05: a 303 line written, not the one asked: what to fix ([fix]), never « Sans 303 ».
          */
-        internal fun skipText(s: TutoStep, fix: TutoChecks.AcidFix?): String =
-            (fix?.let(::acidFixText) ?: if (s.skip.isNotEmpty()) tutoText(s.skip) else com.pocketstudio.model.i18n.tr("Cette étape n'est pas encore faite.")) +
+        internal fun skipText(s: TutoStep, fix: TutoChecks.AcidFix?, perBar: Int = 16): String =
+            (fix?.let { acidFixText(it, perBar) } ?: if (s.skip.isNotEmpty()) tutoText(s.skip) else com.pocketstudio.model.i18n.tr("Cette étape n'est pas encore faite.")) +
                 " " + com.pocketstudio.model.i18n.tr(NEXT_AGAIN)
 
         /** The end of what « Suivant » says on a step left undone ([skipText], [TutoUi.tooSoon]). */
@@ -1823,7 +1830,7 @@ class TutoController(
 
         /** [TutoUi.made] as shown, with the cells [SOFT_CELLS_LEFT] names. */
         fun shownMade(ui: TutoUi): String? =
-            if (ui.tooSoon) skipText(ui.current, ui.soon?.fix)
+            if (ui.tooSoon) skipText(ui.current, ui.soon?.fix, ui.soon?.perBar ?: 16)
             else if (ui.made == ROLLS_LEFT) rollsText(ui)
             else if (ui.made == SOFT_CELLS_LEFT) com.pocketstudio.model.i18n.tr(if (ui.softCells.size > 1) SOFT_CELLS_ALL else SOFT_CELLS_LEFT, cellsText(ui.softCells, ui.softPerBar)) else shownMade(ui.made)
 

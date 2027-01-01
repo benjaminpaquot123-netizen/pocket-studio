@@ -1,6 +1,7 @@
 package com.pocketstudio.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -35,6 +36,20 @@ class P44OldInstrumentTest {
         assertEquals(Freeze.signature(opened, 1), opened.audioTracks.single().frozenSignature)
         val stale = p.copy(audioTracks = listOf(AudioTrack(0, "Mélodie", frozenFrom = 1, frozenSignature = 12))).sanitized()
         assertEquals("one that was out of date stays so", 12, stale.audioTracks.single().frozenSignature)
+    }
+
+    /** « Seule » turned on since the freeze changes nothing in the frozen sound. */
+    @Test
+    fun aTrackFrozenBeforeItsSoloIsStillUpToDate() {
+        val p = old()
+        val ch = InstrumentTrack.mixerChannel(1)
+        val frozen = p.copy(
+            audioTracks = listOf(AudioTrack(0, "Mélodie", clip = AudioClip("gel.wav", "Mélodie", 2.0), frozenFrom = 1, frozenSignature = Freeze.signature(p, 1))),
+            mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(solo = true) else c }),
+        )
+        assertTrue("set up: an old one is seen", Freeze.isStale(frozen.copy(tempoBpm = frozen.tempoBpm + 1), 1))
+        assertTrue("set up", frozen.mixer.channels[ch].solo && !Freeze.isStale(frozen, 1))
+        assertFalse("to freeze again for nothing", Freeze.isStale(frozen.sanitized(), 1))
     }
 
     @Test

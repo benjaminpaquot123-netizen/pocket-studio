@@ -132,19 +132,25 @@ class C18t65KitTest {
         p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(sample = PadSample("x.wav", DefaultNames.kitPad(kit, 0))) else l }))
     }
 
+    /** S-n9-2: « Le nom de mon kit se lit en entier sur sa puce et sur ses pads. » (« Un kit au nom vraiment… » before). */
     @Test
-    fun aLongKitNameIsNotCutInTheMiddleOfAWord() = assertEquals("Un kit au nom vraiment…", kitName(on("Un kit au nom vraiment long")))
+    fun aKitNameOfAFewWordsIsWhole() = assertEquals("Un kit au nom vraiment long", kitName(on("Un kit au nom vraiment long")))
+
+    // S-n9-2 gives a kit's name more room: the same rules as before, tried on names longer than the new one.
+
+    @Test
+    fun aLongKitNameIsNotCutInTheMiddleOfAWord() = assertEquals("Un kit au nom vraiment très très très long…", kitName(on("Un kit au nom vraiment très très très long sans fin")))
 
     @Test
     fun aLongKitNameOfOneWordIsWhole() = assertEquals("Superpercussionnistes", kitName(on("Superpercussionnistes")))
 
     /** Longer than a pad keeps, one word only: its first letters, and « … » says that it goes on. */
     @Test
-    fun aLongKitNameOfOneWordSaysItGoesOn() = assertEquals("Superpercussionnistiqu…", kitName(on("Superpercussionnistiquement")))
+    fun aLongKitNameOfOneWordSaysItGoesOn() = assertEquals("SuperpercussionnistiquementSuperpercussion…", kitName(on("SuperpercussionnistiquementSuperpercussionnistiquement")))
 
-    /** Cut by the pads to eighteen signs, « … » with them: it is not cut a second time. */
+    /** Cut by the pads, « … » with them: it is not cut a second time. */
     @Test
-    fun aKitNameThePadsEndedIsNotCutAgain() = assertEquals("Un kit au nom bel…", kitName(on("Un kit au nom bel extraordinaire")))
+    fun aKitNameThePadsEndedIsNotCutAgain() = assertEquals("Un kit au nom bel extraordinaire et…", kitName(on("Un kit au nom bel extraordinaire et interminablement long")))
 
     // A project saved before the pads' names ended with « … »: its kit's name is cut net at eighteen letters.
 
@@ -162,10 +168,10 @@ class C18t65KitTest {
     fun theTileOfAKitNameSavedCutIsMarked() = marksIts(savedBefore("Un kit au nom vraiment long"), "Un kit au nom vraiment long")
 
     @Test
-    fun theTileOfAKitNameThePadsEndedIsMarked() = marksIts(on("Un kit au nom bel extraordinaire"), "Un kit au nom bel extraordinaire")
+    fun theTileOfAKitNameThePadsEndedIsMarked() = marksIts(on("Un kit au nom bel extraordinaire et interminablement long"), "Un kit au nom bel extraordinaire et interminablement long")
 
     @Test
-    fun theTileOfAKitOfOneVeryLongWordIsMarked() = marksIts(on("Superpercussionnistiquement"), "Superpercussionnistiquement")
+    fun theTileOfAKitOfOneVeryLongWordIsMarked() = marksIts(on("SuperpercussionnistiquementSuperpercussionnistiquement"), "SuperpercussionnistiquementSuperpercussionnistiquement")
 
     private fun marksIts(p: Project, kit: String) =
         assertEquals(listOf("kit_choice_a"), marked(p, KitChoice("a", kit, KitChoice.PACK), KitChoice("b", "Studio", KitChoice.BUILT_IN), KitChoice("c", "Un autre kit", KitChoice.PACK)))

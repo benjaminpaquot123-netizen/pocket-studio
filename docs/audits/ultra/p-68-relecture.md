@@ -1,5 +1,5 @@
 # Relecture P-68
-relu : aa915feaa59fed5ac7cdabe1db735410a005a9d7
+relu : 907520bd6e73b4cf77d5f32d9c990fa9c321bd8f
 
 ## Méthode
 Trois relecteurs neufs, en lecture seule ; aucun n'a écrit les textes ni les tests, aucun n'a lancé de test.
@@ -56,5 +56,11 @@ rouge constaté : 1077fd0454ffbb605453d5ac396f5a09f929c907 : rejoué sur e3b519f
 ## Pas vérifié
 - Aucun relecteur n'est de langue maternelle ; les tournures arabes et hindi méritent un œil natif.
 - Rien vu à l'écran : la largeur de « حشوة طبول », « الخلفية الهادئة للمقدمة » et des autres textes plus longs n'est pas contrôlée.
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Deux relecteurs neufs, en lecture seule, sans rejouer de test.
+1. La fusion `ca301f5a6b` (paquet 56 repris dans la branche) : 0 bloquant, 0 grave ; les textes de P-42 et `garde-classes.txt` sont gardés des deux côtés.
+2. Les papiers du relais et le balayage du tuto, sur `06c3112657` : 0 bloquant, 0 grave, 2 mineurs (le nombre de textes déplacés à l'écran, deux classes de `:project-model` rangées sous « appli »). Corrigés dans le commit nommé en tête, selon ses mots ; cette retouche n'a pas été relue. Il n'a pas pu revérifier le « 0 sauté » des 31 tests, dont les XML ont été remplacés par ceux du balayage.
 
 Verdict : 0 bloquant, 0 grave

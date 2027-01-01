@@ -57,7 +57,7 @@ object DefaultNames {
     /**
      * The parts of a separated song, at the start of a pad cut from it ("Batterie · Da Funk", "Voix 2").
      * Lot C18T-66 (C18-rythme-299): the third is « Reste » today, « Autres » in older versions. « Reste » is no whole
-     * name of [EXACT]: a track the user called so is never translated; only a pad's « Reste 2 » is ([shownSample]).
+     * name of [EXACT]: a track the user called so is never translated; a numbered « Reste 2 » is, on a pad or a track.
      */
     private val STEMS = listOf("Batterie", "Basse", "Reste", "Autres", "Voix")
     private const val REST = "Reste"

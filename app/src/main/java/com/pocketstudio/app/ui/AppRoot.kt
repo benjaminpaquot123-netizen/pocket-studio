@@ -400,11 +400,12 @@ private fun BigViewLoopSaid(shell: Shell) {
     }
 }
 
-/** V1-185: a lesson's example does not sound on over the home page. */
+/** V1-185: a lesson's example does not sound on over the home page, nor « Mes projets ». */
 @Composable
 private fun LessonSilentAtHome(shell: Shell) {
-    val atHome = shell.studioCovered
-    LaunchedEffect(atHome) { if (atHome) shell.tuto.stopListening() }
+    val projects by shell.showProjectsState
+    val left = shell.studioCovered || projects
+    LaunchedEffect(left) { if (left) shell.tuto.stopListening() }
 }
 
 /** V2-319: the assistant says that the Guide comes with « Mon premier morceau ». */

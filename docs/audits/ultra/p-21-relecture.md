@@ -1,10 +1,11 @@
 # Relecture P-21
-relu : 9ac952d0a84240680e2c00a89507ae7637bb2c68
+relu : 4ee7e87884eb6e949b6aca471199f9e192da8d42
 
 ## Méthode
-Deux relecteurs neufs, en lecture seule, qui n'ont écrit ni le code ni les tests et n'ont lancé aucun test.
+Trois relecteurs neufs, en lecture seule, qui n'ont écrit ni le code ni les tests et n'ont lancé aucun test.
 1. Tout le lot, sur `063cef4cec`.
-2. Sur `9ac952d0a8` : la correction du constat grave, ses tests, ses preuves et le rapport, puis un survol du reste de l'appli. Aucun code n'a changé depuis ; seules ont suivi au rapport trois retouches tirées de ses constats, qui n'ont pas été relues.
+2. Sur `9ac952d0a8` : la correction du constat grave, ses tests, ses preuves et le rapport, puis un survol du reste de l'appli. Aucun code n'a changé depuis.
+3. Sur `4ee7e87884` : les seules retouches du rapport faites depuis `9ac952d0a8`, pas le code.
 
 ## Constats
 1. **Grave, corrigé** (`36dc1d6f2b`), `TrackSheet.kt`, V2-391 : « Ramener » redemandait la banque du son avant qu'il soit revenu ; si une autre banque avait pris sa place, la piste jouait le synthé. Même chose pour le fichier d'un son joué au clavier. **corrigé**
@@ -13,6 +14,8 @@ Deux relecteurs neufs, en lecture seule, qui n'ont écrit ni le code ni les test
 4. **Mineur, laissé** : trois tests sont moins larges que leur phrase. `theOpenBarNamesTheCardShown` ne joue pas le cas d'une alerte ; `theChainCopiedIsSaidOnTheScreenIAmOn` et le choix d'un son passent par le modèle, pas par le doigt.
 5. **Mineur, laissé, au rapport** : V2-385, une alerte neuve attend que la carte lue soit quittée.
 6. **Mineur, corrigé** : le rapport ne disait pas que le dernier vert change aussi la fermeture de `P21SoundBackTest`.
+7. **Mineur, corrigé** : le rapport disait que la fiche exclut le balayage du tuto ; c'est la consigne d'ouverture, qui exclut les sièges et ne demande pas le balayage.
+8. **Mineur, laissé** : `TrackSheet.kt`, fichier partagé, ne compte dans la zone du tuto que parce que le rapport contient le mot « tuto » (`scripts/bench/rapport-zone.py:55-59`).
 
 ## Règles
 Vérifié, bon : fichiers tous permis ; sujets rouge et vert identiques mot pour mot ; parents exacts ; 14 langues ; aucun audio, image, secret, lien symbolique ni nom de modèle.

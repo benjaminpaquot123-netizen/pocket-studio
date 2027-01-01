@@ -1,0 +1,4 @@
+parent: b56933862510aad00d3e36db3f0fccb993a8acdb
+test: P44NotKeptTest#aSecondChangeNotKeptIsNotWrittenTwice
+rejoué : 2027-01-01, sur b56933862510aad00d3e36db3f0fccb993a8acdb (arbre de travail à part), gradle-file.sh, la classe entière : 3 tests, 1 rouge :
+- aSecondChangeNotKeptIsNotWrittenTwice : « java.lang.AssertionError: « Autre message »

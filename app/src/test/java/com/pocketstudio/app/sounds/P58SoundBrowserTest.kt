@@ -1,0 +1,86 @@
+package com.pocketstudio.app.sounds
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import com.pocketstudio.app.library.SoundMarksUi
+import com.pocketstudio.app.library.keyOf
+import com.pocketstudio.model.Channel
+import com.pocketstudio.model.NamedSound
+import com.pocketstudio.model.SoundCategories
+import com.pocketstudio.model.SoundLibrary
+import com.pocketstudio.model.SynthPatch
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Lot P-58: the list of the synth's sounds, a sound kept and its button. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w400dp-h890dp-xxhdpi")
+class P58SoundBrowserTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @Before
+    fun french() { I18n.lang = Lang.FR }
+
+    private val ready = SoundLibrary.SYNTH.first()
+
+    private fun show(kept: List<NamedSound<SynthPatch>>, starred: List<NamedSound<SynthPatch>> = emptyList(), keptAs: String? = null, save: () -> Unit = {}) {
+        compose.setContent {
+            PocketStudioTheme {
+                CompositionLocalProvider(LocalPresetStars provides SoundMarksUi(favorites = starred.map { keyOf(presetMark(it))!! }, toggle = {})) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        SoundBrowser(SoundBrowserUi(SoundCategories.SYNTH, SoundLibrary.SYNTH, kept, current = null, tag = "synth_sounds", save = save, keptAs = keptAs))
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun favorites() {
+        compose.onNodeWithTag("synth_sounds_back").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("synth_sounds_shelf_mine").performClick()
+        compose.waitForIdle()
+    }
+
+    /** N-approot-2: « J'étoile un son tout fait puis je le garde : il n'est qu'une fois dans « Favoris ». » */
+    @Test
+    fun aStarredSoundThenKeptIsOnceInFavoris() {
+        // Kept off a track whose volume was moved: still that sound.
+        show(listOf(ready.copy(sound = ready.sound.with(SynthPatch.LEVEL, 0.3f))), starred = listOf(ready))
+        favorites()
+        compose.onNodeWithTag("synth_sounds_fav_0").assertExists()
+        compose.onAllNodesWithTag("synth_sounds_0").assertCountEquals(0)
+    }
+
+    /** Another sound starred, or this one kept once changed: both stay. */
+    @Test
+    fun control_twoSoundsAreTwoInFavoris() {
+        show(listOf(ready.copy(sound = SoundLibrary.SYNTH[1].sound)), starred = listOf(ready))
+        favorites()
+        compose.onNodeWithTag("synth_sounds_fav_0").assertExists()
+        compose.onNodeWithTag("synth_sounds_0").assertExists()
+    }
+
+}

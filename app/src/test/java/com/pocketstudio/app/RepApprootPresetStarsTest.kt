@@ -60,10 +60,14 @@ class RepApprootPresetStarsTest {
         assertEquals(sounds.size, keys.filterNotNull().filter(SoundMarks::isKey).toSet().size)
     }
 
-    /** One « Favoris »: the sound kept (its ✕) and the one starred (its ☆); the last star taken off, the kept one stays. */
+    /**
+     * One « Favoris »: the sound kept (its ✕) and the one starred (its ☆); the last star taken off, the kept one stays. Two
+     * sounds here, N-approot-2 wants the same one there once: « J'étoile un son tout fait puis je le garde : il n'est qu'une
+     * fois dans « Favoris ». »
+     */
     @Test
     fun theKeptAndTheStarredShareOneFolder() {
-        val kept = SoundLibrary.SYNTH.first().copy(name = "Mon son 1")
+        val kept = SoundLibrary.SYNTH.last().copy(name = "Mon son 1")
         val picked = mutableListOf<Int>()
         compose.setContent {
             PocketStudioTheme {

@@ -150,6 +150,14 @@ class RepGelHomeTest {
         await("the song open") { vm().projectId == song && shown("thumb_bar") && !shown("projects") && !shown("project_opening") }
     }
 
+    /** [songs] being read again, those it knows still shown (the home keeps its height), until the next refresh. */
+    @Suppress("UNCHECKED_CAST")
+    private fun reading(songs: com.pocketstudio.app.projects.ProjectsViewModel) {
+        val state = songs.javaClass.getDeclaredField("_state").apply { isAccessible = true }.get(songs)
+            as kotlinx.coroutines.flow.MutableStateFlow<com.pocketstudio.app.projects.ProjectsUi>
+        state.value = state.value.copy(loading = true)
+    }
+
     private fun backToTheHome() {
         repeat(6) {
             if (shown("launch")) return
@@ -184,7 +192,7 @@ class RepGelHomeTest {
         val (left, song) = fromTheHomeToPadLive()
         lateinit var songs: com.pocketstudio.app.projects.ProjectsViewModel
         scenario!!.onActivity { songs = ViewModelProvider(it)[com.pocketstudio.app.projects.ProjectsViewModel::class.java] }
-        songs.listNotReadYetForTest()
+        reading(songs)
         await("set up: the list not read") { songs.state.value.loading }
         tap("padlive_back")
         await("the home again") { shown("launch") }

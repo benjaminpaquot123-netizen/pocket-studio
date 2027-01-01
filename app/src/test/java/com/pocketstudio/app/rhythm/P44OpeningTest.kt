@@ -62,4 +62,28 @@ class P44OpeningTest {
     @Test
     fun control_anotherTakeOfThatNameIsNotTheWaitingOne() =
         assertTrue("neuve.wav" in normalised(voice(0.071, gain = 0.89f)).map { it.file })
+
+    // --- N-02-2: where the last take really is
+
+    @Test
+    fun theTakeOnItsTrackIsSaidThere() {
+        store.save(id, song(1))
+        sound("neuve.wav")
+        PendingTakes.write(folder, waiting())
+        val o = open()
+        assertEquals("neuve.wav", o.project.audioTracks[0].clip!!.file)
+        assertEquals("Ta dernière prise a été gardée : elle est sur sa piste audio.", o.notice)
+    }
+
+    @Test
+    fun theTakeKeptInPrisesIsSaidThere() {
+        store.save(id, song(2))
+        sound("neuve.wav")
+        // The track plays another clip than when it began.
+        PendingTakes.write(folder, waiting(replaces = "take1.wav"))
+        val o = open()
+        assertEquals("take2.wav", o.project.audioTracks[0].clip!!.file)
+        assertTrue("neuve.wav" in o.project.audioTracks[0].otherTakes.map { it.file })
+        assertEquals("Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.", o.notice)
+    }
 }

@@ -191,16 +191,6 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 ui.packs.readyNote?.let { ReadyLine(it, Modifier.testTag("library_ready")) }
-                // T15-Hb1: news that comes while one reads (the catalogue downloaded after the opening) never pushes the
-                // list down under the finger: it then goes under the sounds, above the packs.
-                val newsAtTop = rememberSaveable { ui.packs.index is IndexState.Ready }
-                val news: @Composable () -> Unit = {
-                    // New packs or richer versions published: one touch brings them all.
-                    AllPacksNews(ui, actions)
-                    // Without its pack, a style has one or two kicks to offer: the pack is proposed first.
-                    StylePackOffer(ui, actions, if (newsAtTop) emptySet() else arrived)
-                }
-                if (newsAtTop) news()
                 // Audit ultra round 1, n° 3 (two testers looked here for their song's voice): the songs separated
                 // on the phone, each one touch from its cut screen (the pieces then come back as sounds).
                 if (ui.songs.isNotEmpty()) SeparatedSongs(ui.songs, actions.cutSong)
@@ -281,7 +271,11 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", ui.target),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
-                if (!newsAtTop) news()
+                // T15-Hb1, V2-350: always under the sounds, whenever the catalogue comes: the favourites keep their place
+                // from one opening to the next. New packs or richer versions published: one touch brings them all.
+                AllPacksNews(ui, actions)
+                // Without its pack, a style has one or two kicks to offer: the pack is proposed first.
+                StylePackOffer(ui, actions, arrived)
                 PackList(ui, actions, arrived, show = { name ->
                     // Audit ultra round 1, n° 12: a pack on the phone shows its sounds (the search, under the eyes).
                     asked.clear()
@@ -732,7 +726,7 @@ private fun mb(bytes: Long) = when {
 }
 
 /**
- * At the top of the library: the download-all queue while it runs (which pack, how far, Stop), or
+ * Between the sounds and the packs: the download-all queue while it runs (which pack, how far, Stop), or
  * a badge when packs were published or enriched since the user last looked (« Tout compléter »).
  */
 @Composable

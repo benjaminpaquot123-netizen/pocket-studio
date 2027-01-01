@@ -2,9 +2,9 @@
   "La basse de %1$s sur l'Acid 303 : %2$s.": "Bass %1$s di Acid 303: %2$s.",
   "La voix de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "Vokal %1$s jadi %2$s di trek sendiri: ganti suaranya sesukamu.",
   "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "Bass %1$s jadi %2$s di trek sendiri: ganti suaranya sesukamu.",
-  "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "Diputar dari bar %1$d, sedikit sebelum “%2$s”.",
+  "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "Diputar dari birama %1$d, sedikit sebelum “%2$s”.",
   "le volume": "volume",
   "le rythme": "ritme",
-  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Gerakan tidak disimpan: setelah bar %d, kurva bagian ini tidak punya ruang lagi.",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Gerakan tidak disimpan: setelah birama %d, kurva bagian ini tidak punya ruang lagi.",
   "Volume visé : %1$s sur le passage le plus fort, %2$s. Le fichier entier mesure un peu moins.": "Target loudness: %1$s di bagian paling keras, %2$s. Seluruh file terukur sedikit lebih rendah."
 }

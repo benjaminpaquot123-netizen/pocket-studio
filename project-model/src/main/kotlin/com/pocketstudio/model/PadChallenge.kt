@@ -125,7 +125,7 @@ object PadChallenge {
         val lastI = pairs.indexOfLast { it != null }
         val tendency = when {
             // P-20, C18-live-69: a bounce in a fast roll, too far from its touch for [withoutBounces]: without it, all in time.
-            taps.size == total && total >= 2 && right < total && inTimeButForABounce(c, taps, at) -> 0
+            taps.size == total && total >= 2 && inTimeButForABounce(c, taps, at) -> 0
             taps.size == total && total >= 2 && !onlyHits ->
                 if (bounced) pace(c.hits[kept.size - 1].beat - first, at[kept.last()]) else pace(c.hits.last().beat - first, at.last())
             lastI <= 0 -> 0
@@ -223,8 +223,11 @@ object PadChallenge {
     /** A pad touched again within this many milliseconds bounced, unless the rhythm itself asks for hits that close. */
     private const val BOUNCE_MS = 120.0
 
-    /** P-20: how far from its written length a gap between two touches may be, once the bounce is left out. */
-    private const val BOUNCE_GAP = 0.3
+    /**
+     * P-20: a gap between two touches against its written length, once the bounce is left out. Tighter below: a squeezed roll
+     * has short gaps (tried on rolls at 65 % and on bounces, the hand up to 18 ms off: about one in a hundred taken wrongly).
+     */
+    private val BOUNCE_GAP = 0.75..1.3
 
     /**
      * The touches (their places in [at]) that did not bounce: within [BOUNCE_MS] of the one before, and under half the closest two hits the
@@ -253,8 +256,7 @@ object PadChallenge {
         taps[b].pad == taps[b - 1].pad && (at[b] - at[b - 1]) * c.beatMs <= BOUNCE_MS &&
             left.withIndex().all { (i, k) -> taps[k].pad == c.hits[i].pad } &&
             (1 until left.size).all { i ->
-                val written = c.hits[i].beat - c.hits[i - 1].beat
-                abs(at[left[i]] - at[left[i - 1]] - written) <= written * BOUNCE_GAP
+                (at[left[i]] - at[left[i - 1]]) / (c.hits[i].beat - c.hits[i - 1].beat) in BOUNCE_GAP
             } &&
             left.withIndex().map { (i, k) -> at[k] - (c.hits[i].beat - c.hits.first().beat) }.let { off ->
                 val late = off.average()

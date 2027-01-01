@@ -62,6 +62,7 @@ P-68 : première porte refusée, rien fusionné. `garde-classes.txt`, touché pa
 
 ### Croisement trouvé au relais de P-49
 Deux rouges dans `P49CutAskTest` (`#turnedInTheWorkshopTheCutComesBackWithItsTicks`, `#theTicksOfASongGoneAreNotPutOnAnother`). P-10 a voulu qu'un toucher sur la courbe ne coche plus rien (`06b4e61c65`) ; ces deux tests cochaient par là. L'appli garde les deux comportements ; seul le geste des tests change : ils cochent par le numéro du bout.
+Ces tests mordent encore : deux sabotages de `RemixScreen.kt` sur le code du relais, joués puis retirés. Coches non reprises à l'atelier : `#turnedInTheWorkshopTheCutComesBackWithItsTicks` rouge. Coches d'un morceau posées sur un autre : `#theTicksOfASongGoneAreNotPutOnAnother` rouge. Chaque fois 25 tests, 1 rouge, celui-là.
 
 ## Juge : les dettes
 Mesuré sur la pile entière (tête relayée de P-14, avec P-35, P-41, P-08, P-10, P-68) : 16 dettes neuves, hors fusions.

@@ -76,7 +76,7 @@ class RepGelBeatTest {
         french()
     }
 
-    private fun idle(ms: Long) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms)); compose.waitForIdle() }
+    private fun idle(ms: Long) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms)); compose.mainClock.advanceTimeBy(ms); compose.waitForIdle() }
 
     /** The strip under the top bar, [width] dp wide, over a song of eight bars that plays. */
     private fun playing(width: Int = 400) {
@@ -133,7 +133,7 @@ class RepGelBeatTest {
         for (everyday in listOf(false, true)) for (l in Lang.entries) {
             I18n.everyday = everyday
             I18n.lang = l
-            assertTrue("${l.code}, simple $everyday: ${bar()}", Regex("4(\\.2)?/8").containsMatchIn(movedTo(3 * 16 + 4)))
+            assertTrue("${l.code}, simple $everyday: ${movedTo(3 * 16 + 4)}", Regex("4(\\.2)?/8").containsMatchIn(bar()))
         }
     }
 
@@ -143,7 +143,7 @@ class RepGelBeatTest {
         for (everyday in listOf(false, true)) for (l in Lang.entries) {
             I18n.everyday = everyday
             I18n.lang = l
-            assertTrue("${l.code}, simple $everyday: ${bar()}", "4.2/8" in movedTo(3 * 16 + 4))
+            assertTrue("${l.code}, simple $everyday: ${movedTo(3 * 16 + 4)}", "4.2/8" in bar())
         }
     }
 }

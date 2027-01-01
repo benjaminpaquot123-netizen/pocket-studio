@@ -1,0 +1,4 @@
+parent: a9bd9dc27c00133a66e72d16e0399f055382a002
+test: P55PadsTest#aPadRecordedOutsideTheFullScreenShowsTheRecordingAndItsStop
+rejoué : 2027-01-01, dépôt propre à a9bd9dc27c00133a66e72d16e0399f055382a002, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) :
+- aPadRecordedOutsideTheFullScreenShowsTheRecordingAndItsStop : « java.lang.AssertionError: nothing says the recording runs »

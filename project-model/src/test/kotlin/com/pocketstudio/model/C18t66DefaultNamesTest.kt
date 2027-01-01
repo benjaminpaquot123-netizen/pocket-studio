@@ -33,11 +33,14 @@ class C18t66DefaultNamesTest {
         }
     }
 
-    /** « Autres sons du kit » saves the French name, the kit's own shelf the name in the language of the moment. */
+    /**
+     * « Autres sons du kit » saves the French name. « Snare (pad 9) » and « 클랩 (pad 9) » left this list for S-66-5: « Un son
+     * que j'ai nommé moi-même « Snare (pad 9) » garde son nom dans toutes les langues. »
+     */
     @Test
     fun aKitSoundWithItsPadsNumberFollowsTheLanguage() {
-        listOf("Clap (pad 9)", "Caisse (pad 9)", "Shaker (pad 9)", "Snare (pad 9)", "클랩 (pad 9)").forEach { saved ->
-            val fr = when { saved.startsWith("Snare") -> "Caisse"; saved.startsWith("클랩") -> "Clap"; else -> saved.substringBefore(" (") }
+        listOf("Clap (pad 9)", "Caisse (pad 9)", "Shaker (pad 9)").forEach { saved ->
+            val fr = saved.substringBefore(" (")
             everyLanguage { l -> assertEquals("${l.code}: $saved", "${tr(fr)} (${tr("pad %s", "9")})", DefaultNames.shownOnPad(saved)) }
         }
     }

@@ -40,6 +40,15 @@ class P58NamesTest {
         }
     }
 
+    /** S-66-5: a sound the user called « Snare », on pad 9. */
+    @Test
+    fun aSoundTheUserNamedKeepsItsNameInEveryLanguage() {
+        for (l in Lang.entries) for (name in listOf("Snare (pad 9)", "Rimshot (pad 9)", "클랩 (pad 9)")) {
+            assertEquals(l.code, name.substringBefore(" ("), speaking(l) { DefaultNames.shownSample(name) }.substringBefore(" ("))
+            assertEquals(l.code, name.substringBefore(" ("), speaking(l) { DefaultNames.shownOnPad(name) }.substringBefore(" ("))
+        }
+    }
+
     /** S-66-7: Hindi's last vowel sign stays on its letter when a name is cut. */
     @Test
     fun aHindiNameKeepsItsLastVowel() {

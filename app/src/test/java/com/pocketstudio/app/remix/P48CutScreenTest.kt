@@ -161,6 +161,24 @@ class P48CutScreenTest {
         compose.onNodeWithTag("cut_message").assertTextContains("Aucune coupe trouvée", substring = true)
     }
 
+    /** S-39-6: the same once the first cuts looked for on coming back have come. */
+    @Test
+    fun attacksNotFoundAreStillSaidOnceTheFirstCutsCame() {
+        val board = Slow(SongCuts("song"))
+        val model = CutTestKit.model(SongCuts("song"))
+        show(board, model)
+        val mode = board.asked.keys.single().second
+        pick(AutoCut.Attacks)
+        compose.runOnIdle { model.switchStem(DRUMS) }
+        compose.waitForIdle()
+        board.answer(VOCALS_STEM, AutoCut.Attacks, emptyList())
+        compose.runOnIdle { model.switchStem(VOCALS_STEM) }
+        compose.waitForIdle()
+        board.answer(VOCALS_STEM, mode, phrases)
+        assertEquals("the first cuts are there", 2, model.pieces.size)
+        compose.onNodeWithTag("cut_message").assertTextContains("Aucune coupe trouvée", substring = true)
+    }
+
     /** S-39-7: found after the stem was left for one already cut: kept all the same. */
     @Test
     fun firstCutsFoundOnceTheStemWasLeftAreThereOnComingBack() {

@@ -416,7 +416,7 @@ data class DrumPattern(
         val reach = maxOf(steps, lanes[lane].loopSteps(steps))
         val kept = lanes[lane].hits.filterKeys { it >= reach }
         val last = if (kept.isEmpty()) lanes.maxOf { l -> l.hits.keys.maxOrNull() ?: 0 } else 0
-        val leftOut = metreBefore?.takeIf { it.now == steps && last < it.steps }
+        val leftOut = metreBefore?.takeIf { it.now == steps && it.under.isEmpty() && last < it.steps }
         val end = when {
             last < reach -> reach
             leftOut != null -> leftOut.steps

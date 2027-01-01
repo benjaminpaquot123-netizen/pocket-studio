@@ -2473,8 +2473,8 @@ private fun TutoNotesLeft(
     ) {
         val stacked = LocalDensity.current.fontScale >= 1.3f
         // P-65, S-48-1: the line never moves under the finger, in any language and at any text size. The room of the count at
-        // its tallest (two lines, an arrow, « Touche ici ») and that of « Motif posé ! » with its button, the bar on two lines
-        // (« 9/16 » may take one and « 10/16 » two), are always kept, unseen.
+        // its tallest (two lines, an arrow, « Touche ici ») and that of « Motif posé ! » with its button, under the
+        // widest bar of the loop (« 9/16 » may take one line less than « 10/16 »), are always kept, unseen.
         Column(Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {}) {
             Row(Modifier.then(if (stacked) Modifier.heightIn(min = 34.dp) else Modifier), verticalAlignment = Alignment.CenterVertically) {
                 Text(com.pocketstudio.app.tuto.tutoMotifDone().take(1), style = MaterialTheme.typography.labelSmall, maxLines = 1, modifier = Modifier.weight(1f))
@@ -2484,7 +2484,9 @@ private fun TutoNotesLeft(
             // « minLines » as on the count itself: two lines kept that way measure taller than two lines written.
             Text("$tall\n$tall", style = MaterialTheme.typography.labelLarge, minLines = 2, maxLines = 2)
         }
-        TutoMotifDone("$where\n$where", null, Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {})
+        val name = com.pocketstudio.app.tuto.tutoRollWhere(trackName, bars, bars).removeSuffix(com.pocketstudio.app.tuto.tutoRollWhere(null, bars, bars))
+        val widest = name + com.pocketstudio.app.tuto.tutoRollWhere(null, bars, bars).replace(Regex("\\d"), "0")
+        TutoMotifDone(widest, null, Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {})
         if (copy != null) TutoMotifDone(where, copy)
         else Row(verticalAlignment = Alignment.CenterVertically) {
             // Tour 9 (D06): at a large font « Touche ici » beside the line cut it to « ↑ Encor… », the count unread. There it
@@ -2528,7 +2530,8 @@ private fun TutoTouchHere(modifier: Modifier) = Text(
 
 /**
  * P-65, S-48-1: the motif is in: where it is, « Motif posé ! », and the button under the name the step and the drum grid
- * give it. The words take two lines at most and grow up to 130 % only, so the grid keeps its room. Without [copy], it is only
+ * give it. The bar takes up to three lines (« Baixo · compasso 10/16 »
+ * lost its number on two), the words grow up to 130 % only, so the grid keeps its room. Without [copy], it is only
  * the room it takes at its tallest.
  */
 @Composable
@@ -2537,7 +2540,7 @@ private fun TutoMotifDone(where: String, copy: (() -> Unit)?, modifier: Modifier
     androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides androidx.compose.ui.unit.Density(size.density, minOf(size.fontScale, 1.3f))) {
         Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(where, style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 2,
+                Text(where, style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 3,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = if (copy != null) Modifier.testTag("tuto_roll_where") else Modifier)
                 Text(com.pocketstudio.app.tuto.tutoMotifDone(), style = MaterialTheme.typography.labelLarge, color = Neon.Acid, maxLines = 2,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = if (copy != null) Modifier.testTag("tuto_notes_left_text") else Modifier)

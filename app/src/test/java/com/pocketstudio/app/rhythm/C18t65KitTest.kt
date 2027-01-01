@@ -152,6 +152,14 @@ class C18t65KitTest {
     @Test
     fun aKitNameThePadsEndedIsNotCutAgain() = assertEquals("Un kit au nom bel extraordinaire et…", kitName(on("Un kit au nom bel extraordinaire et interminablement long")))
 
+    /** A project saved with the room before S-n9-2: eighteen signs, « … » with them, is not cut a second time either. */
+    @Test
+    fun aKitNameSavedEndedAtEighteenSignsIsNotCutAgain() {
+        val p = Project()
+        val saved = p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(sample = PadSample("x.wav", "Un kit au nom bel… · Kick")) else l }))
+        assertEquals("Un kit au nom bel…", kitName(saved))
+    }
+
     // A project saved before the pads' names ended with « … »: its kit's name is cut net at eighteen letters.
 
     private fun savedBefore(kit: String) = Project().let { p ->

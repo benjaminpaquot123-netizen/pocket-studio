@@ -47,7 +47,7 @@ internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (Audi
  * The edited sound [pcm] of [source], the clip of [touched] when the edit was asked, onto the
  * track as it is now: what was set meanwhile stays, a take chosen or sung meanwhile stays in
  * « Prises », a track emptied stays empty (C18-remix-129). [refit]: the same sound at another
- * speed: the pass sounding carries on, the next one is the new sound (S-74-4).
+ * speed: the pass sounding carries on at the same place in the new sound, without a cut (S-74-4).
  * False when the sound is no longer there to be edited.
  */
 internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, made: (String) -> Unit = {}, refit: Boolean = false, change: (AudioClip) -> AudioClip): Boolean {
@@ -96,7 +96,7 @@ private suspend fun RhythmViewModel.levelAfterEdit(source: AudioClip): Float? = 
  * « Recaler sur le tempo »: a take recorded at another tempo stretched to the project's, its
  * pitch kept (Signalsmith Stretch, as the pads fitted to the tempo); its start stays on its bar.
  * A new sound file: Annuler brings the old one back. A loop that already plays stretched to the
- * tempo gets a file at that speed, heard the same from its next pass (a passage can then be sung into it).
+ * tempo gets a file at that speed, heard at once from the same place (a passage can then be sung into it).
  */
 internal fun RhythmViewModel.realignTakeBody(id: Int) {
     val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return

@@ -738,7 +738,8 @@ private fun bpmText(bpm: Number): String =
 
 /**
  * A row of choices that opens on the one in place (V2-251): the chip given `inPlace(true)` is brought into sight when the
- * row has no room for all. One touched is in sight already: nothing moves under the finger.
+ * row has no room for all. One touched whole stays where it is; one cut by the
+ * edge comes whole into sight.
  */
 @Composable
 private fun ChoiceRow(content: @Composable androidx.compose.foundation.layout.RowScope.(inPlace: (Boolean) -> Modifier) -> Unit) {

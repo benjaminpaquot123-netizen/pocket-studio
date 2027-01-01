@@ -32,7 +32,7 @@ internal fun RhythmViewModel.foldSubIntoBassBody(sub: Int): Boolean {
     return true
 }
 
-/** Every audio track's clip and settings to the engine; free slots play nothing. [refitted]: a track whose clip only changed speed: its pass sounding carries on. */
+/** Every audio track's clip and settings to the engine; free slots play nothing. [refitted]: a track whose clip only changed speed: its pass sounding carries on at the same place in the new sound. */
 internal fun RhythmViewModel.pushAudio(p: Project = project.value, refitted: Int? = null) {
     if (!NativeEngine.isAvailable) return
     val part = if (NativeEngine.isCapturing) null else playingPart()

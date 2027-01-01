@@ -42,7 +42,7 @@ class RepPaquet56BoardTest {
     @Test fun backStaysClearOfAMessageOnATallPage() = backIsClear(411, 640, 1.3f)
 
     /** The largest text of the phone: a line of the message is seen wherever the page is slid, « Retour » still clear. */
-    @Test fun theMessageIsReadInProLargestText() = backIsClear(360, BoardTestKit.PRO_GUIDE_HEIGHT_DP, 2f)
+    @Test fun theMessageIsReadInProLargestText() = backIsClear(360, BoardTestKit.PRO_GUIDE_HEIGHT_DP, 2f, see = true)
 
     private fun page(): SemanticsNode {
         var n: SemanticsNode? = compose.onNodeWithTag("board_to_pad", useUnmergedTree = true).fetchSemanticsNode()
@@ -58,14 +58,14 @@ class RepPaquet56BoardTest {
         compose.waitForIdle()
     }
 
-    private fun backIsClear(width: Int, height: Int, scale: Float) {
+    private fun backIsClear(width: Int, height: Int, scale: Float, see: Boolean = false) {
         val actions = BoardTestKit.Actions()
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, scale)) {
                 PocketStudioTheme {
                     Box(Modifier.size(width.dp, height.dp).testTag("frame")) {
-                        StemBoard(BoardTestKit.ui("song"), actions, onClose = {}, view = view, onCut = {}, onDrums = null)
+                        StemBoard(BoardTestKit.ui("song"), actions, onClose = {}, view = view, onCut = {}, onDrums = null, onSee = {}.takeIf { see })
                     }
                 }
             }
@@ -73,7 +73,7 @@ class RepPaquet56BoardTest {
         compose.waitForIdle()
         compose.runOnIdle { view.select(3, 4 * 24_000L, 40 * 24_000L) }
         compose.runOnIdle {
-            actions.state.value = StemBoardState(message = "« Voix 1 » est sur une nouvelle piste audio, à la mesure 5, au début de « Refrain ».", placed = 2)
+            actions.state.value = StemBoardState(message = "« Voix 1 » est sur une nouvelle piste audio, à la mesure 5, au début de « Refrain ».", placed = 2, landed = Landing(StemSelection("song", 3, 4 * 24_000L, 40 * 24_000L), Landing.Kind.TRACK, part = "Refrain").takeIf { see })
         }
         compose.waitForIdle()
         val range = page().config[SemanticsProperties.VerticalScrollAxisRange]

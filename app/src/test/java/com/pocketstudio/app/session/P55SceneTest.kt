@@ -22,18 +22,18 @@ class P55SceneTest {
 
     private fun told(words: String) = compose.onAllNodes(hasContentDescription(words, substring = true)).fetchSemanticsNodes().size
 
-    /** The stage has no word on an empty pad: what is read aloud is its only name. */
+    /** The stage shows page A, and has no word on an empty pad: what is read aloud is its only name, the one the other messages say. */
     @Test
     fun anEmptyPadOfTheStageIsReadByItsPageAndNumber() {
         compose.setContent {
             PocketStudioTheme {
                 LivePadsFullScreen(
-                    LivePadsUi(LivePads(32).with(0, LiveClip("k.wav", "Kick", 4)), List(32) { 0 }, editing = null), LivePadsActions(), close = {},
+                    LivePadsUi(LivePads(16).with(0, LiveClip("k.wav", "Kick", 4)), List(16) { 0 }, editing = null), LivePadsActions(), close = {},
                     tempoBpm = 120.0, beatsPerBar = 4, playing = false, clockOf = { -1 }, effects = { m -> Box(m) },
                 )
             }
         }
-        assertEquals("the 19th pad by its page", 1, told("Pad B3 du Live"))
-        assertEquals("« Pad 19 » is still said", 0, told("Pad 19"))
+        assertEquals("the third pad by its page", 1, told("Pad A3 du Live"))
+        assertEquals("« Pad 3 » is still said", 0, told("Pad 3 "))
     }
 }

@@ -252,6 +252,8 @@ fun SoundBrowser(ui: SoundBrowserUi) {
                 Icon(Icons.Filled.Casino, contentDescription = null)
                 com.pocketstudio.ui.WholeWordsText(tr("Au hasard"), Modifier.padding(start = 6.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
+            // S-89-3: a synth sound kept before its effects were written down with it: the touch writes that it has none.
+            val unmarked = ui.favorites.any { it.name == ui.keptAs && it.fx == null && !it.dry && it.sound !is com.pocketstudio.model.AcidSound }
             OutlinedButton(
                 // Kept already: said (the save says so), never a second « Mon son 2 » the same.
                 onClick = { if (ui.saveNamed != null && ui.keptAs == null) naming = NameAsk(-1, ui.nextName) else ui.save() },
@@ -259,7 +261,11 @@ fun SoundBrowser(ui: SoundBrowserUi) {
             ) {
                 Icon(Icons.Filled.Star, contentDescription = null)
                 com.pocketstudio.ui.WholeWordsText(
-                    if (ui.keptAs != null) tr("Déjà dans tes favoris") else tr("Garder ce son"), Modifier.padding(start = 6.dp),
+                    when {
+                        unmarked -> tr("Le garder sans effets")
+                        ui.keptAs != null -> tr("Déjà dans tes favoris")
+                        else -> tr("Garder ce son")
+                    }, Modifier.padding(start = 6.dp),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 )
             }

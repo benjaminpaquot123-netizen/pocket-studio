@@ -1,5 +1,5 @@
 # P-58 : rapport (noms donnés par l'appli, barres, volets)
-Branche `eq/p-58`, base `c9d7cb613453f79c805df867be5529ade65857cd`. Dernier code : `c9e305a09876e47a353f48bc2d9bc257e395b627`.
+Branche `eq/p-58`, base `c9d7cb613453f79c805df867be5529ade65857cd`. Dernier code : `bb2dff5166febd32b40ae420bebd78ef4806a4f9`.
 État : 21 points ; 17 tentés, dont 3 partiels ; 3 déjà faits ; 1 non pris.
 
 tests: P58DownloadTest, P58FirstOpeningTest, P58FoldTitleTest, P58HomeTest, P58SoundBrowserTest, P58WordsTest
@@ -110,8 +110,10 @@ chemin: Rythme, volet des pas | test: P58FoldTitleTest#theStepsTitleIsWholeWithT
 - `c9e305a098` vert: a starred sound of another list shows its own name (N-approot-2, P58SoundBrowserTest#theStarredSoundOfAnotherListHasItsOwnName)
 - `d13b1aeae5` docs: red seen for the last green of P-58, decisions
 - `8ea22653aa` docs: P-58 decision on an older kit's tile
+- `4f2193925e` docs: P-58 report
+- `bb2dff5166` docs: the comment on a numbered rest says tracks too (S-66-4)
 
-Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une par vert (22), chacun rejoué sur son parent : les tests du modèle entiers du lot pour un défaut du modèle, toutes les classes P58 de l'appli pour les autres. Le rouge écrit en clair est celui du défaut du commit.
+Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une par vert (22), chacun rejoué sur son parent : la classe entière du test, ou toutes les classes P58 de l'appli pour `16d8a63f62`, `7a061da8bb`, `b9e0c05965`, `c9e305a098` et `e095cd0d57`. Le rouge écrit en clair est celui du défaut du commit. **Une exception de nom, S-76-5** : les sujets `b93f0d588c` / `53c3290f26` citent `P58NamesTest#aSoundOnATrackFollowsTheLanguage`, qui était déjà verte avant la correction ; le rouge constaté est celui de sa voisine, `P58NamesTest#aPacksSoundOnATrackFollowsTheLanguage` (même défaut, même commit). Certains `vert.xml` montrent encore un autre rouge : celui d'un défaut suivant, dont le test était déjà écrit dans la classe.
 
 ## Ancien test changé
 - `C18t66DefaultNamesTest` : « Snare (pad 9) » et « 클랩 (pad 9) » quittent la liste des noms traduits. Phrase qui les remplace : S-66-5, « Un son que j'ai nommé moi-même « Snare (pad 9) » garde son nom dans toutes les langues. » « Reste 1 » quitte la liste des noms jamais traduits : S-66-4, « Les noms donnés par l'appli (« Sélection Reggaeton », « Reste 1 ») s'affichent dans ma langue. »
@@ -122,7 +124,7 @@ Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une pa
 
 ## Points laissés, avec la ligne voulue
 - **S-n7-5** (`ui/PlayStrip.kt` et `rhythm/RvmPlayedPart.kt`, hors de la fiche) : `beat: Int? = null` dans `PlayPosition` ; `BarsFitting(pos.bar, pos.bars, pos.beat, color)` dans `PlayStrip.kt` (l. 415, 476, 487, 489) ; dans `RvmPlayedPart.kt`, un flux du temps à côté de `playBar` (`pollPositionBody` l. 105, `barNow` l. 113, où le reste de la division est perdu) ; puis `stripPosition` de `UnderTopBar.kt` (l. 136) le passe.
-- **S-t17sons-3, à la source** (`SoundLibraryViewModel.kt`, l. 1441, hors de la fiche) : il enregistre encore le nom traduit suivi de « + ». Voulu : enregistrer le nom français, que `DefaultNames.shown` traduit. Un seul mot étranger (« Snare + ») ne bouge pas : il peut être de l'utilisateur.
+- **S-t17sons-3, à la source** (`SoundLibraryViewModel.kt`, l. 1782, hors de la fiche) : il enregistre encore le nom traduit suivi de « + ». Voulu : enregistrer le nom français, que `DefaultNames.shown` traduit. Un seul mot étranger (« Snare + ») ne bouge pas : il peut être de l'utilisateur.
 - **S-89-3, le message après la touche** (`RvmKeptSounds.kt`, l. 62 et 71, hors de la fiche) : il dit encore « Ce son est déjà dans tes favoris ». Voulu, quand `markedDry` vient d’écrire : dire que le son est gardé sans effets.
 - **S-n9-2, pads live, pistes audio et couches** (`LivePads.kt` l. 58, `AudioTracks.kt` l. 177, `Project.kt` l. 766, hors de la fiche) : leur limite est de 40 signes. Depuis ce lot, un nom « kit · pad » peut aller jusqu'à 60. Au-delà de 40, il y est coupé net : le nom du pad est amputé et ne se traduit plus. Avant ce lot, c'est le nom du kit qui était raccourci. Voulu : `DefaultNames.fitted(name, 40)` à ces trois endroits, ou la limite à 60 comme `PadSample.MAX_NAME`.
 - **S-n9-2, la tuile d'un ancien kit** (`KitAndPadSheets.kt`, l. 194, hors de la fiche ; régression mineure due à ce lot) : un de mes kits de plus de 23 lettres, posé avant ce lot, garde son nom raccourci dans le morceau. Sa puce se lit comme avant, mais sa tuile dans « Kit ▾ » n'est plus cochée, jusqu'à ce que je le repose. Voulu, un repli à part après ce `singleOrNull`, pour ne décocher aucune autre tuile : `?: kits.singleOrNull { current.endsWith("…") && it.name.startsWith(current.removeSuffix("…")) }`.
@@ -142,6 +144,8 @@ Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une pa
 - `scripts/bench/garde-transverse.sh` sur ce même code : verte, 48 classes, 757 tests.
 - `scripts/bench/selftest.sh` sur `d13b1aeae5` : vert, 401 verts, 0 rouge, 168 sautés (liste connue du banc).
 - Pas vu : aucun siège IA, aucun balayage du tuto, rien sur un vrai téléphone.
+
+- Après ces contrôles : un seul commentaire de `DefaultNames.kt` corrigé, aucune ligne de code ; les tests de noms du modèle rejoués dessus, verts.
 
 ## Ce qui n'est pas vert
 - `RepMotsWholeWordsTest#liveFont` (base, P-55).

@@ -197,17 +197,6 @@ object DefaultNames {
             }
         }
 
-    /** The translations (in every language) of the kit's own voices, back to their French; read before « (pad 9) » only. */
-    private val kitFromTranslation: Map<String, String> by lazy {
-        val map = HashMap<String, String>()
-        val words = (KIT_VOICES + KIT_PADS).distinct()
-        Lang.entries.filter { it != Lang.FR }.forEach { lang ->
-            val table = I18n.table(lang)
-            words.forEach { fr -> table[fr]?.takeIf { it.isNotBlank() && it !in words }?.let { map.putIfAbsent(it, fr) } }
-        }
-        map
-    }
-
     /** « Kick 2 (pad 5) »: a sound put on pad 5 while another pad shows its name (RhythmViewModel.nameOfItsOwn). */
     private val onItsPad = Regex("""^(.+) \(pad (\d{1,2})\)$""")
 
@@ -305,9 +294,11 @@ object DefaultNames {
         val (base, n) = onItsPad.matchEntire(name)?.destructured ?: return null
         val shown = show(base)
         val said = when {
+            base !in EXACT && base in fromTranslation -> return null
             shown != base || isDefault(base) -> shown
             base in KIT_VOICES || base in KIT_PADS -> kitWord(base)
-            else -> kitFromTranslation[base]?.let(::kitWord) ?: return null
+            // S-66-5: « Snare (pad 9) » may be a file of the user's: only the French words, the ones the app saves, are its own.
+            else -> return null
         }
         return "$said (${tr("pad %s", n)})"
     }

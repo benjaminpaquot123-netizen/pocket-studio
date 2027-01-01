@@ -87,4 +87,18 @@ class P44NotKeptTest {
         val said = h.vm.notice.value.orEmpty()
         assertTrue("« $said »", "Autre message" in said && words in said)
     }
+
+    @Test
+    fun aSecondChangeNotKeptIsNotWrittenTwice() {
+        h.start()
+        h.vm._notice.value = "Autre message"
+        shell.idle(100)
+        repeat(2) {
+            aNameNotKept()
+            assertTrue("never taken over", shell.reached(5_000) { MySoundLibrary.trouble.value == null })
+            File(dir, MySoundStore.INDEX + ".tmp").deleteRecursively()
+        }
+        val said = h.vm.notice.value.orEmpty()
+        assertEquals("« $said »", 1, said.split(words).size - 1)
+    }
 }

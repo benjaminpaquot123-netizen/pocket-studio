@@ -312,6 +312,8 @@ data class PartSheetUi(
     val pieceName: String? = null,
     /** Opened from the row of the whole part: « Monter », « Descendre » and « Dupliquer » take all its pieces. */
     val wholeMoves: Boolean = false,
+    /** The title reads the same at each place of the part (no number of its own): the sheet says its place. */
+    val sameTitle: Boolean = false,
 )
 
 /**
@@ -349,6 +351,7 @@ fun partSheetUi(p: Project, index: Int): PartSheetUi? {
         endsOnFill = p.endsOnFill(index), repeats = if (part.bars == null) part.repeats else null, songSize = p.song.size,
         canAddCouplet = p.allScenes.none { it.label == PartIntents.COUPLET_LABEL } && p.withCouplet() != p,
         hasEnding = p.hasEnding(), wholeEnergyOf = wholeEnergyOf(p, index),
+        sameTitle = partNumber(index, p.song, p::sceneLabel) == null || p.sceneLabel(part.scene).isNullOrBlank(),
     )
 }
 
@@ -509,7 +512,9 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
                 Text(ui.number?.let { tr("Partie %1\$d · %2\$s", it, ui.title) } ?: ui.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("part_sheet_title"))
                 // F40 (SEA-20): the same words as the part's row (its length, its repeats); how many places of the song
                 // share it is said once, over « Celle-ci seulement / Toutes les N », never as « jouée N fois ».
-                Text(lengthWords(ui.bars, ui.repeats), style = MonoStyle, color = Neon.TextSecondary, modifier = Modifier.testTag("part_sheet_length"))
+                // S-n7-1: a part without a name has the same title at each of its places: its place is said.
+                val place = if (ui.played > 1 && ui.sameTitle) " · " + placeSaid(ui.index, ui.songSize) else ""
+                Text(lengthWords(ui.bars, ui.repeats) + place, style = MonoStyle, color = Neon.TextSecondary, modifier = Modifier.testTag("part_sheet_length"))
                 ui.piece?.let { (n, of) -> PieceLine(n, of, ui.pieceName ?: ui.title, ui.wholeMoves) }
             }
             TextButton(onClick = close, modifier = Modifier.testTag("part_sheet_close")) { Text(tr("Fermer")) }

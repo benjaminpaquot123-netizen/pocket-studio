@@ -4,12 +4,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutPiece
@@ -42,27 +45,22 @@ class P48CutScreenTest {
     /** A board whose searches end when the test says so. */
     private class Slow(private val start: SongCuts) : StemBoardActions by NoStemBoardActions {
         val asked = LinkedHashMap<Pair<Int, AutoCut>, MutableList<CompletableDeferred<List<LongRange>?>>>()
-        var stops = 0
+        var from = 0L
         override val state = MutableStateFlow(StemBoardState())
         override fun savedCuts(setId: String, frames: Long) = start
         override fun saveCuts(cuts: SongCuts) {}
         override fun play(sel: StemSelection) { state.value = state.value.copy(playing = sel) }
         override fun play(sel: StemSelection, loop: Boolean) = play(sel)
-        override fun stop() { stops++; state.value = state.value.copy(playing = null) }
+        override fun stop() { state.value = state.value.copy(playing = null) }
         override suspend fun autoCuts(setId: String, stem: Int, mode: AutoCut, from: Long, to: Long): List<LongRange>? =
-            CompletableDeferred<List<LongRange>?>().also { asked.getOrPut(stem to mode) { mutableListOf() } += it }.await()
+            CompletableDeferred<List<LongRange>?>().also { this.from = from; asked.getOrPut(stem to mode) { mutableListOf() } += it }.await()
     }
 
     private val phrases = listOf(0L until 8 * beat, 8 * beat until 16 * beat)
     private val attacks = (0L until 6L).map { (it * 2 * beat) until ((it + 1) * 2 * beat) }
 
-    private fun show(board: StemBoardActions, model: CutModel, view: StemBoardView? = null) {
-        compose.setContent {
-            PocketStudioTheme {
-                if (view == null) CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model)
-                else CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model, view = view)
-            }
-        }
+    private fun show(board: StemBoardActions, model: CutModel) {
+        compose.setContent { PocketStudioTheme { CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model) } }
         compose.waitForIdle()
     }
 
@@ -80,15 +78,17 @@ class P48CutScreenTest {
     /** S-39-5: « Je zoome et la coupe s'arrête à la limite : l'appli me dit les deux choses. » */
     @Test
     fun aZoomedCutThatStopsAtTheLimitSaysBoth() {
-        val cuts = CutTestKit.cuts(4)
+        // One piece, in the middle: all of it is in the part shown, the 64 bars have the stem to themselves.
+        val cuts = SongCuts("song", listOf(StemCuts(VOCALS_STEM, listOf(CutPiece(BoardTestKit.FRAMES / 2 - 24_000L, BoardTestKit.FRAMES / 2 + 24_000L)))))
         val board = Slow(cuts)
-        val view = StemBoardView(BoardTestKit.FRAMES)
-        show(board, CutTestKit.model(cuts), view)
-        compose.runOnIdle { view.show(0L, 40 * 48_000L, minFrames = 0L) }
+        show(board, CutTestKit.model(cuts))
+        compose.onNodeWithTag("cut_wave").performTouchInput {
+            pinch(center - Offset(40f, 0f), center - Offset(width * 0.4f, 0f), center + Offset(40f, 0f), center + Offset(width * 0.4f, 0f))
+        }
         compose.waitForIdle()
         pick(AutoCut.Bars)
         // 64 very short bars: the search stopped before the end of the part shown.
-        board.answer(VOCALS_STEM, AutoCut.Bars, (0L until 64L).map { it * 6_000L until (it + 1) * 6_000L })
+        board.answer(VOCALS_STEM, AutoCut.Bars, (0L until 64L).map { board.from + it * 2_500L until board.from + (it + 1) * 2_500L })
         compose.onNodeWithTag("cut_message").assertTextContains("Coupé jusqu'à", substring = true)
         compose.onNodeWithTag("cut_message").assertTextContains("Seule la partie montrée est coupée", substring = true)
     }

@@ -9,6 +9,6 @@
   "Encore en place : %s.": "Nog op hun plek: %s.",
   "Laissé de côté (pas de son) : %s.": "Weggelaten (geen geluid): %s.",
   "À la place de : %s.": "In plaats van: %s.",
-  "L'appli s'est fermée pendant l'envoi : le son n'est pas posé. Envoie-le à nouveau.": "De app sloot af tijdens het sturen: het geluid is niet geplaatst. Stuur het opnieuw.",
-  "L'appli s'est fermée pendant l'envoi : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "De app sloot af tijdens het sturen: niet al je stukken zijn geplaatst. Stuur de ontbrekende opnieuw."
+  "L'envoi a été interrompu : le son n'est pas posé. Envoie-le à nouveau.": "Het sturen werd onderbroken: het geluid is niet geplaatst. Stuur het opnieuw.",
+  "L'envoi a été interrompu : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "Het sturen werd onderbroken: niet al je stukken zijn geplaatst. Stuur de ontbrekende opnieuw."
 }

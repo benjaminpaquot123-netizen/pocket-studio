@@ -9,6 +9,6 @@
   "Encore en place : %s.": "아직 남아 있는 것: %s.",
   "Laissé de côté (pas de son) : %s.": "소리가 없어 뺀 것: %s.",
   "À la place de : %s.": "바뀐 소리: %s.",
-  "L'appli s'est fermée pendant l'envoi : le son n'est pas posé. Envoie-le à nouveau.": "보내는 중에 앱이 꺼졌어요: 소리가 놓이지 않았어요. 다시 보내세요.",
-  "L'appli s'est fermée pendant l'envoi : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "보내는 중에 앱이 꺼졌어요: 조각이 모두 놓이지는 않았어요. 빠진 조각을 다시 보내세요."
+  "L'envoi a été interrompu : le son n'est pas posé. Envoie-le à nouveau.": "보내기가 중간에 끊겼어요: 소리가 놓이지 않았어요. 다시 보내세요.",
+  "L'envoi a été interrompu : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "보내기가 중간에 끊겼어요: 조각이 모두 놓이지는 않았어요. 빠진 조각을 다시 보내세요."
 }

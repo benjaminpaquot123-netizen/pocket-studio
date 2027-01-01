@@ -9,6 +9,6 @@
   "Encore en place : %s.": "Ancora al loro posto: %s.",
   "Laissé de côté (pas de son) : %s.": "Senza suono, lasciato da parte: %s.",
   "À la place de : %s.": "Al posto di: %s.",
-  "L'appli s'est fermée pendant l'envoi : le son n'est pas posé. Envoie-le à nouveau.": "L'app si è chiusa durante l'invio: il suono non è stato messo. Invialo di nuovo.",
-  "L'appli s'est fermée pendant l'envoi : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "L'app si è chiusa durante l'invio: non tutti i tuoi pezzi sono stati messi. Invia di nuovo quelli che mancano."
+  "L'envoi a été interrompu : le son n'est pas posé. Envoie-le à nouveau.": "L'invio è stato interrotto: il suono non è stato messo. Invialo di nuovo.",
+  "L'envoi a été interrompu : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "L'invio è stato interrotto: non tutti i tuoi pezzi sono stati messi. Invia di nuovo quelli che mancano."
 }

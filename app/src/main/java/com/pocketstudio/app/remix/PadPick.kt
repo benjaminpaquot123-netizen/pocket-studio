@@ -256,6 +256,15 @@ internal object CutVisits {
         return { if (pieces > 0 && board.state.value.busy == null) board.cutShort(pieces) }
     }
 
+    /** S-49-3: the same on a page that shows nothing the board says; null when there is nothing to say. */
+    fun cutShortText(actions: StemBoardActions): String? {
+        val board = router(actions) ?: return null
+        val seen = of(board) ?: return null
+        val pieces = seen.cutShort.takeIf { it > 0 && board.state.value.busy == null } ?: return null
+        seen.cutShort = 0
+        return board.cutShortText(pieces)
+    }
+
     /** What live pad [pad], one of [piece]'s, plays (start, end): by the sound it holds now; null when it is not known. */
     fun padPlays(actions: StemBoardActions, setId: String, piece: com.pocketstudio.model.ShelfPiece, pad: Int): Pair<Long, Long>? {
         val board = router(actions) ?: return null

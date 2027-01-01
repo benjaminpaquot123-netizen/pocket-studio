@@ -568,11 +568,12 @@ class StemBoardRouter(
         return livePlays(host.project(), pad)
     }
 
-    /** S-49-3: the app was closed while [pieces] pieces were on their way: nothing else says they never landed. */
-    internal fun cutShort(pieces: Int) = say(
-        if (pieces > 1) tr("L'appli s'est fermée pendant l'envoi : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.")
-        else tr("L'appli s'est fermée pendant l'envoi : le son n'est pas posé. Envoie-le à nouveau."),
-    )
+    /** S-49-3: the app, or its project, was closed while [pieces] pieces were on their way: nothing else says they never landed. */
+    internal fun cutShort(pieces: Int) = say(cutShortText(pieces))
+
+    internal fun cutShortText(pieces: Int): String =
+        if (pieces > 1) tr("L'envoi a été interrompu : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.")
+        else tr("L'envoi a été interrompu : le son n'est pas posé. Envoie-le à nouveau.")
 
     /** What live pad [pad] plays was cut from, null when it is not known (or the pad is empty). */
     private fun livePlays(p: Project, pad: Int): StemSelection? = p.live.at(pad)?.let { cutFrom[padKey(LIVE, pad, it.file)] }
@@ -1260,8 +1261,11 @@ class StemBoardRouter(
 
     private fun gone() = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
 
-    /** [block] off the main thread's way; what it returns is said (null: it said why itself). [fits]: the song it cuts at the project's tempo. */
-    /** [pieces]: how many pieces it puts in the project (0: none), told on opening again if the app is closed before its end (S-49-3). */
+    /**
+     * [block] off the main thread's way; what it returns is said (null: it said why itself). [fits]: the song it cuts at
+     * the project's tempo. [pieces]: how many pieces it puts in the project (0: none), told on opening again if the app
+     * is closed before its end (S-49-3).
+     */
     private fun launchWork(busy: String, fits: String? = null, pieces: Int = 0, block: suspend () -> String?) {
         if (fits != null && waitsForCopy(fits)) return
         // One of several sent one after the other: the whole send is told, not each piece.

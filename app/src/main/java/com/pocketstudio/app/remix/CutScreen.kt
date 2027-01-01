@@ -290,6 +290,13 @@ internal fun rememberCutHandSong(vm: com.pocketstudio.app.rhythm.RhythmViewModel
         CutHand.song = here
         onDispose { if (CutHand.song === here) CutHand.song = null }
     }
+    // S-49-3: a piece is sent from the workshop too, the cut never opened: its mark is kept from here on, and a send cut
+    // short is said on whatever the page opens (the cut and the board, when they open at once, say it themselves).
+    val context = LocalContext.current
+    remember(here) { CutVisits.outlive(vm.stemBoard, context) }
+    LaunchedEffect(here) {
+        CutVisits.cutShortText(vm.stemBoard)?.let { android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_LONG).show() }
+    }
     return here
 }
 
@@ -426,8 +433,11 @@ fun CutScreen(
         }
     }
 
-    /** Looks for the cuts of [mode], in the place of the search under way; [then] gets them unless another came since. */
-    fun look(stem: Int, mode: AutoCut, from: Long, to: Long, asked: Boolean, then: (List<LongRange>?) -> Unit) {
+    /**
+     * Looks for the cuts of [mode], in the place of the search under way; [then] gets them unless another came since,
+     * [keep] too, whatever stem is shown by then.
+     */
+    fun look(stem: Int, mode: AutoCut, from: Long, to: Long, asked: Boolean, keep: (List<LongRange>) -> Unit = {}, then: (List<LongRange>?) -> Unit) {
         searches.remove(stem)?.job?.cancel()
         waiting.remove(stem)
         // First cuts nobody asked for are not sought on a stem left: only what was asked goes on there.
@@ -438,6 +448,7 @@ fun CutScreen(
             var wanted = false
             val found = try { actions.autoCuts(ui.setId, stem, mode, from, to) } finally { if (searches[stem]?.job === mine) { wanted = true; searches.remove(stem) } }
             if (!wanted) return@launch
+            if (!found.isNullOrEmpty()) keep(found)
             if (model.stem == stem) then(found) else if (asked) waiting[stem] = { then(found) }
         }
         searches[stem] = CutSearch(mine, asked)
@@ -496,18 +507,17 @@ fun CutScreen(
         // S-39-7: found on an earlier visit: there at once. Nothing of it is written anywhere.
         val key = "${ui.setId}/$stem/$mode/${ui.frames}"
         CutVisits.found(actions, key)?.let { return place(it) }
-        look(stem, mode, 0L, ui.frames, asked = false) { found ->
-            if (!found.isNullOrEmpty()) CutVisits.keepFound(actions, key, found)
-            place(found)
-        }
+        look(stem, mode, 0L, ui.frames, asked = false, keep = { CutVisits.keepFound(actions, key, it) }, then = ::place)
     }
 
     // A stem never cut gets its own auto cuts the first time it is shown (the voice in phrases);
     // one cut before (a project of before « Un bout ») gets its « Un bout » on its first piece.
     // S-39-6: what was asked for there before another stem was shown comes first.
     LaunchedEffect(model.stem) {
-        waiting.remove(model.stem)?.invoke()
+        val answered = waiting.remove(model.stem)?.let { it(); note }
         if (model.cutYet) model.ensureSpan(view.start.toLong()) else if (searches[model.stem]?.asked != true) firstCuts()
+        // Nothing was found: that answer is read, whatever its first cuts do meanwhile.
+        if (answered != null) note = answered
     }
 
     // « Un bout » brought into view (the whole song small would put its two bars together).

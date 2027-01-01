@@ -21,3 +21,8 @@ Relue par un autre sous-agent neuf, lecture seule, aucun test lancé par lui. **
 - Mineur 2 : marge mince (seuil 3,484 pour un cran à 3,5). Laissé, le test garde.
 - Mineur 3 : tailles du commentaire non mesurées par la relecture ; mesurées ici : 116 px à 3,5 sp et 124 px à 3,75, pour 118 px de place.
 - Mineur 4 : des noms tolérés par le test sont peut-être entiers maintenant ; la liste pourrait raccourcir. Laissé.
+
+# Quatrième correction : `1a9d9b849f` (P35StemTempoTest) et `d04fbf9bf5` (garde-classes.txt)
+Relues par un autre sous-agent neuf, lecture seule, aucun test lancé par lui. **0 bloquant, 0 grave, 1 mineur.**
+- Vérifié : `touch()` écrit « "analysis":1 » tout de suite, l'ancienne attente passait donc avant l'analyse ; « "analysis":2 » n'est écrit qu'après elle. Mêmes vérifications, attente plus stricte. Les six lignes désignent chacune une seule classe.
+- Mineur, déjà là avant (`P35StemTempoTest.kt:97`) : le tempo comparé est lu juste avant le fichier, il peut dater d'avant la fin de l'analyse. Laissé.

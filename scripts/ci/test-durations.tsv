@@ -1,7 +1,7 @@
 # class	seconds: median of past CI run(s), see the lines below, read by scripts/ci/shards.py plan (refresh: shards.py durations <run dir>...).
 # Runs 1171, 1169, 1168 (2026-12-15). TutoJourneyTest, split since, is replaced by its four classes: the median of their cases' seconds in those runs. RemixParcoursVraieAppliTest and RemixParcoursTelephoneReferenceTest (lot REMIX-SON-V377): measured on a 4-core run, 2026-12-18.
 # Run 1252 (2026-12-31): the classes of its 8 green shards take their seconds there. Shard 6 was cut: its known classes keep the older median, its new ones were measured on a 4-core run, 2026-12-31.
-# Package 56 (2026-12-31 and 2027-01-01): its 105 new classes, measured lot by lot on a 4-core run, the longest time seen.
+# Package 56 (2026-12-31 and 2027-01-01): its 105 new classes, measured lot by lot on a 4-core run, the longest time seen. Its two repair classes (2027-01-01): same machine.
 com.pocketstudio.app.A11yTargetsFixTest	8.1
 com.pocketstudio.app.AacHeadroomTest	0.0
 com.pocketstudio.app.AcidGenerateBringsGridTest	8.6
@@ -1544,6 +1544,8 @@ com.pocketstudio.app.remix.RepCoupeCutTest	1.1
 com.pocketstudio.app.remix.RepCoupePanelTest	2.0
 com.pocketstudio.app.remix.RepCoupeSongKeepsPlayingTest	0.6
 com.pocketstudio.app.remix.RepMotsCutTitleTest	0.1
+com.pocketstudio.app.remix.RepPaquet56BoardTest	5.1
+com.pocketstudio.app.remix.RepPaquet56CutTest	0.1
 com.pocketstudio.app.remix.RepPlancheBoardTest	0.9
 com.pocketstudio.app.remix.RepPlancheImportTest	0.3
 com.pocketstudio.app.remix.RepPlancheRouterTest	0.4

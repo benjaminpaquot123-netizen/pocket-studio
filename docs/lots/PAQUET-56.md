@@ -196,8 +196,19 @@ BenStudio Test en entier sur `b125f01919` : **vert dans la CI**, 93 classes, 713
 ## Pour le paquet 57
 - `P57PadBenchTest.kt`, `killedAtClose()` : passer un fichier disparu pendant la copie (test seul).
 
+## Réparation : REP-PAQUET-56
+Entrée par le portail : `7e3ff0bb6d` fusionné en `f8121a47c5`, sans conflit (rapport : `docs/audits/ultra/rep-paquet-56-rapport.md`). Puis l'intégration `e4b5f289aa`, papiers seuls, en `0f60b2bab9`.
+- Les sept tests rouges de la CI 1254 et les deux classes neuves (`RepPaquet56BoardTest`, `RepPaquet56CutTest`) rejoués sur la tête fusionnée : 46 tests, 0 rouge, 1 sauté (dans `HumanRemixJourneyTest`).
+- `garde-classes.txt` : les six classes rouges de la CI 1254 ajoutées (`d04fbf9bf5`).
+- `P35StemTempoTest#nothingElseChanges` : remède de test seul (`1a9d9b849f`), 13 passages verts de suite. Détail dans `INSTABLES.md`.
+- Relecture neuve de ces deux commits : `docs/audits/ultra/paquet-56-corrections-relecture.md`, 0 bloquant, 0 grave.
+- Juge avant les traces : 1176, dont 1 « fusion sans trace » que le morceau `traces` doit solder : 1175 attendus.
+- BenStudio Test en entier : joué par la CI neuve, sur la tête finale.
+
+Les résultats de la porte large, du tuto et de la CI neuve sont dans `docs/audits/ultra/paquet-56-verdict.md` (les écrire ici périmerait la porte).
+
 ## Ce qui n'est pas vert
-- CI 1254 : rouge, sept tests (ci-dessus). Le paquet ne peut pas entrer.
-- Après correction : pré-vol large, balayage du tuto, BenStudio Test et CI sont à rejouer.
+- CI 1254 : rouge. Sept tests réparés depuis ; seule la CI neuve peut dire le paquet vert.
+- **Grave, ancien, ouvert** : le morceau joue, un instrument est gelé, je touche un seul temps de batterie : la partie boucle et l'instrument gelé se tait. Cause : `endSongFollow()` (`RvmListenChoice.kt`, lignes 64 à 75) ne lui renvoie pas ses notes. Déjà sur la base `b83ea458be`, pas créé par P-35 ; lu dans le code et les commandes envoyées au moteur, pas écouté. Hors de ce paquet : lot REP-GEL.
 - Trois instables neufs, `P57FermeSansMemoireTest`, `TutoJourneyPart1Test` et `SimuCma47EtatsTest` : `docs/audits/ultra/INSTABLES.md`.
 - Juge : deux dettes impayées, `a5e892bec3` (P-08, aucune preuve possible : `CountWordsTest` encore rouge à son vert) et `fe1558db47` (P-57, rouge en double). Compensées ailleurs, pas réglées.

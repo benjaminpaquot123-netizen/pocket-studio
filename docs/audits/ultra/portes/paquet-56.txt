@@ -119,3 +119,5 @@ filtre: rep paquet-56 P35EmptyTrackTest
 filtre: rep paquet-56 P41SonsGardesTest
 filtre: rep paquet-56 P49BoardTest
 filtre: rep paquet-56 P49CutModelTest
+correction: d04fbf9bf50fd28142ff56384ce29b0ce9c4e316 six classes rouges de la CI 1254 ajoutées à garde-classes.txt, demande du chef
+correction: 1a9d9b849fbebebdaef2496844006b3c0c1cdb9f P35StemTempoTest attend la vraie fin de l'analyse (test seul), demande du chef, relu dans paquet-56-corrections-relecture.md

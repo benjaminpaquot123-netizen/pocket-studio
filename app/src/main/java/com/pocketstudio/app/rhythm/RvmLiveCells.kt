@@ -303,7 +303,9 @@ internal fun RhythmViewModel.placeInCellBody(key: String, scene: Int, pcm: Pcm, 
             val loops = whole != null && !oneShot
             AudioClip(sample.file, sample.name, seconds = (fitted ?: pcm).seconds, loopSteps = (if (loops) whole!! else 1) * p.stepsPerBar, bpm = p.tempoBpm, fit = loops)
         }
-        if (p.withAudioInCell(key, scene, clip) == null) throw UserMessage(tr("Les huit pistes audio sont prises : vide-en une pour poser ce son."))
+        // S-13-3: another sound may have landed while this one was being fitted: the project as it is now.
+        val before = project.value
+        if (before.withAudioInCell(key, scene, clip) == null) throw UserMessage(tr("Les huit pistes audio sont prises : vide-en une pour poser ce son."))
         session.edit { q -> (lead?.let { com.pocketstudio.model.AutoTempo.led(q, it) } ?: q).withAudioInCell(key, scene, clip) ?: q }
         AppLog.add("Live : « $name » dans la brique ${Scene.NAMES.getOrElse(scene) { "?" }} (${clip.loopSteps / p.stepsPerBar.coerceAtLeast(1)} mesures, ${"%.1f".format(clip.bpm)} BPM)")
         if (lead != null) tempoLed(lead, p.tempoBpm)

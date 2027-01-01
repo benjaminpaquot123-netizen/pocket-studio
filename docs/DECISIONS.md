@@ -2438,3 +2438,4 @@
 - 2027-01-01 · lot « 35 » (p) : 8 décision(s) dans `docs/decisions/p-35.md`
 - 2027-01-01 · lot « 08 » (p) : 16 décision(s) dans `docs/decisions/p-08.md`
 - 2027-01-01 · lot « 41 » (p) : 10 décision(s) dans `docs/decisions/p-41.md`
+- 2027-01-01 · lot « 10 » (p) : 10 décision(s) dans `docs/decisions/p-10.md`

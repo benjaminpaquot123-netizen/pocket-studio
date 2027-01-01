@@ -821,8 +821,8 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** The sound as audio for a pad or a track ([then] on the main thread; nothing if unreadable). */
     fun use(ref: SoundRef, then: (Pcm) -> Unit) {
         stopPreview()
-        // S-57-5: a live pad's sound put in place shows nothing of the library: its news stays to be read.
-        forgetAnswers(keepNews = unread && !showing)
+        // S-57-5: a sound put in place elsewhere shows nothing of the library: its news stays until the library closes.
+        forgetAnswers(keepNews = unread)
         val opened = openings
         viewModelScope.launch {
             val pcm = load(ref)

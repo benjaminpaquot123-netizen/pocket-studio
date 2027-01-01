@@ -631,10 +631,11 @@ private fun SoundCard(
         // C18T-75 (C18-rythme-381): a knob turned is no ready-made sound any more: the list keeps its folder, the knobs their place.
         browser?.let { SoundBrowser(com.pocketstudio.app.synth.steadyFamily(it)) }
         // The knobs' moves recorded into automation lanes (the Mixer's Automation card shows them): the full mode's.
-        if (!simple) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // P-11, V2-181: the chip says what it records (the bar's ● records the playing); its words take the whole width.
+        if (!simple) Column {
             FilterChip(
                 selected = recording, onClick = actions.toggleRecord,
-                label = { Text(tr("Enregistrer")) },
+                label = { Text(tr("Enregistrer les mouvements de réglage")) },
                 leadingIcon = { Icon(Icons.Filled.FiberManualRecord, contentDescription = null, tint = if (recording) Neon.Red else Neon.TextSecondary) },
                 colors = com.pocketstudio.ui.pillColors(Neon.Red),
                 modifier = Modifier.testTag("acid_record"),
@@ -646,7 +647,7 @@ private fun SoundCard(
                     recording -> tr("Lance la lecture et tourne un bouton : son mouvement s'enregistre (Mix › Courbes).")
                     else -> tr("Enregistre tes mouvements de bouton pendant la lecture.")
                 },
-                Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         }
         if (!sliders) {

@@ -152,6 +152,17 @@ class P20ChallengePanelTest {
         assertEquals("the same tempo needs no reason", 0, nodes("padlive_challenge_why").size)
     }
 
+    /** The project at a tempo a challenge can have: the range is not why the try plays at another one. */
+    @Test
+    fun theReasonIsTheTrysOwnTempoWhenTheProjectsWouldDo() {
+        now = ui(bpm = 110.0, challenge = ChallengeUi.YourTurn(made, 0))
+        show()
+        assertEquals(listOf("Joué à 120 BPM : cet essai garde son tempo."), nodes("padlive_challenge_why").map { words(it) })
+        now = ui(bpm = 150.0, challenge = ChallengeUi.YourTurn(made, 0))
+        compose.waitForIdle()
+        assertTrue(words(node("padlive_challenge_why")), "un défi va de 80 à 120" in words(node("padlive_challenge_why")))
+    }
+
     // --- S-15-2 -------------------------------------------------------------------------------------------------------
 
     private fun thePanelIsSeen() {

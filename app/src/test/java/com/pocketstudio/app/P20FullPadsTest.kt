@@ -133,6 +133,26 @@ class P20FullPadsTest {
         assertEquals("the reason", listOf(why), nodes("live_pads_why").flatMap { texts(it) }.map { said(it) })
     }
 
+    /** The card's sizes are all there at once: one greyed further down has its reason too, the last row empty or not. */
+    @Test
+    fun theCardSaysWhyASmallerSizeIsGreyed() {
+        RuntimeEnvironment.setFontScale(1.3f)
+        pads = LivePads(16).with(9, LiveClip("h.wav", "Impact", 1, oneShot = true))
+        full(card = true)
+        val wrong = ArrayList<String>()
+        for (l in Lang.entries) {
+            speak(l)
+            compose.waitForIdle()
+            val t = nodes("live_pads_why").flatMap { texts(it) }
+            if (l == Lang.FR) assertEquals(listOf("Pas moins de 12 pads : le pad B2 a un son."), t.map { said(it) })
+            if (t.size != 1) wrong += "${l.code}: ${t.size} reasons"
+            t.filter { cut(it) }.forEach { wrong += "${l.code}: cut ${said(it)}" }
+            if (l != Lang.FR && t.any { "moins" in said(it) }) wrong += "${l.code}: French"
+            if (t.any { "B2" !in said(it) || "12" !in said(it) }) wrong += "${l.code}: ${t.map { x -> said(x) }}"
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     /** Witness: a last row that is empty goes, and the smallest size has nothing to explain. */
     @Test
     fun anEmptyLastRowGoesWithoutAWord() {

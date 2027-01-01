@@ -74,8 +74,11 @@ class P20TakeBackTest {
         return vm
     }
 
+    private var held: java.util.concurrent.CountDownLatch? = null
+
     @After
     fun end() {
+        held?.countDown()
         NativeEngine.sink = null
     }
 
@@ -103,7 +106,7 @@ class P20TakeBackTest {
 
     /** The phone's files kept busy until the latch given is counted down: the take stays on its way. */
     private fun slowPhone(): java.util.concurrent.CountDownLatch {
-        val free = java.util.concurrent.CountDownLatch(1)
+        val free = java.util.concurrent.CountDownLatch(1).also { held = it }
         val taken = java.util.concurrent.CountDownLatch(64)
         repeat(64) { kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch { taken.countDown(); free.await() } }
         assertTrue("the phone's files are busy", taken.await(30, java.util.concurrent.TimeUnit.SECONDS))
@@ -213,6 +216,66 @@ class P20TakeBackTest {
         undo()
         assertTrue("no question about a take", !there("padlive_undo_confirm"))
         assertEquals(null, vm.project.value.live.at(5))
+    }
+
+    /** The take arrived, then its length changed on the Live's card: « annuler » takes the length back, it does not say « prise ». */
+    @Test
+    fun aLengthChangedOnTheTakesPadIsNotTakenForTheTake() {
+        val vm = shown()
+        take(vm)
+        val free = slowPhone()
+        assertTrue(vm.padLive.played.placeOnPad())
+        compose.waitForIdle()
+        show(false)
+        free.countDown()
+        onItsPad(vm)
+        val put = vm.project.value.live.at(1)!!
+        vm.session.edit { it.copy(live = it.live.withAt(1, put.copy(beats = 16))) }
+        show(true)
+        undo()
+        assertTrue("no question about a take", !there("padlive_undo_confirm"))
+        assertEquals("the length is back", put, vm.project.value.live.at(1))
+    }
+
+    /** Another sound is put on a pad while the take is still on its way: that sound is no take. */
+    @Test
+    fun anotherSoundPutBeforeTheTakeArrivesIsNotTakenForIt() {
+        val vm = shown()
+        take(vm)
+        val free = slowPhone()
+        assertTrue(vm.padLive.played.placeOnPad())
+        compose.waitForIdle()
+        show(false)
+        vm.session.edit { it.copy(live = it.live.withAt(5, LiveClip("b.wav", "Autre", 4))) }
+        show(true)
+        undo()
+        assertTrue("no question about a take", !there("padlive_undo_confirm"))
+        assertEquals(null, vm.project.value.live.at(5))
+        free.countDown()
+    }
+
+    /** V2-260, witness: read once and gone, the same words said again under « Gros pads » (nothing shows there) are still to be read. */
+    @Test
+    fun theSameWordsSaidAgainUnseenAreStillSaid() {
+        val vm = shown()
+        take(vm)
+        assertTrue(vm.padLive.played.placeOnPad())
+        until("said") { compose.waitForIdle(); there("padlive_message") }
+        val words = vm.padLive.played.message.value
+        vm.padLive.played.messageShown()
+        vm.session.edit { it.copy(live = it.live.withAt(1, null)) }
+        compose.waitForIdle()
+        if (!there("padlive_party_open")) compose.onNodeWithTag("padlive_more").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_party_open").performClick()
+        compose.waitForIdle()
+        take(vm)
+        assertTrue(vm.padLive.played.placeOnPad())
+        until("said again") { compose.waitForIdle(); vm.padLive.played.message.value == words }
+        assertTrue("not shown there", !there("padlive_message"))
+        show(false)
+        show(true)
+        assertTrue("words never read", there("padlive_message"))
     }
 
     /** V2-260: « Ta prise est sur le pad A2 » was said, Pad Live left at once: back later, it is an old word. */

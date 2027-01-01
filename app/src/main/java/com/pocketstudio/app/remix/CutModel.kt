@@ -406,7 +406,7 @@ class CutModel(
 
     private fun following(): Follow? = follow?.takeIf { it.stem == stem }
 
-    /** S-coupe-2: the stems shown by [switchStem] with the passage of another one, and the stem that passage comes from. */
+    /** S-coupe-2: the stems shown by [switchStem] from another one, and that other one: the stem worked on. */
     private val lookedFrom = HashMap<Int, Int>()
 
     /** Whether the stem shown is only looked at: « Un bout » there is another stem's, or the screen's own bars. */
@@ -425,8 +425,9 @@ class CutModel(
     fun switchStem(to: Int) {
         val from = following()?.from ?: stem
         val piece = span.takeIf { single }
-        val worked = lookedFrom[stem]?.takeIf { onlyLooked() } ?: from
-        if (piece != null && worked != to) lookedFrom[to] = worked else lookedFrom.remove(to)
+        // With no bars yet, the screen places its own on [to]: only looked at too.
+        val worked = lookedFrom[stem]?.takeIf { span == null || onlyLooked() } ?: from
+        if (worked != to) lookedFrom[to] = worked else lookedFrom.remove(to)
         stem = to
         val own = cuts.of(to)?.span
         follow = piece?.takeIf { own == null || own.start != it.start || own.end != it.end }?.let { Follow(to, from, CutPiece(it.start, it.end)) }

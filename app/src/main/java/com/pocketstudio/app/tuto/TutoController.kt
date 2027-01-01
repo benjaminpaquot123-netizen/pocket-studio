@@ -1712,7 +1712,7 @@ class TutoController(
                 f.slides.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("slides : %d", it) },
                 // Lot C18T-53, V1-256: a step to leave silent, by the number its card shows (« Case 32 »).
                 f.extra.takeIf { it.isNotEmpty() }?.let { e ->
-                    com.pocketstudio.model.i18n.trCount(e.size, "case à vider : %s", "cases à vider : %s", e.joinToString(" ") { com.pocketstudio.model.i18n.tr("n° %s", (it + 1).toString()) })
+                    com.pocketstudio.model.i18n.trCount(e.size, "case à vider : %s", "cases à vider : %s", listedIn(e.map { com.pocketstudio.model.i18n.tr("n° %s", (it + 1).toString()) }))
                 },
             )
             // C18T-N11: a beginner did not find how a cell is emptied: the crossed one, by a touch.

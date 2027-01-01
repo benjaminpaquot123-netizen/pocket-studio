@@ -1,4 +1,0 @@
-parent: 0d5aa709d381d6a10a72453f69523fb342e92394
-test: RepPageAudioReachTest#trackReachedWithTheInterfaceAt130AndTheTextAt200
-rejoué : 2026-12-30, code de l'appli du parent, gradle-file.sh : « The component with TestTag = 'audio_track_0' is not displayed! » (6 rouges sur 7 ; recordReachedUnderTheMessageInFrench déjà vert) ; vert.xml : la même classe sur f67513a8ef
-en plus : RepPageAudioRemixHeadTest, posé sur le code du parent (la classe entre avec le vert) : « the title is broken: Rect.fromLTRB(589.0, 548.0, 710.0, 878.0) » (1 rouge sur 4) ; vert-remix.xml : la même classe sur f67513a8ef

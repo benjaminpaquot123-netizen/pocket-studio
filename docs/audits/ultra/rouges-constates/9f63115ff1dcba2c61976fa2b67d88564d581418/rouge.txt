@@ -1,5 +1,0 @@
-parent: 0c73145c47058d67875b98aebd3f3b486c55963f
-test: P06BarrePriseTest#biggerLettersDuringATakeGiveTheButtonsNewHeight
-rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de 8d2ec06ab), test au contenu exact du commit rouge : « java.lang.AssertionError: 10: / 253 dp, × 1.0 then × 2.0: 56.0 dp in the take, 135.0 after / 253 dp, × 1.3 then × 2.0: 56.0 dp in the take, 135.0 after » ; vert.xml : la même classe, dans l'arbre qui porte toutes les corrections du lot
-test: P06BarrePriseTest#aPageOpenedDuringATakeHasTheButtonsHeight
-rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de 8d2ec06ab), test au contenu exact du commit rouge : « java.lang.AssertionError: 131: / FR 253 dp × 1.3: 73.0 dp in the take, 56.0 after / FR 253 dp × 2.0: 112.0 dp in the take, 135.0 after » ; vert.xml : la même classe, dans l'arbre qui porte toutes les corrections du lot

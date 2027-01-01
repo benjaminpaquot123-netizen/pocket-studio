@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.model.P42KoreanShareTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-31T08:00:27.191Z" hostname="vm" time="0.172">
-  <properties/>
-  <testcase name="theButtonSaysShare" classname="com.pocketstudio.model.P42KoreanShareTest" time="0.165"/>
-  <testcase name="control_savingStillSaysSave" classname="com.pocketstudio.model.P42KoreanShareTest" time="0.001"/>
-  <testcase name="theHelpNamesTheButtonAsItIsWritten" classname="com.pocketstudio.model.P42KoreanShareTest" time="0.001"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

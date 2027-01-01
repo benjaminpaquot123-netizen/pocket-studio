@@ -1,3 +1,0 @@
-parent: cd6feda5b6b054d4a95b5394c474d7d981c6c0bd
-test: C18tN2ModelTest#aCurveWhosePointsAreAllPastTheLoopIsNotMoving
-rejoué : 2026-12-25, worktree jetable détaché à cd6feda5b, gradle-file.sh : « java.lang.AssertionError: expected null, but was:<CurveShape(kind=DOWN_UP, first=1.0, last=1.0, min=0.0, max=1.0, bars=0)> » ; vert.xml : le même test sur 29cf52323

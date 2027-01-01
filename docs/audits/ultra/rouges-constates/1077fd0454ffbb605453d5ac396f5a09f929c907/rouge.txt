@@ -1,3 +1,0 @@
-parent: e3b519f190304a10c3e4d3cb871f72af0f58ac76
-test: P68PhrasesTest#theHindiVerseAndTheArabicFillReadWell
-rejoué : 2026-12-31, le test seul sur le parent, gradle-file.sh : « org.junit.ComparisonFailure: hi expected:<[]> but was:<[hi/tuto_bass: « À toi : règle la tonalité sur La mineur, gamme « Mineure », tonique « » → « तुम्हारी बारी: key को A माइनर पर सेट करो, स्केल “माइनर”, टॉनिक “A”। F – Em – Am – Am प्रोग्रेशन Netsky के Memory Lane के मुखड़ा वाला है, ट्रांसपोज़ कि » » ; vert.xml : le même test sur 1077fd0454ffbb605453d5ac396f5a09f929c907

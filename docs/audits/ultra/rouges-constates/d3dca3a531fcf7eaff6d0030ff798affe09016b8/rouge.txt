@@ -1,5 +1,0 @@
-parent: a8e8007382bdf43f9571f53ead4afe09d13a8079
-test: T1812FillTest#thePadsAskedForWinOverTheGrid
-rejoué : 2026-12-31, sur a8e8007382 même, gradle-file.sh :
-- T1812FillTest#thePadsAskedForWinOverTheGrid : « java.lang.AssertionError: the pads are out of sight: Rect.fromLTRB(0.0, 0.0, 0.0, 0.0) of 104 x 56 »
-vert.xml : rejoué sur afac23d859 (code final)

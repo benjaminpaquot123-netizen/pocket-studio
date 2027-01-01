@@ -1,3 +1,0 @@
-parent: aae8d11cba206a2cec8946c4537a73cd2a55f3bb
-test: Coquille3SeatTest#p1_theZoomChosenAfterNotesStaysWhenTheGridComesBack
-rejoué : 2026-12-30, worktree jetable détaché à aae8d11cba, gradle-file.sh : « the zoom in left bar 4 in sight: icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42 bouton « Simple » @ 368,42 icône ● @ 456,42 bouton ▶ « cette partie » @ 535,42 bouton « 120 Tempo » @ 83,… » ; vert.xml : le même test sur 1bb74ab6f9

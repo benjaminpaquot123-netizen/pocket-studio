@@ -1,4 +1,0 @@
-parent: e90810a74a50de5d6f4e92a4802c7a95c50effd5
-test: P57FermeSansMemoireTest#aMarkCutShortStillSaysIt
-rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
-vu : P57FermeSansMemoireTest#aMarkCutShortStillSaysIt : « java.lang.AssertionError: not a word: «  » »

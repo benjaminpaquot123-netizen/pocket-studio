@@ -1,5 +1,0 @@
-parent: e4d0e023ab3cfc77fdd7ec943897eba681f9616e
-test: P09KitsTest#theTempoChangedWhileTheCaptureWaitsGivesItsLength
-test: P09KitsTest#aSoundLandingDuringTheDemonstrationLandsInTheProject
-test: P09KitsTest#aLongFileInPlaceOfAClipPlayedOnceIsNotSaidTooLongForALoop
-rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet, test au contenu exact du commit rouge : theTempoChangedWhileTheCaptureWaitsGivesItsLength : « java.lang.AssertionError: frames expected:<192000> but was:<96000> » ; aSoundLandingDuringTheDemonstrationLandsInTheProject : « java.lang.AssertionError: the project's tempo expected:<120.0> but was:<77.0> » ; aLongFileInPlaceOfAClipPlayedOnceIsNotSaidTooLongForALoop : « java.lang.AssertionError: said expected:<null> but was:<À ce tempo, « p09 » est trop long pour une boucle (mesures au plus : 64) : choisis « Tout le morceau » pour qu'il joue en entier.> » ; vert.xml : la même classe, dans l'arbre du commit vert

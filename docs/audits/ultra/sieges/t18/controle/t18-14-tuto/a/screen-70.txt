@@ -1,9 +1,0 @@
-Écran 70 (1200x540)
-icône ✕ @ 1140,60
-texte « Tuto de A à Z » @ 564,60
-bouton « 7 Le riff 0/3 » [coupé] @ 600,112
-bouton « 8 Ta première partie : le Groove, ta boucle de base 0/2 » @ 600,162
-bouton « 9 Comprendre les parties En cours · il reste l'étape 1 0/9 » @ 600,256
-bouton « 10 Construis tes parties 0/7 » @ 600,351
-bouton « 11 Range tes parties 0/2 » @ 600,432
-bouton « 12 Les transitions : les passages entre les parties 0/3 » [coupé] @ 600,496

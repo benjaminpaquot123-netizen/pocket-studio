@@ -1,6 +1,0 @@
-{
-  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "De loop is vol (%s): wis noten om nieuwe toe te voegen.",
-  "Mesure %1$d : copiée dans la mesure %2$d.": "Maat %1$d gekopieerd naar maat %2$d.",
-  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "Maat %1$d was gevuld: hij is vervangen door maat %2$d.",
-  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "Maat %1$d en %2$d zijn al gelijk: er is niets veranderd."
-}

@@ -100,8 +100,8 @@ fun rememberPiecesFolder(actions: StemBoardActions, tag: String, put: (StemSelec
                 )
                 shelf.pieces(song.setId).forEach { p ->
                     val sel = StemSelection(song.setId, p.stem, p.start, p.end, piece = p.id)
-                    val heard = work.playing?.let { it.setId == sel.setId && it.stem == sel.stem && it.startFrame == sel.startFrame && it.endFrame == sel.endFrame } == true
-                    PieceRow(p, heard, tag, openSong, onHear = { if (heard) actions.stop() else actions.play(sel) }, onPut = { put(sel, p) })
+                    val heard = work.playing.isPiece(song.setId, p)
+                    PieceRow(p, heard, tag, openSong, onHear = { actions.hearPiece(work.playing, sel, heard) }, onPut = { put(sel, p) })
                 }
             }
         }

@@ -200,11 +200,11 @@ fun WorkshopScreen(
     var removed by remember { mutableStateOf<Pair<String, ShelfEdit?>?>(null) }
     LaunchedEffect(removed) { if (removed != null) { delay(WORKSHOP_BANNER_MS); removed = null } }
     fun heard(id: String, p: ShelfPiece): Boolean =
-        work.playing?.let { it.setId == id && it.stem == p.stem && it.startFrame == p.start && it.endFrame == p.end } == true
+        work.playing.isPiece(id, p)
     fun hear(id: String, p: ShelfPiece) {
         // C18-remix-168: while a piece is carried it stays the one chosen, whatever another finger touches.
         if (drag.piece == null) chosen = p.id
-        if (heard(id, p)) actions.stop() else actions.play(StemSelection(id, p.stem, p.start, p.end, piece = p.id))
+        actions.hearPiece(work.playing, StemSelection(id, p.stem, p.start, p.end, piece = p.id), heard(id, p))
     }
     val shelfPart: @Composable ColumnScope.() -> Unit = {
         if (!half || seeking) WorkshopFinder(filter, query, chips = !half, onFilter = { filter = it }, onQuery = { query = it })
@@ -449,6 +449,17 @@ private fun WorkshopNothingFound(filter: WorkshopFilter, query: String, hidden: 
     }
 }
 
+/** V2-236: [p] of the song [setId] is the piece heard: a copy of the same bars stays dark (played from elsewhere, no piece is named). */
+internal fun StemSelection?.isPiece(setId: String, p: ShelfPiece): Boolean =
+    this != null && this.setId == setId && stem == p.stem && startFrame == p.start && endFrame == p.end && (piece.isEmpty() || piece == p.id)
+
+/** A touch on a piece: it stops if it is the one [heard], else it plays, its copy on the same bars stopped first. */
+internal fun StemBoardActions.hearPiece(playing: StemSelection?, sel: StemSelection, heard: Boolean) {
+    // The same bars are one selection for the player: asked again, it would only stop.
+    if (heard || playing == sel) stop()
+    if (!heard) play(sel)
+}
+
 /** One song: its name (a touch folds it), how many pieces and how much room, then its pieces two by two. */
 @Composable
 private fun WorkshopSong(
@@ -507,7 +518,7 @@ private fun WorkshopSong(
                 shown.chunked(2).forEach { two ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         two.forEach { p ->
-                            val heard = playing != null && playing.setId == id && playing.stem == p.stem && playing.startFrame == p.start && playing.endFrame == p.end
+                            val heard = playing.isPiece(id, p)
                             WorkshopTile(p, heard, p.id == chosen, Modifier.weight(1f), drag, openSong, onLift = { onLift(p) }, onMore = { onMore(p) }) { onPlay(p) }
                         }
                         if (two.size == 1) Spacer(Modifier.weight(1f))

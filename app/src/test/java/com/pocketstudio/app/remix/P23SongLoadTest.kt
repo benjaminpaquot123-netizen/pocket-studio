@@ -132,4 +132,17 @@ class P23SongLoadTest {
         assertEquals("nothing moved", 0, vm.project.value.remix.startBar)
         assertEquals("Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.", vm.notice.value)
     }
+
+    /** V2-217: « Je touche « Retirer du morceau » : un message dit que la chanson est retirée, reste dans Remix, et qu'« Annuler » la remet. » */
+    @Test
+    fun theSongTakenOutSaysWhereItStaysAndHowItComesBack() {
+        val vm = openWithSong()
+        vm.dismissNotice()
+        vm.clearRemix()
+        assertEquals("the song left the project", null, vm.project.value.remix.setId)
+        assertEquals("« Ma chanson » est retirée du morceau. Elle reste dans Remix ; « Annuler » la remet.", vm.notice.value)
+        vm.undo()
+        assertEquals("« Annuler » puts it back", "song-p23", vm.project.value.remix.setId)
+        waitUntil("its stems loaded again") { vm.stemOverview.value != null }
+    }
 }

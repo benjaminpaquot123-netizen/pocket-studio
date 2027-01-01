@@ -28,7 +28,7 @@ Tests du modèle, à part : `RepGelCopiesTest`, `RepGelSecondBassTest`, `RepGelI
 | S-n7-5 | « Je déplace la lecture au milieu d'une mesure : la barre du haut dit aussi le temps. » | tenté : « mes. 3.3/8 » pendant la lecture |
 | S-accueil-2 | « Après Pad Live, j'ouvre un morceau puis l'accueil : il s'ouvre en haut ; au retour de Pad Live, il est où je l'avais laissé. » | tenté |
 
-corrige: REP-GEL-1 | gravité: grave
+corrige: REP-GEL-1 | gravité: grave | rejeu impossible : défaut lu dans le code, jamais joué par un siège, donc aucun parcours à rejouer ; preuve par RepGelFrozenTest rouge (789e1f7dd2) puis vert (b3c1119302)
 corrige: S-n9-2 | gravité: mineur
 corrige: S-live-1 | gravité: mineur
 corrige: S-55-3 | gravité: mineur

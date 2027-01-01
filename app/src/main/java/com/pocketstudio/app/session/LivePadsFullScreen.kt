@@ -717,7 +717,7 @@ private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean, bea
     val name = DefaultNames.shownSample(clip.name)
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
         Icon(
-            looksOf(clip.name).icon, contentDescription = null,
+            looksOf(PadLooks.nameFor(clip)).icon, contentDescription = null,
             tint = if (state == 2) ink.copy(alpha = 0.8f) else color,
             modifier = Modifier.size(if (big) 30.dp else 22.dp),
         )
@@ -888,6 +888,25 @@ internal class PadClock {
     }
 }
 
+/**
+ * N-padlive-1: a pad renamed keeps its colour and its icon: the name they come from, by the pad's sound and its new name. Kept
+ * until the app closes (the project has no field for it). Main thread.
+ */
+internal object PadLooks {
+    private const val MAX = 500
+    private val names = object : LinkedHashMap<Pair<String, String>, String>() {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Pair<String, String>, String>?): Boolean = size > MAX
+    }
+
+    /** The name pad [clip]'s look comes from. */
+    fun nameFor(clip: LiveClip): String = names[clip.file to clip.name] ?: clip.name
+
+    /** [clip] is about to be called [name]. */
+    fun renamed(clip: LiveClip, name: String) {
+        names[clip.file to name] = nameFor(clip)
+    }
+}
+
 /** A pad's family look from its name (« Basse », « Nappe », « Kick »...), when it says one. */
 private fun looksOf(name: String) = SoundLooks.of(familyOf(name) ?: "")
 
@@ -925,7 +944,7 @@ private fun familyOf(name: String): String? {
  */
 /** Remix audit 1215, X7: pad [clip]'s colour, the workshop piece's one when it came from the shelf, else by its name. */
 fun livePadColor(clip: LiveClip, index: Int, tracks: List<Pair<String, Color>> = emptyList()): Color =
-    if (clip.color > 0) com.pocketstudio.app.remix.pieceColor(clip.color) else livePadColor(clip.name, index, tracks)
+    if (clip.color > 0) com.pocketstudio.app.remix.pieceColor(clip.color) else livePadColor(PadLooks.nameFor(clip), index, tracks)
 
 fun livePadColor(name: String, index: Int, tracks: List<Pair<String, Color>> = emptyList()): Color {
     val shown = DefaultNames.shownSample(name).trim()

@@ -299,6 +299,7 @@ class PadLiveController(private val vm: RhythmViewModel) {
         val had = typing?.takeIf { it.pad == pad && it.file == clip.file }?.had ?: clip.name
         val kept = name.trim().take(PAD_NAME_MAX).ifEmpty { had }
         if (clip.name == kept) return
+        com.pocketstudio.app.session.PadLooks.renamed(clip, kept)
         vm.editLive(pad, "padlive-name-$pad") { it.copy(name = kept) }
     }
 

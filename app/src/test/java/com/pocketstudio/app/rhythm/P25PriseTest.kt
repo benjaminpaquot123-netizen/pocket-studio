@@ -31,13 +31,16 @@ class P25PriseTest {
         val vm = fresh()
         vm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS)
         key(vm, 1.3, 2.0)
+        key(vm, 4.0, 5.0, 67)
         vm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS)
         val clip = vm.project.value.synthNotes
-        val take = clip.notes.single()
-        vm.replaceNoteClip(clip.copy(notes = emptyList()), null)
+        val take = clip.notes.single { it.pitch == 60 }
+        val other = clip.notes.single { it.pitch == 67 }
+        vm.replaceNoteClip(clip.copy(notes = listOf(other)), null)
         val drawn = Note(8 * NoteClip.TICKS_PER_STEP, take.length, 60, 0.85f)
-        vm.replaceNoteClip(clip.copy(notes = listOf(drawn)), null)
-        if (vm.noteTake.value != null) vm.redoTake()
+        vm.replaceNoteClip(clip.copy(notes = listOf(other, drawn)), null)
+        assertNotNull("the take's card is still there", vm.noteTake.value)
+        vm.redoTake()
         assertEquals(listOf(drawn), vm.project.value.synthNotes.notes)
     }
 
@@ -53,8 +56,44 @@ class P25PriseTest {
         vm.replaceNoteClip(clip.copy(notes = listOf(take.copy(length = take.length + 24))), null)
         val longer = vm.project.value.synthNotes
         vm.replaceNoteClip(longer.copy(notes = longer.notes.map { it.copy(start = it.start + 48) }), null)
-        if (vm.noteTake.value == null) return
+        assertNotNull("the take's card is still there", vm.noteTake.value)
         vm.redoTake()
         assertEquals(emptyList<Note>(), vm.project.value.synthNotes.notes)
+    }
+
+    /** A note drawn, then moved away: a note of the take brought to the very place it left is still the take's. */
+    @Test
+    fun aTakesNoteBroughtWhereADrawnOneWasGoesWithTheTake() {
+        val vm = fresh()
+        vm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS)
+        key(vm, 1.3, 2.0)
+        vm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS)
+        val take = vm.project.value.synthNotes.notes.single()
+        fun notes(vararg n: Note) = vm.replaceNoteClip(vm.project.value.synthNotes.copy(notes = n.toList()), null)
+        val drawn = take.copy(start = take.start + 4 * NoteClip.TICKS_PER_STEP)
+        val moved = drawn.copy(start = drawn.start + 4 * NoteClip.TICKS_PER_STEP)
+        notes(take, drawn)
+        notes(take, moved)
+        notes(drawn, moved)
+        assertNotNull("the take's card is still there", vm.noteTake.value)
+        vm.redoTake()
+        assertEquals(listOf(moved), vm.project.value.synthNotes.notes)
+    }
+
+    /** Hundreds of notes dragged together with the take's: « Refaire » takes the take's away, and leaves the others. */
+    @Test
+    fun theWholeClipDraggedKeepsTheTakeApart() {
+        val vm = fresh()
+        vm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS)
+        key(vm, 1.3, 2.0)
+        vm.recordTake(com.pocketstudio.app.record.TakeSource.KEYS)
+        val clip = vm.project.value.synthNotes
+        val take = clip.notes.single()
+        val mine = (0 until 3).map { take.copy(start = take.start + (it + 1) * NoteClip.TICKS_PER_STEP, pitch = 62 + it) }
+        vm.replaceNoteClip(clip.copy(notes = listOf(take) + mine), null)
+        repeat(3) { vm.replaceNoteClip(vm.project.value.synthNotes.let { c -> c.copy(notes = c.notes.map { it.copy(start = it.start + NoteClip.TICKS_PER_STEP, pitch = it.pitch + 1) }) }, null) }
+        assertNotNull("the take's card is still there", vm.noteTake.value)
+        vm.redoTake()
+        assertEquals(mine.map { it.copy(start = it.start + 3 * NoteClip.TICKS_PER_STEP, pitch = it.pitch + 3) }, vm.project.value.synthNotes.notes)
     }
 }

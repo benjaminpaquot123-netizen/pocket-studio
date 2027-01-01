@@ -75,4 +75,16 @@ class P26NewPartNamesTest {
         val p = h.vm.project.value
         assertEquals(listOf("Couplet", "Couplet 2"), p.song.map { p.allScenes[it.scene].label })
     }
+
+    /** A song that opens on an « Intro » already: the second one never goes before it. */
+    @Test
+    fun aSecondIntroFollowsTheFirst() {
+        h.start(simple = true) { renameScene(0, "Intro") }
+        assertTrue(h.vm.project.value.song.isEmpty())
+        compose.onNodeWithTag("tab_simple_Morceau").performClick()
+        compose.waitForIdle()
+        tap("add_part_new_intro")
+        val p = h.vm.project.value
+        assertEquals(listOf("Intro", "Intro 2"), p.song.map { p.allScenes[it.scene].label })
+    }
 }

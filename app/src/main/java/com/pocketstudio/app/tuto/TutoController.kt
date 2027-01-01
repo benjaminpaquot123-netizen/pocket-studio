@@ -80,6 +80,12 @@ data class TutoSoon(val said: String, val fix: TutoChecks.AcidFix? = null)
 object TutoAcidLine {
     var write by mutableStateOf<(() -> Unit)?>(null)
 
+    /**
+     * P-11, S-n11-4: the 303's step done, the button invents a line again: what goes round it ([TutoController.writeAgain]),
+     * the user's own line said before it is replaced; null elsewhere.
+     */
+    var again by mutableStateOf<((() -> Unit) -> Unit)?>(null)
+
     /** The cells written that the line asked leaves silent ([TutoChecks.acidToEmpty]): crossed out, a touch empties them. */
     var erase by mutableStateOf<Set<Int>>(emptySet())
 }
@@ -350,6 +356,8 @@ class TutoController(
     /** P-11, S-n11-4: the step and the user's line [warnsAcid] spoke of, and what it said. */
     private var acidWarned: Pair<String, com.pocketstudio.model.AcidPattern>? = null
     private var acidWarning: String? = null
+    /** P-11, S-n11-4: the line the button has just invented ([writeAgain]): another touch replaces it without a word. */
+    private var acidInvented: com.pocketstudio.model.AcidPattern? = null
     /** P-11, S-56-9: the 303 step whose « Montre-moi » was launched, even stopped on the way ([acidHints]). */
     private var acidShown: String? = null
 
@@ -1184,6 +1192,7 @@ class TutoController(
         val u = _ui.value?.takeIf { it.current.check != "notes:acid" || it.current.id !in it.progress.done }
         val t = target
         TutoAcidLine.write = if (u == null || t == null || u.current.check != "notes:acid" || TutoPlay.done(u.current, p, t, null)) null else ::writeAcid
+        TutoAcidLine.again = if (u == null && t != null && _ui.value?.current?.check == "notes:acid") ::writeAgain else null
         TutoAcidLine.erase = if (u == null || t == null) emptySet() else TutoChecks.acidToEmpty(u.current, p, t)
         if (u == null || t == null) return null
         // P-11, S-56-9: in « Facile », the line to write shows once « Montre-moi » has played it, or a line begun is to fix.
@@ -1243,9 +1252,19 @@ class TutoController(
         look()
     }
 
+    /** P-11, S-n11-4: the step done, [invent] writes a line of the 303's own, once the user's is said lost. */
+    private fun writeAgain(invent: () -> Unit) {
+        val u = _ui.value ?: return invent()
+        val t = target ?: return invent()
+        endDemoNow()
+        if (project.value.acid != acidInvented && warnsAcid(u.current, t, u.progress.level, acidButton())) return
+        invent()
+        acidInvented = project.value.acid
+    }
+
     /**
      * P-11, S-n11-4: whether the line written by the user would lose notes to the one asked: said once, naming the
-     * button touched ([button]); the next touch, the line being the same, goes on. False when nothing is lost.
+     * button touched ([button]); the next touch, the line the same and the words still there, goes on. False when nothing is lost.
      */
     private fun warnsAcid(step: TutoStep, t: TutoTarget, level: TutoLevel, button: String): Boolean {
         if (step.check != "notes:acid") return false
@@ -1253,14 +1272,14 @@ class TutoController(
         val asked = TutoChecks.show(step, project.value, t, level)?.acid ?: return false
         val lost = (0 until own.length).any { own.steps[it].gate && (it >= asked.length || asked.steps[it] != own.steps[it]) }
         val warned = acidWarned
-        if (!lost || warned == step.id to own) {
+        if (!lost || (warned == step.id to own && _ui.value?.made == acidWarning)) {
             acidWarned = null
             // Told and accepted: the words go with the line.
             if (acidWarning != null) _ui.value = _ui.value?.let { if (it.made == acidWarning) it.copy(made = null) else it }
             acidWarning = null
             return false
         }
-        val said = com.pocketstudio.model.i18n.tr("Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la rend).", button)
+        val said = com.pocketstudio.model.i18n.tr("Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).", button)
         acidWarned = step.id to own
         acidWarning = said
         _ui.value = _ui.value?.copy(made = said, open = true)

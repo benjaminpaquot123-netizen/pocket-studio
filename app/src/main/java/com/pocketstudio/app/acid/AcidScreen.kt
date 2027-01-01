@@ -160,7 +160,10 @@ fun AcidScreen(
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val generate: () -> Unit = {
         // C18T-N11: while the tutorial asks for a line, this button writes that one (an invented one was refused).
-        (com.pocketstudio.app.tuto.TutoAcidLine.write?.takeIf { com.pocketstudio.app.tuto.TutoHints.active } ?: actions.generate)()
+        val lesson = com.pocketstudio.app.tuto.TutoAcidLine.takeIf { com.pocketstudio.app.tuto.TutoHints.active }
+        // P-11, S-n11-4: the step done, the line it replaces is said first.
+        val again = lesson?.again
+        lesson?.write?.invoke() ?: if (again != null) again(actions.generate) else actions.generate()
         scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView(); cellsBring.bringIntoView() }
     }
     // C18T-29, V1-119: a 303 step of the tutorial has its cells to write by hand: « Y aller » rings them (not the

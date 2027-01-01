@@ -10,5 +10,5 @@
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "取り消し線のマスをタップすると空に、ほかのマスをタップすると変わります。塗りつぶし = 強く、⌒ = 次の音へすべる、– = 休み。",
   "Le bouton « %s » écrit la ligne demandée.": "「%s」ボタンで、求められているラインが書き込まれます。",
   "n° %s": "%s 番",
-  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la rend).": "303 のラインが置き換わります。続けるには「%s」をもう一度タップ（「元に戻す」で戻せます）。"
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "303 のラインが置き換わります。続けるには「%s」をもう一度タップ（「元に戻す」で戻せます）。"
 }

@@ -125,7 +125,7 @@ object PadChallenge {
         val lastI = pairs.indexOfLast { it != null }
         val tendency = when {
             // P-20, C18-live-69: a bounce in a fast roll, too far from its touch for [withoutBounces]: without it, all in time.
-            taps.size == total && total >= 2 && inTimeButForABounce(c, taps, at) -> 0
+            taps.size == total && total >= 2 && inTimeButForABounce(c, taps, at, allRight = right == total) -> 0
             taps.size == total && total >= 2 && !onlyHits ->
                 if (bounced) pace(c.hits[kept.size - 1].beat - first, at[kept.last()]) else pace(c.hits.last().beat - first, at.last())
             lastI <= 0 -> 0
@@ -250,10 +250,13 @@ object PadChallenge {
     /**
      * P-20: one touch right after another on the same pad ([BOUNCE_MS]) left out, the others are the first hits of [c], each
      * on its pad and in time, as far from the one before as written ([BOUNCE_GAP]): a squeezed roll is near its hits too.
+     * [allRight]: no hit was missed, so the touch must also come well before the hit it took, or it is that hit played a
+     * little fast (a sixteenth at 120 BPM lasts 125 ms).
      */
-    private fun inTimeButForABounce(c: Challenge, taps: List<Tap>, at: List<Double>): Boolean = (1 until taps.size).any { b ->
+    private fun inTimeButForABounce(c: Challenge, taps: List<Tap>, at: List<Double>, allRight: Boolean): Boolean = (1 until taps.size).any { b ->
         val left = taps.indices - b
         taps[b].pad == taps[b - 1].pad && (at[b] - at[b - 1]) * c.beatMs <= BOUNCE_MS &&
+            (!allRight || at[b] - at[b - 1] < (c.hits[b].beat - c.hits[b - 1].beat) * BOUNCE_GAP.start) &&
             left.withIndex().all { (i, k) -> taps[k].pad == c.hits[i].pad } &&
             (1 until left.size).all { i ->
                 (at[left[i]] - at[left[i - 1]]) / (c.hits[i].beat - c.hits[i - 1].beat) in BOUNCE_GAP

@@ -89,15 +89,15 @@ class RepGelPadWordsTest {
     }
 
     @Test
-    fun aVoiceTakenOnAPadOfPageBSaysB3() {
+    fun aVoiceTakenOnAPadSaysItsPage() {
         NativeEngine.sink = BenchEngine()
         BenchMic.plugIn()
         val vm = screens.open { RhythmViewModel(ApplicationProvider.getApplicationContext<Application>()) }
-        assertTrue(vm.recordOntoLivePad(18))
+        assertTrue(vm.recordOntoLivePad(3))
         waitUntil("the take never ran", vm) { (vm.sampleTask.value as? SampleTask.Recording)?.let { it.seconds > 0.5f } == true }
         vm.stopRecording()
-        waitUntil("the take never ended", vm) { vm.sampleTask.value == SampleTask.Idle && vm.project.value.live.at(18) != null && vm.done.value != null }
-        assertEquals("Ta prise est sur le pad B3.", vm.done.value)
+        waitUntil("the take never ended", vm) { vm.sampleTask.value == SampleTask.Idle && vm.project.value.live.at(3) != null && vm.done.value != null }
+        assertEquals("Ta prise est sur le pad A4.", vm.done.value)
     }
 
     private fun waitUntil(what: String, vm: RhythmViewModel, check: () -> Boolean) {

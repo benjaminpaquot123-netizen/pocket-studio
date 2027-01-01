@@ -40,7 +40,9 @@ class TempoFits {
     // By the file « Recaler » made. Kept until the app closes; a loop opened again later starts from the recalled sound.
     private val origins = HashMap<String, Origin>()
     // The recalled sounds being stretched, by the engine's sample (read by [compute], on its worker thread).
-    private val from = java.util.Collections.synchronizedMap(java.util.IdentityHashMap<NativeSample, Origin>())
+    // Replaced whole, never emptied under the worker's eyes.
+    @Volatile
+    private var from: Map<NativeSample, Origin> = emptyMap()
 
     /** [file] was made from [origin] by « Recaler »: the next stretches start from it, never from a sound already stretched. */
     fun madeFrom(file: String, origin: Origin) {
@@ -53,8 +55,9 @@ class TempoFits {
     /** The copies still to make for [wants]. */
     fun missing(wants: List<Want>): List<Want> {
         val missing = wants.filter { !it.asStored && it.key !in copies && it.key !in failed }.distinctBy { it.key }
-        from.clear()
-        for (w in missing) origins[w.file]?.let { o -> o.loaded()?.let { from[it] = o } }
+        val now = java.util.IdentityHashMap<NativeSample, Origin>()
+        for (w in missing) origins[w.file]?.let { o -> o.loaded()?.let { now[it] = o } }
+        from = now
         return missing
     }
 

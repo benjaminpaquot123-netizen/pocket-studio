@@ -155,6 +155,35 @@ class P47EffetsTest {
         assertTrue(vm.liveFx.value.trackKills.isEmpty())
     }
 
+    @Test
+    fun aScrollFromTheRepeatDoesNotTurnItOn() {
+        val vm = freshVm()
+        showVm(vm)
+        page("ROLLS")
+        assertTrue(seen(vm) { scrollFrom("live_rolls") }.none { it.on(AutoTarget.LIVE_REPEAT) })
+    }
+
+    /** Control: a finger that stays rolls, slides to another pad, and stops as it lifts; a quick touch is heard too. */
+    @Test
+    fun control_theRepeatHeldRollsUntilTheFingerLifts() {
+        val vm = freshVm()
+        showVm(vm)
+        page("ROLLS")
+        val pads = compose.onNodeWithTag("live_rolls")
+        pads.performScrollTo().performTouchInput { down(percentOffset(0.1f, 0.2f)); advanceEventTime(300); move() }
+        compose.mainClock.advanceTimeBy(300)
+        assertTrue("rolls", vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
+        val first = vm.liveFx.value.value(AutoTarget.LIVE_DIVISION, -1f)
+        pads.performTouchInput { moveTo(percentOffset(0.1f, 0.8f)) }
+        compose.mainClock.advanceTimeBy(100)
+        assertTrue("another pad", vm.liveFx.value.value(AutoTarget.LIVE_DIVISION, -1f) != first)
+        pads.performTouchInput { up() }
+        compose.mainClock.advanceTimeBy(300)
+        assertTrue("stops", !vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
+        assertTrue("a quick touch", seen(vm) { pads.performTouchInput { down(center); up() }; compose.mainClock.advanceTimeBy(300) }.any { it.on(AutoTarget.LIVE_REPEAT) })
+        assertTrue("let go", !vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
+    }
+
     /** « Répéter » kept rolling, on a page that scrolls. */
     @Test
     fun aScrollFromTheLockedRepeatLeavesItLocked() {

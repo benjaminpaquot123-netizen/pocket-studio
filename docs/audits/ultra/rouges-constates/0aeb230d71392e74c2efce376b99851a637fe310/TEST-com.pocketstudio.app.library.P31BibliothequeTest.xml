@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.library.P31BibliothequeTest" tests="10" skipped="0" failures="2" errors="0" timestamp="2027-01-01T21:19:06.419Z" hostname="vm" time="11.177">
+  <properties/>
+  <testcase name="aDownloadEndsAndThePacksDoNotMove" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="7.125"/>
+  <testcase name="aStarTakenOffIsSaidAndCanBeGivenBack" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.54">
+    <failure message="java.lang.AssertionError: Failed: assertExists.&#10;Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '« Boum » retiré des favoris.' (ignoreCase: false))&#10;" type="java.lang.AssertionError">java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '« Boum » retiré des favoris.' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at com.pocketstudio.app.library.P31BibliothequeTest.aStarTakenOffIsSaidAndCanBeGivenBack(P31BibliothequeTest.kt:224)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="everythingIsThereAndThePacksDoNotMove" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.513"/>
+  <testcase name="aDownloadWithoutDrumsEndsAndThePacksDoNotMove" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.287"/>
+  <testcase name="thePacksAreInTheAlphabeticalOrderOfMyLanguage" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.182"/>
+  <testcase name="inDutchTheButtonThatKeepsMySoundDoesNotSayRecord" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.901"/>
+  <testcase name="turningThePhoneLeavesTheNewsWhereTheyAre" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.314"/>
+  <testcase name="openedAgainTheFavouritesAreWhereTheyWere" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.264"/>
+  <testcase name="aDownloadEndsAndTheSoundsDoNotMove" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.188"/>
+  <testcase name="ofTwoSoundsOfTheSameNameOnlyTheOneThatPlaysIsChecked" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.25">
+    <failure message="java.lang.AssertionError: one only, the one of Pack b: [RoundedCornerShape(topStart = CornerSize(size = 14.0.dp), topEnd = CornerSize(size = 14.0.dp), bottomEnd = CornerSize(size = 14.0.dp), bottomStart = CornerSize(size = 14.0.dp)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@47acc5f1), true, false, Button, library_result_0RoundedCornerShape(topStart = CornerSize(size = 9.0.dp), topEnd = CornerSize(size = 9.0.dp), bottomEnd = CornerSize(size = 9.0.dp), bottomStart = CornerSize(size = 9.0.dp)), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4cc88@1a728dd), [Boum], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4ca60@6d48f275), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4ceb0@4cea3160), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c47ca8@18ee5f4b), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56758@20b76d4b), [✓ Sur le pad maintenant], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56530@a46e872), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56980@173ab96b), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56308@7dc4a8c0), RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@66825f06), [library_result_fav_0], Button, false, library_result_fav_0[Ajouter aux favoris], Image, RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@5bba2edc), library_result_use_0, Button, falseAccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56758@19893521), [Poser], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56530@41d30c78), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56980@35dd112b), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56308@3f9b1582), RoundedCornerShape(topStart = CornerSize(size = 14.0.dp), topEnd = CornerSize(size = 14.0.dp), bottomEnd = CornerSize(size = 14.0.dp), bottomStart = CornerSize(size = 14.0.dp)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@6f6b1f6d), false, false, Button, library_result_1RoundedCornerShape(topStart = CornerSize(size = 9.0.dp), topEnd = CornerSize(size = 9.0.dp), bottomEnd = CornerSize(size = 9.0.dp), bottomStart = CornerSize(size = 9.0.dp)), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4cc88@36026e34), [Boum], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4ca60@6b8b6596), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4ceb0@cdb5a60), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c47ca8@3b7cbce1), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56758@1eaa0674), [Pack b], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56530@2e3d67e2), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56980@78e3201f), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56308@26a60056), RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@68f12b50), [library_result_fav_1], Button, false, library_result_fav_1[Ajouter aux favoris], Image, RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@2db653db), library_result_use_1, Button, falseAccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56758@4c346daa), [Poser], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56530@5a0670ca), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56980@3b4c6b71), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56308@24fbcf48)] expected:&lt;[1]&gt; but was:&lt;[0]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: one only, the one of Pack b: [RoundedCornerShape(topStart = CornerSize(size = 14.0.dp), topEnd = CornerSize(size = 14.0.dp), bottomEnd = CornerSize(size = 14.0.dp), bottomStart = CornerSize(size = 14.0.dp)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@47acc5f1), true, false, Button, library_result_0RoundedCornerShape(topStart = CornerSize(size = 9.0.dp), topEnd = CornerSize(size = 9.0.dp), bottomEnd = CornerSize(size = 9.0.dp), bottomStart = CornerSize(size = 9.0.dp)), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4cc88@1a728dd), [Boum], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4ca60@6d48f275), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4ceb0@4cea3160), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c47ca8@18ee5f4b), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56758@20b76d4b), [✓ Sur le pad maintenant], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56530@a46e872), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56980@173ab96b), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56308@7dc4a8c0), RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@66825f06), [library_result_fav_0], Button, false, library_result_fav_0[Ajouter aux favoris], Image, RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@5bba2edc), library_result_use_0, Button, falseAccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56758@19893521), [Poser], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56530@41d30c78), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56980@35dd112b), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56308@3f9b1582), RoundedCornerShape(topStart = CornerSize(size = 14.0.dp), topEnd = CornerSize(size = 14.0.dp), bottomEnd = CornerSize(size = 14.0.dp), bottomStart = CornerSize(size = 14.0.dp)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@6f6b1f6d), false, false, Button, library_result_1RoundedCornerShape(topStart = CornerSize(size = 9.0.dp), topEnd = CornerSize(size = 9.0.dp), bottomEnd = CornerSize(size = 9.0.dp), bottomStart = CornerSize(size = 9.0.dp)), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4cc88@36026e34), [Boum], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4ca60@6b8b6596), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c4ceb0@cdb5a60), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode$$Lambda/0x00007fe9f4c47ca8@3b7cbce1), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56758@1eaa0674), [Pack b], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56530@2e3d67e2), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56980@78e3201f), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56308@26a60056), RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@68f12b50), [library_result_fav_1], Button, false, library_result_fav_1[Ajouter aux favoris], Image, RoundedCornerShape(topStart = CornerSize(size = 50.0%), topEnd = CornerSize(size = 50.0%), bottomEnd = CornerSize(size = 50.0%), bottomStart = CornerSize(size = 50.0%)), AccessibilityAction(label=null, action=function requestFocus (Kotlin reflection is not available)), AccessibilityAction(label=null, action=androidx.compose.foundation.AbstractClickableNode$$Lambda/0x00007fe9f4c51748@2db653db), library_result_use_1, Button, falseAccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56758@4c346daa), [Poser], AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56530@5a0670ca), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56980@3b4c6b71), AccessibilityAction(label=null, action=androidx.compose.foundation.text.modifiers.TextStringSimpleNode$$Lambda/0x00007fe9f4c56308@24fbcf48)] expected:&lt;[1]&gt; but was:&lt;[0]&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.library.P31BibliothequeTest.ofTwoSoundsOfTheSameNameOnlyTheOneThatPlaysIsChecked(P31BibliothequeTest.kt:208)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P31BibliothequeTest.aStarTakenOffIsSaidAndCanBeGivenBack
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.everythingIsThereAndThePacksDoNotMove
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.aDownloadWithoutDrumsEndsAndThePacksDoNotMove
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.thePacksAreInTheAlphabeticalOrderOfMyLanguage
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.inDutchTheButtonThatKeepsMySoundDoesNotSayRecord
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.turningThePhoneLeavesTheNewsWhereTheyAre
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.openedAgainTheFavouritesAreWhereTheyWere
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.aDownloadEndsAndTheSoundsDoNotMove
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.ofTwoSoundsOfTheSameNameOnlyTheOneThatPlaysIsChecked
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

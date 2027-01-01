@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.library.P31FavorisTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2027-01-01T21:24:01.249Z" hostname="vm" time="5.365">
+  <properties/>
+  <testcase name="theStarOfASoundGoneFromItsPackTakesNoRoom" classname="com.pocketstudio.app.library.P31FavorisTest" time="4.463"/>
+  <testcase name="theLastStarOfAllRefusedSaysWhy" classname="com.pocketstudio.app.library.P31FavorisTest" time="0.154"/>
+  <testcase name="aStarGivenBackIsWhereItWas" classname="com.pocketstudio.app.library.P31FavorisTest" time="0.035"/>
+  <testcase name="theStarOfADeletedSoundOfMineTakesNoRoom" classname="com.pocketstudio.app.library.P31FavorisTest" time="0.035"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

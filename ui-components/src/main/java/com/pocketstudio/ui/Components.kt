@@ -318,9 +318,9 @@ private fun SectionTitle(text: String, color: Color, folded: Boolean?, subtle: B
         // Audit final (22): a title TalkBack can jump to.
         val titleStyle = if (subtle) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelSmall.merge(SectionCaps)
         val titleColor = if (subtle) Neon.TextSecondary else lerp(color, Neon.TextPrimary, 0.25f)
-        // Audit ultra round 1, n° 38 (200 %: « PAS : KICK DE MA V/OIX » beside « Tous les pads »): past 130 %, a little
-        // smaller rather than a word split.
-        if (androidx.compose.ui.platform.LocalDensity.current.fontScale > BIG_FONT_FROM) {
+        // Audit ultra round 1, n° 38 (200 %: « PAS : KICK DE MA V/OIX » beside « Tous les pads »): a little smaller rather
+        // than a word split; from 130 % itself, the phone's size times the app's (S-mots-1: « ステップ：キッ/ク »).
+        if (androidx.compose.ui.platform.LocalDensity.current.fontScale * LocalUiScale.current >= BIG_FONT_FROM) {
             val shown = if (asWritten) text else text.upperShown()
             val merged = androidx.compose.material3.LocalTextStyle.current.merge(titleStyle)
             // As WholeWordsText past 130 %: the line height as a share of the size, shrinking with it.

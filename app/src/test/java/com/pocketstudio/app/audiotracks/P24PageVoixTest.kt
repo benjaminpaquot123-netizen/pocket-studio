@@ -238,4 +238,26 @@ class P24PageVoixTest {
         compose.mainClock.advanceTimeBy(1_500)
         compose.onNodeWithTag("audio_kept_0").assertDoesNotExist()
     }
+
+    // S-74-6: « Au-dessus du bouton « Recaler », une phrase me dit à quoi il sert pour une boucle étirée. »
+
+    @Test
+    fun aStretchedLoopSaysWhatRecalerIsFor() {
+        show(AudioTracksUi(listOf(AudioTrack(0, "Boucle", clip = first.copy(bpm = 100.0, fit = true))), tempoBpm = 120.0))
+        compose.onNodeWithTag("audio_realign_0").assertExists()
+        val words = compose.onNodeWithTag("audio_stretched_0")
+        words.assertExists()
+        assertTrue("above its button", words.getUnclippedBoundsInRoot().bottom <= compose.onNodeWithTag("audio_realign_0").getUnclippedBoundsInRoot().top)
+    }
+
+    /** A take off the tempo keeps its own sentence; a loop at the tempo has neither. */
+    @Test
+    fun control_theSentenceIsForAStretchedLoopOnly() {
+        show(AudioTracksUi(listOf(AudioTrack(0, "Voix", clip = first.copy(bpm = 100.0))), tempoBpm = 120.0))
+        compose.onNodeWithTag("audio_tempo_0").assertExists()
+        compose.onNodeWithTag("audio_stretched_0").assertDoesNotExist()
+        ui.value = AudioTracksUi(listOf(AudioTrack(0, "Boucle", clip = first.copy(bpm = 120.0, fit = true))), tempoBpm = 120.0)
+        compose.waitForIdle()
+        compose.onNodeWithTag("audio_stretched_0").assertDoesNotExist()
+    }
 }

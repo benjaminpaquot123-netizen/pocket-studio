@@ -3,7 +3,7 @@
 Branche `eq/p-48`, base `7532a51fc00bac5adec343ef11dfbbf95f9881fd` (REP-GEL), intégration `98ec2f9c8f2e1c2ce7b73f4b4808287ba5f703b7` fusionnée en `bf1869b8b8`.
 État : 18 points ; 17 tentés ; 1 déjà fait (S-t1803-1) ; 0 non pris.
 
-tests: P48CutScreenTest, P48RouterTest, P48SongPlaceTest, P48UpdateTest
+tests: P48CutScreenTest, P48RemixPageTest, P48RouterTest, P48SongPlaceTest, P48UpdateTest
 fichiers: app/src/main/java/com/pocketstudio/app/remix/CutModel.kt, app/src/main/java/com/pocketstudio/app/remix/CutScreen.kt, app/src/main/java/com/pocketstudio/app/remix/PadPick.kt, app/src/main/java/com/pocketstudio/app/remix/StemBoardRouter.kt
 
 ## Phrases d'acceptation et état
@@ -52,6 +52,8 @@ chemin: Découpe, bout retouché posé sur un autre pad | test: P48UpdateTest#aR
 chemin: Planche, même pad dans un autre morceau | test: P48RouterTest#theSamePadOfAnotherSongDoesNotHideThisOne
 chemin: Planche, plusieurs bouts dont un muet | test: P48RouterTest#aSilentPieceAmongOthersIsNotMarkedInTheSong
 chemin: Découpe, appli fermée pendant un envoi | test: P48UpdateTest#aSendCutShortByTheAppClosingIsSaidOnOpeningAgain
+chemin: Atelier, envoi coupé sans ouvrir la découpe | test: P48RemixPageTest#aSendFromTheWorkshopLeavesItsMarkUntilItLands
+chemin: Page Remix rouverte après un envoi coupé | test: P48RemixPageTest#theRemixPageSaysTheSendCutShort
 chemin: Planche, bouts envoyés sur les pads de la batterie | test: P48RouterTest#theSoundsReplacedOnThePadsAreNamed
 chemin: Planche, passage d'une piste regardée | test: P48RouterTest#aPassageOfATrackOnlyLookedAtLandsUnderItsWorkshopName
 chemin: Planche, même bout sur deux pads puis ↶ | test: P48RouterTest#aPieceTakenOffItsLastPadIsStillSaidOnTheFirst
@@ -61,6 +63,8 @@ chemin: Découpe, « garde l'ancien » après une fermeture | test: P48UpdateTes
 chemin: Découpe, coupe zoomée arrêtée à la limite | test: P48CutScreenTest#aZoomedCutThatStopsAtTheLimitSaysBoth
 chemin: Découpe, « Attaques » puis autre piste | test: P48CutScreenTest#attacksAskedWaitOnTheirStem
 chemin: Découpe, retour sur une piste jamais touchée | test: P48CutScreenTest#theFirstCutsOfAStemNeverTouchedAreThereOnComingBack
+chemin: Découpe, « Attaques » sans résultat puis retour | test: P48CutScreenTest#attacksNotFoundAreStillSaidOnComingBack
+chemin: Découpe, premières coupes trouvées après le départ | test: P48CutScreenTest#firstCutsFoundOnceTheStemWasLeftAreThereOnComingBack
 chemin: Découpe, « Boucle » puis ↶ | test: P48CutScreenTest#theLoopTakenBackGoesRoundNoMore
 chemin: Découpe, téléphone couché | test: P48CutScreenTest#lyingDownTheSendButtonsAreInSight
 chemin: Découpe, ↶ après une fermeture | test: P48UpdateTest#undoStillWorksOnceTheAppWasClosed
@@ -70,6 +74,8 @@ chemin: Découpe, « Mesures » sur une longue chanson | test: P48CutScreenTest#
 - `9e2f68dea0` rouge, `8cc65efcd0` vert : S-39-5, S-39-6, S-39-7, S-46-1, S-09-4, S-n6-5
 - `42ae4ddeda` rouge, `b0d494a2a3` vert : S-42-2, S-42-5, S-t17remix-2, S-t17remix-4, S-46-2, S-42-9
 - `6f8486b385` rouge, `55a99c4494` vert : S-39-3, S-39-4, S-49-3, S-t1803-2, S-39-8
+- `8181abb099` rouge, `781d127cc9` vert : compléments de la relecture neuve (S-49-3, S-39-6, S-39-7)
+- `4b6df587fb` rouge, `dc9a7f00b3` vert : second passage de la relecture (S-39-6)
 
 Deux verts ont deux rouges du même sujet : le premier (`04a576aae8`, `c8a9c58750`) était mal posé ou incomplet, le second est le parent du vert et c'est lui qui a été rejoué. `c8a9c58750` envoyait son premier bout dans le Live au lieu d'un pad.
 Un vert couvre plusieurs défauts : ils partagent les mêmes lignes. Chaque défaut a son test. Preuves : `docs/audits/ultra/rouges-constates/<vert>/`.
@@ -90,3 +96,20 @@ Chacun cite dans le code la phrase qui le remplace.
 - Après une fermeture, ↷ ne revient pas et ↶ garde ses dix derniers pas.
 - Un envoi vers « Ma bibliothèque » coupé par la fermeture n'est pas signalé : il ne pose rien dans le projet.
 - La mémoire de la découpe reste sur ce téléphone : elle ne suit pas un projet copié ailleurs.
+- Un projet supprimé laisse son petit fichier de mémoire jusqu'à ce que trente autres le remplacent.
+- À l'ouverture, cette mémoire se lit sur le fil de l'écran : un petit fichier, une fois par projet.
+
+
+## Vérifications
+Code testé : `dc9a7f00b34751dfe67d8a332d2532edbe159180`.
+- Tests du lot : P48CutScreenTest, P48RouterTest, P48SongPlaceTest, P48UpdateTest, P48RemixPageTest, tous verts.
+- Anciennes classes qui touchent la découpe ou la planche, avec CountWordsTest : 798 tests, 1 rouge hérité (plus bas), 137 sautés (les captures, que leur classe ne joue que sur demande).
+- Tests des lots de la base (RepGel, P-14, P-44, P-47, P-55, P-57, P-58) et RetouchAsksTest : verts.
+- `:project-model:test` en entier : 2745 tests, 1 rouge hérité, 1 sauté.
+- Garde transverse entière : 48 classes de l'appli, 757 tests, verte ; sa partie « langues » est rouge du seul rouge hérité d'I18nCatalogTest.
+- Écran de la découpe regardé en entier sur captures (avant les deux derniers verts, qui n'y changent que des textes) : rien ne dépasse, rien ne se coupe.
+
+## Ce qui n'est pas vert
+Deux rouges hérités, aucun du lot.
+- `I18nCatalogTest#noTranslationIsLeftUnused` : trois vieux textes de `board.json`, `c18t_03.json` et `c18t_55.json`, connus de la consigne.
+- `CountWordsTest#everyCountHasItsFormsInEveryLanguage` : formes polonaises et arabes absentes de `plurals.json` (fichier interdit au lot) pour « Il manque %d pads dans ta prise… » et « %d sons manquent… ». Vient de P-44 (`8cc94bff79`). Rejoué sur la base fusionnée `bf1869b8b8` : 2 tests, 1 rouge, même message.

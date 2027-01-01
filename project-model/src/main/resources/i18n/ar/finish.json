@@ -8,7 +8,7 @@
   "Tout réactiver": "اسمع كل شيء من جديد",
   "Coupé (muet), donc absent du fichier : %s.": "مكتوم، لذا غائب عن الملف: %s.",
   "Rien à entendre pour l'instant : pose un rythme ou quelques notes d'abord.": "لا شيء يُسمع بعد: ضع إيقاعًا أو بعض النوتات أولًا.",
-  "Pas encore de morceau : ta partie part en boucle (%d mesures).": "لا أغنية بعد: جزؤك يُصدَّر كتكرار (المازورات: %d).",
+  "Pas encore de morceau : ta partie part en boucle (%d mesures).": "لا أغنية بعد: جزؤك يُصدَّر كحلقة (المازورات: %d).",
   "Modifier le morceau": "تعديل الأغنية",
   "Une seule partie de %s : ajoute un couplet, un refrain, une fin…": "جزء واحد فقط من %s: أضف مقطعًا، لازمة، نهاية…",
   "Le son risque de saturer : il est trop fort pour le fichier.": "قد يتشوّه الصوت: إنه عالٍ جدًا على الملف.",

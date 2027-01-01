@@ -158,14 +158,30 @@ class PlayedMemory(val capacity: Int = 2048) {
      */
     fun noteOn(t: Int, p: Int, v: Float, at: Double, line: Double = 0.0) = push(NOTE, t, p, v, at, Double.NaN, line)
 
-    /** Key [p] up on track [t] at [at]: the last one held gets its end. */
+    /**
+     * Key [p] up on track [t] at [at]: its note gets its end. S-80-2: two keys of a controller may give the same
+     * note (a scale that brings them together): the first one ends where the second was pressed, as it sounds, and
+     * the second with the last key let go.
+     */
     fun noteOff(t: Int, p: Int, at: Double) {
+        var oldest = -1
+        var next = Double.NaN
         for (i in count - 1 downTo 0) {
             val k = slot(i)
             if (kind[k] == NOTE && track[k] == t && pitch[k] == p && end[k].isNaN() && epochOf[k] == epoch) {
-                end[k] = maxOf(at, start[k] + MIN_NOTE_STEPS)
-                return
+                if (oldest >= 0) next = start[oldest]
+                oldest = k
             }
+        }
+        if (oldest >= 0) end[oldest] = maxOf(if (next.isNaN()) at else minOf(at, next), start[oldest] + MIN_NOTE_STEPS)
+    }
+
+    /** The notes of track [t] played from [from] on, on the clock of the last thing played, as they were; keys still down end at [now]. */
+    fun notesSince(t: Int, from: Double, now: Double): List<KeptNote> {
+        if (count == 0) return emptyList()
+        val clock = epochOf[slot(count - 1)]
+        return (0 until count).map { slot(it) }.filter { kind[it] == NOTE && track[it] == t && epochOf[it] == clock && start[it] >= from }.map { k ->
+            KeptNote(t, pitch[k], velocity[k], start[k], (if (end[k].isNaN()) now - start[k] else end[k] - start[k]).coerceAtLeast(MIN_NOTE_STEPS))
         }
     }
 

@@ -206,6 +206,7 @@ internal fun RhythmViewModel.endCellRecording(launch: Boolean) {
     val id = if (rec.key == com.pocketstudio.model.SongPart.ACID) LiveCells.ACID_TRACK else rec.key.removePrefix("inst:").toIntOrNull()
     cellHeld.toList().forEach { (k, h) -> if (id != null) cellNoteEnded(id, (k and 0xFF).toInt(), h, now) }
     cellHeld.clear()
+    if (id != null && id != LiveCells.ACID_TRACK) twinKeysFromMemory(id, now)
     val first = (cellNotes.map { it.start } + cellHits.map { it.at }).minOrNull()
     val p = project.value
     val bar = p.stepsPerBar.coerceAtLeast(1).toDouble()
@@ -221,6 +222,21 @@ internal fun RhythmViewModel.endCellRecording(launch: Boolean) {
     AppLog.add("Live : case ${rec.key} enregistrée (${com.pocketstudio.model.LiveCells.bars(origin, now, p.stepsPerBar)} mesures jouées)")
     cellChanged(rec.key, rec.scene)
     if (launch) launchPad(rec.key, rec.scene)
+}
+
+/**
+ * S-80-2: two keys of a controller that give the same note: the cell counts one key a note, and lost the first
+ * press. The memory of what is played has both: where it knows more of a note than the cell, its notes are the cell's.
+ */
+private fun RhythmViewModel.twinKeysFromMemory(id: Int, now: Double) {
+    val known = played.notesSince(id, cellArmedAt, now).groupBy { it.pitch }
+    val taken = cellNotes.groupBy { it.pitch }
+    known.forEach { (pitch, notes) ->
+        val own = taken[pitch] ?: return@forEach
+        if (notes.size <= own.size) return@forEach
+        cellNotes.removeAll { it.pitch == pitch }
+        cellNotes += notes
+    }
 }
 
 /** « Annuler » while a cell records: nothing written. */

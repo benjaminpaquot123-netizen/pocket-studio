@@ -64,6 +64,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.library.PiecesFolderUi
+import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.PieceSong
 import com.pocketstudio.model.ShelfPiece
@@ -126,7 +127,7 @@ private fun PieceRow(p: ShelfPiece, heard: Boolean, tag: String, openSong: Piece
                 tint = if (heard) Neon.Acid else Neon.TextSecondary, modifier = Modifier.padding(start = 8.dp).size(20.dp),
             )
             Column(Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 6.dp)) {
-                Text(p.name.ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(DefaultNames.shownPiece(p.name).ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val seconds = String.format(I18n.lang.locale, "%.1f", p.frames / BOARD_RATE.toDouble())
                 Text(
                     tr("%s s", seconds) + " · " + StemStore.label(Demucs.STEMS[p.stem.coerceIn(0, Demucs.STEMS.size - 1)]),
@@ -169,19 +170,20 @@ internal fun PieceSheet(
     onRetouch: (() -> Unit)? = null,
 ) {
     val focus = LocalFocusManager.current
-    var name by remember(piece.id) { mutableStateOf(piece.name) }
+    var name by remember(piece.id) { mutableStateOf(DefaultNames.shownPiece(piece.name)) }
     // The shelf may make the name unique (« Refrain 2 ») or an undo may bring an older one back: the field follows.
-    LaunchedEffect(piece.name) { name = piece.name }
+    LaunchedEffect(piece.name) { name = DefaultNames.shownPiece(piece.name) }
     var copied by remember(piece.id) { mutableStateOf<String?>(null) }
     /** The name typed given to the piece, if it is still there. */
     fun settle() {
         val now = store.pieces(setId).firstOrNull { it.id == piece.id } ?: return
-        if (name.trim() != now.name) store.rename(setId, piece.id, name)
+        // V2-233: the name the app gave, read in another language, is no new name.
+        if (name.trim() != now.name && name.trim() != DefaultNames.shownPiece(now.name)) store.rename(setId, piece.id, name)
     }
     fun keep() {
         settle()
         // C18-remix-153: the shelf may give back the name the piece already had: the field says it, whatever was typed.
-        store.pieces(setId).firstOrNull { it.id == piece.id }?.let { name = it.name }
+        store.pieces(setId).firstOrNull { it.id == piece.id }?.let { name = DefaultNames.shownPiece(it.name) }
         focus.clearFocus()
     }
     // C18-remix-161: whatever puts the sheet away (the song above touched, another page), the name typed is kept.
@@ -260,7 +262,7 @@ internal fun PieceSheet(
                     onClick = {
                         keep()
                         val copy = store.duplicate(setId, piece.id)
-                        copied = copy?.let { id -> store.pieces(setId).firstOrNull { it.id == id }?.name?.ifBlank { tr("Bout") } } ?: ""
+                        copied = copy?.let { id -> store.pieces(setId).firstOrNull { it.id == id }?.let { DefaultNames.shownPiece(it.name) }?.ifBlank { tr("Bout") } } ?: ""
                     },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("piece_sheet_duplicate"),
                 ) {
@@ -270,7 +272,7 @@ internal fun PieceSheet(
                 OutlinedButton(
                     onClick = {
                         // The name being typed goes with the piece, so « Annuler » brings it back (a name wiped out: the one it had).
-                        if (name.isNotBlank()) settle() else name = piece.name
+                        if (name.isNotBlank()) settle() else name = DefaultNames.shownPiece(piece.name)
                         val gone = store.pieces(setId).firstOrNull { it.id == piece.id } ?: piece
                         store.remove(setId, piece.id)
                         onRemoved(gone)

@@ -179,7 +179,7 @@ fun WorkshopScreen(
     }
     val recent = remember(shelf) { songs.flatMap { it.pieces }.sortedByDescending { it.createdAt }.take(WORKSHOP_RECENT).map { it.id }.toSet() }
     val words = workshopFolded(query.trim())
-    fun named(p: ShelfPiece): Boolean = words.isEmpty() || workshopFolded(p.name).contains(words)
+    fun named(p: ShelfPiece): Boolean = words.isEmpty() || workshopFolded(p.name).contains(words) || workshopFolded(DefaultNames.shownPiece(p.name)).contains(words)
     fun kept(p: ShelfPiece): Boolean =
         (filter.stem == null || p.stem == filter.stem) && (filter != WorkshopFilter.Recent || p.id in recent) && named(p)
     // W6/W7: the piece touched last is the one the dock puts somewhere (a touch also plays it).
@@ -279,7 +279,7 @@ fun WorkshopScreen(
                 androidx.compose.runtime.key(picked?.second?.id) {
                     WorkshopDock(
                         actions, work, picked?.let { (id, p) -> StemSelection(id, p.stem, p.start, p.end, piece = p.id) },
-                        picked?.second?.name?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m, drag = drag,
+                        picked?.second?.let { DefaultNames.shownPiece(it.name) }?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m, drag = drag,
                         panelState = panel, askingState = asking,
                     )
                 }
@@ -304,7 +304,7 @@ fun WorkshopScreen(
                 store, id, p, heard(id, p), openSong = openSong, onHear = { hear(id, p) },
                 onRemoved = { gone ->
                     if (heard(id, p)) actions.stop()
-                    removed = gone.name to store.lastRemoved
+                    removed = DefaultNames.shownPiece(gone.name) to store.lastRemoved
                     sheet = null
                 },
                 onClose = { sheet = null },
@@ -592,7 +592,7 @@ private fun WorkshopTile(
                 )
                 // T17-103: on two lines, « Voix · Phrase 12 » keeps its number (the one line cut it off).
                 Text(
-                    p.name.ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    DefaultNames.shownPiece(p.name).ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.bodyMedium.fontSize),
                 )
             }

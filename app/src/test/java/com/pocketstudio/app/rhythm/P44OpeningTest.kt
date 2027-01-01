@@ -173,4 +173,24 @@ class P44OpeningTest {
         assertTrue("the take: $said", "Ta dernière prise a été gardée" in said && "Ta prise Live a été gardée" in said)
         assertTrue("where the pads are: $said", where in said)
     }
+
+    @Test
+    fun aPadTooBigForTheMemoryIsNotSaidUnreadable() {
+        store.save(id, song(1))
+        sound("a.wav")
+        sound("b.wav")
+        // A sound of 2 GB (a hole on the disk): more than the memory there is.
+        val data = (Int.MAX_VALUE - 1_000) / 4 * 4
+        RandomAccessFile(File(samples, "b.wav"), "rw").use { f ->
+            val head = ByteArray(200).also { f.read(it) }
+            val at = String(head, Charsets.ISO_8859_1).indexOf("data")
+            f.seek(at + 4L)
+            f.write(byteArrayOf(data.toByte(), (data shr 8).toByte(), (data shr 16).toByte(), (data shr 24).toByte()))
+            f.setLength(at + 8L + data)
+        }
+        journal()
+        val said = open().notice.orEmpty()
+        assertTrue("said unreadable: $said", "illisible" !in said)
+        assertTrue(said, "Il manque un pad dans ta prise : pas assez de mémoire pour le charger." in said)
+    }
 }

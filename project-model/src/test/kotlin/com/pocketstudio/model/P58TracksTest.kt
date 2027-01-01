@@ -35,4 +35,19 @@ class P58TracksTest {
         assertEquals(listOf(JsonArray(listOf(JsonPrimitive("drums")))), q.removeTrack(id).guide.history.map { it.after })
     }
 
+    /** S-90-3: a version of the song put aside, back: the copied track is silent where its model is. */
+    @Test
+    fun theCopyIsSilentWhereItsModelIsInAVersionKept() {
+        val (base, id) = withTrack()
+        val key = SongPart.inst(id)
+        val silent = base.copy(song = listOf(SongPart(0, muted = setOf(key)), SongPart(0))).sanitized()
+        val kept = silent.copy(songVersions = listOf(SongVersion(at = 1L, song = silent.song)), song = listOf(SongPart(0)))
+        val d = kept.duplicateTrackInSong(id)!!
+        val copy = SongPart.inst(d.tracks.map { it.id }.first { n -> kept.tracks.none { it.id == n } })
+        val back = d.restoreVersion(0, 2L)
+        assertFalse("the model", back.song[0].plays(key))
+        assertFalse("the copy, part 1", back.song[0].plays(copy))
+        assertTrue("the copy, part 2", back.song[1].plays(copy))
+    }
+
 }

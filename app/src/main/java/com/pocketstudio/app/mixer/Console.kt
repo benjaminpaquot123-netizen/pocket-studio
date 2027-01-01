@@ -292,12 +292,12 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
                     }
                 }
                 if (moves > 0) {
-                    // V2-315: the curves' badge opens them, as the effects' one beside it opens the effects.
+                    // V2-315: the curves' badge opens them, as the effects' one beside it opens the effects; its own words say what it does too (HELP).
                     Row(
                         Modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp).clip(RoundedCornerShape(6.dp))
                             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Effets et courbes de %s", name), onClick = openCurves)
                             .padding(horizontal = 2.dp).testTag("strip_curves_$index")
-                            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("strip_fx_$index")) },
+                            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("strip_curves_$index")) },
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
                     ) {

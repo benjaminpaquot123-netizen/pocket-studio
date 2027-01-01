@@ -1,3 +1,0 @@
-parent: 3ceeb76dc69a4ab627c8770b13daaff2464d0b44
-test: T1812DrumStepsTest#aHitTouchedThenPlaceSetsThatHit
-rejoué : 2026-12-31, sur 3ceeb76dc6 même, gradle-file.sh : « java.lang.AssertionError: no slider for the hit touched expected:<1> but was:<0> » ; rouges aussi : T1812DrumStepsTest#aHitRolledThenPlaceSetsThatHit, T1812DrumStepsTest#aHitHeldThenPlaceSetsThatHit ; vert.xml : la classe au rejeu suivant (sur 0f7c935054, qui contient ce vert)

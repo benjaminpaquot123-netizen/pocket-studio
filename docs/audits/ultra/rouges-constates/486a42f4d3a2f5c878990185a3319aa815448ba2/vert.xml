@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.model.i18n.P68DossiersTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T09:02:49.314Z" hostname="vm" time="0.454">
-  <properties/>
-  <testcase name="recordingAPassageAgainIsNotRedoingAnAction" classname="com.pocketstudio.model.i18n.P68DossiersTest" time="0.351"/>
-  <testcase name="theFoldersHaveOneNameInArabicIndonesianAndItalian" classname="com.pocketstudio.model.i18n.P68DossiersTest" time="0.097"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

@@ -1,6 +1,0 @@
-parent: a3ec7d5848e75a6ad68f2c6d0950895bfe476abd
-test: T1812DrumStepsTest#anotherPadsHitIsNotTheOneTouched
-rejoué : 2026-12-31, sur a3ec7d5848 même, gradle-file.sh :
-- T1812DrumStepsTest#anEmptyCellKeepsTheHitChosen : « java.lang.AssertionError: no slider for the hit touched expected:<1> but was:<0> »
-- T1812DrumStepsTest#anotherPadsHitIsNotTheOneTouched : « java.lang.AssertionError: a hit never touched on this pad is set expected:<0> but was:<1> »
-vert.xml : rejoué sur afac23d859 (code final)

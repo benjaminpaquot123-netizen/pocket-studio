@@ -1,3 +1,0 @@
-parent: 76dc8863bf91c8bd0f4f861fa630b63ceb0974a2
-test: ScaleWordTest#scaleWordNamesNoFixedScale
-rejoué : 2027-01-01, worktree jetable détaché à 76dc8863bf91c8bd0f4f861fa630b63ceb0974a2, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: Les notes qui vont bien ensemble dans un morceau, rangées de la plus grave à la plus aiguë. Ici, La mineur. » ; vert.xml : la même classe sur 215db38ff775caae2303abda58af9424604db9ca, 2027-01-01, 1 tests, 0 rouge.

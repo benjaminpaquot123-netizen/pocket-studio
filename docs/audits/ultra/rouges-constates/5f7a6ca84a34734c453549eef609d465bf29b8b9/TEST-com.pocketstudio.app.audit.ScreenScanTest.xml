@@ -1,6 +1,0 @@
-<testsuite name="com.pocketstudio.app.audit.ScreenScanTest" tests="1" failures="1" timestamp="2026-12-29T03:43:08.201Z"><testcase name="census[ScreenshotTest.mixerExporting]" classname="com.pocketstudio.app.audit.ScreenScanTest" time="0.245">
-    <failure message="java.lang.AssertionError: ScreenshotTest.mixerExporting: more than accepted (HELP 12 &gt; 9)" type="java.lang.AssertionError">java.lang.AssertionError: ScreenshotTest.mixerExporting: more than accepted (HELP 12 &gt; 9); fix them, or accept them with a reason in src/test/resources/audit/recensement-acceptes.tsv:
-HELP export_advanced (touchable «  »)
-HELP export_fade_Long (touchable «  »)</failure>
-  </testcase>
-  </testsuite>

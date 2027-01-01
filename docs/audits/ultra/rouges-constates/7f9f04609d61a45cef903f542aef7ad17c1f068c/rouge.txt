@@ -1,3 +1,0 @@
-parent: bf4861e28e551b17f69c59b0795849d70607aded
-test: P06OndeTest#theCardSaysTheWaveTheButtonShows
-rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: drawn at 0.25 expected:<Saw> but was:<Square> » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot

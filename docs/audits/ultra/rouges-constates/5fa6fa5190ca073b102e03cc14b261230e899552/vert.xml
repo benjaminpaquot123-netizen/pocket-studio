@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.model.i18n.P68BoutonsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T08:57:55.708Z" hostname="vm" time="0.616">
-  <properties/>
-  <testcase name="theSentencesNameTheButtonTheyQuote" classname="com.pocketstudio.model.i18n.P68BoutonsTest" time="0.562"/>
-  <testcase name="theArabicForceIsNotCalledVelocity" classname="com.pocketstudio.model.i18n.P68BoutonsTest" time="0.05"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

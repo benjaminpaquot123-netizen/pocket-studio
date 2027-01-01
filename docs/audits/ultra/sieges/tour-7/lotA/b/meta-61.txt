@@ -1,2 +1,0 @@
-route=tuto_panel/tab_simple_Envoyer
-nouvelle=0

@@ -586,6 +586,9 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
     }
 }
 
+/** S-02-5: how long a take that ended is awaited once nothing is being written any more. */
+private const val KEPT_WAIT_MS = 2_000L
+
 /**
  * V1-032: the sound file of the take just kept on track [t] (null: none), brought into sight with
  * [inSight] once it is there. [recording]: a take is being sung on this track.
@@ -602,11 +605,16 @@ private fun keptTake(t: AudioTrack, recording: Boolean, ui: AudioTracksUi, inSig
             return@LaunchedEffect
         }
         if (awaited == 0 || ui.recording != null || ui.saving) return@LaunchedEffect
-        // « Recording » ends a frame before « saving » starts: the effect starts again meanwhile.
-        repeat(2) { androidx.compose.runtime.withFrameNanos { } }
-        val number = awaited
+        val sung = t.clip?.takeIf { it.take >= awaited }
+        if (sung == null) {
+            // S-02-5: « recording » ends before « saving » starts, and the phone may be late: the effect starts again as
+            // soon as anything moves. A take thrown away never comes: it is no longer awaited.
+            kotlinx.coroutines.delay(KEPT_WAIT_MS)
+            awaited = 0
+            return@LaunchedEffect
+        }
         awaited = 0
-        kept = t.clip?.takeIf { it.take >= number }?.file ?: return@LaunchedEffect
+        kept = sung.file
         androidx.compose.runtime.withFrameNanos { }  // the words are laid out first
         inSight.bringIntoView()
     }

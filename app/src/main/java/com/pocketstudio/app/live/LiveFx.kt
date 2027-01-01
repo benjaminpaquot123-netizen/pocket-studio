@@ -188,6 +188,34 @@ private val LocalPageScrolls = compositionLocalOf<() -> Boolean> { { false } }
 /** How long a finger stays on a held button of a page that scrolls before it is a press: a scroll leaves it sooner. */
 private const val PRESS_MS = 90L
 
+/** S-17-2: a touch already let go is heard a moment, as on and off at once would be silent: its end comes [PRESS_MS] later. */
+private class ShortTouch(private val scope: CoroutineScope) {
+    private var job: Job? = null
+    private var end: (() -> Unit)? = null
+
+    /** The end waiting, now: another finger lands. */
+    fun endNow() {
+        job?.cancel()
+        end?.also { end = null }?.invoke()
+    }
+
+    fun endSoon(letGo: () -> Unit) {
+        endNow()
+        end = letGo
+        // Begun at once, so that it ends also when the page goes meanwhile, or is gone.
+        job = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            try {
+                delay(PRESS_MS)
+            } finally {
+                if (end === letGo) {
+                    end = null
+                    letGo()
+                }
+            }
+        }
+    }
+}
+
 /**
  * S-17-2: a held button on a page that scrolls: the finger that scrolls the page from it neither turns it on nor lets its
  * lock go. Its press waits [PRESS_MS] there (at once on a page that does not scroll), or the finger lifting, if sooner.
@@ -200,20 +228,13 @@ private class ScrollGuard(private val scope: CoroutineScope) {
     private var waiting: Job? = null
     private var press: (() -> Unit)? = null
 
-    /** A short touch still heard, and its end. */
-    private var ending: Job? = null
-    private var end: (() -> Unit)? = null
+    private val touch = ShortTouch(scope)
 
     /** The scroll came before the press: nothing is on, nothing to let go. */
     private var neverOn = false
 
-    private fun endNow() {
-        ending?.cancel()
-        end?.also { end = null }?.invoke()
-    }
-
     fun down() {
-        endNow()
+        touch.endNow()
         scrolled = false
         neverOn = false
     }
@@ -242,21 +263,9 @@ private class ScrollGuard(private val scope: CoroutineScope) {
             }
             on -> send(true)
             else -> {
-                // A short touch is still one: heard a moment, on and off at once would be silent.
                 val short = press != null
                 pressNow()
-                if (short) {
-                    val mine = { send(false) }
-                    end = mine
-                    // Begun at once, so that it ends also when the page goes meanwhile, or is gone.
-                    ending = scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                        try {
-                            delay(PRESS_MS)
-                        } finally {
-                            if (end === mine) endNow()
-                        }
-                    }
-                } else if (!neverOn) send(false)
+                if (short) touch.endSoon { send(false) } else if (!neverOn) send(false)
             }
         }
     }
@@ -608,6 +617,8 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
     val touching = remember { booleanArrayOf(false) }
     val heard = remember { booleanArrayOf(false) }
     SideEffect { if (touching[0] && rolling != null) heard[0] = true }
+    val scope = rememberCoroutineScope()
+    val touch = remember { ShortTouch(scope) }
     val gap = 8.dp
     // In Arabic the pads are laid out from the right: the finger's place is read the same way.
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -616,6 +627,7 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
             Modifier.fillMaxWidth().testTag("live_rolls").pointerInput(rtl) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
+                    touch.endNow()
                     val gapPx = gap.toPx()
                     fun at(o: Offset): LiveDivision? {
                         if (o.x < 0 || o.y < 0 || o.x > size.width || o.y > size.height) return null
@@ -654,9 +666,8 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                     }
                     current?.let { act.roll(it) }
                     try {
-                        // A short touch is still one, let go already: heard a moment, as on and off at once would be silent.
+                        // A short touch is still one: let go already.
                         released = short
-                        if (short && !locking) withTimeoutOrNull(PRESS_MS) { while (true) awaitPointerEvent() }
                         while (!short) {
                             val e = awaitPointerEvent()
                             val change = e.changes.firstOrNull { it.id == down.id }
@@ -677,7 +688,9 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                         // Kept only when let go here while it rolls: not put back at rest meanwhile, nor the page left.
                         val putBack = heard[0] && !isRolling
                         if (current != null) {
-                            if (locking && released && !putBack) act.setLock(AutoTarget.LIVE_REPEAT, true) else act.roll(null)
+                            if (locking && released && !putBack) act.setLock(AutoTarget.LIVE_REPEAT, true)
+                            // The gesture ends here all the same: the next finger is not missed.
+                            else if (short) touch.endSoon { act.roll(null) } else act.roll(null)
                         }
                     }
                 }

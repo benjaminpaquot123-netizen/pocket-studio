@@ -268,6 +268,11 @@ fun MixerScreen(
                 masterCard.bringIntoView()
                 if (!com.pocketstudio.app.tuto.TutoHints.active && (songTracks == null || master.none { it.effect != com.pocketstudio.model.EffectType.NONE })) gainCard.bringIntoView()
             }
+            // S-16-3: the volume itself: in the master's card (two columns), or in its own card above it.
+            Where.MasterVolume -> {
+                masterCard.bringIntoView()
+                if (!com.pocketstudio.app.tuto.TutoHints.active) gainCard.bringIntoView()
+            }
             Where.Buses -> busesCard.bringIntoView()
             // Tour 9, T35: brought in by its foot, the card left « Avancé » cut in half under the tempo bar.
             Where.Export -> { exportCard.bringIntoView(); exportTitle.reveal() }
@@ -328,7 +333,7 @@ fun MixerScreen(
         // V1-122: the master's volume in sight as the Mix opens: right under the console, before the curves and a remix's
         // long stems; over the console on a page too short for the two.
         val gain: @Composable (Modifier) -> Unit = { m ->
-            if (oneColumn) NeonCard(m.bringIntoViewRequester(gainCard), accent = if (focus == Where.Master) Neon.Amber else Neon.Cyan) { MasterGain(masterDb, actions.setMasterDb) }
+            if (oneColumn) NeonCard(m.bringIntoViewRequester(gainCard), accent = if (focus == Where.Master || focus == Where.MasterVolume) Neon.Amber else Neon.Cyan) { MasterGain(masterDb, actions.setMasterDb) }
         }
         if (gainFirst) gain(Modifier.bringIntoViewRequester(pageTop))
         // Phase 36: the console first, every fader in sight; automation and « Ce qui joue » right under it.
@@ -347,7 +352,7 @@ fun MixerScreen(
     }
     val secondNow = androidx.compose.runtime.rememberUpdatedState<@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit> {
         // V1-122: the output first (right under its volume, or with it on top of the second column), the curves after it.
-        NeonCard(Modifier.bringIntoViewRequester(masterCard).spot("mixer_master"), accent = if (focus == Where.Master) Neon.Amber else Neon.Cyan) {
+        NeonCard(Modifier.bringIntoViewRequester(masterCard).spot("mixer_master"), accent = if (focus == Where.Master || (!oneColumn && focus == Where.MasterVolume)) Neon.Amber else Neon.Cyan) {
             SectionLabel(tr("Sortie générale"), help = Glossary.MASTER)
             if (!oneColumn) MasterGain(masterDb, actions.setMasterDb)
             // How loud it is, in a word and a number; the units are under « Détails » (MasterLoudnessPanel).

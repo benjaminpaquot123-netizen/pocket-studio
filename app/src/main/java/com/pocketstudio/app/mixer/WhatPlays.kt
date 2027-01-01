@@ -71,6 +71,9 @@ sealed class Where {
     /** The master (Mixeur › Sortie générale). */
     data object Master : Where()
 
+    /** S-16-3: the master's volume itself (in a remix, « Sortie générale » shows its effects first). */
+    data object MasterVolume : Where()
+
     /** The shared reverb and echo (Mixeur). */
     data object Buses : Where()
 
@@ -284,7 +287,7 @@ private fun describe(a: Acting, channels: List<com.pocketstudio.model.Channel>, 
     is Acting.MasterTrim -> ActRow(
         tr("Volume général"),
         tr("%s dB sur la sortie générale.", com.pocketstudio.model.i18n.ltrNumber(String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%+.1f", a.db))),
-        Where.Master, false, "act_trim",
+        Where.MasterVolume, false, "act_trim",
         short = tr("volume %s dB", com.pocketstudio.model.i18n.ltrNumber(String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%+.1f", a.db))),
     )
     is Acting.Moves -> ActRow(
@@ -324,6 +327,9 @@ fun WhatPlaysDialog(
     )
 }
 
+/** Where a screen that cannot open the master's volume itself goes (the Mode simple): the master. */
+private fun Where.reachedBy(canGo: (Where) -> Boolean): Where = if (this == Where.MasterVolume && !canGo(this)) Where.Master else this
+
 @Composable
 private fun GroupBlock(g: ActGroup, go: (Where) -> Unit, canGo: (Where) -> Boolean = { true }) {
     Column(Modifier.fillMaxWidth().testTag("what_plays_group_${g.ch}"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -351,15 +357,16 @@ private fun GroupBlock(g: ActGroup, go: (Where) -> Unit, canGo: (Where) -> Boole
                     Text(r.title, style = MaterialTheme.typography.bodyLarge)
                     if (r.detail.isNotBlank()) Text(r.detail, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
-                if (!canGo(r.where)) {
+                val to = r.where.reachedBy(canGo)
+                if (!canGo(to)) {
                     // Nothing to open from here (the Mode simple has no Mix): said, not offered.
                 } else if (r.moves) {
                     FilledTonalButton(
-                        onClick = { go(r.where) }, modifier = Modifier.heightIn(min = 48.dp).testTag("${r.tag}_go"),
+                        onClick = { go(to) }, modifier = Modifier.heightIn(min = 48.dp).testTag("${r.tag}_go"),
                         colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent),
                     ) { Text(tr("Modifier")) }
                 } else {
-                    androidx.compose.material3.OutlinedButton(onClick = { go(r.where) }, modifier = Modifier.heightIn(min = 48.dp).testTag("${r.tag}_go")) { Text(tr("Modifier")) }
+                    androidx.compose.material3.OutlinedButton(onClick = { go(to) }, modifier = Modifier.heightIn(min = 48.dp).testTag("${r.tag}_go")) { Text(tr("Modifier")) }
                 }
             }
         }
@@ -378,7 +385,7 @@ fun WhatPlaysContent(
         // V2-256: « Modifier » is promised only where every row has it (the Mode simple keeps some rows to read).
         val rows = groups.flatMap { it.rows }
         Text(
-            if (rows.isNotEmpty() && rows.all { canGo(it.where) }) tr("Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle.")
+            if (rows.isNotEmpty() && rows.all { canGo(it.where.reachedBy(canGo)) }) tr("Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle.")
             else tr("Tout ce qui agit sur le son : effets, envois, courbes qui bougent."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )

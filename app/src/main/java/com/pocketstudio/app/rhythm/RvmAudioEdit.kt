@@ -28,7 +28,7 @@ internal fun RhythmViewModel.setAudioStartBody(id: Int, bar: Int) {
 }
 
 /** Clip edits: a new sound file each time, so Annuler brings the previous one back. [change]: what else moves on the clip. */
-internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (AudioClip) -> AudioClip = { it }, transform: (Pcm) -> Pcm) {
+internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (AudioClip) -> AudioClip = { it }, said: String? = null, transform: (Pcm) -> Pcm) {
     val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return
     val clip = track.clip ?: return
     audioJob("$label…") {
@@ -39,7 +39,7 @@ internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (Audi
                 tempoFits.madeFrom(new, TempoFits.Origin(o.bpm, { padSamples.native(new) }, { transform(o.read()) }))
             } ?: Unit
         }
-        putEdited(track, clip, pcm, made, change = change)
+        if (putEdited(track, clip, pcm, made, change = change)) said?.let { saidDone(it) }
     }
 }
 
@@ -48,22 +48,26 @@ internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (Audi
  * track as it is now: what was set meanwhile stays, a take chosen or sung meanwhile stays in
  * « Prises », a track emptied stays empty (C18-remix-129). [refit]: the same sound at another
  * speed: the pass sounding carries on, the next one is the new sound (S-74-4).
+ * False when the sound is no longer there to be edited.
  */
-internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, made: (String) -> Unit = {}, refit: Boolean = false, change: (AudioClip) -> AudioClip) {
+internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, made: (String) -> Unit = {}, refit: Boolean = false, change: (AudioClip) -> AudioClip): Boolean {
     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, source.name) }
     padSamples.register(prepared)
     made(sample.file)
     levelAfterEdit(source)?.let { takeLevels[sample.file] = it }
     val known = touched.otherTakes.map { it.file }.toSet()
     var inPlace = false
+    var put = false
     session.edit { p ->
         inPlace = false
+        put = false
         val t = p.audioTracks.firstOrNull { it.id == touched.id } ?: return@edit p
         val playing = t.clip ?: return@edit p
         fun edited(c: AudioClip) = change(c).copy(file = sample.file, seconds = pcm.seconds)
         inPlace = playing.file == source.file
+        put = true
         if (inPlace) return@edit p.withAudioTrack(t.copy(clip = edited(playing)))
-        val aside = t.otherTakes.firstOrNull { it.file == source.file } ?: return@edit p
+        val aside = t.otherTakes.firstOrNull { it.file == source.file } ?: run { put = false; return@edit p }
         if (playing.file in known) {
             // Another take was chosen: the edit asked for is heard, the one chosen is a touch away.
             val kept = listOf(playing) + (t.otherTakes - aside)
@@ -76,6 +80,7 @@ internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: Audi
     }
     pushAudio(refitted = touched.id.takeIf { refit && inPlace })
     pruneSounds()
+    return put
 }
 
 /**
@@ -120,7 +125,7 @@ internal fun RhythmViewModel.realignTakeBody(id: Int) {
     }
 }
 
-internal fun RhythmViewModel.reverseAudioBody(id: Int) = editClipAudio(id, tr("Inversion")) { AudioEdits.reverse(it) }
+internal fun RhythmViewModel.reverseAudioBody(id: Int) = editClipAudio(id, tr("Inversion"), said = tr("Ta prise joue maintenant dans l'autre sens.")) { AudioEdits.reverse(it) }
 
 /** Keeps [from]..[to] (fractions of the clip); what is kept stays where it was heard (see [AudioClip.afterCutStart]). */
 internal fun RhythmViewModel.trimAudioBody(id: Int, from: Float, to: Float) {

@@ -144,9 +144,10 @@ internal fun RhythmViewModel.normalizeTakeBody(id: Int) {
             AudioEdits.normalize(source, ceiling) to from?.takeIf { peak > 1e-6f }?.let { it * ceiling / peak }
         }
         val before = clips().map { it.file }.toSet()
-        putEdited(track, clip, pcm) { it }
+        val put = putEdited(track, clip, pcm) { it }
         val made = clips().firstOrNull { it.file !in before && it.seconds == pcm.seconds }
         if (made != null && level != null) takeLevels[made.file] = level
+        if (put) saidDone(tr("Ta prise est maintenant au volume le plus fort."))
     }
 }
 

@@ -233,4 +233,42 @@ class P20FullPadsTest {
 
     @Test @Config(qualifiers = "w360dp-h640dp-xxhdpi") fun everyLengthIsWhole() = lengthsAreWhole()
     @Test @Config(qualifiers = "w360dp-h640dp-xxhdpi") fun everyLengthIsWholeInLargeLetters() { RuntimeEnvironment.setFontScale(1.3f); lengthsAreWhole() }
+
+    /** With the length whole, the name keeps a line of its own, whole in height: it was sliced in two over « 2 mesures ». */
+    private fun namesAreNotSliced() {
+        pads = (0 until 16).fold(LivePads(16)) { p, i -> p.with(i, LiveClip("$i.wav", "Batterie numéro $i", 8, oneShot = false)) }
+        full()
+        val wrong = (0 until 16).flatMap { nodes("live_full_pad_$it") }.flatMap { texts(it) }.filter { "numéro" in said(it) }.mapNotNull { n ->
+            val results = ArrayList<TextLayoutResult>()
+            n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
+            val line = results.first().getLineBottom(0)
+            "${said(n)}: a line of $line px in ${n.boundsInRoot.height}".takeIf { n.boundsInRoot.height < line - 1 }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    @Test @Config(qualifiers = "w360dp-h640dp-xxhdpi") fun noNameIsSliced() = namesAreNotSliced()
+    @Test @Config(qualifiers = "w360dp-h640dp-xxhdpi") fun noNameIsSlicedInLargeLetters() { RuntimeEnvironment.setFontScale(1.3f); namesAreNotSliced() }
+
+    /** The sheet of a pad with a sound: « Régler », « Garder » and « Vider » keep their words (two were an icon alone). */
+    private fun chooserWordsAreWhole() {
+        pads = LivePads(8).with(2, LiveClip("i.wav", "Impact", 4, oneShot = true))
+        full()
+        val wrong = ArrayList<String>()
+        for (l in Lang.entries) {
+            speak(l)
+            compose.waitForIdle()
+            compose.onNodeWithTag("live_full_pad_2").performTouchInput { longClick() }
+            compose.waitForIdle()
+            for (tag in listOf("live_chooser_settings", "live_chooser_keep", "live_chooser_clear")) {
+                val t = nodes(tag).flatMap { texts(it) }
+                if (t.isEmpty()) wrong += "${l.code} $tag: no word"
+                t.filter { cut(it) || said(it).isBlank() }.forEach { wrong += "${l.code} $tag: ${said(it)}" }
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    @Test @Config(qualifiers = "w360dp-h640dp-xxhdpi") fun theChoosersButtonsKeepTheirWords() = chooserWordsAreWhole()
+    @Test @Config(qualifiers = "w360dp-h640dp-xxhdpi") fun theChoosersButtonsKeepTheirWordsInLargeLetters() { RuntimeEnvironment.setFontScale(1.3f); chooserWordsAreWhole() }
 }

@@ -421,6 +421,7 @@ class CutModel(
     /**
      * T15-R12: shows stem [to]. In « Un bout » the passage chosen stays the one on screen: same start, same end on the
      * new stem. Looking writes nothing: a piece [to] already had stays as it is under it, until a gesture ([settle]).
+     * Back on the stem worked on, with no bars there yet: it gets its own, not those the screen placed on another.
      */
     fun switchStem(to: Int) {
         val from = following()?.from ?: stem
@@ -430,7 +431,7 @@ class CutModel(
         if (worked != to) lookedFrom[to] = worked else lookedFrom.remove(to)
         stem = to
         val own = cuts.of(to)?.span
-        follow = piece?.takeIf { own == null || own.start != it.start || own.end != it.end }?.let { Follow(to, from, CutPiece(it.start, it.end)) }
+        follow = piece?.takeIf { if (own == null) to != worked else own.start != it.start || own.end != it.end }?.let { Follow(to, from, CutPiece(it.start, it.end)) }
     }
 
     /**

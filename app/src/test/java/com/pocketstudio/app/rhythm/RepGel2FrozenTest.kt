@@ -149,6 +149,52 @@ class RepGel2FrozenTest {
         assertEquals("nothing is heard", 2, left(vm))
     }
 
+    // Path a: the end of a song take.
+
+    private fun take(vm: RhythmViewModel) {
+        vm.togglePerformance()
+        pass(200)
+        sink.step = 16
+        pass(300)
+        sink.step = 40
+        pass(300)
+        assertTrue("it records: ${vm.take.value}", vm.take.value is com.pocketstudio.app.live.TakeUi.Recording)
+        // The take puts the music back on the song: the frozen sound would come back there.
+        assertEquals("during the take: the instrument", 2, sink.notes)
+        assertEquals("during the take: its frozen sound, not on top of it", false, sink.audioOn[0])
+        sink.songLeft = false
+        vm.togglePerformance()
+        pass(500)
+        assertTrue("it is written: ${vm.take.value}", vm.take.value is com.pocketstudio.app.live.TakeUi.Done)
+    }
+
+    /** Begun while the song plays. */
+    @Test
+    fun theEndOfATakeOverTheSongLeavesTheFrozenInstrumentHeard() {
+        val vm = playing(ice = true)
+        take(vm)
+        assertEquals("nothing is heard", 2, left(vm))
+    }
+
+    /** Begun while the part loops after the song (« ⟳ Partie »): the song was already left. */
+    @Test
+    fun theEndOfATakeOverTheLoopedPartLeavesTheFrozenInstrumentHeard() {
+        val vm = playing(ice = true)
+        vm.setLoopPart(true)
+        pass(500)
+        assertTrue("the part loops", sink.songLeft)
+        take(vm)
+        assertEquals("nothing is heard", 2, left(vm))
+    }
+
+    /** Begun from silence: the take plays the scene shown from its start. */
+    @Test
+    fun theEndOfATakeBegunFromSilenceLeavesTheFrozenInstrumentHeard() {
+        val vm = open(song(ice = true))
+        take(vm)
+        assertEquals("nothing is heard", 2, left(vm))
+    }
+
     // Path c: the end of a sound heard alone, its place being on the song.
 
     private fun heardAlone(vm: RhythmViewModel): Int? {

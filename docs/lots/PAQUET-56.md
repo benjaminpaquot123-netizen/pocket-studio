@@ -200,3 +200,4 @@ BenStudio Test en entier sur `b125f01919` : **vert dans la CI**, 93 classes, 713
 - CI 1254 : rouge, sept tests (ci-dessus). Le paquet ne peut pas entrer.
 - Après correction : pré-vol large, balayage du tuto, BenStudio Test et CI sont à rejouer.
 - Trois instables neufs, `P57FermeSansMemoireTest`, `TutoJourneyPart1Test` et `SimuCma47EtatsTest` : `docs/audits/ultra/INSTABLES.md`.
+- Juge : deux dettes impayées, `a5e892bec3` (P-08, aucune preuve possible : `CountWordsTest` encore rouge à son vert) et `fe1558db47` (P-57, rouge en double). Compensées ailleurs, pas réglées.

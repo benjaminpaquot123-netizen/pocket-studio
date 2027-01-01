@@ -1,15 +1,16 @@
 # P-26 : accueil et cadre de l'appli
 
-Branche `eq/p-26`, base `731fa005c24812084d938644a1f0c4355fca087d`. Dernier code : `53cfc9309ac3d89fde822ca0a8ae2ecce8b8475d`.
+Branche `eq/p-26`, base `731fa005c24812084d938644a1f0c4355fca087d`. Dernier code : `861378368b450c47787161336fe4508c333ad236`.
 
-État : 20 points ; 9 réparés, 1 partiel (V2-213), 6 déjà faits et prouvés, 4 non pris (cause dans un fichier interdit au lot).
+État : 20 points ; 10 réparés, 1 partiel (V2-213), 6 déjà faits et prouvés (V2-250 sans l'onglet Live en Pro), 3 non pris (cause dans un fichier interdit au lot).
 
-tests: P26AcidTileTest, P26AlreadyDoneTest, P26EmptyStyleTest, P26LessonLeftTest, P26LoopLeftTest, P26NewPartNamesTest, P26NewRemixTest, P26PadSoundCardTest, P26TakeLineTest, P26WizardGuideTest
-fichiers: app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt, app/src/main/java/com/pocketstudio/app/onboarding/Welcome.kt, app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmSongParts.kt, app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt, app/src/main/java/com/pocketstudio/app/synth/TrackAdd.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/test/java/com/pocketstudio/app/library/P26WizardGuideTest.kt, app/src/test/java/com/pocketstudio/app/onboarding/P26EmptyStyleTest.kt, app/src/test/java/com/pocketstudio/app/projects/P26NewRemixTest.kt, app/src/test/java/com/pocketstudio/app/record/P26TakeLineTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P26PadSoundCardTest.kt, app/src/test/java/com/pocketstudio/app/session/P26LoopLeftTest.kt, app/src/test/java/com/pocketstudio/app/session/P26NewPartNamesTest.kt, app/src/test/java/com/pocketstudio/app/synth/P26AcidTileTest.kt, app/src/test/java/com/pocketstudio/app/tuto/P26LessonLeftTest.kt, app/src/test/java/com/pocketstudio/app/ui/P26AlreadyDoneTest.kt, docs/audits/ultra/p-26-rapport.md, docs/decisions/p-26.md, project-model/src/main/resources/i18n/ar/p_26.json, project-model/src/main/resources/i18n/de/p_26.json, project-model/src/main/resources/i18n/en/p_26.json, project-model/src/main/resources/i18n/es/p_26.json, project-model/src/main/resources/i18n/hi/p_26.json, project-model/src/main/resources/i18n/id/p_26.json, project-model/src/main/resources/i18n/it/p_26.json, project-model/src/main/resources/i18n/ja/p_26.json, project-model/src/main/resources/i18n/ko/p_26.json, project-model/src/main/resources/i18n/nl/p_26.json, project-model/src/main/resources/i18n/pl/p_26.json, project-model/src/main/resources/i18n/pt-BR/p_26.json, project-model/src/main/resources/i18n/tr/p_26.json, project-model/src/main/resources/i18n/zh-CN/p_26.json, docs/audits/ultra/p-26-relecture.md
+tests: P26AcidTileTest, P26AlreadyDoneTest, P26EffectsNameTest, P26EmptyStyleTest, P26LessonLeftTest, P26LoopLeftTest, P26NewPartNamesTest, P26NewRemixTest, P26PadSoundCardTest, P26TakeLineTest, P26WizardGuideTest
+fichiers: app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt, app/src/main/java/com/pocketstudio/app/onboarding/Welcome.kt, app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmSongParts.kt, app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt, app/src/main/java/com/pocketstudio/app/synth/TrackAdd.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/test/java/com/pocketstudio/app/library/P26WizardGuideTest.kt, app/src/test/java/com/pocketstudio/app/mixer/P26EffectsNameTest.kt, app/src/test/java/com/pocketstudio/app/onboarding/P26EmptyStyleTest.kt, app/src/test/java/com/pocketstudio/app/projects/P26NewRemixTest.kt, app/src/test/java/com/pocketstudio/app/record/P26TakeLineTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P26PadSoundCardTest.kt, app/src/test/java/com/pocketstudio/app/session/P26LoopLeftTest.kt, app/src/test/java/com/pocketstudio/app/session/P26NewPartNamesTest.kt, app/src/test/java/com/pocketstudio/app/synth/P26AcidTileTest.kt, app/src/test/java/com/pocketstudio/app/tuto/P26LessonLeftTest.kt, app/src/test/java/com/pocketstudio/app/ui/P26AlreadyDoneTest.kt, docs/audits/ultra/p-26-rapport.md, docs/decisions/p-26.md, project-model/src/main/resources/i18n/ar/p_26.json, project-model/src/main/resources/i18n/de/p_26.json, project-model/src/main/resources/i18n/en/p_26.json, project-model/src/main/resources/i18n/es/p_26.json, project-model/src/main/resources/i18n/hi/p_26.json, project-model/src/main/resources/i18n/id/p_26.json, project-model/src/main/resources/i18n/it/p_26.json, project-model/src/main/resources/i18n/ja/p_26.json, project-model/src/main/resources/i18n/ko/p_26.json, project-model/src/main/resources/i18n/nl/p_26.json, project-model/src/main/resources/i18n/pl/p_26.json, project-model/src/main/resources/i18n/pt-BR/p_26.json, project-model/src/main/resources/i18n/tr/p_26.json, project-model/src/main/resources/i18n/zh-CN/p_26.json, docs/audits/ultra/p-26-relecture.md
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |
 |---|---|---|
+| V2-280 | « J'ouvre les effets de la mélodie et je lis « Pour : Mélodie ». » | tenté |
 | C18-rythme-444 | « Je tiens un pad au son importé alors qu'un autre est choisi : ses curseurs règlent bien le pad tenu, et « Importer », « Micro », « .zip », « Dossier », « Découper en tranches » et « Revenir au son… » n'agissent jamais sur l'autre pad. » | tenté |
 | V2-015 | « Avant de créer un morceau vide depuis l'accueil, je vois son style et je peux le changer. » | tenté, au premier lancement ; « Nouveau morceau » le montrait déjà |
 | V1-086 | « Je touche « Extraire la voix d'une chanson » dans « Nouveau morceau » : un morceau neuf s'ouvre, l'ancien reste intact. » | tenté |
@@ -27,10 +28,10 @@ fichiers: app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt, app/sr
 | C18-rythme-254 | « Je choisis « Trap (808) » ou « Drill (808) » : en rouvrant la feuille des kits, cette tuile est marquée comme choisie. » | déjà fait, preuve : `C18t65KitTest#theTrapKitChosenIsMarkedInTheSheet`, `#theDrillKitChosenIsMarkedInTheSheet`, `C18t57aAppRootTest#theKitsSheetOfChangerLeSonMarksTheKitInUse` |
 | V1-268 | « Le numéro de version est le même partout, et le compte des restants correspond au « 1/11 ». » | déjà fait, preuve : `C18tN9NamesTest#theReleaseHasTheAppsVersionName`, `#thePreviewsNotesSayTheAppsVersionName`, `C18tN5ScrollHintTest#theChipSaysWhatRemainsOutOfEleven`, `VersionUniqueTest` |
 | V2-271 | « Je lis dans le texte les mêmes noms que sur les onglets » | non pris : `ui/AppRootSceneInfo.kt`, l. 34, interdit au lot |
-| V2-280 | « J'ouvre les effets de la mélodie et je lis « Pour : Mélodie ». » | non pris : `ui/AppRootEffects.kt`, l. 66-67, interdit au lot |
 | V1-131 | « Je recommence le tuto : le message nomme le nouveau morceau, celui affiché en haut. » | non pris : `ui/AppRootTutoOpen.kt`, l. 71, interdit au lot |
-| V2-257 | « J'essaie plusieurs sons sans rouvrir la feuille. » | non pris : `ui/AppRootTrackSheet.kt` l. 140, `ui/AppRootSounds.kt` l. 200, 203 et 247, `library/MySoundsOnKeys.kt` l. 33 (celui-ci n'est pas interdit, seulement absent de la fiche), interdit au lot |
+| V2-257 | « J'essaie plusieurs sons sans rouvrir la feuille. » | non pris : `ui/AppRootTrackSheet.kt` l. 140, `ui/AppRootSounds.kt` l. 200, 203 et 247, `library/MySoundsOnKeys.kt` l. 33 (absent de la fiche, donc hors du lot), interdit au lot |
 
+corrige: V2-280 | gravité: mineur
 corrige: C18-rythme-444 | gravité: mineur
 corrige: V2-015 | gravité: mineur
 corrige: V1-086 | gravité: mineur
@@ -42,6 +43,7 @@ corrige: V2-319 | gravité: mineur
 corrige: V1-185 | gravité: mineur
 
 ## Chemins
+chemin: la fenêtre « Effets · … » et la carte de la page Sons | test: P26EffectsNameTest#theEffectsWindowNamesTheTrack + #theCardUnderTheSoundNamesTheTrack
 chemin: la fiche du son, page Rythme | test: P26PadSoundCardTest#aButtonHeldActsOnItsOwnPad
 chemin: accueil du premier lancement | test: P26EmptyStyleTest#theWelcomesEmptySongTakesTheStyleChosen
 chemin: Nouveau morceau | test: P26NewRemixTest#theVoiceOfASongIsTakenOutInASongOfItsOwn
@@ -94,30 +96,40 @@ chemin: « + Piste » | test: P26AcidTileTest#theTileSaysWhenTheTrackComesAndHow
 - `0bb68ab1a3` vert: the take's line keeps its time under my projects (V2-357, P26TakeLineTest#theLineHiddenUnderMyProjectsKeepsItsTime)
 - `560d4fc8f6` docs: red seen for the 8 later greens of P-26, and its decisions
 - `53cfc9309a` fix: the quotes and the spaces of the P-26 texts in es, it, ja and ko (I18nCatalogTest#dutchAndEnglishWording, KoreanRegisterTest#noSpaceBeforeAParticleAfterASymbol)
+- `2dbc06adeb` docs: the report and the decisions of P-26 after its second review
+- `5622fbad98` rouge: the effects window says the track's name (V2-280, P26EffectsNameTest#theEffectsWindowNamesTheTrack)
+- `4cff07503b` vert: the effects window says the track's name (V2-280, P26EffectsNameTest#theEffectsWindowNamesTheTrack)
+- `adc315e043` docs: red seen for V2-280
+- `e27cceab21` rouge: the effects card of the sounds page says the track's name (V2-280, P26EffectsNameTest#theCardUnderTheSoundNamesTheTrack)
+- `861378368b` vert: the effects card of the sounds page says the track's name (V2-280, P26EffectsNameTest#theCardUnderTheSoundNamesTheTrack)
+- `a35f7ed453` docs: red seen for the effects card of V2-280, and its decision
 
 Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une par vert, chacune rejouée sur son parent, la classe entière.
 
 ## Points laissés, avec la ligne voulue
 - **V2-271** (`ui/AppRootSceneInfo.kt`, l. 34) : remplacer « Remplis-la dans Rythme, Acide ou Synthé. » par les onglets du mode : « Rythme ou Clavier » en Simple, « Sons » en Pro ; la fonction `sceneInfo` doit recevoir le mode, et la phrase neuve ses 14 langues.
-- **V2-280** (`ui/AppRootEffects.kt`, l. 66-67) : ajouter `com.pocketstudio.app.mixer.LocalFxTrackName provides name` au `CompositionLocalProvider` qui entoure `EffectsBox`, comme `Console.kt` l. 519.
 - **V1-131** (`ui/AppRootTutoOpen.kt`, l. 71) : `if (!fresh) TutoResume.underWay(…).firstOrNull()?.let { … }`, puis, une fois le morceau neuf créé, nommer celui-là.
-- **V2-257** (`ui/AppRootTrackSheet.kt` l. 140, `ui/AppRootSounds.kt` l. 200, 203 et 247, `library/MySoundsOnKeys.kt` l. 33 (celui-ci n'est pas interdit, seulement absent de la fiche)) : `afterPick = {}` (et un `close` vide pour ces choix) : la feuille ne se ferme que par son bouton ; `GestureBudgetTest` (« Changer un son ») attend aujourd'hui le contraire et devra citer cette phrase.
+- **V2-257** (`ui/AppRootTrackSheet.kt` l. 140, `ui/AppRootSounds.kt` l. 200, 203 et 247, `library/MySoundsOnKeys.kt` l. 33 (absent de la fiche, donc hors du lot)) : `afterPick = {}` (et un `close` vide pour ces choix) : la feuille ne se ferme que par son bouton ; `GestureBudgetTest` (« Changer un son ») attend aujourd'hui le contraire et devra citer cette phrase.
 
 ## À savoir
 - V1-185 : sous Robolectric l'extrait ne sonne pas vraiment. Le test allume à la main l'état « ça joue » et vérifie que l'accueil l'éteint. Le son lui-même n'a pas été écouté sur un téléphone.
 - V2-202 : si la boucle est éteinte pendant que la grande vue est encore ouverte, rien n'est dit, puisque rien n'est perdu en sortant. La boucle de la ligne du temps de Structure (`AppRootTimeline.kt`) n'a pas été touchée.
 - V1-086 : `ProjectsActions.remix` (`projects/ProjectsScreen.kt` l. 99, rempli dans `ui/AppRootProjectsPage.kt`) n'a plus de lecteur ; ces fichiers sont hors de la fiche, la ligne morte reste à retirer. Une double touche très rapide sur la ligne n'a pas été essayée.
 - V2-357 : sous la bibliothèque ouverte en pleine prise, les 12 secondes de la ligne courent encore ; lu dans le code, pas rejoué, et les autres pages plein écran n'ont pas été passées en revue.
-- V2-280 : la fiche plaçait la cause dans `AppRoot.kt` ; depuis le découpage, l'appel est dans `AppRootEffects.kt`.
+- V2-280 : le nom est donné autour de la fenêtre et de la page Sons, depuis `AppRoot.kt`, car `AppRootEffects.kt` et `AppRootTabNotes.kt` sont interdits au lot. Un pad seul et Pad Live gardent la famille de leur son.
+- V2-213 : le texte sous la tuile est le même quand la 303 joue déjà ; « la piste apparaît » n'est alors pas exact. Le test lit le texte ; « première case, puis Annuler » n'est pas joué par un test du lot.
+- V2-319 : après le choix, « Simple ou Pro ? » passe d'abord sans parler du Guide ; le mot est sur l'assistant qui suit. Le test entre par l'accueil du premier lancement, pas par « Que veux-tu faire ? » ; les deux mènent au même état.
 - R-35-bandeau : les lettres de la ligne « boucle passée à 4 mesures » s'arrêtent à 115 %. C'est un choix : plus grandes, elles couvraient « Arrêter ».
 
 ## Tests joués
-- Les tests P26 : 30 tests, 0 rouge, sur `53cfc9309a` (dernier code du lot).
-- `:project-model:test` en entier, sur `53cfc9309a` : 2727 tests, 0 rouge, 1 sauté (déjà sauté avant le lot). Le passage d'avant avait montré deux rouges dus au lot (guillemets en espagnol et en italien, espaces en japonais et en coréen), corrigés par ce commit.
-- `scripts/bench/garde-transverse.sh`, sur `53cfc9309a` : VERT, 48 classes, 757 tests.
-- P58, P44, P47, P55, P57, P14, captures, langues, et les anciens tests des fichiers touchés, sur le code de `0bb68ab1a3` (ensuite, seules quatre traductions ont changé) : 1806 tests, 3 rouges, 1024 sautés (les captures par langue, qui ne tournent que dans leur propre passe).
+- Les tests P26, et tous ceux de `synth`, `nav` et `mixer`, sur `861378368b`, dernier code du lot : 1710 tests, 0 rouge, 174 sautés.
+- `:project-model:test` en entier, sur `53cfc9309a` (rien n'a changé dans ce module depuis) : 2727 tests, 0 rouge, 1 sauté (déjà sauté avant le lot). Le passage d'avant avait montré deux rouges dus au lot (guillemets en espagnol et en italien, espaces en japonais et en coréen), corrigés par ce commit.
+- `scripts/bench/garde-transverse.sh`, sur `861378368b` : VERT, 48 classes, 757 tests.
+- `scripts/bench/selftest.sh`, sur `861378368b` : vert, 401 verts, 0 rouge, 168 sautés.
+- P58, P44, P47, P55, P57, P14, captures, langues, et les anciens tests des fichiers touchés, sur le code de `0bb68ab1a3` (ensuite, seuls quatre traductions et le nom de la piste dans les effets, V2-280, ont changé) : 1806 tests, 3 rouges, 1024 sautés (les captures par langue, qui ne tournent que dans leur propre passe).
 
 ## Ce qui n'est pas vert
 - `CountWordsTest#aCountedWordGoesThroughThePluralRule` et `CountWordsTest#everyCountHasItsFormsInEveryLanguage` : rejoués sur la base `731fa005c2`, rouges tous les deux. Ils visent `RvmPackImport.kt:113` et deux phrases de `plurals.json`, hors du lot.
 - `RepMotsWholeWordsTest#liveFont` : dans la liste des rouges connus de la base, non rejoué ; il vise « Pads du morceau », dans le Live, que le lot ne touche pas.
 - Rien n'a été essayé sur un téléphone.
+- Trois captures de référence sont vieilles : `app/screenshots/tour10/mix_pro_360_200_fr.png`, `roll_360_200_de.png` et `roll_360_200_fr.png` se réécrivent autrement quand on joue leurs tests (page Mix, phrase du tuto). Le lot ne touche pas ces endroits ; elles sont remises telles quelles.

@@ -116,9 +116,10 @@ class RepMotsWholeWordsTest {
             CutWords.under(compose, "rep_mots").mapTo(problems) { "${l.code}: $it" }
             splitLabels(compose, "rep_mots").mapTo(problems) { "${l.code}: $it" }
         }
-        // The help dots' « ? » is ui-components' (Help.kt), and so is a folding section's title (Components.kt, SectionTitle):
-        // « Pas : Kick » splits there in ja and zh. Out of this lot's files, told in docs/audits/ultra/rep-mots-rapport.md.
-        val mine = problems.distinct().filterNot { "help_" in it || "fold_Pas" in it }
+        // The help dots' « ? » is ui-components' (Help.kt), out of this lot's files, told in docs/audits/ultra/rep-mots-rapport.md.
+        // The folding section's title is no longer left out (S-mots-1: « Japonais et chinois à 130 % : le titre du volet des
+        // pas n'est pas coupé. »).
+        val mine = problems.distinct().filterNot { "help_" in it }
         assertTrue(mine.joinToString("\n"), mine.isEmpty())
     }
 

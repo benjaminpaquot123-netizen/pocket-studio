@@ -149,13 +149,13 @@ class RepGelAcidTest {
         val sent = line.steps.toMap()
         val root = line.root
         end(vm)
-        assertEquals("the base", b.root, root)
+        assertEquals("the base, one for every part", vm.project.value.acid.root, root)
         // Nothing sent over the line that starts, or its own notes again: never A's.
         if (sent.isNotEmpty()) assertEquals("the line sent over the one that starts", (0 until 16).map { b.steps[it].pack() }, (0 until 16).map { sent[it] })
     }
 
     @Test
-    fun theBaseMovedAsACellStartsLeavesItsOwnLine() = startsThen { shiftAcidRoot(1) }
+    fun control_theBaseMovedAsACellStartsLeavesItsOwnLine() = startsThen { shiftAcidRoot(1) }
 
     @Test
     fun undoneAsACellStartsLeavesItsOwnLine() = startsThen { generateAcid(); undo() }

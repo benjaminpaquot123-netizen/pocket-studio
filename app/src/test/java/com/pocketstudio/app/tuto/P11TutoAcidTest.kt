@@ -141,6 +141,32 @@ internal abstract class P11Tuto {
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h640dp")
 internal class P11TutoAcidTest : P11Tuto() {
+    /** S-56-9: « Les notes de la 303 à écrire n'apparaissent qu'après « Montre-moi ». » */
+    @Test
+    fun theNotesToWriteAppearAfterShowMe() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        settle()
+        assertTrue("shown before « Montre-moi »: ${c.acidHints(flow.value)?.keys}", c.acidHints(flow.value).isNullOrEmpty())
+        assertNotNull("« Écris-moi une ligne » still writes the line", TutoAcidLine.write)
+        assertTrue(c.showMe())
+        idle(40)
+        c.stopDemo()
+        settle()
+        assertFalse("witness: stopped on the way", c.ticked)
+        assertFalse("not shown after « Montre-moi »", c.acidHints(flow.value).isNullOrEmpty())
+    }
+
+    /** A line begun: what is to fix is said, the cells it speaks of are marked. */
+    @Test
+    fun control_aLineBegunShowsWhatIsToFix() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        flow.value = mine(flow.value)
+        settle()
+        assertTrue("witness: ${c.u.made}", "À revoir" in c.u.made.orEmpty())
+        assertFalse(c.acidHints(flow.value).isNullOrEmpty())
+    }
+
     /** Control: the Pro level, whose words say « en pointillé », keeps them. */
     @Test
     fun control_theProLevelKeepsThem() {

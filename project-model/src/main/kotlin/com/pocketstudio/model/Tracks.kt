@@ -156,8 +156,10 @@ private fun Project.blankTrackAt(id: Int, name: String?, engine: Int): Project {
     // In the deleted first track's place: its name and its colour are no longer on the list.
     val listed = if (id == 0) tracks else instrumentTracks
     val color = (0 until InstrumentTrack.COLORS).firstOrNull { c -> listed.none { it.color == c } } ?: (id % InstrumentTrack.COLORS)
-    // C18-rythme-139: no longer than the part shown (16 steps are more than a 3/4 bar).
-    val steps = currentSceneContent().emptyClip(maxOf(synthNotes.steps, tracks.maxOfOrNull { it.notes.steps } ?: 16)).steps
+    // C18-rythme-139: no longer than the part shown. S-70-1: the first one added, as long as the whole part (16
+    // steps cut a bar of 3/4 in two).
+    val shown = currentSceneContent()
+    val steps = shown.emptyClip(tracks.maxOfOrNull { maxOf(it.notes.steps, synthNotes.steps) } ?: shown.stepsFor(stepsPerBar)).steps
     val track = InstrumentTrack(id, (name?.let { freeTrackName(it) } ?: generateSequence(listed.size + 1) { it + 1 }.map { "Piste $it" }.first { n -> listed.none { it.name == n } }), color, engine, notes = NoteClip(steps = steps))
     val ch = InstrumentTrack.mixerChannel(id)
     // Also for a file saved before a deleted track took all of its own with it.

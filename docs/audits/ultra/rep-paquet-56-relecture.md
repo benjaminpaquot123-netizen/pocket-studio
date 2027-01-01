@@ -8,7 +8,7 @@ Deux relecteurs neufs, en lecture seule ; aucun n'a écrit le code ni lancé de 
 
 ## Constats sur le code
 1. **Grave, corrigé** (premier relecteur), `StemBoardScreen.kt` : en Pro avec le Guide ouvert, un message avec « Voir » couvrait des actions de la carte à toutes les positions de la page. Venait de ce lot (`68843fdc1`). **corrigé** par `5543d7638`.
-2. **Grave, plus ancien que le lot, bloqué**, `rhythm/RvmListenChoice.kt` (fichier interdit) : un temps touché seul fait boucler la partie et laisse muet l'instrument gelé. Au rapport, section « Bloqué », avec les lignes voulues. À ouvrir par le chef ; non compté dans le verdict.
+2. **Hérité, hors du compte de ce verdict, mais grave et ouvert**, `rhythm/RvmListenChoice.kt` (fichier interdit, donc bloqué) : un temps touché seul fait boucler la partie et laisse muet l'instrument gelé. Au rapport, section « Bloqué », avec les lignes voulues. Le lot ne le crée pas ; il lui faut son propre lot.
 3. **Mineur**, `AnswerPlace.spot` : sur une page très courte, le message peut passer un moment sur « Sur un pad » pendant qu'on glisse. Dit grave d'abord, car le commentaire et la décision affirmaient le contraire ; ramené à mineur par le relecteur une fois ces textes rendus exacts, le test prouvant que le bouton se dégage toujours en glissant. Le code n'a pas changé. Écart passager à V1-077.
 4. **Mineur, déjà là avant le lot**, `CutModel.kt` : ↶ ne remet pas `lookedFrom` à jour ; après ↶ vers la piste ouverte, un envoi refusé peut ne rien garder à l'atelier. Laissé.
 5. **Mineur, déjà là**, `CutModel.switchStem` : une piste atteinte en mode « Phrases » compte comme regardée. Laissé.

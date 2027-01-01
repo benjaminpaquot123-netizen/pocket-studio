@@ -55,7 +55,7 @@ internal fun RhythmViewModel.selectSceneBody(index: Int) {
 /** Names scene [index] after a song section ("Refrain"; blank: back to its letter). One undo step. */
 internal fun RhythmViewModel.renameSceneBody(index: Int, label: String) {
     if (index !in project.value.allScenes.indices) return
-    session.edit { it.renameScene(index, label) }
+    session.edit("scene-name-${OneTouch.id(index)}") { it.renameScene(index, label) }
 }
 
 /** REV-73: whether scene [index] can be taken out (empty, not the only one, nothing names it). */

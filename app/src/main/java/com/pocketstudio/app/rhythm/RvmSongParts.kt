@@ -241,13 +241,39 @@ internal fun RhythmViewModel.duplicateSongPartBody(index: Int) {
     if (following) followSongEdit { i, explicit -> songIndexAfterInsert(i, index + 1, explicit) }
 }
 
+/**
+ * S-45-1: one touch of the finger, for the undo steps. A part laid in several pieces is moved, or renamed, piece by piece in
+ * the same pass of the main thread: one ↶ undoes them all. The next touch comes in another pass, and has its own step.
+ */
+internal object OneTouch {
+    private const val LONGEST_MS = 300L
+    private var n = 0L
+    private var on = false
+    private var at = 0L
+    private val done = HashSet<Any>()
+
+    /** The number of the touch being answered; the same [piece] changed again is another touch. Main thread. */
+    fun id(piece: Any? = null): Long {
+        val now = android.os.SystemClock.uptimeMillis()
+        if (!on || now - at !in 0..LONGEST_MS || piece in done) {
+            n++
+            at = now
+            on = true
+            done.clear()
+            android.os.Handler(android.os.Looper.getMainLooper()).post { on = false }
+        }
+        if (piece != null) done += piece
+        return n
+    }
+}
+
 /** Song part [from] moved to place [to] (one undo step): up or down the song. */
 internal fun RhythmViewModel.moveSongPartBody(from: Int, to: Int) {
     val song = project.value.song
     if (from !in song.indices || to !in song.indices || from == to) return
     if (heldByVoiceTake()) return
     val following = songPlaying()
-    session.edit { it.moveSongPart(from, to) }
+    session.edit("part-move-${OneTouch.id()}") { it.moveSongPart(from, to) }
     followExportPart(song, moved = from) { k -> songIndexAfterMove(k, from, to) }
     if (following) followSongEdit { i, _ -> if (i < song.size) songIndexAfterMove(i, from, to) else i }
 }

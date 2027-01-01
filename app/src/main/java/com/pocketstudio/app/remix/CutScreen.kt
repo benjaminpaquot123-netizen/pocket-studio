@@ -500,7 +500,8 @@ fun CutScreen(
             when {
                 found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
-                !model.single && !model.cutYet -> note = stopText(mode, found, ui.frames)
+                // S-39-6: with nothing to say of its own, it leaves the answer being read.
+                !model.single && !model.cutYet -> stopText(mode, found, ui.frames)?.let { note = it }
             }
             model.firstCuts(mode, 0L, ui.frames, found.orEmpty(), view.start.toLong())
         }

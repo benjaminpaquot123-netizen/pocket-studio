@@ -30,8 +30,11 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -501,6 +504,14 @@ internal fun ChallengePanel(
             is ChallengeUi.Done -> ui.c
             else -> null
         }
+        // The next try is still to start: the tempo shown is the one it will play at.
+        val beforeATry = ui is ChallengeUi.Ready || ui is ChallengeUi.Done && !ui.result.won
+        val scored = (ui as? ChallengeUi.Done)?.result
+        var settled by remember(scored) { mutableStateOf(scored == null) }
+        LaunchedEffect(scored) {
+            if (scored != null) kotlinx.coroutines.delay(ChallengeController.SCORE_SHOWN_MS)
+            settled = true
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             // LP-PETITS: with a large text, two lines of 10 sp whole in Arabic too (its lines are the tallest).
             val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
@@ -511,10 +522,11 @@ internal fun ChallengePanel(
                 )
                 // LP-23: the project's tempo is out of the challenge's (80 to 120): the panel says why it plays at another
                 // one. Beside ✕, in the title's height: a line of its own pushed « À moi ! » out of the finger's reach.
-                val played = screenBpm?.let(::challengeBpm)
-                if (c != null && played != null && Math.round(screenBpm) != Math.round(played)) {
+                // P-20, N-padlive-2: a try under way keeps its tempo, the project's moved or not: the line stays with it.
+                val played = if (ui is ChallengeUi.Listening || ui is ChallengeUi.YourTurn) c?.bpm else screenBpm?.let(::challengeBpm)
+                if (c != null && screenBpm != null && played != null && Math.round(screenBpm) != Math.round(played)) {
                     com.pocketstudio.ui.FitText(
-                        tr("Joué à %1\$d BPM : un défi va de %2\$d à %3\$d.", Math.round(if (ui is ChallengeUi.Ready) played else c.bpm).toInt(), PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()),
+                        tr("Joué à %1\$d BPM : un défi va de %2\$d à %3\$d.", Math.round(if (beforeATry) played else c.bpm).toInt(), PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()),
                         Modifier.testTag("padlive_challenge_why"), MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp, letterSpacing = 0.sp), color = Neon.TextSecondary, maxLines = 2, min = 10.sp,
                     )
                 }
@@ -600,14 +612,14 @@ internal fun ChallengePanel(
                 // Lot F45, LP-38: the challenge's tempo in its frame, and « − » / « + » by 5 to slow it down for a try (the
                 // number hid when the project's tempo was over 120, and the tempo was only at the top of the screen, by 1).
                 // Not yet heard (or scored), the next try plays at the project's tempo as it is now: that is the number shown.
-                // Only before a try (the score's frame keeps its height: the pads under it keep theirs).
-                val waiting = ui is ChallengeUi.Ready
+                // P-20, V2-273: before a try, and on a missed one (the one to slow down), once the score was seen ([ChallengeController.SCORE_SHOWN_MS]).
+                val waiting = beforeATry
                 val bpm = if (waiting) screenBpm?.let(::challengeBpm) ?: c.bpm else c.bpm
                 val nudge = LocalChallengeTempo.current ?: nudgeTempo
                 if (nudge != null && waiting) {
                     // From the number shown (a project at 150 plays the challenge at 120: « − » gives 115, not 145).
                     val from = Math.round(screenBpm ?: bpm).toInt()
-                    val to: (Int) -> Unit = { step -> nudge((bpm.toInt() + step).coerceIn(PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()) - from) }
+                    val to: (Int) -> Unit = { step -> if (settled) nudge((bpm.toInt() + step).coerceIn(PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()) - from) }
                     ChallengeTempoButton(Icons.Filled.Remove, tr("Moins vite"), "padlive_challenge_slower", bpm > PadChallenge.MIN_BPM) { to(-CHALLENGE_TEMPO_STEP) }
                     TempoLight(bpm, on = true)
                     ChallengeTempoButton(Icons.Filled.Add, tr("Plus vite"), "padlive_challenge_faster", bpm < PadChallenge.MAX_BPM) { to(CHALLENGE_TEMPO_STEP) }

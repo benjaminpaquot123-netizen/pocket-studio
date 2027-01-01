@@ -116,12 +116,20 @@ internal class P65GridLineTest : P65Screen() {
         for (pad in listOf("Caisse", "Charley")) {
             show { Box(Modifier.width(296.dp)) { TutoGridLine(bar = 0, bars = 4, pad = pad, here = 0, elsewhere = null, go = {}, copy = null) } }
             val said = nodes("tuto_grid_status").single().words()
-            if ("Rien à toucher" in said) wrong += "« $said », with ${onHits.first().first} ${onHits.first().second.id} asking for a touch there"
+            if (said != "$pad · Suis la consigne du tuto.") wrong += "« $said », with ${onHits.first().first} ${onHits.first().second.id} asking for a touch there"
         }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
 
-    /** The German catalogue says « der Clap » everywhere else: the lot's sentences say it too. */
+    /** Second fresh review: the Japanese line said « go on to the instruction », as if the step were elsewhere. */
+    @Test
+    fun theJapaneseLineSaysToFollowTheStep() {
+        I18n.lang = Lang.JA
+        val said = I18n.t("Suis la consigne du tuto.")
+        assertTrue(said, "指示に従" in said && "進" !in said)
+    }
+
+    /** The German catalogue says « der Clap » nearly everywhere (two sentences of tuto_rep3.json aside): the lot's sentences say it too. */
     @Test
     fun theGermanClapKeepsItsGender() {
         val keys = steps().map { it.second.text }.filter { "clap" in it && Regex("^Écoute (la Montée|le Drop 2)").containsMatchIn(it) }.toSet()

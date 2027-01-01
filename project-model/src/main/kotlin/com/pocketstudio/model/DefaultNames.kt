@@ -60,6 +60,7 @@ object DefaultNames {
      * name of [EXACT]: a track the user called so is never translated; only a pad's « Reste 2 » is ([shownSample]).
      */
     private val STEMS = listOf("Batterie", "Basse", "Reste", "Autres", "Voix")
+    private const val REST = "Reste"
 
     /** The stems as the versions before the dot named them ([oldStemPad]): never « Reste », a name of the user's then. */
     private val OLD_STEMS = STEMS - "Reste"
@@ -240,6 +241,8 @@ object DefaultNames {
             val base = name.removePrefix(FROZEN)
             return if (isDefault(base) || shown(base) != base) FROZEN + shown(base) else name
         }
+        // S-66-4: the track of what a separated song has left, its number always there (« Reste » alone is the user's).
+        stemCut.matchEntire(name)?.destructured?.let { (base, n) -> if (base == REST) return "${tr("Reste")} $n" }
         // A copy of a default name ("Basse 2"), or "Mon projet 3".
         trailingNumber.matchEntire(name)?.let { m ->
             val (base, n) = m.destructured
@@ -248,6 +251,24 @@ object DefaultNames {
         }
         return name
     }
+
+    /** The app's packs (« Sélection House »), as the catalogues name them. */
+    private val packs: List<String> by lazy { I18n.table(Lang.EN).keys.filter { it.startsWith(PACK) } }
+    private const val PACK = "Sélection "
+
+    /**
+     * A kit's name as shown. S-66-4: a pack's that an older version cut when it saved it (« Sélection Reggaeton… », or its
+     * first [OLD_KIT_ROOM] letters) is found again when only one pack begins so.
+     */
+    private fun packShown(kit: String): String {
+        val start = kit.removeSuffix("…")
+        val cut = start != kit || kit.length == OLD_KIT_ROOM
+        val first = (if (cut && start.startsWith(PACK)) packs.singleOrNull { it.startsWith(start) } else null) ?: kit
+        return tr(first)
+    }
+
+    /** What the versions before « … » kept of a kit's name. */
+    private const val OLD_KIT_ROOM = 18
 
     /** One of [KIT_PADS] as shown: the cymbal, saved « Crash » in a kit's sounds, has the pad's own name, the one the courses say (V1-265). */
     private fun kitWord(rest: String): String = if (rest == "Crash") tr("Cymbale") else tr(rest)
@@ -268,7 +289,7 @@ object DefaultNames {
             val first = name.substring(0, cut)
             val rest = name.substring(cut + JOIN.length)
             if (first in STEMS && rest.isNotEmpty()) return tr(first) + JOIN + rest
-            if (rest in KIT_PADS) return tr(first) + JOIN + kitWord(rest)
+            if (rest in KIT_PADS) return packShown(first) + JOIN + kitWord(rest)
             if (first in KIT_PADS && rest.isNotEmpty()) return kitWord(first) + JOIN + rest
         }
         // The cymbal the assistant shapes for its pad.

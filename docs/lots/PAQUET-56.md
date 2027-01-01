@@ -55,6 +55,7 @@ Une porte lit d'abord les branches distantes : celle de T18-09, seule, a été r
 | 12 | P-68 | `77dea8c4d9` | oui : 31 tests et 120 du modèle, 0 rouge ; balayage du tuto neuf, 0 bloqué, 0 grave | 1208 : 12 « fusion sans trace » et 16 dettes |
 | 13 | P-49 | `dc857fc72f` | oui : 62 tests, 0 rouge | mesuré avec le suivant |
 | 14 | P-14 | `d5c0e1240e` | oui : 279 tests, 0 rouge, 1 sauté ; 17 du modèle, 2 rouges attendus (formes plurielles pl et ar, ôtées par P-57) | 1210 : 14 « fusion sans trace » et les 16 mêmes dettes |
+| 15 | P-57 | `656eea8666` | oui : 234 tests, 1 rouge connu (`CountWordsTest`, venu de P-41, réparé ci-dessous) ; 19 du modèle, 0 rouge | 1212 : 15 « fusion sans trace » et 17 dettes (en plus : `fe1558db47`) |
 
 Chaque relais a sa relecture neuve (0 bloquant, 0 grave), écrite dans la relecture du lot, « Relais du paquet 56 ».
 
@@ -72,6 +73,12 @@ Mesuré sur la pile entière (tête relayée de P-14, avec P-35, P-41, P-08, P-1
 - P-41 : 19adf5478e, 2248b6771c, 7ca4fb139b, e2c76f12cc, a2bbefb6c4, 007b091d22.
 - P-08 : a5e892bec3.
 Cause commune : le vert ne nomme pas le test de son rouge. Elles se paient comme au paquet 53 : de vieux couples rouge et vert, rejoués pour de vrai, test entier au parent puis au vert.
+
+## Corrections du paquet
+Relues à neuf : `docs/audits/ultra/paquet-56-corrections-relecture.md`, 0 bloquant, 0 grave, 2 mineurs.
+- `abd00e129a` : `CountWordsTest` connaît la limite en minutes de l'import d'un pack (toujours 2, jamais 1) ; les 105 classes neuves ont leur durée mesurée. Plan relu : 9 lots de 26,7 min, 2785 classes attendues, aucune sans durée. `shards.py selftest` et `policy` verts.
+- `70e1fae2c0` : `P38MidiImportTest`, remède de `p-14-rapport.md`. La lecture du fichier attend maintenant que la piste soit touchée, au lieu de courir contre le disque. Assertions inchangées.
+- `9c7194106e` : l'intégration (`4b4b5e3e9e`, papiers seuls) fusionnée.
 
 ## Pour le chef
 - S-t1804-3 (dit « non pris » par P-08) et S-77-1 (dit « non pris » par P-41) sont déjà traités par P-34, entré au paquet 55 : ne pas les rouvrir.

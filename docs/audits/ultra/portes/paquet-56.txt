@@ -103,3 +103,5 @@ filtre: p 57 P57ReecouterPerfTest
 filtre: p 57 P57TropCourteTest
 filtre: p 57 P57VersionFeuilleTest
 filtre: p 57 P57VersionRevientTest
+correction: abd00e129a3a026387ccad3e344c0aca0b867c33 limite en minutes dans CountWordsTest (rouge venu de P-41) et durées des 105 classes neuves, demandé par le chef, relu dans paquet-56-corrections-relecture.md
+correction: 70e1fae2c02772c4e954c4ead1b052068e84a743 remède de P38MidiImportTest (test seul), permis par la fiche, relu dans paquet-56-corrections-relecture.md

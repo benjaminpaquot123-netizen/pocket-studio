@@ -1,0 +1,8 @@
+parent: ce153ed4bdfc0c7768d87ad90872fe1ea781915a
+test: P55PadsTest#thePadBeingChosenIsNamedByItsPageAndNumber
+test: P55PadsTest#theOpenPadIsNamedByItsPageAndNumber
+test: P55PadPrisTest#aBusyLivePadIsNamedByItsPageAndNumber
+rejoué : 2027-01-01, dépôt propre à ce153ed4bdfc0c7768d87ad90872fe1ea781915a, gradle-file.sh, les classes entières : 4 tests, 3 rouge(s) :
+- thePadBeingChosenIsNamedByItsPageAndNumber : « java.lang.AssertionError: the pad by its page »
+- theOpenPadIsNamedByItsPageAndNumber : « java.lang.AssertionError: the pad by its page »
+- aBusyLivePadIsNamedByItsPageAndNumber : « java.lang.AssertionError »

@@ -8,5 +8,6 @@
   "Mesure %1$d · case %2$d": "Ölçü %1$d · kutu %2$d",
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Yeni pattern: eskisinin yerine geçti; 🔒 kutuların aynı kaldı.",
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Boşaltmak için üstü çizili bir kutuya, değiştirmek için başka bir kutuya dokun. Dolu renk = daha güçlü, ⌒ = nota bir sonrakine kayar, – = sessizlik.",
-  "Le bouton « %s » écrit la ligne demandée.": "“%s” düğmesi istenen çizgiyi yazar."
+  "Le bouton « %s » écrit la ligne demandée.": "“%s” düğmesi istenen çizgiyi yazar.",
+  "n° %s": "no. %s"
 }

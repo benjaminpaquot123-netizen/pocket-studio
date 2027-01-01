@@ -8,5 +8,6 @@
   "Mesure %1$d · case %2$d": "Takt %1$d · pole %2$d",
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Nowy pattern: zastępuje stary, oprócz twoich pól 🔒, które się nie zmieniły.",
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Dotknij przekreślonego pola, aby je opróżnić, innego, aby je zmienić. Pełny kolor = głośniej, ⌒ = nuta przechodzi płynnie do następnej, – = pauza.",
-  "Le bouton « %s » écrit la ligne demandée.": "Przycisk „%s” zapisuje linię, o którą chodzi."
+  "Le bouton « %s » écrit la ligne demandée.": "Przycisk „%s” zapisuje linię, o którą chodzi.",
+  "n° %s": "nr %s"
 }

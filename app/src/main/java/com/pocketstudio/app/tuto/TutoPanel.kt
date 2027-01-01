@@ -975,7 +975,8 @@ fun TutoKitCard(
 private fun PlayMineButton(actions: TutoActions, playing: Boolean) {
     Button(onClick = actions.playMine, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("tuto_end_play")) {
         Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-        Text(" " + if (playing) tr("Arrêter") else tr("Écouter mon morceau"), maxLines = 1)
+        // P-11, S-n11-3: on two lines rather than cut in big text.
+        WholeWordsText(" " + if (playing) tr("Arrêter") else tr("Écouter mon morceau"), textAlign = TextAlign.Center)
     }
 }
 
@@ -2038,12 +2039,12 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
 /** C18T-53, V1-263: the part too many at the song's start, in a few words ([TutoUi.tooMany]). */
 private fun tooManyWords(label: String): String = tr("« %s » en trop au début", Scene.shownLabel(label))
 
-/** CMA-70: « Je le fais » on the folded line after « Montre-moi », one touch. */
+/** CMA-70: « Y aller » on the folded line after « Montre-moi », one touch (P-11, S-n11-3: « Je le fais » did not say that it only leads there). */
 @Composable
 private fun DoChip(onClick: () -> Unit) {
     TextButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp).testTag("tuto_demo_do")) {
         Icon(Icons.Filled.TouchApp, contentDescription = null, modifier = Modifier.size(18.dp))
-        Text(" " + tr("Je le fais"), fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(" " + tr("Y aller"), fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 
@@ -2431,7 +2432,8 @@ private fun EndCard(ui: TutoUi, actions: TutoActions, names: (String) -> String 
 
 /**
  * Whether « ← », the secondary buttons ([words]) and the way on ([nextWords]) fit on one row with each button's
- * longest word whole at the smallest size [com.pocketstudio.ui.WholeWordsText] would shrink it to.
+ * longest word whole at the smallest size [com.pocketstudio.ui.WholeWordsText] would shrink it to, and (P-11, S-n11-3)
+ * the secondary buttons' words on two lines.
  */
 @Composable
 private fun besideFits(words: List<String>, nextWords: String): Boolean {
@@ -2454,7 +2456,18 @@ private fun besideFits(words: List<String>, nextWords: String): Boolean {
             val room = (width - 28.dp - ARROW_WORD_WIDTH - 6.dp * (words.size + 1)).toPx()
             // Tour 9 (F014 under F004): the buttons and the way on share the row evenly (each weighs one): each fits its share.
             val share = room / (words.size + 1)
-            (buttons + next).all { it <= share }
+            // The lines a label takes at that size, its words going to the next one as the text does.
+            fun lines(label: String): Int {
+                val width = share - (18.dp + 6.dp + 10.dp * 2 + 2.dp).toPx()
+                var line = ""
+                var count = 1
+                for (word in label.split(' ', '\u00A0').filter { it.isNotBlank() }) {
+                    val longer = "$line $word"
+                    if (line.isNotEmpty() && px(longer) * floor > width) { count++; line = word } else line = longer
+                }
+                return count
+            }
+            (buttons + next).all { it <= share } && words.all { lines(it) <= 2 }
         }
     }
 }

@@ -8,5 +8,6 @@
   "Mesure %1$d · case %2$d": "Compás %1$d · casilla %2$d",
   "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Patrón nuevo: sustituye al anterior, salvo tus casillas 🔒, que no han cambiado.",
   "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Toca una casilla tachada para vaciarla, otra para cambiarla. Color lleno = más fuerte, ⌒ = la nota se desliza hacia la siguiente, – = silencio.",
-  "Le bouton « %s » écrit la ligne demandée.": "El botón “%s” escribe la línea pedida."
+  "Le bouton « %s » écrit la ligne demandée.": "El botón “%s” escribe la línea pedida.",
+  "n° %s": "n.º %s"
 }

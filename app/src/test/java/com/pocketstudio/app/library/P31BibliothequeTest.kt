@@ -165,7 +165,7 @@ class P31BibliothequeTest {
     @Test
     fun everythingIsThereAndThePacksDoNotMove() {
         ui = ui.copy(packs = PacksUi(IndexState.Ready(PackIndex(ids.map { entry(it) })), seen = ids.toSet()))
-        show(LibraryActions(downloadAll = { ui = ui.copy(packs = ui.packs.copy(queue = QueueUi(0, ids.size, "Pack a", 0f))) }))
+        show(LibraryActions(downloadAll = { ui = ui.copy(packs = ui.packs.copy(queue = QueueUi(0, ids.size, "Pack a", 0f, ids.toSet()))) }))
         compose.onNodeWithTag("library_download_all").performScrollTo().performClick()
         compose.onNodeWithTag("library_all_confirm").performClick()
         compose.onNodeWithTag("library_pack_d").performScrollTo()
@@ -191,7 +191,7 @@ class P31BibliothequeTest {
         ui = ui.copy(packs = ui.packs.copy(downloading = emptyMap(), message = "Le pack « Pack b » n'a pas pu être téléchargé."))
         compose.waitForIdle()
         assertEquals("one download", before, gap(), 0.5f)
-        ui = ui.copy(packs = ui.packs.copy(message = null, queue = QueueUi(0, ids.size, "Pack a", 0f)))
+        ui = ui.copy(packs = ui.packs.copy(message = null, queue = QueueUi(0, ids.size, "Pack a", 0f, ids.toSet())))
         compose.waitForIdle()
         assertTrue("control: the queue holds it too", gap() > before)
         ui = ui.copy(packs = ui.packs.copy(queue = null, message = "Téléchargement arrêté"))
@@ -203,7 +203,7 @@ class P31BibliothequeTest {
     @Test
     fun afterTheQueueNoHoleIsLeftUnderThePacks() {
         var opening by mutableStateOf(0)
-        ui = ui.copy(packs = PacksUi(IndexState.Ready(PackIndex(ids.map { entry(it) })), seen = ids.toSet(), queue = QueueUi(0, ids.size, "Pack a", 0f)))
+        ui = ui.copy(packs = PacksUi(IndexState.Ready(PackIndex(ids.map { entry(it) })), seen = ids.toSet(), queue = QueueUi(0, ids.size, "Pack a", 0f, ids.toSet())))
         compose.setContent {
             androidx.compose.runtime.key(opening) {
                 CompositionLocalProvider(LocalFoldStore provides remember { MemoryFoldStore() }) { PocketStudioTheme { LibraryScreen(ui, LibraryActions()) } }

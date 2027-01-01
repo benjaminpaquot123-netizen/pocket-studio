@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -61,7 +62,10 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -195,7 +199,11 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             LaunchedEffect(unstarred) { if (unstarred != null) { kotlinx.coroutines.delay(TIME_TO_UNDO_MS); unstarred = null } }
             // The list ends above the notice, however many lines it takes.
             var noticeHeight by remember { mutableIntStateOf(0) }
-            val underList = if (notice != null || ready != null || unstarred != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
+            val underNow = if (notice != null || ready != null || unstarred != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
+            // V2-372: a notice that goes takes no room back under the last packs: they would come down under the finger.
+            val widestUnder = remember { floatArrayOf(0f) }
+            widestUnder[0] = maxOf(widestUnder[0], underNow.value)
+            val underList = widestUnder[0].dp
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
             Column(
                 Modifier.fillMaxSize().testTag("library_list").verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = underList),
@@ -251,7 +259,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                     soundsAt = it.positionInParent().y.toInt()
                     // V2-372: a pack that lands brings its folders up here; the packs under the finger stay where they are.
                     val phone = ui.packs.installed.map { p -> p.id }
-                    if (phone != soundsRoom.packs && soundsRoom.height > 0 && packsTouched && packsAt - scroll.value < scroll.viewportSize) {
+                    if (phone != soundsRoom.packs && soundsRoom.height > 0 && (packsTouched && packsAt - scroll.value < scroll.viewportSize || packsAt in 1..scroll.value)) {
                         scroll.dispatchRawDelta((it.size.height - soundsRoom.height).toFloat())
                     }
                     soundsRoom.packs = phone
@@ -331,13 +339,13 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             modifier = Modifier.floatingNotice(Neon.Amber).padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_message"),
                         )
                     }
-                    unstarred?.let { o ->
-                        Row(Modifier.floatingNotice(Neon.TextSecondary).padding(start = 12.dp, end = 4.dp).testTag("library_unstarred"), verticalAlignment = Alignment.CenterVertically) {
+                    unstarred?.let { option ->
+                        Row(Modifier.floatingNotice(Neon.TextSecondary).padding(start = 12.dp, end = 4.dp).testTag("library_unstarred").semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                tr("« %s » retiré des favoris.", tr(o.name.substringBefore(" · "))),
+                                tr("« %s » retiré des favoris.", tr(option.name.substringBefore(" · "))),
                                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).padding(vertical = 8.dp),
                             )
-                            TextButton(onClick = { unstarred = null; actions.toggleFavorite(o.ref) }, modifier = Modifier.testTag("library_unstarred_undo")) { Text(tr("Annuler")) }
+                            TextButton(onClick = { unstarred = null; actions.toggleFavorite(option.ref) }, modifier = Modifier.testTag("library_unstarred_undo")) { Text(tr("Annuler")) }
                         }
                     }
                 }
@@ -358,8 +366,6 @@ private fun Modifier.floatingNotice(color: androidx.compose.ui.graphics.Color): 
 private class HeldRoom {
     var height = 0
     var width = 0
-    /** Its pack was on the phone. */
-    var installed = false
     /** The packs on the phone when it was that tall. */
     var packs: List<String> = emptyList()
 }
@@ -731,20 +737,20 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String
                         Text(" " + if (all.size == 1) tr("Tout télécharger (1 pack, %s)", size) else tr("Tout télécharger (%1\$d packs, %2\$s)", all.size, size))
                     }
                 }
-                // What the queue brings: « Tout compléter » leaves the packs already seen out.
-                val coming = packs.queue?.let { q -> packs.toComplete.takeIf { it.size == q.count } ?: all }.orEmpty().map { it.id }.toSet()
-                sortedForReading(index.index.packs).forEach { entry ->
+                val coming = packs.queue?.ids.orEmpty()
+                val sorted = remember(index.index, com.pocketstudio.model.i18n.I18n.lang) { sortedForReading(index.index.packs) }
+                sorted.forEach { entry ->
                     val installed = packs.installed.any { it.id == entry.id }
                     val progress = packs.downloading[entry.id]
                     val outdated = entry.id in packs.outdated
                     val shows = installed && progress == null && !(outdated && packs.queue == null)
                     // V2-372: what a pack brings (its links, « C'est prêt ») has its room as soon as it is asked for: its
-                    // end moves no other pack. Deleted: the room goes with it.
+                    // end moves no other pack. Deleted, stopped or failed: the room goes, no hole stays.
                     val room = remember(entry.id) { HeldRoom() }
-                    if (room.installed && !installed) room.height = 0
-                    room.installed = installed
+                    val awaited = progress != null || entry.id in coming
+                    if (!installed && !awaited) room.height = 0
                     Column(Modifier.fillMaxWidth().holdsRoom(room), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("library_pack_${entry.id}")) {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 48.dp).testTag("library_pack_${entry.id}")) {
                         Column(Modifier.weight(1f)) {
                             Text(tr(entry.name))
                             Text(
@@ -777,12 +783,13 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, arrived: Set<String
                             modifier = Modifier.testTag("library_show_${entry.id}"), icon = Icons.Filled.LibraryMusic,
                         )
                         PackKitLink(entry.id, entry.name, packs, actions.useKit)
-                    } else if (progress != null || entry.id in coming) {
+                    } else if (awaited) {
                         LinkRow(tr("Voir ses sons"), onClick = {}, modifier = Modifier.clearAndSetSemantics {}, icon = Icons.Filled.LibraryMusic, enabled = false)
                         if (actions.useKit != null && !com.pocketstudio.model.MultiInstruments.isInstrument(entry)) {
                             KitRow(entry.name, Modifier.onlyItsRoom()) {}
                         }
-                        PackReadyLine(entry.name, "", Modifier.onlyItsRoom())
+                        // « C'est prêt » is never said of what the queue brings.
+                        if (progress != null) PackReadyLine(entry.name, "", Modifier.onlyItsRoom())
                     }
                     // T18-17, V2-064: said again where « Télécharger » was just touched.
                     if (entry.id in arrived) PackReadyLine(entry.name, "library_ready_${entry.id}")

@@ -128,7 +128,7 @@ data class PacksUi(
 }
 
 /** The download-all queue: [done] of [count] packs, [fraction] of all the bytes, the pack [current]ly coming. */
-data class QueueUi(val done: Int, val count: Int, val current: String?, val fraction: Float)
+data class QueueUi(val done: Int, val count: Int, val current: String?, val fraction: Float, /** The packs it brings. */ val ids: Set<String> = emptySet())
 
 /** One line of the beat in the assistant: used or not, the category shown, the chosen sound ([chosen]: by the user). */
 data class WizardRow(val enabled: Boolean, val category: String, val sound: SoundOption?, val chosen: Boolean = false)
@@ -470,20 +470,21 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         if (ui.index !is IndexState.Ready || ui.queue != null) return
         val entries = (if (complete) ui.toComplete else ui.toDownload).filter { it.id !in ui.downloading }
         if (entries.isEmpty()) return
+        val ids = entries.map { it.id }.toSet()
         queueStop.set(false)
         waiting.clear()
         saidBefore = null
         queueFailed.clear()
         if (ui.downloading.isEmpty()) failedTogether.clear()
         trouble = null
-        _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f), message = said()) }
+        _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f, ids), message = said()) }
         viewModelScope.launch {
             val app = getApplication<Application>()
             val there = readInstalled()
             val queue = com.pocketstudio.model.PackQueue({ e, progress, cancelled -> if (!already(e, there)) PackStore.install(app, e, progress, cancelled) })
             val result = withContext(Dispatchers.IO + NonCancellable) {
                 queue.run(entries, queueStop::get) { p ->
-                    _packs.update { it.copy(queue = QueueUi(p.done, p.count, p.current?.name, p.fraction)) }
+                    _packs.update { it.copy(queue = QueueUi(p.done, p.count, p.current?.name, p.fraction, ids)) }
                 }
             }
             packChanges++

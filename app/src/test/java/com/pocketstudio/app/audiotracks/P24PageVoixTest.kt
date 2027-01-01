@@ -191,4 +191,51 @@ class P24PageVoixTest {
         compose.waitForIdle()
         compose.onNodeWithText("à partir de C", substring = true).assertDoesNotExist()
     }
+
+    // S-02-5: « Je finis une prise : « Ta prise est gardée » s'affiche à chaque fois, même si l'écriture tarde. »
+
+    /** The take ends, « saving » comes [late] frames after, then its sound. */
+    private fun takeWritten(late: Int, clip: AudioClip?) {
+        fun page(clip: AudioClip?, singing: Boolean, saving: Boolean) =
+            AudioTracksUi(listOf(AudioTrack(0, "Voix", clip = clip)), recording = if (singing) AudioRecordingUi(0, waiting = false, seconds = 3f) else null, saving = saving)
+        show(page(null, singing = true, saving = false))
+        if (late > 0) {
+            ui.value = page(null, singing = false, saving = false)
+            compose.waitForIdle()
+            compose.mainClock.advanceTimeBy(16L * late)
+            compose.waitForIdle()
+        }
+        ui.value = page(null, singing = false, saving = true)
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(3_000)
+        compose.waitForIdle()
+        ui.value = page(clip, singing = false, saving = false)
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1_500)
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun aTakeWrittenLateIsSaidKept() {
+        takeWritten(late = 20, first)
+        compose.onNodeWithTag("audio_kept_0").assertExists()
+        assertTrue("in sight", inSight("audio_kept_0"))
+    }
+
+    @Test
+    fun control_aTakeWrittenAtOnceIsSaidKept() {
+        takeWritten(late = 0, first)
+        compose.onNodeWithTag("audio_kept_0").assertExists()
+    }
+
+    /** A take thrown away is never said kept, even when a take of its number comes back later (Rétablir). */
+    @Test
+    fun control_aTakeThrownAwayIsNeverSaidKept() {
+        takeWritten(late = 20, null)
+        compose.mainClock.advanceTimeBy(5_000)
+        ui.value = AudioTracksUi(listOf(AudioTrack(0, "Voix", clip = first)))
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1_500)
+        compose.onNodeWithTag("audio_kept_0").assertDoesNotExist()
+    }
 }

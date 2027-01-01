@@ -31,7 +31,7 @@ Cause : `endSongFollow()`, `app/src/main/java/com/pocketstudio/app/rhythm/RvmLis
 Essayé ici sans être commité : un test du temps touché seul est rouge sans ces lignes, vert avec.
 
 ## Anciens tests changés
-1. `C18t85GelTest#control_theInstrumentTakesOverFromItsFrozenSoundWhenThePartLoops`. Ancien geste : `{ it.addTrack() }` ; nouveau : `{ it.toggleHit(1, 4); it.addTrack() }`. Phrase qui le remplace (`p-35-rapport.md`, l. 9) : « Une piste vide ne compte plus dans la longueur suivie par la chanson (S-85-1), tant que la partie montrée est celle qu'on entend ». Le nombre attendu (2) ne change pas.
+1. `C18t85GelTest#control_theInstrumentTakesOverFromItsFrozenSoundWhenThePartLoops`. Ancien geste : `{ it.addTrack() }` ; nouveau : `{ it.toggleHit(1, 4); it.addTrack() }`. Phrase qui le remplace (`docs/decisions/p-35.md`, l. 9) : « Une piste vide ne compte plus dans la longueur suivie par la chanson (S-85-1), tant que la partie montrée est celle qu'on entend ». Le nombre attendu (2) ne change pas.
 2. `C18t89LimitsTest#aPlaitsOrA303SoundReplacedCanBeBroughtBack` et `#undoIsNotOfferedWithTheSameWordsSaidOfAnotherSound`. Ancien : `assertTrue(vm.favoritesBackWith(vm.notice.value))` tout de suite ; nouveau : la même vérification, attendue. Phrase (S-21-5) : « Je garde un son et l'écriture rate : je ne lis pas « gardé » d'abord. » Rien n'est retiré ; après l'écriture du son 303, trois vérifications de plus. Ces deux tests ne vérifient pas eux-mêmes que « gardé » attend l'écriture : `P41SonsGardesTest` le fait.
 3. `HumanRemixJourneyTest#aSongsVoiceGoesIntoTheProjectWithTouchesOnly`. Le message « … est sur le pad live 1 » est la réponse normale de l'action d'avant, pas un texte fautif : il couvrait « Découper ». Le parcours glisse donc la page jusqu'à dégager le bouton, comme le veut S-46-5, puis vérifie en plus que la planche se ferme.
 
@@ -72,7 +72,7 @@ chemin: Sons gardés, son 303 remplacé puis ramené | test: C18t89LimitsTest#aP
 - `5543d7638bfe8854c9e6b438767543fb8f3caf46` vert: REP-PAQUET-56 every action of the board's card stays in reach under a message with « Voir » (RepPaquet56BoardTest#everyActionIsReachableUnderAMessageWithSeeInProLargeText, #everyActionIsReachableUnderAMessageWithSeeInProLargestText, #everyActionIsReachableUnderAMessageWithNoStretchInProLargestText)
 
 Preuves : `docs/audits/ultra/rouges-constates/<sha du vert>/`. Les 7 tests ont d'abord été rejoués sur la base : 7 rouges sur 7.
-- Deux couples ne suivent pas l'ordre simple. Le premier test de `33ce4ad36` demandait trop : réécrit dans `059f90ec5`. Le test du rouge `6ce98e9b3` était en fait **vert** à ce commit ; c'est `2dabcff74` (un commit de test) qui le rend rouge, et c'est sur lui que la preuve est faite.
+- Trois couples ne suivent pas l'ordre simple. Le premier test de `33ce4ad36` demandait trop : réécrit dans `059f90ec5`. Le test du rouge `6ce98e9b3` était en fait **vert** à ce commit ; c'est `2dabcff74` (un commit de test) qui le rend rouge, et c'est sur lui que la preuve est faite. Le rouge `eb42e2e1c` était rouge (4 sur 8), puis `33aa036e1` a précisé son critère (7 rouges sur 10) : la preuve est faite sur ce dernier.
 - Deux corrections réparent ma première version de la planche (`68843fdc1`) : `b569d05f7` (message illisible à 200 %, vu par `RepPlancheBoardTest`) et `5543d7638` (actions couvertes par un message avec « Voir », vu par la première relecture).
 
 ## Captures regardées en entier (jamais commitées)
@@ -80,7 +80,7 @@ Planche avec un message, à deux positions de la page chaque fois : Pro 411 × 2
 
 ## À savoir
 - Planche : jusqu'à « OK », le message peut couvrir le titre, « Tout voir » et « Aimant » (comme depuis P-49), jamais « Retour ».
-- Page très courte (Pro, Guide ouvert) : pendant qu'on fait glisser, le message peut passer un moment sur « Sur un pad » ; on continue de glisser et il se dégage. Une ligne se lit à la fois, « ↓ La suite » pour le reste.
+- Page très courte (Pro avec le Guide ouvert ; d'après le calcul, aussi 480 dp à 200 %) : pendant qu'on fait glisser, le message peut passer un moment sur « Sur un pad » ; on continue de glisser et il se dégage. Une ligne se lit à la fois, « ↓ La suite » pour le reste.
 - À 200 % en Pro, la page ne montre qu'environ 42 dp : « Découper » n'y tient pas en entier, même sans message. Limite déjà là avant le lot.
 - Découpe, mineurs laissés : ↶ ne remet pas à jour « piste regardée » (après ↶ vers la piste ouverte, un envoi refusé peut ne rien garder à l'atelier) ; une piste atteinte en mode « Phrases » compte comme regardée ; fermer puis rouvrir la découpe sur la basse la compte comme ouverte.
 - Planche, non essayé : écriture de droite à gauche ; « Voir » dans une langue longue à 200 %.

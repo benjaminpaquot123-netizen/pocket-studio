@@ -57,7 +57,7 @@ class RepGelPadsTabTest {
             lang = l
             I18n.lang = l
             compose.waitForIdle()
-            CutWords.under(compose, "rep_gel").filter { "live_tab_Pads" in it }.map { "${l.code}: $it" }
+            CutWords.under(compose, "rep_gel").filter { "live_tab_Pads" in it.toString() }.map { "${l.code}: $it" }
         }
         assertEquals(emptyList<String>(), cut)
     }

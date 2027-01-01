@@ -80,6 +80,18 @@ class P58NamesTest {
         }
     }
 
+    /** S-90-4: a track an older version saved under its translated name. */
+    @Test
+    fun aTrackNamedByTheAppInAnotherLanguageIsSaidInMine() {
+        for (from in others) for (fr in listOf("Mélodie", "Accords", "Ma mélodie", "Souffle montant")) {
+            val old = said(from, fr)
+            for (l in Lang.entries) {
+                val mine = if (l == Lang.FR) fr else said(l, fr)
+                assertEquals("${from.code} → ${l.code}", mine, speaking(l) { DefaultNames.shown(old) })
+            }
+        }
+    }
+
     private companion object {
         val MARKS = setOf(Character.NON_SPACING_MARK.toInt(), Character.COMBINING_SPACING_MARK.toInt())
     }

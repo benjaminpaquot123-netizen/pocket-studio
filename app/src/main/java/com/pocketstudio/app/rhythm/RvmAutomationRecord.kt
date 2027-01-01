@@ -40,15 +40,19 @@ internal class CurveMemory {
     fun moved(target: AutoTarget, was: Project?, before: Project, depth: Int, after: Project, depthAfter: Int) {
         val at = android.os.SystemClock.uptimeMillis()
         val last = gestures.lastOrNull()?.takeIf { was != null && same(it.after, was) && at - it.at <= GESTURE_MS }
-        if (last != null && (target in last.targets || target in last.beside)) {
-            last.targets += target
-            last.after = after
-            last.depthAfter = depthAfter
-            last.at = at
+        // One finger on the XY pad moves two settings in one change: the second curve starts from the same project, its points already after the first's.
+        val pad = gestures.lastOrNull()?.takeIf { was != null && it.was === was }
+        val one = pad ?: last?.takeIf { target in it.targets || target in it.beside }
+        if (one != null) {
+            one.targets += target
+            one.was = was
+            one.after = after
+            one.depthAfter = depthAfter
+            one.at = at
             return
         }
         // Another knob turned with it: its own touch, the two turned together stay two at most.
-        gestures += Gesture(before, depth, after, depthAfter, at, mutableSetOf(target), last?.let { it.targets + it.beside }.orEmpty())
+        gestures += Gesture(before, depth, after, depthAfter, at, mutableSetOf(target), last?.let { it.targets + it.beside }.orEmpty(), was)
         if (gestures.size > GESTURES) gestures.removeFirst()
     }
 
@@ -62,8 +66,8 @@ internal class CurveMemory {
     fun same(kept: Project, p: Project): Boolean =
         kept === p || kept == p || kept.scene != p.scene && p.switchScene(kept.scene) == kept
 
-    /** One gesture: the project [before] it ([depth] undo steps) and [after] it; [beside]: the settings moved along with it. */
-    class Gesture(val before: Project, val depth: Int, var after: Project, var depthAfter: Int, var at: Long, val targets: MutableSet<AutoTarget>, val beside: Set<AutoTarget>)
+    /** One gesture: the project [before] it ([depth] undo steps) and [after] it; [beside]: the settings moved along with it; [was]: the project just before its last move. */
+    class Gesture(val before: Project, val depth: Int, var after: Project, var depthAfter: Int, var at: Long, val targets: MutableSet<AutoTarget>, val beside: Set<AutoTarget>, var was: Project?)
 
     private companion object {
         /** As long without a move, the next one is a new gesture (as the undo steps of one knob). */

@@ -207,7 +207,8 @@ object MySoundLibrary {
         when {
             s.damaged -> _trouble.value = Trouble.LIST_DAMAGED
             done.isFailure -> _trouble.value = Trouble.NOT_WRITTEN
-            else -> _trouble.compareAndSet(Trouble.NOT_WRITTEN, null)
+            // What was read is over: the next change not kept is a new one.
+            else -> if (_trouble.compareAndSet(Trouble.NOT_WRITTEN, null)) shown = null
         }
     }
 

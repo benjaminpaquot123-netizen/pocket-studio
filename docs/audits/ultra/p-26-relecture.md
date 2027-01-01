@@ -1,6 +1,6 @@
 # P-26 : relecture neuve
 
-relu : 63024f8d3d688321c5b3b1583874de34b018dad6
+relu : e9050779f09647051876ff25494c64a3978e8605
 Faite par des lecteurs neufs, en lecture seule, l'un après l'autre : le lot entier à `591f79463`, ses corrections `591f79463..cb8438d483`, puis `cb8438d483..53cfc9309a`, le rapport à `2dbc06adeb`, le nom dans la fenêtre des effets `2dbc06adeb..adc315e043`, celui de la carte `adc315e043..a35f7ed453` (dernier code du lot, `861378368b`), et enfin le rapport et les décisions à `c95a833556`. Après ce dernier passage, seuls des mots du rapport et des décisions ont changé, à sa demande ; vérifiés par l'auteur, par aucun lecteur neuf.
 
 ## Trouvailles

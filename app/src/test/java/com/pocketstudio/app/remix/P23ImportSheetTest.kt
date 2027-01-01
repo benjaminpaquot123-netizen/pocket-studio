@@ -72,6 +72,22 @@ class P23ImportSheetTest {
         assertEquals("the bars asked, as shown", 8, asked!!.bars)
     }
 
+    /** V1-225: « Je touche « Mettre dans mon projet » : un message dit combien de pistes vides sont retirées. » */
+    @Test
+    fun theEmptyTracksThatGoAreCounted() {
+        show(Project(song = listOf(SongPart(scene = 0, bars = 8))))
+        assertTrue("nothing says the two empty tracks leave the list: « ${notes()} »", "2 pistes vides" in notes())
+    }
+
+    /** V1-225: with a beat written, only the instrument still empty goes. */
+    @Test
+    fun aTrackWithNotesIsNotCounted() {
+        val p = Project(song = listOf(SongPart(scene = 0, bars = 8)))
+        val drums = p.drums.toggle(0, 0)
+        show(p.copy(drums = drums, scenes = p.scenes.map { it.copy(drums = drums) }))
+        assertTrue("« ${notes()} »", "1 piste vide" in notes())
+    }
+
     private fun bounds(tag: String): Rect = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
 
     private fun wordsWhole(tag: String): Boolean {

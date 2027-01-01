@@ -1,0 +1,4 @@
+parent: c8f63078a84b03408aa618044cc02c7d49031638
+test: P55CoupureDiteTest#cuttingATrackInARepeatedPartSaysWhichOne
+rejoué : 2027-01-01, dépôt propre à c8f63078a84b03408aa618044cc02c7d49031638, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) :
+- cuttingATrackInARepeatedPartSaysWhichOne : « java.lang.AssertionError: the two Refrains are told apart. Actual: « Batterie » ne joue plus dans « A · Refrain ». »

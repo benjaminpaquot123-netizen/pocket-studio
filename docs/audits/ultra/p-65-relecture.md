@@ -1,8 +1,8 @@
 # P-65 : relecture neuve
 
-relu : 3697d6103ab651a24cde46f283ff8f99000f1985
+relu : 1cc9508485e1d7ccb87ada819c79b18c3c43aec7
 
-Huit lecteurs neufs, en lecture seule, chacun sur le morceau écrit depuis le précédent : sept sur le code, le dernier sur le rapport et la décision confrontés au diff entier. Ils n'ont joué aucun test ni vu aucun écran ; les largeurs qu'ils donnent sont calculées, les mesures viennent des tests de l'équipe.
+Huit lecteurs neufs, en lecture seule, chacun sur le morceau écrit depuis le précédent : sept sur le code, le dernier sur le rapport et la décision confrontés au diff entier. Ils n'ont joué aucun test ni vu aucun écran ; les largeurs qu'ils donnent sont calculées, les mesures viennent des tests de l'équipe. Le dernier a lu jusqu'à 3697d6103a ; depuis, seul le rapport a changé (liste des fichiers de tests, lignes du pré-vol), vérifié par l'équipe.
 
 ## Trouvailles
 1. Grave (731fa005c..be58f42c9) : la ligne de la grille disait « Rien à toucher ici » à des étapes qui demandent un appui long sur un coup déjà posé. **corrigé**, avec son test (`P65GridLineTest`).

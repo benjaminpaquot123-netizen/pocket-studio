@@ -190,9 +190,12 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             val notice = listOfNotNull(ui.packs.message, trouble?.let(::troubleWords)).joinToString("\n").ifEmpty { null }
             // V2-372: « C'est prêt » floats there too: in the list, it pushed down what was under the finger.
             val ready = ui.packs.readyNote
+            // V1-168: the star just taken off, said a while with « Annuler ».
+            var unstarred by remember { mutableStateOf<SoundOption?>(null) }
+            LaunchedEffect(unstarred) { if (unstarred != null) { kotlinx.coroutines.delay(TIME_TO_UNDO_MS); unstarred = null } }
             // The list ends above the notice, however many lines it takes.
             var noticeHeight by remember { mutableIntStateOf(0) }
-            val underList = if (notice != null || ready != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
+            val underList = if (notice != null || ready != null || unstarred != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
             Column(
                 Modifier.fillMaxSize().testTag("library_list").verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = underList),
@@ -282,7 +285,10 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                         ShelfBrowserActions(
                             preview = { actions.preview(it.ref) },
                             choose = { actions.use(it.asPlaced()) },
-                            toggleFavorite = { actions.toggleFavorite(it.ref) },
+                            toggleFavorite = { o ->
+                                unstarred = o.takeIf { keyOf(it.ref) in ui.favorites }
+                                actions.toggleFavorite(o.ref)
+                            },
                         ),
                     )
                     if (shelves.isEmpty() && !mineOfKind) {
@@ -313,7 +319,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 })
                 }
             }
-            if (notice != null || ready != null) {
+            if (notice != null || ready != null || unstarred != null) {
                 Column(
                     Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { noticeHeight = it.height }.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -324,6 +330,15 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.floatingNotice(Neon.Amber).padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_message"),
                         )
+                    }
+                    unstarred?.let { o ->
+                        Row(Modifier.floatingNotice(Neon.TextSecondary).padding(start = 12.dp, end = 4.dp).testTag("library_unstarred"), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                tr("« %s » retiré des favoris.", tr(o.name.substringBefore(" · "))),
+                                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+                            )
+                            TextButton(onClick = { unstarred = null; actions.toggleFavorite(o.ref) }, modifier = Modifier.testTag("library_unstarred_undo")) { Text(tr("Annuler")) }
+                        }
                     }
                 }
             }
@@ -617,6 +632,9 @@ internal fun MySoundEditor(s: com.pocketstudio.model.MySound, actions: LibraryAc
 
 /** How long a notice about the user's own sounds stays on the screen before it counts as read. */
 private const val TIME_TO_READ_MS = 1_000L
+
+/** V1-168: how long « Annuler » stays after a star taken off. */
+private const val TIME_TO_UNDO_MS = 8_000L
 
 /** Whether this screen's activity goes away only to come back (a configuration change). */
 private tailrec fun android.content.Context.isRebuilding(): Boolean = when (this) {

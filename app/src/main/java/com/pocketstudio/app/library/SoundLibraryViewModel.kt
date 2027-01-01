@@ -913,6 +913,15 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** [ref] starred, or no longer. A full list keeps its stars and says so over whichever screen the ☆ was touched on (C18-rythme-433). */
     fun toggleFavorite(ref: SoundRef) {
         val key = keyOf(ref) ?: return
+        val stars = _favorites.value
+        // V1-168: « Annuler », or the ☆ touched again at once: the star back where it was, even in a full list.
+        unstarred?.let { (gone, at) ->
+            if (gone == key && key !in stars) {
+                unstarred = null
+                return keepStars(stars.take(at) + key + stars.drop(at))
+            }
+        }
+        unstarred = stars.indexOf(key).takeIf { it >= 0 }?.let { key to it }
         // The stars of a deleted pack wait for it without taking the room of the others.
         val packs = HashMap<String, Boolean>()
         val here = { k: String ->
@@ -923,8 +932,15 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             android.widget.Toast.makeText(getApplication(), full, android.widget.Toast.LENGTH_LONG).show()
             return
         }
-        _favorites.value = com.pocketstudio.model.SoundMarks.toggled(_favorites.value, key, here)
-        runCatching { marksPrefs().edit().putString("favorites", com.pocketstudio.model.SoundMarks.write(_favorites.value)).apply() }
+        keepStars(com.pocketstudio.model.SoundMarks.toggled(_favorites.value, key, here))
+    }
+
+    /** The star last taken off and its place, until another ☆ is touched (main thread). */
+    private var unstarred: Pair<String, Int>? = null
+
+    private fun keepStars(stars: List<String>) {
+        _favorites.value = stars
+        runCatching { marksPrefs().edit().putString("favorites", com.pocketstudio.model.SoundMarks.write(stars)).apply() }
     }
 
     // --- The live pads ready to play ------------------------------------------------------------

@@ -2361,6 +2361,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal val heldNotes = HashMap<Int, HeldNote>()  // by pitch
     /** The keys down on each pitch during the take: two keys of a scale may play the same one (it sounds until the last goes up). */
     internal val heldKeys = HashMap<Int, Int>()
+    /** N-35-1: the frozen tracks already said since ● was touched: each key let go does not say it again. */
+    internal val frozenSaid = HashSet<Int>()
 
     /** A key held while recording: where it started, on which track and in which scene. */
     internal data class HeldNote(val tick: Int, val velocity: Float, val track: Int, val scene: Int)

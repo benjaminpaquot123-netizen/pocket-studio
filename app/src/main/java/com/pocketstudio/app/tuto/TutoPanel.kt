@@ -512,8 +512,9 @@ fun TutoGridLine(
         // REP-TUTO-5, T12-15: the button beside it bears the step's own words: the line no longer quotes a shorter name.
         copy != null -> tr("Motif posé !")
         elsewhere != null -> tr("La suite est dans la mesure %d", elsewhere.first + 1)
-        // P-65, S-tuto2-2: nothing to touch on the grid, the line held the pad's name alone.
-        else -> tr("Rien à toucher ici : suis la consigne du tuto.")
+        // P-65, S-tuto2-2: no cell to add or erase, the line held the pad's name alone. The step may still ask for a touch
+        // on a hit already there (a long press, a roll): the line never says there is nothing to touch.
+        else -> tr("Suis la consigne du tuto.")
     }
     // L28-TUTO-2, SONS-83: a message no longer takes the count's place for its few seconds: both are said.
     val status = listOfNotNull(said, count).joinToString(" · ")

@@ -59,7 +59,8 @@ internal class P11PanelWordsTest : P65Screen() {
             "Ta ligne 303 n'est pas encore celle demandée. À revoir : case à vider : n° 5. Touche une case barrée pour la vider.",
             TutoController.acidFixText(TutoChecks.AcidFix(0, 0, 0, listOf(4))),
         )
-        assertTrue("cases à vider : n° 5 n° 9" in TutoController.acidFixText(TutoChecks.AcidFix(0, 0, 0, listOf(4, 8))).replace(",", ""))
+        val two = TutoController.acidFixText(TutoChecks.AcidFix(0, 0, 0, listOf(4, 8)))
+        assertTrue(two, "cases à vider : n° 5, n° 9." in two)
     }
 
     /** S-n11-4: the warning names « Annuler » as the button that takes an edit back, in each language, never « Cancel ». */

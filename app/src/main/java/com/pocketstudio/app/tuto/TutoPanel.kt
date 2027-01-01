@@ -1559,7 +1559,7 @@ fun TutoPanel(
             // late never moves the panel's buttons under a finger).
             // Tour 9, T9 (« Regarde la carte »): the map of parts pinned under the words, measured whole before them (it was the
             // last of the scrolling words and the panel's cap cut it under « Pourquoi ? »).
-            if (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo) Box(Modifier.layoutId(MAP_ROOM)) { SongMap(map, focus = mapFocus(step.listen)) }
+            if (chapter.map && map.isNotEmpty() && ui.demo == null && !ui.bravo) Box(Modifier.layoutId(MAP_ROOM)) { SongMap(map, focus = mapFocus(step, map.map { it.label })) }
             if (kitShown && kit != null) {
                 LaunchedEffect(step.id) { kotlinx.coroutines.delay(KIT_SEEN_MS); TutoHints.kitSeen = true }
                 androidx.compose.runtime.DisposableEffect(step.id) { onDispose { TutoHints.kitSeen = false } }
@@ -2090,6 +2090,16 @@ internal fun mapFocus(listen: String): String? = when {
     listen.startsWith("vs:") -> listen.substringAfterLast(':')
     else -> null
 }.takeIf { !it.isNullOrBlank() }
+
+/**
+ * P-65, S-parties-2: the part [step] is about among the map's [labels]. A step that plays chosen bricks (« parts:bass,hat »)
+ * names its part in its words, in the course's own French: « Écoute l'Intro 2 : … » → "Intro 2".
+ */
+internal fun mapFocus(step: com.pocketstudio.model.tuto.TutoStep, labels: List<String>): String? = mapFocus(step.listen) ?: run {
+    if (!step.listen.startsWith("parts:")) return null
+    val named = step.text.removePrefix("Écoute ").replace(Regex("^(?:l'|la |le )"), "")
+    labels.distinct().sortedByDescending { it.length }.firstOrNull { named.startsWith(it) && named.getOrNull(it.length)?.isLetterOrDigit() != true }
+}
 
 /** What the big button of a step does, and its words. */
 private enum class Primary { NEXT, NEED, DO, MARK, MINE, LISTEN, NONE }

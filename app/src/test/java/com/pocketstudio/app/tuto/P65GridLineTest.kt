@@ -101,4 +101,33 @@ internal class P65GridLineTest : P65Screen() {
         }
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
+
+    private fun steps(): List<Pair<String, TutoStep>> = TutoCourse.STYLES.flatMap { s -> TutoLevel.entries.flatMap { l -> TutoCourse.of(s)!!.chaptersFor(l).flatMap { c -> c.steps.map { s to it } } } }
+
+    /**
+     * Fresh review of the lot: « lofi » Pro, snare_late, asks a long press on each hit of the snare, and « disco », fill, one on
+     * the last hit. These steps have no dotted cell: the line right over the hits said « Rien à toucher ici ».
+     */
+    @Test
+    fun theLineNeverDeniesTheHitsTheStepAsksFor() {
+        val onHits = steps().filter { (_, step) -> step.spot == "rhythm.pattern" && Regex("^(offset:|triplet:|fill)").containsMatchIn(step.check) }
+        assertTrue("steps on hits without a dotted cell: ${onHits.size}", onHits.size >= 10)
+        val wrong = ArrayList<String>()
+        for (pad in listOf("Caisse", "Charley")) {
+            show { Box(Modifier.width(296.dp)) { TutoGridLine(bar = 0, bars = 4, pad = pad, here = 0, elsewhere = null, go = {}, copy = null) } }
+            val said = nodes("tuto_grid_status").single().words()
+            if ("Rien à toucher" in said) wrong += "« $said », with ${onHits.first().first} ${onHits.first().second.id} asking for a touch there"
+        }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
+
+    /** The German catalogue says « der Clap » everywhere else: the lot's sentences say it too. */
+    @Test
+    fun theGermanClapKeepsItsGender() {
+        val keys = steps().map { it.second.text }.filter { "clap" in it && Regex("^Écoute (la Montée|le Drop 2)").containsMatchIn(it) }.toSet()
+        assertTrue("sentences with a clap: ${keys.size}", keys.isNotEmpty())
+        I18n.lang = Lang.DE
+        val wrong = keys.map { I18n.t(it) }.filter { Regex("\\bdie Clap\\b").containsMatchIn(it) }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
 }

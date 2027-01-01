@@ -473,9 +473,10 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         val ids = entries.map { it.id }.toSet()
         queueStop.set(false)
         waiting.clear()
-        saidBefore = null
-        queueFailed.clear()
-        if (ui.downloading.isEmpty()) failedTogether.clear()
+        // S-n10-2: only the packs asked for again lose their failure, one already seen stays said.
+        failedTogether.keys -= ids
+        queueFailed.keys -= ids
+        saidBefore = if (queueFailed.isEmpty()) null else queueFailedWords()
         trouble = null
         _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f, ids), message = said()) }
         viewModelScope.launch {
@@ -498,7 +499,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             // A pack is still missing (stopped, failed or coming on its own): nothing says that all of them are there.
             val missing = _packs.value.copy(installed = installed).toDownload.isNotEmpty()
             saidBefore = when {
-                result.failed.isNotEmpty() -> {
+                result.failed.isNotEmpty() || queueFailed.isNotEmpty() && !result.cancelled -> {
                     queueBrought = result.installed.size
                     result.failed.keys.forEach { id -> queueFailed[id] = names[id] ?: id }
                     queueFailedWords().also { m -> AppLog.add(m) }
@@ -508,8 +509,9 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
                 else -> tr("%s : toute la bibliothèque est à jour.", packsInstalled(result.installed.size))
             }
             // Stopped: the packs promised their turn after the queue do not come either, and « Tout compléter » may not hold them.
-            if (result.cancelled && next.isNotEmpty()) {
-                saidBefore += "\n" + tr("Pas téléchargé : %s.", next.values.joinToString(com.pocketstudio.model.i18n.listComma()))
+            val left = (if (result.failed.isEmpty()) queueFailed.values else emptyList()) + next.values
+            if (result.cancelled && left.isNotEmpty()) {
+                saidBefore += "\n" + tr("Pas téléchargé : %s.", left.joinToString(com.pocketstudio.model.i18n.listComma()))
             }
             // News, even in the words of another time.
             readInWizard.keys -= saidBefore.orEmpty().lines().toSet()

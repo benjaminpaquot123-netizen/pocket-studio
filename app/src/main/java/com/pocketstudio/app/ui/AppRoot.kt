@@ -353,6 +353,7 @@ private fun PhoneLibrary(rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel) 
 @Composable
 private fun SmallAnswers(shell: Shell) {
     BigViewLoopSaid(shell)
+    LessonSilentAtHome(shell)
 }
 
 /** The line of a take that grows its loop. */
@@ -390,4 +391,11 @@ private fun BigViewLoopSaid(shell: Shell) {
         val words = com.pocketstudio.model.i18n.tr("La boucle s'arrête quand tu quittes la grande vue : ▶ joue de nouveau tout le morceau.")
         rhythmVm._notice.update { on -> if (on != null && words in on) on else listOfNotNull(on, words).joinToString("\n\n") }
     }
+}
+
+/** V1-185: a lesson's example does not sound on over the home page. */
+@Composable
+private fun LessonSilentAtHome(shell: Shell) {
+    val atHome = shell.studioCovered
+    LaunchedEffect(atHome) { if (atHome) shell.tuto.stopListening() }
 }

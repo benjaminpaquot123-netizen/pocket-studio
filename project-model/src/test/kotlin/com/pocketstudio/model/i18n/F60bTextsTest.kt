@@ -28,11 +28,13 @@ class F60bTextsTest {
         )
     }
 
-    /** SONS-41: once the pattern is placed, the line says what « Copier » does next and never ends on « : ». */
+    /** SONS-41: once the pattern is placed, the line says so and never ends on « : ». */
     @Test
     fun thePatternPlacedLineNeverEndsOnAColon() {
         for (lang in listOf(Lang.EN, Lang.HI, Lang.JA)) {
-            val said = inLang(lang, "Motif posé ! « Copier » remplit la suite.").trim()
+            // P-65, S-48-1 « Je copie une mesure au tuto ou au piano roll : le bouton porte le même nom. »: the line beside the
+            // button no longer names it « Copier » (the button bears the whole name).
+            val said = inLang(lang, "Motif posé !").trim()
             assertFalse("$lang: $said", said.endsWith(":") || said.endsWith("："))
         }
     }

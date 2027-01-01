@@ -1,0 +1,4 @@
+parent: 73065843aeecd1bc90169570dcb099dc6d4e4135
+test: P65GridLineTest#theGermanClapKeepsItsGender
+test: P65GridLineTest#theLineNeverDeniesTheHitsTheStepAsksFor
+rejoué : 2027-01-01, arbre de travail au commit 73065843aeecd1bc90169570dcb099dc6d4e4135, gradle-file.sh, la classe entière : 3 tests, 2 rouge(s) : theGermanClapKeepsItsGender, theLineNeverDeniesTheHitsTheStepAsksFor : « java.lang.AssertionError: Hör dir das Build-up an: ohne Kick, die Clap, die Hi-Hats und der Stab. Hör dir das Build-up an: ohne Kick, die Clap und die » ; vert.xml : la même classe rejouée après af36e1e7f573b6e8e86b42c40bf55c47fc00b079

@@ -1,0 +1,3 @@
+parent: 311b284993772d451a4033635e2ecfa0008bb046
+test: P65GridLineTest#theLineNeverSaysOnlyThePad
+rejoué : 2027-01-01, arbre de travail au commit 311b284993772d451a4033635e2ecfa0008bb046, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : theLineNeverSaysOnlyThePad : « java.lang.AssertionError: FR at 1.0: « Kick » FR at 2.0: « Kick » EN at 1.0: « Kick » EN at 2.0: « Kick » NL at 1.0: « Kick » NL at 2.0: « Kick » ES a » ; vert.xml : la même classe rejouée après 7c172a125d7876b0e5457119384578ab57be0bb1

@@ -1,0 +1,4 @@
+parent: df878b5899e997992e6ed13177f4b18fb299ad3e
+test: P65DemoTouchTest#aCellTouchedOutsideSaysTheDemoPlays
+test: P65DemoTouchTest#chaptersIsOffWhileTheDemoShows
+rejoué : 2027-01-01, arbre de travail au commit df878b5899e997992e6ed13177f4b18fb299ad3e, gradle-file.sh, la classe entière : 2 tests, 2 rouge(s) : aCellTouchedOutsideSaysTheDemoPlays, chaptersIsOffWhileTheDemoShows : « java.lang.AssertionError: expected:<(La démo joue encore., true)> but was:<(Regarde, je le fais…, false)> » ; vert.xml : la même classe rejouée après be58f42c9b33a92e17fb77f88c2b0fcd3f3958ba

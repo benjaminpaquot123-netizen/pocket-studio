@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65GridLineTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2027-01-01T18:05:03.153Z" hostname="vm" time="8.353">
+  <properties/>
+  <testcase name="theGermanClapKeepsItsGender" classname="com.pocketstudio.app.tuto.P65GridLineTest" time="5.554"/>
+  <testcase name="theLineNeverDeniesTheHitsTheStepAsksFor" classname="com.pocketstudio.app.tuto.P65GridLineTest" time="0.725"/>
+  <testcase name="theLineNeverSaysOnlyThePad" classname="com.pocketstudio.app.tuto.P65GridLineTest" time="1.428"/>
+  <testcase name="theJapaneseLineSaysToFollowTheStep" classname="com.pocketstudio.app.tuto.P65GridLineTest" time="0.056"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P65GridLineTest.theLineNeverSaysOnlyThePad
+BenchPristine: Compose's state pump revived before P65GridLineTest.theJapaneseLineSaysToFollowTheStep
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

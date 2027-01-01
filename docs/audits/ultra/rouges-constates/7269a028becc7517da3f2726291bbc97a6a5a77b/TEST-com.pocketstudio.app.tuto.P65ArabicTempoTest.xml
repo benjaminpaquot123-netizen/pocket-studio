@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65ArabicTempoTest" tests="2" skipped="0" failures="2" errors="0" timestamp="2027-01-01T17:32:31.516Z" hostname="vm" time="11.209">
+  <properties/>
+  <testcase name="theChooserSaysEachTempoInOrder" classname="com.pocketstudio.app.tuto.P65ArabicTempoTest" time="7.254">
+    <failure message="java.lang.AssertionError: expected:&lt;[]&gt; but was:&lt;[AR chooser: « 132 BPM » reads « BPM 132 », AR chooser: « 126 BPM » reads « BPM 126 », AR chooser: « 138 BPM » reads « BPM 138 », AR chooser: « 150 BPM » reads « BPM 150 », AR chooser: « 136 BPM » reads « BPM 136 », AR chooser: « 128 BPM » reads « BPM 128 », AR chooser: « 185 BPM » reads « BPM 185 », AR chooser: « 138 BPM » reads « BPM 138 », AR chooser: « 122 BPM » reads « BPM 122 », AR chooser: « 120 BPM » reads « BPM 120 », AR chooser: « 126 BPM » reads « BPM 126 », AR chooser: « 130 BPM » reads « BPM 130 », AR chooser: « 132 BPM » reads « BPM 132 », AR chooser: « 174 BPM » reads « BPM 174 », AR chooser: « 174 BPM » reads « BPM 174 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 128 BPM » reads « BPM 128 », AR chooser: « 175 BPM » reads « BPM 175 », AR chooser: « 122 BPM » reads « BPM 122 », AR chooser: « 130 BPM » reads « BPM 130 », AR chooser: « 112 BPM » reads « BPM 112 », AR chooser: « 116 BPM » reads « BPM 116 », AR chooser: « 174 BPM » reads « BPM 174 », AR chooser: « 174 BPM » reads « BPM 174 », AR chooser: « 165 BPM » reads « BPM 165 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 142 BPM » reads « BPM 142 », AR chooser: « 130 BPM » reads « BPM 130 », AR chooser: « 92 BPM » reads « BPM 92 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 84 BPM » reads « BPM 84 », AR chooser: « 96 BPM » reads « BPM 96 », AR chooser: « 105 BPM » reads « BPM 105 », AR chooser: « 105 BPM » reads « BPM 105 », AR chooser: « 116 BPM » reads « BPM 116 »]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected:&lt;[]&gt; but was:&lt;[AR chooser: « 132 BPM » reads « BPM 132 », AR chooser: « 126 BPM » reads « BPM 126 », AR chooser: « 138 BPM » reads « BPM 138 », AR chooser: « 150 BPM » reads « BPM 150 », AR chooser: « 136 BPM » reads « BPM 136 », AR chooser: « 128 BPM » reads « BPM 128 », AR chooser: « 185 BPM » reads « BPM 185 », AR chooser: « 138 BPM » reads « BPM 138 », AR chooser: « 122 BPM » reads « BPM 122 », AR chooser: « 120 BPM » reads « BPM 120 », AR chooser: « 126 BPM » reads « BPM 126 », AR chooser: « 130 BPM » reads « BPM 130 », AR chooser: « 132 BPM » reads « BPM 132 », AR chooser: « 174 BPM » reads « BPM 174 », AR chooser: « 174 BPM » reads « BPM 174 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 128 BPM » reads « BPM 128 », AR chooser: « 175 BPM » reads « BPM 175 », AR chooser: « 122 BPM » reads « BPM 122 », AR chooser: « 130 BPM » reads « BPM 130 », AR chooser: « 112 BPM » reads « BPM 112 », AR chooser: « 116 BPM » reads « BPM 116 », AR chooser: « 174 BPM » reads « BPM 174 », AR chooser: « 174 BPM » reads « BPM 174 », AR chooser: « 165 BPM » reads « BPM 165 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 142 BPM » reads « BPM 142 », AR chooser: « 130 BPM » reads « BPM 130 », AR chooser: « 92 BPM » reads « BPM 92 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 140 BPM » reads « BPM 140 », AR chooser: « 84 BPM » reads « BPM 84 », AR chooser: « 96 BPM » reads « BPM 96 », AR chooser: « 105 BPM » reads « BPM 105 », AR chooser: « 105 BPM » reads « BPM 105 », AR chooser: « 116 BPM » reads « BPM 116 »]&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.tuto.P65ArabicTempoTest.theChooserSaysEachTempoInOrder(P65ArabicTempoTest.kt:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="theStepsSayEachTempoInOrder" classname="com.pocketstudio.app.tuto.P65ArabicTempoTest" time="3.129">
+    <failure message="java.lang.AssertionError: 74 turned: techno Facile: « 132 BPM » reads « BPM 132 »&#10;techno Pro: « 132 BPM » reads « BPM 132 »&#10;detroit Facile: « 126 BPM » reads « BPM 126 »&#10;detroit Pro: « 126 BPM » reads « BPM 126 »&#10;acid_techno Facile: « 138 BPM » reads « BPM 138 »&#10;acid_techno Pro: « 138 BPM » reads « BPM 138 »&#10;hard_techno Facile: « 150 BPM » reads « BPM 150 »&#10;hard_techno Pro: « 150 BPM » reads « BPM 150 »&#10;industrial_techno Facile: « 136 BPM » reads « BPM 136 »&#10;industrial_techno Pro: « 136 BPM » reads « BPM 136 »&#10;retro_techno Facile: « 128 BPM » reads « BPM 128 »&#10;retro_techno Pro: « 128 BPM » reads « BPM 128 »&#10;acidcore Facile: « 185 BPM » reads « BPM 185 »&#10;acidcore Pro: « 185 BPM » reads « BPM 185 »&#10;trance Facile: « 138 BPM » reads « BPM 138 »&#10;trance Pro: « 138 BPM » reads « BPM 138 »&#10;house Facile: « 122 BPM » reads « BPM 122 »&#10;house Pro: « 122 BPM » reads « BPM 122 »&#10;deep_house Facile: « 120 BPM » reads « BPM 120 »&#10;deep_house Pro: « 120 BPM » reads « BPM 120 »" type="java.lang.AssertionError">java.lang.AssertionError: 74 turned: techno Facile: « 132 BPM » reads « BPM 132 »
+techno Pro: « 132 BPM » reads « BPM 132 »
+detroit Facile: « 126 BPM » reads « BPM 126 »
+detroit Pro: « 126 BPM » reads « BPM 126 »
+acid_techno Facile: « 138 BPM » reads « BPM 138 »
+acid_techno Pro: « 138 BPM » reads « BPM 138 »
+hard_techno Facile: « 150 BPM » reads « BPM 150 »
+hard_techno Pro: « 150 BPM » reads « BPM 150 »
+industrial_techno Facile: « 136 BPM » reads « BPM 136 »
+industrial_techno Pro: « 136 BPM » reads « BPM 136 »
+retro_techno Facile: « 128 BPM » reads « BPM 128 »
+retro_techno Pro: « 128 BPM » reads « BPM 128 »
+acidcore Facile: « 185 BPM » reads « BPM 185 »
+acidcore Pro: « 185 BPM » reads « BPM 185 »
+trance Facile: « 138 BPM » reads « BPM 138 »
+trance Pro: « 138 BPM » reads « BPM 138 »
+house Facile: « 122 BPM » reads « BPM 122 »
+house Pro: « 122 BPM » reads « BPM 122 »
+deep_house Facile: « 120 BPM » reads « BPM 120 »
+deep_house Pro: « 120 BPM » reads « BPM 120 »
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.app.tuto.P65ArabicTempoTest.theStepsSayEachTempoInOrder(P65ArabicTempoTest.kt:57)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invokeSuspend(AndroidComposeTestRule.android.kt:448)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invokeSuspend(ComposeUiTest.android.kt:689)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy$suspendImpl(IdlingStrategy.android.kt:55)
+	at androidx.compose.ui.test.IdlingStrategy.withStrategy(IdlingStrategy.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invokeSuspend(ComposeUiTest.android.kt:686)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:665)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:447)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P65ArabicTempoTest.theStepsSayEachTempoInOrder
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

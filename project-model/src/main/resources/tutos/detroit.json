@@ -304,10 +304,10 @@
         },
         {
           "id": "map_drop2",
-          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, sans le « toc ».",
           "why": "Après le calme du Break, le même Drop paraît plus fort.",
           "check": "listen",
-          "listen": "part:Drop 2"
+          "listen": "parts:kick,snare,hat,open_hat,ride,bass,pad,lead"
         },
         {
           "id": "map_fin",

@@ -1,0 +1,5 @@
+parent: 6b26a2c39c65d24a5acc58084d553a733bdf0f8e
+test: P65KeySheetTest#theWayBackIsInSightAtOpening
+test: P65KeySheetTest#theWayBackWorksOnceTheKeyIsRight
+test: P65KeySheetTest#theWayBackIsInSightOnItsSide
+rejoué : 2027-01-01, arbre de travail au commit 6b26a2c39c65d24a5acc58084d553a733bdf0f8e, gradle-file.sh, la classe entière : 3 tests, 3 rouge(s) : theWayBackIsInSightAtOpening, theWayBackWorksOnceTheKeyIsRight, theWayBackIsInSightOnItsSide : « java.lang.AssertionError: FR at 1.0: 0 buttons FR at 1.3: 0 buttons FR at 2.0: 0 buttons DE at 1.0: 0 buttons DE at 1.3: 0 buttons DE at 2.0: 0 button » ; vert.xml : la même classe rejouée après df878b5899e997992e6ed13177f4b18fb299ad3e

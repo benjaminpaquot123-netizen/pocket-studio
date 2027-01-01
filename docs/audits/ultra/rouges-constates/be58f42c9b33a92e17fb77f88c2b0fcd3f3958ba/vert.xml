@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65DemoTouchTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T17:47:00.904Z" hostname="vm" time="8.075">
+  <properties/>
+  <testcase name="aCellTouchedOutsideSaysTheDemoPlays" classname="com.pocketstudio.app.tuto.P65DemoTouchTest" time="6.755"/>
+  <testcase name="chaptersIsOffWhileTheDemoShows" classname="com.pocketstudio.app.tuto.P65DemoTouchTest" time="0.684"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P65DemoTouchTest.chaptersIsOffWhileTheDemoShows
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

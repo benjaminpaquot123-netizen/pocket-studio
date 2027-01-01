@@ -24,6 +24,7 @@
         {
           "id": "tempo",
           "text": "À toi : règle le tempo sur 130 BPM. « Y aller » ouvre la fiche Tempo.",
+          "textPro": "À toi : règle le tempo sur 130 BPM, un peu plus vite qu'« Acid Tracks » de Phuture, le disque de 1987.",
           "check": "tempo",
           "spot": "tempo",
           "listen": "drums:kick,clap,hat",

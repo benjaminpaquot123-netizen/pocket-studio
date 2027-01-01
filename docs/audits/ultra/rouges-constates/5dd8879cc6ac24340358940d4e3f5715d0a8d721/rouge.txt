@@ -1,0 +1,4 @@
+parent: f57859a9191b389fa9c7cc5956644879cfa15a2d
+test: P55SceneTest#anEmptyPadOfTheStageIsReadByItsPageAndNumber
+rejoué : 2027-01-01, code de l'appli identique à f57859a9191b389fa9c7cc5956644879cfa15a2d (le test joué puis commité tel quel), gradle-file.sh, la classe entière : 1 test, 1 rouge :
+- anEmptyPadOfTheStageIsReadByItsPageAndNumber : « java.lang.AssertionError: the third pad by its page expected:<1> but was:<0> »

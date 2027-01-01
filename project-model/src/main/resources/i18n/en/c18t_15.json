@@ -1,5 +1,6 @@
 {
   "« %1$s » est déjà sur le pad %2$s : pas de copie.": "“%1$s” is already on pad %2$s: no copy.",
   "%1$s vers le pad %2$s…": "%1$s to pad %2$s…",
-  "Ces accords ne changent pas les notes de : %s.": "These chords leave the notes of these as they are: %s."
+  "Ces accords ne changent pas les notes de : %s.": "These chords leave the notes of these as they are: %s.",
+  "Son gardé dans tes favoris sans effets : « %s ».": "Sound kept in your favourites without effects: “%s”."
 }

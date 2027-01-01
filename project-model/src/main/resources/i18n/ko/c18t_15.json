@@ -1,5 +1,6 @@
 {
   "« %1$s » est déjà sur le pad %2$s : pas de copie.": "“%1$s”은(는) 이미 패드 %2$s에 있어요: 복사하지 않아요.",
   "%1$s vers le pad %2$s…": "%1$s: 패드 %2$s로…",
-  "Ces accords ne changent pas les notes de : %s.": "이 코드로 음이 바뀌지 않는 트랙: %s"
+  "Ces accords ne changent pas les notes de : %s.": "이 코드로 음이 바뀌지 않는 트랙: %s",
+  "Son gardé dans tes favoris sans effets : « %s ».": "효과 없이 즐겨찾기에 저장했어요: “%s”."
 }

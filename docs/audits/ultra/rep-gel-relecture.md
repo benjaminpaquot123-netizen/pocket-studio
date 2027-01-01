@@ -1,9 +1,9 @@
 # REP-GEL : relecture neuve
-relu : 1caaca74cc1fe8208d7f07deed24dc16d37c9213
+relu : 6ea7b075207ea3a32f27023f95bedd9b9c8de7ef
 
 Deux relectures, chacune par un lecteur neuf qui n'avait pas écrit le lot, sans rien lancer.
 - Première, sur `902d6d13aa` : tout le lot.
-- Deuxième, sur `43a18a9ff494049360452bde2379fe58c2102c8c` : le code de l'appli et du modèle depuis la base, les corrections faites après la première, les textes, le rapport, les preuves, les interdits. Depuis, seul le rapport a changé (trouvaille 6 ; ce commit-là n'a pas été relu par lui).
+- Deuxième, sur `43a18a9ff494049360452bde2379fe58c2102c8c` : le code de l'appli et du modèle depuis la base, les corrections faites après la première, les textes, le rapport, les preuves, les interdits. Depuis, seul le rapport a changé (trouvaille 6 et la raison du rejeu absent de REP-GEL-1 ; ces deux commits n'ont pas été relus par lui).
 - Pas lu : les autres tests `RepGel` en entier, `RvmAcid.kt` et `ChordTrack.kt` au-delà du diff, le moteur (le lot n'y touche pas).
 
 ## Trouvailles

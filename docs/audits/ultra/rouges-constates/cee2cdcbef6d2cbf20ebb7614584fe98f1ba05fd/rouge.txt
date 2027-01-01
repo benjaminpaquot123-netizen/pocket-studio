@@ -1,0 +1,3 @@
+parent: 4661ab2a5a5d49c16c1822cd3db43ac6bfc4de74
+test: P31TelechargementTest#aMessageClosedThenASoundPutKeepTheNews
+rejoué : 2027-01-01, worktree jetable détaché à 4661ab2a5a, gradle-file.sh : « java.lang.AssertionError: still to be read » ; vert.xml : le même test sur cee2cdcbef

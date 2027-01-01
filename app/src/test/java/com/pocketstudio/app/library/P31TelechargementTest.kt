@@ -154,4 +154,22 @@ class P31TelechargementTest {
         download("a")
         assertEquals(2, asked.count { it == "a.zip" })
     }
+
+    /** S-57-5: « Fermer un message de « Mes projets » n'efface pas une nouvelle de la bibliothèque que je n'ai pas lue. » */
+    @Test
+    fun closingTheProjectsMessageKeepsTheNewsOfTheLibrary() {
+        offer(publish("a"))
+        download("a")
+        assertTrue("control: the news", "Pack a" in vm.packs.value.readyNote.orEmpty())
+        val failed = "Cette écoute n'a pas pu être préparée : réessaie dans un instant."
+        vm.notice(failed)
+        vm.dismissMessage() // « Compris » of « Mes projets »
+        assertEquals("the message is gone", "", said)
+        assertTrue("the news is still to be read", "Pack a" in vm.packs.value.readyNote.orEmpty())
+        vm.dismissMessage() // the library opens
+        assertTrue("read in the library", "Pack a" in vm.packs.value.readyNote.orEmpty())
+        vm.closed()
+        vm.dismissMessage()
+        assertEquals("read once", null, vm.packs.value.readyNote)
+    }
 }

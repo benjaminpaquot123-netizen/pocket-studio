@@ -117,6 +117,14 @@ class P31BibliothequeTest {
     private val ids = listOf("a", "b", "c", "d", "e", "f")
     private fun places() = ids.associateWith { top("library_pack_$it") }
 
+    /** V2-372: « Un téléchargement finit : les packs de la liste ne bougent pas. » */
+    @Test
+    fun aDownloadEndsAndThePacksDoNotMove() = endsInPlace("b", hasKit = true)
+
+    /** V2-372, a pack that brings no drums. */
+    @Test
+    fun aDownloadWithoutDrumsEndsAndThePacksDoNotMove() = endsInPlace("c", hasKit = false)
+
     private fun endsInPlace(id: String, hasKit: Boolean) {
         val index = IndexState.Ready(PackIndex(ids.map { entry(it) }))
         ui = ui.copy(packs = PacksUi(index, seen = ids.toSet()))
@@ -134,6 +142,35 @@ class P31BibliothequeTest {
         ui = ui.copy(packs = ui.packs.copy(readyNote = null))
         compose.waitForIdle()
         assertEquals("once the news is read", before, places())
+    }
+
+    /** V2-372, « Tout télécharger »: its card goes, every pack brings its links. */
+    @Test
+    fun everythingIsThereAndThePacksDoNotMove() {
+        ui = ui.copy(packs = PacksUi(IndexState.Ready(PackIndex(ids.map { entry(it) })), seen = ids.toSet()))
+        show(LibraryActions(downloadAll = { ui = ui.copy(packs = ui.packs.copy(queue = QueueUi(0, ids.size, "Pack a", 0f))) }))
+        compose.onNodeWithTag("library_download_all").performScrollTo().performClick()
+        compose.onNodeWithTag("library_all_confirm").performClick()
+        compose.onNodeWithTag("library_pack_d").performScrollTo()
+        compose.waitForIdle()
+        assertTrue("control: it runs", there("library_queue"))
+        val before = places()
+        ui = ui.copy(packs = ui.packs.copy(queue = null, installed = ids.map { manifest(it, "Boum") }, message = "6 packs installés : toute la bibliothèque est à jour."))
+        compose.waitForIdle()
+        assertTrue("control: its sounds are offered", there("library_show_d"))
+        assertEquals(before, places())
+    }
+
+    /** V2-372: nor the sounds, when one reads them. */
+    @Test
+    fun aDownloadEndsAndTheSoundsDoNotMove() {
+        ui = ui.copy(packs = PacksUi(IndexState.Ready(PackIndex(ids.map { entry(it) })), downloading = mapOf("b" to 0.4f), seen = ids.toSet()))
+        show()
+        val before = top("library_sounds")
+        ui = ui.copy(packs = ui.packs.copy(downloading = emptyMap(), installed = listOf(manifest("b", "Boum")), readyNote = "C'est prêt"))
+        compose.waitForIdle()
+        assertTrue("control: said", there("library_ready"))
+        assertEquals(before, top("library_sounds"), 0.5f)
     }
 
     private fun texts(n: androidx.compose.ui.semantics.SemanticsNode): String =

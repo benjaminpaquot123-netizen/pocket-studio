@@ -1,3 +1,0 @@
-parent: 5cc7319e21199a3a8b6504b2c8dcefa583e9520f
-test: C18t78FantomeTest#aVoiceFollowsItsPartWhenTheDrumsBeforeItGrow
-rejoué : 2026-12-25, worktree jetable détaché à 5cc7319e2, gradle-file.sh : « java.lang.AssertionError: the engine starts it where the timeline shows it expected:<32.0> but was:<null> » ; vert.xml : le même test sur 116a7f721

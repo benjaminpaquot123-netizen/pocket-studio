@@ -1,0 +1,9 @@
+paquet: eq/paquet-56
+morceau: prevol-garde
+tete: 983207cc3f763d8a2d7439d1698b1bb77befc9da
+code: 346c3a1907527ad3cf0d7c0dceead35ad8f69395
+verdict: vert
+fichier: joue.txt 888cf61075609ec0325318f33fc9236d432c6ac3bde79cb862872487f2dc6f10
+fichier: journal.txt 95ecc05b171872f2be9f5349af944596ebfae9b42d449e2588bb5c1463ce3d6a
+date: 2027-01-01T04:56:41Z
+sceau: ef25542c03baa1d1dc2c29c6879e6c93cd604a70ea709e014f04dca66b7c2606

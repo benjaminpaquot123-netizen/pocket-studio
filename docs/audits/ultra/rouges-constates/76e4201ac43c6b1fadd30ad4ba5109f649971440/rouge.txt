@@ -1,3 +1,0 @@
-parent: 6c231bb05d23a61cbc42cd94c9c5122c13a1e541
-test: T1805MixTest#v2_073_theSimpleMixSaysTheVibesAreInPro
-rejoué : 2026-12-30, worktree jetable détaché à 6c231bb05d, gradle-file.sh : « no sentence with [ambiances, Pro] in [Mix, · Essai, ?, ▶ Partie en boucle, ?, ↺ Tout remettre à normal, À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule.… » ; vert.xml : le même test sur 76e4201ac4

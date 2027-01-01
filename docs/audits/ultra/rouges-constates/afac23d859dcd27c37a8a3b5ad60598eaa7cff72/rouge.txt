@@ -1,6 +1,0 @@
-parent: 580858deed944a2828358d9d30e811b52c46b38c
-test: T1812AcidSlidersTest#twoTouchesPutTheDensityBack
-rejoué : 2026-12-31, sur 580858deed même, gradle-file.sh :
-- T1812AcidSlidersTest#twoTouchesPutTheDensityBack : « java.lang.AssertionError: it did not come back to its starting value expected:<0.8> but was:<0.99701303> »
-- T1812AcidSlidersTest#twoTouchesSideBySideStillSet : « java.lang.AssertionError: two small settings put the slider back. Actual: 0.35 »
-vert.xml : rejoué sur afac23d859 (code final)

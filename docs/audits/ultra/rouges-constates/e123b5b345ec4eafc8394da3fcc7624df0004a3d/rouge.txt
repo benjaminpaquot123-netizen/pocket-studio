@@ -1,7 +1,0 @@
-com.pocketstudio.app.remix.P49RemixPageTest#aTouchAtTheRightEdgeKeepsTheSongInSight : ROUGE
-java.lang.AssertionError: touched at 0.999, the song is a line of 0.6666667 dp
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.pocketstudio.app.remix.P49RemixPageTest.aTouchAtTheRightEdgeKeepsTheSongInSight(P49RemixPageTest.kt:175)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)

@@ -1,6 +1,0 @@
-parent: f00b0986c05c74993f57402101592c8955ce6e4e
-test: P57PadCoupeTest#aPadReplacedIsCutShortInTheTake
-test: P57PadCoupeTest#aPadEmptiedIsCutShortInTheTake
-rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
-vu : P57PadCoupeTest#aPadReplacedIsCutShortInTheTake : « java.lang.AssertionError: the first one's « Fin » was not heard expected:<0.0> but was:<2.0> »
-vu : P57PadCoupeTest#aPadEmptiedIsCutShortInTheTake : « java.lang.AssertionError: its « Fin » was not heard expected:<0.0> but was:<2.0> »

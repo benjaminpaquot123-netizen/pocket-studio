@@ -1,6 +1,0 @@
-{
-  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "Loop penuh (%s): hapus beberapa not untuk menambah yang baru.",
-  "Mesure %1$d : copiée dans la mesure %2$d.": "Birama %1$d disalin ke birama %2$d.",
-  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "Birama %1$d sudah terisi: diganti dengan birama %2$d.",
-  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "Birama %1$d dan %2$d sudah sama: tidak ada yang berubah."
-}

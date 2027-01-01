@@ -1,3 +1,0 @@
-parent: 66f9060a3b87541c172b4c53c412f6829271ac8f
-test: CountWordsTest#everyCountHasItsFormsInEveryLanguage
-rejoué : 2026-12-25, worktree jetable détaché à 66f9060a3, gradle-file.sh : « java.lang.AssertionError: Counts without all their forms: pl plurals.json: « Transposée de %s demi-tons.|few » pl plurals.json: « Transposée de %s demi-tons.|many » pl plurals.json: « Plus de brique l » ; vert.xml : le même test sur 03d9817f5

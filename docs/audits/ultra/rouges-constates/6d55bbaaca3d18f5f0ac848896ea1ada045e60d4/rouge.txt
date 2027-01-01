@@ -1,3 +1,0 @@
-parent: 9951fed0cfd201861a29088409363066ae6bf95e
-test: F58HindiSimpleTest#hindiSimpleModeSaysTheseWordsInEverydayHindi
-rejoué : 2026-12-30, worktree jetable détaché à 9951fed0cf, gradle-file.sh : « 1 texts: t18_05: « वॉल्यूम » in « वॉल्यूम पूरा गाना सुनते हुए रिकॉर्ड होता है। » (Un volume, lui, s'enregistre en écoutant tout le morceau.) » ; vert.xml : le même test sur 6d55bbaaca

@@ -1,3 +1,0 @@
-parent: fdb1e4caa266d3fb76cd14ab992e9842fb4ce0d9
-test: C18t48NotesTest#aLongPressOnANoteShowsItsStrength
-rejoué : 2026-12-31, worktree jetable détaché à fdb1e4caa266d3fb76cd14ab992e9842fb4ce0d9, gradle-file.sh, la classe entière : 9 tests, 2 rouge(s) : « java.lang.AssertionError: Assert failed: The component with TestTag = 'roll_note_force' is not displayed! » ; vert.xml : la même classe sur e723c11c5b508feec155a2d77cde692d6433addd

@@ -7,6 +7,7 @@ import com.pocketstudio.model.PendingTakes
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.TakeJournalStore
+import com.pocketstudio.model.everySoundFile
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.passageBase
@@ -182,9 +183,12 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
                 com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, voice.file)), punch,
                 com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, take.file)), take.start, take.bpm,
             ) ?: return withKeptTake(take)
-            val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
-            com.pocketstudio.app.audio.FloatWav.write(java.io.File(samples, file), passage.pcm)
+            // N-02-4: the sound an opening cut short had joined is written again in its place, unless a song names it
+            // (this one, or as it was before the session); the note first, so that the file always has one.
+            val named = everySoundFile() + store.loadOpening(id)?.everySoundFile().orEmpty()
+            val file = take.spliced?.takeIf { it !in named } ?: "${java.util.UUID.randomUUID().toString().take(12)}.wav"
             PendingTakes.write(folder, take.copy(spliced = file))
+            com.pocketstudio.app.audio.FloatWav.write(java.io.File(samples, file), passage.pcm)
             withPassage(take, voice, file, passage.pcm.seconds, passage.leadSeconds)
         } catch (e: Throwable) {
             // Out of memory included: the opening goes on, the voice whole and the passage beside it.

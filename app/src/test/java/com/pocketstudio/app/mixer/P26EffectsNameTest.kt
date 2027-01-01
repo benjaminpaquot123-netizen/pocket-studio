@@ -30,8 +30,8 @@ class P26EffectsNameTest {
     @After
     fun end() = h.finish()
 
-    @Test
-    fun theEffectsWindowNamesTheTrack() {
+    /** The melody's page, its track renamed. */
+    private fun theMelodysPage() {
         h.start(simple = false)
         val id = h.trackId("Lead")
         h.vm.renameTrack(id, "Mélodie")
@@ -40,10 +40,21 @@ class P26EffectsNameTest {
         compose.waitForIdle()
         compose.onNodeWithTag("track_$id").performScrollTo().performClick()
         compose.waitForIdle()
+    }
+
+    @Test
+    fun theEffectsWindowNamesTheTrack() {
+        theMelodysPage()
         compose.onNodeWithTag("track_effects").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Effets · Mélodie").assertExists()
         // The window's own chip: the card of the page under it has one too.
         compose.onNode(hasTestTag("fx_category_suggested") and hasAnyAncestor(isDialog())).assertTextEquals("Pour : Mélodie")
+    }
+
+    @Test
+    fun theCardUnderTheSoundNamesTheTrack() {
+        theMelodysPage()
+        compose.onNode(hasTestTag("fx_category_suggested")).assertTextEquals("Pour : Mélodie")
     }
 }

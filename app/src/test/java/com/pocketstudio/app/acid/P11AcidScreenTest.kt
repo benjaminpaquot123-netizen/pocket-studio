@@ -261,4 +261,18 @@ class P11AcidScreenTest {
         assertTrue("the ring $ring, the button $button", button.center.x in ring.left..ring.right && button.center.y in ring.top..ring.bottom)
         assertFalse("the ring $ring is on the cells $cell", cell.center.y in ring.top..ring.bottom)
     }
+
+    /** S-n11-2 on a small screen: the page comes to the button that is ringed, whole. */
+    @Test
+    @Config(qualifiers = "w360dp-h400dp-port-xhdpi")
+    fun theRingedButtonIsInSightOnASmallScreen() {
+        TutoHints.active = true
+        TutoHints.acid = mapOf(0 to AcidStep(note = 0, gate = true), 3 to AcidStep(note = 3, gate = true))
+        TutoAcidLine.write = {}
+        show(simple = true)
+        TutoHints.arrivals++
+        idle(1500)
+        val node = compose.onNodeWithTag("acid_generate", useUnmergedTree = true).fetchSemanticsNode()
+        assertTrue("only ${node.boundsInRoot.height} of ${node.size.height} in sight", node.boundsInRoot.height >= node.size.height - 1)
+    }
 }

@@ -234,7 +234,8 @@ class C18t53TutoWordsTest {
         back("folded, unfolded") { it.toggleOpen(); idle(); it.toggleOpen() }
         back("« Je le fais »") { it.doIt() }
         back("« Montre-moi »") { c -> c.showMe(); await("the demonstration") { c.ui.value!!.demo != null }; await("its end") { c.ui.value!!.demo == null } }
-        back("the project changed") { c -> flow.value = flow.value.copy(name = "x"); await("the look after the change") { !c.ui.value!!.tooSoon } }
+        // P-11, S-n11-7 (« Je renomme mon morceau : « Suivant » ne me redonne pas un avertissement déjà lu. »): a name is no change any more, a tempo is.
+        back("the project changed") { c -> flow.value = flow.value.copy(tempoBpm = flow.value.tempoBpm + 1); await("the look after the change") { !c.ui.value!!.tooSoon } }
         assertEquals("the warning stays over the instruction", emptyList<String>(), faults)
     }
 

@@ -1,0 +1,3 @@
+parent: fb0beaeea78f68d82fcf05051830bd3249de1486
+test: P65CopyNameTest#aFarBarIsReadWholeBesideTheButton
+rejoué : 2027-01-01, arbre de travail au commit fb0beaeea78f68d82fcf05051830bd3249de1486, gradle-file.sh, la classe entière : 7 tests, 1 rouge(s) : aFarBarIsReadWholeBesideTheButton : « java.lang.AssertionError: PT_BR at 1.29: « Baixo · compasso 1/16 » is cut PT_BR at 1.3: « Baixo · compasso 1/16 » is cut PT_BR at 2.0: « Baixo · compa » ; vert.xml : la même classe rejouée après 01b59f4c5d3adbf5ea23e977bb271416f80e3698

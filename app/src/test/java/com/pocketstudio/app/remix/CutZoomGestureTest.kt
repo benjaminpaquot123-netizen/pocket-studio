@@ -66,9 +66,8 @@ class CutZoomGestureTest {
         assertEquals(v.frameAt(x).toDouble(), m.cursor.toDouble(), v.framesPerPx * 2)
         assertEquals(before, m.pieces)
         assertFalse(m.canUndo)
-        // Tour 6, control Ba-2 (A7): a touch on a piece's body also chooses that piece (it never moves a cut).
-        assertEquals(listOf(com.pocketstudio.model.Cuts.pieceAt(m.pieces, m.cursor)), m.chosen)
-        // Only the choice is saved: no cut moved.
+        // Lot P-10, V1-158: « Je touche la courbe : seule la ligne orange bouge, aucun bout n'est coché. »
+        assertEquals(emptyList<Int>(), m.chosen)
         assertTrue(saved.all { it.stems.single().pieces == before })
     }
 
@@ -102,19 +101,20 @@ class CutZoomGestureTest {
     }
 
     /**
-     * Tour 6, control Ba-2 (A7, a left thumb that cannot reach the numbers): placing the play head on a piece chooses it,
-     * and placing it again in a chosen piece keeps it chosen (only its number or its tile untick it).
+     * Lot P-10, V1-158: « Je touche la courbe : seule la ligne orange bouge, aucun bout n'est coché. » In place of tour 6,
+     * control Ba-2 (placing the play head on a piece chose it); a piece ticked by its number stays ticked.
      */
     @Test
-    fun placingThePlayHeadChoosesThePieceAndNeverUnticksIt() {
+    fun placingThePlayHeadTicksNothingAndUnticksNothing() {
         val (m, v, _) = setUp()
-        listOf(3, 7, 7).forEach { piece ->
+        compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(v.x(5 * bar + bar / 2), 12.dp.toPx())) }
+        listOf(3, 7, 5).forEach { piece ->
             val x = v.x(piece * bar + bar / 2)
             compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(x, centerY)) }
             compose.waitForIdle()
             assertEquals(piece, com.pocketstudio.model.Cuts.pieceAt(m.pieces, m.cursor))
         }
-        assertEquals(listOf(3, 7), m.chosen)
+        assertEquals(listOf(5), m.chosen)
     }
 
     /**
@@ -129,7 +129,8 @@ class CutZoomGestureTest {
         val (m, v, _) = setUp()
         listOf(3, 7, 5).forEach { piece ->
             val x = v.x(piece * bar + bar / 2)
-            compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(x, centerY)) }
+            // By its number: the curve ticks nothing (lot P-10, V1-158).
+            compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(x, 12.dp.toPx())) }
             compose.waitForIdle()
         }
         compose.runOnIdle {

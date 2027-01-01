@@ -1,0 +1,3 @@
+parent: 53cb81c0234bffc2048d098398172e52b0660e37
+test: SimuCma47EtatsTest#theGraphStaysUnderTheFinger
+rejoué : 2026-12-31, worktree jetable détaché à 53cb81c0234bffc2048d098398172e52b0660e37, gradle-file.sh, la classe entière : 20 tests, 10 rouge(s) : « java.lang.AssertionError: le graphe a bougé sous le doigt (px) expected:<787.0> but was:<751.0> » ; vert.xml : la même classe sur d9f3040d63bfb6677409de98aa6324bd0fb67b62

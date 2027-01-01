@@ -360,11 +360,21 @@ struct InstrumentTrack {
     }
     bool multiWide() const { return source == MultiSource && multi.active() && multi.stereo(); }
 
+    // A curve's value for a synth setting, [offset] frames into the next block. The number of voices is only
+    // read when the synth starts to render: it waits here, and the render is cut on its frame (S-19-4).
+    void automateSynth(Synth::Param p, float v, int offset) {
+        if (p != Synth::Unison || std::isnan(v) || unisonCount_ >= static_cast<int>(unison_.size())) {
+            synth.automate(p, v, offset);
+            return;
+        }
+        unison_[static_cast<size_t>(unisonCount_++)] = {std::max(0, offset), v};
+    }
+
     // Adds the track's sound into `left` and, when it is stereo (returns true), `right` (the same
     // length, cleared by the caller). Mono: `left` only, exactly as before.
     bool render(float* left, float* right, int numFrames) {
         if (right == nullptr || !stereo()) {
-            synth.render(left, numFrames);
+            renderSynth(left, nullptr, numFrames);
             instrument.render(left, numFrames);
             plaits.render(left, numFrames);
             sampled.render(left, numFrames);
@@ -376,7 +386,7 @@ struct InstrumentTrack {
         const bool synthWide = synth.stereo();
         const bool fontWide = stereoSounds && instrument.active();
         const bool sampleWide = stereoSounds && sampled.stereoSample();
-        if (!synthWide) synth.render(left, numFrames);
+        if (!synthWide) renderSynth(left, nullptr, numFrames);
         if (!fontWide) instrument.render(left, numFrames);
         const bool multiWideNow = multiWide();
         plaits.render(left, numFrames);
@@ -384,7 +394,7 @@ struct InstrumentTrack {
         if (!multiWideNow) multi.render(left, nullptr, numFrames);
         bass808.render(left, numFrames);
         std::copy(left, left + numFrames, right);
-        if (synthWide) synth.render(left, right, numFrames);
+        if (synthWide) renderSynth(left, right, numFrames);
         if (fontWide) instrument.render(left, right, numFrames);
         if (sampleWide) sampled.render(left, right, numFrames);
         if (multiWideNow) multi.render(left, right, numFrames);
@@ -393,6 +403,29 @@ struct InstrumentTrack {
     void render(float* out, int numFrames) { render(out, nullptr, numFrames); }
 
 private:
+    struct UnisonAt {
+        int offset;
+        float value;
+    };
+    std::array<UnisonAt, 8> unison_{};  // in the order of their frames
+    int unisonCount_ = 0;
+    void renderSynth(float* left, float* right, int numFrames) {
+        int from = 0, done = 0;
+        for (; done < unisonCount_ && unison_[static_cast<size_t>(done)].offset < numFrames; ++done) {
+            const auto& u = unison_[static_cast<size_t>(done)];
+            if (u.value == synth.param(Synth::Unison)) continue;
+            if (u.offset > from) {
+                synth.render(left + from, right != nullptr ? right + from : nullptr, u.offset - from);
+                from = u.offset;
+            }
+            synth.setParam(Synth::Unison, u.value);
+        }
+        if (numFrames > from) synth.render(left + from, right != nullptr ? right + from : nullptr, numFrames - from);
+        for (int i = done; i < unisonCount_; ++i) {
+            unison_[static_cast<size_t>(i - done)] = {unison_[static_cast<size_t>(i)].offset - numFrames, unison_[static_cast<size_t>(i)].value};
+        }
+        unisonCount_ -= done;
+    }
     float bend_ = 0.0f;  // the track's bend, which the layers follow (plus their fine tune)
     void releaseLayer(Layer& l, int at) {
         for (auto& m : l.playing) {

@@ -892,6 +892,13 @@ private:
     std::array<Allpass, 4> apL_, apR_;
     std::vector<float> pre_;
     size_t preIdx_ = 0, preLen_ = 1;
+    // The pre-delay as played: a new length crossfades in over ~20 ms (it would tick), at rest it is read alone.
+    size_t preNow_ = 1, preFrom_ = 1;
+    float preFade_ = 1.0f;
+    float preDelayed(float x);
+    // The width's two shares as played, on their way to wet1_ and wet2_.
+    float wet1Now_ = 1.0f, wet2Now_ = 0.0f;
+    void glideWidth();
     float feedback_ = 0.84f, damp1_ = 0.2f, damp2_ = 0.8f, wet1_ = 1.0f, wet2_ = 0.0f;
     float rate_ = 48000;
     bool freeze_ = false;
@@ -939,6 +946,7 @@ private:
     bool fresh_ = true;
     double stepFrames_ = 6000.0;
     float target_ = 12000.0f, current_ = 12000.0f, smooth_ = 0.001f;
+    float feedbackNow_ = 0.4f, pingPongNow_ = 1.0f;  // as played, on their way to the settings
     float feedback_ = 0.4f, pingPong_ = 1.0f, toneCoef_ = 0.5f, lpL_ = 0, lpR_ = 0;
     float rate_ = 48000;
 };
@@ -1286,6 +1294,10 @@ private:
     // C18T-N1: braked again while the tape is still heard: what it was doing fades out under the new brake.
     Tape oldTape_;
     float oldTapeMix_ = 0.0f;
+    // P-36: whatever the heads do when they change (three brakes within 10 ms, « reset all »), the sound goes on from
+    // the level it had: the difference fades out in 10 ms.
+    float lastTapeL_ = 0.0f, lastTapeR_ = 0.0f, settleL_ = 0.0f, settleR_ = 0.0f, settleMix_ = 0.0f;
+    bool settle_ = false;
     bool spinRunning_ = false, spinAuto_ = false;
     double spinPos_ = 0, spinT_ = 0, spinLen_ = 1;
     float spinMix_ = 0.0f;

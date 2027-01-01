@@ -11,6 +11,7 @@
 namespace ps {
 
 namespace {
+void turnInsert(Mixer& mixer, int ch, int slot, int param, float v);  // with the curves, below
 constexpr double kTwoPi = 6.28318530717958647692;
 // songStart_ after a start on a scene of its own, outside the song: no step of the song is known there.
 constexpr int kNoSongStart = std::numeric_limits<int>::min() / 2;
@@ -40,13 +41,9 @@ void kickPumps(const Mixer& mixer, int offset) {
 }
 
 // C18T-19: a track switched off (deleted) is heard this much longer, fading out; then its voices are
-// dropped. Two sources can only be let go, not dropped (Plaits, a General MIDI instrument): they are
-// played out unheard, kRemovedDrainSpeed times faster, so that the track given back starts silent.
-// While a track is off, its first layerTail_ holds what is left of that for the track and its layers:
-// minus the frames, the fade first.
+// dropped, so that the track given back starts silent. While a track is off, its first layerTail_ holds
+// what is left of that fade for the track and its layers: minus the frames, minus kStillSilent's one.
 constexpr float kRemovedFadeMs = 10.0f;
-constexpr int kRemovedDrainSeconds = 20;
-constexpr int kRemovedDrainSpeed = 4;
 // layerTail_ of a track just silenced and not rendered since: switched off and on again in the same block (a
 // song load may do it many times), it has nothing to fade and nothing to drop. That work is not free.
 constexpr int kStillSilent = -1;
@@ -60,18 +57,8 @@ void silenceSound(InstrumentTrack& t, int sampleRate) {
     t.sampled.prepare(sampleRate);
     t.multi.prepare(sampleRate);
     t.bass808.prepare(sampleRate);
-}
-
-// The rest of a sound that can only be let go, played into `scratch`. False: nothing is left of it.
-bool drainSound(InstrumentTrack& t, float* scratch, int numFrames) {
-    float peak = 0.0f;
-    for (int pass = 0; pass < kRemovedDrainSpeed; ++pass) {
-        std::fill(scratch, scratch + numFrames, 0.0f);
-        t.plaits.render(scratch, numFrames);
-        t.instrument.render(scratch, numFrames);
-        for (int i = 0; i < numFrames; ++i) peak = std::max(peak, std::fabs(scratch[i]));
-    }
-    return t.plaits.activeVoices() > 0 || peak > 1e-6f;
+    t.plaits.drop();
+    t.instrument.drop();
 }
 
 }  // namespace
@@ -212,7 +199,7 @@ void Engine::applyCommand(const Command& command) {
             const double oldStep = sequencer_.samplesPerStep();
             sequencer_.setTempo(command.value);
             // The song waiting for its bar still comes in with it.
-            if (sequencer_.running()) stems_.retime(lastTransport_ + 1, oldStep, sequencer_.samplesPerStep());
+            if (sequencer_.running()) stems_.retime(oldStep, sequencer_.samplesPerStep());
             // A loop refitted to this tempo may arrive in the same block: it is fitted to the new beat.
             clips_.setBeatFrames(sequencer_.samplesPerStep() * Sequencer::kStepsPerBeat);
             break;
@@ -405,8 +392,10 @@ void Engine::applyCommand(const Command& command) {
                     t.notes.setCount(0);
                     t.staged.count = 0;
                     t.allNotesOff();
-                    // C18T-19: what sounds fades out instead of stopping dead (renderLayers).
-                    if (was && tails[0] != kStillSilent) tails[0] = -(removedFade(sampleRate_) + kRemovedDrainSeconds * sampleRate_);
+                    // C18T-19: what sounds fades out instead of stopping dead (renderLayers). Muted, it is dropped
+                    // at once: the app lets the mute go with the track, its last note must not come out.
+                    const int fade = mixer_.stripOpen(trackChannel(command.a)) ? removedFade(sampleRate_) : 1;
+                    if (was && tails[0] != kStillSilent) tails[0] = kStillSilent - fade;
                 } else if (!was && tails[0] != kStillSilent) {
                     // C18T-19: given back (undo): nothing of what it played before comes along.
                     silenceSound(t, sampleRate_);
@@ -585,7 +574,7 @@ void Engine::applyCommand(const Command& command) {
         }
         case CommandType::InstallStems:
             if (command.a == 1) preview_.install(command.stems);  // takes the reference
-            else if (sequencer_.running()) stems_.install(command.stems, sequencer_.position(), sequencer_.samplesPerStep());
+            else if (sequencer_.running()) stems_.install(command.stems, sequencer_.position(), sequencer_.samplesPerStep(), &sequencer_);
             else stems_.install(command.stems);
             break;
         case CommandType::SetStemParam:
@@ -604,7 +593,7 @@ void Engine::applyCommand(const Command& command) {
             }
             break;
         case CommandType::SetInsertParam:
-            mixer_.setInsertParam(command.a / Mixer::kInserts, command.a % Mixer::kInserts, command.b, command.value);
+            turnInsert(mixer_, command.a / Mixer::kInserts, command.a % Mixer::kInserts, command.b, command.value);
             break;
         case CommandType::SetMacro:
             mixer_.setMacro(command.a, command.b, command.value);
@@ -1587,7 +1576,6 @@ bool curveSlides(int type, int param) {
         case I::Saturation:
         case I::Chorus: return param < 4;
         case I::Filter:
-        case I::TremoloFx:
         case I::DistortionFx:
         case I::ReverbFx: return param != 2;
         case I::Pump: return param < 2;
@@ -1612,6 +1600,14 @@ bool slides(const Automation::Lane& lane, const Mixer& mixer) {
     if (Automation::kindOf(lane.target) == Automation::BusParam) return busCurveSlides(slot, lane.target & 0xFF);
     return Automation::kindOf(lane.target) == Automation::InsertParam && ch < Mixer::kChannels && slot < Mixer::kInserts &&
            curveSlides(mixer.insert(ch, slot).type(), lane.target & 0xFF);
+}
+
+// An effect's setting given a new value at once (a finger, play, a scene coming in): it slides there while the
+// effect is heard, or it would click; otherwise it is set.
+void turnInsert(Mixer& mixer, int ch, int slot, int param, float v) {
+    const bool there = ch >= 0 && ch < Mixer::kChannels && slot >= 0 && slot < Mixer::kInserts && param >= 0;
+    const bool slide = there && mixer.slotHeard(ch, slot) && !mixer.swapping(ch, slot) && curveSlides(mixer.insert(ch, slot).type(), param);
+    mixer.setInsertParam(ch, slot, slide ? InsertSlot::kParams + param : param, v);
 }
 
 // Between two steps further apart than this, the curve is drawn as a jump and is heard as one.
@@ -1682,7 +1678,7 @@ void Engine::applyAutomation(int step, int offset, int local) {
             case Automation::InsertParam:
                 // Already on its way there (slideCurves), except where the curve starts or its scene comes in.
                 if (slides(lane, mixer_) && lastLocal_ >= 0 && (local != 0 || lane.mode == Automation::Song)) break;
-                mixer_.setInsertParam(ch, slot, param, v);
+                turnInsert(mixer_, ch, slot, param, v);
                 break;
             case Automation::BusParam:
                 if (slides(lane, mixer_) && lastLocal_ >= 0 && (local != 0 || lane.mode == Automation::Song)) break;
@@ -1698,7 +1694,7 @@ void Engine::applyAutomation(int step, int offset, int local) {
                 const int track = trackOfChannel(ch);
                 if (track < 0) break;
                 auto& t = tracks_[static_cast<size_t>(track)];
-                if (kind == Automation::Synth && param < Synth::ParamCount) t.synth.automate(static_cast<Synth::Param>(param), v, offset);
+                if (kind == Automation::Synth && param < Synth::ParamCount) t.automateSynth(static_cast<Synth::Param>(param), v, offset);
                 // Plaits renders in 12-frame blocks: its knobs move from this block on (at most 5 ms early).
                 if (kind == Automation::Plaits && param < PlaitsSynth::ParamCount && param != PlaitsSynth::Model) {
                     t.plaits.setParam(static_cast<PlaitsSynth::Param>(param), v);
@@ -1730,19 +1726,14 @@ void Engine::renderLayers(const float** channels, const float** rights, int numF
                 std::fill_n(&tail, kLayers, 0);
                 continue;
             }
-            const int fadeLeft = -tail - kRemovedDrainSeconds * sampleRate_;
+            const int fadeLeft = kStillSilent - tail;
             const float fadeFrames = static_cast<float>(removedFade(sampleRate_));
-            bool rest = false;
             for (int j = -1; j < kLayers; ++j) {
                 const auto i = static_cast<size_t>(k * kLayers + std::max(0, j));
                 if (j > 0 && layerTail_[i] <= 0) continue;  // not heard when the track went: nothing to fade
                 auto& sound = j < 0 ? t : (*layers_)[i];
                 float* left = j < 0 ? trackBuf_[static_cast<size_t>(k)].data() : (*layerL_)[i].data();
                 float* right = j < 0 ? trackBufR_[static_cast<size_t>(k)].data() : (*layerR_)[i].data();
-                if (fadeLeft <= 0) {
-                    rest = drainSound(sound, left, numFrames) || rest;
-                    continue;
-                }
                 std::fill(left, left + numFrames, 0.0f);
                 const bool stereo = sound.render(left, right, numFrames);
                 for (int f = 0; f < numFrames; ++f) {
@@ -1753,14 +1744,9 @@ void Engine::renderLayers(const float** channels, const float** rights, int numF
                 const int ch = j < 0 ? trackChannel(k) : Mixer::layerChannel(k, j);
                 channels[ch] = left;
                 rights[ch] = stereo ? right : nullptr;
-                if (fadeLeft <= numFrames) {
-                    silenceSound(sound, sampleRate_);
-                    // Plaits' own release would hold a rest for seconds: at its shortest (the app sends
-                    // every setting again with a track given back).
-                    sound.plaits.setParam(PlaitsSynth::Release, 0.0f);
-                }
+                if (fadeLeft <= numFrames) silenceSound(sound, sampleRate_);
             }
-            tail = fadeLeft > 0 || rest ? std::min(0, tail + (fadeLeft > 0 ? numFrames : kRemovedDrainSpeed * numFrames)) : 0;
+            tail = fadeLeft > numFrames ? tail + numFrames : 0;
             continue;
         }
         for (int j = 0; j < kLayers; ++j) {
@@ -1809,6 +1795,9 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     std::fill(stemsR, stemsR + numFrames, 0.0f);
 
     stepOffset_ = -1;
+    if (sequencer_.running() && sequencer_.oddStepWaits()) {
+        for (auto& t : tracks_) t.notes.onOddStepWaiting(sequencer_.toGrid(), sequencer_.samplesPerStep());
+    }
     sequencer_.advance(numFrames, [this](int offset, int step) { onStep(offset, step); });
     playRolls(numFrames);
     if (sequencer_.running() && (lastLocal_ >= 0 || countInStep_ < 0)) {
@@ -1911,6 +1900,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         rights[trackChannel(k)] = stereo ? bufR : nullptr;
     }
     renderLayers(channels, rights, numFrames);
+    stems_.follow(sequencer_, numFrames);
     stems_.render(stemsL, stemsR, numFrames);
     remixCells_.setStepFrames(sequencer_.samplesPerStep());
     remixCells_.render(stemsL, stemsR, numFrames);
@@ -1943,7 +1933,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     mixer_.setStepFrames(sequencer_.samplesPerStep());
     mixer_.setSwing(sequencer_.swing());
     // Steps arrive (the count-in's do not count): the live effects wait for the grid's lines.
-    mixer_.setClockRunning(sequencer_.running() && lastTransport_ >= 0);
+    mixer_.setClockRunning(sequencer_.running() && lastTransport_ >= 0, sequencer_.running());
     {
         float* lefts[AudioTracks::kTracks];
         float* rs[AudioTracks::kTracks];

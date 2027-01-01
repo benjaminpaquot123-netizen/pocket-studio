@@ -1,0 +1,3 @@
+parent: 96b00927e290b94b39d0635f505a7dbafe21df6b
+test: T11KitAwayTest#theReadyStepDoesNotSayTheKitIsThereAfterLater
+rejoué : 2026-12-31, worktree jetable détaché à 96b00927e290b94b39d0635f505a7dbafe21df6b, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: house: « Plus tard », the kit is away » ; vert.xml : la même classe sur c158faa1f9a905b58ae8ac40d2beaffe50c0caaa

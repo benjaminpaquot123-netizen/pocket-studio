@@ -1,0 +1,3 @@
+parent: d312fc7d34f99c7f359af76f527f9d2078bd0f51
+test: P10FrozenOffTest#aFrozenTrackTurnedOffIsNotSaidEmpty
+rejoué : 2026-12-31, worktree jetable détaché à d312fc7d3, gradle-file.sh : aFrozenTrackTurnedOffIsNotSaidEmpty « java.lang.AssertionError: expected:<[❄ Basse (coupée)]> but was:<[❄ Basse (vide)]> »

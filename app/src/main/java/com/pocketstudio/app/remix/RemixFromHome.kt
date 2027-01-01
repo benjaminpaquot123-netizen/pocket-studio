@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.rhythm.acidRootFor
 import com.pocketstudio.model.Harmony
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectInfo
@@ -77,11 +78,14 @@ object RemixFromHome {
             // A source: every part muted, nothing heard over what the user makes; its pieces still cut.
             stems = if (way == RemixWay.Source) List(Remix.STEMS) { StemMix(mute = true) } else Remix.stemsHeard(heard),
         )
+        val key = info.root?.let { Harmony(it, if (info.minor) Scale.Minor else Scale.Major) }
         return when (way) {
             RemixWay.Build -> Project(
                 name = set.name.trim().take(NAME_MAX).ifBlank { "Remix" },
                 tempoBpm = if (info.bpm > 0) info.bpm else Project().tempoBpm,
-                harmony = info.root?.let { Harmony(it, if (info.minor) Scale.Minor else Scale.Major) } ?: Project().harmony,
+                harmony = key ?: Project().harmony,
+                // C18-remix-188: its empty 303 starts from the song's note, as when the song comes into an open project.
+                acid = Project().acid.let { if (key == null) it else it.copy(root = acidRootFor(it.root, key)) },
                 // Step 4e: the song set the tempo (« Revenir au tempo de Boys ») and follows it.
                 remix = remix.copy(followTempo = info.bpm > 0),
                 tempoLead = info.bpm.takeIf { it > 0 }?.let { com.pocketstudio.model.TempoLead(set.name, it).sanitized() },

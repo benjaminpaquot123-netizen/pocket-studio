@@ -15,7 +15,6 @@
   "Le son n'a pas pu être rangé sur le téléphone : il manque peut-être de la place.": "The sound couldn't be stored on the phone: it may be out of space.",
   "La page Live : une case par piste et par brique. Touche une case pour la lancer au prochain départ (« Lancer à » : la mesure, 2 mesures…) ; une case vide te propose d'y mettre un son ou de t'y enregistrer. La colonne Remix joue des passages de ta chanson séparée.": "The Live page: one cell per track and per block. Touch a cell to launch it at the next start (“Launch on”: the bar, 2 bars…); an empty cell offers to put a sound in it or record yourself. The Remix column plays passages of your separated song.",
   "Enregistrer ma performance": "Record my performance",
-  "Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ».": "In the Live, REC records everything you play (cells, pads, effects, notes). When you stop, your take becomes your song: a new version, or added after it. “Cancel” removes it at once; the old song stays in “Versions”.",
   "dès %s": "from %s",
   "Frappe forte : un autre son. Le son du pad garde les coups doux.": "Hard hits: another sound. The pad's own sound keeps the soft hits.",
   "Pad calé au tempo : ses couches ne jouent pas. Remets-le à sa vitesse pour les entendre.": "Pad fitted to the tempo: its layers don't play. Set it back to its own speed to hear them.",

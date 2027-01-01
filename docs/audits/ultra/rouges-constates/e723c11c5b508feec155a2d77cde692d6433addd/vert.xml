@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.synth.C18t48NotesTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-31T06:45:56.336Z" hostname="vm" time="11.763">
+  <properties/>
+  <testcase name="theScaleChosenUnderTheGridSaysItsLockIsOff" classname="com.pocketstudio.app.synth.C18t48NotesTest" time="7.411"/>
+  <testcase name="aLongPressOnANoteShowsItsStrength" classname="com.pocketstudio.app.synth.C18t48NotesTest" time="0.599"/>
+  <testcase name="theScaleChosenUnderTheKeysSaysItsLockIsOff" classname="com.pocketstudio.app.synth.C18t48NotesTest" time="0.378"/>
+  <testcase name="theStrengthIsSetInTwoGesturesWithoutScrolling" classname="com.pocketstudio.app.synth.C18t48NotesTest" time="0.495"/>
+  <testcase name="theSelectionStaysWithItsTrackOnTheScreen" classname="com.pocketstudio.app.synth.C18t48NotesTest" time="0.576"/>
+  <testcase name="theSelectionStaysWithItsTrack" classname="com.pocketstudio.app.synth.C18t48NotesTest" time="0.182"/>
+  <testcase name="theStrengthOfASecondNoteHeldLeavesTheFirstOne" classname="com.pocketstudio.app.synth.C18t48NotesTest" time="0.447"/>
+  <testcase name="theToolChosenStaysAfterTheKeyboard" classname="com.pocketstudio.app.synth.C18t48NotesTest" time="0.538"/>
+  <testcase name="aStepWithDottedNotesBeginsWithThePencil" classname="com.pocketstudio.app.synth.C18t48NotesTest" time="0.521"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t48NotesTest.aLongPressOnANoteShowsItsStrength
+BenchPristine: Compose's state pump revived before C18t48NotesTest.theScaleChosenUnderTheKeysSaysItsLockIsOff
+BenchPristine: Compose's state pump revived before C18t48NotesTest.theStrengthIsSetInTwoGesturesWithoutScrolling
+BenchPristine: Compose's state pump revived before C18t48NotesTest.theSelectionStaysWithItsTrackOnTheScreen
+BenchPristine: Compose's state pump revived before C18t48NotesTest.theSelectionStaysWithItsTrack
+BenchPristine: Compose's state pump revived before C18t48NotesTest.theStrengthOfASecondNoteHeldLeavesTheFirstOne
+BenchPristine: Compose's state pump revived before C18t48NotesTest.theToolChosenStaysAfterTheKeyboard
+BenchPristine: Compose's state pump revived before C18t48NotesTest.aStepWithDottedNotesBeginsWithThePencil
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

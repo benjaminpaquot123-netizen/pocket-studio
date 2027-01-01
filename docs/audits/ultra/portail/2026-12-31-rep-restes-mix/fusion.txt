@@ -1,0 +1,22 @@
+fusion: f0573e357332e9119bbd2ee8667da5cb93e8460c
+branche: eq/rep-restes-mix
+tete: ad982fa7dfddf73bff3a2132f41c1eb53b704c98
+relecture: docs/audits/ultra/rep-restes-mix-relecture.md
+relu: a3c3aae48c7ac169fa8ba37f0ca0b5eba1f528d9
+filtres: *RepRestesMix*Test *LevelWordsTest *Tour7MixEntryAboveGuideTest
+paquet: restes-notes restes-mix page-audio filtre restes-ecrans tuto-7 demo
+selftest commun: docs/audits/ultra/portail/2026-12-31-rep-restes-notes
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

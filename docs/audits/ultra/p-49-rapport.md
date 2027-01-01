@@ -122,7 +122,7 @@ Découpe sans écoute et pendant l'écoute (411 dp ; 360 dp à 130 % et 200 % ; 
 - S-33-3, S-33-6, S-42-8 : l'écran relit l'état à intervalle (500, 500 et 200 ms), donc « aussitôt » veut dire moins d'une demi-seconde.
 - S-39-2 : le bout écouté doit être joué seul ; pendant l'écoute de toute la chanson, « Enlever » suit l'ancienne règle.
 - `CutScreen.kt` garde les cinq appels `AutoRow` demandés ; `CutWave.kt` n'est pas touché.
-- Aucun ancien test changé.
+- Aucun ancien test changé par le lot ; au relais du paquet 56, le geste d'un test du lot a changé (section en fin de rapport).
 
 - Laissés, vus par la relecture (tous mineurs, `p-49-relecture.md`) : si l'écoute finit juste avant l'appui, « Enlever » suit déjà l'ancienne règle (↶ le rattrape) ; les relectures à intervalle ne s'arrêtent sans doute pas en arrière-plan (non mesuré) ; une coupe demandée alors que la liste des chansons est encore vide serait perdue (déjà là avant le lot, non rejoué).
 
@@ -134,3 +134,13 @@ Sur `ba38e1f10` (même code) :
 - `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés ; le juge du chantier compte 1754 écarts (non comparés à la base).
 - Le rouge hérité jersey_club:8 zh-CN n'a pas été cherché à part.
 - Pré-vol : lancé après la relecture, son résultat est dans le message de fin.
+
+## Relais du paquet 56
+La branche a repris le paquet 56 et ses douze lots déjà entrés (dernière fusion `a4d78b364b`) ; T18-15 y est à sa tête relayée. Deux tests du lot sont alors devenus rouges : `P49CutAskTest#turnedInTheWorkshopTheCutComesBackWithItsTicks` et `#theTicksOfASongGoneAreNotPutOnAnother` (« some ticked, some not: [false, false, false] »). Cause : P-10 veut qu'un toucher sur la courbe ne coche plus rien (`06b4e61c65`, `P10CutTouchTest`), et ces deux tests cochaient par là. L'appli garde les deux comportements, aucun code d'appli n'est changé.
+
+Seul le geste des tests change (`800faecd68`) : ils cochent par le numéro du bout. Une coche posée ainsi est gardée par le projet ; pour que le premier test morde encore sur ce que seule la page sait, il coupe ensuite le bout en deux à la tête de lecture : les deux moitiés sont cochées et le projet n'en garde aucune (vérifié par une assertion neuve).
+
+Joué sur `800faecd68` :
+- appli, `P49CutAskTest`, `P49RemoveHeardTest`, `P49CutModelTest`, `CutZoomGestureTest`, `P10SlantTest`, `P10CutTouchTest`, `T1811CutTest` : 62 tests, 0 rouge, 0 sauté ;
+- sur cette même tête fusionnée avec P-14 : toutes les classes `P49*`, dans les 279 tests du relais de P-14, 0 rouge ;
+- deux sabotages de la correction (`RemixScreen.kt`, coches perdues ; coches posées sur une autre chanson) sont en file ; leur résultat est écrit dans `docs/lots/PAQUET-56.md`.

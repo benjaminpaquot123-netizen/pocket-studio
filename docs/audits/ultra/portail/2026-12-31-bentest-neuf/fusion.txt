@@ -1,0 +1,22 @@
+fusion: 0f1373792a8fd525c28de383881e1beab82c27ee
+branche: eq/bentest-neuf
+tete: 35ee03cf86ca45ec4b627dbeea0211e55b81566a
+relecture: docs/audits/ultra/bentest-neuf-relecture.md
+relu: f64544d2044369e4b5686371202959c2c050a360
+filtres: *BoutonMicroTest *BoutonsV37Test *CheckApkTest *InAppDriverTest *LotHBenTestTest *MenuTest1215Test *MenuUniqueTest *MenusV19Test *MoteurSeul2Test *MoteurSeul3Test *MoteurSeulTest *PaquetsEcranTest *PaquetsTest *PastilleTest *PreparerChansonsTest *ProgrammeV23Test *RecetteRepriseTest *RepRobotPoliceTest *RepRobotRapportTest *RetestApresEclairTest *RetestCandidatsTest *ScenariosRemixDureeTest *SimuBenjaminTest *SimuConsignesTest *SimuPiloteTest *ScenariosRemixTest *V17BenTestTest
+paquet: neuf simu cma47 simu2
+selftest commun: docs/audits/ultra/portail/2026-12-31-bentest-neuf
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

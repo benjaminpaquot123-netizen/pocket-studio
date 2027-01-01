@@ -702,7 +702,9 @@ class RemixTempoTest {
         val r = Remix("x", "Song", songBpm = 120.0)
         assertEquals(1.0, r.stretchFor(100.0), 0.0)                       // not following
         assertEquals(1.2, r.copy(followTempo = true).stretchFor(100.0), 1e-9)
-        assertEquals(1.0, r.copy(followTempo = true).stretchFor(120.02), 0.0)  // same tempo
+        // Lot P-10, S-28a-4: « Mon tempo est presque celui de la chanson : elle ne dérive pas sur la longueur. »
+        assertEquals(120.0 / 120.02, r.copy(followTempo = true).stretchFor(120.02), 1e-12)
+        assertEquals(1.0, r.copy(followTempo = true).stretchFor(120.0), 0.0)  // same tempo
         assertEquals(1.0, r.copy(followTempo = true, songBpm = 0.0).stretchFor(100.0), 0.0)
         val old = ProjectJson.decode(ProjectJson.encode(Project(remix = r)).replace("\"followTempo\": false,", ""))
         assertEquals(false, old.remix.followTempo)

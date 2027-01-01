@@ -1,0 +1,5 @@
+parent: 43ccc83e91b739de3bde3b65cee96d67c3826dcd
+test: P10FileNamesTest#aTouchEmojiLeavesNoSign
+test: P10FileNamesTest#anIndianNameKeepsItsJoiner
+rejoué : 2026-12-31, worktree jetable détaché à 43ccc83e9, gradle-file.sh : aTouchEmojiLeavesNoSign « org.junit.ComparisonFailure: expected:<1-[]voix> but was:<1-[⃣-]voix> »
+rejoué : 2026-12-31, worktree jetable détaché à 43ccc83e9, gradle-file.sh : anIndianNameKeepsItsJoiner « org.junit.ComparisonFailure: expected:<क्[‍]ष> but was:<क्[-]ष> »

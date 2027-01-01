@@ -1703,7 +1703,7 @@ private fun partFades(p: Project): List<StemFade> {
         val low = minOf(a, b)
         val high = maxOf(a, b)
         // S-n7-6: a fade goes from nearly nothing to the sound (or back), whatever its points became on the way.
-        if (low > high * FADE_LOW || high < FADE_HIGH || (first..last).any { curve[it] < low - 0.05f || curve[it] > high + 0.05f }) return@mapNotNull null
+        if (low > high * FADE_LOW || high < FADE_HIGH || (first..last).any { curve[it] < low - FADE_OVER || curve[it] > high + FADE_OVER }) return@mapNotNull null
         val stop = end * p.stepsPerBar.toFloat()
         StemFade(first * step, last * step, rises, within = start * p.stepsPerBar.toFloat()..stop, silentTo = if (rises) last * step else stop)
     }
@@ -1712,6 +1712,9 @@ private fun partFades(p: Project): List<StemFade> {
 /** A part's curve is a fade when its quiet end is under this share of its loud one, itself at least [FADE_HIGH]. */
 private const val FADE_LOW = 0.45f
 private const val FADE_HIGH = 0.4f
+
+/** How far past its ends a fade's points may stand once one end alone was moved. */
+private const val FADE_OVER = 0.21f
 
 /** Under this (seconds) a take's fade only keeps it from clicking: nothing to show. */
 private const val SHOWN_FADE = 0.05f

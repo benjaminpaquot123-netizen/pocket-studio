@@ -1,0 +1,5 @@
+parent: b55f0db478daefa2fc21e81db13b1d5eae4d4b2c
+test: P44NotKeptTest#aChangeNotKeptIsSaidOutOfTheLibrary
+rejoué : 2027-01-01, sur b55f0db478daefa2fc21e81db13b1d5eae4d4b2c (arbre de travail à part), gradle-file.sh, la classe entière : 2 tests, 2 rouges :
+- theWordsAlreadyOnTheScreenStay : « java.lang.AssertionError: « Autre message » »
+- aChangeNotKeptIsSaidOutOfTheLibrary : « java.lang.AssertionError: nothing is said »

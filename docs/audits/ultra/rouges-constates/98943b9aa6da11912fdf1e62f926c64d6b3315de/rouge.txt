@@ -1,0 +1,4 @@
+parent: a47542397bdcb7d9ab78d43bbc01de39013fd5e2
+test: P44KitNameTest#theNameOfMyKitIsWholeOnItsChip
+rejoué : 2027-01-01, sur a47542397bdcb7d9ab78d43bbc01de39013fd5e2 (arbre de travail à part), gradle-file.sh, la classe entière : 1 tests, 1 rouge :
+- theNameOfMyKitIsWholeOnItsChip : « java.lang.AssertionError: « Kit : Ma batterie de… » »

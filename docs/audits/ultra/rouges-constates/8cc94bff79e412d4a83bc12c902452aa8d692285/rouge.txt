@@ -1,0 +1,10 @@
+parent: 10b4bfc3f35fa780379a9515f5cd53ca8bfe294c
+test: P44OpeningTest#aSoundAndAnOldTakeMissingAreBothSaid
+rejoué : 2027-01-01, sur 10b4bfc3f35fa780379a9515f5cd53ca8bfe294c (arbre de travail à part), gradle-file.sh, la classe entière : 15 tests, 6 rouges :
+- aPadTooBigForTheMemoryIsNotSaidUnreadable : « java.lang.AssertionError: said unreadable: Ta prise Live a été gardée : elle est dans le morceau (1 partie). Il manque un pad dans ta prise : son fichier est illisible. »
+- onlyASoundMissing : « org.junit.ComparisonFailure: expected:<[« Voix » était abîmé : il est revenu, repris de sa dernière sauvegarde. Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau].> but was:<[Morceaux retrouvés dans la sauvegarde du téléphone : 1. Leurs sons n'y étaient pas : choisis-les à nouveau »
+- twoSoundsMissing : « org.junit.ComparisonFailure: expected:<[« Voix » était abîmé : il est revenu, repris de sa dernière sauvegarde. 2 sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau].> but was:<[Morceaux retrouvés dans la sauvegarde du téléphone : 1. Leurs sons n'y étaient pas : choisis-les à n »
+- aSoundAndAnOldTakeMissingAreBothSaid : « org.junit.ComparisonFailure: expected:<[« Voix » était abîmé : il est revenu, repris de sa dernière sauvegarde. Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau. Une ancienne prise manque : son fichier n'est plus sur le téléphone].> but was:<[Morceaux retrouvés dans la sauvegarde »
+- theTrackOfTheLivePadsIsSaidBesideTheOtherWords : « java.lang.AssertionError: where the pads are: Ta dernière prise a été gardée : elle est sur sa piste audio. Ta prise Live a été gardée : elle est dans le morceau (1 partie). »
+- aSoundOnlyAKeptVersionNamesIsSaidToo : « org.junit.ComparisonFailure: expected:<...dernière sauvegarde.[ Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.]> but was:<...dernière sauvegarde.[]> »
+Pour compiler, un seul autre fichier de test remis à sa version de la base 0d5abb492a : C18tN10CopieTest.kt, adapté d'avance, nomme une fonction que ce parent n'a pas encore.

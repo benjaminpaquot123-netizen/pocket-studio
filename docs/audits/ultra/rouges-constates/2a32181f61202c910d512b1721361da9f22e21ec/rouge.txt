@@ -1,0 +1,6 @@
+parent: 8cc94bff79e412d4a83bc12c902452aa8d692285
+test: P44OpeningTest#aSoundOnlyAKeptVersionNamesIsSaidToo
+rejoué : 2027-01-01, sur 8cc94bff79e412d4a83bc12c902452aa8d692285 (arbre de travail à part), gradle-file.sh, la classe entière : 15 tests, 3 rouges :
+- aPadTooBigForTheMemoryIsNotSaidUnreadable : « java.lang.AssertionError: said unreadable: Ta prise Live a été gardée : elle est dans le morceau (1 partie). Il manque un pad dans ta prise : son fichier est illisible. »
+- theTrackOfTheLivePadsIsSaidBesideTheOtherWords : « java.lang.AssertionError: where the pads are: Ta dernière prise a été gardée : elle est sur sa piste audio. Ta prise Live a été gardée : elle est dans le morceau (1 partie). »
+- aSoundOnlyAKeptVersionNamesIsSaidToo : « org.junit.ComparisonFailure: expected:<...dernière sauvegarde.[ Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.]> but was:<...dernière sauvegarde.[]> »

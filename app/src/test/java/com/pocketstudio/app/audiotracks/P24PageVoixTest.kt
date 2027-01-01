@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import com.pocketstudio.app.rhythm.AudioRecordingUi
 import com.pocketstudio.app.rhythm.RecordTarget
 import com.pocketstudio.model.AudioClip
@@ -134,7 +136,7 @@ class P24PageVoixTest {
             ui.value = song(clip)
             compose.waitForIdle()
             val chips = compose.onAllNodes(isSelected()).fetchSemanticsNodes()
-            assertTrue("control: ${chips.size} lit", chips.size >= 3)
+            assertEquals("control: where the next take goes (2), the take's start and its loop are lit", 4, chips.size)
             for (n in chips) {
                 val from = n.positionInRoot.x / compose.density.density
                 val to = from + n.size.width / compose.density.density
@@ -221,6 +223,21 @@ class P24PageVoixTest {
         compose.onNodeWithText("Voix · à partir de C, mesure 9").assertExists()
     }
 
+    /** The microphone's permission asked over the page takes its time: the passage sung after is still one. */
+    @Test
+    fun aPassageWaitsForTheMicrophonesPermission() {
+        val song = singing(2, clip = first.copy(song = true, bpm = 120.0))
+        show(notSinging(song))
+        compose.onNodeWithTag("audio_punch_0").performScrollTo().performClick()
+        compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        compose.mainClock.advanceTimeBy(10_000)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        ui.value = song
+        compose.waitForIdle()
+        compose.onNodeWithText("Voix · sur tout le morceau").assertExists()
+        compose.onNodeWithText("à partir de C", substring = true).assertDoesNotExist()
+    }
+
     // S-02-5: « Je finis une prise : « Ta prise est gardée » s'affiche à chaque fois, même si l'écriture tarde. »
 
     /** The take ends, « saving » comes [late] frames after, then its sound. */
@@ -275,7 +292,7 @@ class P24PageVoixTest {
         show(AudioTracksUi(listOf(AudioTrack(0, "Boucle", clip = first.copy(bpm = 100.0, fit = true))), tempoBpm = 120.0))
         compose.onNodeWithTag("audio_realign_0").assertExists()
         val words = compose.onNodeWithTag("audio_stretched_0")
-        words.assertExists()
+        words.assertTextEquals("Cette boucle est étirée pour suivre le tempo du morceau. Recale-la pour pouvoir y refaire un passage.")
         assertTrue("above its button", words.getUnclippedBoundsInRoot().bottom <= compose.onNodeWithTag("audio_realign_0").getUnclippedBoundsInRoot().top)
     }
 

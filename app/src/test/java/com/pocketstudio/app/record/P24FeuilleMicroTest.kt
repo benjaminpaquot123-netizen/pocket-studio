@@ -8,9 +8,13 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.Headphones
+import com.pocketstudio.app.human.BenchPristineRule
+import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
@@ -29,7 +33,10 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h780dp-xhdpi")
 class P24FeuilleMicroTest {
-    @get:Rule
+    @get:Rule(order = 0)
+    val pristine = BenchPristineRule()
+
+    @get:Rule(order = 1)
     val compose = createComposeRule()
 
     @After
@@ -80,6 +87,19 @@ class P24FeuilleMicroTest {
     fun theSheetSaysToPutHeadphonesOn() {
         Headphones.route(emptyList())
         show()
+        compose.onNodeWithTag("audio_headphones").assertIsDisplayed()
+    }
+
+    /** With a song, « Où va ta prise » is the last sheet before the count: it says it too. */
+    @Test
+    fun theSheetOfThePlaceSaysItToo() {
+        Headphones.route(emptyList())
+        val vm = RhythmViewModel(ApplicationProvider.getApplicationContext())
+        vm.addSongPart(0)
+        compose.setContent { PocketStudioTheme { RecordChoiceDialog(keys = {}, pads = {}, mic = {}, dismiss = {}, vm = vm) } }
+        compose.onNodeWithTag("record_choice_mic").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("record_place").assertExists()
         compose.onNodeWithTag("audio_headphones").assertIsDisplayed()
     }
 

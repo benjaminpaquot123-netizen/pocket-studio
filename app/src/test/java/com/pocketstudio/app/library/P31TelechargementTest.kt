@@ -121,6 +121,32 @@ class P31TelechargementTest {
         waitFor("downloaded") { vm.packs.value.downloading.isEmpty() }
     }
 
+    /** S-n10-2: « Un téléchargement rate : je lis l'échec sur sa page, même si j'en lance un autre. » */
+    @Test
+    fun aFailureIsStillSaidWhenAnotherDownloadStarts() {
+        failOn("a")
+        offer(publish("a", there = false), publish("b"))
+        held["b.zip"] = CountDownLatch(1)
+        vm.downloadPack("b")
+        assertTrue("while the other one comes: $said", "Pack a" in said)
+        held.getValue("b.zip").countDown()
+        waitFor("b is there") { vm.packs.value.downloading.isEmpty() }
+        assertTrue("once it is there: $said", "Pack a" in said)
+    }
+
+    /** S-n10-2: so is what « Tout télécharger » could not bring. */
+    @Test
+    fun whatTheQueueCouldNotBringIsStillSaidWhenAnotherDownloadStarts() {
+        offer(publish("a", there = false), publish("b"))
+        vm.downloadAll(complete = false)
+        waitFor("the queue ends") { vm.packs.value.queue == null }
+        assertTrue("control: $said", "Pack a" in said)
+        download("b")
+        offer(publish("a", there = false), publish("b"), publish("c"))
+        download("c")
+        assertTrue("still said: $said", "Pack a" in said)
+    }
+
     /** R-32-16: « Je rouvre la feuille des sons pendant un téléchargement : aucun paquet déjà là n'est repris de zéro. » */
     @Test
     fun aPackAlreadyThereIsNeverFetchedAgainOneByOne() {

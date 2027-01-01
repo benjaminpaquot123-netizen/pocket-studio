@@ -441,9 +441,9 @@ object ChordTrack {
         clipOf(s, t.id)?.takeIf { c -> c.ticks > 0 && c.notes.any { it.pitch >= LOWEST_HEARD } }
     }
 
-    /** V2-210: scene [scene] holds notes [guess] can read chords from (a track's, or the 808's line). */
+    /** V2-210: scene [scene] holds notes [guess] can read chords from (a track's, or the 808's line), or a 303's line: nobody is told there are no notes. */
     fun hasNotes(p: Project, scene: Int): Boolean =
-        p.allScenes.getOrNull(scene)?.let { s -> heardClips(p, s).isNotEmpty() || clip808(p, s) != null } == true
+        p.allScenes.getOrNull(scene)?.let { s -> heardClips(p, s).isNotEmpty() || clip808(p, s) != null || s.acid.steps.take(s.acid.length).any { it.gate } } == true
 
     /**
      * The chords the notes of scene [scene] play, one per bar: for each bar, the chord of the key

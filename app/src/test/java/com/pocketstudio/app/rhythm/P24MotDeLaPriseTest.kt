@@ -46,11 +46,11 @@ class P24MotDeLaPriseTest {
         assertNull(vm.done.value)
     }
 
-    /** A take whose volume went too far comes down: it is not said at its loudest. */
+    /** A take (loudest point 0.5) whose volume went past what it bears comes down: it is not said at its loudest. */
     @Test
     fun aTakeTurnedDownIsNotSaidLouder() {
         val vm = open()
-        vm.setAudioGain(0, 2.2f)
+        vm.setAudioGain(0, 3.6f)
         P24Voice.edited(vm, "« Volume au max »") { vm.normalizeAudio(0) }
         assertEquals("Ta prise est un peu moins forte : elle ne sature plus.", vm.done.value)
     }

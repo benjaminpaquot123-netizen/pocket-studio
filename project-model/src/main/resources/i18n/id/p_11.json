@@ -3,5 +3,7 @@
   "↑↑ = deux octaves au-dessus.": "↑↑ = dua oktaf di atas.",
   "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Putar knob: gerakannya direkam (Mix › Kurva).",
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Geser ke atas atau bawah untuk memutar; ketuk dua kali: setelan pabrik.",
-  "Deux touchers sur un curseur : réglage d'usine.": "Ketuk slider dua kali: setelan pabrik."
+  "Deux touchers sur un curseur : réglage d'usine.": "Ketuk slider dua kali: setelan pabrik.",
+  "Mesure %1$d · pas %2$d": "Birama %1$d · step %2$d",
+  "Mesure %1$d · case %2$d": "Birama %1$d · kotak %2$d"
 }

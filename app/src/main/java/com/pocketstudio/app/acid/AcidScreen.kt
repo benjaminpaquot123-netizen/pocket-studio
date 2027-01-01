@@ -211,7 +211,7 @@ fun AcidScreen(
         StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, stepsPerBar = stepsPerBar,
             Modifier.bringIntoViewRequester(gridBring).then(if (toWrite) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
     }, second = {
-        StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring))
+        StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring), stepsPerBar)
         record?.invoke()
         SoundCard(acid, actions, browser, recording, automated, focusKnob, onFocused, simple, playing)
         effects?.let { com.pocketstudio.app.mixer.EffectsCard(it) }
@@ -540,14 +540,16 @@ private fun Modifier.touchedTwice(back: () -> Unit): Modifier = composed {
 }
 
 @Composable
-private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, english: Boolean, simple: Boolean = false, marksModifier: Modifier = Modifier) {
+private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, english: Boolean, simple: Boolean = false, marksModifier: Modifier = Modifier, stepsPerBar: Int = AcidPattern.STEPS_PER_PAGE) {
     val s = acid.steps[index]
     val chipColors = pillColors()
     NeonCard(accent = Neon.Magenta) {
         // T18-12: these buttons wrap: in big text on a small screen « Verrou » and « Slide » broke letter by letter.
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            // P-11, V2-214: « Pas 19 » is nowhere on a grid of sixteen: its bar, and its number there.
+            val (bar, step) = index / stepsPerBar + 1 to index % stepsPerBar + 1
             SectionLabel(
-                if (simple) tr("Case %d", index + 1) else tr("Pas %d", index + 1), Modifier.weight(1f),
+                if (simple) tr("Mesure %1\$d · case %2\$d", bar, step) else tr("Mesure %1\$d · pas %2\$d", bar, step), Modifier.weight(1f),
                 color = Neon.Magenta, help = Glossary.ACID_STEP, foldKey = "Pas de la basse acide",
             )
             FilterChip(

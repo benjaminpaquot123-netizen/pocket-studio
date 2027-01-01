@@ -3,5 +3,7 @@
   "↑↑ = deux octaves au-dessus.": "↑↑ = two octaves up.",
   "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Turn a knob: its movement is recorded (Mix › Curves).",
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Slide up or down to turn; double-tap: factory setting.",
-  "Deux touchers sur un curseur : réglage d'usine.": "Double-tap a slider: factory setting."
+  "Deux touchers sur un curseur : réglage d'usine.": "Double-tap a slider: factory setting.",
+  "Mesure %1$d · pas %2$d": "Bar %1$d · step %2$d",
+  "Mesure %1$d · case %2$d": "Bar %1$d · box %2$d"
 }

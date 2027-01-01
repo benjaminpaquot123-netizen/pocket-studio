@@ -3,5 +3,7 @@
   "↑↑ = deux octaves au-dessus.": "↑↑ = 두 옥타브 위.",
   "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "노브를 돌리세요. 움직임이 녹음돼요 (믹스 › 곡선).",
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "위아래로 밀어서 돌려요. 두 번 탭: 공장 설정.",
-  "Deux touchers sur un curseur : réglage d'usine.": "슬라이더를 두 번 탭: 공장 설정."
+  "Deux touchers sur un curseur : réglage d'usine.": "슬라이더를 두 번 탭: 공장 설정.",
+  "Mesure %1$d · pas %2$d": "%1$d마디 · 스텝 %2$d",
+  "Mesure %1$d · case %2$d": "%1$d마디 · 칸 %2$d"
 }

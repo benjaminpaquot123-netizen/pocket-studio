@@ -18,6 +18,5 @@
   "Écris-moi une ligne": "帮我写一条",
   "Nombre de notes": "音符数量",
   "Plus fort": "更响",
-  "Case %d": "第 %d 格",
   "Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "点一个格子来修改。实心颜色 = 更响，⌒ = 这个音滑向下一个，– = 休止。"
 }

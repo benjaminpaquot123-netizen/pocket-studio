@@ -18,6 +18,5 @@
   "Écris-moi une ligne": "ラインを書いて",
   "Nombre de notes": "音の数",
   "Plus fort": "強く",
-  "Case %d": "マス %d",
   "Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "マスをタップして変更。塗りつぶし = 強く、⌒ = 次の音へすべる、– = 休み。"
 }

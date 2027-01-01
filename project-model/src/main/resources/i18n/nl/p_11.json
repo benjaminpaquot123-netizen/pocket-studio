@@ -3,5 +3,7 @@
   "↑↑ = deux octaves au-dessus.": "↑↑ = twee octaven hoger.",
   "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Draai aan een knop: de beweging wordt opgenomen (Mix › Curven).",
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Schuif omhoog of omlaag om te draaien; dubbeltik: fabrieksinstelling.",
-  "Deux touchers sur un curseur : réglage d'usine.": "Dubbeltik op een schuif: fabrieksinstelling."
+  "Deux touchers sur un curseur : réglage d'usine.": "Dubbeltik op een schuif: fabrieksinstelling.",
+  "Mesure %1$d · pas %2$d": "Maat %1$d · stap %2$d",
+  "Mesure %1$d · case %2$d": "Maat %1$d · vakje %2$d"
 }

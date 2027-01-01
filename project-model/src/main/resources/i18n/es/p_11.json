@@ -3,5 +3,7 @@
   "↑↑ = deux octaves au-dessus.": "↑↑ = dos octavas más arriba.",
   "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Gira una perilla: su movimiento se graba (Mix › Curvas).",
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Desliza hacia arriba o abajo para girar; dos toques: ajuste de fábrica.",
-  "Deux touchers sur un curseur : réglage d'usine.": "Dos toques en un deslizador: ajuste de fábrica."
+  "Deux touchers sur un curseur : réglage d'usine.": "Dos toques en un deslizador: ajuste de fábrica.",
+  "Mesure %1$d · pas %2$d": "Compás %1$d · paso %2$d",
+  "Mesure %1$d · case %2$d": "Compás %1$d · casilla %2$d"
 }

@@ -3,5 +3,7 @@
   "↑↑ = deux octaves au-dessus.": "↑↑ = due ottave sopra.",
   "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Gira una manopola: il suo movimento viene registrato (Mix › Curve).",
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Scorri su o giù per girare; doppio tocco: impostazione di fabbrica.",
-  "Deux touchers sur un curseur : réglage d'usine.": "Doppio tocco su un cursore: impostazione di fabbrica."
+  "Deux touchers sur un curseur : réglage d'usine.": "Doppio tocco su un cursore: impostazione di fabbrica.",
+  "Mesure %1$d · pas %2$d": "Battuta %1$d · passo %2$d",
+  "Mesure %1$d · case %2$d": "Battuta %1$d · casella %2$d"
 }

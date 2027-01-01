@@ -74,4 +74,21 @@ class P24FeuilleMicroTest {
 
     @Test
     fun theMicrophonesLinesStartTogetherInBigLetters() = theLinesStartTogether("record_choice_mic", Lang.DE, 1.3f)
+
+    // V2-356: « Je lis « Mets des écouteurs » avant le décompte. »
+
+    @Test
+    fun theSheetSaysToPutHeadphonesOn() {
+        Headphones.route(emptyList())
+        show()
+        compose.onNodeWithTag("audio_headphones").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun control_withWiredHeadphonesTheSheetSaysNothing() {
+        Headphones.route(listOf(AudioDeviceInfo.TYPE_WIRED_HEADPHONES))
+        show()
+        compose.onNodeWithTag("audio_headphones").assertDoesNotExist()
+        compose.onNodeWithTag("audio_bluetooth").assertDoesNotExist()
+    }
 }

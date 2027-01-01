@@ -2,7 +2,7 @@
 Branche `eq/p-47`, base `f794d8c7cee4c54b0adc46b648ef40fe3ca6e0a1`. Dernier code : `475d176501347a34a729a552a6a36f13ff6ae7d5`.
 État : 14 points ; 11 tentés, dont 3 partiels ; 2 déjà faits ; 1 non pris.
 
-tests: P47CaseMicroTest, P47CelluleAttendueTest, P47CelluleLanceeTest, P47DecompteRalentiTest, P47DeuxTouchesTest, P47EffetsTest, P47EnvoiUnPasTest, P47LettreVideTest, P47LoopBarsTest, P47PartieSeuleTest, P47PoseDeuxSonsTest, P47ReglagesTest, P47VieilleCaseTest
+tests: P47CaseMicroTest, P47CelluleAttendueTest, P47CelluleLanceeTest, P47DecompteRalentiTest, P47DeuxTouchesTest, P47EffetsTest, P47EnvoiUnPasTest, P47LettreVideTest, P47PartieSeuleTest, P47PoseDeuxSonsTest, P47ReglagesTest, P47VieilleCaseTest
 fichiers: app/src/main/java/com/pocketstudio/app/live/LiveFx.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmLiveCells.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmLiveGrid.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmRecordAudio.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmRemixPush.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStage.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmStemToLive.kt, project-model/src/main/kotlin/com/pocketstudio/model/LiveCells.kt, project-model/src/main/kotlin/com/pocketstudio/model/PlayedMemory.kt
 
 ## Phrases d'acceptation et état

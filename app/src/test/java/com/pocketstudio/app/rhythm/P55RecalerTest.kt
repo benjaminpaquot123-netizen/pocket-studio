@@ -103,6 +103,22 @@ class P55RecalerTest {
         assertEquals(LENGTH * 100.0 / 90.0 / 48_000, clip(vm).seconds, 0.01)
     }
 
+    /** « Inverser » and « Découper » in between are done again on the sound as recorded. */
+    @Test
+    fun aRecalerAfterOtherToolsStillStartsFromTheSoundAsRecorded() {
+        val vm = open()
+        realign(vm, 120.0)
+        for (tool in listOf({ vm.reverseAudio(0) }, { vm.trimAudio(0, 0f, 0.5f) })) {
+            val was = clip(vm).file
+            tool()
+            waitFor("the tool's sound") { clip(vm).file != was }
+        }
+        realign(vm, 90.0)
+        realign(vm, 110.0)
+        assertEquals("the sound given to each « Recaler »", listOf(LENGTH, LENGTH / 2, LENGTH / 2), P55Stretching.given.toList())
+        assertEquals(LENGTH / 2 * 100.0 / 110.0 / 48_000, clip(vm).seconds, 0.01)
+    }
+
     private companion object {
         const val LENGTH = 230_400
     }

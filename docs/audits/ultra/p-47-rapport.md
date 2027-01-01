@@ -1,5 +1,5 @@
 # P-47 : rapport (Live, prises et cellules)
-Branche `eq/p-47`, base `f794d8c7cee4c54b0adc46b648ef40fe3ca6e0a1`. Dernier code : `154b61a52bc749019f6be54af293e25aecd49d0e`.
+Branche `eq/p-47`, base `f794d8c7cee4c54b0adc46b648ef40fe3ca6e0a1`. Dernier code : `475d176501347a34a729a552a6a36f13ff6ae7d5`.
 État : 14 points ; 11 tentés, dont 3 partiels ; 2 déjà faits ; 1 non pris.
 
 tests: P47CaseMicroTest, P47CelluleAttendueTest, P47CelluleLanceeTest, P47DecompteRalentiTest, P47DeuxTouchesTest, P47EffetsTest, P47EnvoiUnPasTest, P47LettreVideTest, P47LoopBarsTest, P47PartieSeuleTest, P47PoseDeuxSonsTest, P47ReglagesTest, P47VieilleCaseTest
@@ -42,6 +42,9 @@ chemin: Live, deux sons posés en même temps dans une brique | test: P47PoseDeu
 chemin: Audio, tempo ralenti pendant le décompte | test: P47DecompteRalentiTest#aTempoSlowedInTheCountInLeavesTheTakeItsBars
 chemin: Live, Effets, défilement parti d'un effet | test: P47EffetsTest#aScrollFromAnEffectOfATrackDoesNotTurnItOn
 chemin: Live, Effets, défilement parti de « Répéter » | test: P47EffetsTest#aScrollFromTheRepeatDoesNotTurnItOn
+chemin: Live, Effets, toucher très court sur une page qui défile | test: P47EffetsTest#aQuickTouchOnAScrollingPageIsHeardAMoment
+chemin: Live, « Répéter », second doigt juste après un toucher court | test: P47EffetsTest#aFingerRightAfterAQuickTouchStillRepeats
+chemin: Audio, prise qui va jusqu'au bout de ses mesures | test: P47DecompteRalentiTest#theLastBarIsRecordedToItsEnd
 chemin: Live, Effets, titre d'un réglage touché | test: P47ReglagesTest#aTouchOnASettingsTitleChoosesNothing
 chemin: Live, lettre sans brique | test: P47LettreVideTest#aLetterWithoutAPartSaysItIsEmpty
 chemin: Morceau, partie seule puis une autre, chanson du Remix | test: P47PartieSeuleTest#theSongStartsOnItsPlaceWhenAPartHeardAloneGoesIntoTheSong
@@ -87,12 +90,22 @@ chemin: Remix, vieille case en 3/4 | test: P47VieilleCaseTest#aCellCutInThreeTur
 - `6eed00c814` docs: P-47 decisions
 - `cb43761353` docs: red seen for the fifteen greens of P-47
 
-Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une par vert (15), chacun rejoué sur son parent.
+Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une par vert (18), chacun rejoué sur son parent.
 S-13-3 a deux « vert » du même sujet : une ligne de la correction manquait au premier (`d658873604`), le second (`c0e703c3af`) la porte. Un amend est interdit.
 
 - `47b3cb7941` docs: P-47 decisions, the repeat, the MIDI keys and what is left
+- `90d3ae4a67` docs: P-47 report
+- `9a918c0bec` rouge: S-13-4 a take that fills its bars keeps the end of the last one (P47DecompteRalentiTest#theLastBarIsRecordedToItsEnd)
+- `0c3d1ac243` rouge: S-17-2 a quick touch on a page that scrolls is heard a moment (P47EffetsTest#aQuickTouchOnAScrollingPageIsHeardAMoment)
+- `54b9169c85` vert: S-13-4 a take that fills its bars keeps the end of the last one (P47DecompteRalentiTest#theLastBarIsRecordedToItsEnd)
+- `8de3382504` vert: S-17-2 a quick touch on a page that scrolls is heard a moment (P47EffetsTest#aQuickTouchOnAScrollingPageIsHeardAMoment)
+- `a84c447638` rouge: S-17-2 a finger right after a quick touch still repeats (P47EffetsTest#aFingerRightAfterAQuickTouchStillRepeats)
+- `475d176501` vert: S-17-2 a finger right after a quick touch still repeats (P47EffetsTest#aFingerRightAfterAQuickTouchStillRepeats)
+- `c87afa2dcc` docs: red seen for the last three greens of P-47
+- `616f390fbf` docs: P-47 decisions, the end of a take and the quick touch
 
-## Ancien test changé
+## Anciens tests changés
+`LiveGesturesTest` et `LiveScreenTest` (le hachoir d'une piste, touché puis lâché aussitôt) : l'horloge avance de 100 ms avant la comparaison ; les listes attendues n'ont pas changé. Même phrase S-17-2 que ci-dessous.
 `C18t17LiveTest` : le doigt reste 100 ms avant que le test regarde l'effet. La phrase qui le remplace : S-17-2, « Je fais défiler les effets du Live en partant d'un bouton : l'effet ne s'allume pas ».
 
 ## Points laissés, avec la ligne voulue
@@ -104,7 +117,11 @@ S-13-3 a deux « vert » du même sujet : une ligne de la correction manquait au
 
 ## À savoir
 - S-17-2 : sur une page du Live qui défile, un effet s'allume 90 ms après le doigt. Sur une page qui tient à l'écran, tout de suite, comme avant.
-- S-13-4 : le micro s'ouvre pour la prise la plus longue, soit environ 57 Mo réservés pendant la prise. La limite de 64 mesures reste arrondie à la seconde inférieure, comme avant.
+- S-17-2 : un toucher de moins de 90 ms sur une page qui défile s'entend 90 ms.
+- S-17-2 : un doigt resté plus de 90 ms sur un effet avant de défiler l'allume jusqu'au défilement ; sur « Répéter », la répétition part et la page ne défile pas, comme avant le lot.
+- S-17-2, « Répéter » : si un second doigt se pose avant que le premier soit levé, seul le premier compte, comme avant le lot.
+- S-67-1 : le micro d'une case laissé ouvert 5 min garde environ 57,6 Mo en mémoire, et environ 115 Mo au moment d'arrêter.
+- S-13-4 : le micro s'ouvre pour la prise la plus longue, soit environ 57 Mo réservés pendant la prise. La prise finit d'elle-même dans la seconde qui suit sa dernière mesure, comme avant le lot. Un premier état du lot coupait jusqu'à une seconde de la dernière mesure : trouvé à la relecture, corrigé (`54b9169c85`).
 - S-80-2 : si un lâcher se perd, les notes suivantes de même hauteur ont la durée de leur voisine.
 - S-03-1 : une case sans tempo connu (`bpm` à 0) reste lue à quatre temps.
 
@@ -113,8 +130,8 @@ Live en 400 × 640, panneau Effets : page « Appui » (filtre DJ), rangée des p
 Pas capturé : le message d'une lettre sans brique. Il passe par l'avis habituel de l'appli ; son texte est prouvé par `P47LettreVideTest`. Le pad Live n'est pas touché : `CaptureMatrix*` n'a pas été joué en plus de la garde.
 
 ## Vérifications de fin
-Toutes sur le code de `154b61a52bc749019f6be54af293e25aecd49d0e` (après lui, des textes seulement).
-- `--tests '*P47*'` et les anciens tests des fichiers touchés (P55, P57, P14, P10, P08, P34, P37, P39, LiveFx, LiveGestures, Played et les autres) : 1277 tests, 1 rouge, connu de la base : `C18t85GelTest#control_theInstrumentTakesOverFromItsFrozenSoundWhenThePartLoops`.
+Sur le code de `475d176501347a34a729a552a6a36f13ff6ae7d5` (après lui, des textes seulement), sauf `:project-model:test`, joué sur `154b61a52b` : aucun fichier de ce module n'a changé depuis.
+- `--tests '*P47*'` et les anciens tests des fichiers touchés (P55, P57, P14, P10, P08, P34, P37, P39, LiveFx, LiveGestures, LiveScreen, Played et les autres) : 1548 tests, 1 rouge, connu de la base : `C18t85GelTest#control_theInstrumentTakesOverFromItsFrozenSoundWhenThePartLoops`.
 - `:project-model:test` en entier : 2703 tests, 0 rouge.
 - `scripts/bench/garde-transverse.sh` : VERT, 48 classes, 757 tests.
 - `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.

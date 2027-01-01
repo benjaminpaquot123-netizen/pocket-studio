@@ -83,4 +83,16 @@ class P17NextSaidTest {
         touchBar(200f)
         assertEquals(emptyList<String>(), said())
     }
+
+    /** The loop on the second part alone: once it plays, it is also the one that comes next. */
+    @Test
+    fun thePartLoopedAloneDropsTheWordOnceItPlays() {
+        ui = TimelineUi(song, timelineRows(song), playing = true, songIndex = 0, upcoming = 1, loop = 1..1)
+        show(false)
+        touchBar(200f)
+        assertEquals(listOf("Ensuite : " + song.sceneTitle(0)), said())
+        ui = TimelineUi(song, timelineRows(song), playing = true, songIndex = 1, upcoming = 1, loop = 1..1)
+        compose.waitForIdle()
+        assertEquals("it plays: the word goes", emptyList<String>(), said())
+    }
 }

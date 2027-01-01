@@ -327,7 +327,24 @@ fun Project.duplicateTrackInSong(id: Int): Project? {
         .map { it.copy(target = it.target.copy(ch = InstrumentTrack.mixerChannel(newId))) }
     return next.copy(
         song = next.song.map { it.withTrackCopied(id, newId) },
+        // S-90-3: and in the versions put aside, or the copy would sound all along when one comes back.
+        songVersions = next.songVersions.map { it.withTrackCopied(id, newId) },
         automation = next.automation + curves.take((AutomationLane.MAX_LANES - next.automation.size).coerceAtLeast(0)),
+    )
+}
+
+/** Track [copy] in this version as track [model] is there: where it plays, its notes in every scene, its curves while there is room. */
+private fun SongVersion.withTrackCopied(model: Int, copy: Int): SongVersion {
+    val from = InstrumentTrack.mixerChannel(model)
+    val to = InstrumentTrack.mixerChannel(copy)
+    val curves = automation.filter { it.target.kind != AutoTarget.BUS_PARAM && it.target.ch == from }.map { it.copy(target = it.target.copy(ch = to)) }
+    return copy(
+        song = song.map { it.withTrackCopied(model, copy) },
+        scenes = scenes.map { s ->
+            val notes = if (model == 0) s.synthNotes else s.trackNotes[model]
+            if (notes == null) s else if (copy == 0) s.copy(synthNotes = notes) else s.copy(trackNotes = s.trackNotes + (copy to notes))
+        },
+        automation = automation + curves.take((AutomationLane.MAX_LANES - automation.size).coerceAtLeast(0)),
     )
 }
 

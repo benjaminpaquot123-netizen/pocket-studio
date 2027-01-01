@@ -124,6 +124,9 @@ object PadChallenge {
         val firstI = pairs.indexOfFirst { it != null }
         val lastI = pairs.indexOfLast { it != null }
         val tendency = when {
+            // P-20: a bounce added to a whole try: the touches left are its hits, one each, and they say its pace (a rushed
+            // try with one bounce paired two of its hits, and nothing was said).
+            total >= 2 && taps.size > total && kept.size == total -> pace(c.hits.last().beat - first, at[kept.last()])
             taps.size == total && total >= 2 && !onlyHits ->
                 if (bounced) pace(c.hits[kept.size - 1].beat - first, at[kept.last()]) else pace(c.hits.last().beat - first, at.last())
             lastI <= 0 -> 0

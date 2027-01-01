@@ -39,7 +39,7 @@ class P25PartieNommeeTest {
     fun thePartToExportIsChosenByItsName() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val vm = RhythmViewModel(app)
-        vm.session.edit { it.copy(scenes = listOf(Scene("Intro"), Scene("Refrain")), scene = 0, song = listOf(SongPart(0), SongPart(1))) }
+        vm.session.edit { it.copy(scenes = listOf(Scene("A", label = "Intro"), Scene("B", label = "Refrain")), scene = 0, song = listOf(SongPart(0), SongPart(1))) }
         compose.waitUntil(10_000) { org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle(); vm.export.value.parts == 2 }
         val shown = androidx.compose.runtime.mutableStateOf(vm.export.value)
         val master = MasterProController(CoroutineScope(Dispatchers.Unconfined), app, MutableStateFlow(Project()), { _, _ -> }, {}, { _, _, _ -> }, {}, { "p25" })

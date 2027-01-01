@@ -110,6 +110,18 @@ class P44OpeningTest {
     @Test
     fun control_aPassageJoinedForTheFirstTimeLeavesNothing() = assertEquals(emptySet<String>(), joinedFiles { it })
 
+    // --- S-02-4: the oldest take pushed out
+
+    @Test
+    fun theOldestTakePushedOutIsNamed() {
+        store.save(id, song(8))
+        sound("neuve.wav")
+        PendingTakes.write(folder, waiting(replaces = "take8.wav"))
+        val o = open()
+        assertTrue("take1.wav" !in o.project.takes().map { it.file })
+        assertTrue(o.notice, "Huit prises gardées : la plus ancienne (« Prise 1 ») est oubliée." in o.notice.orEmpty())
+    }
+
     // --- The song back from its copy: S-76-2, N-n10-1, S-n4-3
 
     /** [p] back from its copy, its files damaged. */
@@ -172,6 +184,16 @@ class P44OpeningTest {
         val said = open().notice.orEmpty()
         assertTrue("the take: $said", "Ta dernière prise a été gardée" in said && "Ta prise Live a été gardée" in said)
         assertTrue("where the pads are: $said", where in said)
+    }
+
+    @Test
+    fun aPadThatCannotBeReadIsSaid() {
+        store.save(id, song(1))
+        sound("a.wav")
+        File(samples, "b.wav").writeText("not a sound")
+        journal()
+        val said = open().notice.orEmpty()
+        assertTrue(said, "Il manque un pad dans ta prise : son fichier est illisible." in said)
     }
 
     @Test

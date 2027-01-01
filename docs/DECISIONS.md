@@ -2443,3 +2443,4 @@
 - 2027-01-01 · lot « 14 » (p) : 14 décision(s) dans `docs/decisions/p-14.md`
 - 2027-01-01 · lot « 57 » (p) : 22 décision(s) dans `docs/decisions/p-57.md`
 - 2027-01-01 · lot « 09 » (t18) : 20 décision(s) dans `docs/decisions/t18-09.md`
+- 2027-01-01 · lot « 12 » (t18) : 12 décision(s) dans `docs/decisions/t18-12.md`

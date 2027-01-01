@@ -1,0 +1,4 @@
+parent: fc26f5e48ca36a5103b8ffcd92c7c28a395d2743
+test: P47ReglagesTest#aTouchOnASettingsTitleChoosesNothing
+rejoué : 2027-01-01, sur fc26f5e48ca36a5103b8ffcd92c7c28a395d2743 (arbre de travail à part), gradle-file.sh, la classe entière : 1 tests, 1 rouge :
+- aTouchOnASettingsTitleChoosesNothing : « java.lang.AssertionError: the setting 2 expected:<Project(formatVersion=1, name=Mon premier rythme, tempoBpm=120.0, swing=0.0, drums=DrumPattern(steps=16, lanes=[DrumLane(hits={4=Hit(velocity=1.0, repeats=1, pan=0.0, pitch=0, ramp=0, offset=0.0, glide=0, chance=100, span=1), 8=Hit(velocity=1.0, repeats=1, pan=0.0, pitch=0, ramp=0, offset=0.0, glide=0, chance=100, span=1), 12=Hit(velocity=1.0, repe »

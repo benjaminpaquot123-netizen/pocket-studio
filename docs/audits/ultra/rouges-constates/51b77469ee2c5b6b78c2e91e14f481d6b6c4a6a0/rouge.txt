@@ -1,0 +1,4 @@
+parent: 173116d36398c79573a06bcee8d58f1b1dbee559
+test: P47EnvoiUnPasTest#oneUndoTakesBackTheSoundAndTheBiggerGrid
+rejoué : 2027-01-01, sur 173116d36398c79573a06bcee8d58f1b1dbee559 (arbre de travail à part), gradle-file.sh, la classe entière : 1 tests, 1 rouge :
+- oneUndoTakesBackTheSoundAndTheBiggerGrid : « java.lang.AssertionError: the grid, in the same step expected:<8> but was:<12> »

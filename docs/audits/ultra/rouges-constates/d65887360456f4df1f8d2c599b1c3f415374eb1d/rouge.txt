@@ -1,0 +1,4 @@
+parent: dfda28c578de1f329869cc87fc060c1dd0d83310
+test: P47PoseDeuxSonsTest#aSoundPlacedWhileAnotherLandsInItsCellSaysWhereItWent
+rejoué : 2027-01-01, sur dfda28c578de1f329869cc87fc060c1dd0d83310 (arbre de travail à part), gradle-file.sh, la classe entière : 1 tests, 1 rouge :
+- aSoundPlacedWhileAnotherLandsInItsCellSaysWhereItWent : « java.lang.AssertionError: expected:<Cette case ne peut pas garder ce son : il est dans la colonne « Audio 2 ».> but was:<null> »

@@ -1,0 +1,4 @@
+parent: d65887360456f4df1f8d2c599b1c3f415374eb1d
+test: P47DecompteRalentiTest#aTempoSlowedInTheCountInLeavesTheTakeItsBars
+rejoué : 2027-01-01, sur d65887360456f4df1f8d2c599b1c3f415374eb1d (arbre de travail à part), gradle-file.sh, la classe entière : 2 tests, 1 rouge :
+- aTempoSlowedInTheCountInLeavesTheTakeItsBars : « java.lang.AssertionError: the take ended too early »

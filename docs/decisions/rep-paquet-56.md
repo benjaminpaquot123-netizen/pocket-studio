@@ -1,0 +1,6 @@
+# REP-PAQUET-56 : décisions (2027-01-01)
+
+- « Un bout » envoyé depuis la piste ouverte est à l'atelier tout de suite, même si l'écran a posé ses barres ; depuis une piste seulement regardée, il n'y entre qu'une fois arrivé (S-coupe-2). L'appli retient donc quelle piste est travaillée et lesquelles sont regardées. Raison : P-49 ne regardait que « barres posées par l'écran », ce qui touchait aussi la piste ouverte. Retour arrière : `lookedFrom` et `onlyLooked` de `CutModel.kt`.
+- De retour sur la piste travaillée qui n'a pas encore de bout, l'écran lui pose le sien, au lieu d'y montrer celui qu'il avait posé sur une autre piste. Retour arrière : la ligne `follow = …` de `switchStem`.
+- Planche : un message ne se pose plus jamais sur « Retour » ni sur la rangée de boutons de l'en-tête. Sans place ailleurs, il est en bas, sur les actions, qui se dégagent en faisant glisser la page. Prix : à cette hauteur-là, il peut couvrir « Sur un pad » tant qu'on n'a pas glissé (V1-077 disait « jamais »). Retour arrière : `AnswerPlace.spot` de `StemBoardScreen.kt`.
+- Au plus grand texte (200 %), quand la page laisse moins de haut qu'une ligne et ses boutons, le message peut couvrir le titre, sous la rangée de boutons, jamais « Retour ». Raison : sinon la ligne du message faisait 2 px. Retour arrière : `top` dans `AnswerPlace.spot`.

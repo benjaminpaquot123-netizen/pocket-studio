@@ -5,5 +5,6 @@
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "上下滑动来转动；点两下：出厂设置。",
   "Deux touchers sur un curseur : réglage d'usine.": "点两下滑块：出厂设置。",
   "Mesure %1$d · pas %2$d": "第 %1$d 小节 · 第 %2$d 步",
-  "Mesure %1$d · case %2$d": "第 %1$d 小节 · 第 %2$d 格"
+  "Mesure %1$d · case %2$d": "第 %1$d 小节 · 第 %2$d 格",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "新 Pattern：已替换旧的，你的 🔒 格子没有变。"
 }

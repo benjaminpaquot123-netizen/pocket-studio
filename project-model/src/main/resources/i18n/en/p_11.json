@@ -5,5 +5,6 @@
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Slide up or down to turn; double-tap: factory setting.",
   "Deux touchers sur un curseur : réglage d'usine.": "Double-tap a slider: factory setting.",
   "Mesure %1$d · pas %2$d": "Bar %1$d · step %2$d",
-  "Mesure %1$d · case %2$d": "Bar %1$d · box %2$d"
+  "Mesure %1$d · case %2$d": "Bar %1$d · box %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "New pattern: it replaces the old one, except your 🔒 boxes, which have not changed."
 }

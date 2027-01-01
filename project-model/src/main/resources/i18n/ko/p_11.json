@@ -5,5 +5,6 @@
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "위아래로 밀어서 돌려요. 두 번 탭: 공장 설정.",
   "Deux touchers sur un curseur : réglage d'usine.": "슬라이더를 두 번 탭: 공장 설정.",
   "Mesure %1$d · pas %2$d": "%1$d마디 · 스텝 %2$d",
-  "Mesure %1$d · case %2$d": "%1$d마디 · 칸 %2$d"
+  "Mesure %1$d · case %2$d": "%1$d마디 · 칸 %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "새 패턴: 이전 패턴을 대신해요. 🔒 칸은 그대로예요."
 }

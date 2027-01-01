@@ -5,5 +5,6 @@
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "上下にスライドで回す。ダブルタップで出荷時の設定。",
   "Deux touchers sur un curseur : réglage d'usine.": "スライダーをダブルタップで出荷時の設定。",
   "Mesure %1$d · pas %2$d": "%1$d 小節目 · ステップ %2$d",
-  "Mesure %1$d · case %2$d": "%1$d 小節目 · マス %2$d"
+  "Mesure %1$d · case %2$d": "%1$d 小節目 · マス %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "新しいパターン：前のものと入れ替わりました。🔒 のマスはそのままです。"
 }

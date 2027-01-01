@@ -5,5 +5,6 @@
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Desliza hacia arriba o abajo para girar; dos toques: ajuste de fábrica.",
   "Deux touchers sur un curseur : réglage d'usine.": "Dos toques en un deslizador: ajuste de fábrica.",
   "Mesure %1$d · pas %2$d": "Compás %1$d · paso %2$d",
-  "Mesure %1$d · case %2$d": "Compás %1$d · casilla %2$d"
+  "Mesure %1$d · case %2$d": "Compás %1$d · casilla %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Patrón nuevo: sustituye al anterior, salvo tus casillas 🔒, que no han cambiado."
 }

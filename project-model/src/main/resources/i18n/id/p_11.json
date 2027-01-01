@@ -5,5 +5,6 @@
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Geser ke atas atau bawah untuk memutar; ketuk dua kali: setelan pabrik.",
   "Deux touchers sur un curseur : réglage d'usine.": "Ketuk slider dua kali: setelan pabrik.",
   "Mesure %1$d · pas %2$d": "Birama %1$d · step %2$d",
-  "Mesure %1$d · case %2$d": "Birama %1$d · kotak %2$d"
+  "Mesure %1$d · case %2$d": "Birama %1$d · kotak %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Pola baru: menggantikan yang lama, kecuali kotak 🔒 milikmu yang tidak berubah."
 }

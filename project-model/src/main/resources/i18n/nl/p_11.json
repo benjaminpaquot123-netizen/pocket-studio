@@ -5,5 +5,6 @@
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Schuif omhoog of omlaag om te draaien; dubbeltik: fabrieksinstelling.",
   "Deux touchers sur un curseur : réglage d'usine.": "Dubbeltik op een schuif: fabrieksinstelling.",
   "Mesure %1$d · pas %2$d": "Maat %1$d · stap %2$d",
-  "Mesure %1$d · case %2$d": "Maat %1$d · vakje %2$d"
+  "Mesure %1$d · case %2$d": "Maat %1$d · vakje %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Nieuw patroon: het vervangt het oude, behalve je 🔒-vakjes, die niet veranderd zijn."
 }

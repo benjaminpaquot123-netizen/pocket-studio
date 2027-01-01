@@ -5,5 +5,6 @@
   "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Çevirmek için yukarı ya da aşağı kaydır; iki dokunuş: fabrika ayarı.",
   "Deux touchers sur un curseur : réglage d'usine.": "Bir kaydırıcıya iki dokunuş: fabrika ayarı.",
   "Mesure %1$d · pas %2$d": "Ölçü %1$d · adım %2$d",
-  "Mesure %1$d · case %2$d": "Ölçü %1$d · kutu %2$d"
+  "Mesure %1$d · case %2$d": "Ölçü %1$d · kutu %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Yeni pattern: eskisinin yerine geçti; 🔒 kutuların aynı kaldı."
 }

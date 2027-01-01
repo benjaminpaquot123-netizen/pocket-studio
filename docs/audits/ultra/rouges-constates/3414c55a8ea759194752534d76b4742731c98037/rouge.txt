@@ -1,0 +1,4 @@
+parent: 76ea927330cb6b9242c4f335d9c61300306a9579
+test: P55MixTest#generalVolumeInWhatPlaysShowsTheVolumeOfARemix
+rejoué : 2027-01-01, dépôt propre à 76ea927330cb6b9242c4f335d9c61300306a9579, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) :
+- generalVolumeInWhatPlaysShowsTheVolumeOfARemix : « java.lang.AssertionError: Assert failed: The component with TestTag = 'master_gain' is not displayed! »

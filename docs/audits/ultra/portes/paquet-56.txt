@@ -64,3 +64,10 @@ filtre: p 10 *C18t25RemixPlaceTest
 filtre: p 10 *C18t49HuitMesuresTest
 zone: p 68 77dea8c4d97ca648f00e751f37e8de661a6f5dd6
 filtre: p 68 *P68RecetteHindiTest*
+zone: p 49 dc857fc72f8c84b58d467a01fb5b5c0669b20c42
+filtre: p 49 P49BinTest
+filtre: p 49 P49BoardTest
+filtre: p 49 P49CutAskTest
+filtre: p 49 P49CutModelTest
+filtre: p 49 P49RemixPageTest
+filtre: p 49 P49RemoveHeardTest

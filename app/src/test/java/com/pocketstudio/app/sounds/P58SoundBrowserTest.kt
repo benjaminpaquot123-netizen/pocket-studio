@@ -74,6 +74,15 @@ class P58SoundBrowserTest {
         compose.onAllNodesWithTag("synth_sounds_0").assertCountEquals(0)
     }
 
+    /** Kept with a track's effects, it is another sound to the ear: the starred one stays. */
+    @Test
+    fun aStarredSoundKeptWithEffectsStaysInFavoris() {
+        show(listOf(ready.copy(name = "Mon son 1", fx = Channel())), starred = listOf(ready))
+        favorites()
+        compose.onNodeWithTag("synth_sounds_fav_0").assertExists()
+        compose.onNodeWithTag("synth_sounds_0").assertExists()
+    }
+
     /** Another sound starred, or this one kept once changed: both stay. */
     @Test
     fun control_twoSoundsAreTwoInFavoris() {

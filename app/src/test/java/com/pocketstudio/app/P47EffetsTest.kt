@@ -207,6 +207,21 @@ class P47EffetsTest {
         assertTrue("the repeat, let go", !vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
     }
 
+    /** Two thumbs: the finger that lands right after a quick touch rolls too. */
+    @Test
+    fun aFingerRightAfterAQuickTouchStillRepeats() {
+        val vm = freshVm()
+        showVm(vm)
+        page("ROLLS")
+        quickTouch("live_rolls")
+        compose.onNodeWithTag("live_rolls").performTouchInput { down(androidx.compose.ui.geometry.Offset(width * 0.1f, height * 0.9f)) }
+        compose.mainClock.advanceTimeBy(300)
+        assertTrue("the second finger repeats", vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
+        compose.onNodeWithTag("live_rolls").performTouchInput { up() }
+        compose.mainClock.advanceTimeBy(300)
+        assertTrue("let go", !vm.liveFx.value.on(AutoTarget.LIVE_REPEAT))
+    }
+
     /** Control: the page gone during that moment leaves nothing on. */
     @Test
     fun control_aQuickTouchThenThePageGoneLeavesNothingOn() {

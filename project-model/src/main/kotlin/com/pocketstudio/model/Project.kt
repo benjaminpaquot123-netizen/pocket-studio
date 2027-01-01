@@ -1115,6 +1115,9 @@ private fun Project.withHiddenInstrumentsLeft(): Project {
     )
     return done.copy(audioTracks = audioTracks.map { a ->
         val from = a.frozenFrom ?: return@map a
-        if (a.frozenSignature == Freeze.signature(this, from)) a.copy(frozenSignature = Freeze.signature(done, from)) else a
+        // « Seule » turned since the freeze left it up to date too ([Freeze.isStale]).
+        val ch = InstrumentTrack.mixerChannel(from)
+        val turned = copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(solo = !c.solo) else c }))
+        if (a.frozenSignature == Freeze.signature(this, from) || a.frozenSignature == Freeze.signature(turned, from)) a.copy(frozenSignature = Freeze.signature(done, from)) else a
     })
 }

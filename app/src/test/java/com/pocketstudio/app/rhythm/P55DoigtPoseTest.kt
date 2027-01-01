@@ -108,6 +108,39 @@ class P55DoigtPoseTest {
         assertEquals(null, hit(vm, 1))
     }
 
+    /** The hit put loops its part (« Suivre » on): the screens stay on it, they do not go to the other part and back. */
+    @Test
+    fun theScreensStayOnThePartThatWillLoop() {
+        val vm = playing()
+        val shown = mutableListOf<Int>()
+        compose.onNodeWithTag("step_5").performTouchInput { down(center) }
+        idle(150)
+        compose.onNodeWithTag("step_5").performTouchInput { up() }
+        repeat(50) {
+            shown += vm.project.value.scene
+            idle(50)
+            compose.waitForIdle()
+        }
+        assertTrue("the hit is there", hit(vm, 0) != null)
+        assertTrue("its part loops", vm.loopPart.value)
+        assertEquals("the parts shown since", listOf(0), shown.distinct())
+        assertEquals("and the part heard in the end", 0, vm.heardScene)
+    }
+
+    /** Two fingers on two places that hold the page: the screens wait for both, and still catch up. */
+    @Test
+    fun withTwoFingersTheScreensCatchUpOnceBothAreUp() {
+        var caughtUp = 0
+        HeldCells.press()
+        HeldCells.afterwards { caughtUp++ }
+        HeldCells.press()
+        HeldCells.letGo()
+        val withOneLeft = caughtUp
+        HeldCells.letGo()
+        assertEquals("a finger is still there", 0, withOneLeft)
+        assertEquals("both up", 1, caughtUp)
+    }
+
     @Test
     fun control_aTouchWithinAPartGoesToIt() {
         val vm = playing()

@@ -1,3 +1,0 @@
-parent: b191a81f3744c6cf8775102da5b14363b618cda0
-test: T1812AllPadsTest#allPadsOpenTheFoldedGrid
-rejoué : 2026-12-31, sur b191a81f37 même, gradle-file.sh : « java.lang.AssertionError: the grid stays folded expected:<1> but was:<0> » ; rouges aussi : T1812AllPadsTest#theChipOpensTheGridBothWays ; vert.xml : la classe au rejeu suivant (sur b5fe6a209a, qui contient ce vert)

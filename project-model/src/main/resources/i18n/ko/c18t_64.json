@@ -1,5 +1,0 @@
-{
-  "Polyrythme : ce pad repart à chaque pas, les autres tous les %d.": "폴리리듬: 이 패드는 스텝마다, 나머지는 %d스텝마다 다시 시작해요.",
-  "Polyrythme : ce pad repart tous les %s, les autres tous les %d.": "폴리리듬: 이 패드는 %s마다, 나머지는 %d스텝마다 다시 시작해요.",
-  "C'est le dernier pad : il n'y en a plus après lui pour les autres tranches. Mets ce son sur un autre pad pour le découper.": "마지막 패드예요. 나머지 슬라이스를 놓을 패드가 뒤에 없어요. 자르려면 이 소리를 다른 패드에 놓으세요."
-}

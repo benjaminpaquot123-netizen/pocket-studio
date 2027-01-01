@@ -1,3 +1,0 @@
-parent: 7119f9b23a8d8a2f864819983dbb789d6a91540d
-test: P10PartHeaderTest#theTitleHasAButtonsColourOnlyWhenItOpensTheList
-rejoué : 2026-12-31, worktree jetable détaché à 7119f9b23, gradle-file.sh : theTitleHasAButtonsColourOnlyWhenItOpensTheList « java.lang.AssertionError: no list to open expected:<Color(0.9647059, 0.96862745, 0.9764706, 1.0, sRGB IEC61966-2.1)> but was:<Color(1.0, 0.62352943, 0 »

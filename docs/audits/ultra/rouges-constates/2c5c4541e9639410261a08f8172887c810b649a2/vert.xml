@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.model.tuto.T16TimbalesPadTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-01T02:49:52.483Z" hostname="vm" time="0.487">
-  <properties/>
-  <testcase name="timbalesStepsNameThePadShown" classname="com.pocketstudio.model.tuto.T16TimbalesPadTest" time="0.483"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

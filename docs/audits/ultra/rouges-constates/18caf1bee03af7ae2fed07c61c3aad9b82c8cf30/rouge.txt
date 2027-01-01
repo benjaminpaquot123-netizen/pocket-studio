@@ -1,7 +1,0 @@
-com.pocketstudio.app.remix.P49BoardTest#slidingUpFromTheRulerMovesThePage : ROUGE
-java.lang.AssertionError: the page moved 0.0 dp for a finger that moved 120 dp
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.pocketstudio.app.remix.P49BoardTest.slidingUpFromTheRulerMovesThePage(P49BoardTest.kt:97)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)

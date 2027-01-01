@@ -1,3 +1,0 @@
-parent: dc9ad4e34b8b6460ff0830546184c36d1620c105
-test: P42FillTest#aPadThatLoopsOnTwelveStepsIsPlayedWhereItIsInTheBarOfTheRoll
-rejoué : 2026-12-31, sources de dc9ad4e34b8b6460ff0830546184c36d1620c105, gradle-file.sh : « pad 9, bar 31 expected:<[1, 8, 13]> but was:<[0, 5, 12]> » ; aussi rouges : aTripletBeforeTheRollIsNotHeardOnTopOfIt (« pad 2, hits under the triplet of step 7 expected:<[]> but was:<[8]> »), aRollOnPadsWithALoopOfTheirOwnIsTheOneOfAPlainBeat, onABeatOfEightStepsTheOtherPadsStay (« expected:<[2, 6, 10, 14]> but was:<[2, 6]> »), onABeatOfEightStepsTheRollIsTheOneOfTheBarWritten ; vert.xml : les mêmes tests sur b92fe2a08f092d76cdfeb0d5d96029054b707d43

@@ -1,3 +1,0 @@
-parent: d63e5f6bcb44396a48fee894ad4ffc13a2f80bd3
-test: P42KoreanShareTest#theButtonSaysShare
-rejoué : 2026-12-31, sources de d63e5f6bcb44396a48fee894ad4ffc13a2f80bd3, gradle-file.sh : « 곡을 .zip으로 저장 » (enregistrer) ; aussi rouge : theHelpNamesTheButtonAsItIsWritten (l’aide cite le même texte) ; vert.xml : le même test sur ac7126a1381666ad044caf02ce8cf5c07b8e4445

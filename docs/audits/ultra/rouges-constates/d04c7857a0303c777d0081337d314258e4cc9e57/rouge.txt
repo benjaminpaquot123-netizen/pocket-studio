@@ -1,3 +1,0 @@
-parent: e5ad97798d8cfe41705f6bf619c65bf316c77268
-test: RepSyntheSubTest#theSubBassHasASpeakingName
-rejoué : 2026-12-30, worktree jetable détaché à e5ad97798, gradlew --rerun : « java.lang.AssertionError: zh-CN: « Sub 贝斯 » » ; vert.xml : le même test sur d04c7857a

@@ -1,3 +1,0 @@
-parent: 1c54598a65c92216cdcf1e4214e9c2ddef445d65
-test: RepDemoTraitTest#aStrokeOnTheSecondBarKeepsItsPage
-rejoué : 2026-12-31T03:07:15.230Z, dans l'arbre de travail au contenu exact de 1c54598a65c92216cdcf1e4214e9c2ddef445d65 (commité juste après), gradle-file.sh : « my cells expected:<[16, 17, 18, 24]> but was:<[24, 16, 17]> » ; vert.xml : le même test, vert, sur le contenu de f017dc977b40e0ea2260f44325f76059e5a3426d

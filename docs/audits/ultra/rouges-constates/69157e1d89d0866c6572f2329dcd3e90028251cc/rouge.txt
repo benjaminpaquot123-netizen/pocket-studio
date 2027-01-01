@@ -1,3 +1,0 @@
-parent: f5382b6c77344a505f83165baf9ff2b0399f2d04
-test: I18nCatalogTest#catalogsAreValidAndHaveTheSameKeysInEveryLanguage
-rejoué : 2026-12-31, worktree jetable détaché à f5382b6c77344a505f83165baf9ff2b0399f2d04, gradle-file.sh, la classe entière : 13 tests, 1 rouge(s) : « java.lang.AssertionError: area rep_t17_remix: en and pl differ: [Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend pas.|few, Coupé à la mesure : la boucle dure %d temps, la fin du bout ne s'entend p » ; vert.xml : la même classe sur 69157e1d89d0866c6572f2329dcd3e90028251cc

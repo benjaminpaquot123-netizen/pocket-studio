@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.model.tuto.Preuves1AcidKeyNamesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T02:52:03.519Z" hostname="vm" time="0.644">
-  <properties/>
-  <testcase name="everyNoteA303StepNamesIsWrittenAsItsKey" classname="com.pocketstudio.model.tuto.Preuves1AcidKeyNamesTest" time="0.637"/>
-  <testcase name="thereAreAcidStepsToCheck" classname="com.pocketstudio.model.tuto.Preuves1AcidKeyNamesTest" time="0.002"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

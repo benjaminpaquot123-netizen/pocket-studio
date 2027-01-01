@@ -1,4 +1,0 @@
-parent: 47304ac3a5bf8fc8a8741376f478a9cd6931dcd6
-test: P57ReecouterPerfTest#itIsHeardFromThePerfsSheet
-rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
-vu : P57ReecouterPerfTest#itIsHeardFromThePerfsSheet : « java.lang.AssertionError: no « Écouter » left anywhere in Pad Live »

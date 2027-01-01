@@ -1,7 +1,0 @@
-com.pocketstudio.app.remix.P49BinTest#aRefusalGoesOnceItsReasonHasGone : ROUGE
-java.lang.AssertionError: the refusal gone by itself: not in 15 s
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.pocketstudio.app.remix.P49BinTest.until(P49BinTest.kt:62)
-	at com.pocketstudio.app.remix.P49BinTest.aRefusalGoesOnceItsReasonHasGone(P49BinTest.kt:171)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)

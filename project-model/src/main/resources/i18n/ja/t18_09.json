@@ -1,6 +1,0 @@
-{
-  "Le morceau est vide : c'est la partie « %s » qui joue.": "曲が空なので、パート「%s」を再生しています。",
-  "« %s » est prête, vide. Pour l'ajouter au morceau : « Mon morceau ».": "「%s」ができました（空です）。曲に追加するには「マイソング」へ。",
-  "« %s » est prête, vide. Pour l'ajouter au morceau : Structure › Parties.": "「%s」ができました（空です）。曲に追加するには構成 › パートへ。",
-  "Toujours avec les anciens accords : %s.": "まだ前のコードのまま：%s。"
-}

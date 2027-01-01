@@ -1,5 +1,0 @@
-{
- "La copie sur l'appareil n'a pas pu se faire. Garde le fichier par le menu de partage : %s.": "端末にコピーできませんでした。共有メニューからファイルを保存してください：%s。",
- "Seul le fichier s'appelle « %1$s » : le morceau garde son nom « %2$s ».": "「%1$s」になるのはファイル名だけです。曲の名前は「%2$s」のままです。",
- "Reprendre ton morceau sur un autre appareil : « Partager » › « Partager le morceau (.zip) » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».": "別の端末で曲を続けるには：「シェア」›「曲をシェア（.zip）」（すべての音が入った .zip）、そのあと別の端末でマイプロジェクト ›「曲を読み込む（.zip）」。"
-}

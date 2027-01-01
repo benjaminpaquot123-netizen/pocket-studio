@@ -51,6 +51,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,6 +62,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -88,6 +90,7 @@ import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.pillColors
 import java.io.File
 import java.text.Normalizer
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -160,6 +163,18 @@ fun WorkshopScreen(
         else -> open?.takeIf { id -> songs.any { it.setId == id } } ?: songs.firstOrNull()?.setId
     }
     val sorting = filter != WorkshopFilter.All || query.isNotBlank()
+    // C18-remix-120: opened because the one before left the workshop, a song far down the list is brought into sight.
+    val listScroll = rememberScrollState()
+    val cardTops = remember { HashMap<String, Int>() }
+    var wasOpen by remember { mutableStateOf(shownOpen) }
+    LaunchedEffect(shownOpen) {
+        val before = wasOpen
+        wasOpen = shownOpen
+        if (before == null || shownOpen == null || songs.any { it.setId == before }) return@LaunchedEffect
+        // The cards find their new places first.
+        repeat(2) { withFrameNanos { } }
+        cardTops[shownOpen]?.let { listScroll.animateScrollTo(it) }
+    }
     val recent = remember(shelf) { songs.flatMap { it.pieces }.sortedByDescending { it.createdAt }.take(WORKSHOP_RECENT).map { it.id }.toSet() }
     val words = workshopFolded(query.trim())
     fun named(p: ShelfPiece): Boolean = words.isEmpty() || workshopFolded(p.name).contains(words)
@@ -192,7 +207,7 @@ fun WorkshopScreen(
     val shelfPart: @Composable ColumnScope.() -> Unit = {
         if (!half) WorkshopFinder(filter, query, onFilter = { filter = it }, onQuery = { query = it })
         Column(
-            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).testTag("workshop_list"),
+            Modifier.fillMaxWidth().weight(1f).verticalScroll(listScroll).testTag("workshop_list"),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val shown = songs.map { song -> song to song.pieces.filter { kept(it) }.sortedWith(compareBy({ it.stem }, { it.start })) }
@@ -207,7 +222,7 @@ fun WorkshopScreen(
                 val set = sets.firstOrNull { it.id == id }
                 val unfolded = sorting || shownOpen == id
                 WorkshopSong(
-                    song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag, openSong = openSong, compact = half,
+                    Modifier.onGloballyPositioned { cardTops[id] = it.positionInParent().y.roundToInt() }, song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag, openSong = openSong, compact = half,
                     // V1-035: looked for, a piece is shown wherever it is.
                     older = if (sorting || store == null) emptyList() else pieces.filter(store::older),
                     onLift = { p -> chosen = p.id },
@@ -430,6 +445,7 @@ private fun WorkshopNothingFound(filter: WorkshopFilter, query: String, hidden: 
 /** One song: its name (a touch folds it), how many pieces and how much room, then its pieces two by two. */
 @Composable
 private fun WorkshopSong(
+    modifier: Modifier,
     song: ShelfSong,
     set: StemSet?,
     pieces: List<ShelfPiece>,
@@ -451,7 +467,7 @@ private fun WorkshopSong(
 ) {
     val id = song.setId
     val title = song.title.ifBlank { set?.name ?: tr("Chanson") }
-    NeonCard(Modifier.fillMaxWidth().testTag("workshop_card_$id")) {
+    NeonCard(modifier.fillMaxWidth().testTag("workshop_card_$id")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(
                 Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp))

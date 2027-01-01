@@ -1,0 +1,5 @@
+parent: a645aa1dd4468f0db528a1c26bbf15e809868138
+test: P55DoigtPoseTest#theScreensStayOnThePartThatWillLoop
+rejoué : 2027-01-01, code de l'appli identique à a645aa1dd4468f0db528a1c26bbf15e809868138 (le test joué puis commité tel quel), gradle-file.sh, la classe entière : 5 tests, 2 rouges :
+- theScreensStayOnThePartThatWillLoop : « java.lang.AssertionError: the parts shown since expected:<[0]> but was:<[1, 0]> »
+- withTwoFingersTheScreensCatchUpOnceBothAreUp : « java.lang.AssertionError: both up expected:<1> but was:<0> »

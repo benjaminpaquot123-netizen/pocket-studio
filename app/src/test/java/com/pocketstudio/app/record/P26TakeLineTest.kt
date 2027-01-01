@@ -70,4 +70,28 @@ class P26TakeLineTest {
         assertTrue("the take goes on", h.vm.recording.value)
         compose.onNodeWithTag("take_loop_grown").assertDoesNotExist()
     }
+
+    /** The big view over it during the take: its time starts once it shows again. */
+    @Test
+    fun theLineHiddenUnderTheBigViewKeepsItsTime() {
+        h.start(simple = false)
+        tap("tab_Sons")
+        tap("track_${h.trackId("Lead")}")
+        h.vm.playingForTest = true
+        // The song's lead is four bars long already: grown as a one-bar loop is.
+        compose.runOnIdle { h.vm.recordTake(TakeSource.KEYS); h.vm._takeLoopGrown.value = true }
+        compose.waitForIdle()
+        assertTrue("a take is on", h.vm.recording.value)
+        compose.onNodeWithTag("take_loop_grown").assertExists()
+        tap("tab_Structure")
+        tap("timeline_expand")
+        compose.onNodeWithTag("take_loop_grown").assertDoesNotExist()
+        compose.mainClock.advanceTimeBy(15_000)
+        compose.waitForIdle()
+        tap("timeline_back")
+        compose.onNodeWithTag("take_loop_grown").assertExists()
+        compose.mainClock.advanceTimeBy(15_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag("take_loop_grown").assertDoesNotExist()
+    }
 }

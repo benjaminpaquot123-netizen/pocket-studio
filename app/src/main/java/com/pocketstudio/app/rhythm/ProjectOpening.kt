@@ -12,6 +12,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.passageBase
 import com.pocketstudio.model.takesNotIn
+import com.pocketstudio.model.versionSampleFiles
 import com.pocketstudio.model.withKeptTake
 import com.pocketstudio.model.withPadsTrack
 import com.pocketstudio.model.withPassage
@@ -85,9 +86,11 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         var lost = 0
         val read = store.loadMirror(id) { lost = it.size } ?: return null
         val takes = read.takesNotIn(store.folder(id))
-        val sounds = lost
-        lost += takes.size
-        val copy = read.withoutSounds(takes)
+        // S-n4-3: a sound only a version kept aside names is missing like the others.
+        val kept = read.versionSampleFiles.filterNot { it in takes || java.io.File(store.folder(id), "samples/$it").isFile }.toSet()
+        val sounds = lost + kept.size
+        lost = sounds + takes.size
+        val copy = read.withoutSounds(takes + kept)
         AppLog.add("Projet repris de sa copie, sons absents : $lost")
         // Not written (a full phone, the damaged files not kept beside yet): the session saves it at its first change.
         if (store.keepUnreadable(id)) runCatching { store.save(id, copy) }.onFailure { AppLog.add("Copie non écrite : ${it.message}") }

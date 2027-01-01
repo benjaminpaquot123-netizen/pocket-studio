@@ -60,7 +60,8 @@ class RepGelTickedSoundTest {
         tap("tab_Sons")
         if (there("sons_Rythme")) tap("sons_Rythme")
         tap("open_library")
-        h.awaitTag("library_search")
+        // The kit's own sounds are filed under « Kicks », whatever the pad.
+        tap("library_kind_kick")
         compose.onNodeWithTag("library_search").performTextInput("tom grave")
         compose.waitForIdle()
         assertEquals("set up: its tile is found", true, there("library_result_use_0"))

@@ -1,0 +1,4 @@
+parent: efd38ba8c721077de6dfff3d4ba8829b7942112d
+test: P11PanelWordsTest#theCellToEmptyIsGivenByItsNumber
+rejoué : 2027-01-01, arbre de travail au commit efd38ba8c721077de6dfff3d4ba8829b7942112d, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: Ta ligne 303 n'est pas encore celle demandée. À revoir : cases à vider : n° 5 n° 9. Touche une case barrée pour la vider. »
+vert-*.xml : la même classe rejouée au commit ecafd4df4e50646c4142dfbdba554f5d2e54b969, après 1c858eb7d93a20fff49907469608a467e0f1b177

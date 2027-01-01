@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.P11BulleTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-01T23:13:48.075Z" hostname="vm" time="0.375">
+  <properties/>
+  <testcase name="aSavedProjectOpensTheSame" classname="com.pocketstudio.model.P11BulleTest" time="0.243"/>
+  <testcase name="threeKnobsPutBackKeepItsVolume" classname="com.pocketstudio.model.P11BulleTest" time="0.044"/>
+  <testcase name="inAnotherPartAndReopenedTwice" classname="com.pocketstudio.model.P11BulleTest" time="0.011"/>
+  <testcase name="aKnobTurnedOnBulleKeepsItsVolumeWhenReopened" classname="com.pocketstudio.model.P11BulleTest" time="0.051"/>
+  <testcase name="control_anOldSilentSoundIsStillCalibrated" classname="com.pocketstudio.model.P11BulleTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

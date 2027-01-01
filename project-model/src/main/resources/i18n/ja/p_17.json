@@ -4,5 +4,7 @@
   "Boucle de %1$s à %2$s": "%1$s から %2$s までループ中",
   "Toucher la règle : jouer depuis le début de cette partie.": "ルーラーをタップ：そのパートの頭から再生。",
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "小節ルーラー：タップでパートの頭から再生",
-  "La lecture part du début de la partie.": "再生はパートの頭から始まります。"
+  "La lecture part du début de la partie.": "再生はパートの頭から始まります。",
+  "%s : piste coupée dans tout le morceau.": "%s：トラックを曲全体でミュートしました。",
+  "%s : piste remise dans tout le morceau.": "%s：トラックを曲全体でオンに戻しました。"
 }

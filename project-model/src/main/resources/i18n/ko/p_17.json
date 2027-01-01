@@ -4,5 +4,7 @@
   "Boucle de %1$s à %2$s": "%1$s부터 %2$s까지 루프 중",
   "Toucher la règle : jouer depuis le début de cette partie.": "눈금자 탭: 그 파트의 처음부터 재생.",
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "마디 눈금자: 탭해서 파트의 처음부터 재생",
-  "La lecture part du début de la partie.": "재생은 파트의 처음부터 시작돼요."
+  "La lecture part du début de la partie.": "재생은 파트의 처음부터 시작돼요.",
+  "%s : piste coupée dans tout le morceau.": "%s: 곡 전체에서 트랙을 음소거했어요.",
+  "%s : piste remise dans tout le morceau.": "%s: 곡 전체에서 트랙을 다시 켰어요."
 }

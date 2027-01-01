@@ -4,5 +4,7 @@
   "Boucle de %1$s à %2$s": "Pętla od %1$s do %2$s",
   "Toucher la règle : jouer depuis le début de cette partie.": "Dotknij linijki: graj od początku tej części.",
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Linijka taktów: dotknij, żeby grać od początku części",
-  "La lecture part du début de la partie.": "Odtwarzanie zaczyna się od początku części."
+  "La lecture part du début de la partie.": "Odtwarzanie zaczyna się od początku części.",
+  "%s : piste coupée dans tout le morceau.": "%s: ścieżka wyciszona w całym utworze.",
+  "%s : piste remise dans tout le morceau.": "%s: ścieżka znów włączona w całym utworze."
 }

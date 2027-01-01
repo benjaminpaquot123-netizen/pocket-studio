@@ -4,5 +4,7 @@
   "Boucle de %1$s à %2$s": "Loop from %1$s to %2$s",
   "Toucher la règle : jouer depuis le début de cette partie.": "Tap the ruler: play from the start of that part.",
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Bar ruler: tap to play from the start of a part",
-  "La lecture part du début de la partie.": "Playback starts at the beginning of the part."
+  "La lecture part du début de la partie.": "Playback starts at the beginning of the part.",
+  "%s : piste coupée dans tout le morceau.": "%s: track muted in the whole song.",
+  "%s : piste remise dans tout le morceau.": "%s: track back on in the whole song."
 }

@@ -4,5 +4,7 @@
   "Boucle de %1$s à %2$s": "Loop da %1$s a %2$s",
   "Toucher la règle : jouer depuis le début de cette partie.": "Tocca il righello: suona dall'inizio di quella parte.",
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Righello delle battute: tocca per suonare dall'inizio di una parte",
-  "La lecture part du début de la partie.": "La riproduzione parte dall'inizio della parte."
+  "La lecture part du début de la partie.": "La riproduzione parte dall'inizio della parte.",
+  "%s : piste coupée dans tout le morceau.": "%s: traccia muta in tutto il brano.",
+  "%s : piste remise dans tout le morceau.": "%s: traccia riattivata in tutto il brano."
 }

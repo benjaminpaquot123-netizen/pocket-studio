@@ -4,5 +4,7 @@
   "Boucle de %1$s à %2$s": "Herhaling van %1$s tot %2$s",
   "Toucher la règle : jouer depuis le début de cette partie.": "Tik op de liniaal: speel vanaf het begin van dat deel.",
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Maatliniaal: tik om vanaf het begin van een deel te spelen",
-  "La lecture part du début de la partie.": "Het afspelen begint aan het begin van het deel."
+  "La lecture part du début de la partie.": "Het afspelen begint aan het begin van het deel.",
+  "%s : piste coupée dans tout le morceau.": "%s: spoor gedempt in het hele nummer.",
+  "%s : piste remise dans tout le morceau.": "%s: spoor weer aan in het hele nummer."
 }

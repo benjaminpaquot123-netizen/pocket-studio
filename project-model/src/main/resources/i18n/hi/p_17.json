@@ -4,5 +4,7 @@
   "Boucle de %1$s à %2$s": "%1$s से %2$s तक लूप",
   "Toucher la règle : jouer depuis le début de cette partie.": "रूलर पर टैप: उस पार्ट की शुरुआत से बजाओ।",
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "बार रूलर: किसी पार्ट की शुरुआत से बजाने के लिए टैप करो",
-  "La lecture part du début de la partie.": "प्लेबैक पार्ट की शुरुआत से होता है।"
+  "La lecture part du début de la partie.": "प्लेबैक पार्ट की शुरुआत से होता है।",
+  "%s : piste coupée dans tout le morceau.": "%s: ट्रैक पूरे गाने में चुप है।",
+  "%s : piste remise dans tout le morceau.": "%s: ट्रैक पूरे गाने में फिर से चालू है।"
 }

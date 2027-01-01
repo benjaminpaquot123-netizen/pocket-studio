@@ -4,5 +4,7 @@
   "Boucle de %1$s à %2$s": "Loop dari %1$s sampai %2$s",
   "Toucher la règle : jouer depuis le début de cette partie.": "Sentuh penggaris: putar dari awal bagian itu.",
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Penggaris birama: sentuh untuk putar dari awal satu bagian",
-  "La lecture part du début de la partie.": "Pemutaran mulai dari awal bagian."
+  "La lecture part du début de la partie.": "Pemutaran mulai dari awal bagian.",
+  "%s : piste coupée dans tout le morceau.": "%s: trek dibisukan di seluruh lagu.",
+  "%s : piste remise dans tout le morceau.": "%s: trek menyala lagi di seluruh lagu."
 }

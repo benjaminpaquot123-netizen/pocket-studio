@@ -1292,16 +1292,18 @@ private fun TrackHeader(
                     .testTag("timeline_name_${row.key}"),
             )
         })
+        // V2-439: this loudspeaker cuts the track in the whole song, a clip's touch in its part only.
+        val say = LocalTimelineSay.current
         val buttons: @Composable () -> Unit = {
             val stemMix = stem?.let { p.remix.stems.getOrNull(it) }
             if (stem != null && stemMix != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MuteSolo(true, stemMix.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { actions.toggleStemMute(stem) }
+                    MuteSolo(true, stemMix.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { say(if (stemMix.mute) tr("%s : piste remise dans tout le morceau.", name) else tr("%s : piste coupée dans tout le morceau.", name)); actions.toggleStemMute(stem) }
                     MuteSolo(false, stemMix.solo, Neon.Cyan, name, "timeline_solo_${row.key}", low) { actions.toggleStemSolo(stem) }
                 }
             } else if (ch != null && channel != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MuteSolo(true, channel.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { actions.toggleMute(ch) }
+                    MuteSolo(true, channel.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { say(if (channel.mute) tr("%s : piste remise dans tout le morceau.", name) else tr("%s : piste coupée dans tout le morceau.", name)); actions.toggleMute(ch) }
                     MuteSolo(false, channel.solo, Neon.Cyan, name, "timeline_solo_${row.key}", low) { actions.toggleSolo(ch) }
                 }
             }

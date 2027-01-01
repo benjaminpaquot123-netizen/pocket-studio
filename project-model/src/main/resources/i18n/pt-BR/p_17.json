@@ -4,5 +4,7 @@
   "Boucle de %1$s à %2$s": "Loop de %1$s a %2$s",
   "Toucher la règle : jouer depuis le début de cette partie.": "Toque na régua: tocar a partir do começo dessa parte.",
   "Règle des mesures : touche pour jouer depuis le début d'une partie": "Régua de compassos: toque para tocar a partir do começo de uma parte",
-  "La lecture part du début de la partie.": "A reprodução começa no início da parte."
+  "La lecture part du début de la partie.": "A reprodução começa no início da parte.",
+  "%s : piste coupée dans tout le morceau.": "%s: faixa silenciada na música inteira.",
+  "%s : piste remise dans tout le morceau.": "%s: faixa de volta na música inteira."
 }

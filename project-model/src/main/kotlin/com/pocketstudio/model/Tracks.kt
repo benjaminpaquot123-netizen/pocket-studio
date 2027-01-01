@@ -421,7 +421,7 @@ data class SampledPatch(
 
     fun sanitized(): SampledPatch = copy(
         file = file?.takeIf { PadSample(it, "").isSafe },
-        name = name.takeWhole(40),
+        name = DefaultNames.fitted(name, 40),
         root = root.finiteOr(60f).coerceIn(0f, 127f),
         fittedFrom = fittedFrom?.takeIf { it.isFinite() }?.coerceIn(0f, 127f),
         start = start.finiteOr(0f).coerceIn(0f, 0.999f),

@@ -118,14 +118,21 @@ object DefaultNames {
         return stemPad(stem, song)
     }
 
-    /** A pad's sound keeps 40 characters: what the longest pad name leaves to its kit's, the same for the 16 pads. */
-    private val KIT_ROOM = 40 - JOIN.length - KIT_PADS.maxOf { it.length }
+    /** What the longest pad name leaves to its kit's, the same for the 16 pads (S-n9-2: more than a pack's name can hold). */
+    private val KIT_ROOM = PadSample.MAX_NAME - JOIN.length - KIT_PADS.maxOf { it.length }
 
     /**
      * The sound of pad [pad] (0..15) loaded from the drum kit [kit] (its preset name, as `tr` knows it). Lot C18T-66
      * (C18-rythme-253): a name too long ends with « … » after a whole word, never cut in the middle of one.
      */
     fun kitPad(kit: String, pad: Int): String = "${wholeWords(kit, KIT_ROOM)}$JOIN${KIT_PADS[pad]}"
+
+    /** [name] in [max] characters: of a kit's sound, the kit's name is cut, never the pad's. */
+    internal fun fitted(name: String, max: Int): String {
+        val pad = name.substringAfterLast(JOIN, "")
+        if (name.length <= max || pad !in KIT_PADS) return name.takeWhole(max)
+        return wholeWords(name.removeSuffix(JOIN + pad), max - JOIN.length - pad.length) + JOIN + pad
+    }
 
     /**
      * C18T-N9, V1-150: ends the saved name of a sound of the app's put somewhere from the library. It shows nothing (a

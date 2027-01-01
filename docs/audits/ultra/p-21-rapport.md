@@ -103,7 +103,7 @@ Panneau du Guide et fiche de piste, 360 dp, texte à 100 % et 200 %. Seule gêne
 
 ## À savoir
 - Historique de la fiche : des sons essayés à moins d'une seconde d'écart ne font qu'une ligne (`SOUND_TRIES`) ; au-delà, une ligne par son.
-- `TrackSheet.kt` est dans la zone du tuto : le pré-vol réclame un siège de contrôle. Ni ce siège ni le balayage du tuto ne sont joués, la fiche les exclut : au paquet de le faire. Rien n'a été essayé sur un vrai téléphone.
+- `TrackSheet.kt` est dans la zone du tuto : le pré-vol réclame un siège de contrôle. Ni ce siège ni le balayage du tuto ne sont joués : la consigne d'ouverture exclut tout siège et ne demande pas le balayage. Ce refus du pré-vol vient donc de ce lot, pas des bases ; proposition : le balayage au paquet. Rien n'a été essayé sur un vrai téléphone.
 
 ## Vérifications de fin
 Sur le dernier code, `36dc1d6f2b` :

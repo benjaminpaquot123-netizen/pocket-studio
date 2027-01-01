@@ -385,7 +385,7 @@ private fun startOf(key: String, starters: List<ProjectStarter>, actions: Projec
  * its tempo and its level target ([com.pocketstudio.model.Project.style]).
  */
 @Composable
-private fun EmptyStyle(style: String?, enabled: Boolean, modifier: Modifier, pick: (String?) -> Unit) {
+internal fun EmptyStyle(style: String?, enabled: Boolean, modifier: Modifier, pick: (String?) -> Unit) {
     var open by androidx.compose.runtime.remember { mutableStateOf(false) }
     val name = style?.let(com.pocketstudio.model.StarterWizard::style)?.let { s -> tr(s.name) } ?: tr("Sans style")
     Box(modifier.fillMaxWidth().padding(start = 12.dp)) {

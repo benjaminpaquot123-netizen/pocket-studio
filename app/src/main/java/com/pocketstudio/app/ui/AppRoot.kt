@@ -356,6 +356,7 @@ private fun SmallAnswers(shell: Shell) {
     LessonSilentAtHome(shell)
     GuideInWizard(shell)
     NewRemixMade(shell)
+    StyledEmptyMade(shell)
 }
 
 /** The line of a take that grows its loop. */
@@ -420,6 +421,21 @@ private fun NewRemixMade(shell: Shell) {
             shell.launch.settled()
             shell.openRemix()  // kept across the rebuild the new project brings
             shell.tabAskedState.value = true
+            shell.openProject(id)
+        }
+    }
+}
+
+/** V2-015: the welcome's empty song, in the style chosen there. */
+@Composable
+private fun StyledEmptyMade(shell: Shell) {
+    val asked = com.pocketstudio.app.onboarding.StyledEmptySong.asked
+    LaunchedEffect(asked) {
+        val style = com.pocketstudio.model.StarterWizard.style(asked ?: return@LaunchedEffect)
+        com.pocketstudio.app.onboarding.StyledEmptySong.asked = null
+        val empty = com.pocketstudio.model.Project(name = "").let { if (style == null) it else it.copy(style = style.id, tempoBpm = style.bpm) }
+        shell.projectsVm.create(empty, failed = { shell.projectsVm.sayOnScreen(it); shell.welcomeRefusedState.intValue++ }) { id ->
+            shell.firstLaunchSeen()
             shell.openProject(id)
         }
     }

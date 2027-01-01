@@ -78,4 +78,17 @@ class P26NewRemixTest {
         tap("start_others")
         compose.onNodeWithTag("starter_remix").performScrollTo().assertExists()
     }
+
+    /** And it works from there: the whole app, its last song deleted. */
+    @Test
+    fun withNoSongLeftItMakesItsOwn() {
+        h.start(simple = false, noProject = true)
+        if (!has("project_new")) tap("top_projects")
+        tap("project_new")
+        if (!has("starter_remix")) tap("start_others")
+        tap("starter_remix")
+        if (has("mode_card_pro")) tap("mode_card_pro")
+        val made = opened(CurrentProject.NONE)
+        assertEquals("Remix", made?.name)
+    }
 }

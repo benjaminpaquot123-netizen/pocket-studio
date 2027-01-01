@@ -1,0 +1,39 @@
+package com.pocketstudio.app.rhythm
+
+import com.pocketstudio.app.human.BenchPristineRule
+import com.pocketstudio.model.AudioClip
+import org.junit.After
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+/** Lot P-24, V2-253: « Je touche « Volume au max » ou « À l'envers » : un mot me dit que ma prise a changé. » */
+@RunWith(RobolectricTestRunner::class)
+class P24MotDeLaPriseTest {
+    @get:Rule
+    val pristine = BenchPristineRule()
+
+    @After
+    fun tearDown() = P24Voice.close()
+
+    private fun open(): RhythmViewModel =
+        P24Voice.open(AudioClip("a.wav", "Voix", 4.0, loopSteps = 32, bpm = 120.0), P24Voice.sung(4.0, 1.0))
+
+    @Test
+    fun theTakeAtItsLoudestIsSaid() {
+        val vm = open()
+        assertNull(vm.done.value)
+        P24Voice.edited(vm, "« Volume au max »") { vm.normalizeAudio(0) }
+        assertNotNull("nothing says the take changed", vm.done.value)
+    }
+
+    @Test
+    fun theTakePlayedBackwardsIsSaid() {
+        val vm = open()
+        P24Voice.edited(vm, "« À l'envers »") { vm.reverseAudio(0) }
+        assertNotNull("nothing says the take changed", vm.done.value)
+    }
+}

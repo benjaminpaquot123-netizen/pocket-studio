@@ -1,5 +1,8 @@
 {
   "Boucler une partie du morceau": "Repetir una parte de la canción",
   "Boucle sur %s": "Bucle en %s",
-  "Boucle de %1$s à %2$s": "Bucle de %1$s a %2$s"
+  "Boucle de %1$s à %2$s": "Bucle de %1$s a %2$s",
+  "Toucher la règle : jouer depuis le début de cette partie.": "Tocar la regla: reproducir desde el principio de esa parte.",
+  "Règle des mesures : touche pour jouer depuis le début d'une partie": "Regla de compases: toca para tocar desde el principio de una parte",
+  "La lecture part du début de la partie.": "La reproducción empieza al principio de la parte."
 }

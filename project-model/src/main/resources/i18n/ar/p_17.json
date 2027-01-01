@@ -1,5 +1,8 @@
 {
   "Boucler une partie du morceau": "تكرار جزء من الأغنية",
   "Boucle sur %s": "حلقة على %s",
-  "Boucle de %1$s à %2$s": "حلقة من %1$s إلى %2$s"
+  "Boucle de %1$s à %2$s": "حلقة من %1$s إلى %2$s",
+  "Toucher la règle : jouer depuis le début de cette partie.": "اضغط على المسطرة: التشغيل من بداية ذلك الجزء.",
+  "Règle des mesures : touche pour jouer depuis le début d'une partie": "مسطرة المازورات: اضغط للتشغيل من بداية جزء",
+  "La lecture part du début de la partie.": "يبدأ التشغيل من بداية الجزء."
 }

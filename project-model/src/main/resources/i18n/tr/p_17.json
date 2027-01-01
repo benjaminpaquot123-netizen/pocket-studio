@@ -1,5 +1,8 @@
 {
   "Boucler une partie du morceau": "Şarkının bir bölümünü döngüye al",
   "Boucle sur %s": "Döngü: %s",
-  "Boucle de %1$s à %2$s": "Döngü: %1$s – %2$s"
+  "Boucle de %1$s à %2$s": "Döngü: %1$s – %2$s",
+  "Toucher la règle : jouer depuis le début de cette partie.": "Cetvele dokun: o bölümün başından çal.",
+  "Règle des mesures : touche pour jouer depuis le début d'une partie": "Ölçü cetveli: bir bölümün başından çalmak için dokun",
+  "La lecture part du début de la partie.": "Çalma, bölümün başından başlar."
 }

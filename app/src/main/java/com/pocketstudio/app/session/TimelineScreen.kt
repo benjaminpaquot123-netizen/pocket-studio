@@ -271,6 +271,9 @@ internal fun editAllOf(ui: TimelineUi, i: Int, actions: TimelineActions, key: St
 /** V2-147: a block of the grid was slid: where a part is moved is said over the grid. */
 internal val LocalTimelineSlid = androidx.compose.runtime.staticCompositionLocalOf<() -> Unit> { {} }
 
+/** A short word over the grid, said for a while (V2-421, V2-439). */
+internal val LocalTimelineSay = androidx.compose.runtime.staticCompositionLocalOf<(String) -> Unit> { {} }
+
 /** V2-201: the part asked for by a touch on the bars while the song plays. */
 internal val LocalTimelineAsked = androidx.compose.runtime.staticCompositionLocalOf<(Int) -> Unit> { {} }
 
@@ -677,9 +680,13 @@ fun TimelineScreen(
     LaunchedEffect(ui.playing, ui.upcoming) { if (!ui.playing || ui.upcoming != asked) asked = -1 }
     // The part playing asked again may be all the song: the word then goes by itself.
     LaunchedEffect(asked) { if (asked >= 0 && asked == ui.songIndex) { kotlinx.coroutines.delay(GESTURE_SAID_MS); asked = -1 } }
-    val ask: (Int) -> Unit = remember { { i -> gestureSaid = 0; asked = i } }
+    // The word said after a touch, with its turn: the same word said again stays as long as a new one.
+    var said by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    LaunchedEffect(said) { if (said != null) { kotlinx.coroutines.delay(GESTURE_SAID_MS); said = null } }
+    val say: (String) -> Unit = remember { { w -> gestureSaid = 0; said = ((said?.first ?: 0) + 1) to w } }
+    val ask: (Int) -> Unit = remember { { i -> gestureSaid = 0; said = null; asked = i } }
     androidx.compose.runtime.CompositionLocalProvider(
-        LocalTimelineCopied provides copied, LocalTimelineSlid provides { gestureSaid++ }, LocalTimelineAsked provides ask,
+        LocalTimelineCopied provides copied, LocalTimelineSlid provides { gestureSaid++ }, LocalTimelineAsked provides ask, LocalTimelineSay provides say,
     ) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Neon.Background).testTag("timeline_screen")) {
         val density = LocalDensity.current
@@ -802,6 +809,12 @@ fun TimelineScreen(
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }.testTag("tl_next_said"),
             )
+            said?.let { (_, word) ->
+                Text(
+                    word, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }.testTag("tl_said"),
+                )
+            }
             if (gestureSaid > 0 && p.song.isNotEmpty()) Text(
                 tr("Appui long puis glisser : sur un drapeau, déplacer la partie ; sur les mesures, boucler."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
@@ -1048,7 +1061,7 @@ private fun TimelineHelp(close: () -> Unit) {
                     tr("Toucher un drapeau de partie : sa feuille s'ouvre."),
                     tr("Appui long sur un drapeau de partie : sa feuille (Fill, Break, Montée…)."),
                     tr("Appui long sur une case : l'ouvrir, changer de partie, répéter, couper, dupliquer."),
-                    tr("Toucher la règle : jouer depuis cette partie."),
+                    tr("Toucher la règle : jouer depuis le début de cette partie."),
                     tr("Appui long puis glisser : sur un drapeau, déplacer la partie ; sur les mesures, boucler."),
                     tr("Deux doigts : zoomer. Un doigt qui fait défiler arrête « Suivre », Lecture le remet."),
                 ).forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
@@ -1355,6 +1368,7 @@ private fun TimelineRuler(
     modifier: Modifier, pinch: Modifier,
 ) {
     val asked = LocalTimelineAsked.current
+    val say = LocalTimelineSay.current
     val p = ui.project
     val measurer = rememberTextMeasurer()
     val flagStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -1403,7 +1417,9 @@ private fun TimelineRuler(
                             val i = latestUi.project.partAtStep(((view.scrollX + down.position.x) / stepPx).toInt())
                             if (i >= 0 && down.position.y < bandPx) sheetFor = i
                             else if (i >= 0) {
-                                if (latestUi.playing) asked(i)
+                                // V2-421: the song starts at the part's first bar (decided on 2026-10-23); a touch further in it says so.
+                                val bar = ((view.scrollX + down.position.x) / view.barPx).toInt()
+                                if (latestUi.playing) asked(i) else if (bar > latestUi.project.partBar(i)) say(tr("La lecture part du début de la partie."))
                                 latestActions.playPart(i)
                             }
                         }
@@ -1434,7 +1450,7 @@ private fun TimelineRuler(
             .spot("timeline_ruler", tr("Jouer · appui long : Fill"))
             .testTag("timeline_ruler")
             .semantics {
-                contentDescription = tr("Règle des mesures : touche pour jouer à partir d'une partie")
+                contentDescription = tr("Règle des mesures : touche pour jouer depuis le début d'une partie")
                 customActions = (0 until latestUi.project.song.size).map { i ->
                     androidx.compose.ui.semantics.CustomAccessibilityAction(tr("Jouer depuis la partie %d", i + 1)) { if (latestUi.playing) asked(i); latestActions.playPart(i); true }
                 }

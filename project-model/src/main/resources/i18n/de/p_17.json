@@ -1,5 +1,8 @@
 {
   "Boucler une partie du morceau": "Einen Teil des Songs loopen",
   "Boucle sur %s": "Loop auf %s",
-  "Boucle de %1$s à %2$s": "Loop von %1$s bis %2$s"
+  "Boucle de %1$s à %2$s": "Loop von %1$s bis %2$s",
+  "Toucher la règle : jouer depuis le début de cette partie.": "Aufs Lineal tippen: vom Anfang dieses Teils spielen.",
+  "Règle des mesures : touche pour jouer depuis le début d'une partie": "Taktlineal: Tippen, um vom Anfang eines Teils zu spielen",
+  "La lecture part du début de la partie.": "Die Wiedergabe beginnt am Anfang des Teils."
 }

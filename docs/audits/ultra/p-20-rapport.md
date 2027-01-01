@@ -19,7 +19,7 @@ Textes : trois clés neuves, `p_20.json`, 14 langues. Tests du modèle, à part 
 | V2-335 | « Je lis pourquoi je ne peux pas réduire : la dernière rangée n'est pas vide. » | tenté |
 | V2-171 | « J'ouvre « ? » : chaque étiquette est près de son bouton et ne couvre rien. » | partiel, aucun code changé : près de son bouton, jamais sur une autre étiquette ; un coin de bouton voisin reste couvert, 13 % au plus (`P20HelpLabelsTest`, vert d'emblée) |
 | V2-423 | « Je touche « Y aller » : le curseur entouré est visible en entier. » | tenté |
-| V2-263 | « « Arrêter » et « Tout arrêter » sont séparés : aucun ne couvre l'autre. » | déjà fait, preuve : `P20HelpLabelsTest`, méthodes `live…`, vertes d'emblée |
+| V2-263 | « « Arrêter » et « Tout arrêter » sont séparés : aucun ne couvre l'autre. » | déjà fait, preuve : `P20HelpLabelsTest`, méthodes `theLivesStopsAreApart…`, vertes d'emblée |
 | S-15-2 | « Texte à 200 %, téléphone debout : le panneau du défi s'affiche. » | tenté |
 | N-padlive-2 | « Je baisse le tempo pendant un essai du défi : la ligne « Joué à … BPM » reste tant que le défi joue à son tempo. » | tenté |
 | V2-207 | « J'affiche les légendes du Live : chacune est au-dessus de son bouton, sans rien couvrir. » | partiel, comme V2-171 |
@@ -28,7 +28,7 @@ Textes : trois clés neuves, `p_20.json`, 14 langues. Tests du modèle, à part 
 | V2-274 | « Je lis « Tout couper » en entier en japonais » | déjà fait, preuve : `P20FullPadsTest#cutEverythingIsWhole` et `#cutEverythingIsWholeInLargeLetters`, 15 langues, vertes d'emblée |
 | V2-270 | « Je lis la durée entière de la boucle sur chaque pad. » | tenté (coupée à 130 % : ce n'était pas encore fait) |
 | V2-349 | « Je touche « ? » et aucune étiquette n'en cache une autre. » | déjà fait, preuve : `HelpLabelsTest#theStructuresLabelsDoNotOverlap` et `P20HelpLabelsTest`, vertes d'emblée |
-| V1-238 | « Je lève le doigt de « Roulement » : son étiquette revient à l'état de repos. » | non pris : contraire à `docs/DECISIONS.md` du 2026-12-23 (`HeldFx`), fermé au profit de C18-live-104 |
+| V1-238 | « Je lève le doigt de « Roulement » : son étiquette revient à l'état de repos. » | non pris : contraire à `docs/DECISIONS.md` du 2026-12-23, fermé au profit de C18-live-104 |
 
 corrige: R-n12-padlive | gravité: mineur
 corrige: C18-live-69 | gravité: mineur
@@ -109,7 +109,7 @@ Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une pa
 - **V2-171, V2-207, V2-353** : pour ne couvrir aucun coin de voisin, il faudrait éloigner l'étiquette de son bouton, contre T12-75 (`docs/decisions/rep-aide.md`, 2026-12-22). Un autre placement a été essayé, sans gain, et retiré.
 
 ## À savoir
-- C18-live-69, reste d'un choix de seuil (0,80, par simulation) : si seule la fin d'un roulement est serrée, ou si tout le roulement est serré de 20 % environ ou moins, l'essai ressemble à un rebond et l'appli se tait, alors qu'avant le lot elle disait « trop vite ». En échange, un rebond n'est presque plus dit « trop vite » (un seul pad, main à 10 ms : 38 % des cas avant, 2 % maintenant).
+- C18-live-69, reste d'un choix de seuil (0,80, par simulation) : si seule la fin d'un roulement est serrée, ou si tout le roulement est serré de 20 % environ ou moins, l'essai ressemble à un rebond et l'appli se tait, alors qu'avant le lot elle disait souvent « trop vite ». En échange, un rebond n'est presque plus dit « trop vite » (un seul pad, niveaux 5 et 6, main à 10 ms, simulé : 38 % des cas avant, 2 % maintenant).
 - Ligne arabe « cet essai garde son tempo » : raccourcie pour tenir en entier ; les 15 langues sont mesurées à 100 % et 200 %.
 - V2-260 : la prise gardée est toujours reproposée à la réouverture (voulu, V2-003).
 - V2-363 : aucun « + » n'est dessiné sur un pad vide de « Gros pads » ; il répond au toucher.

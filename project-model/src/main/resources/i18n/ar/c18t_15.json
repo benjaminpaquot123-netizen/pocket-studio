@@ -1,4 +1,5 @@
 {
   "« %1$s » est déjà sur le pad %2$s : pas de copie.": "«%1$s» موجود بالفعل على الباد %2$s: بلا نسخة.",
-  "%1$s vers le pad %2$s…": "%1$s إلى الباد %2$s…"
+  "%1$s vers le pad %2$s…": "%1$s إلى الباد %2$s…",
+  "Ces accords ne changent pas les notes de : %s.": "هذه التآلفات لا تغيّر نوتات: %s."
 }

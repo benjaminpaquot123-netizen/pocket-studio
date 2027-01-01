@@ -123,6 +123,24 @@ object ChordTrack {
     /** Whether the 303's steps follow the chords: the project's choice, else the assistant's songs do. */
     fun acidFollows(p: Project): Boolean = p.acidFollowChords ?: (p.style != null)
 
+    /**
+     * The lines of [p] that play in a part [chords] really changes and keep their notes there: a track that does not
+     * follow (the frozen ones and the risers apart), the 303 ([ACID]), the 808's pad when it says a line ([PAD_808]).
+     */
+    fun unmoved(p: Project, chords: Map<Int, List<Int>>): List<Int> {
+        val synced = p.syncScenes()
+        val changed = chords.filter { (i, wanted) ->
+            i in synced.allScenes.indices && wanted.isNotEmpty() && chordsOf(synced, i).withIndex().any { (bar, c) -> Math.floorMod(wanted[bar % wanted.size], 7) != c }
+        }.keys.map { synced.allScenes[it] }
+        if (changed.isEmpty()) return emptyList()
+        val tracks = synced.instrumentTracks.filter { t ->
+            !follows(synced, t) && !TrackRoles.isRiserName(t.name) && !Freeze.isFrozen(synced, t.id) && changed.any { clipOf(it, t.id)?.notes?.isNotEmpty() == true }
+        }.map { it.id }
+        val acid = !acidFollows(synced) && changed.any { s -> s.acid.steps.take(s.acid.length.coerceAtLeast(0)).any { it.gate } }
+        val bass = !follows808(synced) && changed.any { clip808(synced, it) != null }
+        return tracks + listOfNotNull(ACID.takeIf { acid }, PAD_808.takeIf { bass })
+    }
+
     /** The ids of the tracks that follow the chords ([ACID]: the 303). */
     fun followers(p: Project): Set<Int> =
         p.instrumentTracks.filter { follows(p, it) }.map { it.id }.toSet() + (if (acidFollows(p)) setOf(ACID) else emptySet())

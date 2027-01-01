@@ -1,4 +1,5 @@
 {
   "« %1$s » est déjà sur le pad %2$s : pas de copie.": "“%1$s” पहले से पैड %2$s पर है: कोई कॉपी नहीं।",
-  "%1$s vers le pad %2$s…": "%1$s पैड %2$s पर…"
+  "%1$s vers le pad %2$s…": "%1$s पैड %2$s पर…",
+  "Ces accords ne changent pas les notes de : %s.": "ये कॉर्ड इनके नोट नहीं बदलते: %s।"
 }

@@ -1,4 +1,5 @@
 {
   "« %1$s » est déjà sur le pad %2$s : pas de copie.": "“%1$s”已在打击垫 %2$s 上：不复制。",
-  "%1$s vers le pad %2$s…": "%1$s 到打击垫 %2$s…"
+  "%1$s vers le pad %2$s…": "%1$s 到打击垫 %2$s…",
+  "Ces accords ne changent pas les notes de : %s.": "这些和弦不会改变以下音轨的音符：%s。"
 }

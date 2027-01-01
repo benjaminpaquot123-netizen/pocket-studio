@@ -164,6 +164,7 @@ internal fun RhythmViewModel.tryChords(next: ChordTry) {
     val songBefore = project.value
     val base = next.follows.entries.fold(before) { q, (id, on) -> com.pocketstudio.model.ChordTrack.withFollow(q, id, on) }
     val candidate = com.pocketstudio.model.ChordTrack.withChordsOf(base, next.chords, chordFollowers(base))
+    val saidAlready = _chordTry.value?.let { unmovedBy(base, it) }.orEmpty()
     _chordTry.value = next
     writeChords(candidate)
     chordFrom = before
@@ -172,7 +173,20 @@ internal fun RhythmViewModel.tryChords(next: ChordTry) {
     holdChordTrial(true)
     followPlaybackAfterHistory(heard, songBefore)
     if (NativeEngine.isAvailable && !_transport.value.playing) togglePlay()
+    // S-59-3: said once, not again at each chord touched.
+    val unmoved = unmovedBy(base, next)
+    if (unmoved.any { it !in saidAlready }) _notice.value = tr("Ces accords ne changent pas les notes de : %s.", unmoved.joinToString { id ->
+        when (id) {
+            com.pocketstudio.model.ChordTrack.ACID -> tr("Ligne acide (Acid 303)")
+            com.pocketstudio.model.ChordTrack.PAD_808 -> tr("Basse 808")
+            else -> com.pocketstudio.model.DefaultNames.shown(project.value.track(id).name)
+        }
+    })
 }
+
+/** The lines try [t] leaves as they are ([com.pocketstudio.model.ChordTrack.unmoved]), but those unticked in this very try. */
+private fun unmovedBy(p: Project, t: ChordTry): List<Int> =
+    com.pocketstudio.model.ChordTrack.unmoved(p, t.chords).filter { t.follows[it] != false }
 
 /** « Accords du morceau »: the whole song on [progression], heard before « Appliquer ». */
 internal fun RhythmViewModel.tryProgressionBody(progression: Progression) {

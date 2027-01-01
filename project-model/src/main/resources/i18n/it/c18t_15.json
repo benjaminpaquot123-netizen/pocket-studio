@@ -1,4 +1,5 @@
 {
   "« %1$s » est déjà sur le pad %2$s : pas de copie.": "“%1$s” è già sul pad %2$s: nessuna copia.",
-  "%1$s vers le pad %2$s…": "%1$s verso il pad %2$s…"
+  "%1$s vers le pad %2$s…": "%1$s verso il pad %2$s…",
+  "Ces accords ne changent pas les notes de : %s.": "Questi accordi non cambiano le note di: %s."
 }

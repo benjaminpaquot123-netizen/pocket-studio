@@ -1,4 +1,5 @@
 {
   "« %1$s » est déjà sur le pad %2$s : pas de copie.": "「%1$s」はすでにパッド%2$sにあります：コピーしません。",
-  "%1$s vers le pad %2$s…": "%1$s をパッド%2$sへ…"
+  "%1$s vers le pad %2$s…": "%1$s をパッド%2$sへ…",
+  "Ces accords ne changent pas les notes de : %s.": "このコードで音符が変わらないもの：%s"
 }

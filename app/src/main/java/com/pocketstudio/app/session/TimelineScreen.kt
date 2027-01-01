@@ -160,7 +160,7 @@ import com.pocketstudio.model.pieceAt
 import com.pocketstudio.model.remixSecondsPerStep
 import com.pocketstudio.model.remixStepAtTime
 import com.pocketstudio.model.remixTimeAtStep
-import com.pocketstudio.model.clipPreviewInSteps
+import com.pocketstudio.model.clipPreview
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.partAtStep
@@ -1962,7 +1962,7 @@ private fun TimelineGrid(
                     val bodyTop = top + strip + 3.dp.toPx()
                     val bodyH = (h - strip - 6.dp.toPx()).coerceAtLeast(2f)
                     // T17-97: at any zoom (a long song drew nothing at all), the smallest ones a band.
-                    val preview = previews.getOrPut(scene to row.key) { p.clipPreviewInSteps(scene, row.key) }
+                    val preview = previews.getOrPut(scene to row.key) { p.clipPreview(scene, row.key) }
                     if (!preview.isEmpty) {
                         clipRect(left = cl, top = top, right = cl + cw, bottom = top + h) {
                             drawPreview(preview, part.fromBars(row.key) * view.stepsPerBar, sp.steps, left, stepPx, bodyTop, bodyH, w, ink)
@@ -2101,19 +2101,25 @@ private fun DrawScope.drawPreview(
             for (m in preview.marks) {
                 val s = base + m.start
                 if (s >= partSteps) continue
-                val x = left + s.coerceAtLeast(0) * stepPx
-                val end = left + minOf(s + m.length, partSteps) * stepPx
+                val from = base + m.at
+                val x = left + from.coerceAtLeast(0f) * stepPx
+                // Cut where the next note of its pitch starts: two notes in a row never melt into one (the 303's slides do).
+                val long = if (acid) m.span else minOf(m.span, m.room)
+                val end = left + minOf(from + long, partSteps.toFloat()) * stepPx
                 if (end <= x || end < 0f || x > width) continue
                 val y = top + m.y * height
                 val a = 0.45f + 0.55f * m.strength
                 if (drums) {
-                    drawRoundRect(ink.copy(alpha = a), Offset(x + 0.5f, y - tickH / 2f), Size(tickW, tickH), CornerRadius(tickW / 2f))
+                    // Zoomed out, a tight roll keeps a gap between its hits.
+                    val wide = minOf(tickW, m.room * stepPx * 0.6f)
+                    drawRoundRect(ink.copy(alpha = a), Offset(x + 0.5f, y - tickH / 2f), Size(wide, tickH), CornerRadius(wide / 2f))
                 } else {
+                    val wide = (end - x - minOf(1.dp.toPx(), (end - x) * 0.4f)).coerceAtLeast(minOf(1.5f, m.room * stepPx * 0.6f))
                     if (acid && stepPx >= 2.5.dp.toPx()) {
                         val cx = (x + end) / 2f
                         line = (line ?: Path().apply { moveTo(cx, y) }).apply { lineTo(cx, y) }
                     }
-                    drawRoundRect(ink.copy(alpha = a), Offset(x + 0.5f, y - bar / 2f), Size((end - x - 1f).coerceAtLeast(1.5f), bar), CornerRadius(bar / 2f))
+                    drawRoundRect(ink.copy(alpha = a), Offset(x + 0.5f, y - bar / 2f), Size(wide, bar), CornerRadius(minOf(bar, wide) / 2f))
                 }
             }
             line?.let { drawPath(it, ink.copy(alpha = 0.35f), style = Stroke(1.dp.toPx())) }

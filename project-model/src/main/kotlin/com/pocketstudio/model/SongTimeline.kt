@@ -8,7 +8,17 @@ package com.pocketstudio.model
  */
 
 /** One mark of a clip's preview: [start] and [length] in steps of its loop, at height [y] (0 top, 1 bottom), [strength] 0..1. */
-data class PreviewMark(val start: Int, val length: Int, val y: Float, val strength: Float = 1f)
+data class PreviewMark(val start: Int, val length: Int, val y: Float, val strength: Float = 1f) {
+    /** Where it is heard, in steps, finer than [start] and [length] for a note written between two steps (S-morceau-3). */
+    var at: Float = start.toFloat()
+        internal set
+    var span: Float = length.toFloat()
+        internal set
+
+    /** Steps until the next mark at its height (the next pass's first one after the last): a tight rhythm keeps a gap there. */
+    var room: Float = Float.MAX_VALUE
+        internal set
+}
 
 /**
  * What a track holds in a scene, drawn small: its own loop of [steps] steps and its [marks].
@@ -47,10 +57,24 @@ fun Project.clipPreview(sceneIndex: Int, key: String): ClipPreview {
         key.startsWith("inst:") -> {
             val id = key.removePrefix("inst:").toIntOrNull() ?: return ClipPreview.EMPTY
             if (instrumentTracks.none { it.id == id }) return ClipPreview.EMPTY
-            notesPreview((if (id == 0) s.synthNotes else s.trackNotes[id] ?: NoteClip()).inSteps())
+            val clip = if (id == 0) s.synthNotes else s.trackNotes[id] ?: NoteClip()
+            val tick = NoteClip.TICKS_PER_STEP
+            notesPreview(clip.inSteps()).also { shown ->
+                // The same notes, in the same order, as [notesPreview] keeps.
+                clip.notes.filter { it.start / tick < shown.steps }.zip(shown.marks) { n, m ->
+                    m.at = n.start.toFloat() / tick
+                    m.span = n.length.toFloat() / tick
+                }
+            }
         }
         else -> ClipPreview.EMPTY
-    }
+    }.also(ClipPreview::measureRooms)
+}
+
+/** Sets how far each mark is from the next one at its height. */
+private fun ClipPreview.measureRooms() = marks.groupBy { it.y }.values.forEach { row ->
+    val line = row.sortedBy { it.at }
+    line.forEachIndexed { i, m -> m.room = (line.drop(i + 1).firstOrNull { it.at > m.at }?.at ?: (steps + line.first().at)) - m.at }
 }
 
 internal fun drumPreview(d: DrumPattern): ClipPreview {

@@ -2,6 +2,7 @@ package com.pocketstudio.app.guide
 
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,14 +38,17 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -52,7 +56,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pocketstudio.app.learn.spot
+import com.pocketstudio.app.mixer.whoPlaysWhere
+import com.pocketstudio.app.rhythm.EDITED
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.loadMultiBanks
+import com.pocketstudio.app.rhythm.loadTrackFonts
 import com.pocketstudio.app.rhythm.liveColumnName
 import com.pocketstudio.app.rhythm.saidDone
 import com.pocketstudio.app.rhythm.stageSongPart
@@ -60,19 +68,23 @@ import com.pocketstudio.app.sounds.SoundBrowser
 import com.pocketstudio.app.sounds.SoundBrowserUi
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.cellHasContent
+import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.CurveShape
 import com.pocketstudio.model.DefaultNames
+import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Favorites
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LayerRole
 import com.pocketstudio.model.LayerSound
 import com.pocketstudio.model.Layers
+import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.SoundCategories
 import com.pocketstudio.model.SoundLibrary
 import com.pocketstudio.app.sounds.SoundLooks
 import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.TrackLayer
+import com.pocketstudio.model.guide.GuideActions
 import com.pocketstudio.model.guide.GuideHistoryLine
 import com.pocketstudio.model.guide.GuideSheet
 import com.pocketstudio.model.guide.GuideTrack
@@ -94,6 +106,8 @@ import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.togglePartTrack
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withPartScene
+import com.pocketstudio.model.withTrack
+import kotlinx.coroutines.launch
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ProSlider
@@ -127,6 +141,8 @@ class TrackSheetActions(
     val dismissNotice: () -> Unit = {},
     /** « ▶ Écouter seule »: the track alone in a loop (again: it stops); null: not offered. */
     val listenAlone: (() -> Unit)? = null,
+    /** V2-404: « Dessiner la courbe » of its volume, where no curve moves it; null: not offered (a pad has none). */
+    val addCurve: (() -> Unit)? = null,
 )
 
 /** A track the chain can be copied to: its key and name. */
@@ -156,10 +172,14 @@ fun TrackSheet(
     loading: Boolean = sheet == null,
     /** The track is heard alone in a loop now. */
     alone: Boolean = false,
+    /** V2-366: how many parts the track is heard in ([partsHeard]); null: as many as there are lit boxes. */
+    heardParts: Int? = null,
 ) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ScaledBottomSheet(onDismissRequest = actions.close, sheetState = state, containerColor = Neon.Background, modifier = Modifier.testTag("track_sheet")) {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        // V2-367, V2-368: what the sheet has to say stays over what scrolls, in sight from its last button too.
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (notice != null) Box(Modifier.widthIn(max = 720.dp).padding(horizontal = 16.dp).padding(bottom = 8.dp)) { SheetNotice(notice, actions.dismissNotice) }
             Column(
                 Modifier.widthIn(max = 720.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -174,7 +194,6 @@ fun TrackSheet(
                     }
                     TextButton(onClick = actions.close, modifier = Modifier.heightIn(min = 48.dp).testTag("track_sheet_close")) { Text(tr("Fermer")) }
                 }
-                if (notice != null) SheetNotice(notice, actions.dismissNotice)
                 if (sheet == null) {
                     Text(
                         if (loading) tr("Le Guide lit ton morceau…") else tr("Cette piste ne joue nulle part pour l'instant : sa fiche viendra quand elle jouera."),
@@ -182,9 +201,9 @@ fun TrackSheet(
                     )
                 } else {
                     SoundColumn(sheet, actions, name, alone)
-                    WhenColumn(sheet, partNames, actions)
+                    WhenColumn(sheet, partNames, heardParts, actions)
                     ChainColumn(sheet, actions)
-                    OftenColumn(sheet)
+                    OftenColumn(sheet, actions)
                     ElsewhereColumn(targets, reuseIn, actions)
                     HistoryColumn(sheet.lines, now, actions.revert)
                 }
@@ -241,14 +260,14 @@ private fun SoundColumn(sheet: GuideSheet, actions: TrackSheetActions, name: Str
 /** « Quand »: one box per part of the song (lit where it plays), a touch to change it; what the style advises. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun WhenColumn(sheet: GuideSheet, partNames: List<String>, actions: TrackSheetActions) {
+private fun WhenColumn(sheet: GuideSheet, partNames: List<String>, heard: Int?, actions: TrackSheetActions) {
     NeonCard(Modifier.testTag("track_sheet_when")) {
         SectionLabel(tr("Quand"), foldKey = "sheet.when")
         if (sheet.parts.isEmpty()) {
             Text(tr("Pas encore de morceau : la piste joue dans la boucle."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
         } else {
             Text(
-                playsIn(sheet.parts.count { it }, sheet.parts.size), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
+                playsIn(heard ?: sheet.parts.count { it }, sheet.parts.size), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
                 modifier = Modifier.testTag("track_sheet_plays"),
             )
             // One box per part, in the song's order, on a line that scrolls (a long song has 40 or 50).
@@ -291,10 +310,12 @@ private fun WhenColumn(sheet: GuideSheet, partNames: List<String>, actions: Trac
                 }
             }
             if (hidden > 0) {
-                Text(
-                    "→ " + trCount(hidden, "1 autre", "%d autres"), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary,
-                    maxLines = 1, modifier = Modifier.align(Alignment.End).testTag("track_sheet_parts_more"),
-                )
+                // V2-393: a button: the next parts come, the last one seen kept as a landmark.
+                val scope = rememberCoroutineScope()
+                TextButton(
+                    onClick = { scope.launch { scroll.animateScrollBy((scroll.viewportSize - box).coerceAtLeast(box)) } },
+                    modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp).testTag("track_sheet_parts_more"),
+                ) { Text("→ " + trCount(hidden, "1 autre", "%d autres"), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan, maxLines = 1) }
             }
         }
         sheet.advice?.let { Text(tr("Le style conseille : %s", guideText(it)), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
@@ -357,7 +378,7 @@ private fun percentOf(v: Float): Int = (v * 100).roundToInt()
 
 /** « Combien de fois »: one chain for the song (the ready-made one it is), the curves that move the track, part by part. */
 @Composable
-private fun OftenColumn(sheet: GuideSheet) {
+private fun OftenColumn(sheet: GuideSheet, actions: TrackSheetActions) {
     NeonCard(Modifier.testTag("track_sheet_often")) {
         SectionLabel(tr("Combien de fois"), foldKey = "sheet.often")
         val o = sheet.often
@@ -369,7 +390,10 @@ private fun OftenColumn(sheet: GuideSheet) {
             },
             style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
         )
-        if (o.lanes.isEmpty()) Text(tr("Aucune courbe ne la fait bouger."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        if (o.lanes.isEmpty()) {
+            Text(tr("Aucune courbe ne la fait bouger."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            actions.addCurve?.let { OutlinedButton(onClick = it, modifier = Modifier.heightIn(min = 48.dp).testTag("track_sheet_add_curve")) { Text(tr("Dessiner la courbe")) } }
+        }
         o.lanes.forEach { l ->
             val how = when (l.shape) {
                 CurveShape.Kind.RISES -> tr("monte")
@@ -530,6 +554,11 @@ internal fun TrackSheetRoute(
     val reuseIn = remember(project, partKey, motif) { if (partKey == null || motif == null) emptyList() else project.reuseTargets(partKey, motif) }
     val aloneTarget = remember(key) { com.pocketstudio.app.rhythm.AloneTarget.ofKey(key) }
     val alone by vm.alone.collectAsStateWithLifecycle()
+    // V2-396: the sound's name as its tab says it; read again when a sound is kept.
+    val kept by vm.favorites.collectAsStateWithLifecycle()
+    val soundNamed = remember(project, kept, inst) { inst?.let { vm.soundSaid(project.track(it)) } }
+    val heard = remember(project, key) { project.partsHeard(key) }
+    if (inst != null) KeepSoundsChosen(vm, key)
     // The sheet keeps « Écouter seule » going (its sound changed from here is heard in the loop).
     com.pocketstudio.app.rhythm.HoldAlone(true, vm::holdAlone)
     TrackSheet(
@@ -537,8 +566,10 @@ internal fun TrackSheetRoute(
         // Audit stage 2: the « Quand » boxes follow the project at once (the Guide's analysis comes 300 ms or more
         // later, so a touched box looked unchanged); a box is lit where the track is switched on in that part.
         sheet = guide.sheets.firstOrNull { it.track.key == key }?.let { s ->
-            if (partKey == null || project.song.isEmpty()) s else s.copy(parts = project.song.map { it.plays(partKey) })
+            val named = soundNamed?.let { s.copy(sound = s.sound.copy(label = it)) } ?: s
+            if (partKey == null || project.song.isEmpty()) named else named.copy(parts = project.song.map { it.plays(partKey) })
         },
+        heardParts = heard,
         partNames = partNames,
         targets = targets,
         reuseIn = reuseIn,
@@ -550,15 +581,91 @@ internal fun TrackSheetRoute(
             changeSound = inst?.let { id -> { changeSound(id) } },
             layers = inst?.let { id -> { layers(id) } },
             effects = { effects(track.channel) },
-            togglePart = partKey?.takeIf { project.song.isNotEmpty() }?.let { k -> { i: Int -> vm.togglePartTrack(i, k) } },
+            togglePart = partKey?.takeIf { project.song.isNotEmpty() }?.let { k -> { i: Int -> vm.togglePartKept(i, k, key) } },
             favorite = inst?.takeIf { project.track(it).let { t -> t.instrument == null && t.engine <= InstrumentTrack.ENGINE_PLAITS } }?.let { id -> { vm.saveFavoriteOf(id) } },
             reuse = motif?.takeIf { reuseIn.isNotEmpty() }?.let { from -> { to: Int -> reuse(from, to) } },
             copyTo = { to -> vm.copyChain(key, to) },
-            revert = { id -> vm.guide.revert(id) },
+            revert = { id ->
+                vm.guide.revert(id)
+                // A sound brought back may play a bank let go since.
+                vm.loadTrackFonts()
+                vm.loadMultiBanks()
+            },
             dismissNotice = { guideNotice = null; vm.dismissNotice() },
             listenAlone = if (aloneTarget.isEmpty) null else ({ vm.toggleAlone(aloneTarget) }),
+            addCurve = track.channel.takeIf { it != Mixer.MASTER && !Mixer.isPad(it) }?.let { ch -> { vm.automateKnob(AutoTarget(AutoTarget.VOLUME, ch)) } },
         ),
     )
+}
+
+/** V2-396: the name instrument track [t]'s sound has on its tab: the one it was kept under (« modifié » once turned since), else the library's or its engine's. */
+internal fun RhythmViewModel.soundSaid(t: InstrumentTrack): String {
+    val kept = keptSoundName(t.id) ?: return com.pocketstudio.app.synth.trackSoundName(t)
+    return if (kept.startsWith(EDITED)) tr("%s · modifié", kept.removePrefix(EDITED)) else kept
+}
+
+/**
+ * V2-366, V2-403: how many of the song's parts the track of the sheet [key] is heard in, by the rule of « Ce qui joue »
+ * ([whoPlaysWhere]): lit there, something to play, neither muted nor left out by a solo. A pad: where it has a hit itself.
+ * Null: no song, or a track no part lights.
+ */
+internal fun Project.partsHeard(key: String): Int? {
+    val part = GuideTrack.partKey(key) ?: return null
+    if (song.isEmpty()) return null
+    // Each track under its own key: two tracks may have one name.
+    fun own(partKey: String) = "\u0000$partKey"
+    var p = instrumentTracks.fold(this) { q, t -> q.withTrack(t.copy(name = own(SongPart.inst(t.id)))) }
+    p = p.copy(audioTracks = p.audioTracks.map { it.copy(name = own(SongPart.audio(it.id))) })
+    val pad = key.takeIf { it.startsWith("pad:") }?.removePrefix("pad:")?.toIntOrNull()
+    if (pad != null) {
+        if (padSilent(pad)) return 0
+        fun DrumPattern.only() = copy(lanes = lanes.mapIndexed { i, l -> if (i == pad) l else l.copy(hits = emptyMap()) })
+        p = p.copy(drums = p.drums.only(), scenes = p.scenes.map { it.copy(drums = it.drums.only()) })
+    }
+    val name = when (part) {
+        SongPart.DRUMS -> tr("Batterie")
+        SongPart.ACID -> DefaultNames.shown(DefaultNames.ACID)
+        else -> own(part)
+    }
+    return whoPlaysWhere(p).count { name in it.second }
+}
+
+/** Pad [pad] is not heard: the engine's rule (Mixer.cpp updateTargets), as « Ce qui joue » has it for the other strips. */
+private fun Project.padSilent(pad: Int): Boolean {
+    val channels = mixer.channels
+    val s = channels.getOrNull(Mixer.padChannel(pad)) ?: return false
+    val drums = channels.getOrNull(0)
+    if (s.mute || drums?.mute == true) return true
+    val anyPadSolo = channels.indices.any { Mixer.isPad(it) && channels[it].solo }
+    if (anyPadSolo) return !s.solo && drums?.solo != true
+    return drums?.solo != true && channels.indices.any { !Mixer.isPad(it) && it != Mixer.MASTER && channels[it].solo }
+}
+
+/** V2-391: part [index] touched in the sheet [sheet]: in that sheet's history too, as its own undo step has it. */
+private fun RhythmViewModel.togglePartKept(index: Int, part: String, sheet: String) {
+    val before = project.value
+    togglePartTrack(index, part)
+    session.editQuietly { GuideActions.withTrackEdit(before, it, System.currentTimeMillis(), track = sheet) }
+}
+
+/**
+ * V2-391: while the sheet of track [key] is open (its sounds open over it), each sound the track takes is in its history.
+ * Not one put back by « Annuler », « Rétablir » or « Ramener »: those move the history themselves, or are a step back.
+ */
+@Composable
+private fun KeepSoundsChosen(vm: RhythmViewModel, key: String) {
+    androidx.compose.runtime.LaunchedEffect(vm, key) {
+        fun lines(p: Project) = p.guide.history.filter { it.track == key && it.field == GuideActions.SOUND_SET }
+        var was = vm.project.value
+        vm.project.collect { now ->
+            val before = was
+            was = now
+            if (GuideActions.sameSound(before, now, key)) return@collect
+            if (lines(now) != lines(before) || vm.session.canRedo.value) return@collect
+            vm.session.editQuietly { GuideActions.withSoundEdit(before, it, key, System.currentTimeMillis()) }
+            was = vm.project.value
+        }
+    }
 }
 
 /** A part « Réutiliser ce motif » can put the pattern in: its scene, wherever the song plays it, and its [name]. */
@@ -718,10 +825,19 @@ private fun OwnSoundCard(ui: LayersEditorUi, actions: LayersEditorActions) {
     }
 }
 
+/** V2-369: a chip's word, [lit] or [unlit], in the room of the longer: touched, it moves none of its neighbours. */
+@Composable
+private fun TwoWords(on: Boolean, lit: String, unlit: String) {
+    Box(contentAlignment = Alignment.Center) {
+        Text(if (on) unlit else lit, modifier = Modifier.alpha(0f).clearAndSetSemantics {})
+        Text(if (on) lit else unlit)
+    }
+}
+
 @Composable
 private fun AloneChip(on: Boolean, tag: String, toggle: () -> Unit) {
     FilterChip(
-        selected = on, onClick = toggle, label = { Text(if (on) tr("Seule ✓") else tr("Écouter seule")) }, colors = pillColors(),
+        selected = on, onClick = toggle, label = { TwoWords(on, tr("Seule ✓"), tr("Écouter seule")) }, colors = pillColors(),
         modifier = Modifier.heightIn(min = 48.dp).testTag(tag),
     )
 }
@@ -739,7 +855,7 @@ private fun LayerCard(i: Int, l: TrackLayer, alone: Boolean, actions: LayersEdit
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             AloneChip(alone, "layer_alone_$i") { actions.listen(if (alone) null else i) }
             FilterChip(
-                selected = l.mute, onClick = { actions.setMute(i, !l.mute) }, label = { Text(if (l.mute) tr("Coupée") else tr("Couper")) }, colors = pillColors(),
+                selected = l.mute, onClick = { actions.setMute(i, !l.mute) }, label = { TwoWords(l.mute, tr("Coupée"), tr("Couper")) }, colors = pillColors(),
                 modifier = Modifier.heightIn(min = 48.dp).testTag("layer_mute_$i"),
             )
             OutlinedButton(onClick = pickSound, modifier = Modifier.heightIn(min = 48.dp).testTag("layer_sound_$i")) { Text(tr("Changer le son")) }

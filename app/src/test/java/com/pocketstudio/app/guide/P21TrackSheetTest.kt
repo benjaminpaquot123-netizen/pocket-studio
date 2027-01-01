@@ -250,7 +250,7 @@ class P21TrackSheetTest {
         val now = vm.project.value.instrumentTracks.first { it.id == p.bass.id }
         assertEquals(before.engine to before.synth, now.engine to now.synth)
         assertEquals("the notes stay", before.notes, now.notes)
-        assertEquals("bringing back is no sound chosen anew", 1, lines(key).count { it.kind == GuideChange.SOUND && !it.reverted })
+        assertEquals("bringing back is no sound chosen anew", listOf(true), lines(key).map { it.reverted })
     }
 
     /** V2-391: a sound undone by the app's own undo leaves no line for it. */

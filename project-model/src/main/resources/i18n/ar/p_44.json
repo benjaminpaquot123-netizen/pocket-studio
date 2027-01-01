@@ -1,3 +1,5 @@
 {
-  "Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.": "حُفظ تسجيلك الأخير: إنه في «التسجيلات» لمساره الصوتي."
+  "Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.": "حُفظ تسجيلك الأخير: إنه في «التسجيلات» لمساره الصوتي.",
+  "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.": "ينقص صوت: لم يعد على الهاتف. اختره من جديد.",
+  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "أصوات ناقصة: %d. لم تعد على الهاتف. اخترها من جديد."
 }

@@ -93,11 +93,12 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         if (store.keepUnreadable(id)) runCatching { store.save(id, copy) }.onFailure { AppLog.add("Copie non écrite : ${it.message}") }
         else AppLog.add("Fichiers abîmés pas gardés à côté : copie pas écrite")
         val name = com.pocketstudio.model.DefaultNames.shown(copy.name)
-        val back = when {
-            sounds > 0 -> ProjectOpening.restoredNotice(1)
-            damaged -> tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", name)
-            else -> tr("« %s » est revenu dans tes morceaux.", name)
-        } + if (sounds == 0 && takes.isNotEmpty()) " " + ProjectOpening.takesGoneNotice(takes.size) else ""
+        // S-76-2: what is missing, all of it and nothing more.
+        val back = listOfNotNull(
+            if (damaged) tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", name) else tr("« %s » est revenu dans tes morceaux.", name),
+            if (sounds > 0) ProjectOpening.soundsGoneNotice(sounds) else null,
+            if (takes.isNotEmpty()) ProjectOpening.takesGoneNotice(takes.size) else null,
+        ).joinToString(" ")
         val opened = withWaitingLiveTake(withWaitingTakes(copy))
         notice = listOfNotNull(back, notice).joinToString(" ")
         return opened
@@ -459,6 +460,11 @@ object ProjectOpening {
     /** What a phone set up again says once, at its first opening ([restoreFromBackupOnce] brought [n] projects back). */
     fun restoredNotice(n: Int): String =
         tr("Morceaux retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.", n)
+
+    /** A song back from its copy: [n] of the sounds it names are not on the phone any more. */
+    fun soundsGoneNotice(n: Int): String = com.pocketstudio.model.i18n.trCount(
+        n, "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.", "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.",
+    )
 
     /** A song back from its copy with everything that plays: only [n] of its older takes are not on the phone any more. */
     fun takesGoneNotice(n: Int): String = com.pocketstudio.model.i18n.trCount(

@@ -5,7 +5,7 @@ Branche `eq/p-26`, base `731fa005c24812084d938644a1f0c4355fca087d`. Dernier code
 État : 20 points ; 10 réparés, 1 partiel (V2-213), 6 déjà faits et prouvés (V2-250 sans l'onglet Live en Pro), 3 non pris (cause dans un fichier interdit au lot par sa consigne d'ouverture, ou hors de sa fiche).
 
 tests: P26AcidTileTest, P26AlreadyDoneTest, P26EffectsNameTest, P26EmptyStyleTest, P26LessonLeftTest, P26LoopLeftTest, P26NewPartNamesTest, P26NewRemixTest, P26PadSoundCardTest, P26TakeLineTest, P26WizardGuideTest
-fichiers: app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt, app/src/main/java/com/pocketstudio/app/onboarding/Welcome.kt, app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmSongParts.kt, app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt, app/src/main/java/com/pocketstudio/app/synth/TrackAdd.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/test/java/com/pocketstudio/app/library/P26WizardGuideTest.kt, app/src/test/java/com/pocketstudio/app/mixer/P26EffectsNameTest.kt, app/src/test/java/com/pocketstudio/app/onboarding/P26EmptyStyleTest.kt, app/src/test/java/com/pocketstudio/app/projects/P26NewRemixTest.kt, app/src/test/java/com/pocketstudio/app/record/P26TakeLineTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P26PadSoundCardTest.kt, app/src/test/java/com/pocketstudio/app/session/P26LoopLeftTest.kt, app/src/test/java/com/pocketstudio/app/session/P26NewPartNamesTest.kt, app/src/test/java/com/pocketstudio/app/synth/P26AcidTileTest.kt, app/src/test/java/com/pocketstudio/app/tuto/P26LessonLeftTest.kt, app/src/test/java/com/pocketstudio/app/ui/P26AlreadyDoneTest.kt, docs/audits/ultra/p-26-rapport.md, docs/decisions/p-26.md, project-model/src/main/resources/i18n/ar/p_26.json, project-model/src/main/resources/i18n/de/p_26.json, project-model/src/main/resources/i18n/en/p_26.json, project-model/src/main/resources/i18n/es/p_26.json, project-model/src/main/resources/i18n/hi/p_26.json, project-model/src/main/resources/i18n/id/p_26.json, project-model/src/main/resources/i18n/it/p_26.json, project-model/src/main/resources/i18n/ja/p_26.json, project-model/src/main/resources/i18n/ko/p_26.json, project-model/src/main/resources/i18n/nl/p_26.json, project-model/src/main/resources/i18n/pl/p_26.json, project-model/src/main/resources/i18n/pt-BR/p_26.json, project-model/src/main/resources/i18n/tr/p_26.json, project-model/src/main/resources/i18n/zh-CN/p_26.json, docs/audits/ultra/p-26-relecture.md
+fichiers: app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt, app/src/main/java/com/pocketstudio/app/onboarding/Welcome.kt, app/src/main/java/com/pocketstudio/app/projects/NewProjectPage.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmSongParts.kt, app/src/main/java/com/pocketstudio/app/session/SessionScreen.kt, app/src/main/java/com/pocketstudio/app/synth/TrackAdd.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/test/java/com/pocketstudio/app/library/P26WizardGuideTest.kt, app/src/test/java/com/pocketstudio/app/mixer/P26EffectsNameTest.kt, app/src/test/java/com/pocketstudio/app/onboarding/P26EmptyStyleTest.kt, app/src/test/java/com/pocketstudio/app/projects/P26NewRemixTest.kt, app/src/test/java/com/pocketstudio/app/record/P26TakeLineTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P26PadSoundCardTest.kt, app/src/test/java/com/pocketstudio/app/session/P26LoopLeftTest.kt, app/src/test/java/com/pocketstudio/app/session/P26NewPartNamesTest.kt, app/src/test/java/com/pocketstudio/app/synth/P26AcidTileTest.kt, app/src/test/java/com/pocketstudio/app/tuto/P26LessonLeftTest.kt, app/src/test/java/com/pocketstudio/app/ui/P26AlreadyDoneTest.kt, docs/audits/ultra/p-26-rapport.md, docs/audits/ultra/p-26-relecture.md, docs/decisions/p-26.md, project-model/src/main/resources/i18n/ar/p_26.json, project-model/src/main/resources/i18n/de/p_26.json, project-model/src/main/resources/i18n/en/p_26.json, project-model/src/main/resources/i18n/es/p_26.json, project-model/src/main/resources/i18n/hi/p_26.json, project-model/src/main/resources/i18n/id/p_26.json, project-model/src/main/resources/i18n/it/p_26.json, project-model/src/main/resources/i18n/ja/p_26.json, project-model/src/main/resources/i18n/ko/p_26.json, project-model/src/main/resources/i18n/nl/p_26.json, project-model/src/main/resources/i18n/pl/p_26.json, project-model/src/main/resources/i18n/pt-BR/p_26.json, project-model/src/main/resources/i18n/tr/p_26.json, project-model/src/main/resources/i18n/zh-CN/p_26.json
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |
@@ -43,7 +43,7 @@ corrige: V2-319 | gravité: mineur
 corrige: V1-185 | gravité: mineur
 
 ## Chemins
-chemin: la fenêtre « Effets · … » et la carte de la page Sons | test: P26EffectsNameTest#theEffectsWindowNamesTheTrack + #theCardUnderTheSoundNamesTheTrack
+chemin: la fenêtre « Effets · … » | test: P26EffectsNameTest#theEffectsWindowNamesTheTrack
 chemin: la fiche du son, page Rythme | test: P26PadSoundCardTest#aButtonHeldActsOnItsOwnPad
 chemin: accueil du premier lancement | test: P26EmptyStyleTest#theWelcomesEmptySongTakesTheStyleChosen
 chemin: Nouveau morceau | test: P26NewRemixTest#theVoiceOfASongIsTakenOutInASongOfItsOwn
@@ -54,6 +54,7 @@ chemin: prise qui agrandit la boucle | test: P26TakeLineTest#theLineGoesByItself
 chemin: l'assistant | test: P26WizardGuideTest#myFirstSongSaysTheGuideComesAlong
 chemin: l'accueil, après une leçon | test: P26LessonLeftTest#theExampleStopsAsIGoHome
 chemin: « + Piste » | test: P26AcidTileTest#theTileSaysWhenTheTrackComesAndHowItGoes
+chemin: la carte « Effets » de la page Sons | test: P26EffectsNameTest#theCardUnderTheSoundNamesTheTrack
 
 ## Rouge puis vert
 - `bbbdabc288` rouge: a pad card held keeps every button on its own pad (C18-rythme-444, P26PadSoundCardTest#aButtonHeldActsOnItsOwnPad)
@@ -104,6 +105,8 @@ chemin: « + Piste » | test: P26AcidTileTest#theTileSaysWhenTheTrackComesAndHow
 - `861378368b` vert: the effects card of the sounds page says the track's name (V2-280, P26EffectsNameTest#theCardUnderTheSoundNamesTheTrack)
 - `a35f7ed453` docs: red seen for the effects card of V2-280, and its decision
 - `c95a833556` docs: the report of P-26 on its last code
+- `63024f8d3d` docs: wording of the P-26 report after its last review
+- `71b1a7c428` docs: fresh review of P-26
 
 Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une par vert, chacune rejouée sur son parent, la classe entière.
 

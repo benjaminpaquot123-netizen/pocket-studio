@@ -876,7 +876,8 @@ private fun TimelineClock(ui: TimelineUi, modifier: Modifier) {
     val p = ui.project
     val beatSeconds = 60.0 / p.tempoBpm
     val totalSteps = p.partSpans.lastOrNull()?.end ?: 0
-    val total = (totalSteps / 4 * beatSeconds).toInt()
+    // V2-272: rounded as on the song's clock and the home, so one song has one length everywhere.
+    val total = com.pocketstudio.model.SongLength.seconds(totalSteps.coerceAtLeast(1).toLong(), p.tempoBpm)
     val songStep by rememberUpdatedState(ui.songStep)
     // V1-228: a part looping past the song's end is heard at its place again: the time never passes the length.
     val beat by remember(totalSteps) { derivedStateOf { stepInSong(songStep(), totalSteps).let { if (it < 0) -1 else it / 4 } } }

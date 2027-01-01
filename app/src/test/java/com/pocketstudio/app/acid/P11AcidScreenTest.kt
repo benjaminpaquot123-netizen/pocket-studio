@@ -161,5 +161,20 @@ class P11AcidScreenTest {
         assertFalse("cut", words.didOverflowHeight || (0 until words.lineCount).any(words::isLineEllipsized))
     }
 
+    /** V2-214: « J'ouvre un pas : le titre dit sa mesure et son numéro. » */
+    @Test
+    fun theStepsTitleSaysItsBarAndNumber() {
+        acid = acid.copy(length = 32)
+        show(selected = 18)
+        assertTrue("the title: ${texts().filter { "PAS" in it }}", "MESURE 2 · PAS 3" in texts())
+    }
+
+    @Test
+    fun theCasesTitleToo() {
+        acid = acid.copy(length = 24)
+        show(simple = true, selected = 12, stepsPerBar = 12)
+        assertTrue("the title: ${texts().filter { "CASE" in it }}", "MESURE 2 · CASE 1" in texts())
+    }
+
     private fun distance(a: Int, b: Int) = listOf(16, 8, 0).sumOf { kotlin.math.abs(((a shr it) and 255) - ((b shr it) and 255)) }
 }

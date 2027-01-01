@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.model.P65CoursesTest" tests="7" skipped="0" failures="4" errors="0" timestamp="2027-01-01T15:57:17.699Z" hostname="vm" time="2.113">
+<testsuite name="com.pocketstudio.model.P65CoursesTest" tests="7" skipped="0" failures="4" errors="0" timestamp="2027-01-01T18:02:48.162Z" hostname="vm" time="1.687">
   <properties/>
-  <testcase name="theIntroPlaysTheBricksItAnnounces" classname="com.pocketstudio.model.P65CoursesTest" time="1.675"/>
-  <testcase name="theMonteeHeardHasTheBricksTheUserKeeps" classname="com.pocketstudio.model.P65CoursesTest" time="0.27">
+  <testcase name="theIntroPlaysTheBricksItAnnounces" classname="com.pocketstudio.model.P65CoursesTest" time="1.349"/>
+  <testcase name="theMonteeHeardHasTheBricksTheUserKeeps" classname="com.pocketstudio.model.P65CoursesTest" time="0.203">
     <failure message="java.lang.AssertionError: techno map_montee: heard only [kick, rumble, perc, bass], made only []&#10;acid_techno map_montee: heard only [kick, bass], made only []&#10;hard_techno map_montee: heard only [kick, rumble, open_hat, perc, bass], made only []&#10;acidcore map_montee: heard only [kick, hat, bass], made only []&#10;trance map_montee: heard only [kick, hat, open_hat, bass], made only []&#10;gabber map_montee: heard only [hat, bass], made only []" type="java.lang.AssertionError">java.lang.AssertionError: techno map_montee: heard only [kick, rumble, perc, bass], made only []
 acid_techno map_montee: heard only [kick, bass], made only []
 hard_techno map_montee: heard only [kick, rumble, open_hat, perc, bass], made only []
@@ -56,7 +56,7 @@ gabber map_montee: heard only [hat, bass], made only []
 	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
 </failure>
   </testcase>
-  <testcase name="technoHasTheDrop2AndTheFinToHear" classname="com.pocketstudio.model.P65CoursesTest" time="0.002"/>
+  <testcase name="technoHasTheDrop2AndTheFinToHear" classname="com.pocketstudio.model.P65CoursesTest" time="0.001"/>
   <testcase name="acidHousesTempoKeepsItsExplanationInPro" classname="com.pocketstudio.model.P65CoursesTest" time="0.001">
     <failure message="java.lang.AssertionError: À toi : règle le tempo sur 130 BPM. « Y aller » ouvre la fiche Tempo." type="java.lang.AssertionError">java.lang.AssertionError: À toi : règle le tempo sur 130 BPM. « Y aller » ouvre la fiche Tempo.
 	at org.junit.Assert.fail(Assert.java:89)
@@ -106,7 +106,7 @@ gabber map_montee: heard only [hat, bass], made only []
 	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
 </failure>
   </testcase>
-  <testcase name="theDrop2HeardHasTheBricksTheUserKeeps" classname="com.pocketstudio.model.P65CoursesTest" time="0.128">
+  <testcase name="theDrop2HeardHasTheBricksTheUserKeeps" classname="com.pocketstudio.model.P65CoursesTest" time="0.101">
     <failure message="java.lang.AssertionError: techno map_drop2: heard only [perc], made only []&#10;detroit map_drop2: heard only [perc, pad2, counter], made only [pad]&#10;acid_techno map_drop2: heard only [ride], made only []&#10;hard_techno map_drop2: heard only [perc], made only []&#10;industrial_techno map_drop2: heard only [pad2, lead], made only [pad]&#10;retro_techno map_drop2: heard only [perc, acid], made only []&#10;acidcore map_drop2: heard only [clap], made only []&#10;trance map_drop2: heard only [perc2, counter], made only []&#10;minimal map_drop2: heard only [lead, counter], made only []&#10;gabber map_drop2: heard only [clap], made only []" type="java.lang.AssertionError">java.lang.AssertionError: techno map_drop2: heard only [perc], made only []
 detroit map_drop2: heard only [perc, pad2, counter], made only [pad]
 acid_techno map_drop2: heard only [ride], made only []
@@ -164,7 +164,7 @@ gabber map_drop2: heard only [clap], made only []
 	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
 </failure>
   </testcase>
-  <testcase name="dubstepsFinNamesAllThatIsLeft" classname="com.pocketstudio.model.P65CoursesTest" time="0.027"/>
+  <testcase name="dubstepsFinNamesAllThatIsLeft" classname="com.pocketstudio.model.P65CoursesTest" time="0.026"/>
   <testcase name="technosDrop2SaysWhatChanges" classname="com.pocketstudio.model.P65CoursesTest" time="0.001">
     <failure message="java.lang.AssertionError: Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie." type="java.lang.AssertionError">java.lang.AssertionError: Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.
 	at org.junit.Assert.fail(Assert.java:89)

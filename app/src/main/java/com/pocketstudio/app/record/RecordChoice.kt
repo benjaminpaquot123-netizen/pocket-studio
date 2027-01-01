@@ -39,6 +39,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.audio.Headphones
+import com.pocketstudio.app.audiotracks.ListeningAdvice
 import com.pocketstudio.app.rhythm.RecordTarget
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.settings.SettingsStore
@@ -102,6 +104,7 @@ fun RecordChoiceDialog(
                 }
                 // T18-18, V2-062: a melody hummed becomes the track's notes: it was looked for here, never found.
                 if (import != null) Choice(Icons.Filled.MusicNote, tr("Chanter une mélodie : %s", tr("Importer des notes")), "record_choice_import") { dismiss(); import() }
+                ListeningAdvice(Headphones.state.collectAsState().value)
                 CountInChoice()
             }
         },
@@ -144,6 +147,7 @@ private fun RecordPlaceDialog(vm: RhythmViewModel, start: () -> Unit, dismiss: (
                     else tr("La partie %s tourne en boucle ; ta prise joue une fois à chaque passage de cette partie.", sceneTitle),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                 )
+                ListeningAdvice(Headphones.state.collectAsState().value)
                 CountInChoice()
             }
         },

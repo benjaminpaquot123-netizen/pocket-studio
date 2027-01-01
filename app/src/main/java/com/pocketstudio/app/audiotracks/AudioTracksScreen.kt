@@ -294,7 +294,7 @@ private fun AudioTracksList(ui: AudioTracksUi, actions: AudioTracksActions) {
 
 /** « Mets des écouteurs » on the speaker; a short delay warning over Bluetooth. */
 @Composable
-private fun ListeningAdvice(listening: Listening) {
+internal fun ListeningAdvice(listening: Listening) {
     when (listening) {
         Listening.Speaker -> Text(
             tr("Mets des écouteurs (filaires de préférence) : sinon la musique s'enregistre avec ta voix."),

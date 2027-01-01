@@ -32,12 +32,12 @@ class TempoFits {
     private val failed = HashSet<String>()
 
     /**
-     * S-74-5: the sound a « Recaler » started from: its [file], at [bpm], read by [read] (blocking, worker thread). [loaded]: the
-     * recalled sound as the engine holds it now.
+     * S-74-5: the sound a « Recaler » started from, at [bpm], given by [read] (blocking, worker thread; the edits made since
+     * done again on it). [loaded]: the recalled sound as the engine holds it now.
      */
-    class Origin(val file: String, val bpm: Double, val loaded: () -> NativeSample?, val read: () -> Pcm)
+    class Origin(val bpm: Double, val loaded: () -> NativeSample?, val read: () -> Pcm)
 
-    // By the file « Recaler » made. Kept until the app closes; a loop opened again later starts from the recalled sound.
+    // By the file « Recaler » made (or a tool, from such a file). Kept until the app closes; a loop opened again later starts from the recalled sound.
     private val origins = HashMap<String, Origin>()
     // The recalled sounds being stretched, by the engine's sample (read by [compute], on its worker thread).
     // Replaced whole, never emptied under the worker's eyes.

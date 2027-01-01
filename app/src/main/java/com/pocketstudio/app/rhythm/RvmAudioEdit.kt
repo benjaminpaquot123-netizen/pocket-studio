@@ -33,7 +33,13 @@ internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (Audi
     val clip = track.clip ?: return
     audioJob("$label…") {
         val pcm = withContext(Dispatchers.Default) { transform(padSamples.read(clip.file)) }
-        putEdited(track, clip, pcm, change = change)
+        // S-74-5: made on a recalled sound, the same edit is made on the sound it came from: the next « Recaler » starts there.
+        val made = { new: String ->
+            tempoFits.originOf(clip.file)?.let { o ->
+                tempoFits.madeFrom(new, TempoFits.Origin(o.bpm, { padSamples.native(new) }, { transform(o.read()) }))
+            } ?: Unit
+        }
+        putEdited(track, clip, pcm, made, change)
     }
 }
 
@@ -90,12 +96,12 @@ internal fun RhythmViewModel.realignTakeBody(id: Int) {
         // The origin's file may be gone (its undo steps left the history): the clip's own sound then.
         val first = origin?.let { o -> withContext(Dispatchers.Default) { runCatching { o.read() }.getOrNull() } }
         val pcm = first ?: withContext(Dispatchers.Default) { padSamples.read(clip.file) }
-        val file = if (first != null) origin.file else clip.file
+        val read = if (first != null) origin.read else ({ padSamples.read(clip.file) })
         val from = if (first != null) origin.bpm else clip.bpm
         val out = withContext(Dispatchers.Default) { NativeEngine.stretchPcm(pcm.data, pcm.channels, fitted(pcm.frames, from), pcm.sampleRate) }
             ?: throw UserMessage(tr("Cette prise n'a pas pu être recalée (trop courte ou trop longue)."))
         AppLog.add("Piste audio ${id + 1} : recalée de ${clip.bpm.toInt()} à ${bpm.toInt()} BPM")
-        val made = { new: String -> tempoFits.madeFrom(new, TempoFits.Origin(file, from, { padSamples.native(new) }, { padSamples.read(file) })) }
+        val made = { new: String -> tempoFits.madeFrom(new, TempoFits.Origin(from, { padSamples.native(new) }, read)) }
         putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate), made) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }
     }
 }

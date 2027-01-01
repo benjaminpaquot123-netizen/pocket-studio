@@ -97,6 +97,20 @@ class P11AcidScreenTest {
         assertTrue("« ↑↑ » is not explained", says("↑ = ") && says("↑↑ = "))
     }
 
+    /** V2-177: « Je passe de Panneau à Curseurs : chaque réglage de la 303 affiche la même valeur. » */
+    @Test
+    fun aKnobReadsTheSameOnThePanelAndOnTheSliders() {
+        acid = acid.copy(sound = AcidSound(cutoff = 0.3f, resonance = 0.6f, envMod = 0.35f, decay = 0.15f, tuning = 0.6f, waveform = 1f))
+        show()
+        val panel = AcidSound().values().indices.filter { nodes("acid_knob_$it") }.associateWith { under("acid_knob_$it").takeLast(1) }
+        assertTrue("the knobs read on the panel: $panel", panel.size >= 6 && panel.values.all { it.isNotEmpty() })
+        compose.onNodeWithTag("acid_view_sliders").performScrollTo().performClick()
+        idle(300)
+        val seen = texts()
+        val wrong = panel.mapValues { (_, said) -> said.filter { it !in seen } }.filterValues { it.isNotEmpty() }
+        assertTrue("read on the panel, not on the sliders: $wrong in $seen", wrong.isEmpty())
+    }
+
     private fun nodes(tag: String) = nodes().any { it.config.getOrNull(SemanticsProperties.TestTag) == tag }
 
     private fun distance(a: Int, b: Int) = listOf(16, 8, 0).sumOf { kotlin.math.abs(((a shr it) and 255) - ((b shr it) and 255)) }

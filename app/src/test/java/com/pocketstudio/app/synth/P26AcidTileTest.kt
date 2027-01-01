@@ -22,6 +22,6 @@ class P26AcidTileTest {
     @Test
     fun theTileSaysWhenTheTrackComesAndHowItGoes() {
         compose.setContent { PocketStudioTheme { TrackAddChoices(onPick = { _, _ -> }, onDismiss = {}, acid = {}) } }
-        compose.onNodeWithText("Écris des cases : la piste apparaît, et « Annuler » la retire.", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Écris une première case : la piste apparaît, et « Annuler » la retire.", useUnmergedTree = true).assertExists()
     }
 }

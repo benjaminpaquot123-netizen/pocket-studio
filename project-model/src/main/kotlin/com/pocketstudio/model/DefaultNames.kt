@@ -217,6 +217,13 @@ object DefaultNames {
             val first = fr.substringBefore(JOIN)
             return if (first in STEMS && first != fr) tr(first) + fr.removePrefix(first) else tr(fr)
         }
+        // S-76-5: « Tom grave · Sélection House », a pack's sound as « Poser » hands it over, its mark before the pack.
+        val marked = name.indexOf(FROM_LIBRARY + JOIN)
+        if (marked > 0) {
+            val first = name.substring(0, marked)
+            val rest = name.substring(marked + FROM_LIBRARY.length + JOIN.length)
+            return tr(first) + JOIN + tr(rest)
+        }
         if (name in EXACT) return I18n.named(name)
         RENAMED[name]?.let { return I18n.named(it) }
         fromTranslation[name]?.let { return I18n.named(it) }

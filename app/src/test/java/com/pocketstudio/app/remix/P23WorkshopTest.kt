@@ -140,4 +140,22 @@ class P23WorkshopTest {
         val at = map[(10 * compose.density.density).toInt(), map.height / 2]
         return at.green > at.blue
     }
+
+    /** V2-236: « J'écoute un bout : seule sa carte s'allume. » (and the copy's own touch plays the copy) */
+    @Test
+    fun onlyTheCardHeardLightsUp() {
+        shelf()
+        WorkshopTestKit.seed(board.store, "a", "Une chanson", 2)
+        val first = board.store.pieces("a").first()
+        val twin = board.store.duplicate("a", first.id)!!
+        show(listOf(WorkshopTestKit.song(tmp.root, "a", "Une chanson")))
+        compose.onNodeWithTag("workshop_tile_${first.id}").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue("the card heard", lit("workshop_tile_${first.id}"))
+        assertTrue("its copy lights up too", !lit("workshop_tile_$twin"))
+        compose.onNodeWithTag("workshop_tile_$twin").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals("the copy is heard at the first touch", listOf(first.id, twin), board.played.map { it.piece })
+        assertTrue("the first one stopped before its copy started", board.stops >= 1)
+    }
 }

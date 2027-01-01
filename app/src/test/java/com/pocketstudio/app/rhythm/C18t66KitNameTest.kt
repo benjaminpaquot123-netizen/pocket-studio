@@ -47,10 +47,13 @@ class C18t66KitNameTest {
     @Test
     fun control_aShortKitNameIsWhole() = assertEquals("Boom bap", kitName(on("Boom bap", listOf(0))))
 
-    /** The pad's own name at the end is never the part cut: the next kit still replaces it. */
+    /**
+     * The pad's own name at the end is never the part cut: the next kit still replaces it. What a pad keeps of a name, no
+     * more 40 letters (S-n9-2: « Le nom de mon kit se lit en entier sur sa puce et sur ses pads. »).
+     */
     @Test
     fun everyPadKeepsItsWholeName() = DefaultNames.KIT_PADS.forEachIndexed { pad, word ->
-        val saved = DefaultNames.kitPad("Un kit au nom vraiment très très long", pad).take(40)
+        val saved = DefaultNames.kitPad("Un kit au nom vraiment très très long", pad).take(com.pocketstudio.model.PadSample.MAX_NAME)
         assertEquals(saved, word, saved.substringAfterLast(" · "))
     }
 }

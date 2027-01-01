@@ -114,6 +114,26 @@ class P58NamesTest {
         assertEquals("Caisse claire (snare) +", DefaultNames.shownOnPad("${said(Lang.EN, "Caisse claire (snare)")} +"))
     }
 
+    /** S-n9-2: the kit's name is whole on its chip and on its pads. */
+    @Test
+    fun aKitsNameIsWholeOnEveryPad() {
+        val kit = "Un kit au nom vraiment très très long !!"
+        assertEquals(40, kit.length)
+        for (pad in 0..15) {
+            val name = DefaultNames.kitPad(kit, pad)
+            assertEquals("$kit · ${DefaultNames.KIT_PADS[pad]}", name)
+            assertTrue(name.length <= PadSample.MAX_NAME)
+        }
+    }
+
+    /** That long name on a track, which keeps 40 characters: the pad's own word stays whole. */
+    @Test
+    fun aKitsSoundOnATrackKeepsItsPad() {
+        val name = DefaultNames.kitPad("Un kit au nom vraiment très très long !!", 6)
+        val kept = SampledPatch(file = "a.wav", name = name).sanitized().name
+        assertTrue(kept, kept.length <= 40 && kept.endsWith("… · Charley ouvert"))
+    }
+
     private companion object {
         val MARKS = setOf(Character.NON_SPACING_MARK.toInt(), Character.COMBINING_SPACING_MARK.toInt())
     }

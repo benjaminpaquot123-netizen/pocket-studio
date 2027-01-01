@@ -476,7 +476,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         // S-n10-2: only the packs asked for again lose their failure, one already seen stays said.
         failedTogether.keys -= ids
         queueFailed.keys -= ids
-        saidBefore = if (queueFailed.isEmpty()) null else queueFailedWords()
+        saidBefore = if (queueFailed.isEmpty()) null else queueFailedAgain()
         trouble = null
         _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f, ids), message = said()) }
         viewModelScope.launch {
@@ -550,7 +550,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         }
         // S-n10-2: what could not come stays said until it is asked for again (or read, [closed]).
         failedTogether.remove(id)
-        if (queueFailed.remove(id) != null) saidBefore = if (queueFailed.isEmpty()) null else queueFailedWords()
+        if (queueFailed.remove(id) != null) saidBefore = if (queueFailed.isEmpty()) null else queueFailedAgain()
         _packs.update { it.copy(downloading = it.downloading + (id to 0f), message = said(), readyNote = null) }
         viewModelScope.launch {
             val app = getApplication<Application>()
@@ -614,6 +614,12 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         trCount(queueFailed.size, "1 n'a pas pu venir", "%d n'ont pas pu venir"),
         queueFailed.values.joinToString(com.pocketstudio.model.i18n.listComma()),
     )
+
+    /** [queueFailedWords] with fewer packs: on the page of the assistant that the words it replaces were read on (C18T-N3). */
+    private fun queueFailedAgain(): String {
+        val before = saidBefore
+        return queueFailedWords().also { now -> if (before != null && before in readInWizard) readInWizard[now] = readInWizard[before] }
+    }
 
     /** All there is to say, each thing on its line, none wiping out another: the ▶ that failed, then the packs (main thread). */
     private fun said(): String? {

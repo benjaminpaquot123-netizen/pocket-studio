@@ -203,7 +203,7 @@ private fun Project.withoutTracesOf(id: Int): Project {
         midiMap = midiMap.filterNot { it.target.kind in STRIP_KNOBS && it.target.ch == ch },
         mixer = mixer.copy(startVolumes = mixer.startVolumes.mapIndexed { i, v -> if (i == ch) Mixer.DEFAULT_VOLUME else v }),
         guide = guide.copy(
-            history = guide.history.filterNot { its(it.track) || it.curveChannel() == ch }.map { it.withoutPartsOf(id) },
+            history = guide.history.filterNot { its(it.track) || it.curveChannel() == ch }.mapNotNull { it.withoutPartsOf(id) },
             notes = guide.notes.filterNot { its(it.track) },
             seen = guide.seen.filterKeys { !its(it) },
         ),
@@ -223,8 +223,11 @@ private fun GuideChange.curveChannel(): Int? {
     return if (int("kind") == AutoTarget.BUS_PARAM) null else int("ch")
 }
 
-/** A line about the song's parts, track [id] no longer named in them (nor muted again by « Ramener »). */
-private fun GuideChange.withoutPartsOf(id: Int): GuideChange {
+/**
+ * A line about the song's parts, track [id] no longer named in them (nor muted again by « Ramener »); null when it said
+ * nothing else (S-73-4: a line that changes nothing is no line of the history).
+ */
+private fun GuideChange.withoutPartsOf(id: Int): GuideChange? {
     if (!field.startsWith(GuideActions.MUTED) && !field.startsWith(GuideActions.PARTS)) return this
     val key = SongPart.inst(id)
     fun clean(e: JsonElement): JsonElement = when (e) {
@@ -232,7 +235,8 @@ private fun GuideChange.withoutPartsOf(id: Int): GuideChange {
         is JsonObject -> JsonObject(e.filterKeys { it != key }.mapValues { clean(it.value) })
         else -> e
     }
-    return copy(before = before?.let(::clean), after = after?.let(::clean))
+    val left = copy(before = before?.let(::clean), after = after?.let(::clean))
+    return left.takeUnless { left.before == left.after && before != after }
 }
 
 /** Removes added track [id] from the project and from every scene (the first track stays). */

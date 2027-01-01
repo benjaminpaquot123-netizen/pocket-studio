@@ -147,4 +147,14 @@ class P23RemixPageTest {
             compose.waitForIdle()
         }
     }
+
+    /** V2-243: « Je touche les mots « Caler au tempo » : le réglage change. » */
+    @Test
+    fun theWordsOfTheSwitchChangeIt() {
+        val asked = mutableListOf<Boolean>()
+        page(inSong, RemixActions(setFollowTempo = { asked += it }))
+        compose.onNodeWithTag("remix_follow_tempo_label", useUnmergedTree = true).performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(true), asked)
+    }
 }

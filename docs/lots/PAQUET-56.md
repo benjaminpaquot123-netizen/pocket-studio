@@ -72,7 +72,29 @@ Mesuré sur la pile entière (tête relayée de P-14, avec P-35, P-41, P-08, P-1
 - T18-15 : 2cc497629f, 88af8f7793, 6552290d0b, be78acfddf, f90f923ff6.
 - P-41 : 19adf5478e, 2248b6771c, 7ca4fb139b, e2c76f12cc, a2bbefb6c4, 007b091d22.
 - P-08 : a5e892bec3.
+- P-57, entré ensuite : fe1558db47 (rouge en double ; compensé, pas réglé). Soit 17 dettes.
+
 Cause commune : le vert ne nomme pas le test de son rouge. Elles se paient comme au paquet 53 : de vieux couples rouge et vert, rejoués pour de vrai, test entier au parent puis au vert.
+
+Payé par 12 couples rejoués (dossiers dans `docs/audits/ultra/rouges-constates/`) :
+- trois dettes du paquet : 19adf5478e, 2248b6771c, 88af8f7793 ;
+- neuf vieilles : 215db38ff7, 47e72378ee, a63b7889ee, 1d9b6b5a3e, 752738db4c, 2c5c4541e9, 02ae0274c5, d06befbdbb, cc79c2f01b.
+
+Deux couples rejoués ne paient rien, et ne sont pas comptés :
+- a5e892bec3 (P-08) : `CountWordsTest` est encore rouge à son vert (la limite en minutes, réparée seulement par `abd00e129a`). Pas de preuve possible.
+- 53213d060b : vrai rouge puis vrai vert, mais le vert change aussi une liste du test, hors d'un `@Test` ; le juge le refuse, le dossier est retiré.
+
+**Juge : 1190**, dont 15 « fusion sans trace » que le morceau `traces` doit solder : 1175 attendus, pour 1180 à la base.
+Relecture neuve des preuves : `docs/audits/ultra/paquet-56-preuves-relecture.md`.
+
+## Contrôles joués avant le pré-vol
+Sur `9c7194106e` (seuls des papiers ont changé depuis) :
+- tests du moteur (`host-tests.sh`) : verts ;
+- balayage du tuto : 0 bloqué, 0 grave ; finitions comme au paquet 55 (14 `texte-coupe`, 8 `deja-fait-faux`, 5 `nom-cite-absent`) ;
+- BenStudio Test en entier : 93 classes, 713 tests, 0 rouge, 0 sauté, 86 min.
+
+Contrôles rapides, parties 1/2 et 2/2, sur `af1b7d9a2e` : verts.
+Aucun lot n'a de classe « à ajouter » à `garde-classes.txt`.
 
 ## Corrections du paquet
 Relues à neuf : `docs/audits/ultra/paquet-56-corrections-relecture.md`, 0 bloquant, 0 grave, 2 mineurs.
@@ -83,3 +105,13 @@ Relues à neuf : `docs/audits/ultra/paquet-56-corrections-relecture.md`, 0 bloqu
 ## Pour le chef
 - S-t1804-3 (dit « non pris » par P-08) et S-77-1 (dit « non pris » par P-41) sont déjà traités par P-34, entré au paquet 55 : ne pas les rouvrir.
 - Le commit 2329d196e4 de cette branche porte par erreur une ligne qui nomme un modèle. Ni amend ni force-push permis : il reste, dit ici.
+
+Restes mineurs, aucun corrigé ici :
+- `P34PadLiveUndoTest.kt:157` : commentaire périmé.
+- ar, hi, ko, zh-CN : quelques mots ont deux traductions selon le catalogue (ex. « Kick »).
+- P-35 : `SAME_CUT` double `Slicer.SAME` ; « son long et coupe retirée pendant la recherche » n'a pas de test.
+- P-08 : le côté Live de « plus de 512 notes » n'a pas de test cité ; un vieux rapport cite `fullLoopSaid` ; « La boucle est pleine (%s)… » est en double dans `p_08.json` et `c18t_02.json`.
+- P-41 : S-76-1 (`LibraryScreen.kt:617`) et S-44-3 (`LaunchChoice.kt:389`, 28.dp) sont toujours là.
+- P-10 et P-49 : commentaires périmés (`RemixScreen.kt:354`, `CutModel.kt` vers 291 et 742) ; `P49CutAskTest.kt:160` ne dit pas pourquoi `halved = false` ; un bout coché puis coupé reste coché à l'écran sans que le projet le garde (ancien).
+
+Pré-vol, captures et CI : écrits après le verdict, pour ne pas périmer les morceaux.

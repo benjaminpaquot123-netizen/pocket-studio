@@ -194,4 +194,14 @@ class P11AcidScreenTest {
     }
 
     private fun distance(a: Int, b: Int) = listOf(16, 8, 0).sumOf { kotlin.math.abs(((a shr it) and 255) - ((b shr it) and 255)) }
+
+    /** V2-398: « Je trouve « Note de base » près du titre de la ligne. » */
+    @Test
+    fun theBaseNoteIsNearTheLinesTitle() {
+        show()
+        val root = compose.onNodeWithTag("acid_root", useUnmergedTree = true).fetchSemanticsNode().positionInRoot.y
+        val first = compose.onNodeWithTag("acid_step_0", useUnmergedTree = true).fetchSemanticsNode().positionInRoot.y
+        assertTrue("« Note de base » at $root, under the cells at $first", root < first)
+        assertEquals("said once", 1, texts().count { it == "Note de base" })
+    }
 }

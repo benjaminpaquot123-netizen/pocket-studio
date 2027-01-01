@@ -83,7 +83,8 @@ private fun songPlaysNote() = tr("Le morceau joue : modifie cette partie et elle
 internal fun partPlayNotes(): List<String> = listOf(loopingItselfNote(), loopingNote(), songPlaysNote())
 
 /**
- * The editors' header: one line, the accent for the part's name; a short note under it when needed.
+ * The editors' header: one line, the part's name in the accent when a touch on it lists the parts
+ * (V2-303: plain otherwise, it is no button then); a short note under it when needed.
  * [parts] (the Mode simple, whose top bar has no part chip): a touch on the name lists the parts
  * to edit another ([pick]); [current] is the one shown.
  * [keepPlaceOf]: the notes whose place is kept, shown or not: the page under the header then never moves as one comes.
@@ -104,7 +105,7 @@ fun PartHeader(ui: PartHeaderUi, modifier: Modifier = Modifier, parts: List<Stri
                 Icon(Icons.Filled.Repeat, contentDescription = tr("en boucle"), tint = Neon.Cyan, modifier = Modifier.padding(end = 4.dp).size(16.dp).testTag("part_header_loop"))
             }
             Text(
-                ui.title, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan,
+                ui.title, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = if (menu) Neon.Cyan else Neon.TextPrimary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).testTag("part_header_title"),
             )
             if (menu && parts != null) {

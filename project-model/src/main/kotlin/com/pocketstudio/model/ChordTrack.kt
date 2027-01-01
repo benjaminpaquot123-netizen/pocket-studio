@@ -363,11 +363,15 @@ object ChordTrack {
     /**
      * The chords the notes of scene [scene] play, one per bar: for each bar, the chord of the key
      * whose notes sound longest there (the lowest note's pitch class counts more: the bass says the
-     * root). A bar with nothing to hear keeps the chord before it (the key's I at the start).
+     * root). A bar with nothing to hear keeps the chord before it (the key's I at the start). What a track is comes
+     * from its notes, never from its name or sound: another sound on it leaves the chords as they are (V2-204).
      */
     fun guess(p: Project, scene: Int): List<Int> {
         val s = p.allScenes.getOrNull(scene) ?: return listOf(0)
-        val clips = heard(p, s, p.instrumentTracks.map { it.id }.toSet())
+        // Notes below any sound are a noise's (the riser), whatever its name became.
+        val clips = byTheirNotes(p.instrumentTracks.mapNotNull { t ->
+            clipOf(s, t.id)?.takeIf { c -> c.ticks > 0 && c.notes.any { it.pitch >= LOWEST_HEARD } }
+        })
         // The 808's pad is the bass when no track is one (the assistant's trap, drill, phonk…).
         val pad = if (clips.any { it.isBass }) null else clip808(p, s)
         return read(p, bars(p, scene), if (pad == null) clips else clips + Heard(pad, 1.0, isBass = true))
@@ -375,6 +379,31 @@ object ChordTrack {
 
     /** A loop the chords are read from: how much it counts, and whether it says the root. */
     private data class Heard(val clip: NoteClip, val weight: Double, val isBass: Boolean)
+
+    /**
+     * [clips] weighed as in [heard], by their notes alone: notes at once are chords (not a held pair, a drone; nor a layer
+     * over the tune, [HIGH_FROM], when others play chords below it); one at a time and low, a bass, its octaves up with it
+     * (a lone fall is none); else a melody.
+     */
+    private fun byTheirNotes(clips: List<NoteClip>): List<Heard> {
+        val middles = clips.map { c -> c.notes.map { it.pitch }.sorted().let { it[it.size / 2] } }
+        val chords = clips.map { c -> c.notes.groupingBy { it.start }.eachCount().let { at -> at.values.max().let { it >= 3 || it == 2 && at.size > 1 } } }
+        val low = clips.indices.any { chords[it] && middles[it] < HIGH_FROM }
+        return clips.mapIndexed { i, c ->
+            val bass = c.notes.distinctBy { it.start }.size == c.notes.size && if (c.notes.size < 4) middles[i] < TrackRoles.BASS_BELOW
+            else middles[i] < BASS_MIDDLE && c.notes.minOf { it.pitch } < TrackRoles.BASS_BELOW
+            Heard(c, if (chords[i] && (!low || middles[i] < HIGH_FROM)) 2.0 else if (bass) 1.0 else 0.5, bass)
+        }
+    }
+
+    /** A bass that jumps up its octave: half its notes below this one (Sol 3 dièse). */
+    private const val BASS_MIDDLE = 56
+
+    /** Below this note (Do 1), nothing is heard as a note. */
+    private const val LOWEST_HEARD = 24
+
+    /** From this note up (Do 5), notes at once are a layer over the tune, not the song's chords. */
+    private const val HIGH_FROM = 72
 
     /** What tracks [ids] play in scene [s]. */
     private fun heard(p: Project, s: Scene, ids: Set<Int>): List<Heard> {

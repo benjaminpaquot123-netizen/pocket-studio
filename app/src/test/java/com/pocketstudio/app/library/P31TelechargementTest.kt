@@ -273,4 +273,16 @@ class P31TelechargementTest {
         vm.dismissMessage()
         assertEquals("read once", null, vm.packs.value.readyNote)
     }
+
+    /** S-57-5: nor does a sound put on a live pad while the library is closed. */
+    @Test
+    fun aSoundPutElsewhereKeepsTheNewsOfTheLibrary() {
+        offer(publish("a"))
+        download("a")
+        vm.use(SoundRef.Kit(0)) {}
+        assertTrue("still to be read", "Pack a" in vm.packs.value.readyNote.orEmpty())
+        vm.dismissMessage() // the library opens, the news is read
+        vm.use(SoundRef.Kit(0)) {}
+        assertEquals("read: it goes", null, vm.packs.value.readyNote)
+    }
 }

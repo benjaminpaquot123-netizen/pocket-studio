@@ -1,3 +1,0 @@
-parent: 7a59cde03b03a17fe7c55af678dde5cca7354579
-test: T1812DrumStepsTest#aHitForcedOnAnotherPadIsThatPads
-rejoué : 2026-12-31, sur 7a59cde03b même, gradle-file.sh : « java.lang.AssertionError: no slider for the hit forced (…) 'Force du coup 6' » ; une première écriture du test (5a1d3a6715) était verte, elle ne touchait pas la case sur le premier pad ; vert.xml : la classe rejouée sur 2ce2062b03

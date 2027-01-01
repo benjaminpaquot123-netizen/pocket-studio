@@ -1,6 +1,0 @@
-parent: 7f5e6257b0c30f34ab1685b8025f5601219e6bc9
-test: P57VersionRevientTest#theOldestWaitsForRoom
-test: P57VersionRevientTest#madeTheSongItIsNotOfferedAgain
-rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
-vu : P57VersionRevientTest#theOldestWaitsForRoom : « java.lang.AssertionError: version 3 did not come back once there was room: [11, 12, 13, 14, 15, 16, 17] »
-vu : P57VersionRevientTest#madeTheSongItIsNotOfferedAgain : « java.lang.AssertionError: still offered in the sheet »

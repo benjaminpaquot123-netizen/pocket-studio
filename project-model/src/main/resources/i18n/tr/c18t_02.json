@@ -1,6 +1,0 @@
-{
-  "La boucle est pleine (%s) : efface des notes pour en ajouter.": "Döngü dolu (%s): yeni nota eklemek için birkaç nota sil.",
-  "Mesure %1$d : copiée dans la mesure %2$d.": "%1$d. ölçü %2$d. ölçüye kopyalandı.",
-  "Mesure %1$d : elle était remplie, elle est remplacée par la mesure %2$d.": "%1$d. ölçü doluydu: yerine %2$d. ölçü geldi.",
-  "Mesures %1$d et %2$d : déjà pareilles, rien n'a changé.": "%1$d. ve %2$d. ölçüler zaten aynı: hiçbir şey değişmedi."
-}

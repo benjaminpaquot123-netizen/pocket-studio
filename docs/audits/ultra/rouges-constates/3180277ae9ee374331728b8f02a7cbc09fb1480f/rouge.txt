@@ -1,3 +1,0 @@
-parent: 868e22b2d0de8002a8838523d83de59535031834
-test: RepDemoPadPickTest#thePadAimedAtIsAColouredSubtitle
-rejoué : 2026-12-31T02:15:09.729Z, dans l'arbre de travail au contenu exact de 868e22b2d0de8002a8838523d83de59535031834 (commité juste après), gradle-file.sh : « « Pour le pad … » is there » ; vert.xml : le même test, vert, sur le contenu de 3180277ae9ee374331728b8f02a7cbc09fb1480f

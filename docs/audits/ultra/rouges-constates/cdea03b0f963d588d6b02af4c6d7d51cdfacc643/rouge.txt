@@ -1,3 +1,0 @@
-parent: 22c98291d0b84087f31c6508b8056283780b7d06
-test: P68FonduTest#aFadeHasOneWordInItalianPolishTurkishAndArabic
-rejoué : 2026-12-31, le test seul sur le parent, gradle-file.sh : « org.junit.ComparisonFailure: another word for a fade expected:<[]> but was:<[it/c18t_25: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Non è cambiato niente: una dissolvenza va nelle prime %d battute del brano. » it/c18t_25: « Rien n'a changé : un fondu se pose dans  » ; vert.xml : le même test sur cdea03b0f963d588d6b02af4c6d7d51cdfacc643

@@ -1,3 +1,0 @@
-parent: 24df4f6d889000eeac5f9c8b468163767dba8bcb
-test: Sons29GabberChordSameBeatTest#theGabberPadChordStartsOnTheSameBeatInEveryBar
-rejoué : 2027-01-01, worktree jetable détaché à 24df4f6d889000eeac5f9c8b468163767dba8bcb, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: each bar's chord starts on the same step of its bar: 0:F#3+F#4:8 24:F#3+F#4:8 expected:<1> but was:<2> » ; vert.xml : la même classe sur d06befbdbb288596ebdcd50776cc834c83247c69, 2027-01-01, 1 tests, 0 rouge.

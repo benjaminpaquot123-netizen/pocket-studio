@@ -1,3 +1,0 @@
-source=docs/audits/ultra/sieges/tour-4/lotA/b (gestes 1-32, écran 33 : « Rien n'a été joué pendant la prise. »)
-rejeu.n=34
-rejeu.absent=Rien n'a été joué pendant la prise

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pocketstudio.model.C01KeyKeptTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-01T02:56:37.170Z" hostname="vm" time="0.144">
-  <properties/>
-  <testcase name="aWrittenMelodyLeavesASongWithoutAScaleWithoutOne" classname="com.pocketstudio.model.C01KeyKeptTest" time="0.14"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

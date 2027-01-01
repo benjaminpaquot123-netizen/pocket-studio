@@ -226,4 +226,28 @@ class P20TakeBackTest {
         show(true)
         assertTrue("an old message: ${vm.padLive.played.message.value}", !there("padlive_message"))
     }
+
+    /** V2-260: the same with a word about a brick. */
+    @Test
+    fun theWordOfABrickIsNotSaidAgainOnTheWayBack() {
+        val vm = shown()
+        take(vm)
+        assertTrue(vm.padLive.played.placeInBrick())
+        until("said") { compose.waitForIdle(); there("padlive_message") }
+        show(false)
+        show(true)
+        assertTrue("an old message: ${vm.padLive.played.message.value}", !there("padlive_message"))
+    }
+
+    /** Witness: a word said while Pad Live was closed is still to be read there. */
+    @Test
+    fun aWordNotReadYetIsStillSaid() {
+        val vm = shown()
+        take(vm)
+        show(false)
+        assertTrue(vm.padLive.played.placeOnPad())
+        onItsPad(vm)
+        show(true)
+        until("said") { compose.waitForIdle(); there("padlive_message") }
+    }
 }

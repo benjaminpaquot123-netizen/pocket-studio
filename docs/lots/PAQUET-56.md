@@ -43,6 +43,22 @@ Une porte lit d'abord les branches distantes : celle de T18-09, seule, a été r
 | 1 | P-40 | `b1ed04314b` | aucun | mesuré avec les deux suivants |
 | 2 | P-36 | `b8eed0635b` | aucun | idem |
 | 3 | P-42 | `64d671229a` | aucun | 1186 : 3 « fusion sans trace » (soldées par le morceau `traces`) et 3 de P-42 |
+| 4 | T18-09 | `0f5bac5967` | aucun (porte rejouée une fois ses voisins poussés) | mesuré avec les suivants |
+| 5 | T18-12 | `3ce4687357` | oui : 119 tests, 0 rouge, 1 sauté ; balayage du tuto neuf, 0 bloqué, 0 grave | idem |
+| 6 | T18-18 | `b6f82cc938` | oui, joué avec T18-15 | idem |
+| 7 | T18-15 | `3bb91b7e17` | oui : 150 tests, 0 rouge, 1 sauté | 1196 : 7 « fusion sans trace » et 9 dettes |
+| 8 | P-35 | `c36963eb2b` | oui : 55 tests, 0 rouge, 0 sauté | |
+
+Chaque relais a sa relecture neuve (0 bloquant, 0 grave), écrite dans la relecture du lot, « Relais du paquet 56 ».
+
+## Juge : les dettes
+Mesuré sur la pile entière (tête relayée de P-14, avec P-35, P-41, P-08, P-10, P-68) : 16 dettes neuves, hors fusions.
+- P-42 : 8261393c97, 2de861d021, dc9ad4e34b.
+- T18-12 : 7a59cde03b.
+- T18-15 : 2cc497629f, 88af8f7793, 6552290d0b, be78acfddf, f90f923ff6.
+- P-41 : 19adf5478e, 2248b6771c, 7ca4fb139b, e2c76f12cc, a2bbefb6c4, 007b091d22.
+- P-08 : a5e892bec3.
+Cause commune : le vert ne nomme pas le test de son rouge. Elles se paient comme au paquet 53 : de vieux couples rouge et vert, rejoués pour de vrai, test entier au parent puis au vert.
 
 ## Pour le chef
 - S-t1804-3 (dit « non pris » par P-08) et S-77-1 (dit « non pris » par P-41) sont déjà traités par P-34, entré au paquet 55 : ne pas les rouvrir.

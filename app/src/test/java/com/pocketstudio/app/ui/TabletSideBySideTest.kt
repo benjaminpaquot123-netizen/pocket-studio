@@ -68,7 +68,8 @@ class TabletSideBySideTest {
         compose.onAllNodesWithTag("live_segment_Effets", useUnmergedTree = true).fetchSemanticsNodes().let { effets ->
             if (effets.isNotEmpty()) compose.onNodeWithTag("live_segment_Effets", useUnmergedTree = true).performClick()
         }
-        compose.onNodeWithText("Pads").performClick()
+        // S-live-1 (P-55) replaces « Pads »: « Dans le Live, l'onglet « Pads » dit ce qu'il ouvre (« Pads du morceau »). »
+        compose.onNodeWithText("Pads du morceau").performClick()
         compose.waitForIdle()
         assertEquals(0, fullScreen)
         compose.onNodeWithText("Kick 909", substring = true).assertIsDisplayed()

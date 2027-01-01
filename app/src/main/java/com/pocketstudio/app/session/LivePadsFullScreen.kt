@@ -416,7 +416,7 @@ private fun StageBar(
         IconButton(onClick = close, modifier = Modifier.testTag("live_pads_full_close")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Quitter le plein écran"))
         }
-        if (wide) Text(tr("Pads live"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 1)
+        if (wide) Text(tr("Pads du morceau"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary, maxLines = 1)
         Spacer(Modifier.weight(1f))
         BeatCounter(tempoBpm, beatsPerBar, clock, tempo, showBar = wide || tempo == null)
         Spacer(Modifier.weight(1f))

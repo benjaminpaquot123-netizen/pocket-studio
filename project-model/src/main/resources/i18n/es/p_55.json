@@ -3,5 +3,6 @@
   "Choisis le son du pad %s et sa longueur, puis « Terminé ».": "Elige el sonido del pad %s y su duración, y luego “Hecho”.",
   "Pad %s du Live : qu'est-ce que tu mets dessus ?": "Pad %s del Live: ¿qué le pones?",
   "Déjà sur le pad %s : « %s ».": "El pad %s ya tiene “%s”.",
-  "Pad %1$s : %2$s": "Pad %1$s: %2$s"
+  "Pad %1$s : %2$s": "Pad %1$s: %2$s",
+  "Pads du morceau": "Pads de la canción"
 }

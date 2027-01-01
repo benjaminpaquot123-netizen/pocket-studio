@@ -3,5 +3,6 @@
   "Choisis le son du pad %s et sa longueur, puis « Terminé ».": "%s pad'inin sesini ve uzunluğunu seç, sonra “Bitti”.",
   "Pad %s du Live : qu'est-ce que tu mets dessus ?": "Canlı pad %s: üstüne ne koyuyorsun?",
   "Déjà sur le pad %s : « %s ».": "%s pad'inde zaten “%s” var.",
-  "Pad %1$s : %2$s": "Pad %1$s: %2$s"
+  "Pad %1$s : %2$s": "Pad %1$s: %2$s",
+  "Pads du morceau": "Şarkının pad'leri"
 }

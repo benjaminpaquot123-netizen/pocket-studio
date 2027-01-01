@@ -9,8 +9,11 @@ import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Progression
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scene
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
 import com.pocketstudio.model.i18n.tr
@@ -43,7 +46,9 @@ class RepGelChordsSaidTest {
         val p = Project().sanitized().addTrack("Basse")!!
         val steps = p.acid.steps.mapIndexed { i, s -> if (i % 4 == 0) AcidStep(gate = true) else s }
         return p.withTrack(p.track(0).copy(name = "Synthé", notes = line)).let { it.withTrack(it.track(1).copy(notes = line)) }
-            .copy(acid = p.acid.copy(steps = steps)).sanitized()
+            .copy(acid = p.acid.copy(steps = steps)).sanitized().copy(scenes = listOf(Scene(), Scene())).switchScene(0)
+            // Two parts, so the second one gets another chord than the first.
+            .let { it.copy(scenes = listOf(it.scenes[0], it.scenes[0]), song = listOf(SongPart(0), SongPart(1))) }.sanitized()
     }
 
     private fun said(vararg names: String) = tr("Ces accords ne changent pas les notes de : %s.", names.joinToString())

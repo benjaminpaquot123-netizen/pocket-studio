@@ -59,6 +59,27 @@ class P58NamesTest {
         }
     }
 
+    /** S-76-5: a library sound on a track, the language changed since. */
+    @Test
+    fun aSoundOnATrackFollowsTheLanguage() {
+        for (l in others) for (fr in listOf("Tom grave", "Caisse claire")) {
+            val patch = SampledPatch(file = "a.wav", name = DefaultNames.ofLibrary(fr)).sanitized()
+            assertEquals(l.code, said(l, fr), speaking(l) { patch.shownName })
+            val track = InstrumentTrack(1, DefaultNames.ofLibrary(fr), 0).sanitized()
+            assertEquals(l.code, said(l, fr), speaking(l) { DefaultNames.shown(track.name) })
+        }
+    }
+
+    /** S-76-5: the same for a pack's sound, which says its pack too. */
+    @Test
+    fun aPacksSoundOnATrackFollowsTheLanguage() {
+        val pack = "Sélection House"
+        for (l in others) {
+            val patch = SampledPatch(file = "a.wav", name = DefaultNames.ofLibrary("Tom grave") + " · $pack").sanitized()
+            assertEquals(l.code, "${said(l, "Tom grave")} · ${said(l, pack)}", speaking(l) { patch.shownName })
+        }
+    }
+
     private companion object {
         val MARKS = setOf(Character.NON_SPACING_MARK.toInt(), Character.COMBINING_SPACING_MARK.toInt())
     }

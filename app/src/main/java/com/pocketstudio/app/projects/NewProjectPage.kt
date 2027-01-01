@@ -218,7 +218,7 @@ private fun NewProjectVisit(
                     com.pocketstudio.ui.Hidden(tr("Tous les styles")),
                     com.pocketstudio.ui.Hidden(tr("Rythme de départ")),
                     com.pocketstudio.ui.Hidden(tr("Démos")).takeIf { !demosFirst },
-                    actions.remix?.let { com.pocketstudio.ui.Hidden(tr("Remix")) },
+                    com.pocketstudio.ui.Hidden(tr("Remix")),
                     com.pocketstudio.ui.Hidden(tr("Importer un morceau")),
                 ),
                 open = open,
@@ -534,11 +534,9 @@ private fun OtherStarts(starters: List<ProjectStarter>, quick: QuickUi, actions:
         if (group != StarterGroup.Style) SectionLabel(group.title, Modifier.padding(top = 12.dp))
         inGroup.forEach { (i, s) -> StarterRow(s, Icons.Filled.GraphicEq, !busy) { ask(START_STARTER + i) } }
     }
-    if (actions.remix != null) {
-        StarterRow(tr("Extraire la voix d'une chanson"), tr("L'appli sépare une chanson en batterie, basse, voix et le reste : rejoue-la à ta façon."), "remix",
-            // V1-086 (docs/decisions/p-26.md): a song of its own, as every way of this page; the open one is kept.
-            Icons.Filled.Album, !busy) { ask(START_REMIX) }
-    }
+    StarterRow(tr("Extraire la voix d'une chanson"), tr("L'appli sépare une chanson en batterie, basse, voix et le reste : rejoue-la à ta façon."), "remix",
+        // V1-086 (docs/decisions/p-26.md): a song of its own, as every way of this page; the open one is kept.
+        Icons.Filled.Album, !busy) { ask(START_REMIX) }
     StarterRow(tr("Importer un morceau (.zip)"), tr("Un morceau envoyé depuis un autre téléphone."), "import", Icons.Filled.FolderOpen, !busy) { actions.importZip() }
 }
 

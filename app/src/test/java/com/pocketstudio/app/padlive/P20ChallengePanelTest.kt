@@ -109,6 +109,25 @@ class P20ChallengePanelTest {
         assertTrue("the tempo read: ${words(node("padlive_challenge_bpm"))}", "96" in words(node("padlive_challenge_bpm")))
     }
 
+    /** « − » and « + » on the result take no room from the stars under them: the row keeps the height it has without them. */
+    @Test
+    fun theTempoOfAResultPushesNothingDown() {
+        var nudge by mutableStateOf(false)
+        compose.setContent {
+            PocketStudioTheme {
+                ChallengePanel(result(1), starter, ChallengeActions(), screenBpm = 120.0, nudgeTempo = { _: Int -> }.takeIf { nudge })
+            }
+        }
+        compose.waitForIdle()
+        val without = node("padlive_challenge_stars").boundsInRoot.top / density
+        nudge = true
+        compose.waitForIdle()
+        assertEquals("« Plus lent » shown", 1, nodes("padlive_challenge_slower").size)
+        val button = node("padlive_challenge_slower").size
+        assertTrue("a finger's size kept: $button", button.width / density >= 47.9f && button.height / density >= 47.9f)
+        assertEquals("the stars' top (dp)", without, node("padlive_challenge_stars").boundsInRoot.top / density, 1f)
+    }
+
     /** Witness: a try under way keeps its tempo. */
     @Test
     fun theTempoStaysOutOfReachDuringATry() {
@@ -150,6 +169,9 @@ class P20ChallengePanelTest {
             val title = node("padlive_challenge_title")
             val whole = title.positionInRoot.y + title.size.height
             if (whole > room.bottom + 1f) wrong += "$name: the title ends at $whole, the room at ${room.bottom}"
+            val laid = ArrayList<androidx.compose.ui.text.TextLayoutResult>()
+            title.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult)?.action?.invoke(laid)
+            if (laid.first().run { isLineEllipsized(lineCount - 1) || multiParagraph.maxIntrinsicWidth > size.width + 0.5f }) wrong += "$name: the title cut"
             val pads = (0 until LivePads.MAX).map { node("padlive_pad_$it").boundsInRoot }
             if (pads.maxOf { it.bottom } > room.top) wrong += "$name: the panel over the pads"
             pads.minOf { it.height / density }.let { if (it < 47.9f) wrong += "$name: pads $it dp high" }

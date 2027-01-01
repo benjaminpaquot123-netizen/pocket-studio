@@ -141,6 +141,81 @@ internal abstract class P11Tuto {
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h640dp")
 internal class P11TutoAcidTest : P11Tuto() {
+    /** S-n11-4: « « Montre-moi » et « Écris-moi une ligne » me préviennent avant de remplacer ma ligne 303. » */
+    @Test
+    fun writeMeALineWarnsBeforeReplacingMine() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        flow.value = mine(flow.value)
+        open(c)
+        val own = flow.value.acid
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty() && c.u.open)
+        touchWrite()
+        assertTrue("the second touch writes it", c.ticked)
+        assertFalse("said still: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
+    @Test
+    fun showMeWarnsBeforeReplacingMine() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        flow.value = mine(flow.value)
+        settle()
+        val own = flow.value.acid
+        assertTrue(c.showMe())
+        assertNull("the demonstration began without a word", c.u.demo)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+        idle(3_000)
+        assertEquals(own, flow.value.acid)
+        assertTrue(c.showMe())
+        assertNotNull(c.u.demo)
+        await("written") { c.ticked }
+        assertFalse("said still: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
+    /** The step ticked already, the line changed since: « Montre-moi » warns as well. */
+    @Test
+    fun showMeWarnsOnAStepDoneToo() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        touchWrite()
+        assertTrue(c.ticked)
+        flow.value = mine(flow.value)
+        settle()
+        val own = flow.value.acid
+        c.showMe()
+        idle(3_000); settle()
+        assertEquals(own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
+    /** Warned for one line; another one written since is warned of in its turn. */
+    @Test
+    fun anotherLineIsWarnedOfAgain() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        flow.value = mine(flow.value)
+        open(c)
+        touchWrite()
+        val p = flow.value
+        flow.value = p.copy(acid = p.acid.copy(steps = p.acid.steps.mapIndexed { i, s -> if (i == 13) AcidStep(note = 9, gate = true) else s }))
+        settle()
+        val own = flow.value.acid
+        touchWrite()
+        assertEquals(own, flow.value.acid)
+    }
+
+    /** Control: nothing written, or only notes the line keeps: nothing is lost, one touch writes it. */
+    @Test
+    fun control_aLineBegunAsAskedIsCompletedAtOnce() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        val a = asked(c)
+        val first = a.steps.indices.filter { it < a.length && a.steps[it].gate }.take(3)
+        flow.value = flow.value.copy(acid = a.copy(steps = a.steps.mapIndexed { i, s -> if (i in first) s else s.copy(gate = false) }))
+        open(c)
+        touchWrite()
+        assertTrue(c.ticked)
+    }
+
     /** S-56-9: « Les notes de la 303 à écrire n'apparaissent qu'après « Montre-moi ». » */
     @Test
     fun theNotesToWriteAppearAfterShowMe() {

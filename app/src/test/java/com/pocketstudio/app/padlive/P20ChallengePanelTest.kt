@@ -167,6 +167,29 @@ class P20ChallengePanelTest {
         assertEquals(listOf("Joué à 120 BPM : cet essai garde son tempo."), nodes("padlive_challenge_why").map { words(it) })
     }
 
+    /** The new reason is whole in every language, at 100 % and at 200 %. */
+    @Test
+    fun theTrysOwnTempoIsReadWhole() {
+        now = ui(bpm = 110.0, challenge = ChallengeUi.YourTurn(made, 0))
+        var scale by mutableStateOf(1f)
+        var lang by mutableStateOf(Lang.FR)
+        compose.setContent {
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density, scale)) {
+                androidx.compose.runtime.key(lang, scale) { PocketStudioTheme { PadLiveScreen(now, PadLiveActions(), clockOf = { -1 }, still = true) } }
+            }
+        }
+        val wrong = ArrayList<String>()
+        for (s in listOf(1f, 2f)) for (l in Lang.entries) {
+            compose.runOnUiThread { I18n.lang = l; scale = s; lang = l }
+            compose.waitForIdle()
+            val t = texts(node("padlive_challenge_why")).single()
+            val r = ArrayList<androidx.compose.ui.text.TextLayoutResult>().also { t.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!.invoke(it) }.first()
+            if (l != Lang.FR && "essai" in words(t)) wrong += "${l.code}: French"
+            if (r.didOverflowHeight || r.isLineEllipsized(r.lineCount - 1) || !com.pocketstudio.ui.WholeWordsAutoSize.fits(r, r.layoutInput.text.text)) wrong += "$s ${l.code}: ${words(t)} (${r.lineCount} lines, over ${r.didOverflowHeight}, dots ${r.isLineEllipsized(r.lineCount - 1)}, ${r.size} of ${r.multiParagraph.maxIntrinsicWidth}, ${r.layoutInput.style.fontSize})"
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     // --- S-15-2 -------------------------------------------------------------------------------------------------------
 
     private fun thePanelIsSeen() {

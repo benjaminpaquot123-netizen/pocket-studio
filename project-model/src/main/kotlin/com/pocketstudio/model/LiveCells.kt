@@ -70,10 +70,15 @@ object LiveCells {
     fun loopBars(seconds: Double, bpm: Double, beatsPerBar: Int): Int? {
         val bars = seconds * bpm / 60.0 / beatsPerBar.coerceAtLeast(1)
         if (!bars.isFinite() || bars < 0.5) return null
+        val whole = bars.roundToInt()
+        if (whole in 1..LOOP_BARS.last() && abs(bars - whole) <= WHOLE_BARS) return whole
         return LOOP_BARS.minBy { abs(ln(it / bars)) }
     }
 
     private val LOOP_BARS = listOf(1, 2, 4, 8, 16, 32, 64)
+
+    /** How far from a whole count of bars a sound may be and still last that many (a take's rounding, a tempo's second decimal). */
+    private const val WHOLE_BARS = 0.05
 
     /** What of a microphone take an audio cell keeps: [frames] from [fromFrame] (before 0: silence first), [bars] whole bars. */
     data class MicCut(val fromFrame: Int, val frames: Int, val bars: Int)

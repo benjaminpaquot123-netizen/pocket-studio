@@ -99,4 +99,11 @@ class P20PaceTest {
         val ms = listOf(0L, 356, 475, 712, 1069, 1425, 1662, 1781)
         assertEquals("level 6", -1, tendency(c, ms.mapIndexed { i, t -> PadChallenge.Tap(c.hits[i].pad, t) }))
     }
+
+    /** A whole roll a quarter too short: its last hit is no bounce. */
+    @Test
+    fun aRollAQuarterTooShortIsStillSaidTooFast() {
+        assertEquals("114, 114, 112 ms", -1, rolled(100.0, 0, 600, 1200, 1800, 1914, 2028, 2140))
+        assertEquals("95, 95, 87 ms", -1, rolled(120.0, 0, 500, 1000, 1500, 1595, 1690, 1777))
+    }
 }

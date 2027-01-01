@@ -1,1 +1,5 @@
-{}
+{
+  "Boucler une partie du morceau": "Şarkının bir bölümünü döngüye al",
+  "Boucle sur %s": "Döngü: %s",
+  "Boucle de %1$s à %2$s": "Döngü: %1$s – %2$s"
+}

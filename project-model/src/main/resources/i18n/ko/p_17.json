@@ -1,1 +1,5 @@
-{}
+{
+  "Boucler une partie du morceau": "곡의 파트 하나를 루프",
+  "Boucle sur %s": "%s 루프 중",
+  "Boucle de %1$s à %2$s": "%1$s부터 %2$s까지 루프 중"
+}

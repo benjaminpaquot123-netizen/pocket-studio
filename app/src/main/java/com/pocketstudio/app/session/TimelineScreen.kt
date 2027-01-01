@@ -910,6 +910,12 @@ private fun TimelineTools(
         loop.first == loop.last -> tr("Boucle %d", loop.first + 1)
         else -> tr("Boucle %1\$d–%2\$d", loop.first + 1, loop.last + 1)
     }
+    // V2-397: aloud, what it loops, by the names the parts' sheets say.
+    val loopSpoken = when {
+        loop == null -> tr("Boucler une partie du morceau")
+        loop.first == loop.last -> tr("Boucle sur %s", partSaid(p, loop.first))
+        else -> tr("Boucle de %1\$s à %2\$s", partSaid(p, loop.first), partSaid(p, loop.last))
+    }
     // ECRANS-RESTES E2: when the line with its words would run under the fade (« Boucl› »), the two switches show
     // their icon alone (the word stays their spoken name): no word is ever half hidden by the fade.
     val measurer = rememberTextMeasurer()
@@ -931,7 +937,7 @@ private fun TimelineTools(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             ToolPill(followLabel, follow, "timeline_follow", Icons.Filled.KeyboardDoubleArrowRight, compact) { setFollow(!follow) }
-            ToolPill(loopLabel, loop != null, "timeline_loop", Icons.Filled.Repeat, compact) {
+            ToolPill(loopLabel, loop != null, "timeline_loop", Icons.Filled.Repeat, compact, spoken = loopSpoken) {
                 if (loop != null) {
                     setLoop(null)
                 } else {
@@ -970,13 +976,13 @@ private fun ZoomIcons(view: TimelineView, scroller: TimelineScroller, songBars: 
 @Composable
 private fun HelpIcon(open: () -> Unit) = ToolIcon(Icons.AutoMirrored.Filled.HelpOutline, tr("Aide de la ligne du temps"), "timeline_help", onClick = open)
 
-/** A switch of the tool line: an icon and a word, lit in the accent when on. */
+/** A switch of the tool line: an icon and a word, lit in the accent when on; [spoken] is its name aloud when the word is too short. */
 @Composable
-private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector, iconOnly: Boolean = false, toggle: () -> Unit) {
+private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector, iconOnly: Boolean = false, spoken: String? = null, toggle: () -> Unit) {
     Row(
         Modifier.heightIn(min = 40.dp).then(if (iconOnly) Modifier.widthIn(min = 44.dp) else Modifier).clip(RoundedCornerShape(20.dp))
             .background(if (on) Neon.Cyan.copy(alpha = 0.22f) else Neon.SurfaceHigh.copy(alpha = 0.55f))
-            .clickable(onClick = toggle).semantics { selected = on; if (iconOnly) contentDescription = label }
+            .clickable(onClick = toggle).semantics { selected = on; if (spoken != null || iconOnly) contentDescription = spoken ?: label }
             .padding(start = if (iconOnly) 0.dp else 8.dp, end = if (iconOnly) 0.dp else 12.dp).testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = if (iconOnly) Arrangement.Center else Arrangement.spacedBy(6.dp),

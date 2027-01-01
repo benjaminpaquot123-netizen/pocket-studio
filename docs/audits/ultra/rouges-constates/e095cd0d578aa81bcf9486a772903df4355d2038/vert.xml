@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.sounds.P58SoundBrowserTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:42:07.235Z" hostname="vm" time="3.13">
+  <properties/>
+  <testcase name="control_twoSoundsAreTwoInFavoris" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="1.143"/>
+  <testcase name="aStarredSoundThenKeptIsOnceInFavoris" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.466"/>
+  <testcase name="aStarredSoundKeptWithEffectsStaysInFavoris" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.428"/>
+  <testcase name="aKeptSoundReplacedWithEffectsGivesTheStarredOneBack" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.444"/>
+  <testcase name="anOldSoundsButtonSaysWhatItDoes" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.21"/>
+  <testcase name="control_aSoundKeptWithItsEffectsIsThereAlready" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.218"/>
+  <testcase name="control_aSoundKeptWithOrWithoutItsEffectsIsThereAlready" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.211"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P58SoundBrowserTest.control_twoSoundsAreTwoInFavoris
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.aStarredSoundThenKeptIsOnceInFavoris
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.aStarredSoundKeptWithEffectsStaysInFavoris
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.aKeptSoundReplacedWithEffectsGivesTheStarredOneBack
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.anOldSoundsButtonSaysWhatItDoes
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.control_aSoundKeptWithItsEffectsIsThereAlready
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.control_aSoundKeptWithOrWithoutItsEffectsIsThereAlready
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

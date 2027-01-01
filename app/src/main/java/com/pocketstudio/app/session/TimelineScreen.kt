@@ -599,15 +599,29 @@ internal class TimelineScroller(private val view: TimelineView, private val scop
 
 /** Where a touch on the grid landed: part [part], on a track ([key]) or a curve ([lane]), [bar] bars into the part. */
 /** For TalkBack, every clip of the grid: turn it on or off, open it (the touches the grid takes). */
-internal fun timelineActions(rows: List<TimelineRow>, parts: Int, actions: TimelineActions): List<androidx.compose.ui.semantics.CustomAccessibilityAction> =
-    rows.flatMap { r ->
-        (0 until parts).flatMap { part ->
+internal fun timelineActions(rows: List<TimelineRow>, p: Project, actions: TimelineActions): List<androidx.compose.ui.semantics.CustomAccessibilityAction> {
+    val numbers = soleNumbers(p)
+    return rows.flatMap { r ->
+        p.song.indices.flatMap { part ->
+            val n = numbers[part]
+            val toggle = if (n != null) tr("%1\$s, partie %2\$d : allumer ou éteindre", r.name, n) else tr("%1\$s, %2\$s : allumer ou éteindre", r.name, partSaid(p, part))
+            val open = if (n != null) tr("%1\$s, partie %2\$d : ouvrir", r.name, n) else tr("%1\$s, %2\$s : ouvrir", r.name, partSaid(p, part))
             listOf(
-                androidx.compose.ui.semantics.CustomAccessibilityAction(tr("%1\$s, partie %2\$d : allumer ou éteindre", r.name, part + 1)) { actions.togglePartTrack(part, r.key); true },
-                androidx.compose.ui.semantics.CustomAccessibilityAction(tr("%1\$s, partie %2\$d : ouvrir", r.name, part + 1)) { actions.openEditor(part, r.key); true },
+                androidx.compose.ui.semantics.CustomAccessibilityAction(toggle) { actions.togglePartTrack(part, r.key); true },
+                androidx.compose.ui.semantics.CustomAccessibilityAction(open) { actions.openEditor(part, r.key); true },
             )
         }
     }
+}
+
+/**
+ * S-n7-3: the number each part's sheet says, or null where it says none or where another part of the song bears the same
+ * (an unnamed part laid twice): [partSaid] then tells them apart.
+ */
+private fun soleNumbers(p: Project): List<Int?> {
+    val all = p.song.indices.map { partNumber(it, p.song, p::sceneLabel) }
+    return all.map { n -> n.takeIf { all.count { it == n } == 1 } }
+}
 
 internal data class TimelineHit(val part: Int, val key: String?, val lane: Int?, val bar: Int)
 
@@ -1461,8 +1475,8 @@ private fun TimelineRuler(
             .testTag("timeline_ruler")
             .semantics {
                 contentDescription = tr("Règle des mesures : touche pour jouer depuis le début d'une partie")
-                customActions = (0 until latestUi.project.song.size).map { i ->
-                    androidx.compose.ui.semantics.CustomAccessibilityAction(tr("Jouer depuis la partie %d", i + 1)) { if (latestUi.playing) asked(i); latestActions.playPart(i); true }
+                customActions = soleNumbers(p).mapIndexed { i, n ->
+                    androidx.compose.ui.semantics.CustomAccessibilityAction(if (n != null) tr("Jouer depuis la partie %d", n) else tr("Jouer depuis %s", partSaid(p, i))) { if (latestUi.playing) asked(i); latestActions.playPart(i); true }
                 }
             },
     ) {
@@ -1828,7 +1842,7 @@ private fun TimelineGrid(
                 .semantics {
                     contentDescription = tr("Ligne du temps : %1\$s, %2\$s", songCountWords(p.song), trCount(ui.rows.size, "1 piste", "%d pistes"))
                     // Audit final (22): each clip within TalkBack's reach (the grid is drawn, not made of nodes).
-                    customActions = timelineActions(ui.rows.filter { Remix.stemOfKey(it.key) == null }, p.song.size, latestActions)
+                    customActions = timelineActions(ui.rows.filter { Remix.stemOfKey(it.key) == null }, p, latestActions)
                 },
         ) {
             val stepPx = view.barPx / view.stepsPerBar

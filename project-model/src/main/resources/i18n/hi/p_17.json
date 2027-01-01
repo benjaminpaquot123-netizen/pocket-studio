@@ -7,5 +7,8 @@
   "La lecture part du début de la partie.": "प्लेबैक पार्ट की शुरुआत से होता है।",
   "%s : piste coupée dans tout le morceau.": "%s: ट्रैक पूरे गाने में चुप है।",
   "%s : piste remise dans tout le morceau.": "%s: ट्रैक पूरे गाने में फिर से चालू है।",
-  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "किसी पार्ट के झंडे पर टैप: उसकी शीट खुलती है (फ़िल, ब्रेक, बिल्ड-अप…)।"
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "किसी पार्ट के झंडे पर टैप: उसकी शीट खुलती है (फ़िल, ब्रेक, बिल्ड-अप…)।",
+  "Jouer depuis %s": "%s से बजाओ",
+  "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: ऑन या ऑफ़ करो",
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: खोलो"
 }

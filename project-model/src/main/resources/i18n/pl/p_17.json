@@ -7,5 +7,8 @@
   "La lecture part du début de la partie.": "Odtwarzanie zaczyna się od początku części.",
   "%s : piste coupée dans tout le morceau.": "%s: ścieżka wyciszona w całym utworze.",
   "%s : piste remise dans tout le morceau.": "%s: ścieżka znów włączona w całym utworze.",
-  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Dotknij flagi części: otworzy się jej karta (Przejście, Break, Build-up…)."
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Dotknij flagi części: otworzy się jej karta (Przejście, Break, Build-up…).",
+  "Jouer depuis %s": "Graj od: %s",
+  "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: włącz lub wyłącz",
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: otwórz"
 }

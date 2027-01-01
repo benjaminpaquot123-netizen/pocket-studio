@@ -7,5 +7,8 @@
   "La lecture part du début de la partie.": "Het afspelen begint aan het begin van het deel.",
   "%s : piste coupée dans tout le morceau.": "%s: spoor gedempt in het hele nummer.",
   "%s : piste remise dans tout le morceau.": "%s: spoor weer aan in het hele nummer.",
-  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Tik op de vlag van een deel: zijn blad gaat open (Fill, Break, Opbouw…)."
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Tik op de vlag van een deel: zijn blad gaat open (Fill, Break, Opbouw…).",
+  "Jouer depuis %s": "Afspelen vanaf %s",
+  "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: aan of uit",
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: openen"
 }

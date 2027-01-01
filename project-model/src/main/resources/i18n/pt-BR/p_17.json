@@ -7,5 +7,8 @@
   "La lecture part du début de la partie.": "A reprodução começa no início da parte.",
   "%s : piste coupée dans tout le morceau.": "%s: faixa silenciada na música inteira.",
   "%s : piste remise dans tout le morceau.": "%s: faixa de volta na música inteira.",
-  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Toque na bandeira de uma parte: a ficha dela abre (Virada, Break, Subida…)."
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Toque na bandeira de uma parte: a ficha dela abre (Virada, Break, Subida…).",
+  "Jouer depuis %s": "Tocar a partir de %s",
+  "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: ligar ou desligar",
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: abrir"
 }

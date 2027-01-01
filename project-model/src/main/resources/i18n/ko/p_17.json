@@ -7,5 +7,8 @@
   "La lecture part du début de la partie.": "재생은 파트의 처음부터 시작돼요.",
   "%s : piste coupée dans tout le morceau.": "%s: 곡 전체에서 트랙을 음소거했어요.",
   "%s : piste remise dans tout le morceau.": "%s: 곡 전체에서 트랙을 다시 켰어요.",
-  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "파트 깃발을 탭하면: 그 파트의 시트가 열려요 (필인, 브레이크, 빌드업…)."
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "파트 깃발을 탭하면: 그 파트의 시트가 열려요 (필인, 브레이크, 빌드업…).",
+  "Jouer depuis %s": "%s부터 재생",
+  "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: 켜기 또는 끄기",
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: 열기"
 }

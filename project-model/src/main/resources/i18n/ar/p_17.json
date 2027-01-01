@@ -7,5 +7,8 @@
   "La lecture part du début de la partie.": "يبدأ التشغيل من بداية الجزء.",
   "%s : piste coupée dans tout le morceau.": "%s: تم كتم المسار في الأغنية كلها.",
   "%s : piste remise dans tout le morceau.": "%s: عاد المسار في الأغنية كلها.",
-  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "اضغط على علَم جزء: تُفتح بطاقته (حشوة طبول، فاصل، تصاعد…)."
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "اضغط على علَم جزء: تُفتح بطاقته (حشوة طبول، فاصل، تصاعد…).",
+  "Jouer depuis %s": "التشغيل من %s",
+  "%1$s, %2$s : allumer ou éteindre": "%1$s، %2$s: تشغيل أو إيقاف",
+  "%1$s, %2$s : ouvrir": "%1$s، %2$s: فتح"
 }

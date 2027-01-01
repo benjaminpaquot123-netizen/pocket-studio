@@ -179,7 +179,8 @@ object DefaultNames {
         val map = HashMap<String, String>()
         Lang.entries.filter { it != Lang.FR }.forEach { lang ->
             val table = I18n.table(lang)
-            EXACT.forEach { fr -> table[fr]?.takeIf { it.isNotBlank() && it !in EXACT }?.let { map.putIfAbsent(it, fr) } }
+            // S-90-4: in Arabic « Mélodie » and « Lead » are one word: the track the app adds wins.
+            (TrackKind.entries.map { it.trackName } + EXACT).forEach { fr -> table[fr]?.takeIf { it.isNotBlank() && it !in EXACT }?.let { map.putIfAbsent(it, fr) } }
         }
         map
     }

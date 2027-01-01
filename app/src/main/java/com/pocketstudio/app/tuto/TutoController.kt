@@ -411,6 +411,10 @@ class TutoController(
     fun start(style: String, level: TutoLevel) {
         val p = TutoProgress(style, level)
         userFolded = false
+        // P-11: what the 303's step showed and said is the course's before.
+        acidShown = null
+        acidWarned = null
+        acidWarning = null
         memory = TutoMemory()
         store.save(projectId, remembering(p))
         show(p)

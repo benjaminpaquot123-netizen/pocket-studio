@@ -192,11 +192,11 @@ class CutModel(
     /**
      * The cut screen sent [those] somewhere (a pad, the Live, a track, « Garder »): what was sent is in the workshop
      * now. « Un bout » waits for [arrived]: a send refused (no pad free, too long) keeps it the piece it is. A passage
-     * that only followed on this track, or bars the screen placed there by itself (S-coupe-2), is put nowhere until
-     * then: refused, nothing has moved (COUPE-ENVOI).
+     * that only followed on this track, or bars the screen placed by itself on a track only looked at ([lookedFrom],
+     * S-coupe-2), is put nowhere until then: refused, nothing has moved (COUPE-ENVOI).
      */
     fun sent(those: List<StemSelection>) {
-        if (single && (following() != null || span?.placed() == true)) {
+        if (single && onlyLooked()) {
             waiting = those.singleOrNull()?.let { Waiting(it, null, cuts.of(stem)?.span) }
             shelf?.expect(waiting?.sel, title, frames)
             return
@@ -406,6 +406,12 @@ class CutModel(
 
     private fun following(): Follow? = follow?.takeIf { it.stem == stem }
 
+    /** S-coupe-2: the stems shown by [switchStem] with the passage of another one, and the stem that passage comes from. */
+    private val lookedFrom = HashMap<Int, Int>()
+
+    /** Whether the stem shown is only looked at: « Un bout » there is another stem's, or the screen's own bars. */
+    private fun onlyLooked(): Boolean = following() != null || (stem in lookedFrom && span?.placed() == true)
+
     /** The stems whose « Un bout » is the user's: the song had it when the screen opened, or a bar was moved here. */
     private var placedOn by mutableStateOf(cuts.stems.filter { s -> s.span?.placed() == false }.map { it.stem }.toSet())
 
@@ -419,6 +425,8 @@ class CutModel(
     fun switchStem(to: Int) {
         val from = following()?.from ?: stem
         val piece = span.takeIf { single }
+        val worked = lookedFrom[stem]?.takeIf { onlyLooked() } ?: from
+        if (piece != null && worked != to) lookedFrom[to] = worked else lookedFrom.remove(to)
         stem = to
         val own = cuts.of(to)?.span
         follow = piece?.takeIf { own == null || own.start != it.start || own.end != it.end }?.let { Follow(to, from, CutPiece(it.start, it.end)) }

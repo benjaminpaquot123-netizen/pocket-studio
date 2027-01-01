@@ -273,13 +273,16 @@ data class PadSheetUi(
     val origin: String = "",
     /** The sound on the pad as the list may write it (its full name), beside [name] (C18T-36, V1-243). */
     val sampleName: String = "",
+    /** That name as the song keeps it: in French, with the mark of the app's own sounds ([DefaultNames.ofLibrary]). */
+    val savedName: String = sampleName,
 ) {
     /** The sound of [sounds] on the pad now, -1 for none of them. */
     val current: Int
         get() = if (!hasSample) -1 else sounds.indexOfFirst { it == sampleName }.takeIf { it >= 0 }
             ?: sounds.indexOfFirst { it == name || it.substringBefore(" · ") == name }.takeIf { it >= 0 }
             // C18T-N9, V1-150: a sound of the app's put from the library says its name in the interface's language.
-            ?: sounds.indexOfFirst { com.pocketstudio.app.library.soundShown(it.substringBefore(" · ")) == sampleName }
+            // S-n9-4: only such a sound: a file of the user's named like the translation is not it.
+            ?: sounds.indexOfFirst { o -> o.substringBefore(" · ").let { savedName == it || savedName == DefaultNames.ofLibrary(it) } }
 }
 
 fun padSheetUi(p: Project, lane: Int, sounds: List<String>, alone: Boolean = false, pro: Boolean = false): PadSheetUi {
@@ -290,6 +293,7 @@ fun padSheetUi(p: Project, lane: Int, sounds: List<String>, alone: Boolean = fal
         pro = pro, layers = sample?.layers.orEmpty().map { DefaultNames.shownSample(it.name) to it.from },
         fitted = (sample?.fitBeats ?: 0) > 0,
         origin = padOriginName(p, lane), sampleName = sample?.let { DefaultNames.shownSample(it.name) }.orEmpty(),
+        savedName = sample?.name.orEmpty(),
     )
 }
 

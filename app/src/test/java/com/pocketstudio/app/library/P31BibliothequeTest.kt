@@ -190,4 +190,24 @@ class P31BibliothequeTest {
         // The results are in the order of the packs: a, then b.
         assertEquals("one only, the one of Pack b: $tiles", listOf(1), checked)
     }
+
+    /** V1-168: « J'ôte un favori : un message le dit et propose « Annuler ». » */
+    @Test
+    fun aStarTakenOffIsSaidAndCanBeGivenBack() {
+        ui = ui.copy(packs = PacksUi(installed = listOf(manifest("a", "Boum"))), favorites = listOf("pack:a/s0.flac"))
+        show(LibraryActions(toggleFavorite = { ref ->
+            val key = keyOf(ref)!!
+            ui = ui.copy(favorites = if (key in ui.favorites) ui.favorites - key else listOf(key) + ui.favorites)
+        }))
+        compose.onNodeWithTag("library_search").performTextInput("Boum")
+        compose.waitForIdle()
+        compose.onNodeWithTag("library_result_fav_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals("control: taken off", emptyList<String>(), ui.favorites)
+        compose.onNodeWithText("« Boum » retiré des favoris.").assertExists()
+        compose.onNodeWithTag("library_unstarred_undo").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf("pack:a/s0.flac"), ui.favorites)
+        assertTrue("the message goes", !there("library_unstarred"))
+    }
 }

@@ -76,9 +76,8 @@ class CountWordsTest {
         "La basse rejoue la même boucle de %1\$d mesures %2\$d fois de suite dans %3\$s." to "said for 4 times or more",
         "Des courbes durent %1\$d mesures pour un morceau de %2\$d : elles sont sans doute décalées." to "longer than a song of 1 bar or more",
         "%1\$d %2\$s sur %3\$d sont identiques." to "said for 2 or more",
-        "La basse de %1\$s sur l'Acid 303 : %2\$d notes." to "a bass line found has 2 notes or more",
-        "La voix de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux." to "a melody found has 2 notes or more",
-        "La basse de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux." to "a bass line found has 2 notes or more",
+        // C18-rythme-102 took the three sentences of the notes found in a stem out of this list: one note can be found.
+        // « Une seule note trouvée : je lis « en 1 note », pas « en 1 notes ». »
         "Couches (%1\$d/%2\$d sons)" to "the layers' limit after the slash",
         "%1\$d / %2\$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸." to "the images' limit after the slash",
         "%1\$d / %2\$d images : c'est le maximum." to "the images' limit after the slash",

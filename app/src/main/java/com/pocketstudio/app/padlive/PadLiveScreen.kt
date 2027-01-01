@@ -275,6 +275,15 @@ fun PadLiveScreen(
     LaunchedEffect(ui.takeDone, ui.played, ui.pads, ui.message, ui.canUndo, ui.tempoBpm, ui.song) { takeUndo.follow(ui) }
     val atLeaving by androidx.compose.runtime.rememberUpdatedState(ui to actions)
     DisposableEffect(keptTake) { onDispose { keptTake?.left(atLeaving.first) } }
+    // P-20, V2-260: a word read here is not said again when Pad Live opens later; the phone only turned, it stays.
+    val wordRead = remember { arrayOfNulls<String>(1) }
+    val activity = androidx.activity.compose.LocalActivity.current
+    DisposableEffect(Unit) {
+        onDispose {
+            val word = atLeaving.first.message
+            if (word != null && word == wordRead[0] && activity?.isChangingConfigurations != true) atLeaving.second.messageShown()
+        }
+    }
     LaunchedEffect(takeUndo.placing) {
         if (takeUndo.placing) {
             kotlinx.coroutines.delay(TAKE_PLACING_MS)
@@ -408,6 +417,7 @@ fun PadLiveScreen(
             if (!bannerOnly && offerShown) PackUndoLine(packOffer!!, close = if (overControls) packUndo::withdraw else null) { packUndo.drop(); actions.undo() }
             if (!bannerOnly && !offerShown) {
                 val said = if (ui.busy != null) null else ui.message ?: playSaid
+                androidx.compose.runtime.SideEffect { if (said != null) wordRead[0] = said }
                 val saidShown: () -> Unit = if (ui.message != null) actions.messageShown else ({ playSaid = null })
                 // LP-06, LP-54: with a performance just kept, the word is said in its band (two lines were written over the
                 // last row of pads), and the band stays.

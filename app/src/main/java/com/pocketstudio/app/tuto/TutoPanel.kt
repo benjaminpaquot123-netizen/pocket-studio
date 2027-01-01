@@ -2885,6 +2885,19 @@ fun TutoChooser(
         var familiesTop by remember { mutableIntStateOf(0) }
         // The scrolled column's top fades over 24 dp ([com.pocketstudio.ui.fadingVerticalEdges]): the families stop under it.
         val fadePx = with(androidx.compose.ui.platform.LocalDensity.current) { 24.dp.roundToPx() }
+        // P-65, S-tuto5-4 (a small screen at 130 %, courses under way): no style was in sight on arrival. The list comes up
+        // by what the first one lacks, no more, until the page is scrolled or a family touched by hand.
+        var firstBottom by remember { mutableIntStateOf(0) }
+        var arranged by rememberSaveable { mutableIntStateOf(0) }
+        var byHand by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            androidx.compose.runtime.snapshotFlow { Triple(firstBottom, hint.scroll.viewportSize, hint.scroll.value) }.collect { (bottom, seen, at) ->
+                if (at != arranged) byHand = true
+                if (byHand || bottom == 0 || seen == 0 || bottom + fadePx - seen <= at) return@collect
+                hint.scroll.scrollTo(bottom + fadePx - seen)
+                arranged = hint.scroll.value
+            }
+        }
         com.pocketstudio.ui.ScrollHintBox(hint, Modifier.weight(1f)) { Column(Modifier.fillMaxWidth().verticalScroll(hint.scroll), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Column(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(tr("Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie."), style = MaterialTheme.typography.bodyLarge)
@@ -2918,14 +2931,14 @@ fun TutoChooser(
             FlowRow(Modifier.fillMaxWidth().onPlaced { familiesTop = it.positionInParent().y.toInt() }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 (listOf(null) + StarterWizard.FAMILIES.filter { f -> ready.any { it.family == f } }).forEach { f ->
                     androidx.compose.material3.FilterChip(
-                        selected = family == f, onClick = { family = f; scope.launch { hint.scroll.scrollTo((familiesTop - fadePx).coerceAtLeast(0)) } }, label = { Text(if (f == null) tr("Tous") else tutoText(f)) },
+                        selected = family == f, onClick = { family = f; byHand = true; scope.launch { hint.scroll.scrollTo((familiesTop - fadePx).coerceAtLeast(0)) } }, label = { Text(if (f == null) tr("Tous") else tutoText(f)) },
                         modifier = Modifier.testTag("tuto_family_${f ?: "all"}"),
                     )
                 }
             }
-            ready.filter { family == null || it.family == family }.forEach { s ->
+            ready.filter { family == null || it.family == family }.forEachIndexed { i, s ->
                 Row(
-                    Modifier.scrollHintItem(hint).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.Cyan.copy(alpha = 0.18f)).border(1.5.dp, Neon.Cyan, RoundedCornerShape(14.dp))
+                    Modifier.then(if (i == 0) Modifier.onPlaced { firstBottom = it.positionInParent().y.toInt() + it.size.height } else Modifier).scrollHintItem(hint).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.Cyan.copy(alpha = 0.18f)).border(1.5.dp, Neon.Cyan, RoundedCornerShape(14.dp))
                         .clickable { start(s.id, level) }.padding(14.dp).testTag("tuto_style_${s.id}"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

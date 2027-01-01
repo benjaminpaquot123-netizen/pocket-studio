@@ -73,8 +73,8 @@ garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : c5864d0859 
 garde-integration : 322 fusion(s) de ccr-80af1a1b-mn0wec depuis le gel (9fee269af), toutes du portail, pardonnées, de textes seuls ou entrées de paquet.
 ...........
 ----------------------------------------------------------------------
-Ran 11 tests in 3.108s
+Ran 11 tests in 3.330s
 
 OK
-garde-marbre : eb02f459b..b125f0191 (base commune avec origin/ccr-80af1a1b-mn0wec) : 0 ligne(s) retirée(s) ou changée(s), 14 ligne(s) ajoutée(s) à docs/DECISIONS.md.
+garde-marbre : e4b5f289a..03880b116 (base commune avec origin/ccr-80af1a1b-mn0wec) : 0 ligne(s) retirée(s) ou changée(s), 15 ligne(s) ajoutée(s) à docs/DECISIONS.md.
 controles-rapides : tout est vert

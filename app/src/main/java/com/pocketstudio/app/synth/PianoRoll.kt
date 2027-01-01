@@ -2513,7 +2513,7 @@ private fun TutoNotesLeft(
         } }
         if (!stacked && go) goLabel()
         if (copy != null) {
-            // P-65, S-48-1: the name the step and the drum grid's button say, on two lines; its words grow up to 130 % only,
+            // P-65, S-48-1: the name the step and the drum grid's button say, on two or three lines; its words grow up to 130 % only,
             // so the line keeps its height (the grid under it never moves).
             val cap = minOf(1f, 1.3f / LocalDensity.current.fontScale.coerceAtLeast(0.1f))
             val words = MaterialTheme.typography.labelLarge

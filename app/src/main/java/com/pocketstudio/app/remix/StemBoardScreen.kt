@@ -328,9 +328,10 @@ private class AnswerPlace {
 
     /**
      * Above the actions; with no room there (a short screen, or scrolled), at the bottom under « Sur un pad » ([chosen]:
-     * it is there), then up over the header, the actions still clear, the fades at least; then above « Sur un pad »: never over it.
+     * it is there), then up over the header, the actions still clear, the fades at least; then above « Sur un pad ».
      * A page that shows little more than an action at a time (Pro with the Guide open) keeps the answer up in the header,
-     * [low] tall or as far as the header goes, whatever is slid under it; it leaves it only for « Sur un pad » ([row] tall) come up there.
+     * [low] tall or as far as the header goes, whatever is slid under it: « Sur un pad » too, on its way up, while there is not
+     * yet [least] under it ([row]: how tall it is); then the answer goes there.
      */
     fun spot(chosen: Boolean, gap: Int, least: Int, low: Int, row: Int): Spot {
         val top = zone.top.toInt()

@@ -104,7 +104,7 @@ private fun AcidTrackChoice(onClick: () -> Unit) {
         )
         // V2-213: a touch opens its page, the track itself comes with its first step written.
         Text(
-            tr("Écris des cases : la piste apparaît, et « Annuler » la retire."), color = Neon.TextSecondary,
+            tr("Écris une première case : la piste apparaît, et « Annuler » la retire."), color = Neon.TextSecondary,
             style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("track_add_acid_how"),
         )
     }

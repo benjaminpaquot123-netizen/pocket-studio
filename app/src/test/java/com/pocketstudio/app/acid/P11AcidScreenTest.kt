@@ -127,5 +127,16 @@ class P11AcidScreenTest {
         assertTrue(says("Lance la lecture et tourne un bouton"))
     }
 
+    /** V2-179: « … ou le message dit que c'est celle d'usine. » */
+    @Test
+    fun twoTouchesSayTheFactoryValue() {
+        show()
+        assertTrue("the panel does not say « usine »: ${texts().filter { "deux touchers" in it }}", texts().any { "deux touchers" in it.lowercase() && "usine" in it })
+        assertFalse(says("réglage de départ"))
+        compose.onNodeWithTag("acid_view_sliders").performScrollTo().performClick()
+        idle(300)
+        assertTrue("the sliders do not say it", texts().any { "deux touchers" in it.lowercase() && "usine" in it })
+    }
+
     private fun distance(a: Int, b: Int) = listOf(16, 8, 0).sumOf { kotlin.math.abs(((a shr it) and 255) - ((b shr it) and 255)) }
 }

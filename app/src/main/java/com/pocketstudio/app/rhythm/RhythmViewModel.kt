@@ -634,7 +634,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Lot 1: no project open (the last one deleted): a blank one in memory, never written.
         // REV-L680: nor over a project that could be neither read nor moved aside.
         persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
-    ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value, session.undoDepth) } }
+    ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value, session.undoDepth); followTake(session.project.value) } }
     val project: StateFlow<Project> = session.project.also { com.pocketstudio.app.mixer.SongCurves.song = it }
 
     /**
@@ -2445,6 +2445,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The notes the last take wrote, by (scene, track), as they are now in the project. */
     internal var takeNotes: MutableMap<Pair<Int, Int>, List<Note>> = HashMap()
+    internal val takeTrail = TakeTrail()
     /** The hits the last take added, as (scene, lane, step). */
     internal var takeHits: MutableList<Triple<Int, Int, Int>> = ArrayList()
     /** The notes there before that the last take replaced (the same key played on them), by (scene, track): « Refaire » gives them back. */

@@ -2071,8 +2071,10 @@ private fun LiveDock(ui: LiveScreenUi, sideBySide: Boolean, choose: (LivePanelTa
                     else -> Neon.TextPrimary
                 }
                 Column(
-                    Modifier.weight(shares?.get(i) ?: 1f).fillMaxHeight().padding(vertical = 4.dp).clip(RoundedCornerShape(14.dp))
-                        .clickable { choose(t) }.testTag("live_tab_${t.name}")
+                    Modifier.weight(shares?.get(i) ?: 1f).fillMaxHeight().padding(vertical = 4.dp)
+                        // S-live-1: no rounded corners here, they cut the first and last letters of a second line; the touch shows as a disc.
+                        .clickable(interactionSource = null, indication = androidx.compose.material3.ripple(bounded = false, radius = 28.dp)) { choose(t) }
+                        .testTag("live_tab_${t.name}")
                         .semantics(mergeDescendants = true) { this.selected = selected; if (!words) contentDescription = label },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,

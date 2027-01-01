@@ -273,6 +273,25 @@ object DefaultNames {
     /** What the versions before « … » kept of a kit's name. */
     private const val OLD_KIT_ROOM = 18
 
+    /** After the name of the pad that doubles one of the assistant's sounds (« Caisse claire (snare) + »). */
+    private const val LAYER = " +"
+
+    /** What a layer's pad keeps of that name. */
+    private const val LAYER_ROOM = 38
+
+    /** The translations of the assistant's sounds of more than one word (« Clap + » could be a file's), back to their French. */
+    private val layerFromTranslation: Map<String, String> by lazy {
+        val titles = StarterWizard.Role.entries.map { it.title }
+        Lang.entries.flatMap { l -> titles.mapNotNull { fr -> I18n.table(l)[fr]?.takeIf { ' ' in it || '（' in it }?.let { it.takeWhole(LAYER_ROOM) to fr } } }.toMap()
+    }
+
+    /** S-t17sons-3 (T17-112): the French of the sound a layer's pad doubles, saved in French or as an older version showed it. */
+    private fun layerTitle(name: String): String? {
+        if (!name.endsWith(LAYER)) return null
+        val said = name.removeSuffix(LAYER)
+        return StarterWizard.Role.entries.firstOrNull { it.title.takeWhole(LAYER_ROOM) == said }?.title ?: layerFromTranslation[said]
+    }
+
     /** One of [KIT_PADS] as shown: the cymbal, saved « Crash » in a kit's sounds, has the pad's own name, the one the courses say (V1-265). */
     private fun kitWord(rest: String): String = if (rest == "Crash") tr("Cymbale") else tr(rest)
 
@@ -295,6 +314,7 @@ object DefaultNames {
             if (rest in KIT_PADS) return packShown(first) + JOIN + kitWord(rest)
             if (first in KIT_PADS && rest.isNotEmpty()) return kitWord(first) + JOIN + rest
         }
+        layerTitle(name)?.let { return tr(it) + LAYER }
         // The cymbal the assistant shapes for its pad.
         if (name == StarterWizard.RIDE_NAME) return tr(name)
         return name

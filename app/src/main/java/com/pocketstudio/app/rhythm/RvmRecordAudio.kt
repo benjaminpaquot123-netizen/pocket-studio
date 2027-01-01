@@ -152,7 +152,9 @@ internal fun RhythmViewModel.recordAudio(id: Int, punch: PunchIn?) {
         // No longer than a track can loop at this tempo (64 bars): the rest would never play.
         // A song take may last the whole song (up to the longest take).
         val bars = if (songPart >= 0) maxOf(64, p.songBars - p.songStepOf(songPart) / p.stepsPerBar) else 64
-        val seconds = minOf(MAX_AUDIO_SECONDS, (bars * p.stepsPerBar * 15.0 / p.tempoBpm).toInt() + 1)
+        // S-13-4: counted at the tempo heard, which may change in the count-in: the microphone opens for the longest take, the loop below ends this one.
+        fun room() = minOf(MAX_AUDIO_SECONDS, (bars * p.stepsPerBar * 15.0 / project.value.tempoBpm).toInt() + 1)
+        var seconds = 0
         // A microphone opened while the project closes is closed again, not left armed.
         // Two beats of the count-in kept in front of the take: a word sung ahead of the « 1 »
         // (03 M1). A punch keeps only its own bars.
@@ -160,7 +162,7 @@ internal fun RhythmViewModel.recordAudio(id: Int, punch: PunchIn?) {
         // A microphone that throws (its stream closed under it) is one that did not open: said, never a take stuck « waiting ».
         val handle = try {
             finishOrRelease(Dispatchers.IO, { h: Long -> TakeVault.app.discard(h) }) {
-                NativeEngine.micStart(onStart = true, seconds = seconds, prerollFrames = preroll)
+                NativeEngine.micStart(onStart = true, seconds = MAX_AUDIO_SECONDS, prerollFrames = preroll)
             } ?: 0L
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
@@ -229,8 +231,11 @@ internal fun RhythmViewModel.recordAudio(id: Int, punch: PunchIn?) {
                     stopAudioRecording()
                     break
                 }
-                if (st[0] > 1.5f) {  // full (or the transport stopped): the take ends by itself
-                    endTake(full = seconds.takeIf { st[1] >= (seconds - 1) * OfflineExport.SAMPLE_RATE.toFloat() })
+                // Sung already, never shorter than it was: a tempo sped up cuts nothing.
+                seconds = if (waiting) room() else maxOf(seconds, room())
+                val isFull = st[1] >= (seconds - 1) * OfflineExport.SAMPLE_RATE.toFloat()
+                if (st[0] > 1.5f || (!waiting && isFull)) {  // full (or the transport stopped): the take ends by itself
+                    endTake(full = seconds.takeIf { isFull })
                     break
                 }
                 kotlinx.coroutines.delay(50)

@@ -28,15 +28,16 @@ object ProjectJson {
      * brought to the calibrated one, so that the riff written into it later does not cover the song.
      * Nothing changes to what is heard (it is silent); a 303 that plays keeps its volume, and so does a
      * ready-made sound calibrated at that very level (« Bulle », lot C18T-62), whatever its tuning, and that
-     * sound with a few knobs turned since (P-11, N-1-62-1): one nearer to it than to the 303 as it starts.
+     * sound with a few knobs turned since (P-11, N-1-62-1): one nearer to it than to the 303 as it starts, or half-way.
      */
     internal fun Project.quietUnusedAcid(): Project {
         if (acid.steps.any { it.gate } || scenes.any { s -> s.acid.steps.any { it.gate } }) return this
         fun AcidSound.readyMade() = SoundLibrary.ACID.any { it.sound.copy(tuning = tuning) == this }
         fun AcidSound.knobs() = copy(tuning = 0f, level = 0f).values()
         fun AcidSound.turnedFrom(other: AcidSound) = knobs().indices.count { knobs()[it] != other.knobs()[it] }
-        fun AcidSound.fromReadyMade() = readyMade() ||
-            SoundLibrary.ACID.any { it.sound.level == AcidSound.OLD_LEVEL && turnedFrom(it.sound) < turnedFrom(AcidSound()) }
+        // As near to both: half of its knobs (three) are still the ready-made sound's; another sound of that time has none or one.
+        fun AcidSound.nearer(made: AcidSound) = turnedFrom(made).let { it < turnedFrom(AcidSound()) || (it == turnedFrom(AcidSound()) && it <= 3) }
+        fun AcidSound.fromReadyMade() = readyMade() || SoundLibrary.ACID.any { it.sound.level == AcidSound.OLD_LEVEL && nearer(it.sound) }
         fun AcidPattern.quiet() = if (sound.level == AcidSound.OLD_LEVEL && !sound.fromReadyMade()) copy(sound = sound.copy(level = AcidSound.DEFAULT_LEVEL)) else this
         return copy(acid = acid.quiet(), scenes = scenes.map { it.copy(acid = it.acid.quiet()) })
     }

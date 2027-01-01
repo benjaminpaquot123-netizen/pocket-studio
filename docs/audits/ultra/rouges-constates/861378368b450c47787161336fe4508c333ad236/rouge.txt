@@ -1,0 +1,4 @@
+parent: e27cceab21ea4e2e7548a912284218e824eb765c
+test: P26EffectsNameTest#theCardUnderTheSoundNamesTheTrack
+rejoué : 2027-01-01, arbre de travail au contenu du commit e27cceab21ea4e2e7548a912284218e824eb765c, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s)
+- theCardUnderTheSoundNamesTheTrack : « java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [Pour : Mélodie]) » (lu : « Pour : Lead »)

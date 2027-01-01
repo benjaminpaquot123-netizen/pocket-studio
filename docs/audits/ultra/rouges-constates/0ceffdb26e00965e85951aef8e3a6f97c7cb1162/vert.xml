@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.audiotracks.P24PageVoixTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2027-01-01T16:53:11.704Z" hostname="vm" time="12.006">
+  <properties/>
+  <testcase name="control_aTakePlayedOnceShowsNoLoop" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="8.296"/>
+  <testcase name="aLoopOfHalfABarIsLit" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.341"/>
+  <testcase name="theChoiceInPlaceIsInSightInArabic" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.663"/>
+  <testcase name="myTakeTouchedShowsItsActionsInBigLetters" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.486"/>
+  <testcase name="myTakeTouchedShowsItsActions" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.263"/>
+  <testcase name="aLoopOfThreeBarsIsLit" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.172"/>
+  <testcase name="theChoiceInPlaceIsInSight" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.26"/>
+  <testcase name="aStartInsideABarIsLit" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.315"/>
+  <testcase name="control_aChoiceOfferedIsLitAlone" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.19"/>
+  <testcase name="aStartOnBarElevenIsLit" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.163"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P24PageVoixTest.aLoopOfHalfABarIsLit
+BenchPristine: Compose's state pump revived before P24PageVoixTest.theChoiceInPlaceIsInSightInArabic
+BenchPristine: Compose's state pump revived before P24PageVoixTest.myTakeTouchedShowsItsActionsInBigLetters
+BenchPristine: Compose's state pump revived before P24PageVoixTest.myTakeTouchedShowsItsActions
+BenchPristine: Compose's state pump revived before P24PageVoixTest.aLoopOfThreeBarsIsLit
+BenchPristine: Compose's state pump revived before P24PageVoixTest.theChoiceInPlaceIsInSight
+BenchPristine: Compose's state pump revived before P24PageVoixTest.aStartInsideABarIsLit
+BenchPristine: Compose's state pump revived before P24PageVoixTest.control_aChoiceOfferedIsLitAlone
+BenchPristine: Compose's state pump revived before P24PageVoixTest.aStartOnBarElevenIsLit
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

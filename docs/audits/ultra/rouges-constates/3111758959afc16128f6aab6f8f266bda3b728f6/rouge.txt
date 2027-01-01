@@ -1,0 +1,3 @@
+parent: eb9a9bfbe41fbddce2ae37f994068345f1cb5230
+test: P24PageVoixTest#aStretchedLoopSaysWhatRecalerIsFor
+rejoué : 2027-01-01, arbre de travail au commit eb9a9bfbe41fbddce2ae37f994068345f1cb5230, gradle-file.sh, la classe entière : 18 tests dans la classe, 1 rouge : aStretchedLoopSaysWhatRecalerIsFor : « java.lang.AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'audio_stretched_0') » ; vert.xml : la même classe rejouée avec la correction de 3111758959afc16128f6aab6f8f266bda3b728f6

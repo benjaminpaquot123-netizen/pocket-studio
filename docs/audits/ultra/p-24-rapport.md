@@ -1,5 +1,5 @@
 # P-24 : rapport (voix et pistes audio)
-Branche `eq/p-24`, base `731fa005c24812084d938644a1f0c4355fca087d`. Dernier code : `fcfb63fd068225de9b969dbda234bb763371c89f`.
+Branche `eq/p-24`, base `731fa005c24812084d938644a1f0c4355fca087d`. Dernier code : `717f385ef30a34463fda2620cbdd17b6cbf37c22`.
 État : 19 points ; 14 tentés, dont 1 partiel ; 2 déjà faits ; 3 non pris.
 
 tests: P24DernierCoupTest, P24FeuilleMicroTest, P24GuideOuvertTest, P24MotDeLaPriseTest, P24NiveauRefaitTest, P24PackIllisibleTest, P24PageVoixTest, P24RecalerEnJouantTest, P24VolumeApresNormaliserTest
@@ -111,6 +111,8 @@ chemin: Enregistrer, pendant la prise, ↶ | test: P24DernierCoupTest#theArrowSa
 - `6c155f71a0` docs: P-24, the word of a take turned down
 - `7c050b41cf` docs: red seen for the last green of P-24
 - `fcfb63fd06` test: P-24's tests check the words of the stretched loop, the permission's wait and the second sheet
+- `c348ab294f` docs: P-24 report
+- `717f385ef3` test: the four lit chips of the voice page are named for what they are
 
 Preuves des rouges : `docs/audits/ultra/rouges-constates/<sha du vert>/`, une par vert gardé (19), chacun rejoué pour de vrai, la classe entière, sur son parent puis avec la correction.
 
@@ -118,7 +120,7 @@ Trois verts annulés et refaits, sans réécrire l'histoire :
 - `5e711f73e3` ne compilait pas (un import oublié) : annulé avec `82dae2756f`, qui le suivait ; refaits en `2495a7c2c8` et `5e1dae7da6`.
 - `92a21ac60c` ne rendait pas son test vert : le test montait le volume à 2,2, où cette voix monte encore. Annulé (`b826afb51e`), test corrigé (`04ee89b64a`), refait en `e0860e6e45`.
 
-V2-251 : le rouge de `theChoiceInPlaceIsInSight` s'arrête avant la question du défilement (aucune puce allumée). La partie « en vue » a été vérifiée à part : défilement retiré à la main, le test rougit en français et en arabe (essai non gardé).
+V2-251 : le rouge de `theChoiceInPlaceIsInSight` s'arrête avant la question du défilement (ni le début ni la boucle n'étaient allumés : 2 puces sur 4). La partie « en vue » a été vérifiée à part : défilement retiré à la main, le test rougit en français et en arabe (essai non gardé).
 
 ## Ancien test changé
 - `RepMotsAudioTracksTest` : le bord gauche se mesure à la rangée qui défile, plus à chaque puce. Phrase qui le remplace : V2-251, « Sous « Joue », je vois quel choix est en place avant de toucher. » Le haut et le bas restent vérifiés comme avant.
@@ -131,7 +133,7 @@ V2-251 : le rouge de `theChoiceInPlaceIsInSight` s'arrête avant la question du 
 - **V2-354, mode complet** (`ui/AppRootTabVoice.kt`, interdit) : 360 × 780 dp, Guide ouvert, à 1,0 et à 1,3, la page n'a plus aucune hauteur et « Fichier son » fait 0 px. Voulu : `voicePageScrollsWhole()` vrai aussi quand il reste moins de 200 dp environ ; à 1,3, les onglets de `AppRootTabAudio.kt` (l. 129) doivent aussi céder de la place.
 
 ## À savoir
-- V2-253 a demandé quatre paires, C18-rythme-374, V2-355 et V2-358 deux chacune : les relectures neuves y avaient trouvé des cas oubliés.
+- V2-253 a demandé quatre paires gardées, plus une annulée ; C18-rythme-374, V2-355 et V2-358 deux chacune : les relectures neuves y avaient trouvé des cas oubliés.
 - « Volume au max » peut faire descendre une prise (trop forte pour son volume, ou fichier au-dessus de -1 dBFS). L'appli dit alors « Ta prise est moins forte : elle ne sature pas. »
 - Les tests ajoutés après coup (commits `test:`) n'ont pas de rouge commité. L'attente de la permission du micro et le conseil sur la feuille « Où va ta prise » ont été vérifiés en retirant leur ligne à la main : les deux tests rougissent (essai non gardé).
 - **`P44OpeningTest` est instable, sans rapport avec ce lot** : il écrit son journal de prise sans attendre la fin, puis le relit ailleurs. Sur la base `731fa005c2` : 14 passages verts sur 14, mais 3 tests rouges, même message vide, dès que l'écriture est ralentie de 300 ms. Voulu : `.get()` après `j.write(…)`, `P44OpeningTest.kt`, l. 173 ; avec lui, tout est vert malgré la même lenteur.
@@ -140,7 +142,7 @@ V2-251 : le rouge de `theChoiceInPlaceIsInSight` s'arrête avant la question du 
 - Appli, P24 et classes des fichiers touchés (`7c050b41cf`) : 920 tests, 4 rouges : deux `CountWordsTest` (base), `P44OpeningTest#aPadTooBigForTheMemoryIsNotSaidUnreadable` et `P57FermeSansMemoireTest#aMarkCutShortStillSaysIt` (instables).
 - `:project-model:test` en entier (`7c050b41cf`) : 2 727 tests, 0 rouge, 1 sauté (`VoiceNotesFileCheck`, pas du lot).
 - `scripts/bench/garde-transverse.sh` (`7c050b41cf`) : verte, 48 classes, 757 tests.
-- Depuis, deux fichiers de tests seulement ont changé. Rejoué sur `fcfb63fd06` : P24, `P44OpeningTest` et `P57FermeSansMemoireTest` : 89 tests, 0 rouge.
+- Depuis, deux fichiers de tests seulement ont changé. Rejoué sur `fcfb63fd06` : P24, `P44OpeningTest` et `P57FermeSansMemoireTest` : 89 tests, 0 rouge. Puis un seul libellé de `P24PageVoixTest` a changé (`717f385ef3`) : classe rejouée, verte.
 - `scripts/bench/selftest.sh` sur `fcfb63fd06` : vert, 401 verts, 0 rouge, 168 sautés (liste connue du banc).
 - Pas vu : aucun siège IA, aucun balayage du tuto, rien sur un vrai téléphone.
 

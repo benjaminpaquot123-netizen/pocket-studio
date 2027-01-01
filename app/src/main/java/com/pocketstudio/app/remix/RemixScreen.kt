@@ -1630,6 +1630,11 @@ fun SongTracksCard(
                     Modifier.size(10.dp).background(stemColor(i), androidx.compose.foundation.shape.CircleShape),
                 )
                 Text(StemStore.label(Demucs.STEMS[i]), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                // V2-218: the slider's value, in writing.
+                Text(
+                    com.pocketstudio.model.i18n.percent((m.volume * 100).roundToInt()), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
+                    modifier = Modifier.testTag("song_stem_value_$i"),
+                )
                 com.pocketstudio.app.ui.MuteToggle(m.mute, StemStore.label(Demucs.STEMS[i]), "song_stem_mute_$i") { toggleMute(i) }
                 com.pocketstudio.app.ui.SoloToggle(m.solo, StemStore.label(Demucs.STEMS[i]), "song_stem_solo_$i", color = Neon.Acid) { toggleSolo(i) }
             }

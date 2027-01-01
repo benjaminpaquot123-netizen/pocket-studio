@@ -92,4 +92,26 @@ class P25GesteCourtTest {
         vm.stop()
         pass(500)
     }
+
+    /** The song goes on to its next part, the screen with it: the gesture made in the part before still comes back in one touch. */
+    @Test
+    fun aGestureIsUndoneInOneTouchOnceTheSongWentOnToItsNextPart() {
+        val vm = armed()
+        val other = 1
+        vm.session.showQuietly { it.switchScene(other).switchScene(0) }
+        val before = vm.project.value
+        vm.setChannelPan(2, 0.4f)
+        val after = vm.project.value
+        assertEquals(1, after.automation.size)
+        vm.session.showQuietly { it.switchScene(other) }
+        vm.undo()
+        assertEquals("one touch of ↶", 0f to 0, pan(vm) to vm.project.value.automation.size)
+        assertEquals(before, vm.project.value.switchScene(0))
+        vm.session.showQuietly { it.switchScene(other) }
+        vm.redo()
+        assertEquals("one touch of ↷", 0.4f to 1, pan(vm) to vm.project.value.automation.size)
+        assertEquals(after, vm.project.value.switchScene(0))
+        vm.stop()
+        pass(500)
+    }
 }

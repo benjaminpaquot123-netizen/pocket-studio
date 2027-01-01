@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -167,7 +168,8 @@ internal fun recordChoiceOrder(@Suppress("UNUSED_PARAMETER") first: TakeSource?,
 private fun Choice(icon: ImageVector, label: String, tag: String, onClick: () -> Unit) {
     OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag(tag)) {
         Icon(icon, contentDescription = null, Modifier.size(20.dp), tint = Neon.Red)
-        WholeWordsText("  $label", textAlign = TextAlign.Start, modifier = Modifier.weight(1f))
+        // V2-226: the gap is the button's, not two spaces that only the first line had.
+        WholeWordsText(label, textAlign = TextAlign.Start, modifier = Modifier.weight(1f).padding(start = 8.dp))
     }
 }
 

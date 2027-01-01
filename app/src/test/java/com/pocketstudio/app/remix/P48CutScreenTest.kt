@@ -146,6 +146,38 @@ class P48CutScreenTest {
         assertTrue("no act of the user's", !again.canUndo)
     }
 
+    /** S-39-6: an answer found while away is read on coming back, a stem never cut looking for its first cuts or not. */
+    @Test
+    fun attacksNotFoundAreStillSaidOnComingBack() {
+        val board = Slow(SongCuts("song"))
+        val model = CutTestKit.model(SongCuts("song"))
+        show(board, model)
+        pick(AutoCut.Attacks)
+        compose.runOnIdle { model.switchStem(DRUMS) }
+        compose.waitForIdle()
+        board.answer(VOCALS_STEM, AutoCut.Attacks, emptyList())
+        compose.runOnIdle { model.switchStem(VOCALS_STEM) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("cut_message").assertTextContains("Aucune coupe trouvée", substring = true)
+    }
+
+    /** S-39-7: found after the stem was left for one already cut: kept all the same. */
+    @Test
+    fun firstCutsFoundOnceTheStemWasLeftAreThereOnComingBack() {
+        val cuts = SongCuts("song", listOf(StemCuts(DRUMS, listOf(CutPiece(0L, bar), CutPiece(bar, 2 * bar)))))
+        val board = Slow(cuts)
+        val model = CutTestKit.model(cuts)
+        show(board, model)
+        val mode = board.asked.keys.single().second
+        compose.runOnIdle { model.switchStem(DRUMS) }
+        compose.waitForIdle()
+        board.answer(VOCALS_STEM, mode, phrases)
+        compose.runOnIdle { model.switchStem(VOCALS_STEM) }
+        compose.waitForIdle()
+        assertEquals("looked for again", 1, board.asked.values.sumOf { it.size })
+        assertEquals(phrases.map { it.first to it.last + 1 }, model.pieces.map { it.start to it.end })
+    }
+
     /** S-46-1: « Je touche « Boucle » puis ↶ : le son s'arrête de tourner aussi. » */
     @Test
     fun theLoopTakenBackGoesRoundNoMore() {

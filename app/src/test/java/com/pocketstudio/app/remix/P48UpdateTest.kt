@@ -177,7 +177,7 @@ class P48UpdateTest {
         v.send(piece(0, 2), StemDestination.Pad())
         assertTrue("the sound is being prepared", v.board.state.value.busy != null)
         v.reopen()
-        assertEquals("L'appli s'est fermée pendant l'envoi : le son n'est pas posé. Envoie-le à nouveau.", v.message())
+        assertEquals("L'envoi a été interrompu : le son n'est pas posé. Envoie-le à nouveau.", v.message())
         // Said once; a send that ended is not one cut short.
         v.reopen()
         assertNull(v.message())
@@ -196,7 +196,7 @@ class P48UpdateTest {
         compose.runOnIdle { v.board.sendPieces(listOf(piece(0, 2), piece(2, 4)), StemDestination.Pad()) }
         compose.waitForIdle()
         v.reopen()
-        assertEquals("L'appli s'est fermée pendant l'envoi : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.", v.message())
+        assertEquals("L'envoi a été interrompu : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.", v.message())
     }
 
     /** S-t1803-2, first half: « Garde l'ancien » s'en va dès que j'ai remis le bout dans le Live. */

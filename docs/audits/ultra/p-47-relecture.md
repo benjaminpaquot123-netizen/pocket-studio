@@ -1,6 +1,6 @@
 # P-47 : relecture neuve
 
-relu : db71934a8c8cd4e24fb55bf4c366bcd472833611
+relu : e343f3ed93ddfdaecbbf08baf8a6230e4d276c2b
 Faite par des lecteurs neufs, en lecture seule : un premier sur le lot, un second sur `90d3ae4a67` (lot entier), puis les corrections jusqu'à `8de3382504`, puis `475d176501`, le dernier code. Après ce commit, seuls des textes et des preuves ont changé, relus par le correcteur et non par le lecteur neuf. Les rouges ont été rejoués par le correcteur, sur le parent de chaque vert, dans un arbre à part.
 
 ## Trouvailles

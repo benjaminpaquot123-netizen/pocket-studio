@@ -37,6 +37,33 @@ class P31FavorisTest {
         return SoundLibraryViewModel(app)
     }
 
+    /** S-n10-4: « Une ☆ refusée me dit pourquoi, et une ☆ d'un son disparu ne compte plus. » */
+    @Test
+    fun theStarOfASoundGoneFromItsPackTakesNoRoom() {
+        installPack(listOf("s0"))
+        val vm = starred(List(SoundMarks.MAX_FAVORITES) { "pack:mine/s$it" })
+        vm.toggleFavorite(SoundRef.Kit(3))
+        assertTrue("one more star fits: ${vm.favorites.value.take(2)}", "kit:3" in vm.favorites.value)
+        assertEquals("nothing said", null, ShadowToast.getTextOfLatestToast())
+    }
+
+    @Test
+    fun theStarOfADeletedSoundOfMineTakesNoRoom() {
+        val vm = starred(List(SoundMarks.MAX_FAVORITES) { "mine:gone$it" })
+        vm.toggleFavorite(SoundRef.Kit(3))
+        assertTrue("one more star fits: ${vm.favorites.value.take(2)}", "kit:3" in vm.favorites.value)
+    }
+
+    @Test
+    fun theLastStarOfAllRefusedSaysWhy() {
+        val all = List(SoundMarks.MAX_KEPT) { "pack:gone/s$it" }
+        val vm = starred(all)
+        vm.toggleFavorite(SoundRef.Kit(3))
+        assertEquals("control: refused", all.size, vm.favorites.value.size)
+        val said = ShadowToast.getTextOfLatestToast().orEmpty()
+        assertTrue("it says why: « $said »", "favoris" in said && "${SoundMarks.MAX_KEPT}" in said)
+    }
+
     /** V1-168: « Annuler » puts the star back where it was. */
     @Test
     fun aStarGivenBackIsWhereItWas() {

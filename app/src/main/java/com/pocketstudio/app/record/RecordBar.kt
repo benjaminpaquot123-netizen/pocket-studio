@@ -336,7 +336,7 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
                 RecDot()
                 TakeWords(ui, take, Modifier.weight(1f).height(height - LOW_PAD))
                 val side = undoLastWidth(undoLastWord(take.source), ui, take, width - LOW_EDGE * 2 - REC_DOT - lowStopWidth() - LOW_GAP * 3, height - LOW_PAD)
-                UndoLast(ui, undoLastWord(take.source), side, actions)
+                UndoLast(ui, take.source, side, actions)
             }
             Button(
                 onClick = actions.record,
@@ -383,8 +383,8 @@ private fun undoLastStyle() = MaterialTheme.typography.labelSmall.tight()
 
 /** SONS-56: the last note or hit played comes off, the take going on. Always there while it records (greyed until something is played): nothing moves under the finger. */
 @Composable
-private fun UndoLast(ui: RecordBarUi, word: String, width: Dp, actions: RecordBarActions) {
-    val said = tr("Annuler la dernière note jouée")
+private fun UndoLast(ui: RecordBarUi, source: TakeSource, width: Dp, actions: RecordBarActions) {
+    val said = if (source == TakeSource.KEYS) tr("Annuler la dernière note jouée") else tr("Annuler le dernier coup joué")
     androidx.compose.material3.TextButton(
         onClick = actions.undoLast, enabled = ui.canUndoLast,
         shape = RoundedCornerShape(14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
@@ -394,7 +394,7 @@ private fun UndoLast(ui: RecordBarUi, word: String, width: Dp, actions: RecordBa
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, Modifier.size(18.dp))
             // V2-358: what goes, said under the arrow as « Arrêter » is under ■.
-            WholeWordsText(word, style = undoLastStyle(), textAlign = TextAlign.Center, minScale = COUNT_IN_LEAST)
+            WholeWordsText(undoLastWord(source), style = undoLastStyle(), textAlign = TextAlign.Center, minScale = COUNT_IN_LEAST)
         }
     }
 }

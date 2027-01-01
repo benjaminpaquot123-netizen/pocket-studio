@@ -52,6 +52,7 @@ internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: Audi
     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, source.name) }
     padSamples.register(prepared)
     made(sample.file)
+    levelAfterEdit(source)?.let { takeLevels[sample.file] = it }
     val known = touched.otherTakes.map { it.file }.toSet()
     session.edit { p ->
         val t = p.audioTracks.firstOrNull { it.id == touched.id } ?: return@edit p
@@ -72,6 +73,15 @@ internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: Audi
     pushAudio()
     pruneSounds()
 }
+
+/**
+ * How much louder than sung [source] was made, for the sound an edit makes of it: a cut or recalled voice stays as loud,
+ * and the bar sung again into it still comes at its level (C18-rythme-378). Null when nothing says it: a voice that
+ * looks normalised, the app opened again since.
+ */
+private suspend fun RhythmViewModel.levelAfterEdit(source: AudioClip): Float? = takeLevels[source.file]
+    ?: withContext(Dispatchers.Default) { runCatching { AudioEdits.peak(padSamples.read(source.file)) }.getOrNull() }
+        ?.takeUnless { AudioEdits.looksNormalized(it, source.gain) }?.let { 1f }
 
 /**
  * « Recaler sur le tempo »: a take recorded at another tempo stretched to the project's, its
@@ -105,9 +115,6 @@ internal fun RhythmViewModel.realignTakeBody(id: Int) {
         putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate), made) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }
     }
 }
-
-/** Loudest point at -1 dBFS. */
-internal fun RhythmViewModel.normalizeAudioBody(id: Int) = editClipAudio(id, tr("Normalisation")) { AudioEdits.normalize(it) }
 
 internal fun RhythmViewModel.reverseAudioBody(id: Int) = editClipAudio(id, tr("Inversion")) { AudioEdits.reverse(it) }
 

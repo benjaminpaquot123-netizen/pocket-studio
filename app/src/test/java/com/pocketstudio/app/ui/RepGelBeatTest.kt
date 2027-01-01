@@ -87,7 +87,7 @@ class RepGelBeatTest {
         vm.session.edit {
             it.copy(
                 scenes = listOf(Scene("A", DrumPattern(steps = 64), label = "Intro"), Scene("B", DrumPattern(steps = 64), label = "Refrain")),
-                song = listOf(SongPart(0), SongPart(1)),
+                song = listOf(SongPart(1), SongPart(1)),
             ).sanitized()
         }
         compose.setContent { PocketStudioTheme { Box(Modifier.width(width.dp)) { PositionStrip(vm, tempoOpen = false, setTempoOpen = {}) } } }
@@ -123,5 +123,27 @@ class RepGelBeatTest {
         vm.togglePlay()
         idle(600)
         assertEquals("mes. 1/8", bar())
+    }
+
+    /** The letters doubled on a narrow phone, in every language: whatever is said, its figures are whole. */
+    @Test
+    @Config(qualifiers = "w320dp-h640dp", fontScale = 2f)
+    fun inBigLettersTheFiguresStayWhole() {
+        playing(width = 320)
+        for (everyday in listOf(false, true)) for (l in Lang.entries) {
+            I18n.everyday = everyday
+            I18n.lang = l
+            assertTrue("${l.code}, simple $everyday: ${bar()}", Regex("4(\\.2)?/8").containsMatchIn(movedTo(3 * 16 + 4)))
+        }
+    }
+
+    @Test
+    fun everyLanguageSaysTheBeat() {
+        playing()
+        for (everyday in listOf(false, true)) for (l in Lang.entries) {
+            I18n.everyday = everyday
+            I18n.lang = l
+            assertTrue("${l.code}, simple $everyday: ${bar()}", "4.2/8" in movedTo(3 * 16 + 4))
+        }
     }
 }

@@ -304,7 +304,7 @@ fun AppRoot() {
             }
         }
     }
-    TakeLoopOver(kept)
+    TakeLineOver(kept)
     DoneLine(kept)
     NoticeOver(kept)
     LabelsOver(kept)
@@ -347,3 +347,24 @@ private fun PhoneLibrary(rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel) 
         sounds.troubleRead()
     }
 }
+
+/** The line of a take that grows its loop. */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.TakeLineOver(shell: Shell) {
+    val rhythmVm = shell.rhythmVm
+    // V2-357: read, it goes by itself; it lies over the tracks' buttons.
+    val grown by rhythmVm.takeLoopGrown.collectAsStateWithLifecycle()
+    val taking by rhythmVm.recording.collectAsStateWithLifecycle()
+    LaunchedEffect(grown, taking) {
+        if (!grown || !taking) return@LaunchedEffect
+        delay(TAKE_LINE_MS)
+        rhythmVm.dismissTakeLoop()
+    }
+    // R-35-bandeau: in the largest texts the line hid « Arrêter »; its letters stop growing where it still fits above it.
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val fitting = androidx.compose.ui.unit.Density(density.density, minOf(density.fontScale, TAKE_LINE_LETTERS))
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides fitting) { TakeLoopOver(shell) }
+}
+
+private const val TAKE_LINE_MS = 12_000L
+private const val TAKE_LINE_LETTERS = 1.15f

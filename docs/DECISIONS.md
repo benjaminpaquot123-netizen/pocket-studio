@@ -2433,3 +2433,4 @@
 - 2026-12-31 · Le paquet 55 entre bien que la porte finisse « ROUGE : n'entre pas » : CI 1253 verte 23/23, seul motif 942 captures périmées contre 921 au paquet 54 (précédents : paquets 49, 52 et 53). Les 21 de plus n'ont pas été regardées ; REP-CAPTURES doit les regarder avant de les réenregistrer. Aucun script changé. Retour arrière : `git revert -m 1` de la fusion.
 - 2026-12-31 · P-57 ajoutée à PAQUET-56 déjà ouvert (raison : elle contient P-14, P-41 et P-08, et corrige leurs rouges de textes ; retour arrière : la laisser au paquet 57) ; P-55 ouverte dans la place libre, plafond de deux tenu.
 - 2027-01-01 · lot « 40 » (p) : 16 décision(s) dans `docs/decisions/p-40.md`
+- 2027-01-01 · lot « 36 » (p) : 11 décision(s) dans `docs/decisions/p-36.md`

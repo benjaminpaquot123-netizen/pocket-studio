@@ -109,8 +109,24 @@ P-31, premier pré-vol RECALÉ pour deux raisons de forme, toutes deux de ce paq
 ## Balayages du tuto par lot
 P-55, P-26, P-21 et P-65, chacun sur sa branche relayée : 0 bloqué, 0 grave, 27 finitions. Le balayage de la tête finale reste à jouer.
 
+## P-11
+Relu dans `EN-COURS.md` de l'intégration le 2027-01-02 à 03:35Z (`506b700600`) : « P-11 n'entre pas ». Le paquet part sans lui.
+
+## Rouges sur la tête à seize lots
+`e160dcaf23`, remèdes compris : 140 tests, 5 rouges, 2 sautés (`drive`). `P44OpeningTest`, `P57*` et les autres classes annoncées sont vertes. Les deux premiers commits et le dernier sont mesurés : vert sur le parent, rouge sur le commit. `CountWordsTest` était déjà rouge avant les siens, pour d'autres phrases (dont `RvmPackImport.kt:113`, réparée depuis) : ce qui est constaté, c'est que chaque phrase fautive y apparaît avec le commit nommé. Le parent de `8cc94bff79` ne compile pas ; sa phrase est absente du commit d'avant par lecture.
+
+| Rouge | Commit | Lot |
+|---|---|---|
+| `PieceSheetTest#deletingAPieceASongUsesTakesNothingOutOfTheSong` | `294391375a` | REP-GEL |
+| `Coquille2SeatTest#p6_aTakeInABrickIsCountedAtTheLengthHeard` | `28ef308ebc` | REP-GEL |
+| `CountWordsTest#everyCountHasItsFormsInEveryLanguage` | `8cc94bff79` puis `f38aa9f7f0` (cinq formes chacun) | P-44 |
+| `CountWordsTest#aCountedWordGoesThroughThePluralRule` | `997dc4b268` | P-20 |
+| `P20HelpLabelsTest#structure` | `e4b9df2035` avec P-20 (vert sans ce commit, rouge avec) | P-17 et P-20 ensemble |
+
 ## Juge
 1175 au départ ; 1191 mesuré sur la pile entière des relais (`5f54083094`) : 16 « rouge sans vert ». Quatorze viennent de REP-GEL et P-55, deux de P-48 (`6f8486b385`, `9e2f68dea0`). Treize des quatorze sont un même test rouge réécrit plusieurs fois : le vert existe, il n'en ferme qu'un. Impayables tels quels, rien n'a été fabriqué.
+
+À seize lots, sur `e160dcaf23` : **1207** = 1175 + 16 fusions sans trace, que le morceau « traces » doit solder, + les mêmes 16 « rouge sans vert ».
 
 ## Remèdes de tests
 Trois passages de 85 tests chacun : `P44OpeningTest` et les classes `P57*` vertes les trois fois ; seul rouge, `P20HelpLabelsTest#structure` ci-dessus.

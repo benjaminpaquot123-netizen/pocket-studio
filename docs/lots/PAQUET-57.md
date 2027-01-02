@@ -77,3 +77,37 @@ Joué une fois sur l'arbre de `5f54083094` (les seize lots) : `I18nCatalogTest` 
 | `PieceSheetTest#deletingAPieceASongUsesTakesNothingOutOfTheSong` | l'écran dit « Pad A5 du Live », le test attend « Pad 5 » | `294391375a`, REP-GEL |
 | `CountWordsTest#everyCountHasItsFormsInEveryLanguage` | dix pluriels absents en polonais et en arabe | `f38aa9f7f0` et `8cc94bff79`, P-44 |
 | `CountWordsTest#aCountedWordGoesThroughThePluralRule` | `LivePadsCard.kt:130`, « Pas moins de %1$d pads » | `997dc4b268`, P-20 |
+
+Sur les 156 classes de tests neuves ou changées des seize lots, même arbre : 569 tests, 568 verts, un rouge non annoncé, `P20HelpLabelsTest#structure` : l'étiquette d'aide « projets » couvre 15 % du bouton d'enregistrement (limite 13,5 %). Il revient à chaque passage (3 sur 3) et il est vert sur P-20 seul (`db2024531f`) : il naît donc du mélange. Commit fautif en cours de mesure.
+
+## Entrées par le portail
+Un lot à la fois, pré-vol PRÊT pour chacun après ses bases.
+
+| Lot | Fusion dans le paquet |
+|---|---|
+| P-55 | `862b682fdc` |
+| P-47 | `23fd05eda1` |
+| P-44 | `bf80e7eca4` |
+| P-58 | `60036e117e` |
+| REP-GEL | `b7e11d8bb5` |
+| P-24 | `f6f1be6f77` |
+| REP-GEL-2 | `32cba93428` |
+| P-17 | `8cde86b854` |
+| P-48 | `6b791f6535` |
+| P-25 | `8b6eeaa5a6` |
+| P-23 | `b936f3d50d` |
+| P-20 | `7c6e82b32d` |
+| P-26 | `3eed1967ec` |
+| P-21 | `531d26701b` |
+
+P-47 a d'abord été refusé quand trois lots étaient présentés ensemble : ligne gardée dans `registre-echecs.tsv`, puis passé seul. P-48 : la branche distante `eq/p-zones` était signalée ; le chef a dit de la garder, pour elle seule.
+
+## Juge
+1175 au départ ; 1191 mesuré sur la pile entière des relais (`5f54083094`) : 16 « rouge sans vert ». Quatorze viennent de REP-GEL et P-55, deux de P-48 (`6f8486b385`, `9e2f68dea0`). Treize des quatorze sont un même test rouge réécrit plusieurs fois : le vert existe, il n'en ferme qu'un. Impayables tels quels, rien n'a été fabriqué.
+
+## Remèdes de tests
+Trois passages de 85 tests chacun : `P44OpeningTest` et les classes `P57*` vertes les trois fois ; seul rouge, `P20HelpLabelsTest#structure` ci-dessus.
+
+## Dettes notées à l'entrée
+- Verts `983ae6a414` et `45b013ccd1` de P-25 : leur parent ne compile pas seul, pas de rouge rejouable.
+- Verts de P-24 sans preuve (`92a21ac60c`, `82dae2756f`, `5e711f73e3`) : annulés et refaits avec preuve (`e0860e6e45`, `5e1dae7da6`, `2495a7c2c8`).

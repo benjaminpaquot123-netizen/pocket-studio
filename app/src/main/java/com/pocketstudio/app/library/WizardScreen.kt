@@ -76,7 +76,9 @@ import com.pocketstudio.ui.FoldSection
 import com.pocketstudio.app.sounds.SoundLooks
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
@@ -100,6 +102,11 @@ import com.pocketstudio.ui.pillColors
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.SectionLabel
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.launch
 
 class WizardActions(
     val close: () -> Unit = {},
@@ -343,7 +350,7 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                     ) { Text(if (ui.creating) tr("Préparation…") else tr("Créer tout de suite avec les choix conseillés"), textAlign = TextAlign.Center) }
                 }
                 when (val current = ui.current) {
-                    StarterWizard.Step.Style -> StyleStep(ui.styleId, chosenIn, { chosenIn = it }, chosenCard, packs, actions, searching, { searching = it }, searchAtTop, room = Modifier.weight(1f, fill = false))
+                    StarterWizard.Step.Style -> StyleStep(ui.styleId, chosenIn, { chosenIn = it }, chosenCard, packs, actions, searching, { searching = it }, searchAtTop, stepScroll.interactionSource, room = Modifier.weight(1f, fill = false))
                     StarterWizard.Step.Mood -> {
                         LengthChoice(ui, style!!, actions)
                         MoodStep(style, ui.mood, packs, actions)
@@ -449,19 +456,26 @@ private fun StepProgress(step: Int, total: Int) {
     }
 }
 
-/** Brings [content] whole on the screen once the fold it stands in has finished opening (it slides until then). */
+/**
+ * Brings [content] whole on the screen once the fold it stands in has finished opening (it slides until then). Given up as
+ * soon as [takenOver] returns: the finger that moves the page, or opens a card, decides where the page is.
+ */
 @Composable
-private fun RevealOnceOpen(content: @Composable () -> Unit) {
+private fun RevealOnceOpen(takenOver: suspend () -> Unit, content: @Composable () -> Unit) {
     val whole = remember { BringIntoViewRequester() }
     var top by remember { mutableStateOf(0f) }
     androidx.compose.runtime.LaunchedEffect(Unit) {
-        var last = Float.NaN
-        var since = 0L
-        var still = false
-        while (!still) androidx.compose.runtime.withFrameNanos { now ->
-            if (top != last) { last = top; since = now } else still = now - since > 100_000_000
+        val reveal = launch {
+            var last = Float.NaN
+            var since = 0L
+            var still = false
+            while (!still) androidx.compose.runtime.withFrameNanos { now ->
+                if (top != last) { last = top; since = now } else still = now - since > 100_000_000
+            }
+            whole.bringIntoView()
         }
-        whole.bringIntoView()
+        takenOver()
+        reveal.cancel()
     }
     Box(Modifier.bringIntoViewRequester(whole).onGloballyPositioned { top = it.positionInRoot().y }) { content() }
 }
@@ -470,7 +484,8 @@ private fun RevealOnceOpen(content: @Composable () -> Unit) {
 @Composable
 private fun StyleStep(
     chosen: String?, chosenIn: String?, setChosenIn: (String?) -> Unit, chosenCard: BringIntoViewRequester,
-    packs: PacksUi, actions: WizardActions, searching: Boolean, setSearching: (Boolean) -> Unit, searchAtTop: Boolean, room: Modifier,
+    packs: PacksUi, actions: WizardActions, searching: Boolean, setSearching: (Boolean) -> Unit, searchAtTop: Boolean,
+    page: androidx.compose.foundation.interaction.InteractionSource, room: Modifier,
 ) {
     // V1-106: a style found by its name, whatever its family. The field takes the place of the first words.
     var query by rememberSaveable(searching) { mutableStateOf("") }
@@ -537,7 +552,7 @@ private fun StyleStep(
         androidx.compose.runtime.LaunchedEffect(Unit) { androidx.compose.runtime.withFrameNanos {}; here = true }
         val shownCard: @Composable (StarterWizard.Style, String) -> Unit = { s, f ->
             val reveal = remember { searchAtTop && here && s.id == stylesIn(f).first().id }
-            if (reveal) RevealOnceOpen { card(s, f) } else card(s, f)
+            if (reveal) RevealOnceOpen({ merge(page.interactions.filter { it is DragInteraction.Start }, snapshotFlow { touched }.drop(1)).first() }) { card(s, f) } else card(s, f)
         }
         StyleFamiliesIn("wizard", shownCard, open = setOfNotNull(family), calm = com.pocketstudio.app.settings.observedSettings().simpleMode) { gone ->
             // V2-122: the excerpt of a style folded away stops, its ■ is out of sight. Asked again, it stops, and what

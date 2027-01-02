@@ -84,7 +84,7 @@ class C18t85GelTest {
 
     /**
      * How many notes the first instrument is left with in the part heard now, once [act] is done. [follow]: the
-     * screens follow the song, so a new list of tracks loops the part shown (« ⟳ Partie »): the song is left there.
+     * screens follow the song, so a beat touched loops the part shown (« ⟳ Partie »): the song is left there.
      */
     private fun notesLeftBy(ice: Boolean, follow: Boolean = false, act: (RhythmViewModel) -> Unit): Int {
         val vm = open(frozen(ice))
@@ -106,10 +106,15 @@ class C18t85GelTest {
     @Test
     fun control_anInstrumentGoesOnWhenATrackIsAdded() = assertEquals(2, notesLeftBy(ice = false) { it.addTrack() })
 
-    /** Control: the part loops outside the song, its frozen sound is let go: the instrument itself is heard, once. */
+    /**
+     * Control: the part loops outside the song, its frozen sound is let go: the instrument itself is heard, once. Lots
+     * P-35 and REP-PAQUET-56, S-85-1: an empty track added no longer loops the part shown, a beat touched still does, and
+     * the track added then sends the instruments. Not covered here, and older than P-35: after the beat alone nothing
+     * sends the frozen instrument its notes back ([endSongFollow]), see rep-paquet-56-rapport.md.
+     */
     @Test
     fun control_theInstrumentTakesOverFromItsFrozenSoundWhenThePartLoops() =
-        assertEquals("nothing is heard", 2, notesLeftBy(ice = true, follow = true) { it.addTrack() })
+        assertEquals("nothing is heard", 2, notesLeftBy(ice = true, follow = true) { it.toggleHit(1, 4); it.addTrack() })
 
     @Test
     fun aFrozenInstrumentStaysSilentWhenATrackIsAdded() = assertEquals("the synth plays over its frozen sound", 0, notesLeftBy(ice = true) { it.addTrack() })

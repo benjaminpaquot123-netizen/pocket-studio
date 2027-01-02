@@ -1,0 +1,15 @@
+parent: 9a819fc912320443be19fbf946ac708316e9b1f7
+test: RepPaquet56BoardTest#backStaysClearOfAMessageInPro, #backStaysClearOfAMessageInProLargeText
+rejoué : 2027-01-01, gradle-file.sh, juste avant le commit 9a819fc912320443be19fbf946ac708316e9b1f7, avec la même appli (CutModel.kt corrigé, StemBoardScreen.kt pas encore) ; deux autres tests du lot, pas encore commités, étaient aussi dans le dossier : 3 tests, 2 rouges. Le même passage laissait HumanRemixJourneyTest rouge (« the board stays open »)
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#backStaysClearOfAMessageInProLargeText : ROUGE
+java.lang.AssertionError: « Retour » is under the message with the page slid by (px) expected:<[]> but was:<[672, 720, 768, 816, 864, 912, 960, 1008, 1056, 1104, 1200, 1248, 1296, 1344, 1392, 1440, 1488, 1536, 1584, 1632, 1680, 1728, 1776]>
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.backIsClear(RepPaquet56BoardTest.kt:86)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.backStaysClearOfAMessageInProLargeText(RepPaquet56BoardTest.kt:40)
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#backStaysClearOfAMessageOnATallPage : VERT
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#backStaysClearOfAMessageInPro : ROUGE
+java.lang.AssertionError: « Retour » is under the message with the page slid by (px) expected:<[]> but was:<[720, 768, 960, 1104, 1152, 1200, 1248, 1296, 1344]>
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.backIsClear(RepPaquet56BoardTest.kt:86)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.backStaysClearOfAMessageInPro(RepPaquet56BoardTest.kt:38)

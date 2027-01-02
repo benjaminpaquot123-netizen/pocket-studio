@@ -1212,8 +1212,9 @@ private fun hyphenStyle(name: String, style: androidx.compose.ui.text.TextStyle,
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val density = androidx.compose.ui.platform.LocalDensity.current
     return remember(measurer, density, name, style, w, h) {
-        // On a really low pad, a little under the usual floor rather than without its end.
-        generateSequence(style.fontSize.value) { it - 0.25f }.takeWhile { it >= density.leastNameSize() * 0.7f }
+        // On a really low pad, a little under the usual floor rather than without its end (two thirds of it: the Arabic
+        // « Boucle Acid 303 » is whole at 3.5 sp, not at 3.75, at 200 % on a phone lying down, 692 dp wide).
+        generateSequence(style.fontSize.value) { it - 0.25f }.takeWhile { it >= density.leastNameSize() * 0.67f }
             .firstOrNull { density.nameWhole(measurer, name, style, it, w, h) }
             ?.let { style.copy(fontSize = it.sp, lineHeight = style.lineHeight * (it / style.fontSize.value)) } ?: style.takeIf { '-' !in name }
     }

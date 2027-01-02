@@ -1,0 +1,45 @@
+parent: 14bb8cd75ee6f835f3dde54f304f22768520c392
+test: RepPaquet56CutTest#refusedTwiceOnTheTrackOpenedItIsThereOnce, #backOnTheTrackOpenedItIsStillThereOnce ; et les trois anciens : CutShelfWiredTest#openingKeepsNothingUntilSent, ShelfUndoTest#anotherPieceAfterASendKeepsTheFirst, BoutStaysUntilPlacedTest#refusedTwiceStaysOnePiece
+rejoué : 2027-01-01, gradle-file.sh, sur 14bb8cd75ee6f835f3dde54f304f22768520c392 (l'appli de ce commit ; seuls d'autres tests du lot, pas encore commités, étaient aussi dans le dossier) : 16 tests, 5 rouges
+
+com.pocketstudio.app.remix.BoutStaysUntilPlacedTest#refusedTwiceStaysOnePiece : ROUGE
+java.util.NoSuchElementException: List is empty.
+	at com.pocketstudio.app.remix.BoutStaysUntilPlacedTest.refusedTwiceStaysOnePiece(BoutStaysUntilPlacedTest.kt:68)
+
+com.pocketstudio.app.remix.BoutStaysUntilPlacedTest#arrivedLetsGoAndTheNextIsAnother : VERT
+
+com.pocketstudio.app.remix.CutShelfWiredTest#secondSongKeepsFirstSongsCuts : VERT
+
+com.pocketstudio.app.remix.CutShelfWiredTest#openingKeepsNothingUntilSent : ROUGE
+java.lang.AssertionError: « Un bout » sent is in the workshop expected:<1> but was:<0>
+	at com.pocketstudio.app.remix.CutShelfWiredTest.openingKeepsNothingUntilSent(CutShelfWiredTest.kt:111)
+
+com.pocketstudio.app.remix.CutShelfWiredTest#identityStampsAreNoUndoStep : VERT
+
+com.pocketstudio.app.remix.CutShelfWiredTest#oneBoutSentThenMovedMakesAnother : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#refusedTwiceOnTheTrackOpenedItIsThereOnce : ROUGE
+java.lang.AssertionError: sent, so in the workshop expected:<1> but was:<0>
+	at com.pocketstudio.app.remix.RepPaquet56CutTest.refusedTwiceOnTheTrackOpenedItIsThereOnce(RepPaquet56CutTest.kt:23)
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#refusedFromATrackOnlyLookedAtPutsNothingThere : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#barsMovedOnTheTrackLookedAtMakeItItsOwn : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#backOnTheTrackOpenedItIsStillThereOnce : ROUGE
+java.lang.AssertionError: sent from the voice expected:<1> but was:<0>
+	at com.pocketstudio.app.remix.RepPaquet56CutTest.backOnTheTrackOpenedItIsStillThereOnce(RepPaquet56CutTest.kt:35)
+
+com.pocketstudio.app.remix.ShelfUndoTest#undoInTheCutScreenBringsThePieceBackAsItWas : VERT
+
+com.pocketstudio.app.remix.ShelfUndoTest#theWorkshopPutsBackOnlyThePieceJustRemoved : VERT
+
+com.pocketstudio.app.remix.ShelfUndoTest#cutUndoCutAgainAsBefore : VERT
+
+com.pocketstudio.app.remix.ShelfUndoTest#anotherPieceAfterASendKeepsTheFirst : ROUGE
+java.lang.AssertionError: expected:<1> but was:<0>
+	at com.pocketstudio.app.remix.ShelfUndoTest.anotherPieceAfterASendKeepsTheFirst(ShelfUndoTest.kt:146)
+
+com.pocketstudio.app.remix.ShelfUndoTest#theSongsUndoNeverEmptiesTheWorkshop : VERT
+
+com.pocketstudio.app.remix.ShelfUndoTest#aRetouchedPieceIsStillTheSamePiece : VERT

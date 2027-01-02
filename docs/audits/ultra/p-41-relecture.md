@@ -1,6 +1,6 @@
 # P-41 : relecture finale
 
-relu : 19adf5478ee61d2c00eb08db4bcbb4da3c6cc812
+relu : 3a3f8b038f4213346492009c86ac1c7f5980ebdf
 
 Lecteur neuf, lecture seule : aucun test ni compilation lancés ; les tests sont jugés à la lecture.
 
@@ -23,5 +23,9 @@ Lecteur neuf, lecture seule : aucun test ni compilation lancés ; les tests sont
 ## Constat
 
 1. Mineur (traçabilité) : le commit `23b6c9c8a9` touche `I18n.kt` et des catalogues vides, hors de la liste de la fiche ; copie exacte de `e4b9d2364b` (`eq/p-zones`). Le brouillon n'en parlait pas. (Suite donnée par l'équipe : la ligne est dans le rapport.)
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Deux sous-agents neufs, en lecture seule. Le premier a relu la fusion 3a3f8b038f (`eq/paquet-56` dans ce lot) : les quatre textes de P-41 et les deux de P-42 sont dans les 14 langues ; `GenerateViewModel.kt` garde l'annulation du lot et l'absence de lecture automatique en arrière-plan du paquet. Le second a relu le rapport, écrit après la première relecture : tests cités, fichiers et sha exacts, aucun « corrigé » démenti par le code. Mineurs : S-77-1, dit « non pris », est fait depuis par P-34 (d794fde6a5) ; les catalogues vides p_42 à p_68 sont dits « hors de la liste » dans le rapport. Compilation et tests : non joués par les relecteurs.
 
 Verdict : 0 bloquant, 0 grave

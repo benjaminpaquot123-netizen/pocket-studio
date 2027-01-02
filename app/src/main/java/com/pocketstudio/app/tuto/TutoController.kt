@@ -1281,10 +1281,10 @@ class TutoController(
     private fun warnsAcid(step: TutoStep, t: TutoTarget, level: TutoLevel, button: String, losing: Boolean? = null): Boolean {
         if (step.check != "notes:acid") return false
         val own = project.value.acid
-        // The line asked there already, [TutoChecks.show] has nothing to write.
-        val lost = losing ?: TutoChecks.show(step, project.value, t, level)?.acid?.let { asked ->
+        // The line a button has just written is no one's work. The line asked there already, [TutoChecks.show] has nothing to write.
+        val lost = acidNotes() != acidWritten && (losing ?: TutoChecks.show(step, project.value, t, level)?.acid?.let { asked ->
             (0 until own.length).any { own.steps[it].gate && (it >= asked.length || asked.steps[it] != own.steps[it]) }
-        } ?: false
+        } ?: false)
         val warned = acidWarned
         if (!lost || (warned == step.id to own && _ui.value?.made == acidWarning)) {
             acidWarned = null

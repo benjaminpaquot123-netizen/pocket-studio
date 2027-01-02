@@ -1,6 +1,5 @@
 {
   "%1$s : %2$s": "%1$s: %2$s",
-  "%1$s vers le pad live %2$d…": "%1$s إلى الباد الحي %2$d…",
   "%d fichier(s) illisible(s) ignoré(s).": "تم تخطي ملفات غير مقروءة: %d.",
   "%d temps": "%d نبضات",
   "%s temps": "%s نبضة",
@@ -214,7 +213,6 @@
   "Plus que %d parties possibles : la prise s'arrêtera ensuite.": "ممكن %d أجزاء أخرى فقط: سيتوقف التسجيل بعدها.",
   "Pont": "جسر",
   "Pose du son sur le pad %d…": "وضع الصوت على الباد %d…",
-  "Pose du son sur le pad live %d…": "وضع الصوت على الباد الحي %d…",
   "Pose du son…": "وضع الصوت…",
   "Prise %s": "التسجيل %s",
   "Prise trop courte : rien n'a été écrit.": "التسجيل قصير جدًا: لم يُكتب شيء.",
@@ -302,7 +300,6 @@
   "joue": "يُعزف",
   "la piste « %s »": "المسار «%s»",
   "le pad %1$d (%2$s)": "الباد %1$d (%2$s)",
-  "le pad live %d": "الباد الحي %d",
   "les effets restent après le doigt": "المؤثرات تبقى بعد رفع إصبعك",
   "les effets s'arrêtent quand le doigt part": "المؤثرات تتوقف عند رفع إصبعك",
   "mélange": "مزج",

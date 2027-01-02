@@ -1,6 +1,5 @@
 {
   "%1$s : %2$s": "%1$s：%2$s",
-  "%1$s vers le pad live %2$d…": "%1$s 到 Live 打击垫 %2$d…",
   "%d fichier(s) illisible(s) ignoré(s).": "已跳过 %d 个无法读取的文件。",
   "%d temps": "%d 拍",
   "%s temps": "%s 拍",
@@ -214,7 +213,6 @@
   "Plus que %d parties possibles : la prise s'arrêtera ensuite.": "最多还能有 %d 个段落：之后录音会停止。",
   "Pont": "桥段",
   "Pose du son sur le pad %d…": "正在把声音放到打击垫 %d…",
-  "Pose du son sur le pad live %d…": "正在把声音放到 Live 打击垫 %d…",
   "Pose du son…": "正在放置声音…",
   "Prise %s": "录音 %s",
   "Prise trop courte : rien n'a été écrit.": "录音太短：什么都没写入。",
@@ -302,7 +300,6 @@
   "joue": "播放中",
   "la piste « %s »": "音轨“%s”",
   "le pad %1$d (%2$s)": "打击垫 %1$d（%2$s）",
-  "le pad live %d": "Live 打击垫 %d",
   "les effets restent après le doigt": "手指抬起后效果保留",
   "les effets s'arrêtent quand le doigt part": "手指抬起时效果停止",
   "mélange": "混合",

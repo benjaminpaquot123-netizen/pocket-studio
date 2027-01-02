@@ -1211,8 +1211,6 @@ class TutoController(
      * before a look were left as they were after it.
      */
     fun drawHints(p: Project) {
-        // P-11, S-n11-4: the button's line changed or taken back: written again, it is the user's (a demonstration's pictures do not count).
-        if (_ui.value?.demo == null && acidWritten?.line != heard(project.value.acid)) acidWritten = null
         showHint(p.drums.steps)
         TutoHints.notes = ghostNotes(p)
         TutoHints.strays = strays(p)

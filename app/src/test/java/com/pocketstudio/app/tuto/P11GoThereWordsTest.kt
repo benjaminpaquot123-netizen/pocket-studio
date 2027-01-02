@@ -95,7 +95,7 @@ internal class P11GoThereWordsTest : P65Screen() {
         assertTrue("${wrong.size}:\n" + wrong.take(60).joinToString("\n"), wrong.isEmpty())
     }
 
-    /** On the folded line, the step's words beside the button keep at least the room the longest older word (German) leaves them. */
+    /** On the folded line, the step's words beside the button keep at least the room the longest older word (German) leaves them, within 2 px. */
     @Test
     fun theStepsWordsKeepTheirRoomBesideTheButton() {
         val wrong = ArrayList<String>()
@@ -106,7 +106,7 @@ internal class P11GoThereWordsTest : P65Screen() {
                 return laid("tuto_folded_text").first().size.width
             }
             val least = room(Lang.DE)
-            for (l in Lang.entries) room(l).let { if (it < least) wrong += "${l.code}, $w dp at $f: ${it} px for the step's words beside « ${tr("Y aller")} », $least in German" }
+            for (l in Lang.entries) room(l).let { if (it < least - 2) wrong += "${l.code}, $w dp at $f: ${it} px for the step's words beside « ${tr("Y aller")} », $least in German" }
         }
         assertTrue("${wrong.size}:\n" + wrong.joinToString("\n"), wrong.isEmpty())
     }

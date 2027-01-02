@@ -81,7 +81,7 @@ class PieceSheetTest {
         compose.setContent { PocketStudioTheme { WorkshopScreen(board, sets, onClose = {}) } }
         compose.onNodeWithTag("workshop_more_${p.id}").performScrollTo().performClick()
         // Where it serves is said, and that deleting it here leaves it there.
-        compose.onNodeWithTag("piece_sheet_uses").assertTextContains("Pad 5", substring = true)
+        compose.onNodeWithTag("piece_sheet_uses").assertTextContains("Pad A5 du Live", substring = true)
         compose.onNodeWithTag("piece_sheet_uses").assertTextContains("Rien ne sera retiré de tes morceaux.", substring = true)
         compose.onNodeWithTag("piece_sheet_delete").performScrollTo().performClick()
         assertNull(board.store.pieces("a").firstOrNull { it.id == p.id })

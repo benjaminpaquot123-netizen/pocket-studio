@@ -42,6 +42,10 @@ public:
     // A note ending at most this many frames after another starts only touches it (grid rounding).
     static constexpr int64_t kTouchFrames = 2;
 
+    // P-36: every block an odd step is still to come, before onStep: that step comes in late by the swing of
+    // the tempo of the moment, the notes ending on it and after follow. `toGrid`: frames from this block's
+    // first one to the step's place without the swing.
+    void onOddStepWaiting(double toGrid, double samplesPerStep);
     // Called for every sequencer step (index from the scene's start, so its parity is the
     // sequencer's): queues the notes starting in it. `swing` is the sequencer's (odd steps late).
     void onStep(int offset, int step, double samplesPerStep, double swing = 0.0);

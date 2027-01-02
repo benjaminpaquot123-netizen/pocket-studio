@@ -60,3 +60,9 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.RepFiltreTutoTest
 *.RepFiltreRowWordsTest
 *.L31PlusTilesSeenTest
+*.C18t85GelTest
+*.C18t89LimitsTest
+*.CutShelfWiredTest
+*.ShelfUndoTest
+*.BoutStaysUntilPlacedTest
+*.HumanRemixJourneyTest

@@ -26,6 +26,8 @@ import org.robolectric.annotation.Config
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.time.Duration
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /** What importing another program's MIDI file says, and where its notes go (S-21-2, S-t1804-5, S-91-3, S-58-6). */
 @RunWith(RobolectricTestRunner::class)
@@ -94,6 +96,17 @@ class P38MidiImportTest {
         return listOfNotNull(done.value, notice.value).joinToString(" ")
     }
 
+    /** Imports [uri] and does [meanwhile] while its file is still being read: the reading waits for it, however fast the disk. */
+    private fun RhythmViewModel.importWhile(uri: Uri, meanwhile: () -> Unit) {
+        val touched = CountDownLatch(1)
+        shadowOf(app.contentResolver).registerInputStreamSupplier(uri) {
+            check(touched.await(30, TimeUnit.SECONDS)) { "the file was read before the track was touched" }
+            File(uri.path!!).inputStream()
+        }
+        importMidi(uri)
+        try { meanwhile() } finally { touched.countDown() }
+    }
+
     /** S-21-2: « Je supprime la piste visée pendant un import MIDI : les notes ne vont pas sur une autre piste. » */
     @Test
     fun theTrackDeletedMeanwhileTakesNoOther() {
@@ -101,8 +114,7 @@ class P38MidiImportTest {
         val vm = open(two)
         val id = two.tracks.single().id
         vm.selectTrack(id)
-        vm.importMidi(midi(Played(0, 72, 0), Played(0, 74, 96)))
-        vm.deleteTrack(id)
+        vm.importWhile(midi(Played(0, 72, 0), Played(0, 74, 96))) { vm.deleteTrack(id) }
         val left = vm.project.value
         val gone = tr("La piste a été supprimée entre-temps : rien n'a changé.")
         waitUntil("nothing was said") { vm.notice.value != null }
@@ -118,9 +130,10 @@ class P38MidiImportTest {
         val vm = open(two)
         val id = two.tracks.single().id
         vm.selectTrack(id)
-        vm.importMidi(midi(Played(0, 72, 0), Played(0, 74, 96)))
-        vm.deleteTrack(id)
-        vm.addTrack()
+        vm.importWhile(midi(Played(0, 72, 0), Played(0, 74, 96))) {
+            vm.deleteTrack(id)
+            vm.addTrack()
+        }
         assertEquals("the case needs the same number", id, vm.project.value.tracks.single().id)
         waitUntil("the track gone was never said") { vm.notice.value == tr("La piste a été supprimée entre-temps : rien n'a changé.") }
         pass(200)

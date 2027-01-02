@@ -313,6 +313,8 @@ enum class ExportFade(val seconds: Int) {
 }
 
 data class ExportUi(
+    /** V2-412: the song's parts by their names, in order (« 2. Refrain · 0:12 »); empty until they are read. */
+    val partNames: List<String> = emptyList(),
     /** Length of « La scène », in bars: the scene's own ([sceneBars]) until the user picks one. */
     val bars: Int = 4,
     val barsChosen: Boolean = false,
@@ -632,7 +634,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Lot 1: no project open (the last one deleted): a blank one in memory, never written.
         // REV-L680: nor over a project that could be neither read nor moved aside.
         persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
-    ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value) } }
+    ).apply { beforeChange = { endTutoDemoShown(); curveMemory.seen(session.project.value, session.undoDepth); followTake(session.project.value) } }
     val project: StateFlow<Project> = session.project.also { com.pocketstudio.app.mixer.SongCurves.song = it }
 
     /**
@@ -2359,6 +2361,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     internal val heldNotes = HashMap<Int, HeldNote>()  // by pitch
     /** The keys down on each pitch during the take: two keys of a scale may play the same one (it sounds until the last goes up). */
     internal val heldKeys = HashMap<Int, Int>()
+    /** N-35-1: the frozen tracks already said since ● was touched: each key let go does not say it again. */
+    internal val frozenSaid = HashSet<Int>()
 
     /** A key held while recording: where it started, on which track and in which scene. */
     internal data class HeldNote(val tick: Int, val velocity: Float, val track: Int, val scene: Int)
@@ -2441,6 +2445,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The notes the last take wrote, by (scene, track), as they are now in the project. */
     internal var takeNotes: MutableMap<Pair<Int, Int>, List<Note>> = HashMap()
+    internal val takeTrail = TakeTrail()
     /** The hits the last take added, as (scene, lane, step). */
     internal var takeHits: MutableList<Triple<Int, Int, Int>> = ArrayList()
     /** The notes there before that the last take replaced (the same key played on them), by (scene, track): « Refaire » gives them back. */
@@ -2822,12 +2827,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!session.canUndo.value) return session.undo()
         if (!session.canRedo.value) redoTakes.clear()  // an edit since dropped the redo steps
         redoTakes.addLast(takeSteps.remove(session.undoDepth))
-        return session.undo()
+        return stepping { session.undo() }
+    }
+
+    private fun stepping(step: () -> Any?): Any? {
+        curveMemory.stepping = true
+        return try { step().also { followTake(project.value, back = true) } } finally { curveMemory.stepping = false }
     }
 
     private fun stepForward(): Any? {
         val take = session.canRedo.value && redoTakes.removeLastOrNull() == true
-        val tag = session.redo()
+        val tag = stepping { session.redo() }
         if (take) takeSteps += session.undoDepth else takeSteps -= session.undoDepth
         return tag
     }
@@ -2852,7 +2862,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             (choice != com.pocketstudio.model.TargetChoice.FREE || before.mixer.pro?.targetLufs?.toDouble() == e.targetLufs)
         val exported = before.mixer.takeIf { fresh && sameTarget }
         // A scene move undone: the scene playing goes on from its old place (not the one now there).
+        // S-61-3: a knob's move and the curve it drew are one gesture: one touch takes them back.
+        val gesture = curveMemory.endedAt(before, session.undoDepth)
         var tag = stepBack()
+        if (gesture != null) while (session.undoDepth > gesture.depth && session.canUndo.value && !curveMemory.same(gesture.before, project.value)) tag = stepBack()
         if (exported != null) {
             while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = stepBack()
             if (ExportUi.withTargetOf(project.value, exported) != project.value) session.editQuietly { ExportUi.withTargetOf(it, exported) }
@@ -2895,7 +2908,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         keepNoteTake()
         val heard = sceneHeard()
         val before = project.value
-        val forward = when (val t = stepForward()) {
+        val gesture = curveMemory.startedAt(before, session.undoDepth)  // S-61-3: and one brings it again
+        var tag = stepForward()
+        if (gesture != null) while (session.undoDepth < gesture.depthAfter && session.canRedo.value && !curveMemory.same(gesture.after, project.value)) tag = stepForward()
+        val forward = when (val t = tag) {
             is SceneMove -> t::forward
             is EmptySceneGone -> t::forward
             else -> null
@@ -3043,7 +3059,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** The export settings, « La scène » as long as the current scene unless a length was picked. */
     val export: StateFlow<ExportUi> = combine(_export, project, remixSeconds, exportPartTick) { e, p, _, _ ->
         withExportPart(e, p).forProject(sceneBars(p), p.song.isNotEmpty(), exportEnd(p))
-            .copy(parts = p.song.size, songBars = (p.song.sumOf { p.partSteps(it).toLong() } / p.stepsPerBar.coerceAtLeast(1)).toInt())
+            .copy(parts = p.song.size, partNames = com.pocketstudio.app.export.video.videoPartLabels(p), songBars = (p.song.sumOf { p.partSteps(it).toLong() } / p.stepsPerBar.coerceAtLeast(1)).toInt())
     }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ExportUi().forProject(sceneBars(project.value), project.value.song.isNotEmpty()))
     internal var running: OfflineExport? = null
@@ -3504,6 +3520,21 @@ internal fun undoneWhat(before: Project, after: Project): String {
         // A part copied, moved or taken away takes its curves along: that is the structure alone.
         tr("l'automation").takeIf { !moved && was.size == now.size && before.automation != after.automation },
     )
+    // V2-247: one thing changed: the word for it alone (the strips' volumes, the sounds' layers, the drums' steps).
+    val precise = when (all.singleOrNull()) {
+        tr("la batterie") -> tr("le rythme").takeIf {
+            !edited { it.drums.copy(steps = 0, metreBefore = null, lanes = it.drums.lanes.map { l -> l.copy(hits = emptyMap(), length = 0) }) }
+        }
+        tr("le son") -> tr("les couches").takeIf {
+            !acidSound && !firstSound && sounds.all { id -> sound(had.getValue(id).copy(layers = emptyList())) == sound(has.getValue(id).copy(layers = emptyList())) }
+        }
+        tr("le mixage") -> tr("le volume").takeIf {
+            fun level(p: Project) = mix(p).let { m -> m.copy(channels = m.channels.map { c -> c.copy(volume = 0f) }) }
+            level(before) == level(after)
+        }
+        else -> null
+    }
+    if (precise != null) return precise
     return if (all.isEmpty()) tr("la dernière action") else all.joinToString(com.pocketstudio.model.i18n.listComma())
 }
 

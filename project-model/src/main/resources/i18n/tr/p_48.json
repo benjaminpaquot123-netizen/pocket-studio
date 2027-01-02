@@ -1,1 +1,14 @@
-{}
+{
+  "Les bouts placés après sont enlevés : ↶ les remet.": "Sonrasındaki parçalar kaldırıldı: ↶ geri getirir.",
+  "Où les poser ?": "Nereye konsunlar?",
+  "%s gardés dans Ma bibliothèque.": "%s Kitaplığım'da saklandı.",
+  "%1$s gardés dans Ma bibliothèque, dans le dossier %2$s.": "%1$s Kitaplığım'da, %2$s klasöründe saklandı.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson.": "%1$s yeni ses kanalı \"%2$s\" üzerinde, şarkıdaki yerlerinde.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$s yeni ses kanalı \"%2$s\" üzerinde, şarkıdaki yerlerinde: ilki %3$d. ölçüde, \"%4$s\" bölümünün içinde.",
+  "Annulé : %s en moins.": "Geri alındı, çıkarılan: %s.",
+  "Encore en place : %s.": "Hâlâ yerinde: %s.",
+  "Laissé de côté (pas de son) : %s.": "Bırakıldı (ses yok): %s.",
+  "À la place de : %s.": "Yerine geçtiği: %s.",
+  "L'envoi a été interrompu : le son n'est pas posé. Envoie-le à nouveau.": "Gönderme yarıda kesildi: ses yerleştirilmedi. Yeniden gönder.",
+  "L'envoi a été interrompu : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "Gönderme yarıda kesildi: parçalarının hepsi yerleştirilmedi. Eksik olanları yeniden gönder."
+}

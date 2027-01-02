@@ -1,0 +1,6 @@
+parent: f555fbe7df44456ae0176272e3b8e1b392fd71e8
+test: P23RemixPageTest#onePercentStaysWholeOnTheLineOfTheStudio
+test: P23RemixPageTest#onePercentStaysWholeOnTheRemixPage
+rejoué : 2027-01-01, sur le commit f555fbe7df44456ae0176272e3b8e1b392fd71e8 lui-même, gradle-file.sh, les classes P23 entières : 10 tests 2 red
+P23RemixPageTest#onePercentStaysWholeOnTheRemixPage : « java.lang.AssertionError: « تقسيم «أغنية»… 1% · بقيت بضع دقائق »: the sign is before its figure »
+P23RemixPageTest#onePercentStaysWholeOnTheLineOfTheStudio : « java.lang.AssertionError: « فصل «أغنية الصيف»: 6 % »: the sign is before its figure »

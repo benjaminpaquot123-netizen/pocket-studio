@@ -1,0 +1,3 @@
+parent: 789e1f7dd2541c1c48288e60512a76d05542030f
+test: RepGelFrozenTest#oneHitTouchedLeavesTheFrozenInstrumentHeard, RepGelFrozenTest#theLoopChosenByHandLeavesTheFrozenInstrumentHeard
+rejoué : 2027-01-01, arbre propre à 789e1f7dd2541c1c48288e60512a76d05542030f (le commit « rouge: »), gradle-file.sh, la classe entière : 4 tests, 2 rouges, java.lang.AssertionError: nothing is heard expected:<2> but was:<0>

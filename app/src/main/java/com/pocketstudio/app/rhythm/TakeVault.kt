@@ -3,6 +3,7 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
+import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.PendingTake
 import com.pocketstudio.model.PendingTakes
 import com.pocketstudio.model.takeWhole
@@ -140,7 +141,7 @@ class TakeVault(
         // Straight from the engine's copy: no second copy of a long take in memory.
         FloatWav.write(wav, audio, keep.first, keep.last + 1, 1, r.sampleRate)
         val seconds = (keep.last + 1 - keep.first).toDouble() / r.sampleRate
-        val take = PendingTake(r.track, file, r.name.takeWhole(40), seconds, r.bpm, r.song, r.start - 2 * eighths, r.replaces, scene = r.scene, punch = r.punch)
+        val take = PendingTake(r.track, file, r.name.takeWhole(PadSample.MAX_NAME), seconds, r.bpm, r.song, r.start - 2 * eighths, r.replaces, scene = r.scene, punch = r.punch)
         if (eighths > 0) AppLog.add("Prise : ${eighths} croche(s) chantée(s) avant le premier temps gardée(s)")
         PendingTakes.write(r.projectFolder, take)
         AppLog.add("Prise écrite : ${"%.1f".format(seconds)} s")

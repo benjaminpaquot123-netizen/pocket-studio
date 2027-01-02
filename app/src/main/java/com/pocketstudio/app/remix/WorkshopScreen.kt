@@ -51,6 +51,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,6 +62,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -71,7 +73,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.DefaultNames
-import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.PieceSong
 import com.pocketstudio.model.PieceUse
 import com.pocketstudio.model.SaveRefusal
@@ -89,6 +90,7 @@ import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.pillColors
 import java.io.File
 import java.text.Normalizer
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -126,7 +128,7 @@ fun WorkshopScreen(
     projectSong: String? = null,
     onGo: (Landing.Kind) -> Unit = {},
     onRetouch: ((String, ShelfPiece) -> Unit)? = null,
-    /** X3: the half sheet over the song (« Mes bouts »): no search, no filters, ✕ to put it away. */
+    /** X3: the half sheet over the song (« Mes bouts »): its search behind a magnifier, no filters, ✕ to put it away. */
     half: Boolean = false,
     /** V2-124: the song open behind the workshop; null from the home, where no song is. */
     openSong: PieceSong? = actions.router()?.openSong(),
@@ -149,6 +151,8 @@ fun WorkshopScreen(
     val work by actions.state.collectAsState()
     var filter by rememberSaveable { mutableStateOf(WorkshopFilter.All) }
     var query by rememberSaveable { mutableStateOf("") }
+    // V2-162: in the half sheet the search takes a line only once asked for, so a short phone still shows a piece.
+    var seeking by rememberSaveable { mutableStateOf(false) }
     // null: the song asked for ([first]) or the one cut last; FOLDED: every song folded by hand.
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
@@ -161,9 +165,21 @@ fun WorkshopScreen(
         else -> open?.takeIf { id -> songs.any { it.setId == id } } ?: songs.firstOrNull()?.setId
     }
     val sorting = filter != WorkshopFilter.All || query.isNotBlank()
+    // C18-remix-120: opened because the one before left the workshop, a song far down the list is brought into sight.
+    val listScroll = rememberScrollState()
+    val cardTops = remember { HashMap<String, Int>() }
+    var wasOpen by remember { mutableStateOf(shownOpen) }
+    LaunchedEffect(shownOpen) {
+        val before = wasOpen
+        wasOpen = shownOpen
+        if (before == null || shownOpen == null || songs.any { it.setId == before }) return@LaunchedEffect
+        // The cards find their new places first.
+        repeat(2) { withFrameNanos { } }
+        cardTops[shownOpen]?.let { listScroll.animateScrollTo(it) }
+    }
     val recent = remember(shelf) { songs.flatMap { it.pieces }.sortedByDescending { it.createdAt }.take(WORKSHOP_RECENT).map { it.id }.toSet() }
     val words = workshopFolded(query.trim())
-    fun named(p: ShelfPiece): Boolean = words.isEmpty() || workshopFolded(p.name).contains(words)
+    fun named(p: ShelfPiece): Boolean = words.isEmpty() || workshopFolded(p.name).contains(words) || workshopFolded(DefaultNames.shownPiece(p.name)).contains(words)
     fun kept(p: ShelfPiece): Boolean =
         (filter.stem == null || p.stem == filter.stem) && (filter != WorkshopFilter.Recent || p.id in recent) && named(p)
     // W6/W7: the piece touched last is the one the dock puts somewhere (a touch also plays it).
@@ -184,16 +200,16 @@ fun WorkshopScreen(
     var removed by remember { mutableStateOf<Pair<String, ShelfEdit?>?>(null) }
     LaunchedEffect(removed) { if (removed != null) { delay(WORKSHOP_BANNER_MS); removed = null } }
     fun heard(id: String, p: ShelfPiece): Boolean =
-        work.playing?.let { it.setId == id && it.stem == p.stem && it.startFrame == p.start && it.endFrame == p.end } == true
+        work.playing.isPiece(id, p)
     fun hear(id: String, p: ShelfPiece) {
         // C18-remix-168: while a piece is carried it stays the one chosen, whatever another finger touches.
         if (drag.piece == null) chosen = p.id
-        if (heard(id, p)) actions.stop() else actions.play(StemSelection(id, p.stem, p.start, p.end, piece = p.id))
+        actions.hearPiece(work.playing, StemSelection(id, p.stem, p.start, p.end, piece = p.id), heard(id, p))
     }
     val shelfPart: @Composable ColumnScope.() -> Unit = {
-        if (!half) WorkshopFinder(filter, query, onFilter = { filter = it }, onQuery = { query = it })
+        if (!half || seeking) WorkshopFinder(filter, query, chips = !half, onFilter = { filter = it }, onQuery = { query = it })
         Column(
-            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).testTag("workshop_list"),
+            Modifier.fillMaxWidth().weight(1f).verticalScroll(listScroll).testTag("workshop_list"),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val shown = songs.map { song -> song to song.pieces.filter { kept(it) }.sortedWith(compareBy({ it.stem }, { it.start })) }
@@ -208,7 +224,7 @@ fun WorkshopScreen(
                 val set = sets.firstOrNull { it.id == id }
                 val unfolded = sorting || shownOpen == id
                 WorkshopSong(
-                    song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag, openSong = openSong, compact = half,
+                    Modifier.onGloballyPositioned { cardTops[id] = it.positionInParent().y.roundToInt() }, song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag, openSong = openSong, compact = half,
                     // V1-035: looked for, a piece is shown wherever it is.
                     older = if (sorting || store == null) emptyList() else pieces.filter(store::older),
                     onLift = { p -> chosen = p.id },
@@ -243,6 +259,11 @@ fun WorkshopScreen(
                         )
                     }
                 }
+                if (half && total > 0) {
+                    IconButton(onClick = { seeking = !seeking; query = "" }, modifier = Modifier.testTag("workshop_seek")) {
+                        Icon(Icons.Filled.Search, contentDescription = if (seeking) tr("Fermer la recherche") else tr("Chercher un bout par son nom"), tint = if (seeking) Neon.Cyan else Neon.TextSecondary)
+                    }
+                }
             }
             WorkshopHealth(health)
             unsaved?.let { WorkshopUnsaved(it) { store?.saveAgain() } }
@@ -258,7 +279,7 @@ fun WorkshopScreen(
                 androidx.compose.runtime.key(picked?.second?.id) {
                     WorkshopDock(
                         actions, work, picked?.let { (id, p) -> StemSelection(id, p.stem, p.start, p.end, piece = p.id) },
-                        picked?.second?.name?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m, drag = drag,
+                        picked?.second?.let { DefaultNames.shownPiece(it.name) }?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m, drag = drag,
                         panelState = panel, askingState = asking,
                     )
                 }
@@ -275,7 +296,7 @@ fun WorkshopScreen(
                 dock(Modifier.fillMaxWidth().heightIn(max = dockRoom).then(seen).verticalScroll(dockScroll).padding(bottom = 12.dp))
             }
         }
-        drag.piece?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id } } }?.let { WorkshopLifted(it, drag, Modifier.align(AbsoluteAlignment.TopLeft)) }
+        drag.piece?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id } } }?.let { WorkshopLifted(it.copy(name = DefaultNames.shownPiece(it.name)), drag, Modifier.align(AbsoluteAlignment.TopLeft)) }
         val open = sheet?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id }?.let { s.setId to it } } }
         if (store != null && open != null) {
             val (id, p) = open
@@ -283,7 +304,7 @@ fun WorkshopScreen(
                 store, id, p, heard(id, p), openSong = openSong, onHear = { hear(id, p) },
                 onRemoved = { gone ->
                     if (heard(id, p)) actions.stop()
-                    removed = gone.name to store.lastRemoved
+                    removed = DefaultNames.shownPiece(gone.name) to store.lastRemoved
                     sheet = null
                 },
                 onClose = { sheet = null },
@@ -324,17 +345,17 @@ private fun WorkshopFilter.label(): String = when (this) {
     else -> StemStore.label(Demucs.STEMS[stem!!])
 }
 
-/** W9: where a piece serves, in a word: « Pad 5 du Live » (« Pad B2 » past page A: the name Pad Live gives it, AIL-20), the song's part (« Morceau » without one), « Live ». */
+/** W9: where a piece serves, in a word: « Pad A5 du Live » (the name Pad Live gives it, AIL-20, S-55-3), the song's part (« Morceau » without one), « Live ». */
 @Composable
 internal fun PieceUse.label(): String = when (kind) {
-    PieceUse.PAD -> if (pad < LivePads.MAX) tr("Pad %d du Live", pad + 1) else tr("Pad %s", com.pocketstudio.app.padlive.padName(pad))
+    PieceUse.PAD -> tr("Pad %s du Live", com.pocketstudio.app.padlive.padName(pad))
     PieceUse.TRACK -> part.ifBlank { tr("Morceau") }
     else -> tr("Live")
 }
 
 /**
  * V2-124: everywhere [this] piece serves, the latest first; a place in another song than [open] says its name
- * (« Pad 5 du Live (Matin) »). [open] null: no song is open, each says its own. A song not known is not said.
+ * (« Pad A5 du Live (Matin) »). [open] null: no song is open, each says its own. A song not known is not said.
  */
 @Composable
 internal fun ShelfPiece.usesSaid(open: PieceSong?): String = uses.reversed().map { use ->
@@ -394,10 +415,10 @@ private fun WorkshopEmpty(onCut: (() -> Unit)?) {
     }
 }
 
-/** The full workshop's finder: one chip per filter, and a search by name (W5). The half sheet goes without (X3). */
+/** The full workshop's finder: one chip per filter, and a search by name (W5). The half sheet has the search alone, behind its magnifier (X3, V2-162). */
 @Composable
-private fun WorkshopFinder(filter: WorkshopFilter, query: String, onFilter: (WorkshopFilter) -> Unit, onQuery: (String) -> Unit) {
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+private fun WorkshopFinder(filter: WorkshopFilter, query: String, chips: Boolean, onFilter: (WorkshopFilter) -> Unit, onQuery: (String) -> Unit) {
+    if (chips) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         WorkshopFilter.entries.forEach { f ->
             FilterChip(
                 selected = filter == f, onClick = { onFilter(f) }, label = { Text(f.label()) }, colors = pillColors(),
@@ -428,9 +449,21 @@ private fun WorkshopNothingFound(filter: WorkshopFilter, query: String, hidden: 
     }
 }
 
+/** V2-236: [p] of the song [setId] is the piece heard: a copy of the same bars stays dark (played from elsewhere, no piece is named). */
+internal fun StemSelection?.isPiece(setId: String, p: ShelfPiece): Boolean =
+    this != null && this.setId == setId && stem == p.stem && startFrame == p.start && endFrame == p.end && (piece.isEmpty() || piece == p.id)
+
+/** A touch on a piece: it stops if it is the one [heard], else it plays, its copy on the same bars stopped first. */
+internal fun StemBoardActions.hearPiece(playing: StemSelection?, sel: StemSelection, heard: Boolean) {
+    // The same bars are one selection for the player: asked again, it would only stop.
+    if (heard || playing == sel) stop()
+    if (!heard) play(sel)
+}
+
 /** One song: its name (a touch folds it), how many pieces and how much room, then its pieces two by two. */
 @Composable
 private fun WorkshopSong(
+    modifier: Modifier,
     song: ShelfSong,
     set: StemSet?,
     pieces: List<ShelfPiece>,
@@ -452,7 +485,7 @@ private fun WorkshopSong(
 ) {
     val id = song.setId
     val title = song.title.ifBlank { set?.name ?: tr("Chanson") }
-    NeonCard(Modifier.fillMaxWidth().testTag("workshop_card_$id")) {
+    NeonCard(modifier.fillMaxWidth().testTag("workshop_card_$id")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(
                 Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp))
@@ -485,7 +518,7 @@ private fun WorkshopSong(
                 shown.chunked(2).forEach { two ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         two.forEach { p ->
-                            val heard = playing != null && playing.setId == id && playing.stem == p.stem && playing.startFrame == p.start && playing.endFrame == p.end
+                            val heard = playing.isPiece(id, p)
                             WorkshopTile(p, heard, p.id == chosen, Modifier.weight(1f), drag, openSong, onLift = { onLift(p) }, onMore = { onMore(p) }) { onPlay(p) }
                         }
                         if (two.size == 1) Spacer(Modifier.weight(1f))
@@ -570,7 +603,7 @@ private fun WorkshopTile(
                 )
                 // T17-103: on two lines, « Voix · Phrase 12 » keeps its number (the one line cut it off).
                 Text(
-                    p.name.ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    DefaultNames.shownPiece(p.name).ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.bodyMedium.fontSize),
                 )
             }

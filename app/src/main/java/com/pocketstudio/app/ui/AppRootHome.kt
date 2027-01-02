@@ -67,7 +67,7 @@ internal fun HomeMissions(shell: Shell) {
                 refused = { padLiveChallenge = false; welcomeRefused++ }) { id ->
                 trail.clear()
                 launch.choose(comeBack = true)
-                launch.settled()
+                launch.settledOnPadLive(id)
                 firstLaunchSeen()
                 padLiveWelcome = true
                 showPadLive = true

@@ -45,6 +45,7 @@ internal fun RhythmViewModel.toggleWholeSongBody() {
     // Tour 7, lot 4, D1: the button says the song; a part picked to edit is not where it starts.
     _playFrom.value = playFromChosen.takeIf { it in project.value.song.indices } ?: 0
     playFromByEditing = false
+    dropWholeSongAsked()
     togglePlay()
     waitAsWholeSong()
     endPartAloneAfterOnePass()
@@ -169,3 +170,8 @@ internal fun RhythmViewModel.midiStartBody(fromTop: Boolean) {
  * the start of playback, as the Automation card says.
  */
 internal fun RhythmViewModel.aloneSongStep(): Int = if (project.value.song.isEmpty()) 0 else NativeEngine.OUTSIDE_SONG
+
+/** V2-314: the whole song plays as « Écoute tout le morceau… » asked: that message goes, and no other. */
+internal fun RhythmViewModel.dropWholeSongAsked() {
+    if (_notice.value == tr("Écoute tout le morceau pour enregistrer sur la ligne du morceau.")) _notice.value = null
+}

@@ -28,6 +28,7 @@ Mesures (dp de grille à l'écran juste après « Notes ») : 334 à 400 x 890 (
 tests: T1818ClavierTest, T1818NotesPageTest, T1818CutKeysTest
 
 fichiers: app/src/main/java/com/pocketstudio/app/record/RecordChoice.kt, app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt (une ligne d'appel), app/src/main/java/com/pocketstudio/app/ui/AppRootRecord.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootTrackSheet.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootLivePage.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootTabMorceau.kt, app/src/main/java/com/pocketstudio/app/ui/AppRootMidi.kt, project-model/src/main/resources/i18n/*/t18_18.json (2 textes, 14 langues)
+fichiers: app/src/test/java/com/pocketstudio/app/nav/T1818ClavierTest.kt, app/src/test/java/com/pocketstudio/app/nav/T1818NotesPageTest.kt, app/src/test/java/com/pocketstudio/app/ui/T1818CutKeysTest.kt
 
 chemin: Clavier, Notes, ●, « Une mélodie au clavier » | test: T1818ClavierTest#aMelodyOnTheKeysAskedFromTheNotesShowsTheKeys
 chemin: Mon morceau, nom d'une autre piste (ses sons s'ouvrent), fermer | test: T1818ClavierTest#closingAnotherTracksSoundsGivesMyTrackBack

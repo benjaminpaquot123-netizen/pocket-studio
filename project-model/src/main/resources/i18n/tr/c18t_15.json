@@ -1,1 +1,6 @@
-{}
+{
+  "« %1$s » est déjà sur le pad %2$s : pas de copie.": "“%1$s” zaten %2$s pad'inde: kopya yok.",
+  "%1$s vers le pad %2$s…": "%1$s, %2$s pad'ine…",
+  "Ces accords ne changent pas les notes de : %s.": "Bu akorlar şunların notalarını değiştirmez: %s.",
+  "Son gardé dans tes favoris sans effets : « %s ».": "Ses, efektsiz olarak favorilerine kaydedildi: “%s”."
+}

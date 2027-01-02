@@ -1,0 +1,3 @@
+parent: 17b9c7c3223612ea1c430fba1bc4143ab7708aef
+test: RepGelHomeTest#theSongOfBeforeOpenedAgainUnderTheHomeMovesNothing
+rejoué : 2027-01-01, arbre propre à 17b9c7c3223612ea1c430fba1bc4143ab7708aef (le commit « rouge: »), gradle-file.sh, la classe entière : 4 tests, 1 rouge, java.lang.AssertionError: expected:<300.0> but was:<0.0>

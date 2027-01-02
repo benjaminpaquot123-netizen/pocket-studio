@@ -35,7 +35,7 @@ internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
     }
     val label = tr(STEM_LABELS.getOrElse(stem) { "Piste" })
     // C18-remix-96: the grid grows with the sound that lands on it ([putOnLivePad]), so one « Annuler » takes both back.
-    _sampleTask.value = SampleTask.Busy(tr("%1\$s vers le pad live %2\$d…", label, pad + 1), false)
+    _sampleTask.value = SampleTask.Busy(tr("%1\$s vers le pad %2\$s…", label, com.pocketstudio.app.padlive.padName(pad)), false)
     viewModelScope.launch {
         try {
             val audio = withContext(Dispatchers.IO) { source.extract(stem, r.startFrame(OfflineExport.SAMPLE_RATE), count) }
@@ -48,7 +48,7 @@ internal fun RhythmViewModel.stemToLiveBody(stem: Int, bars: Int) {
             )
             // V2-051: said on the Remix page too, beside the button touched.
             project.value.live.at(pad)?.let {
-                _remixCut.value = RemixCut(-1, tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(it.name), pad + 1), live = pad)
+                _remixCut.value = RemixCut(-1, tr("« %1\$s » est sur le pad %2\$s.", DefaultNames.shownSample(it.name), com.pocketstudio.app.padlive.padName(pad)), live = pad)
             }
             _sampleTask.value = SampleTask.Idle
         } catch (e: kotlinx.coroutines.CancellationException) {

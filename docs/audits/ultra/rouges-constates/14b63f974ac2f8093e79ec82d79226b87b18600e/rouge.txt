@@ -1,0 +1,4 @@
+parent: c8dab5942977582164dd65ecd374375faa22f4a2
+test: P23RemixPageTest#eachOfTheFourSlidersWritesItsValue
+rejoué : 2027-01-01, sur le commit c8dab5942977582164dd65ecd374375faa22f4a2 lui-même, gradle-file.sh, les classes P23 entières : 8 tests 1 red
+P23RemixPageTest#eachOfTheFourSlidersWritesItsValue : « java.lang.AssertionError: track 0 writes nothing »

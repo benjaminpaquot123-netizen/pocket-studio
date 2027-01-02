@@ -1,5 +1,5 @@
 # Relecture P-57
-relu : 4d51131df48880390c7a70125ea7ee9ccd4d0053
+relu : 483a4d1cb30cb0019391691493a91c6e6df18321
 
 ## Méthode
 Des relecteurs neufs, en lecture seule, qui n'ont écrit ni le code ni les tests et n'ont lancé aucun test.
@@ -58,5 +58,12 @@ rouge constaté : 7003435358c8bb82084f2a24320a57761cb98483 : rejoué sur e90810a
 - Les relecteurs n'ont rejoué aucun test : ils ont lu les preuves. Les totaux de fin viennent du rapport.
 - Rien n'a été essayé sur un vrai téléphone.
 - « Appli balayée » est imité, pas joué sur un appareil.
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Un relecteur neuf, en lecture seule, sans rejouer de test, sur la fusion `cb9a5e82e3` (les 14 lots du paquet 56 repris) : 0 bloquant, 0 grave. Chaque fichier touché des deux côtés est identique à l'un des deux parents.
+- Mineur : `P34PadLiveUndoTest.kt:157`, un commentaire cite encore `withPadsOnEmptyTrack`, retirée par P-57.
+- Non vérifié par lui : tests des deux côtés comparés un par un, fin de `PartHeader.kt`, textes `trCount`.
+- La section « Relais du paquet 56 » du rapport, écrite ensuite, n'a pas été relue.
 
 Verdict : 0 bloquant, 0 grave

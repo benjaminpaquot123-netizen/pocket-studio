@@ -79,6 +79,7 @@ internal fun RhythmViewModel.stemsLoadEnded(loaded: Boolean) {
 /** ▶ from where it starts: the song from its part ([playFromNow]), else the scene on its own; [countInBars] null: the switch. */
 internal fun RhythmViewModel.startPlaying(countInBars: Int?) {
     if (listensToSong) {
+        dropWholeSongAsked()
         val from = playFromNow()
         playStartsForTest?.add("song $from")
         if (NativeEngine.isAvailable) {

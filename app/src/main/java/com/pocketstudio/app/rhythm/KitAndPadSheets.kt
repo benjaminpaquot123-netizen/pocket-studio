@@ -194,6 +194,8 @@ fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> 
             ?: kits.singleOrNull { DefaultNames.kitPad(it.name, 0).substringBefore(" · ") == current || wholeWords(it.name.take(KIT_NAME_KEPT)) == current ||
                 // In another language the chip shows the pads' name translated.
                 DefaultNames.shownSample(DefaultNames.kitPad(it.name, 0)).substringBefore(" · ") == current }
+            // REP-GEL: a kit put when its name had less room keeps it cut on its pads; two that begin alike: neither.
+            ?: kits.singleOrNull { current.endsWith("…") && it.name.startsWith(current.removeSuffix("…")) }
         )?.id
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val narrow = narrowSheet()

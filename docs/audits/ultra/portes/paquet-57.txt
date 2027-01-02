@@ -132,3 +132,14 @@ filtre: p 21 P21TrackSheetTest
 filtre: p 21 P21SoundBackTest
 filtre: p 21 P21SceneVoiceTest
 filtre: p 21 C18t08GuidePanelTest
+zone: p 65 0af35a12b89ca2fd37c136a144bcdd1201812a5c
+filtre: p 65 P65ArabicTempoTest
+filtre: p 65 P65ChooserTest
+filtre: p 65 P65CopyNameTest
+filtre: p 65 P65DemoTouchTest
+filtre: p 65 P65EndCountTest
+filtre: p 65 P65GridLineTest
+filtre: p 65 P65KeySheetTest
+filtre: p 65 P65ListenMapTest
+filtre: p 65 P65PlainWordsTest
+filtre: p 65 P65WholeWordsTest

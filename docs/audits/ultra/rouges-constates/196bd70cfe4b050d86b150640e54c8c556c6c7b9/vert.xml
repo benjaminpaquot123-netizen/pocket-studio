@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.guide.GuideAnalyzerTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2027-01-02T05:10:24.529Z" hostname="vm" time="6.407">
+  <properties/>
+  <testcase name="theAssistantsSoundsDuckingAndFadersAreToHearNotDoneElsewhere" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="1.0"/>
+  <testcase name="theNewProjectAutomaticDuckIsNotTheLearnersSidechain" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.069"/>
+  <testcase name="aBeginnersDraftShowsWhatTheDiagnosisFinds" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.135"/>
+  <testcase name="anUntouchedAssistantSongIsAboutFortyPercentDoneAndStartsWithWhatTheAssistantPut" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="4.815"/>
+  <testcase name="theSheetsHaveTheirFiveColumns" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.032"/>
+  <testcase name="decisionsTickTheCardsAndThePlanMovesOn" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.13"/>
+  <testcase name="oneFaderOrOnePanMovedDoesNotTickTheMix" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.041"/>
+  <testcase name="theModeSimpleShowsItsStagesOnlyInEverydayWords" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.046"/>
+  <testcase name="theStepAndThePercentAgree" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.025"/>
+  <testcase name="theEdgesOfAProject" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.096"/>
+  <testcase name="theSignaturesAreTheSameInEveryRun" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.005"/>
+  <testcase name="aSongMadeByHandFollowsTheGenericParcours" classname="com.pocketstudio.model.guide.GuideAnalyzerTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

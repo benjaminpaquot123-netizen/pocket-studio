@@ -108,7 +108,7 @@ chemin: Tuto, consigne et niveau de l'export | test: P65PlainWordsTest#theMachin
 
 Preuves : `docs/audits/ultra/rouges-constates/`, un dossier par vert. Chaque rouge a été rejoué sur le commit parent de son vert, dans un arbre de travail à part, puis la même classe sur le vert.
 
-controle: tuto-sweep | code testé: 01b59f4c5d3adbf5ea23e977bb271416f80e3698 | bloqués: 0 | graves neufs: 0
+controle: tuto-sweep | code testé: 28f75f003e3195bae848bc356edc48742b07f53d | bloqués: 0 | graves neufs: 0
 
 ## Ancien test changé
 - `C18t53TutoPanelTest` : l'en-tête de fin ne porte plus que « Facile ». Phrase qui le remplace : N-5-53-1, « À la fin du tuto, je lis une seule fois combien d'étapes il me reste. » La ligne « Copier sur les mesures suivantes » est attendue sur le piano roll aussi : S-48-1, « Je copie une mesure au tuto ou au piano roll : le bouton porte le même nom. »
@@ -146,4 +146,4 @@ Sur le code final (01b59f4c5d3adbf5ea23e977bb271416f80e3698), sauf mention :
 - Le compte coupé à 115 % en polonais, turc et indonésien, et le numéro de mesure perdu sous un nom de piste renommé très long, restent.
 - « Tenté » partout : aucun testeur neuf n'a encore constaté ces corrections dans l'appli. La CI n'a pas été attendue.
 - Pré-vol RECALÉ, pour ce qui vient des bases seulement : 191 preuves de rouge des lots p-57 (26), p-14 (25), p-58 (22), p-55 (20), t18-12 (19), p-47 (18), p-10, p-44 et p-49 (16 chacun), p-68 (8), p-42 (5), absentes de ma relecture ; les fichiers de ces lots, hors de ma ligne « fichiers: » ; et le dossier du siège `tuto-sweep`, qui nomme encore le commit de P-14.
-- Ce dossier (`docs/audits/ultra/sieges/petites/controle/tuto-sweep/rapport.md`, l. 1, hors de la fiche, laissé tel quel) : ligne voulue « code testé : 01b59f4c5d3adbf5ea23e977bb271416f80e3698 ». Les trois tableaux du balayage sont identiques à ceux de ma base.
+- Ce dossier (`docs/audits/ultra/sieges/petites/controle/tuto-sweep/rapport.md`, l. 1, hors de la fiche, laissé tel quel) : ligne voulue « code testé : 01b59f4c5d3adbf5ea23e977bb271416f80e3698 ». Les trois tableaux du balayage sont identiques à ceux de ma base. **Mise à jour, paquet 57, 2027-01-02 :** le balayage a été rejoué sur la branche relayée, `28f75f003e` (ligne « controle: »), et ce dossier le nomme.

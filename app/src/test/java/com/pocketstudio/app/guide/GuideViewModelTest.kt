@@ -144,7 +144,8 @@ class GuideViewModelTest {
         // Remix testers: the bar says the card to do, no « Étape n/N » that moved when a card got done elsewhere.
         assertEquals(ui.next!!.title, com.pocketstudio.app.guide.guideStepLine(ui))
         val lead = ui.cards.getValue("sound.lead")
-        assertTrue(lead.heard.toString(), lead.heard.any { "mélodie" in it })
+        // C18T-01: the melody's verdict lost its « règles de mélodie » for plain words: nothing to change, or the one thing to do.
+        assertTrue(lead.heard.toString(), lead.heard.any { it.startsWith("Lead : ") && ("rien à changer" in it || "À faire : " in it) })
     }
 
     /** Audit final (23 #6, #7): a song made by hand hears its own tempo; « Qu'est-ce qui rend ce Drop à toi ? » can be done. */
@@ -237,13 +238,17 @@ class GuideViewModelTest {
     fun theEffectsAreListedAndTheBalanceIsMeasuredFirst() {
         val vm = vmWith(jumpUp())
         await("first analysis") { !vm.guide.ui.value.loading }
+        val padFader = vm.project.value.let { p -> p.mixer.channels[InstrumentTrack.mixerChannel(p.instrumentTracks.first { it.name == "Nappe" }.id)].volume }
         val measured = ArrayList<Project>()
         val scope = kotlinx.coroutines.MainScope()
         val guide = GuideViewModel(vm.session, scope, measurer = { p ->
             measured += p
             val kick = p.guideTracks().first { it.role == com.pocketstudio.model.guide.GuideRoles.KICK }.key
-            val pad = "inst:" + p.instrumentTracks.first { it.name == "Nappe" }.id
-            com.pocketstudio.model.guide.GuideMeasures(at = 1L, tracks = mapOf(kick to -10f, pad to -12f), monoLossDb = 1f, phoneDb = -9f,
+            val padTrack = p.instrumentTracks.first { it.name == "Nappe" }.id
+            val pad = "inst:$padTrack"
+            // V2-386 « L’étape des volumes est dite faite : aucune piste n’est « pas à sa place » dessous. »: a level heard follows its fader.
+            val heard = -12f + com.pocketstudio.model.guide.GuideLevels.run { faderDb(p.mixer.channels[InstrumentTrack.mixerChannel(padTrack)].volume) - faderDb(padFader) }
+            com.pocketstudio.model.guide.GuideMeasures(at = 1L, tracks = mapOf(kick to -10f, pad to heard), monoLossDb = 1f, phoneDb = -9f,
                 signature = com.pocketstudio.model.guide.GuideSignatures.sound(p))
         })
         await("analysis") { !guide.ui.value.loading && guide.ui.value.cards.isNotEmpty() }

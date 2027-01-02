@@ -1,0 +1,30 @@
+Écran 9 (900x1509)
+dessin @ 450,676
+texte « إغلاق » @ 67,748
+texte « السرعة » @ 832,748
+bouton « ? » @ 767,748
+texte « 120 » @ 479,842
+icône − @ 840,842
+icône + @ 60,842
+texte «  BPM » @ 385,852
+texte « بين 40 و300 » @ 450,918
+bouton « 70 » @ 836,990
+bouton « 90 » @ 747,990
+bouton « 120 » [sélectionné] @ 650,990
+bouton « 140 » @ 545,990
+bouton « 174 » @ 440,990
+bouton « ½ » @ 347,990
+bouton « ×2 » @ 262,990
+bouton « 1 » @ 737,1083
+bouton « 2 » @ 450,1083
+bouton « 3 » @ 163,1083
+bouton « 4 » @ 737,1170
+bouton « 5 » @ 450,1170
+bouton « 6 » @ 163,1170
+bouton « 7 » @ 737,1257
+bouton « 8 » @ 450,1257
+bouton « 9 » @ 163,1257
+bouton ⌫ [désactivé] @ 737,1344
+bouton « 0 » @ 450,1344
+bouton « حسنًا » [désactivé] @ 163,1344
+bouton (doigt qui touche) « انقر مع الإيقاع انقر هنا مع كل نبضة: السرعة تتبعك. » @ 450,1443

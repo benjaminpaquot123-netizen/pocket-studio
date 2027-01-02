@@ -7,7 +7,7 @@
 #
 # <base> is the integration commit the lot left from (its merge base with HEAD is used). In order:
 #   1. the level of the lot, from its diff: 1 texts only; 2 a .kt of src/main (or any other code); 3 a regex, the shell
-#      (AppRoot, MainActivity), the save, the engine or the tuto's mechanics;
+#      (AppRoot and its files, MainActivity), the save, the engine or the tuto's mechanics;
 #   2. the RED proved: the tests the lot adds or changes are played on the parent (the base, with only the lot's test
 #      files on top); they must fail (a test that compiles and passes there proves nothing);
 #   3. the lot's tests on HEAD: green;
@@ -60,13 +60,13 @@ files="$(git diff --name-only "$base" HEAD)"
 [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T')" ] || note "des changements ne sont pas commités : seul HEAD est jugé"
 
 # --- 1. Level ---------------------------------------------------------------------------------------------------------
-is_test() { printf '%s\n' "$1" | grep -qE '(^|/)src/(test|androidTest)/|(^|/)test_[^/]*\.(py|sh)$|^engine/host-tests/'; }
-is_text() { printf '%s\n' "$1" | grep -qE '^docs/|\.md$|\.txt$|/res/values[^/]*/strings\.xml$|^app/src/main/assets/.*\.json$'; }
+is_test() { grep -qE '(^|/)src/(test|androidTest)/|(^|/)test_[^/]*\.(py|sh)$|^engine/host-tests/' <<< "$1"; }
+is_text() { grep -qE '^docs/|\.md$|\.txt$|/res/values[^/]*/strings\.xml$|^app/src/main/assets/.*\.json$' <<< "$1"; }
 level=1; why="textes seuls"
 while IFS= read -r f; do
   [ -n "$f" ] || continue
   is_test "$f" && continue
-  if printf '%s\n' "$f" | grep -qE '^engine/|/(AppRoot|MainActivity)\.kt$|/tuto/[^/]*\.kt$|(Storage|Save|Autosave|Serializer|ProjectIo)[^/]*\.kt$'; then
+  if grep -qE '^engine/|/(AppRoot[A-Za-z]*|MainActivity)\.kt$|/tuto/[^/]*\.kt$|(Storage|Save|Autosave|Serializer|ProjectIo)[^/]*\.kt$' <<< "$f"; then
     level=3; why="$f"; break
   fi
   if ! is_text "$f" && [ "$level" -lt 2 ]; then level=2; why="$f"; fi
@@ -187,13 +187,13 @@ if [ -d "$rdir" ]; then
     case "$id" in _*) continue ;; esac
     hit=""
     [ "$level" -lt 3 ] || hit=1
-    printf '%s\n' "$files" | grep -qF "$rdir/$id/" && hit=1
+    grep -qF "$rdir/$id/" <<< "$files" && hit=1
     if [ -z "$hit" ] && [ -n "$removed" ]; then
       for c in "$d"cmd-*.txt; do
         [ -f "$c" ] || continue
         read -r _verb arg _rest < "$c" || true
         case "$arg" in ''|[0-9]*|-[0-9]*) continue ;; esac
-        printf '%s\n' "$removed" | grep -qF -- "\"$arg\"" && { hit=1; break; }
+        grep -qF -- "\"$arg\"" <<< "$removed" && { hit=1; break; }
       done
     fi
     [ -z "$hit" ] || touched+=("$id")

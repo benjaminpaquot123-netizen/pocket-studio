@@ -129,11 +129,12 @@ class OneLoudnessExportTest {
         until("never exported: ${vm.export.value.error}") { !vm.export.value.running && vm.export.value.files.isNotEmpty() }
         val export = vm.export.value
         assertTrue("the decoded M4A went over −1 dBTP: the mix was rendered again (${sink.renders.get()} renders)", sink.renders.get() >= 2)
-        // The file is the last render's: −9,2.
-        assertEquals(-9.2, export.loudness!!, 0.01)
+        // The last render measured −9,2; still over once decoded, it was encoded lower (LOT-COMPO-SORTIE-2):
+        // the file is quieter and says so.
+        assertTrue("encoded lower, the file says its own loudness: ${export.loudness}", export.loudness!! < -9.2 - 0.05)
         val card = lufsIn(export.bilan!!.levelLine())
         val pro = ProReport.lines(export.proReport, export.decodedPeakDb).first { "Volume intégré" in it }
         assertEquals("the card's « $card LUFS intégrés » and its pro reading « $pro » are one loudness", card, lufsIn(pro))
-        assertEquals("−9,2", card)
+        assertEquals("%.1f".format(java.util.Locale.FRANCE, export.loudness).replace('-', '−'), card)
     }
 }

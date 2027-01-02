@@ -96,7 +96,8 @@ class SortieDeLAppliTest {
         s.retour()
         val lines = c.lines()
         val note = lines.single { it.kind == Carnet.NOTE }
-        assertEquals("sortie de l'appli à l'étape guide_house, revenue après 7 s", note.text)
+        // Lot C2, D2 replaces « sortie de l'appli à l'étape guide_house, revenue après 7 s » (PauseSortieTest: the robot waits and resumes).
+        assertEquals("interrompu par l'utilisateur, repris (étape guide_house, après 7 s)", note.text)
         assertEquals("guide_house", lines.single { it.kind == Carnet.FAUSSE }.step)
     }
 
@@ -138,7 +139,10 @@ class SortieDeLAppliTest {
         // The run itself: a step that took long because the app was away is not « trop longue ».
         val c2 = Carnet(File(tmp.root, "c2.tsv"), h)
         Passage(c2, listOf(Etape("a", "A", 1_000) { c2.add(Carnet.FAUSSE, "a", "sortie"); h.now += 5_000; "fini" }), h).run()
-        assertEquals(Carnet.REUSSI, c2.lines().single { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC }.kind)
+        // ROBOT-V22 (R4): cut by the exit, it is played again once; neither run is « trop longue ».
+        val fins = c2.lines().filter { it.kind == Carnet.REUSSI || it.kind == Carnet.ECHEC }
+        assertEquals(listOf(Carnet.REUSSI, Carnet.REUSSI), fins.map { it.kind })
+        assertEquals(1, c2.lines().count { it.kind == Carnet.NOTE && it.text == Reprise.REJOUEE_SORTIE })
     }
 
     private object Still : Sonde {

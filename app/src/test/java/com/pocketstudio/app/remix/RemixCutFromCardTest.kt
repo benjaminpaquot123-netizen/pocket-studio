@@ -26,6 +26,8 @@ import kotlin.coroutines.EmptyCoroutineContext
  * Audit ultra round 1, n° 1 (three testers, two of them went to the Mode pro for nothing): right after
  * the split, the song's card has « Découper ce que je veux », before any « Jouer avec le projet »;
  * touched, the song goes into the project behind the scenes and the cut screen opens once its stems are in.
+ * F53-C, SONS-60: the button is now the thumb row's, at the bottom (replaces « On the card, first »: its card keeps
+ * the line saying what it does).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w392dp-h852dp")
@@ -51,17 +53,17 @@ class RemixCutFromCardTest {
                 RemixScreen(RemixUi(true, SeparationState.Idle, listOf(song), remix = remix, board = board), RemixActions(cutSong = { asked = it }))
             }
         }
-        // On the card, first, with its line; « Jouer avec le projet » is still there, under it.
-        compose.onNodeWithTag("cut_song_${song.id}").performScrollTo().assertIsDisplayed()
+        // In the thumb row (F53-C, SONS-60), the card keeping its line; « Jouer avec le projet » is still on the card.
+        compose.onNodeWithTag("cut_song_${song.id}").assertIsDisplayed()
         compose.onNodeWithText("Découper ce que je veux", substring = true).assertIsDisplayed()
         compose.onNodeWithTag("cut_song_hint_${song.id}").assertIsDisplayed()
         compose.onNodeWithTag("use_${song.id}").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("cut_song_${song.id}").performScrollTo().performClick()
+        compose.onNodeWithTag("cut_song_${song.id}").performClick()
         assertEquals(song, asked)
         // The song came in (silent, behind the scenes): its stems load, said on the button.
         remix = Remix(setId = song.id, name = song.name, songBpm = 120.0)
         compose.waitForIdle()
-        compose.onNodeWithTag("cut_song_${song.id}").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("cut_song_${song.id}").assertIsNotEnabled()
         compose.onNodeWithText("Chargement des pistes…", substring = true).assertExists()
         compose.onNodeWithTag("cut_screen").assertDoesNotExist()
         // Its stems are in: the cut screen opens by itself.

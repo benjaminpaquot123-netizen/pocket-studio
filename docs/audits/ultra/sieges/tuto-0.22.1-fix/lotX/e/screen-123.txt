@@ -1,0 +1,65 @@
+Écran 123 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Voce Microfono » [coupé] @ 82,204
+onglet « Remix Separa » @ 224,204
+bouton « Basso rotondo » @ 375,204
+bouton « Sub puro » ⋮ @ 525,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+texte « batt. » @ 69,316
+bouton « 4 » @ 335,324
+dessin [coupé] @ 69,358
+dessin @ 69,370
+dessin @ 69,391
+texte « Do2 » @ 69,412
+dessin @ 69,433
+dessin @ 69,454
+dessin @ 69,475
+dessin @ 69,496
+dessin @ 69,517
+dessin @ 69,538
+dessin @ 69,559
+dessin @ 69,580
+dessin @ 69,601
+dessin @ 69,622
+dessin @ 69,643
+texte « Do1 » @ 69,664
+dessin @ 69,685
+dessin @ 69,706
+dessin @ 69,727
+dessin @ 69,748
+dessin @ 69,769
+dessin @ 69,790
+dessin @ 69,811
+dessin @ 69,832
+dessin @ 69,853
+dessin @ 69,874
+dessin [coupé] @ 69,890
+dessin [coupé] @ 335,626
+texte « I bassi e la pompa Capitolo 6/17 · Fatto · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône (coupe) « Bravo, capitolo finito! » @ 186,1058
+icône « Capitolo successivo » → @ 473,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

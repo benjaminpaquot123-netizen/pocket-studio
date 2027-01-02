@@ -42,13 +42,11 @@
   "Lancer la ligne": "启动这一行",
   "Arrêter la ligne %d": "停止第 %d 行",
   "Lancer la ligne %d à la mesure": "在小节处启动第 %d 行",
-  "Prêt : ça part à la mesure": "准备好了：在小节处开始",
   "1 mesure · touche pour finir": "1 小节 · 点按结束",
   "%d mesures · touche pour finir": "%d 小节 · 点按结束",
   "Ça finit à la mesure…": "在小节处结束…",
   "Ta prise : 1 mesure": "你的录音：1 小节",
   "Ta prise : %d mesures": "你的录音：%d 小节",
-  "Où la mettre ? Elle tourne en boucle au tempo du projet.": "放在哪里？它会按项目速度循环播放。",
   "Sur le pad vide %s": "放到空打击垫 %s",
   "Aucun pad vide": "没有空的打击垫",
   "Dans une brique du Live": "放进 Live 的积木",
@@ -72,6 +70,7 @@
   "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.": "这一页需要“单击”打击垫：选一个音色包或换一页。",
   "Écoute le rythme, puis refais-le sur les pads.": "听一听节奏，然后在打击垫上照着敲。",
   "Écoute bien… regarde les pads qui s'allument.": "仔细听……看看哪些打击垫亮起来。",
+  "Les pads du défi arrivent…": "挑战的打击垫马上就好…",
   "À toi ! Joue-le sur les pads.": "轮到你了！在打击垫上敲出来。",
   "À toi ! %1$d sur %2$d": "轮到你了！%1$d / %2$d",
   "À moi !": "轮到我！",
@@ -110,5 +109,8 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "完成（文件：%d）。“音乐 › BenStudio”里也有一份副本。",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "完成（文件：%d）。选择用来发送的应用。",
   "Partager les pistes": "分享分轨",
-  "À taper : %s": "要敲的打击垫：%s"
+  "À taper : %s": "要敲的打击垫：%s",
+  "À revoir : %s": "再练：%s",
+  "coup %1$d (%2$s)": "第%1$d下（%2$s）",
+  "à taper maintenant": "现在敲"
 }

@@ -1,0 +1,20 @@
+fusion: 242cae5681cf87328367dd03c92066a8c223fd66
+branche: eq/banc-instables-v37
+tete: a338795ad51e52b2282e9e04dc5a295392c33de2
+relecture: docs/audits/ultra/banc-instables-v37-relecture.md
+relu: 51cd77888
+filtres: *BenchSelfTest *BenchSnapshotPumpTest *LiveSongRecorder *PreviewLevelBench
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

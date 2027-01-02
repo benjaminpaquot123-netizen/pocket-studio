@@ -1,0 +1,22 @@
+fusion: ce38755348fefd74c83d114fd04d975a6ad2e98e
+branche: eq/c18t-35
+tete: 4738451e2f45e556cec351e21a6ae4712c62d98d
+relecture: docs/audits/ultra/c18t-35-relecture.md
+relu: b7f215861ab3ea167db3643bbfb0294ccd375d54
+filtres: *C18t35* *C18t23* *C18t80* *C18tN3Decompte* *C18t10Decompte* *RepBarrePrise* *RepT17MixBarHeight* *RecordScreenshot* *TakeOnTheEngineClock* *C01* *F18MelodyTake* *Tour8KeyboardBigFont* *RepT17MixKeep* *Tour6RecordStopStays* *SonsKeyboardTake* *T17StopKeepsPlayed* *RecordWithoutFear* *NotesLot* *SongRecord* *MutedPartEdit* *C18t73MidiKnob* *RepRvmTake* *C18t77LearnLeft* *RepT17PrisesKeep* *RecordZone4*
+paquet: rvm base2 85 n11 56 23 52 87 90 35 47b 22 43 50 53 57a 78 82 n3 n5 74
+selftest commun: docs/audits/ultra/portail/2026-12-25-c18t-rvm
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

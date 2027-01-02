@@ -31,7 +31,8 @@ class Tour6TutoCellsPanel100Test : HumanTester("tuto4") {
         begin(SeatOptions.parse(mapOf("lang" to "fr", "device" to "phone", "font" to "100", "mode" to "simple")).first)
         tap("welcome_learn"); tap("mode_card_simple"); tap("tuto_style_house"); tap("tuto_listen")
         act("attends 8")
-        tap("tuto_next_big"); tap("tuto_do")
+        // L29, TUTOA-32: the example heard while shown, « Suivant → » stays in its own place.
+        tap("tuto_next"); tap("tuto_do")
         for (k in listOf("tempo_key_1", "tempo_key_2", "tempo_key_2", "tempo_key_ok")) tap(k)
         tap("tuto_next_folded"); tap("tuto_do"); tap("tuto_scale_Dorian"); tap("tuto_root_9"); tap("tuto_key_continue")
         tap("tuto_chapter_end_folded"); tap("tuto_next_big"); tap("tuto_mark")

@@ -1,0 +1,5 @@
+{
+ "La copie sur l'appareil n'a pas pu se faire. Garde le fichier par le menu de partage : %s.": "De kopie op het apparaat is niet gelukt. Bewaar het bestand via het deelmenu: %s.",
+ "Seul le fichier s'appelle « %1$s » : le morceau garde son nom « %2$s ».": "Alleen het bestand heet ‘%1$s’: het nummer houdt zijn naam ‘%2$s’.",
+ "Reprendre ton morceau sur un autre appareil : « Partager » › « Partager le morceau (.zip) » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».": "Je nummer op een ander apparaat verder maken: ‘Delen’ › ‘Nummer delen (.zip)’ (een .zip met al zijn geluiden), daarna op het andere apparaat Mijn projecten › ‘Een nummer importeren (.zip)’."
+}

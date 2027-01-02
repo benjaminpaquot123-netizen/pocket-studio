@@ -1,0 +1,21 @@
+tab_simple_Rythme
+tuto_panel/tab_simple_Rythme
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+tab_simple_Clavier
+tuto_panel/tab_simple_Clavier
+dialogue:tuto_chapter_list
+rhythm/tab_simple_Rythme
+share_sheet/tab_simple_Envoyer
+console/tab_Mix
+tab_Sons
+dialogue:mode_switch
+tab_simple_Morceau
+tuto_panel/tab_simple_Morceau
+session/tab_simple_Morceau
+dialogue:share_progress
+dialogue:« Partager mon morceau · Mon-mor »
+dialogue:share_bilan
+tab_simple_Envoyer
+synth/tab_simple_Clavier
+dialogue:sound_chooser

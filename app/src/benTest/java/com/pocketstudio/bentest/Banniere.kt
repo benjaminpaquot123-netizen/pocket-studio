@@ -5,6 +5,7 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -68,7 +69,18 @@ object Banniere {
 
     const val MOT_MAX = 140
 
-    /** [activity]'s window gets the banner (once): a view over the studio, at the top, drawn only while a question waits. */
+    private val _consigne = MutableStateFlow<String?>(null)
+    val consigneVue: StateFlow<String?> = _consigne
+
+    /**
+     * REMIX-SURIMP: an instruction that stays over the studio while the robot waits for Benjamin's own gestures (no
+     * answer asked: the screen itself tells when it is done); null takes it away. A question, when one waits, comes first.
+     */
+    fun consigne(texte: String?) {
+        _consigne.value = texte?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
+    /** [activity]'s window gets the banner (once): a view over the studio, at the top, drawn only while a question or an instruction ([consigne]) waits. */
     fun attacher(activity: Activity) {
         val root = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
         if (root.findViewWithTag<android.view.View>(VUE_TAG) != null) return
@@ -84,7 +96,8 @@ object Banniere {
     @Composable
     fun Vue() {
         val etat by Banniere.etat.collectAsStateWithLifecycle()
-        etat?.let { BanniereCarte(it.question.texte, ::repondre, it.question.action) }
+        val consigne by consigneVue.collectAsStateWithLifecycle()
+        etat?.let { BanniereCarte(it.question.texte, ::repondre, it.question.action) } ?: consigne?.let { ConsigneCarte(it) }
     }
 }
 
@@ -109,5 +122,26 @@ fun BanniereCarte(texte: String, repondre: (Verdict, String) -> Unit, action: St
             Button(onClick = { repondre(Verdict.OUI, mot) }, modifier = Modifier.heightIn(min = 64.dp).weight(1f).testTag("bentest_banniere_oui")) { Text("✅", style = MaterialTheme.typography.headlineMedium) }
         }
         TextButton(onClick = { repondre(Verdict.PASSEE, mot) }, modifier = Modifier.heightIn(min = 48.dp).testTag("bentest_banniere_passer")) { Text("Passer") }
+    }
+}
+
+/**
+ * The robot's instruction over the studio (REMIX-SURIMP): its words, small enough to leave the screen usable; a touch
+ * folds it to one line (and unfolds it), so a button under it can still be reached.
+ */
+@Composable
+fun ConsigneCarte(texte: String) {
+    var plie by remember(texte) { mutableStateOf(false) }
+    Column(
+        Modifier.fillMaxWidth().statusBarsPadding().padding(8.dp).background(Neon.Surface, RoundedCornerShape(16.dp))
+            .clickable { plie = !plie }.padding(12.dp).testTag("bentest_consigne"),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            if (plie) "Consigne du robot (touche pour la relire)" else texte,
+            style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary,
+            maxLines = if (plie) 1 else Int.MAX_VALUE, modifier = Modifier.testTag("bentest_consigne_texte"),
+        )
+        if (!plie) Text("Touche ici pour la replier", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
     }
 }

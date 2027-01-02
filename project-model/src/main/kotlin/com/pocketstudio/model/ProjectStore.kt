@@ -85,6 +85,36 @@ class ProjectStore(private val root: File, private val backup: File? = null) {
     }
 
     /**
+     * C18-fichiers-35: [id] as its compact copy ([backup]) holds it, null when there is none or it cannot be read. A sound
+     * no longer in the project's folder is left out ([missing] tells which: the copy holds none).
+     */
+    fun loadMirror(id: String, missing: (Set<String>) -> Unit = {}): Project? {
+        val f = backup?.let { File(it, "$id$MIRROR") }?.takeIf { it.isFile } ?: return null
+        val read = runCatching {
+            java.util.zip.GZIPInputStream(f.inputStream()).bufferedReader(Charsets.UTF_8).use { ProjectJson.decode(it.readText()) }.sanitized()
+        }.getOrNull() ?: return null
+        val gone = read.sampleFiles.filterNot { File(folder(id), "$SAMPLES/$it").isFile }.toSet()
+        if (gone.isNotEmpty()) missing(gone)
+        return read.withoutSounds(gone)
+    }
+
+    /** The files of [id] nothing could read, kept beside the ones about to be written (never erased on their own). False: one could not be. */
+    fun keepUnreadable(id: String): Boolean {
+        var all = true
+        val stamp = System.currentTimeMillis()
+        for (name in listOf(MAIN, BACKUP)) {
+            val f = File(folder(id), name)
+            // Kept once: the same file met again (nothing could be written since) does not fill the phone.
+            if (!f.isFile) continue
+            val now = runCatching { f.readBytes() }.getOrNull()
+            if (now != null && folder(id).listFiles().orEmpty().any { it.name.startsWith("$name.illisible-") && it.length() == f.length() && runCatching { it.readBytes() }.getOrNull().contentEquals(now) }) continue
+            val to = File(folder(id), "$name.illisible-$stamp")
+            runCatching { Files.copy(f.toPath(), to.toPath()) }.onFailure { to.delete(); all = false }
+        }
+        return all
+    }
+
+    /**
      * Keeps [id]'s file as it is now as « the version before this session » (`project.open.json`),
      * replacing the last session's; called once per session, before its first save. Best effort.
      */
@@ -144,5 +174,6 @@ class ProjectStore(private val root: File, private val backup: File? = null) {
         const val OPENING = "project.open.json"
         /** A project's copy for the cloud backup: `<id>.json.gz`. */
         const val MIRROR = ".json.gz"
+        private const val SAMPLES = "samples"
     }
 }

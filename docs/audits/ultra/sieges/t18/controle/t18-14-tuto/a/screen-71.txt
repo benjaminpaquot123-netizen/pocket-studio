@@ -1,0 +1,9 @@
+Écran 71 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 10 Construis tes parties 0/7 » [coupé] @ 600,123
+bouton « 11 Range tes parties 0/2 » @ 600,184
+bouton « 12 Les transitions : les passages entre les parties 0/3 » @ 600,265
+bouton « 13 Les effets 0/2 » @ 600,346
+bouton « 14 Le mix 0/3 » @ 600,427
+bouton « 15 Le mastering 0/1 » [coupé] @ 600,494

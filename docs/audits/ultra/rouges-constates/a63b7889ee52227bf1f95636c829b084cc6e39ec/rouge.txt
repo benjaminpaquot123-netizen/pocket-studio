@@ -1,0 +1,3 @@
+parent: e9476abdfb9f6c028f04679c5de5f44197013865
+test: AcidTechnoIntroTest#theAcidTechno303ComesInDuringTheSecondHalfOfItsIntro
+rejoué : 2027-01-01, worktree jetable détaché à e9476abdfb9f6c028f04679c5de5f44197013865, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s) : « java.lang.AssertionError: 303 first heard at bar 32 (55.65217391304348 s) » ; vert.xml : la même classe sur a63b7889ee52227bf1f95636c829b084cc6e39ec, 2027-01-01, 2 tests, 0 rouge.

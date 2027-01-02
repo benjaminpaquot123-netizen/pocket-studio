@@ -1,0 +1,11 @@
+{
+  "« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.": "“%s” was damaged: it is back, taken from its last backup.",
+  "Huit prises gardées : la plus ancienne (« %s ») est oubliée.": "Eight takes kept: the oldest (“%s”) is forgotten.",
+  "Mise à jour annulée.": "Update cancelled.",
+  "Pas assez de place pour la mise à jour : libère de la place sur ton téléphone, puis réessaie.": "Not enough room for the update: free up some space on your phone, then try again.",
+  "Ton téléphone a bloqué la mise à jour : autorise BenStudio à installer des applis dans ses réglages, puis réessaie.": "Your phone blocked the update: allow BenStudio to install apps in its settings, then try again.",
+  "Cette mise à jour ne va pas avec ton téléphone ou avec ta version de BenStudio : garde ta version, elle marche toujours.": "This update does not suit your phone or your version of BenStudio: keep your version, it still works.",
+  "La mise à jour ne s'est pas installée : vérifie ta connexion, puis réessaie.": "The update was not installed: check your connection, then try again.",
+  "« %s » est revenu dans tes morceaux.": "“%s” is back in your songs.",
+  "Remettre le morceau": "Put the song back"
+}

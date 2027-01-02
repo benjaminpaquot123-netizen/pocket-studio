@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.T1812DrumStepsTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-31T11:18:03.177Z" hostname="vm" time="9.54">
+  <properties/>
+  <testcase name="theDrumGridHoldsStillBetweenTouches" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="6.629"/>
+  <testcase name="slowTouchesHoldTheDrumGridStillToo" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.686"/>
+  <testcase name="anEmptyCellKeepsTheHitChosen" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.282"/>
+  <testcase name="aHitRolledThenPlaceSetsThatHit" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.249"/>
+  <testcase name="theHitsSliderStillComesInSight" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.266"/>
+  <testcase name="aHitTakenAwayLeavesNoSlider" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.213"/>
+  <testcase name="aHitTouchedThenPlaceSetsThatHit" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.201"/>
+  <testcase name="aHitHeldThenPlaceSetsThatHit" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.293"/>
+  <testcase name="anotherPadsHitIsNotTheOneTouched" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.17"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812DrumStepsTest.slowTouchesHoldTheDrumGridStillToo
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.anEmptyCellKeepsTheHitChosen
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.aHitRolledThenPlaceSetsThatHit
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.theHitsSliderStillComesInSight
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.aHitTakenAwayLeavesNoSlider
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.aHitTouchedThenPlaceSetsThatHit
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.aHitHeldThenPlaceSetsThatHit
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.anotherPadsHitIsNotTheOneTouched
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

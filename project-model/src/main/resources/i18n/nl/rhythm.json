@@ -16,7 +16,6 @@
   "%d demi-tons": "%d halve tonen",
   "%d mes.": "%d maten",
   "%d tranches → pads %d à %d (Annuler possible)": "%d stukjes → pads %d tot %d (ongedaan te maken)",
-  "%s (synthétisé)": "%s (gesynthetiseerd)",
   "%s demi-tons": "%s halve tonen",
   "+%d demi-ton": "+%d halve toon",
   "+%d demi-tons": "+%d halve tonen",
@@ -164,12 +163,13 @@
   "Rumble": "Rumble",
   "Place du coup %d": "Pan van slag %d",
   "Place du pad": "Pan van de pad",
-  "Pad %d : qu'est-ce que tu mets dessus ?": "Pad %d: wat zet je erop?",
   "Maintenant : %s": "Nu: %s",
   "Enregistrement… %s s": "Opnemen… %s s",
   "Sons de l'appli": "Geluiden van de app",
   "Régler": "Instellen",
   "Touche : jouer · appui long : changer": "Tik: spelen · lang drukken: wijzigen",
   "Moins de pads": "Minder pads",
-  "Plus de pads": "Meer pads"
+  "Plus de pads": "Meer pads",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30, R 45: het geluid van de pad staat links of rechts.",
+  "FX : le pad a ses propres effets.": "FX: de pad heeft eigen effecten."
 }

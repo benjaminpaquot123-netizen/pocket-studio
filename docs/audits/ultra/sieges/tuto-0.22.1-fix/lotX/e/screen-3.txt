@@ -1,0 +1,14 @@
+Écran 3 (616x1371)
+icône ← @ 60,48
+texte « Imparo » @ 162,48
+texte « Fai tutto il brano da solo, passo dopo passo: io ti spiego e controllo. » @ 308,145
+texte « Scegli il tuo stile » @ 143,229
+bouton « Techno 132 BPM » → @ 308,329
+bouton « Techno di Detroit 126 BPM » → @ 308,462
+bouton « Acid techno 138 BPM » → @ 308,595
+bouton « Hard techno 150 BPM » → @ 308,728
+bouton « Techno industriale 136 BPM » → @ 308,861
+bouton « Retro techno 128 BPM » → @ 308,994
+bouton « Acidcore 185 BPM » → @ 308,1127
+bouton « Trance 138 BPM » → @ 308,1260
+bouton → « House 122 BPM » [coupé] @ 308,1345

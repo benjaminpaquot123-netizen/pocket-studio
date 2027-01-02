@@ -187,7 +187,7 @@
    "kind": "decide",
    "simple": true,
    "title": "La caisse claire et le clap",
-   "why": "Caisse claire sèche sur les temps 2 et 4 : c'est le « bap ». Deux petites notes fantômes la font rouler.",
+   "why": "Caisse claire sèche doublée d'un clap sur les temps 2 et 4 : c'est le « bap ». Deux petites notes fantômes la font rouler.",
    "simpleTitle": "Le « tchak » qui répond au kick",
    "simpleWhy": "Sur les temps 2 et 4 : c'est lui qui fait avancer.",
    "when": "Au début, piste par piste : le kick d'abord.",
@@ -310,7 +310,7 @@
    "target": "bass",
    "kind": "decide",
    "simple": true,
-   "title": "La basse : son et motif",
+   "title": "La 808 : la basse qui suit le kick",
    "why": "Une basse courte et ronde qui tape avec le kick, comme une contrebasse : pas de 808 ici.",
    "simpleTitle": "La basse",
    "simpleWhy": "Le son grave qui fait bouger le corps, sur les notes des accords.",
@@ -364,7 +364,7 @@
      }
     }
    ],
-   "lexicon": "bass"
+   "lexicon": "808"
   },
   {
    "id": "sound.pad",
@@ -373,7 +373,7 @@
    "kind": "decide",
    "simple": true,
    "title": "Le clavier : les accords",
-   "why": "La boucle de piano jazz, comme un vieux disque samplé : elle tourne du début à la fin du morceau.",
+   "why": "La boucle de piano jazz, comme un vieux disque samplé avec ses craquements ; au refrain elle est doublée à l'octave pour remplir.",
    "simpleTitle": "Les accords",
    "simpleWhy": "Ils posent l'ambiance, comme un tapis sous le morceau.",
    "when": "Au début, piste par piste : le kick d'abord.",
@@ -435,7 +435,7 @@
    "kind": "decide",
    "simple": true,
    "title": "Le lead : le motif qu'on retient",
-   "why": "La mélodie de la boucle : une phrase de deux mesures au piano électrique, un vide, une courte réponse. Elle est là dès le début, comme un sample.",
+   "why": "La mélodie de la boucle : une phrase de deux mesures aux cordes, un vide, une courte réponse. Elle répond au piano dès le début, comme un sample.",
    "simpleTitle": "La mélodie",
    "simpleWhy": "Le bout qu'on retient et qu'on chante.",
    "when": "Au début, piste par piste : le kick d'abord.",
@@ -489,6 +489,42 @@
     }
    ],
    "lexicon": "lead"
+  },
+  {
+   "id": "layers.808",
+   "stage": 2,
+   "target": "bass",
+   "kind": "decide",
+   "title": "Un kick court par-dessus la 808",
+   "why": "Sur un téléphone la 808 disparaît : le claquant du kick la fait entendre.",
+   "applicable": [
+    "has:bass",
+    "has:kick"
+   ],
+   "done": [
+    "layered:808"
+   ],
+   "proposals": [
+    {
+     "id": "keep",
+     "label": "Garder",
+     "why": "Ce qui est là sonne déjà juste : on n'y touche pas.",
+     "action": {
+      "type": "keep"
+     }
+    },
+    {
+     "id": "kit",
+     "label": "Choisir le kick",
+     "why": "Un kick court, qui claque, sans grave à lui.",
+     "action": {
+      "type": "open",
+      "spot": "rhythm.kit",
+      "target": "kick"
+     }
+    }
+   ],
+   "lexicon": "808"
   },
   {
    "id": "fx.review",
@@ -1065,12 +1101,13 @@
    "title": "Qu'est-ce qui rend ce refrain à toi ?",
    "why": "Un détail à toi par partie : un son, un cri, un silence, un fill. Le Guide propose, c'est toi qui tranches.",
    "simpleTitle": "Ta touche à toi",
-   "simpleWhy": "Un détail qui ne vient que de toi.",
+   "simpleWhy": "Choisis l'un des trois et mets-le dans ton morceau. Un fill, c'est un petit roulement de batterie qui annonce la suite.",
    "proposals": [
     {
      "id": "fill",
      "label": "Un fill à moi",
      "why": "Un roulement que tu tapes toi-même.",
+     "simpleWhy": "Tape quelques coups de plus à la fin d'une partie.",
      "action": {
       "type": "open",
       "spot": "rhythm.pattern"
@@ -1294,19 +1331,19 @@
    ],
    "proposals": [
     {
-     "id": "keep",
-     "label": "Garder ces places",
-     "why": "Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.",
-     "action": {
-      "type": "keep"
-     }
-    },
-    {
      "id": "place",
      "label": "Placer pour moi",
      "why": "Le grave au centre, le reste un peu écarté.",
      "action": {
       "type": "pans"
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Garder ces places",
+     "why": "Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.",
+     "action": {
+      "type": "keep"
      }
     }
    ],
@@ -1482,7 +1519,7 @@
      }
     }
    ],
-   "lexicon": "bass"
+   "lexicon": "808"
   },
   {
    "id": "mix.reference",

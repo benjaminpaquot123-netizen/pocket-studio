@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.acid.T1812AcidGridTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:38:22.429Z" hostname="vm" time="8.25">
+  <properties/>
+  <testcase name="aLockedSilenceTouchedStaysSilent" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="6.392"/>
+  <testcase name="onlyTheNoteIsHeld" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.39"/>
+  <testcase name="onceTheMarksShowTheGridHoldsStillForGood" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.416"/>
+  <testcase name="theGridHoldsStillBetweenTouches" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.313"/>
+  <testcase name="aLockedCellTouchedKeepsItsNote" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.203"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812AcidGridTest.onlyTheNoteIsHeld
+BenchPristine: Compose's state pump revived before T1812AcidGridTest.onceTheMarksShowTheGridHoldsStillForGood
+BenchPristine: Compose's state pump revived before T1812AcidGridTest.theGridHoldsStillBetweenTouches
+BenchPristine: Compose's state pump revived before T1812AcidGridTest.aLockedCellTouchedKeepsItsNote
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

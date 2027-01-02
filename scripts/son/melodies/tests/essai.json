@@ -1,0 +1,10 @@
+{
+  "lot": "essai",
+  "styles": {
+    "dubstep": {
+      "avant": {"sound": "Cloche FM", "etiquette": "synthé maison"},
+      "a": {"sound": "pack:sel_edm:pluck", "piste": 2, "etiquette": "pluck échantillonné"},
+      "b": {"sound": "lib:instrument_harpe:harpe", "piste": 3, "etiquette": "harpe sur plusieurs notes", "keys": [48, 96]}
+    }
+  }
+}

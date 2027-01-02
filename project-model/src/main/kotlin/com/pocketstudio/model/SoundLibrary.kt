@@ -6,10 +6,11 @@ import kotlin.random.Random
 
 /**
  * A ready-made or saved sound: [category] groups it in the browser. A kept one (« Garder ce son ») also keeps
- * [fx], the effects of its track then (audit ultra round 1, n° 35): they come back with it.
+ * [fx], the effects of its track then (audit ultra round 1, n° 35): they come back with it. [dry]: kept from a
+ * track known to have no effect (C18-rythme-151): it comes back without any; false on a sound kept before this mark.
  */
 @Serializable
-data class NamedSound<T>(val name: String, val category: String, val sound: T, val fx: Channel? = null)
+data class NamedSound<T>(val name: String, val category: String, val sound: T, val fx: Channel? = null, val dry: Boolean = false)
 
 /**
  * n° 35: the effects a kept sound brings with it: its track's effects, sends and quick controls (its volume
@@ -191,7 +192,8 @@ object SoundLibrary {
         // The sub's 30 Hz floor too (a sound chosen before it had none), and the touch and attack of the
         // leads chantier's lots B to D ([SynthPatch.LEAD_PARAMS]: a sound chosen before them is the same sound).
         // The mid layer's drive too (the final audit's bass music Drop, WideMix.phoneMids: its layer is S4's).
-        fun SynthPatch.identity() = (SynthPatch.S4_PARAMS + SynthPatch.SUB_FLOOR + SynthPatch.MID_LAYER_DRIVE + SynthPatch.LEAD_PARAMS).fold(sanitized().with(SynthPatch.GAIN, 0.5f).with(SynthPatch.GLIDE, 0f)) { p, i ->
+        // The volume neither (C18-rythme-392: the user's stays from one sound to the next).
+        fun SynthPatch.identity() = (SynthPatch.S4_PARAMS + SynthPatch.LEVEL + SynthPatch.SUB_FLOOR + SynthPatch.MID_LAYER_DRIVE + SynthPatch.LEAD_PARAMS).fold(sanitized().with(SynthPatch.GAIN, 0.5f).with(SynthPatch.GLIDE, 0f)) { p, i ->
             p.with(i, SynthPatch.DEFAULTS[i])
         }
         val wanted = patch.identity()
@@ -205,6 +207,12 @@ object SoundLibrary {
             ?: among.firstOrNull { it.sound.identity().toneless() == wanted.toneless() }?.name
     }
 
+    /** The name of the sound [patch] plays, of the library or of [kept]: a kept one only when nothing at all was changed (C18-rythme-128). */
+    fun synthShown(patch: SynthPatch, kept: List<NamedSound<SynthPatch>>): String? {
+        val wanted = patch.sanitized()
+        return (SYNTH + kept).firstOrNull { it.sound.sanitized() == wanted }?.name ?: synthNameOf(patch)
+    }
+
     /** The library family (« Leads », « Nappes », « Pluck »…) of the synth sound [patch] plays, null when it is none of them. */
     fun synthCategoryOf(patch: SynthPatch): String? = synthNameOf(patch)?.let { name -> SYNTH.firstOrNull { it.name == name }?.category }
 
@@ -215,6 +223,16 @@ object SoundLibrary {
     fun withAcidPreset(preset: AcidSound, current: AcidSound): AcidSound {
         val untouched = current.level == AcidSound.OLD_LEVEL || current.level == 0.6f || ACID.any { it.sound.level == current.level }
         return preset.copy(tuning = current.tuning, level = if (untouched) preset.level else current.level)
+    }
+
+    /**
+     * C18-rythme-392: the synth sound [preset] taken by a track now sounding [current]: its own volume, unless the user
+     * set theirs (a level no sound of the library has), which stays.
+     */
+    fun withSynthPreset(preset: SynthPatch, current: SynthPatch): SynthPatch {
+        val level = current.get(SynthPatch.LEVEL)
+        val untouched = level == SynthPatch.DEFAULTS[SynthPatch.LEVEL] || listOf(SYNTH, SYNTH_V2, SYNTH_V3).any { l -> l.any { it.sound.get(SynthPatch.LEVEL) == level } }
+        return if (untouched) preset else preset.with(SynthPatch.LEVEL, level)
     }
 
     /** A random synth sound that stays musical: one of the families, then nudged. */

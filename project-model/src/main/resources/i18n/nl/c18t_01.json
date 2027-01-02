@@ -1,0 +1,19 @@
+{
+  "%1$s · %2$s · %3$s · tout est fait": "%1$s · %2$s · %3$s · alles klaar",
+  "%1$s · %2$s · %3$s · à corriger : %4$s": "%1$s · %2$s · %3$s · te verbeteren: %4$s",
+  "%1$s · %2$s · %3$s · étape %4$d/%5$d : %6$s": "%1$s · %2$s · %3$s · stap %4$d/%5$d: %6$s",
+  "%s : rien à changer. Les notes laissent des silences et vont bien avec les accords.": "%s: niets te veranderen. De noten laten stiltes en passen goed bij de akkoorden.",
+  "Les notes vont bien avec les accords.": "De noten passen goed bij de akkoorden.",
+  "Il y a de la place entre les notes.": "Er is ruimte tussen de noten.",
+  "L'idée est là.": "Het idee is er.",
+  "À faire : mets plus de notes de l'accord, surtout sur le premier temps de chaque mesure.": "Te doen: zet meer noten van het akkoord, vooral op de eerste tel van elke maat.",
+  "À faire : enlève une ou deux notes, pour laisser un silence.": "Te doen: haal een of twee noten weg, zodat er een stilte valt.",
+  "À faire : change la hauteur d'une ou deux notes.": "Te doen: verander de toonhoogte van een of twee noten.",
+  "À faire : mets certaines notes plus fort et d'autres plus doucement.": "Te doen: maak sommige noten harder en andere zachter.",
+  "À faire : allonge une note et raccourcis-en une autre.": "Te doen: maak een noot langer en een andere korter.",
+  "À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.": "Te doen: verander een paar noten van maat tot maat, ze herhalen zich te veel.",
+  "À faire : fais une ligne de 8 mesures.": "Te doen: maak een lijn van 8 maten.",
+  "À faire : réécoute avec les accords et change les notes qui te gênent.": "Te doen: luister opnieuw met de akkoorden en verander de noten die je storen.",
+  "À faire : réécoute tout et change ce qui te plaît le moins.": "Te doen: luister alles opnieuw en verander wat je het minst bevalt.",
+  "%1$s : %2$s %3$s": "%1$s: %2$s %3$s"
+}

@@ -1,0 +1,11 @@
+com.pocketstudio.app.sounds.P14SearchTest#annulerBackToASoundSetByHandLeavesTheSearchOpen : VERT
+
+com.pocketstudio.app.sounds.P14SearchTest#anotherTrackSetByHandDoesNotShowTheSearchOfTheFirst : ROUGE
+java.lang.AssertionError: still the search of the track before
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.app.sounds.P14SearchTest.anotherTrackSetByHandDoesNotShowTheSearchOfTheFirst(P14SearchTest.kt:107)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+
+com.pocketstudio.app.sounds.P14SearchTest#auHasardLeavesTheSearchOpen : VERT

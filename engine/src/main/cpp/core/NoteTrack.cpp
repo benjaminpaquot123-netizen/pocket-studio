@@ -1,9 +1,44 @@
 #include "NoteTrack.h"
 
 #include <algorithm>
+#include <bit>
 #include <cmath>
 
 namespace ps {
+
+namespace {
+
+// C18T-19: a tempo change applies from the next step on (Sequencer.h), and what waits is counted in
+// frames: on the first step of the new length, all that comes after it moves with the grid. (P-36: at once from
+// the place without the swing of an odd step still to come, see onOddStepWaiting.) The step's
+// last length is kept in the queue's last place, which push() leaves free.
+template <typename Queue>
+void followTempo(Queue& queue, int count, double offset, double stepFrames) {
+    if (!(stepFrames > 0.0) || !std::isfinite(stepFrames)) return;
+    const double before = std::bit_cast<double>(queue.back().at);  // 0 before the first step
+    queue.back().at = std::bit_cast<int64_t>(stepFrames);
+    if (!(before > 0.0) || before == stepFrames) return;
+    for (int i = 0; i < count; ++i) {
+        auto& p = queue[static_cast<size_t>(i)];
+        if (static_cast<double>(p.at) <= offset) continue;
+        const double at = offset + (static_cast<double>(p.at) - offset) * (stepFrames / before);
+        if (p.velocity != 0.0f) {
+            p.at = std::max<int64_t>(0, std::llround(at));
+            continue;
+        }
+        // Rounded down: after many changes a note still ends before the one it touches, no slide.
+        p.at = std::max<int64_t>(0, static_cast<int64_t>(std::floor(at)));
+        // Never on its own start, which goes after the note-offs of its frame: it would hang.
+        for (int k = i - 1; k >= 0; --k) {
+            const auto& on = queue[static_cast<size_t>(k)];
+            if (on.pitch != p.pitch || on.velocity == 0.0f) continue;
+            p.at = std::max(p.at, on.at + 1);
+            break;
+        }
+    }
+}
+
+}  // namespace
 
 void NoteTrack::setNote(int index, int32_t packed, float velocity, int high) {
     if (index < 0 || index >= kMaxNotes || !std::isfinite(velocity)) return;
@@ -20,11 +55,16 @@ void NoteTrack::setCount(int count) { count_ = std::clamp(count, 0, kMaxNotes); 
 void NoteTrack::setSteps(int steps) { steps_ = std::clamp(steps, 1, kMaxSteps); }
 
 void NoteTrack::push(int64_t at, int pitch, float velocity) {
-    if (pendingCount_ >= static_cast<int>(pending_.size())) return;  // never in practice: drop
+    if (pendingCount_ + 1 >= static_cast<int>(pending_.size())) return;  // never in practice: drop
     pending_[static_cast<size_t>(pendingCount_++)] = {at, pitch, velocity};
 }
 
+void NoteTrack::onOddStepWaiting(double toGrid, double samplesPerStep) {
+    followTempo(pending_, pendingCount_, toGrid, samplesPerStep);
+}
+
 void NoteTrack::onStep(int offset, int step, double samplesPerStep, double swing) {
+    followTempo(pending_, pendingCount_, offset, samplesPerStep);
     if (step < 0 || count_ == 0) return;
     const int first = (step % steps_) * kTicksPerStep;
     const double perTick = samplesPerStep / kTicksPerStep;
@@ -57,7 +97,7 @@ void NoteTrack::onStep(int offset, int step, double samplesPerStep, double swing
         }
         // Full (hundreds of long notes at once): this note is dropped whole, never a note-on
         // without its note-off (it would hang).
-        if (pendingCount_ + 2 > static_cast<int>(pending_.size())) continue;
+        if (pendingCount_ + 3 > static_cast<int>(pending_.size())) continue;  // the last one is taken: followTempo
         push(on, n.pitch, n.velocity);
         push(off, n.pitch, 0.0f);
     }

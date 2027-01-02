@@ -1,0 +1,9 @@
+{
+  "Tu n'as pas de réseau : connecte-toi avant de télécharger.": "لا توجد لديك شبكة: اتصل قبل التنزيل.",
+  "« %s » joue dans %s.": "«%s» تُعزف في %s.",
+  "Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ».": "لتتمكن من حذفها، افتح كل أغنية والمس «إزالة من الأغنية».",
+  "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "لأغنية في السلة: استعدها وأزل هذه منها، أو أفرغ السلة.",
+  "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "«%s» استُعملت للتو في أغنية: يحتفظ بها التطبيق إن أردت التراجع. يمكنك حذفها ابتداءً من: %s.",
+  "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "لا يمكن قراءة أغانيك الآن: نحتفظ بـ«%s» لأن إحداها قد تعزفها. حاول لاحقًا.",
+  "Ses bouts de l'atelier partiront avec elle : %d.": "قطعها في الورشة ستذهب معها: %d."
+}

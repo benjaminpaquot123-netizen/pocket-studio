@@ -1,0 +1,20 @@
+fusion: d7ee0cf578f356d4f535a0085e82b78ab88e2709
+branche: eq/tour-9-tuto9-v37
+tete: d19c06ab4b67f2d490364d88bf6b725c4c48cf29
+relecture: docs/audits/ultra/tour-9-tuto9-v37-relecture.md
+relu: b76a7611
+filtres: com.pocketstudio.app.guide.T16ShareReadySkippedTest com.pocketstudio.app.tuto.T16MelodyStripInViewTest com.pocketstudio.app.tuto.T16DubstepCurveAbovePanelTest com.pocketstudio.app.tuto.T16MelodyDottedOnTabletTest
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

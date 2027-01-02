@@ -1,0 +1,11 @@
+{
+  "« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.": "“%s” खराब था: गाना अपने आखिरी बैकअप से वापस आ गया।",
+  "Huit prises gardées : la plus ancienne (« %s ») est oubliée.": "आठ टेक रखे गए: सबसे पुराना (“%s”) भूल जाता है।",
+  "Mise à jour annulée.": "अपडेट रद्द हुआ।",
+  "Pas assez de place pour la mise à jour : libère de la place sur ton téléphone, puis réessaie.": "अपडेट के लिए जगह कम है: फ़ोन में जगह खाली करो, फिर दोबारा कोशिश करो।",
+  "Ton téléphone a bloqué la mise à jour : autorise BenStudio à installer des applis dans ses réglages, puis réessaie.": "तुम्हारे फ़ोन ने अपडेट रोक दिया: फ़ोन की सेटिंग में BenStudio को ऐप इंस्टॉल करने दो, फिर दोबारा कोशिश करो।",
+  "Cette mise à jour ne va pas avec ton téléphone ou avec ta version de BenStudio : garde ta version, elle marche toujours.": "यह अपडेट तुम्हारे फ़ोन या BenStudio के तुम्हारे वर्ज़न से मेल नहीं खाता: अपना वर्ज़न रखो, वह अब भी चलता है।",
+  "La mise à jour ne s'est pas installée : vérifie ta connexion, puis réessaie.": "अपडेट इंस्टॉल नहीं हुआ: अपना कनेक्शन देखो, फिर दोबारा कोशिश करो।",
+  "« %s » est revenu dans tes morceaux.": "“%s” तुम्हारे गानों में वापस आ गया।",
+  "Remettre le morceau": "गाना वापस लाओ"
+}

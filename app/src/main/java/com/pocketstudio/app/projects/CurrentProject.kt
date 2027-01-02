@@ -58,6 +58,10 @@ object CurrentProject {
             .putString(STARTER_ID, id).putString(STARTER, com.pocketstudio.model.ProjectJson.encode(project)).commit()
     }
 
+    /** The install's first project while [takeUnusedStarter] has not looked at it yet (null: none, or open). */
+    fun pendingStarter(context: Context): String? =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(STARTER_ID, null)?.takeIf { it != get(context) }
+
     /**
      * The install's first project once another one is open, if it is still exactly as it was made (nobody used it): its
      * id, once; null while it is open, or when it was used (it is then a project like the others, kept). Blocking (reads it).
@@ -75,6 +79,8 @@ object CurrentProject {
         if (id == get(context)) return null
         val made = prefs.getString(STARTER, null)
         prefs.edit().remove(STARTER_ID).remove(STARTER).commit()
+        // REV-229 (m2): no project open after the rescue, which said « gardé tel quel »: kept, as said.
+        if (isNone(get(context))) return null
         val now = runCatching { load(id) }.getOrNull() ?: return null
         if (made == null || com.pocketstudio.model.ProjectJson.encode(now) != made) return null
         // Relecture tour 2: work not in project.json yet (a take written but not yet on its track, in takes/ and samples/;

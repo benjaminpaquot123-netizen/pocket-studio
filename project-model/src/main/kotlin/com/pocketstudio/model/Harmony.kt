@@ -226,10 +226,10 @@ data class Performance(
         for ((start, chord) in clip.notes.groupBy { it.start }.toSortedMap()) {
             val sorted = chord.sortedBy { it.pitch }
             if (sorted.size == 1 || arp == ArpMode.Off) {
-                sorted.forEachIndexed { i, n ->
-                    val delay = i * strum
-                    if (delay < n.length) out += n.copy(start = n.start + delay, length = n.length - delay)
-                }
+                // A strum slower than the chord is long tightens to fit in it: every note is heard, still one after the other.
+                val fits = sorted.withIndex().all { (i, n) -> i * strum < n.length }
+                val gap = if (fits) strum else minOf(strum, sorted.minOf { it.length } / sorted.size)
+                sorted.forEachIndexed { i, n -> out += n.copy(start = n.start + i * gap, length = n.length - i * gap) }
                 continue
             }
             val length = sorted.maxOf { it.length }

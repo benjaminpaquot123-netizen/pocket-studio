@@ -4,7 +4,6 @@ import com.pocketstudio.ui.named
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -46,6 +44,7 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ScaledPopup
 import com.pocketstudio.ui.SectionLabel
+import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.ui.pillColors
 
 /** What « Contrôleur MIDI » shows. */
@@ -92,6 +91,9 @@ fun controlName(c: Control): String = when (c) {
     }
 }
 
+/** True in the cards greyed on a device without MIDI. */
+internal val LocalNoMidi = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 /**
  * « Contrôleur MIDI » (Plus › Clavier MIDI): the controller found and the app's profile for it
  * (« prêt à jouer »), what each control does on each screen, « Apprendre » for the pads, the
@@ -104,7 +106,8 @@ fun ControllerCard(ui: ControllerCardUi, actions: ControllerCardActions) {
         SectionLabel(tr("Contrôleur MIDI"))
         val c = ui.controller
         if (c == null) {
-            Text(tr("Aucun contrôleur branché. Branche ton clavier en USB : il est reconnu tout seul."), style = MaterialTheme.typography.bodyMedium)
+            // V2-328 (lot P-06): nothing to plug in on a device without MIDI (the page says why above).
+            if (!LocalNoMidi.current) Text(tr("Aucun contrôleur branché. Branche ton clavier en USB : il est reconnu tout seul."), style = MaterialTheme.typography.bodyMedium)
         } else {
             Text(c.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Neon.Acid, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val profile = c.profile
@@ -120,7 +123,7 @@ fun ControllerCard(ui: ControllerCardUi, actions: ControllerCardActions) {
         }
         // The legend of a screen: what each control does there.
         Text(tr("Ce que fait chaque commande"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             LEGEND_SCREENS.forEach { s ->
                 FilterChip(
                     selected = s == ui.screen, onClick = { actions.pickScreen(s) }, label = { Text(s.label, maxLines = 1) },
@@ -155,7 +158,7 @@ fun ControllerCard(ui: ControllerCardUi, actions: ControllerCardActions) {
                 TextButton(onClick = { actions.learnControl(null) }) { Text(tr("Annuler")) }
             } else {
                 Text(tr("Apprendre une autre commande :"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     LEARNABLE.forEach { ctl ->
                         OutlinedButton(onClick = { actions.learnControl(ctl) }, modifier = Modifier.heightIn(min = 48.dp).testTag("controller_learn_${learnTag(ctl)}")) {
                             Text(controlName(ctl), maxLines = 1)

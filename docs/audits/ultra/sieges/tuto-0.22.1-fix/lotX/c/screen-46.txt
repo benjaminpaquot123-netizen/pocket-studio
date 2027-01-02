@@ -1,0 +1,22 @@
+Écran 46 (588x1278)
+texte « Batida 16 » @ 258,126
+icône ✕ @ 534,126
+texte « Intensidade » @ 130,199
+bouton « Forte » [sélectionné] @ 92,272
+bouton « Médio » @ 257,272
+bouton « Suave » @ 430,272
+texte « Deslocamento da batida 16 » @ 236,373
+texte « +0 ms » @ 512,373
+curseur [état « +0 ms », à 50 %, poignée @ 294,474] @ 294,474
+texte « Rufo » @ 62,547
+bouton « ×1 » [sélectionné] @ 64,620
+bouton « ×2 » @ 166,620
+bouton « ×3 » @ 272,620
+bouton « ×4 » @ 380,620
+bouton « ×6 » @ 487,620
+bouton « ×8 » @ 68,692
+texte « Tercina » @ 89,765
+bouton « 3 em 2 casas » [désactivé] @ 167,838
+bouton « ↗ Subindo » [désactivé] @ 141,919
+bouton « Igual » [désactivé, sélectionné] @ 342,919
+bouton « ↘ Descendo » [désactivé] @ 159,991

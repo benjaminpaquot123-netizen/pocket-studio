@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.C18tN6PartsModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T16:34:45.851Z" hostname="vm" time="0.165">
+  <properties/>
+  <testcase name="aFillWhose303ChangedIsStillKnown" classname="com.pocketstudio.model.C18tN6PartsModelTest" time="0.113"/>
+  <testcase name="controlAVariedPartWorkedOnKeepsItsFill" classname="com.pocketstudio.model.C18tN6PartsModelTest" time="0.027"/>
+  <testcase name="theFillLeftByDrop2IsNotTheOneOfDrop1" classname="com.pocketstudio.model.C18tN6PartsModelTest" time="0.004"/>
+  <testcase name="theFirstPartMadeItsOwnThenMovedKeepsItsFill" classname="com.pocketstudio.model.C18tN6PartsModelTest" time="0.005"/>
+  <testcase name="theFirstPartMadeItsOwnKeepsItsFill" classname="com.pocketstudio.model.C18tN6PartsModelTest" time="0.005"/>
+  <testcase name="theFillLeftByDrop1IsNotTheOneOfDrop2" classname="com.pocketstudio.model.C18tN6PartsModelTest" time="0.002"/>
+  <testcase name="theFillLeftByDrop2IsNotTheOneOfDrop" classname="com.pocketstudio.model.C18tN6PartsModelTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

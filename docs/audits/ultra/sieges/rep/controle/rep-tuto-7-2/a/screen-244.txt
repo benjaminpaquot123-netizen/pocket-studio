@@ -1,0 +1,45 @@
+Écran 244 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+icône « Drop mes. 33/128 » ▾ @ 235,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1037,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » [coupé] @ 60,169
+image (courbe) @ 0,0
+bouton (casque) [coupé, état « désactivé »] @ 147,163
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 142,193] @ 142,193
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 198,163
+bouton (casque) [coupé, état « désactivé »] @ 252,163
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 237,193] @ 225,193
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 318,163
+bouton (casque) [coupé, état « désactivé »] @ 372,163
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 357,193] @ 345,193
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 438,163
+bouton (casque) [coupé, état « désactivé »] @ 492,163
+curseur [coupé, état « -1,9 dB », à 71 %, poignée @ 474,193] @ 465,193
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 558,163
+bouton (casque) [coupé, état « désactivé »] @ 612,163
+curseur [coupé, état « -1,9 dB », à 71 %, poignée @ 594,193] @ 585,193
+texte « Dessine au doigt ; deux touches rapides effacent un point. « Lisser » adoucit un trait tremblé, « Annuler » le défait. » [coupé] @ 925,157
+texte « 18,0 kHz » [coupé] @ 745,187
+texte « Les effets Chapitre 13/16 · Fait · Pro » @ 513,243
+icône (liste) « Chapitres » @ 1056,243
+icône ⌄ @ 1143,243
+image (coupe) @ 57,347
+texte « Bravo, chapitre fini ! » @ 194,333
+texte « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Le mix ». » @ 486,361
+icône ← « Précédent » @ 60,432
+bouton ▶ «  Écouter mon morceau » @ 283,432
+bouton ▶ «  Écouter l'exemple » @ 643,432
+bouton « Chapitre suivant  » → @ 946,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

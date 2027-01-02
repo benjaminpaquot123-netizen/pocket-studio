@@ -31,6 +31,29 @@ internal class Tour6Shell(private val compose: AndroidComposeTestRule<ActivitySc
         compose.waitForIdle()
     }
 
+    /** The whole window as drawn now (the Compose views and the touches' light over them). */
+    fun screen(): android.graphics.Bitmap {
+        compose.waitForIdle()
+        val root = compose.activity.window.decorView.rootView
+        return android.graphics.Bitmap.createBitmap(root.width, root.height, android.graphics.Bitmap.Config.ARGB_8888)
+            .also { root.draw(android.graphics.Canvas(it)) }
+    }
+
+    /**
+     * Waits until two looks at the screen, a moment apart, are the same (tour 11, D4-TabLight: a touch's light, drawn by
+     * the platform's ripple, may still fade on a loaded machine when a shot is taken). At most [tries] looks.
+     */
+    fun still(tries: Int = 20) {
+        var before = screen()
+        repeat(tries) {
+            idle(100)
+            Thread.sleep(20)
+            val now = screen()
+            if (now.sameAs(before)) return
+            before = now
+        }
+    }
+
     /** True once [ok] holds; false when it still does not after [timeoutMs] (the test then says what is missing). */
     fun reached(timeoutMs: Long = 20_000, ok: () -> Boolean): Boolean {
         val end = System.currentTimeMillis() + timeoutMs

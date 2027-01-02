@@ -1,0 +1,44 @@
+Écran 214 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+icône « Drop mes. 33/128 » ▾ @ 235,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1037,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » @ 60,240
+onglet (curseurs) « Mix » [sélectionné] @ 60,300
+onglet « Live » (neuf points) [coupé] @ 60,345
+image (courbe) @ 0,0
+bouton « ? » @ 268,195
+icône (étincelles) «  Effets du pad » @ 537,196
+texte « Volumes » @ 201,196
+texte « Batterie » @ 204,275
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 177,347
+bouton (casque) [coupé, état « désactivé »] @ 231,347
+texte « Acid 303 » @ 324,275
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 297,347
+bouton (casque) [coupé, état « désactivé »] @ 351,347
+texte « Basse » @ 444,275
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 417,347
+bouton (casque) [coupé, état « désactivé »] @ 471,347
+texte « Accords » [coupé] @ 558,275
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 537,347
+bouton (casque) [coupé, état « désactivé »] @ 585,347
+titre « SORTIE GÉNÉRALE » @ 833,207
+bouton « ? » @ 952,207
+texte « Volume général » @ 885,259
+texte « −6,0 dB » @ 1117,259
+curseur [état « −6,0 dB », à 60 %, poignée @ 970,325] @ 925,325
+icône (rond coché) « Réussi Étape suivante » → @ 564,432
+icône ⌃ @ 1143,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

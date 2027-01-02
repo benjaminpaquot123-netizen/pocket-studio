@@ -12,7 +12,7 @@ class SongTimelineTest {
         val acid = AcidPattern().let { a -> a.copy(steps = a.steps.mapIndexed { i, s -> if (i == 0 || i == 2) s.copy(gate = true, note = i) else s }) }
         var p = Project(
             drums = DrumPattern().toggle(0, 0).toggle(0, 8).toggle(2, 4),
-            synthNotes = NoteClip(steps = 16, notes = listOf(Note(0, 4, 60), Note(8, 4, 67))),
+            synthNotes = NoteClip(steps = 16, notes = listOf(Note(0, 4 * NoteClip.TICKS_PER_STEP, 60), Note(8 * NoteClip.TICKS_PER_STEP, 4 * NoteClip.TICKS_PER_STEP, 67))),
             acid = acid,
         ).sanitized()
         p = p.copySceneTo(1).switchScene(1).copy(drums = DrumPattern().withSteps(32)).sanitized().switchScene(0)

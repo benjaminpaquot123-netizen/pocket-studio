@@ -47,6 +47,7 @@ ADÉLA - Boys : non utilisée (la semaine tourne sur une chanson synthétique ; 
 - 2026-11-03 · Générateur de paires en Kotlin dans les tests (glouton sur le produit complet, petit) plutôt que PICT/allpairspy. Raison : rien à installer, déterministe. Retour : `Pairwise.cases`.
 
 ## Ce qui reste
+- Mise à jour L09 (2026-12-04) : 17 cases vides restent (15 remplies au P0 de l'audit ultra, 8 « Tailles » par le lot L09) ; liste à jour en bas de `CARTE-FONCTIONS.md`. Texte d'origine :
 - **40 cases vides** de la carte (liste en bas de `CARTE-FONCTIONS.md`) : surtout accessibilité et tailles d'écran (étage 1, autre équipe), « mêmes mots » (étage 5), et la ligne « Accords » (export, direct = export, performance, ≤ 3 touchers : à tester au prochain passage).
 - ≤ 3 touchers non vérifiés pour : copier une brique, découpe du Remix (il faut une chanson séparée), cases Remix du Live, accords.
 - Paires des autres écrans testées ailleurs : Remix + Live (`LiveRemixCellTest`), rotation pendant la découpe (`StemBoardModelTest::turningThePhoneKeepsTheSamePartOfTheSong`, au niveau du modèle seulement : pas de test d'écran avec rotation).

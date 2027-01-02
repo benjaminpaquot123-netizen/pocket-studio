@@ -121,7 +121,9 @@ class TutoSocleTest {
         assertFalse(TutoChecks.done(s, withHits(p, lane, mapOf(4 to Hit(1f, offset = -12f), 12 to Hit(1f, offset = -12f))), target))
         assertTrue(TutoChecks.done(s, withHits(p, lane, mapOf(4 to Hit(1f, offset = 12f), 12 to Hit(1f, offset = 12f))), target))
         assertTrue(TutoChecks.done(s, TutoChecks.show(s, p, target)!!, target))
-        assertTrue(TutoChecks.done(step("offset:snare:early"), withHits(p, lane, mapOf(4 to Hit(1f, offset = -12f), 12 to Hit(1f))), target))
+        assertTrue(TutoChecks.done(step("offset:snare:early"), withHits(p, lane, mapOf(4 to Hit(1f, offset = -12f), 12 to Hit(1f, offset = -12f))), target))
+        // T18-14, V2-103 « Je lis « Réussi » seulement quand chaque coup demandé est décalé »: one of the two ticked it before.
+        assertFalse(TutoChecks.done(step("offset:snare:early"), withHits(p, lane, mapOf(4 to Hit(1f, offset = -12f), 12 to Hit(1f))), target))
     }
 
     /** House swings: the style's, not none, not twice as much. */

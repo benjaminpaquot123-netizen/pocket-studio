@@ -1,0 +1,33 @@
+Écran 136 (588x1278)
+texte « Effets · pad 1 (Kick) » @ 217,60
+texte « Effets en place : 1 sur 8 » @ 169,123
+bouton « 1. Bitcrusher » [sélectionné] @ 294,180
+icône ⏻ @ 285,252
+icône ⌃ [désactivé] @ 357,252
+icône ⌄ [désactivé] @ 429,252
+icône ✕ @ 501,252
+texte « Joue dans : » @ 104,330
+bouton « Tout » [sélectionné] @ 213,330
+bouton « A · Refrain » @ 348,330
+bouton « B · Intro » [coupé] @ 486,330
+texte « Bits » @ 265,387
+texte « 9 bits » @ 508,387
+curseur [état « 9 bits », à 50 %, poignée @ 294,438] @ 294,438
+texte « Échantillonnage » @ 280,489
+texte « ÷4 » @ 523,489
+curseur [état « ÷4 », à 30 %, poignée @ 205,540] @ 294,540
+texte « Mélange » @ 266,591
+texte « 31 % » @ 509,591
+curseur [état « 31 % », à 31 %, poignée @ 210,642] @ 294,642
+texte « Volume » @ 266,693
+texte « 98 % » @ 509,693
+curseur [état « 98 % », à 70 %, poignée @ 382,744] @ 294,744
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,813
+bouton ✕ «   Fermer la liste des effets » @ 294,882
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 294,951
+texte « Distorsion & couleur » @ 156,1002
+bouton + « Égaliseur » @ 136,1062
+bouton + « Saturation » @ 320,1062
+bouton + « Bitcrusher » [coupé] @ 141,1123
+bouton + « EQ paramétrique » [coupé] @ 362,1123
+texte « Fermer » @ 482,1206

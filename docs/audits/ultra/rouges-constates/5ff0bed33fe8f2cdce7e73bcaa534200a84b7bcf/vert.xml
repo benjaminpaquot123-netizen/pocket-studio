@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.P09KitsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T23:26:34.328Z" hostname="vm" time="6.134">
+  <properties/>
+  <testcase name="anotherPadLeavesTheErrorBehind" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="4.996"/>
+  <testcase name="clearingAPadSaysHowManyHitsWentWithUndo" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.196"/>
+  <testcase name="aLayerAboveOneAt127IsSaidToHaveNoRoom" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.349"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

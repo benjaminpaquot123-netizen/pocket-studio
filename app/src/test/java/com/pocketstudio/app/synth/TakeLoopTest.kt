@@ -29,9 +29,10 @@ class TakeLoopTest {
         assertEquals((0 until 4).flatMap { b -> riff.map { it.copy(start = it.start + b * 16 * NoteClip.TICKS_PER_STEP) } }, grown.notes)
         // Empty: just longer.
         assertEquals(NoteClip(64), TakeLoop.grown(NoteClip(16)))
-        // Notes hidden past a shortened loop come back instead of being covered by copies.
+        // Notes hidden past a shortened loop come back instead of being covered by copies. P-33, S-67-6 (« J'enregistre sur une
+        // boucle raccourcie qui cache des notes : la prise n'a pas de trou »): the bars without any play the loop, no longer nothing.
         val hidden = NoteClip(64, listOf(Note(0, 24, 60), Note(16 * 24 * 2, 24, 67))).copy(steps = 16).sanitized()
-        assertEquals(listOf(Note(0, 24, 60), Note(16 * 24 * 2, 24, 67)), TakeLoop.grown(hidden)!!.notes)
+        assertEquals(listOf(Note(0, 24, 60), Note(16 * 24, 24, 60), Note(16 * 24 * 2, 24, 67), Note(16 * 24 * 3, 24, 60)), TakeLoop.grown(hidden)!!.notes)
         // Already longer than a bar: left alone.
         assertNull(TakeLoop.grown(NoteClip(32, riff)))
     }

@@ -33,8 +33,9 @@ class Tour6TutoSwingTest {
                     assertEquals("$style/${s.id}: the slider shows $want % when ticked, the step says: $text", want, n)
                 }
                 val blank = target.blank()
-                // The value written, and a finger 3 points off either way, tick it.
-                for (d in -3..3) assertTrue("$style/${s.id}: ${want + d} % on the slider is not ticked", TutoChecks.done(s, blank.copy(swing = raw(want + d)), target))
+                // L28-TUTO-2, SONS-61: the value written ticks it, a point off either way does not (7 % was ticked at 4 %).
+                assertTrue("$style/${s.id}: $want % on the slider is not ticked", TutoChecks.done(s, blank.copy(swing = raw(want)), target))
+                for (d in listOf(-1, 1)) if (want + d > 0) assertFalse("$style/${s.id}: ${want + d} % ticked", TutoChecks.done(s, blank.copy(swing = raw(want + d)), target))
                 assertFalse("$style/${s.id}: no swing ticked", TutoChecks.done(s, blank.copy(swing = 0.0), target))
                 assertFalse("$style/${s.id}: ${want + 8} % ticked", TutoChecks.done(s, blank.copy(swing = raw(want + 8)), target))
                 // « Montre-moi » puts the very number the step writes.

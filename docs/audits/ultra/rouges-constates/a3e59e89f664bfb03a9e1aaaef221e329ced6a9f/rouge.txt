@@ -1,0 +1,3 @@
+parent: f609912f096293af7a8b586149c4701ddcdba04a
+test: P10GlossaryTest#theTakesDoNotLookLikeButtons
+rejoué : 2026-12-31, worktree jetable détaché à f609912f0, gradle-file.sh : theTakesDoNotLookLikeButtons « java.lang.AssertionError: 4217 pixels of 11492 are lit: a filled pill »

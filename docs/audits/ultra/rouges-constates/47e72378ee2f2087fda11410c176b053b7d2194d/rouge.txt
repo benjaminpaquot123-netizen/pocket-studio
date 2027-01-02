@@ -1,0 +1,3 @@
+parent: 4400766ce8aa8506ca753ed7af214c58c28213ae
+test: PopListenTest#theKickIsOneKickNotTwo
+rejoué : 2027-01-01, worktree jetable détaché à 4400766ce8aa8506ca753ed7af214c58c28213ae, gradle-file.sh, la classe entière : 4 tests, 4 rouge(s) : « java.lang.AssertionError: the pop kick plays its own sound only (no StudioKick layer under it) expected:<[]> but was:<[kit:0]> » ; vert.xml : la même classe sur 47e72378ee2f2087fda11410c176b053b7d2194d, 2027-01-01, 4 tests, 0 rouge.

@@ -1,0 +1,5 @@
+{
+  "Polyrythme : ce pad repart à chaque pas, les autres tous les %d.": "Polyrhythm: ये पैड हर स्टेप पर फिर शुरू होता है, बाकी हर %d पर।",
+  "Polyrythme : ce pad repart tous les %s, les autres tous les %d.": "Polyrhythm: ये पैड हर %s पर फिर शुरू होता है, बाकी हर %d पर।",
+  "C'est le dernier pad : il n'y en a plus après lui pour les autres tranches. Mets ce son sur un autre pad pour le découper.": "ये आखिरी पैड है: बाकी स्लाइस के लिए इसके बाद कोई पैड नहीं बचा। इस साउंड को काटने के लिए इसे किसी और पैड पर रखो।"
+}

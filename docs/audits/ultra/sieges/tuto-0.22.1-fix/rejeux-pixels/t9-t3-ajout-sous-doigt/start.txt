@@ -1,0 +1,7 @@
+lang=en
+device=phone360
+font=100
+mode=pro
+amenee=tuto:house:12
+gestes.max=40
+mission=tuto-pro

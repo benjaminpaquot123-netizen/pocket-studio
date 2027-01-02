@@ -1,0 +1,48 @@
+Écran 15 (588x1278)
+icône (dossier ouvert) ✓ « 我的项目 1 已保存 » @ 110,42
+bouton « 专业 » @ 248,42
+bouton « A » ▾ @ 324,42
+bouton ● @ 399,42
+bouton ▶ « 这个段落 » @ 471,42
+icône (trois points reliés) @ 543,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 鼓 16 个打击垫 » [sélectionné] @ 91,183
+onglet « 人声 麦克风 » @ 236,183
+onglet « Remix 分离 » @ 359,183
+bouton + «  音轨 » @ 496,183
+image → @ 577,184
+texte « 段落：A » @ 58,243
+bouton « 录音棚底鼓 FX » @ 84,325
+bouton « 底鼓 2 » @ 224,325
+bouton « 军鼓 » @ 364,325
+bouton « Rumble FX » @ 504,325
+bouton « 拍手 FX » [coupé] @ 84,387
+bouton « 踩镲 左 30 » [coupé] @ 224,387
+bouton « 开镲 右 30 » [coupé] @ 364,387
+bouton « 低音嗵鼓 » [coupé] @ 504,387
+icône (liste) « 章节 » @ 459,449
+texte « 速度和调性 第 1/16 章 · 第 3/4 步 · 专业 » @ 222,449
+icône ⌄ @ 531,449
+texte « 轮到你：把调设为 F 弗里几亚：第 2 个音降低半音的小调音阶（网格上是 F#），这是柏林 techno 的色彩。你的底鼓调到了 F。“我来做”会打开“歌曲调性”面板。 » @ 294,584
+texte « ▾ 为什么？ » @ 294,680
+texte « 弗里几亚：一种暗色音阶；F：起始音。这些词不用记。之后你放的所有音符都会跟着这个音阶：不会有任何错音。 » @ 294,729
+bouton (doigt qui touche) « 我来做 歌曲调性 » @ 294,810
+bouton ▶ «  听示例 » @ 154,897
+bouton (œil) «  示范给我看 » @ 433,897
+icône ← «  上一步 » @ 87,978
+icône « 下一步  » → @ 500,978
+icône ↶ « 撤销 » @ 72,1062
+icône ↷ « 重做 » [désactivé] @ 180,1062
+bouton ▶ « 歌曲 » @ 288,1062
+texte « 132 速度 » @ 402,1062
+icône (trois points reliés) « 分享 » @ 516,1062
+onglet (ligne brisée et points) « 结构 » @ 54,1158
+onglet (touches de piano) « 音色 » [sélectionné] @ 174,1158
+onglet (curseurs) « 混音 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋯ « 更多 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  记一笔 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 反馈模式 » @ 162,1248

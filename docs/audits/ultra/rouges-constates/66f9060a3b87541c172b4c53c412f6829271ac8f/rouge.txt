@@ -1,0 +1,6 @@
+Test neuf joué sur l'ancien code (le juge ne solde pas ce dossier : le test est né dans le commit de réparation).
+réparation : 66f9060a3b87541c172b4c53c412f6829271ac8f
+ancien code : 3a607da81a6f25fb7c6abefc13813d549b4048f9, avec le seul fichier de test pris dans la réparation, dans une copie jetable
+joué le : 2026-12-25
+rouges là : C18t65KitTest#aKitNameThePadsEndedIsNotCutAgain, C18t65KitTest#theTileOfAKitNameThePadsEndedIsMarked, C18t65KitTest#theTileOfAKitOfOneVeryLongWordIsMarked, C18t65KitTest#theTileOfAPackOfAVeryLongNameIsMarked
+sur la tête du paquet : vert, dans les classes jouées sur 2dd2b81549 ou e8c885a283

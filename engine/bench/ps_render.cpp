@@ -29,7 +29,10 @@
 //   SAMPLE <id> <channels> <rate> <file.f32>   NativeSample.create (path relative to the .pscmd)
 //   C <type> <value> <a> <b>                   NativeEngine.post
 //   AT <frame>                                 captureAt (-1: at once)
-//   PAD <pad> <id> / TRACKSAMPLE <track> <id> / AUDIOCLIP <track> <id> / STEMS 0 / INSTRUMENT <a> 0
+//   PAD <pad> <id> / TRACKSAMPLE <track> <id> / AUDIOCLIP <track> <id> / REMIXCELL <cell> <id> / INSTRUMENT <a> 0
+//   SONGSTEMS <id> <drums> <bass> <other> <vocals>   a separated song: its four WAVs (relative to the .pscmd)
+//   SONGSTRETCH <id> <of> <ratio>              its copy at another tempo, <ratio> times as long
+//   STEMS <id>                                 the song heard (0: none)
 //   FADE <frames> / OPTIONS <autoTail> <floatWav> / FORMAT <rate> <bits> / RENDER <wav|float> <frames> <tail>
 //   SONG, SECTION, META, #: for ps_measure and people, ignored here.
 //
@@ -56,6 +59,7 @@
 #include "Effects.h"
 #include "OfflineRenderer.h"
 #include "Sample.h"
+#include "StemPlayer.h"
 
 namespace {
 
@@ -143,6 +147,16 @@ int main(int argc, char** argv) {
         it->second->retain();  // the engine takes this one over (JNI exportInstall*)
         return it->second;
     };
+    std::map<long, ps::StemBundle*> songs;  // the separated songs declared, one reference each
+    auto declareSong = [&](long id, ps::StemBundle* song, int line) {
+        if (!song) fail(line, "cannot make song " + std::to_string(id));
+        if (id <= 0 || !songs.emplace(id, song).second) fail(line, "bad or repeated song number " + std::to_string(id));
+    };
+    auto songOf = [&](long id, int line) -> ps::StemBundle* {
+        auto it = songs.find(id);
+        if (it == songs.end()) fail(line, "unknown song " + std::to_string(id));
+        return it->second;
+    };
     auto install = [&](ps::CommandType type, int a, ps::Sample* s) {
         ps::Command c{type, 0.0f, a, 0};
         c.sample = s;
@@ -204,11 +218,28 @@ int main(int argc, char** argv) {
             if (op == "PAD") install(ps::CommandType::InstallSample, index, s);
             else if (op == "AUDIOCLIP") install(ps::CommandType::InstallAudioClip, index, s);
             else install(ps::CommandType::InstallTrackSample, (std::clamp(index & 0xFF, 0, ps::kSounds - 1) << 16) | ((index >> 8) & 0xFFFF), s);  // | zone + 1 << 8: a multizone zone
+        } else if (op == "SONGSTEMS") {
+            long id = 0;
+            std::vector<std::string> wavs(ps::StemBundle::kStems);
+            ls >> id;
+            for (auto& w : wavs) {
+                if (!(ls >> w)) fail(line, "bad SONGSTEMS");
+                w = base + "/" + w;
+            }
+            declareSong(id, ps::StemBundle::load(wavs, 48000), line);
+        } else if (op == "SONGSTRETCH") {
+            long id = 0, of = 0;
+            double ratio = 0.0;
+            if (!(ls >> id >> of >> ratio) || !(ratio > 0.0)) fail(line, "bad SONGSTRETCH");
+            declareSong(id, songOf(of, line)->stretched(ratio, 48000), line);
         } else if (op == "STEMS") {
             long id = 0;
-            ls >> id;
-            if (id != 0) fail(line, "remix stems are not recorded by the bench");
+            if (!(ls >> id)) fail(line, "bad STEMS");
             ps::Command c{ps::CommandType::InstallStems};
+            if (id != 0) {
+                c.stems = songOf(id, line);
+                c.stems->retain();  // the engine's reference
+            }
             renderer.post(c);
         } else if (op == "INSTRUMENT") {
             int32_t a = 0;
@@ -307,6 +338,9 @@ int main(int argc, char** argv) {
                          r.correlation, r.monoLufs);
             std::fclose(f);
         }
+    }
+    for (auto& [id, song] : songs) {
+        if (song->release()) delete song;
     }
     for (auto& [id, s] : samples) {
         if (s->release()) delete s;

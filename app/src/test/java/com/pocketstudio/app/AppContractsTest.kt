@@ -12,6 +12,7 @@ import java.io.File
  *    with no button is either wired or listed here with its reason);
  *  - every command id NativeEngine declares is used by one of its functions (no orphan id).
  */
+@com.pocketstudio.app.GardeTransverse
 class AppContractsTest {
     private val engineH = File("../engine/src/main/cpp/core/Engine.h").readText()
     private val nativeEngine = File("../engine/src/main/java/com/pocketstudio/engine/NativeEngine.kt").readText()
@@ -38,6 +39,8 @@ class AppContractsTest {
     private val notCalledByTheApp = mapOf(
         // The mixer channel of an instrument track: the model has its own (InstrumentTrack.mixerChannel).
         "trackChannel" to "kept as the reference the model's copy names",
+        // The kick meter of the bentest "Moteur seul" bench (MoteurSeul.kt, benTest source set only).
+        "kickMeter" to "bench measure, read by the benTest Moteur seul report",
     )
 
     @Test

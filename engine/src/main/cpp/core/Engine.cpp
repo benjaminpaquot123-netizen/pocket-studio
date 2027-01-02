@@ -6,11 +6,60 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <time.h>
 
 namespace ps {
 
 namespace {
+void turnInsert(Mixer& mixer, int ch, int slot, int param, float v);  // with the curves, below
 constexpr double kTwoPi = 6.28318530717958647692;
+// songStart_ after a start on a scene of its own, outside the song: no step of the song is known there.
+constexpr int kNoSongStart = std::numeric_limits<int>::min() / 2;
+
+// The song position moves on transport step `step`, `offset` frames into the block: the song began on
+// step `from`, it now begins on step `to`. The Remix's song goes there with it, as the audio tracks laid
+// along the song do. Coming from outside the song (from == kNoSongStart), the app placed its start frame
+// for the part heard (Remix.kt, remixFromStepAlone): the part entered is taken to be that one.
+void moveStems(StemPlayer& stems, int offset, int step, int from, int to, double stepFrames) {
+    if (from == to) return;
+    stems.start(-1, from == kNoSongStart ? std::numeric_limits<double>::quiet_NaN() : static_cast<double>(to) - from, 0.0);
+    stems.start(offset, step, -stepFrames);
+}
+
+// C18T-19: the lane of a waiting hit that is a kick shifted off its step (its pumps wait for it).
+constexpr int kShiftedKick = -1;
+
+// The pumps that follow the kick duck `offset` frames into the next block. Not Mixer::sidechainEvent:
+// that one is a step, which the live effects count.
+void kickPumps(const Mixer& mixer, int offset) {
+    for (int ch = 0; ch < Mixer::kChannels; ++ch) {
+        for (int k = 0; k < Mixer::kInserts; ++k) {
+            // The engine's own mixer, on its thread; the accessor is only read-only for the others.
+            const_cast<InsertSlot&>(mixer.insert(ch, k)).sidechain(offset, true, false);
+        }
+    }
+}
+
+// C18T-19: a track switched off (deleted) is heard this much longer, fading out; then its voices are
+// dropped, so that the track given back starts silent. While a track is off, its first layerTail_ holds
+// what is left of that fade for the track and its layers: minus the frames, minus kStillSilent's one.
+constexpr float kRemovedFadeMs = 10.0f;
+// layerTail_ of a track just silenced and not rendered since: switched off and on again in the same block (a
+// song load may do it many times), it has nothing to fade and nothing to drop. That work is not free.
+constexpr int kStillSilent = -1;
+
+int removedFade(int sampleRate) { return std::max(1, static_cast<int>(kRemovedFadeMs * 0.001f * static_cast<float>(sampleRate))); }
+
+// Every voice stops at once, the settings and the sounds loaded stay. Audio thread: no allocation.
+void silenceSound(InstrumentTrack& t, int sampleRate) {
+    t.allNotesOff();
+    t.synth.noteOff(-1, -1);  // drops the voices (see Synth::noteOff)
+    t.sampled.prepare(sampleRate);
+    t.multi.prepare(sampleRate);
+    t.bass808.prepare(sampleRate);
+    t.plaits.drop();
+    t.instrument.drop();
+}
 
 }  // namespace
 
@@ -98,6 +147,7 @@ void Engine::applyCommand(const Command& command) {
             if (command.value > 0.5f) {
                 // Started again from the top while playing: the MIDI clock sends a new Start.
                 clockBeat_ = -1;
+                songEnded_ = false;
                 sequencer_.start(std::clamp(command.a, 0, 4));
                 rollCount_ = 0;
                 lookaheadStep_ = -1;
@@ -107,7 +157,7 @@ void Engine::applyCommand(const Command& command) {
                 // b < 0: a scene played on its own, outside the song (song automation and song
                 // clips wait for the song).
                 inSong_ = command.b >= 0;
-                songStart_ = -std::max(0, command.b);
+                songStart_ = inSong_ ? -command.b : kNoSongStart;
                 songRestart_ = false;
                 // Every slot counts from the first step (a song part carrying on: from where it was,
                 // SetSlotOffset); launches armed while stopped fire on it.
@@ -118,6 +168,7 @@ void Engine::applyCommand(const Command& command) {
                     sl.transportOffset = 0;
                     if (sl.pending != kNoLaunch) continue;  // its launch on the first step takes its staged offset
                     sl.start = -offset;
+                    curveStart_ = std::min(curveStart_, -offset);
                     publishSlot(k);
                 }
                 songMarkStep_.store(-1, std::memory_order_relaxed);
@@ -139,12 +190,20 @@ void Engine::applyCommand(const Command& command) {
                     t.multi.resetRoundRobin();
                 }
             } else {
-                stopTransport(outTotal_);
+                // The app says « stop » in its turn when the song ended here by itself: the tails still ring.
+                stopTransport(outTotal_, command.b == 1 || songEnded_);
+                songEnded_ = false;
             }
             break;
-        case CommandType::SetTempo:
+        case CommandType::SetTempo: {
+            const double oldStep = sequencer_.samplesPerStep();
             sequencer_.setTempo(command.value);
+            // The song waiting for its bar still comes in with it.
+            if (sequencer_.running()) stems_.retime(oldStep, sequencer_.samplesPerStep());
+            // A loop refitted to this tempo may arrive in the same block: it is fitted to the new beat.
+            clips_.setBeatFrames(sequencer_.samplesPerStep() * Sequencer::kStepsPerBeat);
             break;
+        }
         case CommandType::SetKitVersion:
             if (std::isfinite(command.value)) drums_.setVersion(static_cast<int>(std::lround(command.value)));
             break;
@@ -206,7 +265,11 @@ void Engine::applyCommand(const Command& command) {
             break;
         case CommandType::SetPatternSteps:
             if (staging_) staged_.drumSteps = std::clamp(command.a, 8, kMaxSteps);
-            else patternSteps_ = std::clamp(command.a, 8, kMaxSteps);
+            else if (const int steps = std::clamp(command.a, 8, kMaxSteps); steps != patternSteps_) {
+                // The loop itself changes length: every curve on it follows again.
+                patternSteps_ = steps;
+                for (auto& clock : curveClocks_) clock.steps = 0;
+            }
             break;
         case CommandType::SetAcidStep:
             if (staging_) {
@@ -251,7 +314,8 @@ void Engine::applyCommand(const Command& command) {
             if (param == LayerGain) mixer_.setLayerGain(ch, command.value);
             else if (param == LayerThrough) mixer_.setLayerThrough(ch, command.value > 0.5f);
             else t.setLayer(layer, param, command.value);
-            if (param == InstrumentTrack::LayerOn && command.value > 0.5f) {
+            // (A track that is off keeps its fade there: renderLayers sets it when the track is back.)
+            if (param == InstrumentTrack::LayerOn && command.value > 0.5f && t.on) {
                 layerTail_[static_cast<size_t>(track * kLayers + layer)] = static_cast<int>(kLayerTailSeconds * static_cast<float>(sampleRate_));
             }
             break;
@@ -320,12 +384,27 @@ void Engine::applyCommand(const Command& command) {
         case CommandType::SetTrackOn:
             if (command.a > 0 && command.a < kTracks) {
                 auto& t = tracks_[static_cast<size_t>(command.a)];
+                const bool was = t.on;
                 t.on = command.value > 0.5f;
+                int* tails = &layerTail_[static_cast<size_t>(command.a * kLayers)];
                 if (!t.on) {
                     t.notes.stop(t);
                     t.notes.setCount(0);
                     t.staged.count = 0;
                     t.allNotesOff();
+                    // C18T-19: what sounds fades out instead of stopping dead (renderLayers). Muted, it is dropped
+                    // at once: the app lets the mute go with the track, its last note must not come out.
+                    const int fade = mixer_.stripOpen(trackChannel(command.a)) ? removedFade(sampleRate_) : 1;
+                    if (was && tails[0] != kStillSilent) tails[0] = kStillSilent - fade;
+                } else if (!was && tails[0] != kStillSilent) {
+                    // C18T-19: given back (undo): nothing of what it played before comes along.
+                    silenceSound(t, sampleRate_);
+                    for (int j = 0; j < kLayers; ++j) {
+                        // A layer at 0 was dropped with the track's fade, or had ended before it.
+                        if (tails[j] != 0) silenceSound((*layers_)[static_cast<size_t>(command.a * kLayers + j)], sampleRate_);
+                        tails[j] = 0;
+                    }
+                    tails[0] = kStillSilent;
                 }
             }
             break;
@@ -495,7 +574,7 @@ void Engine::applyCommand(const Command& command) {
         }
         case CommandType::InstallStems:
             if (command.a == 1) preview_.install(command.stems);  // takes the reference
-            else if (sequencer_.running()) stems_.install(command.stems, sequencer_.position(), sequencer_.samplesPerStep());
+            else if (sequencer_.running()) stems_.install(command.stems, sequencer_.position(), sequencer_.samplesPerStep(), &sequencer_);
             else stems_.install(command.stems);
             break;
         case CommandType::SetStemParam:
@@ -514,7 +593,7 @@ void Engine::applyCommand(const Command& command) {
             }
             break;
         case CommandType::SetInsertParam:
-            mixer_.setInsertParam(command.a / Mixer::kInserts, command.a % Mixer::kInserts, command.b, command.value);
+            turnInsert(mixer_, command.a / Mixer::kInserts, command.a % Mixer::kInserts, command.b, command.value);
             break;
         case CommandType::SetMacro:
             mixer_.setMacro(command.a, command.b, command.value);
@@ -713,7 +792,7 @@ void Engine::applyCommand(const Command& command) {
             }
             break;
         case CommandType::SetStemStart:
-            stems_.setStartFrame(command.a);
+            stems_.setStartFrame(command.a, command.b);
             break;
         case CommandType::SetStemClip:
             stems_.setClipField(command.a >> 16, (command.a >> 8) & 0xff, command.a & 0xff, command.b);
@@ -813,7 +892,7 @@ void Engine::applyCommand(const Command& command) {
 }
 
 // Stop: everything the transport started goes quiet (the stop command, or a song that ends).
-void Engine::stopTransport(int64_t at) {
+void Engine::stopTransport(int64_t at, bool songEnds) {
     if (clockBeat_ >= 0) {
         clockEvent(at >= 0 ? at : outTotal_, 0xFC);
         clockBeat_ = -1;
@@ -849,7 +928,7 @@ void Engine::stopTransport(int64_t at) {
     lastTransport_ = -1;
     markQuantum_ = 0;
     acid_.stop();
-    audio_.stop();
+    audio_.stop(songEnds);
     if (record_ && !recordOnStart_) finishRecording();
     sampler_.releaseLoops();
     for (auto& t : tracks_) {
@@ -874,7 +953,8 @@ void Engine::onStep(int offset, int step) {
     if (step >= 0 && swapAt_ >= 0 && stopAtSwap_) {
         const int local = step - sceneStart_;
         if (local > 0 && local % bar == 0 && (swapAt_ == 0 || local >= swapAt_)) {
-            stopTransport(blockOut_ + offset);
+            stopTransport(blockOut_ + offset, true);
+            songEnded_ = true;
             sceneSwaps_.fetch_add(1, std::memory_order_relaxed);
             return;
         }
@@ -910,6 +990,7 @@ void Engine::onStep(int offset, int step) {
     if (markQuantum_ > 0 && step % markQuantum_ == 0) {
         const int start = step - markSongStep_;
         if (start != songStart_ || !inSong_) audio_.songJump();
+        moveStems(stems_, offset, step, songStart_, start, sequencer_.samplesPerStep());
         songStart_ = start;
         inSong_ = true;
         markQuantum_ = 0;
@@ -950,7 +1031,7 @@ void Engine::onStep(int offset, int step) {
     for (int k = 0; k < kTracks; ++k) {
         auto& t = tracks_[static_cast<size_t>(k)];
         if (t.on) t.notes.onStep(offset, localOf(kSlotInst + k, step), sequencer_.samplesPerStep(), sequencer_.swing());
-        t.arpSync(offset, step, sequencer_.samplesPerStep());
+        t.arpSync(offset, step, sequencer_.samplesPerStep(), sequencer_.swing());
         // The synth's slow cycle (CycleBars) counts the song's bars (the transport's outside the song).
         if (t.on) t.synth.syncCycle(songStep >= 0 ? songStep : step, offset, bar);
         for (int j = 0; t.on && j < kLayers; ++j) {
@@ -963,13 +1044,13 @@ void Engine::onStep(int offset, int step) {
     // The step's place for the hits' chances: in the song, else in the drums' loop since they started.
     const int chanceKey = inSong_ ? songStep : drumsLocal;
     songStep_.store(songStep, std::memory_order_relaxed);
-    // Loop and per-scene curves run with the drum loop (they carry on with it in a song part that
-    // carries on, as during the live take it was written from).
-    applyAutomation(patternStep, songStep, offset, local);
+    // Loop and per-scene curves run with the drum loop, or with their track where it carries on without it (curveStep).
+    applyAutomation(step, offset, local);
     // Sidechain pumps follow the kick lane (pad 1) or every quarter note.
     // (the kick lane on its own loop when it has one, and only a hit that plays this pass).
     const int kickStep = laneStepOf(laneSteps_, 0, drumsLocal, patternSteps_);
-    const bool kick = pattern_[0][kickStep] > 0.0f && chancePlays(chanceSeed_, 0, chanceKey, skip_[0][kickStep]);
+    // A kick shifted off its step ducks when it is heard: playRolls does it (C18T-19).
+    const bool kick = pattern_[0][kickStep] > 0.0f && stepExtra_[0][kickStep].offset == 0 && chancePlays(chanceSeed_, 0, chanceKey, skip_[0][kickStep]);
     mixer_.sidechainEvent(offset, kick, onBeat, step, bar);
     currentStep_.store(patternStep, std::memory_order_relaxed);
     absoluteStep_.store(local, std::memory_order_relaxed);
@@ -1065,7 +1146,8 @@ void Engine::queueStepHits(int lane, int patternStep, int64_t base, int step, bo
             default: velocity = v * std::pow(0.85f, static_cast<float>(k)); break;
         }
         const double at = base + offsetFrames + k * every + ((k & 1) != 0 ? shuffle : 0.0);
-        rolls_[static_cast<size_t>(rollCount_++)] = {lane, std::max(velocity, 0.01f), static_cast<int64_t>(std::llround(at)), pan, pitch, glide};
+        const bool shiftedKick = lane == 0 && k == 0 && x.offset != 0;
+        rolls_[static_cast<size_t>(rollCount_++)] = {shiftedKick ? kShiftedKick : lane, std::max(velocity, 0.01f), static_cast<int64_t>(std::llround(at)), pan, pitch, glide};
     }
 }
 
@@ -1092,6 +1174,32 @@ void Engine::triggerPad(int lane, float velocity, int offset, float pan, float p
     }
     held = hit;  // the same frame: the last one wins, as one hit
     startHit(hit, hit.at);
+}
+
+void Engine::measureKick(const float* left, const float* right, int numFrames) {
+    // A new hit of lane 0 (this block or since the last measure) opens its window from this block on.
+    const uint32_t hits = laneTriggers_[0].load(std::memory_order_relaxed);
+    if (hits != kickSeen_) {
+        kickSeen_ = hits;
+        kickWindow_ = static_cast<int>(sampleRate_ * kKickWindowMs / 1000);
+    }
+    if (kickWindow_ <= 0) return;
+    const int n = std::min(numFrames, kickWindow_);
+    kickWindow_ -= n;
+    float peak = 0.0f;
+    double sum = 0.0;
+    for (int i = 0; i < n; ++i) {
+        const float l = left[i], r = right[i];
+        peak = std::max(peak, std::max(std::fabs(l), std::fabs(r)));
+        sum += 0.5 * (static_cast<double>(l) * l + static_cast<double>(r) * r);
+    }
+    kickSum_ += sum;
+    kickCount_ += static_cast<uint64_t>(n);
+    kickSumSquares_.store(kickSum_, std::memory_order_relaxed);
+    kickFrames_.store(kickCount_, std::memory_order_release);
+    float seen = kickPeak_.load(std::memory_order_relaxed);
+    while (peak > seen && !kickPeak_.compare_exchange_weak(seen, peak, std::memory_order_relaxed)) {
+    }
 }
 
 void Engine::renderPads(float* const* lefts, float* const* rights, int numFrames) {
@@ -1133,7 +1241,12 @@ void Engine::playRolls(int numFrames) {
         PendingHit h = rolls_[static_cast<size_t>(i)];
         if (h.at < numFrames) {
             // A hit due before this block (an early hit the start could not foresee): at once.
-            hitLane(h.lane, h.velocity, static_cast<int>(std::max<int64_t>(0, h.at)), h.pan, h.pitch, h.glide);
+            const int at = static_cast<int>(std::max<int64_t>(0, h.at));
+            if (h.lane == kShiftedKick) {
+                h.lane = 0;
+                kickPumps(mixer_, at);
+            }
+            hitLane(h.lane, h.velocity, at, h.pan, h.pitch, h.glide);
         } else {
             h.at -= numFrames;
             rolls_[static_cast<size_t>(kept++)] = h;
@@ -1150,6 +1263,13 @@ void Engine::swapScene(int step, int offset) {
     std::copy(&staged_.extra[0][0], &staged_.extra[0][0] + kLanes * kMaxSteps, &stepExtra_[0][0]);
     std::copy(&staged_.skip[0][0], &staged_.skip[0][0] + kLanes * kMaxSteps, &skip_[0][0]);
     std::copy(staged_.laneSteps, staged_.laneSteps + kLanes, laneSteps_);
+    int carried = 0;  // the furthest a track carries on: the master's curves go with it
+    for (const auto& sl : slots_) carried = std::max(carried, sl.stagedOffset);
+    const bool drumsAnew = slots_[kSlotDrums].stagedOffset == 0;
+    for (int k = 0; k <= kSlots; ++k) {
+        if (k != kSlotDrums) keepCurveClock(k, step, k < kSlots ? slots_[static_cast<size_t>(k)].stagedOffset : carried, drumsAnew);
+    }
+    curveStart_ = step - carried;
     patternSteps_ = staged_.drumSteps;
     for (int i = 0; i < AcidTrack::kMaxSteps; ++i) acid_.setStep(i, staged_.acid[static_cast<size_t>(i)]);
     acid_.setLength(staged_.acidLength);
@@ -1193,6 +1313,7 @@ void Engine::swapScene(int step, int offset) {
         // clips pick up there.
         const int start = step - songRestartAt_;
         if (start != songStart_ || !inSong_) audio_.songJump();
+        moveStems(stems_, offset, step, songStart_, start, sequencer_.samplesPerStep());
         songStart_ = start;
         inSong_ = true;
     } else if (leaveSong_) {
@@ -1214,6 +1335,8 @@ void Engine::resetSlots(int start) {
         sl.tag = kRowTag;
         publishSlot(k);
     }
+    for (auto& clock : curveClocks_) clock.steps = 0;
+    curveStart_ = start;
 }
 
 void Engine::publishSlot(int k) {
@@ -1281,6 +1404,20 @@ void Engine::launchSlots(int step, int offset) {
     bool row = fired == kAllSlots && rowTag >= 0;
     for (int k = 1; row && k < kSlots; ++k) row = slots_[static_cast<size_t>(k)].pending == rowTag;
     int rowAt = step;
+    const auto& drumsSlot = slots_[kSlotDrums];
+    const bool drumsAnew = (fired & (1 << kSlotDrums)) != 0 && drumsSlot.stagedOffset == 0;
+    const int drumsAt = step % drumsSlot.quantum == 0 || drumsSlot.late < 0 ? step : drumsSlot.late;
+    int carried = 0;
+    for (int k = 0; k < kSlots; ++k) {
+        const auto& sl = slots_[static_cast<size_t>(k)];
+        const bool launched = (fired & (1 << k)) != 0;
+        carried = std::max(carried, sl.stagedOffset);
+        if (k == kSlotDrums || (!launched && !drumsAnew)) continue;
+        // One that is not launched carries on where it is.
+        const int at = !launched ? drumsAt : step % sl.quantum == 0 || sl.late < 0 ? step : sl.late;
+        keepCurveClock(k, at, launched ? sl.stagedOffset : at - sl.start, drumsAnew);
+    }
+    if (row || drumsAnew) keepCurveClock(kSlots, drumsAt, row ? carried : drumsAt - curveStart_, drumsAnew);
     for (int k = 0; k < kSlots; ++k) {
         if ((fired & (1 << k)) == 0) continue;
         auto& sl = slots_[static_cast<size_t>(k)];
@@ -1308,6 +1445,7 @@ void Engine::launchSlots(int step, int offset) {
             on = -1;
         }
         sceneStart_ = rowAt;
+        curveStart_ = rowAt - carried;
         sceneSwaps_.fetch_add(1, std::memory_order_relaxed);
     }
 }
@@ -1403,31 +1541,133 @@ void Engine::leaveSongNow() {
     mixer_.setVolume(Mixer::kMaster, 0.8f);
 }
 
-void Engine::applyAutomation(int patternStep, int songStep, int offset, int local) {
-    const bool patternOk = patternStep >= 0 && patternStep < Automation::kSteps;
+namespace {
+
+// A curve's value on a step, -1 where it says nothing. `flat`: it holds there until its next point.
+template <class Step>
+float curveValue(const Automation::Lane& lane, const Step& at, int bar, bool& flat) {
+    flat = false;
+    if (lane.mode == Automation::Song) {
+        // From the transport start: bar by bar (or beat by beat), sliding from one point's value
+        // to the next (or holding it: on/off controls).
+        if (lane.songPoints <= 0 || at.song < 0) return -1.0f;
+        const int unit = lane.perBeat ? Sequencer::kStepsPerBeat : bar;
+        const int b = std::min(at.song / unit, lane.songPoints - 1);
+        const float a = lane.song[static_cast<size_t>(b)];
+        const float c = lane.song[static_cast<size_t>(std::min(b + 1, lane.songPoints - 1))];
+        flat = lane.held || lane.flat[static_cast<size_t>(b)] != 0 || at.song / unit >= lane.songPoints - 1;
+        const float t = flat ? 0.0f : static_cast<float>(at.song % unit) / static_cast<float>(unit);
+        return a + t * (c - a);
+    }
+    // A loop of its own (the part's length): from its track's start (Engine::curveStep).
+    if (lane.loopSteps > 0) return at.local >= 0 ? lane.values[static_cast<size_t>(at.local % lane.loopSteps)] : -1.0f;
+    // Past the curves' 128 steps of a longer drum loop: the lanes on the drum loop wait (as ever).
+    return at.pattern >= 0 && at.pattern < Automation::kSteps ? lane.values[static_cast<size_t>(at.pattern)] : -1.0f;
+}
+
+// Whether a curve slides an effect's setting between its points: not the choices and switches
+// (types, note values), nor what would tick at each move (a pre-delay, the crusher's two grains).
+bool curveSlides(int type, int param) {
+    using I = InsertSlot;
+    if (type == I::Comp) return param < 5 || param == 8;
+    if (param >= I::kParams / 2) return false;
+    switch (type) {
+        case I::None: return false;
+        case I::Saturation:
+        case I::Chorus: return param < 4;
+        case I::Filter:
+        case I::DistortionFx:
+        case I::ReverbFx: return param != 2;
+        case I::Pump: return param < 2;
+        case I::Crusher: return param >= 2;
+        case I::ChopperFx:
+        case I::WobbleFx: return param != 0 && param != 3;
+        case I::EchoFx:
+        case I::PingPongFx:
+        case I::AutoPanFx:
+        case I::TapeStopFx: return param != 0;
+        default: return true;
+    }
+}
+
+// The same for the echo and the reverb every track shares: the reverb's width, the echo's feedback
+// and ping-pong. Their other settings glide by themselves or are choices (the echo's time), and a
+// pre-delay would tick at each move.
+bool busCurveSlides(int bus, int param) { return bus == 0 ? param == 2 : bus == 1 && (param == 1 || param == 2); }
+
+bool slides(const Automation::Lane& lane, const Mixer& mixer) {
+    const int ch = Automation::channelOf(lane.target), slot = (lane.target >> 8) & 0xF;
+    if (Automation::kindOf(lane.target) == Automation::BusParam) return busCurveSlides(slot, lane.target & 0xFF);
+    return Automation::kindOf(lane.target) == Automation::InsertParam && ch < Mixer::kChannels && slot < Mixer::kInserts &&
+           curveSlides(mixer.insert(ch, slot).type(), lane.target & 0xFF);
+}
+
+// An effect's setting given a new value at once (a finger, play, a scene coming in): it slides there while the
+// effect is heard, or it would click; otherwise it is set.
+void turnInsert(Mixer& mixer, int ch, int slot, int param, float v) {
+    const bool there = ch >= 0 && ch < Mixer::kChannels && slot >= 0 && slot < Mixer::kInserts && param >= 0;
+    const bool slide = there && mixer.slotHeard(ch, slot) && !mixer.swapping(ch, slot) && curveSlides(mixer.insert(ch, slot).type(), param);
+    mixer.setInsertParam(ch, slot, slide ? InsertSlot::kParams + param : param, v);
+}
+
+// Between two steps further apart than this, the curve is drawn as a jump and is heard as one.
+constexpr float kCurveJump = 0.2501f;
+// A jump is crossed just before its step, in this time: no click, and the step has its value.
+constexpr double kCurveJumpSeconds = 0.005;
+
+}  // namespace
+
+// Where the curve on [target] is read on the transport's [step]. A curve goes with its own track: it carries on where
+// that track does (a cut part, a part ended by a fill), whatever the others do (C18-rythme-453, 454).
+Engine::CurveStep Engine::curveStep(int32_t target, int step) const {
+    const int k = slotOfTarget(target);
+    const auto& clock = curveClocks_[static_cast<size_t>(k < 0 ? kSlots : k)];
+    const int length = clock.steps > 0 ? clock.steps : patternSteps_;
+    const int drums = clock.steps > 0 ? step - clock.start : localOf(kSlotDrums, step);
+    return {((drums % length) + length) % length, inSong_ ? step - songStart_ : -1, k < 0 ? step - curveStart_ : localOf(k, step)};
+}
+
+// Slot [k] (kSlots: the master, the shared effects) takes over on [step], [offset] steps already played: its curves on the
+// drums' loop keep the loop they were on when the drums start anew without it. Before the slots and patternSteps_ move.
+void Engine::keepCurveClock(int k, int step, int offset, bool drumsAnew) {
+    auto& clock = curveClocks_[static_cast<size_t>(k)];
+    const int from = k < kSlots ? slots_[static_cast<size_t>(k)].start : curveStart_;
+    if (offset > 0 && from == step - offset) {  // carries on
+        if (drumsAnew && clock.steps == 0) clock = {slots_[kSlotDrums].start, patternSteps_};
+    } else if (offset > 0 && drumsAnew) {  // a jump further into its part: from its own place
+        clock = {step - offset, clock.steps > 0 ? clock.steps : patternSteps_};
+    } else {
+        clock.steps = 0;
+    }
+}
+
+// The effects' settings under a curve, on their way to the next step: where they are at the end of
+// this block (the effect slides there, InsertSlot::setParam). `done`: the share of the step gone.
+void Engine::slideCurves(int step) {
+    const int bar = sequencer_.stepsPerBar();
+    const double frames = stepFrames(step), done = sinceStep_ / frames;
+    const double jump = std::min(1.0, kCurveJumpSeconds * sampleRate_ / frames);
+    for (const auto& lane : automation_.lanes) {
+        if (lane.target < 0 || !slides(lane, mixer_) || automation_.isHeld(lane.target)) continue;
+        bool flat = false, after = false;
+        const float a = curveValue(lane, curveStep(lane.target, step), bar, flat);
+        if (a < 0.0f) continue;
+        const float told = curveValue(lane, curveStep(lane.target, step + 1), bar, after);
+        const float c = told < 0.0f ? a : told;
+        const double t = flat || std::fabs(c - a) > kCurveJump ? (done - 1.0 + jump) / jump : done;
+        const float v = a + static_cast<float>(std::clamp(t, 0.0, 1.0)) * (c - a);
+        const int slot = (lane.target >> 8) & 0xF, param = lane.target & 0xFF;
+        if (Automation::kindOf(lane.target) == Automation::BusParam) mixer_.setBusParam(slot, param, v);
+        else mixer_.setInsertParam(Automation::channelOf(lane.target), slot, InsertSlot::kParams + param, v);
+    }
+}
+
+void Engine::applyAutomation(int step, int offset, int local) {
     const int bar = sequencer_.stepsPerBar();
     for (const auto& lane : automation_.lanes) {
-        // Past the curves' 64 steps of a longer drum loop: the lanes on the drum loop wait (as ever).
-        if (!patternOk && lane.loopSteps == 0) continue;
-        float v = -1.0f;
-        if (lane.mode == Automation::Song) {
-            // From the transport start: bar by bar (or beat by beat), sliding from one point's value
-            // to the next (or holding it: on/off controls).
-            if (lane.songPoints <= 0 || songStep < 0) continue;
-            const int unit = lane.perBeat ? Sequencer::kStepsPerBeat : bar;
-            const int b = std::min(songStep / unit, lane.songPoints - 1);
-            const float a = lane.song[static_cast<size_t>(b)];
-            const float c = lane.song[static_cast<size_t>(std::min(b + 1, lane.songPoints - 1))];
-            const bool flat = lane.held || lane.flat[static_cast<size_t>(b)] != 0 || songStep / unit >= lane.songPoints - 1;
-            const float t = flat ? 0.0f : static_cast<float>(songStep % unit) / static_cast<float>(unit);
-            v = a + t * (c - a);
-        } else if (lane.loopSteps > 0) {
-            // A loop of its own (the part's length): from the scene's start.
-            v = local >= 0 ? lane.values[static_cast<size_t>(local % lane.loopSteps)] : -1.0f;
-        } else {
-            v = lane.values[static_cast<size_t>(patternStep)];
-        }
-        if (lane.target < 0 || v < 0.0f) continue;
+        bool flat = false;
+        const float v = lane.target < 0 ? -1.0f : curveValue(lane, curveStep(lane.target, step), bar, flat);
+        if (v < 0.0f) continue;
         // Touch take-over: the finger on it wins until let go.
         if (automation_.isHeld(lane.target)) continue;
         const int kind = Automation::kindOf(lane.target), ch = Automation::channelOf(lane.target), slot = (lane.target >> 8) & 0xF, param = lane.target & 0xFF;
@@ -1435,8 +1675,15 @@ void Engine::applyAutomation(int patternStep, int songStep, int offset, int loca
             case Automation::Volume: mixer_.setVolume(ch, v); break;
             case Automation::Pan: mixer_.setPan(ch, v * 2.0f - 1.0f); break;
             case Automation::Send: mixer_.setSend(ch, slot, v); break;
-            case Automation::InsertParam: mixer_.setInsertParam(ch, slot, param, v); break;
-            case Automation::BusParam: mixer_.setBusParam(slot, param, v); break;
+            case Automation::InsertParam:
+                // Already on its way there (slideCurves), except where the curve starts or its scene comes in.
+                if (slides(lane, mixer_) && lastLocal_ >= 0 && (local != 0 || lane.mode == Automation::Song)) break;
+                turnInsert(mixer_, ch, slot, param, v);
+                break;
+            case Automation::BusParam:
+                if (slides(lane, mixer_) && lastLocal_ >= 0 && (local != 0 || lane.mode == Automation::Song)) break;
+                mixer_.setBusParam(slot, param, v);
+                break;
             case Automation::Acid:
                 if (param < AcidTrack::ParamCount) acid_.automate(static_cast<AcidTrack::Param>(param), v, offset);
                 break;
@@ -1447,7 +1694,7 @@ void Engine::applyAutomation(int patternStep, int songStep, int offset, int loca
                 const int track = trackOfChannel(ch);
                 if (track < 0) break;
                 auto& t = tracks_[static_cast<size_t>(track)];
-                if (kind == Automation::Synth && param < Synth::ParamCount) t.synth.automate(static_cast<Synth::Param>(param), v, offset);
+                if (kind == Automation::Synth && param < Synth::ParamCount) t.automateSynth(static_cast<Synth::Param>(param), v, offset);
                 // Plaits renders in 12-frame blocks: its knobs move from this block on (at most 5 ms early).
                 if (kind == Automation::Plaits && param < PlaitsSynth::ParamCount && param != PlaitsSynth::Model) {
                     t.plaits.setParam(static_cast<PlaitsSynth::Param>(param), v);
@@ -1472,14 +1719,41 @@ void Engine::renderLayers(const float** channels, const float** rights, int numF
     const int fade = std::max(1, static_cast<int>(kLayerFadeMs * 0.001f * static_cast<float>(sampleRate_)));
     for (int k = 0; k < kTracks; ++k) {
         auto& t = tracks_[static_cast<size_t>(k)];
+        if (!t.on) {
+            // Just switched off: the track and its layers fade out, then their voices are dropped.
+            int& tail = layerTail_[static_cast<size_t>(k * kLayers)];
+            if (tail >= kStillSilent) {
+                std::fill_n(&tail, kLayers, 0);
+                continue;
+            }
+            const int fadeLeft = kStillSilent - tail;
+            const float fadeFrames = static_cast<float>(removedFade(sampleRate_));
+            for (int j = -1; j < kLayers; ++j) {
+                const auto i = static_cast<size_t>(k * kLayers + std::max(0, j));
+                if (j > 0 && layerTail_[i] <= 0) continue;  // not heard when the track went: nothing to fade
+                auto& sound = j < 0 ? t : (*layers_)[i];
+                float* left = j < 0 ? trackBuf_[static_cast<size_t>(k)].data() : (*layerL_)[i].data();
+                float* right = j < 0 ? trackBufR_[static_cast<size_t>(k)].data() : (*layerR_)[i].data();
+                std::fill(left, left + numFrames, 0.0f);
+                const bool stereo = sound.render(left, right, numFrames);
+                for (int f = 0; f < numFrames; ++f) {
+                    const float g = std::max(0.0f, static_cast<float>(fadeLeft - f) / fadeFrames);
+                    left[f] *= g;
+                    if (stereo) right[f] *= g;
+                }
+                const int ch = j < 0 ? trackChannel(k) : Mixer::layerChannel(k, j);
+                channels[ch] = left;
+                rights[ch] = stereo ? right : nullptr;
+                if (fadeLeft <= numFrames) silenceSound(sound, sampleRate_);
+            }
+            tail = fadeLeft > numFrames ? tail + numFrames : 0;
+            continue;
+        }
         for (int j = 0; j < kLayers; ++j) {
             const auto i = static_cast<size_t>(k * kLayers + j);
             int& tail = layerTail_[i];
-            if (!t.on) {
-                tail = 0;
-                continue;
-            }
             const bool on = t.layers[static_cast<size_t>(j)].on;
+            tail = std::max(tail, 0);  // kStillSilent: from here on it may sound
             if (on) tail = std::max(tail, static_cast<int>(kLayerTailSeconds * static_cast<float>(sampleRate_)));
             if (tail <= 0) continue;
             auto& l = (*layers_)[i];
@@ -1521,6 +1795,9 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     std::fill(stemsR, stemsR + numFrames, 0.0f);
 
     stepOffset_ = -1;
+    if (sequencer_.running() && sequencer_.oddStepWaits()) {
+        for (auto& t : tracks_) t.notes.onOddStepWaiting(sequencer_.toGrid(), sequencer_.samplesPerStep());
+    }
     sequencer_.advance(numFrames, [this](int offset, int step) { onStep(offset, step); });
     playRolls(numFrames);
     if (sequencer_.running() && (lastLocal_ >= 0 || countInStep_ < 0)) {
@@ -1528,6 +1805,9 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         const int from = lastLocal_ >= 0 ? lastLocal_ : countInStep_;
         playPosition_.store(from + sinceStep_ / sequencer_.samplesPerStep(), std::memory_order_relaxed);
         if (lastTransport_ >= 0) transportPosition_.store(lastTransport_ + sinceStep_ / sequencer_.samplesPerStep(), std::memory_order_relaxed);
+        if (lastLocal_ >= 0 && lastTransport_ >= 0) {
+            slideCurves(lastTransport_);
+        }
     }
     for (auto& l : *layers_) l.synth.setBeatFrames(sequencer_.samplesPerStep() * 4.0);
     for (auto& t : tracks_) {
@@ -1535,7 +1815,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         // The tempo-locked filter sweep follows the beat (a plain store when the tempo is unchanged).
         t.synth.setBeatFrames(sequencer_.samplesPerStep() * 4.0);
         t.notes.advance(numFrames, t);
-        t.arpAdvance(numFrames, sequencer_.samplesPerStep());
+        t.arpAdvance(numFrames, sequencer_.samplesPerStep(), sequencer_.running());
     }
     metronome_.render(direct, numFrames);
     const float* channels[Mixer::kChannels] = {drums, acid, nullptr, stemsL};
@@ -1567,7 +1847,24 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         std::fill(padLeft[keyPad_], padLeft[keyPad_] + numFrames, 0.0f);
         std::fill(padRight[keyPad_], padRight[keyPad_] + numFrames, 0.0f);
     }
+    // MS28-05: the kick meter wants lane 0 alone; without a strip or a key of its own, it is rendered
+    // apart here, then added to the drums (only while the meter is on: off, the sound stays bit for bit).
+    const bool kickMeter = kickMeterOn_.load(std::memory_order_relaxed);
+    const bool kickApart = kickMeter && !padStrip_[0] && keyPad_ != 0;
+    if (kickApart) {
+        padLeft[0] = (*padL_)[0].data();
+        padRight[0] = (*padR_)[0].data();
+        std::fill(padLeft[0], padLeft[0] + numFrames, 0.0f);
+        std::fill(padRight[0], padRight[0] + numFrames, 0.0f);
+    }
     renderPads(padLeft, padRight, numFrames);
+    if (kickMeter) measureKick(padLeft[0], padRight[0], numFrames);
+    if (kickApart) {
+        for (int i = 0; i < numFrames; ++i) {
+            drums[i] += padLeft[0][i];
+            drumsR[i] += padRight[0][i];
+        }
+    }
     if (keyApart) {
         for (int i = 0; i < numFrames; ++i) {
             drums[i] += padLeft[keyPad_][i];
@@ -1603,6 +1900,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         rights[trackChannel(k)] = stereo ? bufR : nullptr;
     }
     renderLayers(channels, rights, numFrames);
+    stems_.follow(sequencer_, numFrames);
     stems_.render(stemsL, stemsR, numFrames);
     remixCells_.setStepFrames(sequencer_.samplesPerStep());
     remixCells_.render(stemsL, stemsR, numFrames);
@@ -1633,8 +1931,9 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     }
 
     mixer_.setStepFrames(sequencer_.samplesPerStep());
+    mixer_.setSwing(sequencer_.swing());
     // Steps arrive (the count-in's do not count): the live effects wait for the grid's lines.
-    mixer_.setClockRunning(sequencer_.running() && lastTransport_ >= 0);
+    mixer_.setClockRunning(sequencer_.running() && lastTransport_ >= 0, sequencer_.running());
     {
         float* lefts[AudioTracks::kTracks];
         float* rs[AudioTracks::kTracks];
@@ -1677,17 +1976,40 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
     }
 }
 
+namespace {
+// The share of a block's time a live callback gives to commands (MOTEUR-V21 E3).
+constexpr double kCommandTimeShare = 0.2;
+}  // namespace
+
 void Engine::process(const float* input, int numInputFrames, int inputChannels,
                      float* output, int numFrames, int outputChannels) {
     DenormalGuard denormals;
     // A clock read (no lock, no allocation): how long this callback takes, for cpuLoad().
     const auto started = std::chrono::steady_clock::now();
+    const bool cpuProbe = cpuProbe_.load(std::memory_order_relaxed);
+    timespec cpuStarted{};
+    if (cpuProbe) clock_gettime(CLOCK_THREAD_CPUTIME_ID, &cpuStarted);
     Command command;
     int budget = commandBudget_ > 0 ? commandBudget_ : std::numeric_limits<int>::max();
+    // MOTEUR-V21 E3: a live stream also stops once the commands have used their share of the
+    // block's time (a song load on a slow phone took most of a block in a few callbacks); the rest
+    // waits for the next callback. A staged scene is still taken whole.
+    const auto commandsUntil =
+        started + std::chrono::nanoseconds(static_cast<int64_t>(kCommandTimeShare * 1e9 * numFrames / sampleRate_));
+    int applied = 0;
     while ((budget > 0 || staging_) && commands_.pop(command)) {
         const bool heavy = command.type == CommandType::SetInsertType || command.type == CommandType::ClearInserts;
         budget -= heavy ? kHeavyCommand : 1;
         applyCommand(command);
+        // The clock (about 25 ns, no lock) is read after the commands a song load is made of, as
+        // measured: the transport and track switches (tens of us each on the phone) after each one,
+        // steps and synth settings every 16. Effect switches are held back by their weight in the
+        // budget; mixer settings keep the plain budget (engine_tests command_budget_per_callback).
+        const bool slow = command.type == CommandType::SetTransport || command.type == CommandType::SetTrackOn;
+        const bool many = command.type == CommandType::SetDrumHit || command.type == CommandType::SynthParam;
+        if (commandBudget_ > 0 && !staging_ && (slow || (many && (++applied & 15) == 0)) &&
+            std::chrono::steady_clock::now() >= commandsUntil)
+            break;
     }
 
     // How the microphone lines up with the output (see align_): measured before this callback's input.
@@ -1776,12 +2098,18 @@ void Engine::process(const float* input, int numInputFrames, int inputChannels,
     while (blockPeak > previous &&
            !peak_.compare_exchange_weak(previous, blockPeak, std::memory_order_acq_rel)) {
     }
+    for (size_t k = 0; k < voicesSeen_.size(); ++k) voicesSeen_[k].store(tracks_[k].synth.activeVoices(), std::memory_order_relaxed);
     callbacks_.fetch_add(1, std::memory_order_relaxed);
     frames_.fetch_add(static_cast<uint64_t>(numFrames), std::memory_order_relaxed);
     if (numFrames > 0 && sampleRate_ > 0) {
         const float lasted = static_cast<float>(numFrames) / static_cast<float>(sampleRate_);
         const float took = std::chrono::duration<float>(std::chrono::steady_clock::now() - started).count();
-        load_.add(took, lasted, std::chrono::duration<double>(started.time_since_epoch()).count());
+        float cpuTook = -1.0f;
+        timespec cpuEnded{};
+        if (cpuProbe && clock_gettime(CLOCK_THREAD_CPUTIME_ID, &cpuEnded) == 0)
+            cpuTook = static_cast<float>(static_cast<int64_t>(cpuEnded.tv_sec - cpuStarted.tv_sec) * 1000000000LL +
+                                         (cpuEnded.tv_nsec - cpuStarted.tv_nsec)) * 1e-9f;
+        load_.add(took, lasted, std::chrono::duration<double>(started.time_since_epoch()).count(), numFrames, cpuTook);
     }
 }
 

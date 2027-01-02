@@ -1,0 +1,3 @@
+parent: 007b091d227067f1bb2919c8e454207c0b85b7c7
+test: P41SonsGardesTest#aSoundReplacedThatCouldNotBeWrittenIsNeverSaidKept
+rejoué : 2027-01-01, worktree jetable détaché à 007b091d227067f1bb2919c8e454207c0b85b7c7, gradle-file.sh, la classe entière : 9 tests, 2 rouge(s) : « java.lang.AssertionError: said before: [Son gardé dans tes favoris : « Mon lead »., Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.] expected:<[]> but was:<[Son gardé dans tes favoris : « Mon lead ».]> » ; vert.xml : la même classe sur 2248b6771c5d83e5591f90129c74747d07154318, 2027-01-01, 9 tests, 0 rouge.

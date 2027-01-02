@@ -1,8 +1,12 @@
 package com.pocketstudio.app.rhythm
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -14,9 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import kotlin.math.abs
 
 /** Visible part of a waveform: [start] and [width] are fractions of the whole sound. */
 data class WaveWindow(val start: Float = 0f, val width: Float = 1f) {
@@ -33,7 +40,41 @@ data class WaveWindow(val start: Float = 0f, val width: Float = 1f) {
     }
 }
 
-/** Min/max outline of a sound ([peaks] from [PadSamples.peaks]); pinch to zoom, drag to move. */
+/**
+ * Two fingers, or one that slides sideways: the wave's ([onMove]: centroid, pan, zoom). One that slides up or down
+ * is left to the page, which scrolls (lot C18T-62: the wave took every slide). [slid] tells the tap of the same
+ * finger that it was a slide, even where no page takes it.
+ */
+private suspend fun PointerInputScope.detectWaveGestures(slid: BooleanArray, onMove: (Offset, Offset, Float) -> Unit) = awaitEachGesture {
+    awaitFirstDown(requireUnconsumed = false)
+    slid[0] = false
+    var moved = Offset.Zero
+    var ours = false
+    // N-1-62-2: once it scrolls the page, the gesture stays the page's to its end, a second finger or not.
+    var page = false
+    do {
+        val event = awaitPointerEvent()
+        val pan = event.calculatePan()
+        if (!page && event.changes.count { it.pressed } > 1) {
+            ours = true
+            slid[0] = true
+        } else if (!slid[0]) {
+            moved += pan
+            if (moved.getDistance() > viewConfiguration.touchSlop) {
+                slid[0] = true
+                ours = abs(moved.x) >= abs(moved.y)
+                page = !ours
+            }
+        }
+        if (ours) {
+            val centroid = event.calculateCentroid(useCurrent = false)
+            if (centroid != Offset.Unspecified) onMove(centroid, pan, event.calculateZoom())
+            event.changes.forEach { if (it.positionChanged()) it.consume() }
+        }
+    } while (event.changes.any { it.pressed })
+}
+
+/** Min/max outline of a sound ([peaks] from [PadSamples.peaks]); pinch to zoom, drag sideways to move. */
 @Composable
 fun Waveform(
     peaks: FloatArray,
@@ -43,6 +84,8 @@ fun Waveform(
     markers: List<Float> = emptyList(),
     markerColor: Color = Color.White,
     onTap: ((Float) -> Unit)? = null,
+    /** As [onTap], with the part of the sound shown (1: all of it, less when zoomed in). */
+    onTapIn: ((at: Float, width: Float) -> Unit)? = null,
     /** Bar lines over the sound: (fraction of it, bar number), numbered where there is room. */
     bars: List<Pair<Float, Int>> = emptyList(),
 ) = com.pocketstudio.ui.LeftToRight {
@@ -50,16 +93,22 @@ fun Waveform(
     val barStyle = androidx.compose.ui.text.TextStyle(color = Color.White.copy(alpha = 0.6f), fontSize = androidx.compose.ui.unit.TextUnit(10f, androidx.compose.ui.unit.TextUnitType.Sp))
     var start by remember(peaks) { mutableFloatStateOf(0f) }
     var width by remember(peaks) { mutableFloatStateOf(1f) }
+    val slid = remember { BooleanArray(1) }
     Canvas(
         modifier
             .fillMaxWidth()
             .height(96.dp)
             .testTag("waveform")
-            .pointerInput(peaks, onTap) {
-                if (onTap != null) detectTapGestures { p -> onTap(start + width * p.x / size.width) }
+            .pointerInput(peaks, onTap, onTapIn) {
+                if (onTap != null || onTapIn != null) detectTapGestures { p ->
+                    if (slid[0]) return@detectTapGestures
+                    val at = start + width * p.x / size.width
+                    onTap?.invoke(at)
+                    onTapIn?.invoke(at, width)
+                }
             }
             .pointerInput(peaks) {
-                detectTransformGestures { centroid, pan, zoom, _ ->
+                detectWaveGestures(slid) { centroid, pan, zoom ->
                     val w = WaveWindow(start, width).transform(zoom, centroid.x / size.width, pan.x / size.width)
                     start = w.start
                     width = w.width

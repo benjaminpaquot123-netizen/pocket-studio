@@ -42,13 +42,11 @@
   "Lancer la ligne": "شغّل الصف",
   "Arrêter la ligne %d": "أوقف الصف %d",
   "Lancer la ligne %d à la mesure": "شغّل الصف %d عند بداية المازورة",
-  "Prêt : ça part à la mesure": "جاهز: يبدأ عند المازورة",
   "1 mesure · touche pour finir": "مازورة واحدة · المس للإنهاء",
   "%d mesures · touche pour finir": "%d مازورات · المس للإنهاء",
   "Ça finit à la mesure…": "ينتهي عند المازورة…",
   "Ta prise : 1 mesure": "تسجيلك: مازورة واحدة",
   "Ta prise : %d mesures": "تسجيلك: %d مازورات",
-  "Où la mettre ? Elle tourne en boucle au tempo du projet.": "أين تضعه؟ يتكرر على سرعة المشروع.",
   "Sur le pad vide %s": "على الوسادة الفارغة %s",
   "Aucun pad vide": "لا توجد وسادة فارغة",
   "Dans une brique du Live": "في كتلة من المباشر",
@@ -72,6 +70,7 @@
   "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.": "تحتاج هذه الصفحة إلى أزرار «ضربة»: اختر حزمة أو صفحة أخرى.",
   "Écoute le rythme, puis refais-le sur les pads.": "استمع إلى الإيقاع، ثم أعِد عزفه على الأزرار.",
   "Écoute bien… regarde les pads qui s'allument.": "استمع جيدًا… راقب الأزرار التي تضيء.",
+  "Les pads du défi arrivent…": "أزرار التحدي في الطريق…",
   "À toi ! Joue-le sur les pads.": "دورك! اعزفه على الأزرار.",
   "À toi ! %1$d sur %2$d": "دورك! %1$d من %2$d",
   "À moi !": "دوري!",
@@ -110,5 +109,8 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "جاهز (الملفات: %d). توجد نسخة أيضًا في الموسيقى › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "جاهز (الملفات: %d). اختر التطبيق لإرسالها.",
   "Partager les pistes": "مشاركة المسارات",
-  "À taper : %s": "انقر على: %s"
+  "À taper : %s": "انقر على: %s",
+  "À revoir : %s": "راجع: %s",
+  "coup %1$d (%2$s)": "الضربة %1$d (%2$s)",
+  "à taper maintenant": "انقر عليه الآن"
 }

@@ -3,7 +3,6 @@
   "Auto (style)": "Auto (style)",
   "Club": "Club",
   "Streaming": "Streaming",
-  "%s LUFS · TP %s": "%s LUFS · TP %s",
   "Maintenant %s · sur 3 s %s · depuis ▶ %s LUFS": "Now %s · over 3 s %s · since ▶ %s LUFS",
   "Volume visé": "Target loudness",
   "Le volume reste celui que tu règles ; la sortie est seulement protégée contre la saturation.": "The loudness stays as you set it; the output is only protected from distortion.",

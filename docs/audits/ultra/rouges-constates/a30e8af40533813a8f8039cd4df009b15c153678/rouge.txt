@@ -1,0 +1,19 @@
+com.pocketstudio.app.rhythm.P14TrackUndoTest#emptyingATrackSaysHowManyNotesWent : VERT
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#anUndoThatBringsNoTrackBackLeavesTheChoiceAlone : VERT
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#anEmptyTrackOfAKindIsSaid : ROUGE
+java.lang.AssertionError: Melody expected:<Piste « Mélodie » ajoutée.> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.rhythm.P14TrackUndoTest.anEmptyTrackOfAKindIsSaid(P14TrackUndoTest.kt:92)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#theArpeggiatorShownOnPlaysOnTheTrackUndoComesBackTo : VERT
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#deletingATrackChoosesItsNeighbourAndUndoChoosesItAgain : VERT
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#deletingTheFirstTrackChoosesTheNextOneAndUndoChoosesItAgain : VERT
+
+com.pocketstudio.app.rhythm.P14TrackUndoTest#anEmptyTrackAddedIsSaid : VERT

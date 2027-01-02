@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.i18n.I18nCatalogTest" tests="13" skipped="0" failures="1" errors="0" timestamp="2026-12-31T09:34:06.751Z" hostname="vm" time="7.827">
+  <properties/>
+  <testcase name="theLanguageIsFollowedAndFrenchIsTheFallback" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.145"/>
+  <testcase name="theWordsOfTheTutoPanelAreTheInterfacesWords" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.079"/>
+  <testcase name="aFrenchTextHasOneTranslationAcrossAreas" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.433"/>
+  <testcase name="pluralFormsBelongToACountAndALanguagesCategory" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.482"/>
+  <testcase name="everyTextHasItsTranslations" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="1.749"/>
+  <testcase name="theWelcomeLinePromisesNoAcid303" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.678"/>
+  <testcase name="noTranslationIsLeftUnused" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="2.591">
+    <failure message="java.lang.AssertionError: 10 translations nothing shows (remove them):&#10;en/home.json: %d sons · %s&#10;en/home.json: %d sons · %s sur l'appareil&#10;en/home.json: %s · %d sons&#10;en/home.json: Pack %s : %d sons sur l'appareil.&#10;en/home.json: Plus de sons %s : un pack de %d sons (%s), à télécharger seulement si tu veux.&#10;en/model.json: Ride (cymbale)&#10;en/record.json: Enregistrer les boutons&#10;en/padlive.json: Prêt : ça part à la mesure&#10;en/ultra1_export.json: Enregistrer ce que je joue sur la 303&#10;en/ultra2z5.json: Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force." type="java.lang.AssertionError">java.lang.AssertionError: 10 translations nothing shows (remove them):
+en/home.json: %d sons · %s
+en/home.json: %d sons · %s sur l'appareil
+en/home.json: %s · %d sons
+en/home.json: Pack %s : %d sons sur l'appareil.
+en/home.json: Plus de sons %s : un pack de %d sons (%s), à télécharger seulement si tu veux.
+en/model.json: Ride (cymbale)
+en/record.json: Enregistrer les boutons
+en/padlive.json: Prêt : ça part à la mesure
+en/ultra1_export.json: Enregistrer ce que je joue sur la 303
+en/ultra2z5.json: Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.model.i18n.I18nCatalogTest.noTranslationIsLeftUnused(I18nCatalogTest.kt:196)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <testcase name="englishSaysBlockForABrique" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.013"/>
+  <testcase name="everyTextPassedInAVariableComesFromACheckedSource" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.305"/>
+  <testcase name="aShownTextLeadsBackToItsFrenchKey" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.012"/>
+  <testcase name="noTextNamesAnOldTab" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.852"/>
+  <testcase name="dutchAndEnglishWording" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.044"/>
+  <testcase name="catalogsAreValidAndHaveTheSameKeysInEveryLanguage" classname="com.pocketstudio.model.i18n.I18nCatalogTest" time="0.428"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

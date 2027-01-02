@@ -1,0 +1,22 @@
+fusion: 08135d02012a434ebb5752a0d8503c4703de6ad4
+branche: eq/rep-padlive
+tete: 1afc96a0b2bdf75516228e2a5d036ac84e2c5774
+relecture: docs/audits/ultra/rep-padlive-relecture.md
+relu: 0583285b
+filtres: *RepPadlive* *BenchAmeneesTest *F15bChallengeRoomTest *PadLive1ReachTest *F15ChallengePackTest *PadLiveTakeAfterTest *Lot6PadShareTest *PadLive1ChallengeTempoTest *PadLiveChallengeListTest *F43PackButtonNamedTest *F15TakeUndoConfirmTest
+paquet: rvm padlive ecoute
+selftest commun: docs/audits/ultra/portail/2026-12-22-rep-rvm
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

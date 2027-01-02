@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.i18n.P68FonduTest" tests="2" skipped="0" failures="2" errors="0" timestamp="2026-12-31T08:58:41.159Z" hostname="vm" time="0.415">
+  <properties/>
+  <testcase name="aFadeHasOneWordInItalianPolishTurkishAndArabic" classname="com.pocketstudio.model.i18n.P68FonduTest" time="0.389">
+    <failure message="org.junit.ComparisonFailure: another word for a fade expected:&lt;[]&gt; but was:&lt;[it/c18t_25: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Non è cambiato niente: una dissolvenza va nelle prime %d battute del brano. »&#10;it/c18t_25: « Rien n'a changé : un fondu se pose dans la première mesure du morceau. » → « Non è cambiato niente: una dissolvenza va nella prima battuta del brano. »&#10;it/masterpro: « En 16 bits, un léger bruit (dither) évite le grain des fondus ; mis en » → « A 16 bit un leggero rumore (dither) evita la grana nelle dissolvenze; modellato, si sposta sugli acuti, dove l'orecchio lo sente meno. »&#10;it/masterpro: « Fondu de début %s s » → « Dissolvenza in entrata %s s »&#10;it/masterpro: « Sans fondu de début » → « Senza dissolvenza in entrata »&#10;pl/c18t_25: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Nic się nie zmieniło: wyciszenie mieści się w pierwszych %d taktach utworu. »&#10;pl/c18t_25: « Rien n'a changé : un fondu se pose dans la première mesure du morceau. » → « Nic się nie zmieniło: wyciszenie mieści się w pierwszym takcie utworu. »&#10;pl/masterpro: « En 16 bits, un léger bruit (dither) évite le grain des fondus ; mis en » → « W 16 bitach lekki szum (dither) usuwa ziarno w wyciszeniach; kształtowany przechodzi w górę, gdzie ucho słyszy go najmniej. »&#10;pl/masterpro: « Fondu de début %s s » → « Narastanie %s s »&#10;pl/masterpro: « Sans fondu de début » → « Bez narastania »&#10;pl/mixer: « Plus fort ou moins fort : fondus, entrées, coupures. » → « Głośniej lub ciszej: wyciszenia, wejścia, cięcia. »&#10;pl/parts: « Fait : fondu de sortie sur %s » → « Gotowe: wyciszenie przez %s »&#10;pl/plurals: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Nic się nie zmieniło: wyciszenie mieści się w pierwszych %d taktach utworu. »&#10;pl/plurals: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Nic się nie zmieniło: wyciszenie mieści się w pierwszych %d taktach utworu. »&#10;tr/c18t_25: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Hiçbir şey değişmedi: geçiş, şarkının ilk %d ölçüsüne konur. »&#10;tr/c18t_25: « Rien n'a changé : un fondu se pose dans la première mesure du morceau. » → « Hiçbir şey değişmedi: geçiş, şarkının ilk ölçüsüne konur. »&#10;tr/masterpro: « En 16 bits, un léger bruit (dither) évite le grain des fondus ; mis en » → « 16 bitte hafif bir gürültü (dither) geçişlerdeki pürüzü önler; şekillendirilince kulağın en az duyduğu tizlere kayar. »&#10;tr/masterpro: « Fondu de début %s s » → « Girişte yükselme %s s »&#10;tr/masterpro: « Sans fondu de début » → « Girişte yükselme yok »&#10;ar/c18t_25: « Rien n'a changé : le fondu est déjà là. » → « لم يتغير شيء: التدرج موجود بالفعل. »&#10;ar/c18t_69: « Rien n'a changé : le fondu est déjà là, les courbes sont toutes prises » → « لم يتغير شيء: التدرج موجود بالفعل، أو المنحنيات كلها مشغولة، أو الأغنية طويلة جدًا. »&#10;ar/mixer: « Plus fort ou moins fort : fondus, entrées, coupures. » → « أعلى أو أهدأ: ظهور واختفاء تدريجي، دخولات، قطع. »&#10;ar/parts: « Fait : fondu de sortie sur %s » → « تم: اختفاء تدريجي على %s »&#10;ar/parts: « Fondu de sortie » → « اختفاء تدريجي »]&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: another word for a fade expected:&lt;[]&gt; but was:&lt;[it/c18t_25: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Non è cambiato niente: una dissolvenza va nelle prime %d battute del brano. »
+it/c18t_25: « Rien n'a changé : un fondu se pose dans la première mesure du morceau. » → « Non è cambiato niente: una dissolvenza va nella prima battuta del brano. »
+it/masterpro: « En 16 bits, un léger bruit (dither) évite le grain des fondus ; mis en » → « A 16 bit un leggero rumore (dither) evita la grana nelle dissolvenze; modellato, si sposta sugli acuti, dove l'orecchio lo sente meno. »
+it/masterpro: « Fondu de début %s s » → « Dissolvenza in entrata %s s »
+it/masterpro: « Sans fondu de début » → « Senza dissolvenza in entrata »
+pl/c18t_25: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Nic się nie zmieniło: wyciszenie mieści się w pierwszych %d taktach utworu. »
+pl/c18t_25: « Rien n'a changé : un fondu se pose dans la première mesure du morceau. » → « Nic się nie zmieniło: wyciszenie mieści się w pierwszym takcie utworu. »
+pl/masterpro: « En 16 bits, un léger bruit (dither) évite le grain des fondus ; mis en » → « W 16 bitach lekki szum (dither) usuwa ziarno w wyciszeniach; kształtowany przechodzi w górę, gdzie ucho słyszy go najmniej. »
+pl/masterpro: « Fondu de début %s s » → « Narastanie %s s »
+pl/masterpro: « Sans fondu de début » → « Bez narastania »
+pl/mixer: « Plus fort ou moins fort : fondus, entrées, coupures. » → « Głośniej lub ciszej: wyciszenia, wejścia, cięcia. »
+pl/parts: « Fait : fondu de sortie sur %s » → « Gotowe: wyciszenie przez %s »
+pl/plurals: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Nic się nie zmieniło: wyciszenie mieści się w pierwszych %d taktach utworu. »
+pl/plurals: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Nic się nie zmieniło: wyciszenie mieści się w pierwszych %d taktach utworu. »
+tr/c18t_25: « Rien n'a changé : un fondu se pose dans les %d premières mesures du mo » → « Hiçbir şey değişmedi: geçiş, şarkının ilk %d ölçüsüne konur. »
+tr/c18t_25: « Rien n'a changé : un fondu se pose dans la première mesure du morceau. » → « Hiçbir şey değişmedi: geçiş, şarkının ilk ölçüsüne konur. »
+tr/masterpro: « En 16 bits, un léger bruit (dither) évite le grain des fondus ; mis en » → « 16 bitte hafif bir gürültü (dither) geçişlerdeki pürüzü önler; şekillendirilince kulağın en az duyduğu tizlere kayar. »
+tr/masterpro: « Fondu de début %s s » → « Girişte yükselme %s s »
+tr/masterpro: « Sans fondu de début » → « Girişte yükselme yok »
+ar/c18t_25: « Rien n'a changé : le fondu est déjà là. » → « لم يتغير شيء: التدرج موجود بالفعل. »
+ar/c18t_69: « Rien n'a changé : le fondu est déjà là, les courbes sont toutes prises » → « لم يتغير شيء: التدرج موجود بالفعل، أو المنحنيات كلها مشغولة، أو الأغنية طويلة جدًا. »
+ar/mixer: « Plus fort ou moins fort : fondus, entrées, coupures. » → « أعلى أو أهدأ: ظهور واختفاء تدريجي، دخولات، قطع. »
+ar/parts: « Fait : fondu de sortie sur %s » → « تم: اختفاء تدريجي على %s »
+ar/parts: « Fondu de sortie » → « اختفاء تدريجي »]&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.pocketstudio.model.i18n.P68Zones.none(P68BoutonsTest.kt:20)
+	at com.pocketstudio.model.i18n.P68FonduTest.aFadeHasOneWordInItalianPolishTurkishAndArabic(P68FonduTest.kt:19)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <testcase name="theFadeInAndTheFadeOutAreNamedTheSame" classname="com.pocketstudio.model.i18n.P68FonduTest" time="0.022">
+    <failure message="org.junit.ComparisonFailure: expected:&lt;Fade[-]in&gt; but was:&lt;Fade[ ]in&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: expected:&lt;Fade[-]in&gt; but was:&lt;Fade[ ]in&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.model.i18n.P68FonduTest.theFadeInAndTheFadeOutAreNamedTheSame(P68FonduTest.kt:27)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,20 @@
+fusion: 73fdba4aa54e519d455565a17dea506b76379dda
+branche: eq/rep-banc-sieges
+tete: cb46c1e9cd7875a3d56ef9511f95445c3d208306
+relecture: docs/audits/ultra/rep-banc-sieges-relecture.md
+relu: 2e6917a6664e942d3fc96742c3864957b58fd420
+filtres: *RepBancSieges* *BenchShareMenuPicksTest *BenchSelfTest *Tour5AppProofTest *Tour9LongShareTest *ExportServiceTest *L20LongExportShareTest *BenchExportRunAtRestTest *HumanTesterSeesDrawnNotesTest *BenchScreenTextOverlayTest
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

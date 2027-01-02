@@ -2,5 +2,13 @@
   "autoCompactWindow": 200000,
   "env": {
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000"
+  },
+  "permissions": {
+    "allow": [
+      "Edit(/CLAUDE.md)",
+      "Edit(/docs/**)",
+      "Write(/docs/**)",
+      "Edit(/scripts/bench/garde-integration.sh)"
+    ]
   }
 }

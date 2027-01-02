@@ -31,7 +31,12 @@ echo "== Soak: $STYLE, a song of $SONG s looped for $MINUTES min"
 LIVE_STATUS=0
 "$ROOT/scripts/live-bench.sh" --styles "$STYLE" --loop "$SONG" --seconds "$SECONDS_SOAK" --out "$OUT" > "$OUT/live-bench.log" 2>&1 || LIVE_STATUS=$?
 tail -4 "$OUT/live-bench.log"
-[ -f "$OUT/log/$STYLE.txt" ] || { echo "the soak did not play (see $OUT/live-bench.log)" >&2; exit 1; }
+if [ ! -f "$OUT/log/$STYLE.txt" ]; then
+    # The cause, not only gradle's last 4 lines: the failed tests and their first exception lines.
+    echo "the soak did not play (see $OUT/live-bench.log, $OUT/gradle.log)" >&2
+    grep -hE "FAILED|Exception|Error:|waited too long|BANC" "$OUT/live-bench.log" "$OUT/gradle.log" 2>/dev/null | head -40 >&2
+    exit 1
+fi
 python3 -I "$ROOT/scripts/bench/soak_check.py" "$OUT/tools/ps_live" "$OUT" "$STYLE" "$SECONDS_SOAK" --out "$OUT/soak.md"
 # soak_check fails on any flag; the live bench's own report agrees (exit 1 when flagged).
 exit "$LIVE_STATUS"

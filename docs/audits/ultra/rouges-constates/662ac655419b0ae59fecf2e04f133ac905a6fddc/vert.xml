@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.P42RumbleKitTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-31T08:03:59.476Z" hostname="vm" time="9.506">
+  <properties/>
+  <testcase name="the808AndTheRumbleThatStayAreBothSaid" classname="com.pocketstudio.app.rhythm.P42RumbleKitTest" time="5.029"/>
+  <testcase name="theRumbleThatStaysIsSaid" classname="com.pocketstudio.app.rhythm.P42RumbleKitTest" time="0.659"/>
+  <testcase name="control_aRumbleTheKitReplacesOrNobodyPlaysIsNotSaid" classname="com.pocketstudio.app.rhythm.P42RumbleKitTest" time="0.703"/>
+  <testcase name="theRumbleIsSaidInEveryLanguage" classname="com.pocketstudio.app.rhythm.P42RumbleKitTest" time="1.848"/>
+  <testcase name="control_the808AloneIsSaidAsBefore" classname="com.pocketstudio.app.rhythm.P42RumbleKitTest" time="0.639"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+{
+  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "Depolama dolu: model için %d MB yer aç, sonra tekrar dene.",
+  "le serveur ne répond pas comme prévu": "sunucu beklendiği gibi yanıt vermiyor",
+  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "İndirme başarısız: %s. İnternet bağlantını kontrol et, sonra tekrar dene.",
+  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "Şarkıların bozulmuş ve artık açılmıyor: bu şarkı onlara konamaz.",
+  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "Bu şarkı bozulmuş ve artık açılmıyor: seninki buna konamaz.",
+  "« %s » est prête : touche pour l'ouvrir.": "“%s” hazır: açmak için dokun."
+}

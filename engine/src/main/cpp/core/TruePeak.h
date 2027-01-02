@@ -129,13 +129,28 @@ private:
         history_[static_cast<size_t>(pos_)] = x;
         history_[static_cast<size_t>(pos_ + kTaps)] = x;
         const float* newest = history_.data() + pos_ + kTaps;  // newest[-j]: j frames back
-        const auto& c = TruePeakFilter::shared().coefs();
         points[0] = newest[-TruePeakFilter::kDelay];
-        for (int p = 0; p < TruePeakFilter::kPhases; ++p) {
-            float v = 0.0f;
-            for (int j = 0; j < kTaps; ++j) v += c[static_cast<size_t>(p)][static_cast<size_t>(j)] * newest[-j];
-            points[p + 1] = v;
+        filter(newest, points);
+    }
+    // The three readings in one pass over the history (MOTEUR-CHARGE-2): each sample loaded once for
+    // the three phases, four taps a turn. Each phase still sums its taps in the same order, so the
+    // readings are the same, bit for bit.
+    static void filter(const float* newest, float points[4]) {
+        static_assert(TruePeakFilter::kPhases == 3 && kTaps % 4 == 0, "filter() is written for 3 phases");
+        const auto& c = TruePeakFilter::shared().coefs();
+        const float* c0 = c[0].data();
+        const float* c1 = c[1].data();
+        const float* c2 = c[2].data();
+        float v0 = 0.0f, v1 = 0.0f, v2 = 0.0f;
+        for (int j = 0; j < kTaps; j += 4) {
+            const float x0 = newest[-j], x1 = newest[-j - 1], x2 = newest[-j - 2], x3 = newest[-j - 3];
+            v0 += c0[j] * x0; v0 += c0[j + 1] * x1; v0 += c0[j + 2] * x2; v0 += c0[j + 3] * x3;
+            v1 += c1[j] * x0; v1 += c1[j + 1] * x1; v1 += c1[j + 2] * x2; v1 += c1[j + 3] * x3;
+            v2 += c2[j] * x0; v2 += c2[j + 1] * x1; v2 += c2[j + 2] * x2; v2 += c2[j + 3] * x3;
         }
+        points[1] = v0;
+        points[2] = v1;
+        points[3] = v2;
     }
     // read() unless both samples around the points are under `floor`: then only points[0] (the
     // sample kDelay frames back) is set and false comes back.
@@ -146,12 +161,7 @@ private:
         const float* newest = history_.data() + pos_ + kTaps;
         points[0] = newest[-TruePeakFilter::kDelay];
         if (std::fabs(points[0]) <= floor && std::fabs(newest[-TruePeakFilter::kDelay + 1]) <= floor) return false;
-        const auto& c = TruePeakFilter::shared().coefs();
-        for (int p = 0; p < TruePeakFilter::kPhases; ++p) {
-            float v = 0.0f;
-            for (int j = 0; j < kTaps; ++j) v += c[static_cast<size_t>(p)][static_cast<size_t>(j)] * newest[-j];
-            points[p + 1] = v;
-        }
+        filter(newest, points);
         return true;
     }
     // The top of the parabola through three points whose middle one is a local peak (of either

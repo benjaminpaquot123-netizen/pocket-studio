@@ -1,0 +1,5 @@
+parent: 7af2d75989fbb8531a9374b28baa973e6568f5cc
+test: P09KitsTest#clearingAPadSaysHowManyHitsWentWithUndo
+test: P09KitsTest#anotherPadLeavesTheErrorBehind
+test: P09KitsTest#aLayerAboveOneAt127IsSaidToHaveNoRoom
+rejoué : 2026-12-30, sur le commit rouge lui-même (7af2d75989), avant toute correction de ce sujet : clearingAPadSaysHowManyHitsWentWithUndo : « java.lang.AssertionError: expected:<Coups effacés : 3> but was:<null> » ; anotherPadLeavesTheErrorBehind : « java.lang.AssertionError: chosen expected:<Idle> but was:<Failed(message=illisible)> » ; aLayerAboveOneAt127IsSaidToHaveNoRoom : « java.lang.AssertionError: said: null » ; vert.xml : la même classe, sur le commit vert

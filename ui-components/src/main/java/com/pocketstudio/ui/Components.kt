@@ -114,8 +114,24 @@ val LocalFoldStore = staticCompositionLocalOf<FoldStore> { MemoryFoldStore() }
  * open (the place to work is never in a folded card); the user's folds come back after.
  */
 object FoldOverride {
-    var openAll by androidx.compose.runtime.mutableStateOf(false)
+    private var open by androidx.compose.runtime.mutableStateOf(false)
+    var openAll: Boolean
+        get() = open
+        set(value) {
+            if (open && !value) held.clear()
+            open = value
+        }
+
+    /**
+     * T12-33: folds touched while everything is open, seen at once but never kept (the user's own
+     * folds come back untouched when the tuto or the Guide lets go).
+     */
+    internal val held = mutableStateMapOf<String, Boolean>()
 }
+
+/** Whether [key] is folded on screen: the user's fold, or the one touched while everything is open. */
+internal fun FoldStore.shownFolded(key: String): Boolean =
+    if (FoldOverride.openAll) FoldOverride.held[key] == true else isFolded(key)
 
 /** False where cards must stay open (a step-by-step assistant, a dialog). */
 val LocalFolding = staticCompositionLocalOf { true }
@@ -162,7 +178,7 @@ fun NeonCard(
     val surface = Neon.Surface
     val fold = remember { CardFold() }
     val store = LocalFoldStore.current
-    val folded = fold.key?.let(store::isFolded) == true && fold.headerBottom > 0f
+    val folded = fold.key?.let(store::shownFolded) == true && fold.headerBottom > 0f
     val highlighted = accent != Neon.Outline
     val headerHeight = with(LocalDensity.current) { fold.headerBottom.toDp() } + 16.dp
     Box(
@@ -268,7 +284,7 @@ fun SectionLabel(
     }
     val key = foldKey ?: com.pocketstudio.model.i18n.I18n.frenchOf(text)
     val store = LocalFoldStore.current
-    val folded = isHeader && store.isFolded(key)
+    val folded = isHeader && store.shownFolded(key)
     if (isHeader && fold!!.key != key) {
         fold.key = key
         if (fold.headerBottom == 0f) fold.headerBottom = headerBottoms[key] ?: 0f
@@ -305,7 +321,14 @@ private fun SectionTitle(text: String, color: Color, folded: Boolean?, subtle: B
         // Audit ultra round 1, n° 38 (200 %: « PAS : KICK DE MA V/OIX » beside « Tous les pads »): past 130 %, a little
         // smaller rather than a word split.
         if (androidx.compose.ui.platform.LocalDensity.current.fontScale > BIG_FONT_FROM) {
-            WholeWordsText(if (asWritten) text else text.upperShown(), Modifier.weight(1f, fill = false).semantics { heading() }, style = titleStyle, color = titleColor, maxLines = Int.MAX_VALUE)
+            val shown = if (asWritten) text else text.upperShown()
+            val merged = androidx.compose.material3.LocalTextStyle.current.merge(titleStyle)
+            // As WholeWordsText past 130 %: the line height as a share of the size, shrinking with it.
+            val fitted = if (merged.lineHeight.isSp && merged.fontSize.isSp) merged.copy(lineHeight = androidx.compose.ui.unit.TextUnit(merged.lineHeight.value / merged.fontSize.value, androidx.compose.ui.unit.TextUnitType.Em)) else merged
+            Text(
+                shown, Modifier.weight(1f, fill = false).semantics { heading() }, color = titleColor, style = fitted,
+                autoSize = if (fitted.fontSize.isSp) OneLineFirst(fitted.fontSize) else null,
+            )
         } else Text(if (asWritten) text else text.upperShown(), style = titleStyle, color = titleColor, modifier = Modifier.weight(1f, fill = false).semantics { heading() })
         if (folded != null) {
             // A small open "v", turned to ">" when folded: there, not shouting.
@@ -320,6 +343,29 @@ private fun SectionTitle(text: String, color: Color, folded: Boolean?, subtle: B
 }
 
 /**
+ * S-acid-1 (200 %: « LIGNE DE / BASSE » on two lines of a small phone): the largest size that keeps a title on one line,
+ * down to [ONE_LINE_FROM] of its own; a longer one goes on several lines as [WholeWords] does, no word cut.
+ */
+private class OneLineFirst(private val maxFontSize: androidx.compose.ui.unit.TextUnit) : androidx.compose.foundation.text.TextAutoSize {
+    override fun androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope.getFontSize(
+        constraints: androidx.compose.ui.unit.Constraints, text: androidx.compose.ui.text.AnnotatedString,
+    ): androidx.compose.ui.unit.TextUnit {
+        val max = maxFontSize.value
+        largestFitting(max, max * ONE_LINE_FROM, 0.5f) { size ->
+            val layout = performLayout(constraints, text, size.sp)
+            !layout.hasVisualOverflow && layout.lineCount == 1
+        }?.let { return it.sp }
+        return with(WholeWords(maxFontSize, 0.72f)) { getFontSize(constraints, text) }
+    }
+
+    override fun equals(other: Any?) = other is OneLineFirst && other.maxFontSize == maxFontSize
+    override fun hashCode() = maxFontSize.hashCode()
+}
+
+/** How far a title shrinks to stay on one line. */
+private const val ONE_LINE_FROM = 0.72f
+
+/**
  * Section titles in small capitals: semi-bold and spaced a little wider, as engraved on a console
  * (about the same width as the bold ones before them).
  */
@@ -327,14 +373,15 @@ private val SectionCaps = androidx.compose.ui.text.TextStyle(fontWeight = androi
 
 /** A title that folds: a touch folds or opens what it heads, remembered under [key]. */
 @Composable
-private fun Modifier.foldToggle(key: String, folded: Boolean, beforeToggle: () -> Unit = {}): Modifier {
+private fun Modifier.foldToggle(key: String, folded: Boolean, set: ((Boolean) -> Unit)? = null, beforeToggle: () -> Unit = {}): Modifier {
     val store = LocalFoldStore.current
     return clip(RoundedCornerShape(6.dp))
         .clickable(role = Role.Button, onClickLabel = if (folded) tr("Déplier") else tr("Replier")) {
             beforeToggle()
-            store.setFolded(key, !folded)
+            // T12-33: while everything is open, the touch folds what is seen, never the user's folds.
+            if (FoldOverride.openAll) FoldOverride.held[key] = !folded
+            else set?.invoke(!folded) ?: store.setFolded(key, !folded)
         }
-        .semantics { stateDescription = if (folded) tr("Replié") else tr("Déplié") }
         .heightIn(min = 24.dp)
         .testTag("fold_$key")
 }
@@ -342,7 +389,8 @@ private fun Modifier.foldToggle(key: String, folded: Boolean, beforeToggle: () -
 /**
  * A title over a group (cards in a list, or tiles in a card when [subtle]) that folds the whole
  * group, like a card's title folds the card: same chevron, remembered under [foldKey] (the title
- * by default).
+ * by default). [startFolded]: folded until opened once (its opening remembered under « [foldKey] · ouvert »), as
+ * every fold opened by the settings' « tout déplier ».
  */
 @Composable
 fun FoldSection(
@@ -352,14 +400,18 @@ fun FoldSection(
     foldKey: String? = null,
     spacing: Dp = 12.dp,
     subtle: Boolean = false,
+    startFolded: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val key = foldKey ?: title
     val canFold = LocalFolding.current
-    val folded = canFold && LocalFoldStore.current.isFolded(key)
+    val store = LocalFoldStore.current
+    val opened = "$key · ouvert"
+    val folded = canFold && if (FoldOverride.openAll) store.shownFolded(key) else if (startFolded) !store.isFolded(opened) else store.isFolded(key)
+    val set: ((Boolean) -> Unit)? = if (startFolded) { f -> store.setFolded(opened, !f) } else null
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing)) {
         // The whole width folds (an easy target), not just the words.
-        Box(Modifier.fillMaxWidth().then(if (canFold) Modifier.foldToggle(key, folded) else Modifier), contentAlignment = Alignment.CenterStart) {
+        Box(Modifier.fillMaxWidth().then(if (canFold) Modifier.foldToggle(key, folded, set = set) else Modifier), contentAlignment = Alignment.CenterStart) {
             SectionTitle(title, color, folded.takeIf { canFold }, subtle)
         }
         AnimatedVisibility(
@@ -467,8 +519,13 @@ fun ProSlider(
                 val r = CornerRadius(size.height / 2)
                 drawRoundRect(color = rail, cornerRadius = r)
                 if (fraction > 0f) {
+                    // V2-309: in Arabic the slider starts at the right, its filled part too.
+                    val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+                    val start = if (rtl) size.width else 0f
+                    val end = if (rtl) size.width * (1f - fraction) else size.width * fraction
                     drawRoundRect(
-                        brush = Brush.horizontalGradient(listOf(lerp(ink, Color.Black, 0.25f), ink), endX = size.width * fraction),
+                        brush = Brush.horizontalGradient(listOf(lerp(ink, Color.Black, 0.25f), ink), startX = start, endX = end),
+                        topLeft = Offset(minOf(start, end), 0f),
                         size = Size(size.width * fraction, size.height),
                         cornerRadius = r,
                     )

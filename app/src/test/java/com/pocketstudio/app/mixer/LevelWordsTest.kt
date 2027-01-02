@@ -19,7 +19,8 @@ class LevelWordsTest {
     fun theRestIsWordsAndWholeNumbers() {
         assertEquals("Normal", faderWords(0.8f))
         assertEquals("Normal", levelWords(0.3f))
-        assertEquals("+3", levelWords(3f))
-        assertEquals("−6", levelWords(-6f))
+        // V2-165: « « +3 » seul demande un mot compréhensible » : the figure alone gives way to the figure and its word.
+        assertEquals("+3, plus fort", levelWords(3f))
+        assertEquals("−6, moins fort", levelWords(-6f))
     }
 }

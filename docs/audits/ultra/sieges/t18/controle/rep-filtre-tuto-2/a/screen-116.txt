@@ -1,0 +1,16 @@
+Écran 116 (1200x540)
+texte « Effets · Basse » @ 287,60
+bouton + « Wah-wah » [coupé] @ 257,121
+bouton + « Auto-pan » [coupé] @ 437,121
+bouton + « Wobble » [coupé] @ 607,121
+texte « Espace » @ 209,170
+bouton + « Élargisseur » @ 266,230
+bouton + « Écho » @ 432,230
+bouton + « Écho ping-pong » @ 623,230
+bouton + « Réverbe » @ 829,230
+texte « Dynamique » @ 230,290
+bouton + « Compresseur » @ 277,350
+bouton + « Pompe » @ 464,350
+bouton + « Noise gate » @ 637,350
+bouton + « OTT multibande » @ 857,350
+texte « Fermer » @ 974,468

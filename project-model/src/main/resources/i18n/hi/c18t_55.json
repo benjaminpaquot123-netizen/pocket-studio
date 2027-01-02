@@ -1,0 +1,22 @@
+{
+  "Bleu ciel": "आसमानी",
+  "Orange": "नारंगी",
+  "Vert": "हरा",
+  "Violet": "बैंगनी",
+  "Jaune": "पीला",
+  "Turquoise": "फ़िरोज़ी",
+  "Rose": "गुलाबी",
+  "Lavande": "लैवेंडर",
+  "la plus récente": "सबसे नया",
+  "De %1$d à %2$d": "%1$d से %2$d तक",
+  "Écrire la mesure": "बार लिखो",
+  "Sans limiteur": "बिना लिमिटर",
+  "Sans limiteur : dans Mix": "बिना लिमिटर: मिक्स में",
+  "Réécouter avec le master": "मास्टर के साथ सुनो",
+  "Tu écoutes sans le master : le fichier, lui, passera par le master.": "तुम मास्टर के बिना सुन रहे हो: फ़ाइल मास्टर से होकर ही जाएगी।",
+  "Pad %d de Batterie": "ड्रम्स पैड %d",
+  "Pad %d du Live": "लाइव पैड %d",
+  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "लाइव पैड %d: इस पर क्या रखोगे?",
+  "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "%1$s BPM पर रिकॉर्ड हुआ, गाना %2$s BPM पर है: अब ये ठीक बीट पर नहीं बैठता।",
+  "Recaler sur le tempo (%s BPM)": "टेम्पो पर फ़िट करो (%s BPM)"
+}

@@ -1,0 +1,14 @@
+Écran 10 (1200x540)
+texte « À toi : règle la tonalité sur Fa phrygien : une gamme mineure dont la 2e note est abaissée d'un demi-ton (Fa# sur la grille), la couleur de la techno de Berlin. Ton kick est accordé sur Fa. « Y aller » ouvre la fiche Tonalité. » @ 600,66
+texte « ▸ Pourquoi ? » @ 600,144
+icône « Réduire » ⌃ @ 600,192
+bouton (doigt qui touche) « Y aller Tonalité du morceau » @ 600,265
+bouton ▶ «  Écouter l'exemple » @ 307,351
+bouton (œil) «  Montre-moi » @ 892,351
+icône ← «  Précédent » @ 107,432
+icône (liste) « Chapitres » @ 613,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

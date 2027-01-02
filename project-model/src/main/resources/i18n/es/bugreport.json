@@ -11,7 +11,6 @@
   "Ajouter une capture": "Añadir una captura",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "%1$d / %2$d imágenes añadidas. “Hacer una captura”: ve a la pantalla que quieres mostrar y toca 📸.",
   "%1$d / %2$d images : c'est le maximum.": "%1$d / %2$d imágenes: es el máximo.",
-  "Joindre le projet": "Adjuntar el proyecto",
   "« %s » : le fichier du morceau, sans ses sons": "“%s”: el archivo de la canción, sin sus sonidos",
   "Ce qui sera envoyé": "Lo que se enviará",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "Nada sale solo: “Compartir” abre el menú de Android y tú eliges a quién enviarlo.",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "Las últimas %1$d pantallas y gestos, y %2$d errores",
   "Le rapport du plantage de la dernière fois": "El informe del cierre inesperado de la última vez",
   "Captures d'écran : %d": "Capturas de pantalla: %d",
-  "Le projet « %s » (sans ses sons)": "El proyecto “%s” (sin sus sonidos)",
   "La capture n'a pas marché.": "La captura no funcionó.",
   "Une image n'a pas pu être ajoutée.": "No se pudo añadir una imagen.",
   "Rapport de bug": "Informe de error",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "No se pudo preparar el informe.",
   "Voir le rapport tel qu'il partira": "Ver el informe tal como se enviará",
   "Masquer le rapport": "Ocultar el informe",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "El nombre y los ajustes del proyecto abierto (estilo, tempo, posición)",
   "%d images au plus : les autres ne sont pas ajoutées.": "%d imágenes como máximo: las demás no se añaden."
 }

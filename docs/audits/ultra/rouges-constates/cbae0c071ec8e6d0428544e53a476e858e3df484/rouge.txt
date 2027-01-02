@@ -1,0 +1,3 @@
+parent: 8216fec7d2c2567734d085b1b51ebbf63cab4a4b
+test: T1812StrayCellTest#aStrayTouchedAgainGoesWhereItWas
+rejoué : 2026-12-31, sur 8216fec7d2 même, gradle-file.sh : « java.lang.AssertionError: the grid moved expected:<520.0> but was:<552.0> » ; rouges aussi : T1812StrayCellTest#allPadsHoldStillToo ; vert.xml : la classe au rejeu suivant (sur 3ceeb76dc6, qui contient ce vert)

@@ -3,6 +3,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
+#include <limits>
 
 namespace ps {
 
@@ -21,9 +23,42 @@ uint8_t waveFor(float v) {
 int octaveFor(float v) { return v < 0.33f ? -1 : (v < 0.66f ? 0 : 1); }
 }  // namespace
 
+// C18T-19. Two more things wait in the event queue, beside the notes and the automated settings:
+// - a setting on its way (param >= 0, note > 0: the steps left, velocity: where it goes, on: not moving yet). Every
+//   kRampFrames it takes one step, and render() reads the settings that often while one moves;
+// - a key still held whose voice slid to another (param == kHeldKey, note: the key), after everything
+//   else, the last one taken over at the end.
+namespace {
+
+constexpr int kRampFrames = 32;
+constexpr float kRampJump = 0.3f;    // a bigger move from one step to the next is a jump: it only avoids the click
+constexpr float kRampJumpMs = 10.0f;
+constexpr int kRampRoom = 16;        // free places the queue keeps for the notes
+constexpr float kDriveFadeIn = 0.03f;  // under this Drive, its curve is mixed with the dry sound
+constexpr int kHeldKey = -2;
+constexpr int kHeldKeyOffset = std::numeric_limits<int>::max() / 2;
+
+// The settings heard as a movement. The others are choices (a wave, an octave, a switch), or only
+// taken by the next notes and the envelopes.
+bool ramps(int p) {
+    switch (p) {
+        case Synth::Osc2Detune: case Synth::OscMix: case Synth::SubLevel: case Synth::NoiseLevel: case Synth::Cutoff:
+        case Synth::Resonance: case Synth::FilterEnvAmount: case Synth::Lfo1ToPitch: case Synth::Lfo2ToCutoff: case Synth::Level:
+        case Synth::UnisonDetune: case Synth::Gain: case Synth::Width: case Synth::OctaveDown: case Synth::Drive:
+        case Synth::MonoBelow: case Synth::CycleDepth: case Synth::Formant: case Synth::Vowel: case Synth::MidLayer:
+        case Synth::VelocityCutoff: case Synth::MidLayerHz: case Synth::MidLayerDrive: case Synth::KeyTrack: case Synth::PreDrive:
+        case Synth::Pwm: case Synth::Fm: return true;
+        default: return false;
+    }
+}
+
+}  // namespace
+
 void Synth::prepare(int sampleRate) {
     if (prepared_ && sampleRate == sampleRate_) return;
     sampleRate_ = sampleRate;
+    postQuietFrames_ = 2 * sampleRate;  // 2 s at any rate
+    postQuiet_ = 0;
     const float sr = static_cast<float>(sampleRate);
     for (auto& v : voices_) {
         v.osc1.Init(sr);
@@ -89,6 +124,7 @@ void Synth::prepare(int sampleRate) {
     clickHigh_.set(kClickHz, 0.7071f, static_cast<float>(sampleRate_));
     for (auto& d : drive_) d.reset();
     midDrive_.reset();
+    voicesDirty_ = false;
     for (auto& v : voices_) updateVoiceSettings(v);
     lfo1_.SetFreq(0.05f * std::pow(400.0f, param(Lfo1Rate)));
     sweepHz_ = 0.0f;
@@ -119,6 +155,11 @@ void Synth::setBeatFrames(double frames) {
 
 void Synth::setParam(Param p, float value) {
     if (p < 0 || p >= ParamCount || !clampSetting(params_[static_cast<size_t>(p)], value, 0.0f, 1.0f)) return;
+    for (int i = 0; i < eventCount_; ++i) {
+        Event& e = events_[static_cast<size_t>(i)];
+        if (e.param == p && e.note > 0) e.note = -1;  // the newest value wins over a movement under way
+    }
+    postQuiet_ = 0;  // a new setting (a preset loading) wakes the post stages
     if (p == Lfo1Rate) lfo1_.SetFreq(0.05f * std::pow(400.0f, param(Lfo1Rate)));
     if (p == Lfo2Rate || p == Lfo2Sync) updateSweepRate();
     // Taken at the next render, between two chunks (after a dip to silence when notes sound).
@@ -153,6 +194,14 @@ void Synth::setParam(Param p, float value) {
         }
         preComp_ = out > 1e-12f ? std::sqrt(in / out) : 1.0f;
     }
+    // Charge (MOTEUR-CHARGE-2): the voices take the settings once, before they next sound, not once
+    // per setting (a preset sets dozens in a row).
+    voicesDirty_ = true;
+}
+
+void Synth::flushVoiceSettings() {
+    if (!voicesDirty_) return;
+    voicesDirty_ = false;
     for (auto& v : voices_) updateVoiceSettings(v);
 }
 
@@ -274,20 +323,92 @@ void Synth::noteOn(int midiNote, float velocity, int frameOffset) {
 }
 
 void Synth::noteOff(int midiNote, int frameOffset) {
+    if (midiNote < 0 && frameOffset < 0) {
+        // C18T-19: no note, no frame: every voice stops now, without its release (a deleted track once it
+        // has faded out: given back, nothing of its last notes comes along).
+        allNotesOff();
+        for (auto& v : voices_) {
+            v.note = -1;
+            v.level = 0.0f;
+            if (!v.ampEnv.IsRunning() && !v.filterEnv.IsRunning()) continue;  // already silent (a song load does this for every track)
+            v.ampEnv.Init(static_cast<float>(sampleRate_));
+            v.filterEnv.Init(static_cast<float>(sampleRate_));
+            updateVoiceSettings(v);
+        }
+        for (auto& d : drive_) d.reset();
+        midDrive_.reset();
+        midDelay_.fill(0.0f);
+        return;
+    }
     queue({std::max(0, frameOffset), midiNote, 0.0f, false});
 }
 
 void Synth::allNotesOff() {
-    eventCount_ = 0;
+    const int waiting = std::exchange(eventCount_, 0);
+    for (int i = 0; i < waiting; ++i) {
+        const Event& e = events_[static_cast<size_t>(i)];
+        if (e.param >= 0 && e.note > 0) setParam(static_cast<Param>(e.param), e.velocity);  // a movement ends where it goes
+    }
     for (auto& v : voices_) v.gate = false;
 }
 
-void Synth::applyEvent(const Event& e) {
+void Synth::applyEvent(const Event& queued) {
+    const Event e = queued;  // the queue moves below
+    if (e.param == kHeldKey) return;  // held for hours: forgotten
     if (e.param >= 0) {
-        setParam(static_cast<Param>(e.param), e.velocity);
+        if (e.note < 0) return;  // a movement something newer replaced
+        const auto p = static_cast<Param>(e.param);
+        const float to = std::clamp(e.velocity, 0.0f, 1.0f), move = to - param(p);
+        int left = e.note;
+        if (left == 0 && ramps(e.param)) {
+            // A curve comes step by step: slid along until the next one.
+            const double frames = std::fabs(move) <= kRampJump ? beatFrames_ / 4.0 : kRampJumpMs * 0.001 * sampleRate_;
+            left = std::clamp(static_cast<int>(frames / kRampFrames), 1, 4096);
+            if (move != 0.0f && activeVoices() > 0 && eventCount_ + kRampRoom < static_cast<int>(events_.size())) {
+                setParam(p, param(p));  // a movement still under way stops here
+                // Its steps fall on the start of render()'s short calls.
+                queue({std::max(kRampFrames, e.offset), left, to, true, e.param});
+                return;
+            }
+        }
+        if (e.on) {  // render() knows of it since the start of this call: off it goes
+            queue({e.offset + kRampFrames, left, to, false, e.param});
+            return;
+        }
+        const bool slide = left > 1 && move != 0.0f && activeVoices() > 0 && eventCount_ + kRampRoom < static_cast<int>(events_.size());
+        setParam(p, slide ? param(p) + move / static_cast<float>(left) : to);
+        if (slide) queue({e.offset + kRampFrames, left - 1, to, false, e.param});
+        flushVoiceSettings();
         return;
     }
+    // The key under a slide is let go, or played again: no longer one to go back to.
+    const auto forget = [this](int key) {
+        for (int i = eventCount_ - 1; i >= 0 && events_[static_cast<size_t>(i)].param == kHeldKey; --i) {
+            if (events_[static_cast<size_t>(i)].note != key) continue;
+            for (int k = i + 1; k < eventCount_; ++k) events_[static_cast<size_t>(k - 1)] = events_[static_cast<size_t>(k)];
+            --eventCount_;
+            return true;
+        }
+        return false;
+    };
+    const auto slideTo = [this](Voice& v, int key) {
+        const float seconds = 0.5f * param(Glide) * param(Glide);
+        const float ticks = std::max(1.0f, seconds * static_cast<float>(sampleRate_) / static_cast<float>(kControlRate));
+        v.note = key;
+        v.target = static_cast<float>(key);
+        v.glideStep = (v.target - v.semis) / ticks;
+        v.age = ++clock_;
+    };
+    const bool wasUnder = forget(e.note);
     if (!e.on) {
+        if (wasUnder) return;
+        if (param(Glide) > 0.0f && eventCount_ > 0 && events_[static_cast<size_t>(eventCount_ - 1)].param == kHeldKey) {
+            for (auto& v : voices_) {
+                if (v.note != e.note || !v.gate) continue;
+                slideTo(v, events_[static_cast<size_t>(--eventCount_)].note);
+                return;
+            }
+        }
         for (auto& v : voices_) {
             if (v.note == e.note && v.gate) v.gate = false;
         }
@@ -301,12 +422,8 @@ void Synth::applyEvent(const Event& e) {
             if (v.gate && (held == nullptr || v.age > held->age)) held = &v;
         }
         if (held != nullptr) {
-            const float seconds = 0.5f * param(Glide) * param(Glide);
-            const float ticks = std::max(1.0f, seconds * static_cast<float>(sampleRate_) / static_cast<float>(kControlRate));
-            held->note = e.note;
-            held->target = static_cast<float>(e.note);
-            held->glideStep = (held->target - held->semis) / ticks;
-            held->age = ++clock_;
+            if (held->note != e.note) queue({kHeldKeyOffset, held->note, 0.0f, false, kHeldKey});
+            slideTo(*held, e.note);
             return;
         }
     }
@@ -434,10 +551,13 @@ void Synth::renderLegacy(float* mono, int numFrames) {
     const float stackGain = 1.0f / std::sqrt(1.0f + static_cast<float>(copies));
 
     int nextEvent = 0;
+    std::array<uint8_t, kVoices> live{};
+    int liveCount = liveVoices(live);
     // Events are kept sorted by offset (queue()).
     for (int i = 0; i < numFrames; ++i) {
         while (nextEvent < eventCount_ && events_[static_cast<size_t>(nextEvent)].offset <= i) {
             applyEvent(events_[static_cast<size_t>(nextEvent++)]);
+            liveCount = liveVoices(live);
         }
         const float lfo1 = lfo1_.Process();
         const float lfo2 = lfo2_.Process();
@@ -447,7 +567,8 @@ void Synth::renderLegacy(float* mono, int numFrames) {
         // A change of the number of copies fades in over a few milliseconds instead of a step.
         unisonGain_ += (stackGain - unisonGain_) * 0.005f;
         float out = 0.0f;
-        for (auto& v : voices_) {
+        for (int k = 0; k < liveCount; ++k) {
+            auto& v = voices_[live[static_cast<size_t>(k)]];
             if (!v.gate && !v.ampEnv.IsRunning()) continue;
             const float amp = v.ampEnv.Process(v.gate);
             v.level = amp;
@@ -550,6 +671,18 @@ float Synth::Bandpass::high(float x) {
 }
 
 void Synth::render(float* left, float* right, int numFrames) {
+    if (numFrames > kRampFrames) {
+        // The settings are read once per call: while a curve moves one, a call is a few frames.
+        for (int i = 0; i < eventCount_ && events_[static_cast<size_t>(i)].offset < numFrames; ++i) {
+            const Event& e = events_[static_cast<size_t>(i)];
+            if (e.param < 0 || e.note < 0 || !ramps(e.param) || e.velocity == param(static_cast<Param>(e.param))) continue;
+            for (int from = 0; from < numFrames; from += kRampFrames) {
+                render(left + from, right != nullptr ? right + from : nullptr, std::min(kRampFrames, numFrames - from));
+            }
+            return;
+        }
+    }
+    flushVoiceSettings();
     const double stepFrames = std::max(1.0, beatFrames_ / 4.0);
     if (activeVoices() == 0) {
         // Nothing sounds: a switch is heard by no one, made at once.
@@ -558,7 +691,9 @@ void Synth::render(float* left, float* right, int numFrames) {
         widthNow_ = param(Width);
         layerNow_ = param(MidLayer);
     }
-    if (plain() && !postActive_ && !switching()) {
+    bool moving = false;  // a setting is leaving its rest: the path that knows it, before it does
+    for (int i = 0; i < eventCount_; ++i) moving = moving || (events_[static_cast<size_t>(i)].param >= 0 && events_[static_cast<size_t>(i)].note > 0);
+    if (plain() && !moving && !postActive_ && !switching()) {
         // Every S4 setting at rest: exactly the sound from before them.
         renderLegacy(left, numFrames);
         wasWide_ = false;
@@ -598,7 +733,19 @@ void Synth::render(float* left, float* right, int numFrames) {
                 if (wide) renderVoices<true, false>(from, from + n);
                 else renderVoices<false, false>(from, from + n);
             }
-            postProcess(tmpL_.data(), tmpR_.data(), n, wide);
+            {
+                float in = 0.0f;
+                for (int i = 0; i < n; ++i) in = std::max(in, std::max(std::fabs(tmpL_[static_cast<size_t>(i)]), std::fabs(tmpR_[static_cast<size_t>(i)])));
+                const bool settled = layerNow_ == param(MidLayer);
+                if (in == 0.0f && settled && postQuiet_ >= postQuietFrames_) {
+                    // Silence in, silence out: tmpL_ and tmpR_ stay silent.
+                } else {
+                    postProcess(tmpL_.data(), tmpR_.data(), n, wide);
+                    float out = 0.0f;
+                    for (int i = 0; i < n; ++i) out = std::max(out, std::max(std::fabs(tmpL_[static_cast<size_t>(i)]), std::fabs(tmpR_[static_cast<size_t>(i)])));
+                    postQuiet_ = in == 0.0f && settled && out < 1e-6f ? std::min(postQuiet_ + n, postQuietFrames_) : 0;
+                }
+            }
             if (overWanted_ != oversampled_ || duckGain_ < 1.0f) {
                 // Oversampling switched: down to silence, the switch between two chunks, back up.
                 const bool down = overWanted_ != oversampled_;
@@ -698,9 +845,12 @@ void Synth::renderVoices(int from, int to) {
     const float velCut = param(VelocityCutoff);
     const bool subFloor = param(SubFloor) > 0.5f;
 
+    std::array<uint8_t, kVoices> live{};
+    int liveCount = liveVoices(live);
     for (int i = from; i < to; ++i) {
         while (eventCursor_ < eventCount_ && events_[static_cast<size_t>(eventCursor_)].offset <= i) {
             applyEvent(events_[static_cast<size_t>(eventCursor_++)]);
+            liveCount = liveVoices(live);
         }
         const float lfo1 = lfo1_.Process();
         float lfo2 = lfo2_.Process();
@@ -728,7 +878,8 @@ void Synth::renderVoices(int from, int to) {
             }
         }
         float outL = 0.0f, outR = 0.0f;
-        for (auto& v : voices_) {
+        for (int k = 0; k < liveCount; ++k) {
+            auto& v = voices_[live[static_cast<size_t>(k)]];
             if (!v.gate && !v.ampEnv.IsRunning()) continue;
             const float amp = v.ampEnv.Process(v.gate);
             v.level = amp;
@@ -924,9 +1075,12 @@ void Synth::renderLeads(int from, int to) {
     // The sine of the FM pair (a table would do as well; only voices with Fm pay it).
     auto sine = [](float cycles) { return std::sin(6.2831853f * cycles); };
 
+    std::array<uint8_t, kVoices> live{};
+    int liveCount = liveVoices(live);
     for (int i = from; i < to; ++i) {
         while (eventCursor_ < eventCount_ && events_[static_cast<size_t>(eventCursor_)].offset <= i) {
             applyEvent(events_[static_cast<size_t>(eventCursor_++)]);
+            liveCount = liveVoices(live);
         }
         const float lfo1 = lfo1_.Process();
         float lfo2 = lfo2_.Process();
@@ -960,7 +1114,8 @@ void Synth::renderLeads(int from, int to) {
             }
         }
         float outL = 0.0f, outR = 0.0f;
-        for (auto& v : voices_) {
+        for (int k = 0; k < liveCount; ++k) {
+            auto& v = voices_[live[static_cast<size_t>(k)]];
             if (!v.gate && !v.ampEnv.IsRunning()) continue;
             const float amp = v.ampEnv.Process(v.gate);
             v.level = amp;
@@ -1162,6 +1317,22 @@ void Synth::postProcess(float* l, float* r, int n, bool wide) {
     if (drive > 0.0f) {
         const float g = 1.0f + 15.0f * drive * drive;
         const SoftTanh shape;
+        // The curve comes a few samples late: next to 0 it fades in over the dry sound (C18T-19: a
+        // curve leaving 0, or coming back to it, made a click there).
+        const auto share = [](float d) { return std::clamp(d / kDriveFadeIn, 0.0f, 1.0f); };
+        // While the setting moves, the share follows the line between two of its steps, frame by frame.
+        float perFrame = 0.0f, at = 0.0f;
+        for (int k = 0; k < eventCount_; ++k) {
+            const Event& e = events_[static_cast<size_t>(k)];
+            if (e.param != Drive || e.note <= 0 || e.on) continue;
+            perFrame = (e.velocity - drive) / static_cast<float>(e.note * kRampFrames);
+            at = static_cast<float>(std::max(0, kRampFrames - e.offset));  // since its last step
+        }
+        const bool mixed = drive < kDriveFadeIn || perFrame != 0.0f;
+        const auto blend = [&](int i, float in, float y) {
+            const float w = share(drive + perFrame * (at + static_cast<float>(i)));
+            return (1.0f - w) * in + w * y;
+        };
         if (wide) {
             // Both sides in one go (audit stage 4: the same output, in less time).
             constexpr int kChunk = DriveShaper<Oversampler4x>::kMaxBlock;
@@ -1171,12 +1342,15 @@ void Synth::postProcess(float* l, float* r, int n, bool wide) {
                 const int m = std::min(kChunk, n - from);
                 DriveShaper<Oversampler4x>::processPair(drive_[0], drive_[1], l + from, r + from, wl, wr, dl, dr, m, gains, nullptr, shape);
                 for (int i = 0; i < m; ++i) {
-                    l[from + i] = wl[i] * driveComp_;
-                    r[from + i] = wr[i] * driveComp_;
+                    l[from + i] = mixed ? blend(from + i, l[from + i], wl[i] * driveComp_) : wl[i] * driveComp_;
+                    r[from + i] = mixed ? blend(from + i, r[from + i], wr[i] * driveComp_) : wr[i] * driveComp_;
                 }
             }
         } else {
-            for (int i = 0; i < n; ++i) l[i] = drive_[0].process(l[i], g, 0.0f, shape) * driveComp_;
+            for (int i = 0; i < n; ++i) {
+                const float y = drive_[0].process(l[i], g, 0.0f, shape) * driveComp_;
+                l[i] = mixed ? blend(i, l[i], y) : y;
+            }
         }
     }
     // The mid layer: the sound above 250 Hz, driven, added in the middle and (11 ms later) on the

@@ -1,0 +1,153 @@
+# Zone ACC : accueil, coquille de l'appli, projets, réglages, aide, retours. Lu dans le code, chemins comptés sur téléphone debout.
+# « ⋮ Plus » dans un chemin : le bouton ⋮ en Simple, l'onglet « Plus » en Pro (même nombre de touches). Une « / » sépare des variantes, une seule se touche.
+# « Simple ou Pro ? » ne se pose qu'une fois (sauf « J'apprends », qui le demande toujours) : les autres créations sont comptées sans lui.
+# « porte » : la fonction elle-même est décrite dans la zone qui s'en occupe (tuto, enregistrement, remix, partage, sons).
+# Jamais ouvert : l'écran « Licences » (licenses/LicensesScreen.kt:34) existe et a son test de capture, mais aucun bouton de l'appli n'y mène.
+# Accueil
+ACC-001	Reprendre le morceau en cours là où on l'a laissé	Que veux-tu faire ?	SP	Continuer	1	oui		A	LaunchFlowTest	LaunchChoice.kt:408
+ACC-002	Commencer un nouveau morceau (ouvre la page des façons de commencer)	Que veux-tu faire ?	SP	Nouveau morceau	1	oui		A	F25NewSongTest	LaunchChoice.kt:453
+ACC-003	Ouvrir la liste de mes projets depuis l'accueil	Que veux-tu faire ?	SP	Mes projets	1	oui		A	LaunchFlowTest	LaunchChoice.kt:459
+ACC-004	Entrer dans le Remix (séparer une chanson) depuis l'accueil	Que veux-tu faire ?	SP	Remix	1	oui		A	RemixFindableTest	LaunchChoice.kt:616
+ACC-005	Entrer dans Pad Live depuis l'accueil	Que veux-tu faire ?	SP	Pad Live	1	oui		A	HomeAndPadsTest	LaunchChoice.kt:567
+ACC-006	Entrer dans les défis de rythme	Que veux-tu faire ?	SP	Défis	1	oui		B	F24HomeTest	LaunchChoice.kt:517
+ACC-007	Aller enregistrer sa voix ou sa guitare depuis l'accueil	Que veux-tu faire ?	SP	Enregistrer ma voix ou ma guitare	1	partie	pas de vrai micro ni d'autorisation : le banc voit l'écran d'enregistrement s'ouvrir, une voix fixe est entendue	A	RecordVoiceWaysTest	LaunchChoice.kt:480
+ACC-008	Lancer le tuto guidé « J'apprends »	Que veux-tu faire ?	SP	J'apprends › Simple / Pro	2	oui		A	LaunchFlowTest	LaunchChoice.kt:499
+ACC-009	Reprendre le tuto commencé, à son chapitre	Que veux-tu faire ?	SP	Reprendre le tuto	1	oui		B	Coquille4ResumeTutoTest	LaunchChoice.kt:490
+ACC-010	Commencer ou reprendre « Mon premier morceau, avec le Guide »	Que veux-tu faire ?	SP	Mon premier morceau, avec le Guide	1	oui		B	GuideFusionTest	LaunchChoice.kt:382
+ACC-011	Aller aux démos depuis l'accueil	Que veux-tu faire ?	SP	Écouter une démo	1	oui		B	F07HomeTest	LaunchChoice.kt:387
+ACC-012	Revenir à l'accueil depuis un morceau ouvert	Page Plus	SP	⋮ Plus › Accueil	2	oui		B	NavigationMapTest	AppSpaces.kt:285
+# Premier lancement
+ACC-013	Passer l'animation d'ouverture	Animation d'ouverture	SP	toucher l'écran pendant l'animation	1	partie	le banc touche l'écran mais ne juge ni la durée ni la vibration	C	BrandTest	BrandIntro.kt:861
+ACC-014	Se faire créer un morceau dès le premier lancement (ouvre l'assistant)	Bienvenue ! (premier lancement)	SP	Fais-moi un morceau	1	oui		A	OnboardingUiTest	Welcome.kt:206
+ACC-015	Préparer une démo au premier lancement, puis l'écouter	Bienvenue ! (premier lancement)	SP	Écouter une démo › Écouter	2	partie	le banc voit la lecture partir, pas le son	B	FirstLaunchTest	Welcome.kt:216
+ACC-016	Partir d'un morceau vide dès le premier lancement	Bienvenue ! (premier lancement)	SP	Partir de zéro	1	oui		B	ShellFixesTest	Welcome.kt:221
+ACC-017	Choisir une autre carte du premier lancement : J'apprends, Extraire la voix, Pad Live, micro, Défis	Bienvenue ! (premier lancement)	SP	J'apprends / Extraire la voix d'une chanson / Pad Live / Enregistrer ma voix ou ma guitare / Défis	1	partie	pour le micro, le banc s'arrête à l'autorisation du système ; les autres portes se voient en entier	B	OnboardingUiTest	Welcome.kt:211
+ACC-018	Remettre le choix à plus tard et voir le rythme de départ	Bienvenue ! (premier lancement)	SP	Plus tard : voir le rythme de départ	1	oui		B	WelcomeLaterOneTouchTest	Welcome.kt:248
+ACC-019	Choisir Simple ou Pro à la création du premier morceau	Simple ou Pro ?	SP	Nouveau morceau › Je pars de zéro › Simple	3	oui		A	ModeChoiceTest	ModeChoice.kt:234
+# Nouveau morceau
+ACC-020	Créer un morceau complet d'un style en une touche	Nouveau morceau	SP	Nouveau morceau › (un style, sous « Un style en une touche »)	2	oui		A	OneTouchStyleTest	NewProjectPage.kt:369
+ACC-021	Se faire créer un morceau par l'assistant (porte)	Nouveau morceau	SP	Nouveau morceau › Fais-moi un morceau	2	oui		A	OnboardingUiTest	NewProjectPage.kt:150
+ACC-022	Créer un morceau vide	Nouveau morceau	SP	Nouveau morceau › Je pars de zéro	2	oui		A	EmptyStartMadeProjectTest	NewProjectPage.kt:155
+ACC-023	Choisir le style du morceau vide (ou « Sans style »)	Nouveau morceau	SP	Nouveau morceau › Style du morceau vide : … ▾ › (un style)	3	oui		B	EmptyStartStyleTest	NewProjectPage.kt:281
+ACC-024	Donner son nom au morceau avant de le créer	Nouveau morceau	SP	Nouveau morceau › Nom du morceau : … ✎ › (écrire le nom) › OK	4	oui		B	NewProjectNameTest	NewProjectPage.kt:239
+ACC-025	Lancer le tuto depuis « Nouveau morceau »	Nouveau morceau	SP	Nouveau morceau › J'apprends › Simple / Pro	3	oui		C	OnboardingUiTest	NewProjectPage.kt:153
+ACC-026	Créer un morceau en choisissant dans la liste complète des styles	Nouveau morceau	SP	Nouveau morceau › Autres façons de commencer › (une famille) › (la carte d'un style)	4	oui		B	QuickStyleCardTest	NewProjectPage.kt:506
+ACC-027	Régler un style avant de créer le morceau (ouvre l'assistant sur ce style)	Nouveau morceau	SP	Nouveau morceau › Autres façons de commencer › (une famille) › Régler avant de créer	4	oui		C	QuickStyleCardTest	NewProjectPage.kt:535
+ACC-028	Partir d'un simple rythme de départ	Nouveau morceau	SP	Nouveau morceau › Autres façons de commencer › Rythme de départ	3	oui		C	OnboardingUiTest	NewProjectPage.kt:432
+ACC-029	Écouter une démo sans l'ouvrir	Nouveau morceau	SP	Écouter une démo › ▶ Écouter	2	partie	le banc voit la lecture partir, pas le son	B	F25NewSongTest	NewProjectPage.kt:472
+ACC-030	Ouvrir une démo comme un nouveau morceau à soi	Nouveau morceau	SP	Écouter une démo › (la ligne d'une démo)	2	oui		B	BenchRecetteTest	NewProjectPage.kt:468
+ACC-031	Aller séparer une chanson depuis « Nouveau morceau »	Nouveau morceau	SP	Nouveau morceau › Autres façons de commencer › Extraire la voix d'une chanson	3	oui		C	RemixFindableTest	NewProjectPage.kt:423
+ACC-032	Importer un morceau .zip venu d'un autre téléphone	Mes projets / Nouveau morceau	SP	Mes projets › Importer un morceau (.zip) › (choisir le fichier)	3	partie	le banc n'a que le projet .zip fourni ; il voit ce projet arriver, pas un fichier quelconque	B	BenchAmeneesTest	ProjectsScreen.kt:209
+# Mes projets
+ACC-033	Ouvrir la liste de mes projets depuis un morceau	Barre du haut	SP	toucher « Mes projets » (nom du morceau)	1	oui		A	TopBarTest	TopBar.kt:426
+ACC-034	Ouvrir un autre morceau	Mes projets	SP	Mes projets › (la carte du morceau)	2	oui		A	ProjectSwitchLoopTest	ProjectsScreen.kt:337
+ACC-035	Créer un nouveau morceau depuis « Mes projets » (à la main ou par l'assistant)	Mes projets	SP	Mes projets › Nouveau morceau : style, démo ou vide / Fais-moi un morceau	2	oui		A	NewSongSameWordTest	ProjectsScreen.kt:204
+ACC-036	Renommer un morceau depuis la liste	Mes projets	SP	Mes projets › Options du morceau (⋮) › Renommer › (écrire le nom) › OK	5	oui		B	ScenariosTest	ProjectsScreen.kt:403
+ACC-037	Renommer le morceau ouvert, sans quitter l'écran	Barre du haut	SP	appui long sur « Mes projets » (nom du morceau) › (écrire le nom) › OK	3	oui		B	C05RenameAtThumbTest	TopBar.kt:426
+ACC-038	Dupliquer un morceau	Mes projets	SP	Mes projets › Options du morceau (⋮) › Dupliquer	3	oui		B	ProjectsSafetyTest	ProjectsScreen.kt:404
+ACC-039	Envoyer un morceau en fichier .zip à un autre téléphone	Mes projets	SP	Mes projets › Options du morceau (⋮) › Partager le morceau (.zip)	3	partie	le banc ne sort pas de l'appli : il voit le partage du système se demander, pas l'envoi	B	Tour6ExportsZipMenuWordTest	ProjectsScreen.kt:405
+ACC-040	Sauver le fichier d'un morceau devenu illisible	Mes projets	SP	Mes projets › Options du morceau (⋮) › Partager le morceau (.zip)	3	non	il faut un projet abîmé, que le banc ne sait pas fournir	C	aucun	ProjectsScreen.kt:398
+ACC-041	Partager le morceau ouvert depuis sa carte (porte du partage)	Mes projets	SP	Mes projets › Partager mon morceau	2	oui		B	ShareIconEverywhereTest	ProjectsScreen.kt:385
+ACC-042	Revenir à la copie d'avant la séance	Mes projets	SP	Mes projets › Options du morceau (⋮) › Copie d'avant cette séance	3	partie	cette séance se teste ; « Copie d'avant la dernière séance » demande de fermer puis rouvrir l'appli	B	aucun	ProjectsScreen.kt:408
+ACC-043	Supprimer un morceau (mis 30 jours à la corbeille)	Mes projets	SP	Mes projets › Options du morceau (⋮) › Supprimer	3	oui		B	ProjectsTrashTest	ProjectsScreen.kt:415
+ACC-044	Annuler la suppression d'un morceau juste après	Mes projets	SP	Mes projets › Options du morceau (⋮) › Supprimer › Annuler	4	oui		B	aucun	ProjectsScreen.kt:232
+ACC-045	Restaurer un morceau de la corbeille	Mes projets, Corbeille	SP	Mes projets › Corbeille › Restaurer	3	oui		B	ProjectsTrashTest	ProjectsScreen.kt:466
+ACC-046	Supprimer définitivement un morceau de la corbeille	Mes projets, Corbeille	SP	Mes projets › Corbeille › Supprimer définitivement › Supprimer	4	oui		C	ProjectsTrashTest	ProjectsScreen.kt:467
+ACC-047	Vider toute la corbeille	Mes projets, Corbeille	SP	Mes projets › Corbeille › Vider la corbeille › Vider	4	oui		C	ZeroProjectsTest	ProjectsScreen.kt:270
+# Barres du haut et du bas, lecture, tempo
+ACC-048	Écouter tout le morceau, ou l'arrêter	Barre du bas (ou du haut en paysage)	SP	▶ le morceau	1	partie	le banc voit la lecture partir, pas le son	A	WholeSongPlayTest	ThumbBar.kt:105
+ACC-049	Écouter en boucle la seule partie affichée	Barre du haut	SP	▶ cette partie	1	partie	le banc voit la lecture partir, pas le son	A	TwoPlaysNamedTest	TopBar.kt:562
+ACC-050	Jouer depuis une partie choisie, ou depuis le début	Bande de lecture	SP	Jouer depuis une partie (position) › (le nom de la partie)	2	partie	le banc voit la lecture partir, pas le son	B	WholeSongPlayTest	PlayStrip.kt:434
+ACC-051	Faire tourner la partie en boucle	Bande de lecture	P	Boucler	1	partie	le banc voit la lecture partir, pas le son	B	WholeSongPlayTest	PlayStrip.kt:455
+ACC-052	Annuler le dernier geste (défaire)	Barre du bas (ou du haut en paysage)	SP	↶ Annuler	1	oui		A	ThumbUndoStaysTest	ThumbBar.kt:89
+ACC-053	Rétablir le geste annulé	Barre du bas (ou du haut en paysage)	SP	↶ Annuler › ↷ Rétablir	2	oui		B	TopBarUndoPairTest	ThumbBar.kt:91
+ACC-054	Annuler tout de suite une action que l'appli vient de faire	Bandeau « Fait : … »	SP	Annuler (dans le bandeau « Fait »)	1	oui		B	Tour9DoneBarGoesTest	DoneBar.kt:88
+ACC-055	Lancer un enregistrement par le bouton ● (porte)	Barre du haut	SP	● Enregistrer	1	partie	pas de vrai micro : le banc voit la prise partir avec une voix fixe	A	TopBarTest	TopBar.kt:529
+ACC-056	Partager son morceau (porte du partage)	Barre du bas (ou du haut en paysage)	P	⤴ Partager	1	oui		A	Tour9ShareEveryEntryTest	ThumbBar.kt:140
+ACC-057	Écrire le tempo au clavier de la feuille	Tempo	SP	Tempo › (écrire le nombre) › OK	3	oui		A	Barre5TempoSheetTest	TempoSheet.kt:297
+ACC-058	Monter ou baisser le tempo d'un cran, ou prendre un tempo tout fait (70, 90, 120, 140, 174)	Tempo	SP	Tempo › + / − / 120	2	oui		B	GestureBudgetTest	TempoSheet.kt:175
+ACC-059	Régler le tempo en tapant en rythme	Tempo	SP	Tempo › Taper en rythme (au moins deux touches)	3	partie	les touches du banc ne sont pas régulières : il voit un tempo changer, pas sa justesse	B	TempoTypingStaysTest	TempoSheet.kt:315
+ACC-060	Diviser ou doubler le tempo d'un coup	Tempo	SP	Tempo › ½ / ×2	2	oui		C	GestureBudgetTest	TempoSheet.kt:256
+ACC-061	Revenir au tempo donné par le son principal	Tempo	SP	Tempo › Revenir au tempo de …	2	oui		C	AutoTempoJourneyTest	TempoSheet.kt:276
+ACC-062	Refuser le tempo que l'appli vient de caler sur un son	Bandeau « Tempo calé sur … »	SP	Annuler (dans le bandeau « Tempo calé sur … »)	1	oui		B	AutoTempoJourneyTest	TempoBanner.kt:71
+ACC-063	Changer le tempo cran par cran pendant le jeu en direct	Bande de lecture, page Live	P	Live › + ou − à côté du tempo (rester appuyé pour aller vite)	2	oui		B	PlayStripTouchTargetsTest	PlayStrip.kt:213
+ACC-064	Désactiver d'un coup tous les solos	Bande de lecture	SP	Tout désactiver (bandeau « Solo actif sur … »)	1	oui		B	Tour11SoloWordsTest	PlayStrip.kt:534
+ACC-065	Commander l'appli avec un clavier d'ordinateur (espace, Ctrl+Z, Ctrl+Y)	Tous les écrans	SP	touche espace / Ctrl+Z / Ctrl+Maj+Z ou Ctrl+Y	1	non	le banc n'a pas de clavier physique	C	KeyShortcutsTest	KeyShortcuts.kt:19
+ACC-066	Comprendre un message de l'appli et allonger le morceau si elle le propose	Message de l'appli	SP	Allonger le morceau	1	partie	le message ne vient que dans certains cas (chanson plus longue que le morceau) ; le banc doit d'abord y arriver	C	Tour11RemixNoticeTest	AppRoot.kt:264
+ACC-067	Annuler le favori qu'on vient de poser ou d'enlever	Message de l'appli	SP	Annuler (dans le message)	1	oui		C	aucun	AppRoot.kt:262
+# Partie affichée
+ACC-068	Choisir la partie à modifier (Pro : Rythme, Acid 303 et synthé)	Barre du haut	P	Sons › Batterie › Changer de partie › (la partie)	4	oui		A	TopBarTest	TopBar.kt:729
+ACC-069	Ajouter une partie vide depuis la barre du haut	Barre du haut	P	Sons › Batterie › Changer de partie › Nouvelle partie vide	4	oui		B	Tour9RenameWiredTest	TopBar.kt:741
+ACC-070	Renommer la partie affichée depuis la barre du haut	Barre du haut	P	Sons › Batterie › Changer de partie › Renommer › (écrire le nom) › OK	6	oui		C	Tour9RenameFromChipTest	TopBar.kt:751
+ACC-071	Supprimer la partie affichée si elle est vide et inutilisée	Barre du haut	P	Sons › Batterie › Changer de partie › Supprimer	4	oui		C	RestesCRemoveSceneButtonTest	TopBar.kt:760
+ACC-072	Choisir la partie à modifier (Simple)	En-tête de partie	S	Rythme › Changer de partie › (la partie)	3	oui		A	SimpleModeAuditTest	PartHeader.kt:119
+ACC-073	Ajouter une partie, vide ou copiée de celle affichée (Simple)	En-tête de partie	S	Rythme › Changer de partie › + Nouvelle partie vide / + Nouvelle partie (copie de …)	3	oui		B	Tour8NewPartShownTest	PartHeader.kt:126
+# Onglets, mode, page Plus
+ACC-074	Changer d'espace par les onglets Pro : Structure, Sons, Mix, Live, Plus	Barre d'onglets	P	Sons / Mix / Live / Plus	1	oui		A	NavigationMapProTest	Spaces.kt:201
+ACC-075	Changer d'onglet en Simple : Mon morceau, Rythme, Clavier, Mix, Partager	Barre d'onglets	S	Rythme / Clavier / Mix / Partager	1	oui		A	NavigationMapTest	Spaces.kt:201
+ACC-076	Passer de la ligne du temps aux parties	Structure	P	Parties / Ligne du temps	1	oui		A	L17StructureSwitchTest	AppSpaces.kt:237
+ACC-077	Aller à la batterie, à l'Acid 303, à la voix ou au Remix par les pastilles de Sons	Sons	P	Sons › Batterie / Acid 303 / Voix / Remix	2	oui		A	NavigationMapProTest	AppSpaces.kt:154
+ACC-078	Changer de mode, Simple ou Pro, pour ce morceau	Mode de ce morceau	SP	Simple / Pro (pastille en haut) › (la carte de l'autre mode)	2	oui		A	ModeSwitchBackClosesTest	ModeChoice.kt:391
+ACC-079	Changer de mode depuis la page Plus	Page Plus	SP	⋮ Plus › Passer en mode Pro / Passer en mode Simple	2	oui		B	PlusSameInBothModesTest	AppSpaces.kt:292
+ACC-080	Ouvrir la page Plus en Simple	Barre du bas (ou du haut en paysage)	S	⋮ Plus	1	oui		A	SpacesTest	ThumbBar.kt:138
+ACC-081	Ouvrir « Mes fichiers » : retrouver et partager ses exports (porte)	Page Plus	SP	⋮ Plus › Mes fichiers	2	oui		B	PlusMyFilesTest	AppSpaces.kt:287
+ACC-082	Aller enregistrer sa voix, en Simple (porte)	Page Plus	S	⋮ Plus › Enregistrer ma voix	2	partie	pas de vrai micro : le banc voit l'écran d'enregistrement et une voix fixe	A	RecordVoiceWaysTest	AppSpaces.kt:313
+ACC-083	Ouvrir la bibliothèque de sons ou ses sons gardés, en Simple (portes)	Page Plus	S	⋮ Plus › Bibliothèque de sons / Ma bibliothèque	2	oui		B	NavigationMapTest	AppSpaces.kt:314
+ACC-084	Ouvrir le Remix ou le Live, en Simple (portes)	Page Plus	S	⋮ Plus › Remix / Live : jouer en direct	2	oui		B	Barre5RemixThumbTest	AppSpaces.kt:323
+ACC-085	Ouvrir la page du clavier MIDI (porte)	Page Plus	P	Plus › Clavier MIDI	2	oui		C	NavigationMapProTest	AppSpaces.kt:297
+# Mes pistes, sur Mon morceau (Simple) ; à recouper avec la zone MOR
+ACC-086	Changer le son d'une piste, ou ouvrir une piste audio, depuis « Mes pistes »	Mon morceau, Mes pistes	S	(le nom de la piste)	1	oui		A	GuideAloneTest	AppSpaces.kt:646
+ACC-087	Écouter une piste seule depuis « Mes pistes »	Mon morceau, Mes pistes	S	Écouter seule	1	partie	le banc voit la lecture partir, pas le son	B	GuideAloneTest	AppSpaces.kt:654
+ACC-088	Régler le volume d'une piste depuis « Mes pistes »	Mon morceau, réglages de la piste	S	(réglages de la piste) › Volume (glisser)	2	partie	le banc voit la valeur changer, pas le volume entendu	A	SimpleNoDecibelTest	AppSpaces.kt:698
+ACC-089	Couper une piste depuis « Mes pistes »	Mon morceau, réglages de la piste	S	(réglages de la piste) › (bouton muet)	2	partie	le banc voit la piste marquée coupée, pas le silence	B	MuteSoloEverywhereTest	AppSpaces.kt:703
+ACC-090	Écouter seul un des sons de la batterie	Mon morceau, réglages de la piste	S	(réglages de la batterie) › Écouter seul	2	partie	le banc voit la lecture partir, pas le son	C	GuideAloneTest	AppSpaces.kt:713
+ACC-091	Renommer une piste en Simple	Mon morceau, réglages de la piste	S	(réglages de la piste) › Renommer › (écrire le nom) › OK	4	oui		C	Barre1SimpleTrackRenameTest	AppSpaces.kt:726
+ACC-092	Supprimer une piste en Simple	Mon morceau, réglages de la piste	S	(réglages de la piste) › Supprimer la piste (Annuler possible)	2	oui		B	PadHoldAndTrackDeleteTest	AppSpaces.kt:747
+# Réglages
+ACC-093	Choisir le mode de ce morceau dans les réglages	Réglages	SP	⋮ Plus › Réglages › Simple : … onglets / Pro : tous les outils	3	oui		C	SpacesTest	SettingsScreen.kt:62
+ACC-094	Changer la langue de l'appli	Réglages	SP	⋮ Plus › Réglages › Langue › (la langue, dans « Choisis ta langue »)	4	oui		B	LanguageTest	LanguagePicker.kt:73
+ACC-095	Changer le thème de couleurs	Réglages	SP	⋮ Plus › Réglages › (un thème, sous « Thème »)	3	oui		C	BrandTest	SettingsScreen.kt:72
+ACC-096	Agrandir ou réduire l'interface (85, 100, 115, 130 %)	Réglages	SP	⋮ Plus › Réglages › 130 % (sous « Taille de l'interface »)	3	oui		B	CaptureMatrixBigFontTest	SettingsScreen.kt:78
+ACC-097	Lire les notes en Do Ré Mi ou en C D E	Réglages	SP	⋮ Plus › Réglages › Do Ré Mi / C D E	3	oui		B	NotationTest	SettingsScreen.kt:84
+ACC-098	Couper ou remettre les vibrations du toucher	Réglages	SP	⋮ Plus › Réglages › Vibrations	3	partie	le banc voit l'interrupteur changer, pas la vibration	C	ShellFixesTest	SettingsScreen.kt:90
+ACC-099	Sentir la mesure en vibration pendant le Live	Réglages	SP	⋮ Plus › Réglages › Battre la mesure en Live	3	partie	le banc voit l'interrupteur changer, pas la vibration	C	aucun	SettingsScreen.kt:91
+ACC-100	Garder l'écran allumé pendant la lecture	Réglages	SP	⋮ Plus › Réglages › Écran toujours allumé pendant la lecture	3	partie	le banc voit l'interrupteur, pas l'écran qui reste allumé avec le temps	C	aucun	SettingsScreen.kt:94
+ACC-101	Couper ou remettre le battement à l'ouverture de l'appli	Réglages	SP	⋮ Plus › Réglages › Battement à l'ouverture	3	partie	le banc voit l'interrupteur changer, pas la vibration	C	IntroSoundTest	SettingsScreen.kt:101
+ACC-102	Régler le volume du métronome	Réglages	SP	⋮ Plus › Réglages › Volume du métronome (glisser)	3	partie	le banc voit le pourcentage changer, pas le son du clic	C	aucun	SettingsScreen.kt:105
+ACC-103	Choisir le décompte avant d'enregistrer	Réglages	SP	⋮ Plus › Réglages › Aucun / 1 mesure / 2 mesures	3	oui		B	aucun	SettingsScreen.kt:109
+ACC-104	Entendre ou non le métronome pendant les prises	Réglages	SP	⋮ Plus › Réglages › Métronome pendant les prises	3	partie	le banc voit l'interrupteur, pas le clic dans la prise	B	aucun	SettingsScreen.kt:115
+ACC-105	Régler le mode du son contre les craquements (Rapide, Sûr, Très sûr)	Réglages	SP	⋮ Plus › Réglages › Rapide / Sûr / Très sûr	3	partie	moteur simulé : le choix se voit, ni le retard ni les craquements	C	ScenariosVraisEcransTest	SettingsScreen.kt:122
+ACC-106	Remettre tous les réglages par défaut	Réglages	SP	⋮ Plus › Réglages › Remettre les réglages par défaut › Remettre	4	oui		C	F57SettingsResetTest	SettingsScreen.kt:153
+# Aide
+ACC-107	Voir les étiquettes de tous les boutons de l'écran	Bande de lecture	SP	? Étiqueter l'écran	1	oui		B	HelpLabelsTest	PlayStrip.kt:577
+ACC-108	Lire l'explication d'un mot par son petit « ? »	Partout où un « ? » suit un mot (ici la feuille Tempo)	SP	Tempo › ?	2	oui		B	Tour9L4HelpDotTest	Help.kt:62
+ACC-109	Reprendre ou lancer le tuto depuis l'aide (porte)	Aide	SP	⋮ Plus › Aide › J'apprends / Reprendre le tuto	3	oui		B	RepriseV25Test	SettingsScreen.kt:226
+ACC-110	Ouvrir le Guide de mon morceau, ou « Mon premier morceau » (portes)	Aide	SP	⋮ Plus › Aide › Ouvrir le Guide de mon morceau / Mon premier morceau, avec le Guide	3	oui		B	Tour6GuideAndTutoTest	SettingsScreen.kt:239
+ACC-111	Revoir la visite rapide de l'appli	Aide	SP	⋮ Plus › Aide › Revoir la visite rapide	3	oui		C	Tour6GuideCoversTest	SettingsScreen.kt:238
+ACC-112	Écouter un mot de la musique avec son exemple sonore	Les mots de la musique	SP	⋮ Plus › Aide › Les mots de la musique, à écouter › ▶ (un mot)	4	partie	le banc voit la lecture partir, pas le son	B	LearnScreenshotTest	GlossaryPage.kt:140
+ACC-113	Chercher un mot dans « Les mots de la musique »	Les mots de la musique	SP	⋮ Plus › Aide › Les mots de la musique, à écouter › Chercher un mot (écrire)	4	oui		C	LearnScreenshotTest	GlossaryPage.kt:76
+ACC-114	Lire le lexique des mots de la musique	Aide / Réglages	SP	⋮ Plus › Aide (le lexique est sur la page)	2	oui		C	HelpCoverageTest	SettingsScreen.kt:250
+# Signaler un bug
+ACC-115	Ouvrir la feuille « Signaler un bug » depuis n'importe quel écran	Bande de lecture / Page Plus	SP	appui long sur « ? »	1	oui		B	BugReportFlowTest	PlayStrip.kt:578
+ACC-116	Raconter le bug avec ses mots	Signaler un bug	SP	appui long sur « ? » › Qu'est-ce qui s'est passé ? (écrire)	2	oui		B	BugReportFlowTest	BugReportSheet.kt:172
+ACC-117	Prendre une capture d'un autre écran pour le rapport	Signaler un bug	SP	appui long sur « ? » › Prendre une capture › 📸 Capturer	3	oui		C	BugReportFlowTest	BugReportSheet.kt:191
+ACC-118	Ajouter une image du téléphone au rapport	Signaler un bug	SP	appui long sur « ? » › Ajouter une capture › (choisir l'image)	3	non	le sélecteur de photos est au système et le banc n'a pas d'image à choisir	C	aucun	BugReportSheet.kt:195
+ACC-119	Choisir ce que le rapport emporte : capture de l'écran, projet, ou retirer une image	Signaler un bug	SP	appui long sur « ? » › Joindre la capture de l'écran / Joindre le projet / Retirer	2	oui		C	BugReportFlowTest	BugReportSheet.kt:180
+ACC-120	Lire le rapport tel qu'il partira	Signaler un bug	SP	appui long sur « ? » › Voir le rapport tel qu'il partira	2	oui		C	BugReportFlowTest	BugReportSheet.kt:216
+ACC-121	Envoyer le rapport de bug, ou copier son texte	Signaler un bug	SP	appui long sur « ? » › Partager / Copier le texte	2	partie	le banc ne sort pas de l'appli : il voit le partage se demander, pas l'envoi	B	BugReportFlowTest	BugReportSheet.kt:234
+ACC-122	Envoyer ou ignorer le rapport après un plantage	Bandeau « L'appli s'est fermée d'un coup »	SP	Envoyer / Ignorer	1	non	il faut un vrai plantage puis une relance de l'appli	C	BugReportFlowTest	BugReportSheet.kt:354
+# Mode retours (bande sous l'appli)
+ACC-123	Filmer l'écran avec le son pour montrer un retour, puis arrêter	Bande des retours	SP	● REC › (autorisation du système) › Arrêter l'enregistrement	3	non	l'autorisation de filmer l'écran est au système ; le banc ne voit que le bouton	C	RetoursTest	RetoursUi.kt:251
+ACC-124	Écrire une note de retour	Bande des retours	SP	Noter › (écrire) › Enregistrer la note	3	oui		C	RetoursTest	RetoursUi.kt:254
+ACC-125	Envoyer ses retours, un par un ou tous	Mode retours	SP	⋯ › Envoyer mes retours › Envoyer / Tout envoyer	3	partie	le banc ne sort pas de l'appli : il voit la liste et la demande de partage	C	RetoursTest	RetoursUi.kt:353
+ACC-126	Effacer ses retours	Mode retours	SP	⋯ › Envoyer mes retours › Effacer mes retours (deux touches)	4	oui		C	RetoursTest	RetoursUi.kt:358
+ACC-127	Masquer ou remettre la bande des retours	Bande des retours / Aide	SP	⋮ Plus › Aide › Mode retours (interrupteur)	3	oui		C	RetoursTest	RetoursUi.kt:383
+# Outils de la page Plus et système
+ACC-128	Mesurer la latence du micro	Latence	P	Plus › Latence › Mesurer la latence	3	partie	pas de vrai micro ni de haut-parleur : le banc voit l'écran, pas une vraie mesure	C	LatencyScreenTest	LatencyScreen.kt:102
+ACC-129	Jouer le son de test, régler sa hauteur et son volume	Son de test	P	Plus › Son de test › Jouer	3	partie	moteur simulé : le bouton et les curseurs se voient, pas le son	C	aucun	StudioScreen.kt:78
+ACC-130	Autoriser la lecture en arrière-plan (notification, batterie, réglages Honor)	Lecture en arrière-plan	P	Plus › Lecture en arrière-plan › Autoriser / Ouvrir les réglages de l'appli	3	non	autorisations et réglages du système ; le banc ne voit que la page et ses étapes	B	ScreenshotTest	BackgroundScreen.kt:123
+ACC-131	Écouter écran éteint et arrêter depuis la notification	Notification de lecture (hors de l'appli)	SP	▶ le morceau › (quitter l'appli) › Arrêter	3	non	le banc ne quitte pas l'appli et ne touche pas une notification	B	PlaybackNotificationTest	PlaybackService.kt:215
+ACC-132	Cocher la recette de la version (Ça marche, Problème, commentaire)	Recette	SP	⋮ Plus › Recette › ✅ Ça marche / ❌ Problème	3	oui		C	BenchRecetteTest	RecetteScreen.kt:141
+ACC-133	Envoyer le rapport de recette ou signaler un problème	Recette	SP	⋮ Plus › Recette › Envoyer le rapport de recette / Signaler un problème	3	partie	le banc ne sort pas de l'appli : il voit la demande de partage, pas l'envoi	C	aucun	RecetteScreen.kt:86
+ACC-134	Installer la nouvelle version proposée, l'annuler ou la remettre à plus tard	Nouvelle version …	SP	Installer / Plus tard	1	non	il faut une version plus récente en ligne, un téléchargement et l'accord du système	B	InstallResultReceiverTest	AppRoot.kt:4641
+ACC-135	Ouvrir les réglages du téléphone quand une autorisation a été refusée	Message d'autorisation	SP	Ouvrir les réglages	1	non	le banc ne refuse pas une autorisation du système et ne sort pas de l'appli	C	SortieDeLAppliTest	AppRoot.kt:1394

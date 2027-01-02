@@ -1,0 +1,3 @@
+parent: 7a45be2b7ed94400a4ba51fdc395ae57dd904780
+test: CountWordsTest#aCountedWordGoesThroughThePluralRule
+rejoué : 2026-12-29, worktree jetable détaché à 7a45be2b7e, gradle-file.sh : « A number and its word through tr(): « 1 parts » in English, « 2 takty / 5 taktów » lost in Polish. » ; vert.xml : le même test sur ee6ae49be5

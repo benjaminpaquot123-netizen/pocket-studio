@@ -1,0 +1,7 @@
+{
+  "La prise s'arrête bientôt (mesures au plus : %d).": "录音即将停止（最多小节数：%d）。",
+  "Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.": "你的录音还在，但还没写入：请在设备上腾出空间，然后重试。",
+  "Touche un pad, ça part à la mesure": "点打击垫，在小节处开始",
+  "Pads sans leur son : %s. Les autres pistes sont prêtes.": "找不到声音的打击垫：%s。其他音轨已准备好。",
+  "L'appareil est plein : libère de la place, puis réessaie.": "设备已满：请腾出空间，然后重试。"
+}

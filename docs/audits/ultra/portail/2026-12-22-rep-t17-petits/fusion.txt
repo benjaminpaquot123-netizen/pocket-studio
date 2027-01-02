@@ -1,0 +1,22 @@
+fusion: 5856d8fadb031c04e19880eb89b6f1a88f88a992
+branche: eq/rep-t17-petits
+tete: fb9e0ce9d6b0596baa7eab07ad1cf6a8752705ef
+relecture: docs/audits/ultra/rep-t17-petits-relecture.md
+relu: 7e719cd2
+filtres: com.pocketstudio.app.petits.RepT17PetitsScrollHintTest com.pocketstudio.app.petits.RepT17PetitsGuideScreenTest com.pocketstudio.app.petits.RepT17PetitsLatencyTest com.pocketstudio.app.onboarding.HomeScreensSayTheyScrollTest com.pocketstudio.app.remix.PiecesChipBringsThemUpV376Test com.pocketstudio.app.remix.Ec17ThumbRowAfterSeparationTest com.pocketstudio.app.export.Tour11ShareMoreBelowTest com.pocketstudio.app.CountWordsTest com.pocketstudio.app.PseudoLocaleTest com.pocketstudio.app.latency.LatencyScreenTest
+paquet: banc-rejeux banc-relance banc-instables morceau robot tests mix coupe partage t17-petits accueil t17-prises aide mots t17-mots t17-remix t17-padlive t17-partage barres t17-live tuto-2 restes-a restes-c tuto-3 synthe
+selftest commun: docs/audits/ultra/portail/2026-12-22-rep-banc-rejeux
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

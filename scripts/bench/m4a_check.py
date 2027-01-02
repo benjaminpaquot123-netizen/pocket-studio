@@ -1,6 +1,10 @@
 """The M4A never saturates once decoded (phase 38), checked with a real AAC codec (ffmpeg's).
 
 usage: m4a_check.py OUT.txt [--render PS_RENDER --cmds CMDS_DIR] WAV [WAV ...]
+       m4a_check.py --readable FILE [FILE ...]
+
+--readable (lot RESTES, R4): each file a seat shared (etat/partage/*.m4a) opens and plays: ffprobe finds an
+audio stream, ffmpeg decodes it whole without an error, and it is not silent. Fails (exit 1) otherwise.
 
 For each rendered song (WAV, as the app exports it), the two ways the app may bring an M4A that
 goes over -1 dBTP once decoded back under it:
@@ -24,6 +28,8 @@ MAX_DECODED = -1.0
 MARGIN_GAIN = 0.3
 MARGIN_LIMIT = 0.2
 TRIES = 3
+# The containers a file of each extension must be (ffprobe's format names).
+CONTAINERS = {'.m4a': {'mp4', 'mov', 'm4a'}, '.wav': {'wav'}, '.flac': {'flac'}, '.mp3': {'mp3'}}
 
 
 def measure(path):
@@ -84,8 +90,41 @@ def by_relimit(render, pscmd, m4a, tmp):
     return tries, peak, lufs
 
 
+def readable(path):
+    """None when [path] opens, decodes whole and is heard; else why not."""
+    probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_name:format=format_name',
+                            '-of', 'default=nw=1', path], capture_output=True, text=True)
+    fields = dict(l.split('=', 1) for l in probe.stdout.splitlines() if '=' in l)
+    codec, formats = fields.get('codec_name', ''), set(fields.get('format_name', '').split(','))
+    if probe.returncode != 0 or not codec:
+        return f'no audio stream ({probe.stderr.strip()[:200]})'
+    # ffmpeg guesses a format for any bytes (raw PCM reads as « adp »): the file must be what its name says.
+    wanted = CONTAINERS.get(os.path.splitext(path)[1].lower())
+    if wanted is None or not formats & wanted:
+        return f'not a real {os.path.splitext(path)[1] or "audio"} file (read as {",".join(sorted(formats))}/{codec})'
+    dec = subprocess.run(['ffmpeg', '-v', 'error', '-nostats', '-hide_banner', '-i', path, '-f', 'null', '-'],
+                         capture_output=True, text=True)
+    if dec.returncode != 0 or dec.stderr.strip():
+        return f'{codec}: decoding fails ({dec.stderr.strip()[:200]})'
+    lufs, _ = measure(path)
+    if lufs <= -70.0:
+        return f'{codec}: silent ({lufs:.1f} LUFS)'
+    return None
+
+
+def check_readable(files):
+    bad = 0
+    for path in files:
+        why = readable(path) if os.path.isfile(path) else 'missing'
+        print(f'{path}: {"OK" if why is None else "UNREADABLE: " + why}')
+        bad += why is not None
+    return 1 if bad or not files else 0
+
+
 def main():
     args = sys.argv[1:]
+    if args and args[0] == '--readable':
+        sys.exit(check_readable(args[1:]))
     out = args.pop(0)
     render = cmds = None
     if '--render' in args:

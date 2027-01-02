@@ -1,0 +1,42 @@
+Écran 132 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+texte « Écoute l'Intro : la batterie seule, sans clap ni basse. » @ 312,84
+texte « ▸ Pourquoi ? » @ 600,126
+texte « Intro » @ 89,171
+texte « 16 » @ 89,195
+texte « Énergie » @ 58,162
+texte «  Intro » @ 46,163
+texte «  Intro 2 » @ 53,163
+texte «  Drop » @ 46,163
+texte «  Break » @ 50,163
+texte «  Montée » @ 58,163
+texte «  Drop 2 » @ 55,163
+texte «  Fin » @ 38,163
+texte « Intro 2 » @ 229,171
+texte « 16 » @ 229,195
+texte « Drop » @ 435,171
+texte « 32 » @ 435,195
+texte « Break » @ 624,171
+texte « 12 » @ 624,195
+texte « Montée » @ 723,171
+texte « 4 » @ 723,195
+texte « Drop 2 » @ 906,171
+texte « 32 » @ 906,195
+texte « Fin » @ 1111,171
+texte « 16 » @ 1111,195
+texte « Chaque nombre : la durée de la partie en mesures. » @ 251,232
+bouton ▶ «  Écouter l'exemple » @ 600,348
+icône ← «  Précédent » @ 107,432
+icône (liste) « Chapitres » @ 613,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

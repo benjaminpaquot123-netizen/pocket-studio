@@ -246,6 +246,10 @@ object M4aGuard {
     }
 }
 
+/** V1-059, C18-langues-30: the file's own rate, 96 as well as 48, its decimal as the language writes it (« 44,1 », « 44.1 »). */
+private fun khz(rate: Int): String =
+    if (rate % 1000 == 0) "${rate / 1000}" else String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", rate / 1000.0)
+
 /**
  * The end-of-export report in plain words (phase 38): how long, how loud, whether it saturates,
  * and « Prêt à partager » when nothing needs a fix. [truePeakDb] is the file's (the decoded M4A's
@@ -262,12 +266,13 @@ data class ExportSummary(
 ) {
     /** Over −1 dBTP: a phone or a platform may crackle on it. */
     val saturates: Boolean get() = (truePeakDb ?: -120.0) > M4aGuard.MAX_DECODED_DBTP + 0.05
-    val tooQuiet: Boolean get() = lufs != null && lufs < -23.0
+    val tooQuiet: Boolean get() = lufs != null && lufs < SOFT_LUFS
     val ready: Boolean get() = lufs != null && !saturates && !tooQuiet
 
     fun durationLine(): String? = seconds?.let { tr("Durée : %s", durationLabel(it)) }
 
-    fun levelLine(): String? = lufs?.let { tr("Niveau : %s", Loudness.describe(it)) }
+    /** V2-215: a file to lower for its peaks is never also told to go up (« très doux : monte un peu le volume »). */
+    fun levelLine(): String? = lufs?.let { tr("Niveau : %s", if (saturates && it <= SOFT_LUFS) tr("assez doux") else Loudness.describe(it)) }
 
     fun peakLine(): String? = truePeakDb?.takeIf { it > -100.0 }?.let { tp ->
         when {
@@ -279,8 +284,8 @@ data class ExportSummary(
 
     fun formatLine(): String = when {
         // Audit ultra round 2 (n° 10): an M4A's quality is its bit rate (AAC has no bits per sample).
-        format == "M4A" -> tr("M4A, %1\$s kHz, %2\$d kb/s", if (sampleRate == 44100) "44,1" else "48", AacEncoder.BIT_RATE / 1000)
-        else -> tr("%1\$s, %2\$s kHz, %3\$d bits", format, if (sampleRate == 44100) "44,1" else "48", bits)
+        format == "M4A" -> tr("M4A, %1\$s kHz, %2\$d kb/s", khz(sampleRate), AacEncoder.BIT_RATE / 1000)
+        else -> tr("%1\$s, %2\$s kHz, %3\$d bits", format, khz(sampleRate), bits)
     }
 
     /**
@@ -304,6 +309,9 @@ data class ExportSummary(
     }
 
     companion object {
+        /** Under this a file is very soft ([Loudness.describe]'s last step). */
+        private const val SOFT_LUFS = -23.0
+
         fun durationLabel(seconds: Double): String {
             val total = seconds.roundToInt()
             return if (total >= 60) tr("%d min %d s", total / 60, total % 60) else tr("%d s", total)

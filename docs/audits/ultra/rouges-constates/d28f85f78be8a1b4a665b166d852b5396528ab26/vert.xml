@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.library.RepDemoRepliTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-31T02:25:21.358Z" hostname="vm" time="8.006">
+  <properties/>
+  <testcase name="oneBackLeavesWithASearchUnderTheFold" classname="com.pocketstudio.app.library.RepDemoRepliTest" time="6.572"/>
+  <testcase name="oneBackLeavesWithAFolderUnderTheFold" classname="com.pocketstudio.app.library.RepDemoRepliTest" time="0.322"/>
+  <testcase name="openAgainBackEmptiesTheSearchFirst" classname="com.pocketstudio.app.library.RepDemoRepliTest" time="0.558"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepDemoRepliTest.oneBackLeavesWithAFolderUnderTheFold
+BenchPristine: Compose's state pump revived before RepDemoRepliTest.openAgainBackEmptiesTheSearchFirst
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

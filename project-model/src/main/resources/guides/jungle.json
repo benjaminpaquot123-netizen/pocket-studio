@@ -553,41 +553,6 @@
    "lexicon": "buildup"
   },
   {
-   "id": "layers.bass",
-   "stage": 2,
-   "target": "bass",
-   "kind": "decide",
-   "title": "La basse en deux couches : le sub et le médium",
-   "why": "Sous 120 Hz une seule source, propre et au centre (le sub) ; au-dessus, la couche qui grogne et bouge.",
-   "applicable": [
-    "has:bass"
-   ],
-   "done": [
-    "layered:bass"
-   ],
-   "proposals": [
-    {
-     "id": "keep",
-     "label": "Garder",
-     "why": "Ce qui est là sonne déjà juste : on n'y touche pas.",
-     "action": {
-      "type": "keep"
-     }
-    },
-    {
-     "id": "layers",
-     "label": "Voir les couches",
-     "why": "Chaque couche s'écoute seule, avec les autres, ou sans.",
-     "action": {
-      "type": "open",
-      "spot": "sounds.layers",
-      "target": "bass"
-     }
-    }
-   ],
-   "lexicon": "bass"
-  },
-  {
    "id": "fx.review",
    "stage": 3,
    "target": "song",
@@ -735,52 +700,6 @@
       "type": "open",
       "spot": "sounds.favorite",
       "target": "bass"
-     }
-    }
-   ],
-   "lexicon": "saturation"
-  },
-  {
-   "id": "fx.sub",
-   "stage": 3,
-   "target": "sub",
-   "kind": "decide",
-   "title": "Le sub : propre, au centre, un peu saturé",
-   "why": "Aucun effet ne colore encore le sub : une saturation légère entre 60 et 250 Hz le rend plus présent, sans le salir.",
-   "when": "Une fois le son et le motif posés.",
-   "howMuch": "Saturation 15 à 25 %, mono strict.",
-   "howOften": "Une chaîne pour tout le morceau.",
-   "applicable": [
-    "has:sub"
-   ],
-   "done": [
-    "colour:sub",
-    "by_hand|changed:sub"
-   ],
-   "proposals": [
-    {
-     "id": "light",
-     "label": "Saturation légère",
-     "why": "Juste assez pour qu'un petit haut-parleur le devine.",
-     "value": "Drive 20 %",
-     "action": {
-      "type": "insert",
-      "effect": "SATURATION",
-      "params": [
-       0.2,
-       1.0,
-       1.0,
-       0.7,
-       1.0
-      ]
-     }
-    },
-    {
-     "id": "keep",
-     "label": "Le laisser tel quel",
-     "why": "Un grave rond, senti plus qu'entendu.",
-     "action": {
-      "type": "keep"
      }
     }
    ],
@@ -1246,12 +1165,13 @@
    "title": "Qu'est-ce qui rend ce Drop à toi ?",
    "why": "Un détail à toi par partie : un son, un cri, un silence, un fill. Le Guide propose, c'est toi qui tranches.",
    "simpleTitle": "Ta touche à toi",
-   "simpleWhy": "Un détail qui ne vient que de toi.",
+   "simpleWhy": "Choisis l'un des trois et mets-le dans ton morceau. Un fill, c'est un petit roulement de batterie qui annonce la suite.",
    "proposals": [
     {
      "id": "fill",
      "label": "Un fill à moi",
      "why": "Un roulement que tu tapes toi-même.",
+     "simpleWhy": "Tape quelques coups de plus à la fin d'une partie.",
      "action": {
       "type": "open",
       "spot": "rhythm.pattern"
@@ -1520,19 +1440,19 @@
    ],
    "proposals": [
     {
-     "id": "keep",
-     "label": "Garder ces places",
-     "why": "Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.",
-     "action": {
-      "type": "keep"
-     }
-    },
-    {
      "id": "place",
      "label": "Placer pour moi",
      "why": "Le grave au centre, le reste un peu écarté.",
      "action": {
       "type": "pans"
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Garder ces places",
+     "why": "Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.",
+     "action": {
+      "type": "keep"
      }
     }
    ],

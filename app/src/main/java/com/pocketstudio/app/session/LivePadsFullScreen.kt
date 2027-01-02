@@ -8,7 +8,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkHorizontally
@@ -110,10 +109,12 @@ import com.pocketstudio.app.sounds.SoundLooks
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
+import com.pocketstudio.model.TrackRoles
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.WholeWordsText
+import com.pocketstudio.ui.TrackColors
 import com.pocketstudio.ui.trackColor
 import com.pocketstudio.ui.padLight
 import com.pocketstudio.ui.rememberPadLight
@@ -140,7 +141,7 @@ fun LivePadsFullScreen(
     playing: Boolean,
     /** Transport steps since play (-1: stopped), read only by the pads' clock. */
     clockOf: () -> Int,
-    colorOf: (Int, LiveClip) -> Color = { i, clip -> livePadColor(clip.name, i) },
+    colorOf: (Int, LiveClip) -> Color = { i, clip -> livePadColor(clip, i) },
     togglePlay: (() -> Unit)? = null,
     effects: @Composable (Modifier) -> Unit,
     /** ● in the bar: the Live take, the pads recorded with it (null: none). */
@@ -158,6 +159,18 @@ fun LivePadsFullScreen(
     var fxOpen by rememberSaveable { mutableStateOf(false) }
     // The pad whose sound is being chosen (« Pad 8 : qu'est-ce que tu mets dessus ? »).
     var choosing by rememberSaveable { mutableStateOf<Int?>(null) }
+    // C18-morceau-28/29: the pad the microphone was asked for: only its sheet shows the recording, which ends with it.
+    var recordingOn by rememberSaveable { mutableStateOf<Int?>(null) }
+    var heard by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(ui.recording != null, choosing) {
+        if (ui.recording == null) {
+            // Not before it began: the microphone may be asked for first.
+            if (heard) { heard = false; recordingOn = null }
+        } else {
+            heard = true
+            if (recordingOn != null && choosing != recordingOn) { recordingOn = null; actions.stopRecord() }
+        }
+    }
     val clock = remember { PadClock() }
     val statesNow by rememberUpdatedState(ui.states)
     val clipsNow by rememberUpdatedState(ui.pads.clips)
@@ -174,7 +187,7 @@ fun LivePadsFullScreen(
         val tick: (Long) -> Unit = { n -> clock.tick(n, clockNow(), statesNow, clipsNow, tempoNow, barNow) }
         // A first frame as an ordinary one (shown even where endless animations are held, as in tests).
         androidx.compose.runtime.withFrameNanos(tick)
-        while (true) withInfiniteAnimationFrameNanos(tick)
+        padClockLoop(tick)
     }
     BoxWithConstraints(
         Modifier.fillMaxSize()
@@ -226,7 +239,11 @@ fun LivePadsFullScreen(
         }
     }
     choosing?.let { pad ->
-        PadChooser(pad, ui, actions, close = { choosing = null }, leave = close)
+        PadChooser(
+            pad, ui, actions, close = { choosing = null }, leave = close, recordsHere = recordingOn == pad,
+            record = actions.record?.let { rec -> { recordingOn = pad; rec(pad) } },
+            stop = { recordingOn = null; actions.stopRecord() },
+        )
     }
 }
 
@@ -237,19 +254,22 @@ fun LivePadsFullScreen(
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close: () -> Unit, leave: () -> Unit) {
+private fun PadChooser(
+    pad: Int, ui: LivePadsUi, actions: LivePadsActions, close: () -> Unit, leave: () -> Unit,
+    recordsHere: Boolean, record: (() -> Unit)?, stop: () -> Unit,
+) {
     val clip = ui.pads.clips.getOrNull(pad)
     val state = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)
     com.pocketstudio.ui.ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("live_pad_chooser"), scrolls = true) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             WholeWordsText(
-                tr("Pad %d : qu'est-ce que tu mets dessus ?", pad + 1),
+                tr("Pad %d du Live : qu'est-ce que tu mets dessus ?", pad + 1),
                 style = MaterialTheme.typography.titleLarge, color = Neon.TextPrimary, fontWeight = FontWeight.Bold,
             )
             if (clip != null) {
                 Text(tr("Maintenant : %s", DefaultNames.shownSample(clip.name)), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
             }
-            val secs = ui.recording
+            val secs = ui.recording.takeIf { recordsHere }
             if (secs != null) {
                 // The microphone records onto this pad: its time, and « Arrêter » puts it on.
                 Row(
@@ -262,7 +282,7 @@ private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close
                         Modifier.padding(start = 10.dp).weight(1f), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary,
                     )
                     androidx.compose.material3.Button(
-                        onClick = { actions.stopRecord(); close() },
+                        onClick = { stop(); close() },
                         modifier = Modifier.testTag("live_chooser_stop"),
                     ) { Text(tr("Arrêter")) }
                 }
@@ -270,8 +290,8 @@ private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close
                 Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ChoiceTile(Icons.Filled.LibraryMusic, tr("Ma bibliothèque"), "live_chooser_mine", Modifier.weight(1f)) { close(); actions.browse(pad, true) }
                     ChoiceTile(Icons.Filled.GraphicEq, tr("Sons de l'appli"), "live_chooser_app", Modifier.weight(1f)) { close(); actions.browse(pad, false) }
-                    actions.record?.let { rec ->
-                        ChoiceTile(Icons.Filled.Mic, tr("Enregistrer"), "live_chooser_record", Modifier.weight(1f)) { rec(pad) }
+                    record?.let { rec ->
+                        ChoiceTile(Icons.Filled.Mic, tr("Enregistrer"), "live_chooser_record", Modifier.weight(1f)) { rec() }
                     }
                 }
                 if (clip != null) {
@@ -291,13 +311,7 @@ private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close
                             Icon(Icons.Filled.BookmarkAdd, contentDescription = null)
                             Text(" " + tr("Garder"), maxLines = 1)
                         }
-                        androidx.compose.material3.OutlinedButton(
-                            onClick = { actions.clear(pad); close() },
-                            modifier = Modifier.weight(1f).testTag("live_chooser_clear"),
-                        ) {
-                            Icon(Icons.Filled.Delete, contentDescription = null)
-                            Text(" " + tr("Vider"), maxLines = 1)
-                        }
+                        ClearPadButton(pad, Modifier.weight(1f).testTag("live_chooser_clear")) { actions.clear(pad); close() }
                     }
                 }
             }
@@ -332,10 +346,11 @@ private fun PadsHeader(ui: LivePadsUi, actions: LivePadsActions) {
         Modifier.fillMaxWidth().padding(start = 16.dp, end = 10.dp, top = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
+        // C18T-36 (C18-langues-08): whole down to « changer », at 130 % too.
+        WholeWordsText(
             ui.busy ?: tr("Touche : jouer · appui long : changer"),
             Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium,
-            color = if (ui.busy != null) Neon.Amber else Neon.TextSecondary, maxLines = 2,
+            color = if (ui.busy != null) Neon.Amber else Neon.TextSecondary, maxLines = 3,
         )
         val shape = RoundedCornerShape(14.dp)
         Row(
@@ -393,9 +408,10 @@ private fun StageBar(
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
     val wide = maxWidth >= 600.dp
     Row(
-        Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 6.dp),
+        Modifier.fillMaxWidth().height(64.dp).padding(horizontal = if (wide) 6.dp else 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        // C18T-36 (C18-langues-07): on a phone the room goes to « Tout couper », not to the gaps (REC's time is wide).
+        horizontalArrangement = Arrangement.spacedBy(if (wide) 6.dp else 2.dp),
     ) {
         IconButton(onClick = close, modifier = Modifier.testTag("live_pads_full_close")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Quitter le plein écran"))
@@ -674,7 +690,7 @@ private fun StagePad(
                     state == 1 -> tr("en attente")
                     else -> tr("prêt")
                 }
-                contentDescription = "${clip?.name?.let(DefaultNames::shownSample) ?: tr("Pad %d", i + 1)} · $what"
+                contentDescription = "${clip?.name?.let(DefaultNames::shownSample) ?: tr("Pad %d du Live", i + 1)} · $what"
                 role = Role.Button
                 onClick { tap(); true }
                 onLongClick(tr("Changer le son")) { long(); true }
@@ -682,13 +698,13 @@ private fun StagePad(
             .testTag("live_full_pad_$i"),
         contentAlignment = Alignment.Center,
     ) {
-        PadFace(clip, state, color, big)
+        PadFace(clip, state, color, big, beatsPerBar)
     }
 }
 
 /** What a pad says: its family's icon, its name, then « 2 mesures » / « une fois » or that it waits. */
 @Composable
-private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean) {
+private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean, beatsPerBar: Int) {
     if (clip == null) {
         Text("+", color = Neon.TextSecondary.copy(alpha = 0.6f), fontSize = if (big) 36.sp else 28.sp, fontWeight = FontWeight.Light)
         return
@@ -706,23 +722,25 @@ private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean) {
             modifier = Modifier.size(if (big) 30.dp else 22.dp),
         )
         WholeWordsText(
-            name, Modifier.padding(top = 4.dp), color = ink, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+            // The line under it takes its room first (C18T-36, C18-langues-09).
+            name, Modifier.weight(1f, fill = false).padding(top = 4.dp), color = ink, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleMedium.copy(fontSize = if (big) 22.sp else 16.sp, lineHeight = if (big) 25.sp else 18.sp), maxLines = 2,
         )
-        Text(
+        com.pocketstudio.ui.FitText(
             when {
                 state == 1 -> tr("en attente")
                 clip.oneShot -> tr("une fois")
-                else -> loopLabel(clip.beats)
+                else -> loopLabel(clip.beats, beatsPerBar)
             },
             color = ink.copy(alpha = 0.72f), style = MaterialTheme.typography.labelMedium, maxLines = 1,
         )
     }
 }
 
-private fun loopLabel(beats: Int) = when {
-    beats < 4 || beats % 4 != 0 -> com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps")
-    else -> com.pocketstudio.app.ui.barsShort(beats / 4)
+/** AIL-39: in bars of the song's own measure (three beats are a bar in 3/4). */
+private fun loopLabel(beats: Int, beatsPerBar: Int) = when {
+    beats < beatsPerBar || beats % beatsPerBar.coerceAtLeast(1) != 0 -> com.pocketstudio.model.i18n.trCount(beats, "1 temps", "%d temps")
+    else -> com.pocketstudio.app.ui.barsShort(beats / beatsPerBar.coerceAtLeast(1))
 }
 
 /** The effects slid in: a title with ✕, then the live effects themselves. */
@@ -883,7 +901,7 @@ private fun familyOf(name: String): String? {
             w.startsWith("clap") -> "clap"
             w.startsWith("hat") || w.startsWith("charley") || w.startsWith("hihat") -> "hat"
             w.startsWith("perc") -> "perc"
-            w.startsWith("bass") || w == "sub" || w.startsWith("808") -> "basse"
+            (w.startsWith("bass") && !TrackRoles.isBassoonName(w)) || w == "sub" || w.startsWith("808") -> "basse"
             w.startsWith("nappe") || w == "pad" || w == "pads" || w.startsWith("strings") -> "nappes"
             w.startsWith("lead") || w.startsWith("synth") -> "lead"
             w.startsWith("stab") || w.startsWith("hoover") -> "stab"
@@ -904,9 +922,42 @@ private fun familyOf(name: String): String? {
  * A live pad's colour: its track's when it bears a track's name ([tracks], the Live page's columns),
  * else its family's (« Basse », « Nappe »...), else one of the tracks' colours by its place.
  */
+/** Remix audit 1215, X7: pad [clip]'s colour, the workshop piece's one when it came from the shelf, else by its name. */
+fun livePadColor(clip: LiveClip, index: Int, tracks: List<Pair<String, Color>> = emptyList()): Color =
+    if (clip.color > 0) com.pocketstudio.app.remix.pieceColor(clip.color) else livePadColor(clip.name, index, tracks)
+
 fun livePadColor(name: String, index: Int, tracks: List<Pair<String, Color>> = emptyList()): Color {
     val shown = DefaultNames.shownSample(name).trim()
     tracks.firstOrNull { it.first.equals(shown, ignoreCase = true) }?.let { return it.second }
     familyOf(name)?.let { return SoundLooks.of(it).color }
     return trackColor(index)
+}
+
+/**
+ * T5-DEFI-COULEURS (the challenge's yellow dots named no pad: four pads of the page shared the family's yellow): the
+ * colours of a page where each [marked] pad must be told apart from all the others. Every pad keeps [livePadColor]; a
+ * marked pad whose colour another pad of the page shows takes the first spare colour (the tracks', then other hues)
+ * that no pad of the page shows. [names] and the result are keyed by place on the page.
+ */
+fun livePageColors(names: Map<Int, String>, marked: Set<Int>): Map<Int, Color> {
+    val out = LinkedHashMap<Int, Color>()
+    for ((i, n) in names) out[i] = livePadColor(n, i)
+    val used = out.filterKeys { it !in marked }.values.toMutableSet()
+    for (i in marked.sorted()) {
+        val own = out[i] ?: continue
+        val pick = if (own !in used) own else SPARE_COLORS.firstOrNull { it !in used } ?: own
+        out[i] = pick
+        used += pick
+    }
+    return out
+}
+
+private val SPARE_COLORS: List<Color> = TrackColors + (0 until 24).map { Color.hsv(it * 15f + 7f, 0.55f, 0.95f) }
+
+/**
+ * The full-screen pads' clock, ticked until cancelled on the shared grid of what moves (about 30 a second, lot 4
+ * ÉCRANS): ticked at every vsync, it had the whole page drawn 120 times a second while the song played.
+ */
+internal suspend fun padClockLoop(tick: (Long) -> Unit) {
+    while (true) com.pocketstudio.ui.withInfiniteMovingFrame(tick)
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.C18t56AcidTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-25T11:12:13.561Z" hostname="vm" time="2.295">
+  <properties/>
+  <testcase name="control_uneNoteEnleveeEstARefaire" classname="com.pocketstudio.app.tuto.C18t56AcidTest" time="0.791"/>
+  <testcase name="uneAutreLigneNeDefaitPasLeChapitre" classname="com.pocketstudio.app.tuto.C18t56AcidTest" time="0.844"/>
+  <testcase name="control_laLigneEffaceeEstARefaire" classname="com.pocketstudio.app.tuto.C18t56AcidTest" time="0.65"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t56AcidTest.control_uneNoteEnleveeEstARefaire
+BenchPristine: Compose's state pump revived before C18t56AcidTest.uneAutreLigneNeDefaitPasLeChapitre
+BenchPristine: Compose's state pump revived before C18t56AcidTest.control_laLigneEffaceeEstARefaire
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

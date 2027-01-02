@@ -16,7 +16,6 @@
   "%d demi-tons": "%d półtonów",
   "%d mes.": "%d taktów",
   "%d tranches → pads %d à %d (Annuler possible)": "Plasterki: %d → pady %d do %d (można cofnąć)",
-  "%s (synthétisé)": "%s (syntezowany)",
   "%s demi-tons": "%s półt.",
   "+%d demi-ton": "+%d półton",
   "+%d demi-tons": "+%d półtonów",
@@ -164,12 +163,13 @@
   "Rumble": "Rumble",
   "Place du coup %d": "Pan uderzenia %d",
   "Place du pad": "Pan pada",
-  "Pad %d : qu'est-ce que tu mets dessus ?": "Pad %d: co na nim położysz?",
   "Maintenant : %s": "Teraz: %s",
   "Enregistrement… %s s": "Nagrywanie… %s s",
   "Sons de l'appli": "Dźwięki aplikacji",
   "Régler": "Ustaw",
   "Touche : jouer · appui long : changer": "Dotknij: graj · przytrzymaj: zmień",
   "Moins de pads": "Mniej padów",
-  "Plus de pads": "Więcej padów"
+  "Plus de pads": "Więcej padów",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "L 30, P 45: dźwięk pada jest po lewej lub po prawej.",
+  "FX : le pad a ses propres effets.": "FX: pad ma własne efekty."
 }

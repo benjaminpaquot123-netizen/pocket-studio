@@ -31,9 +31,10 @@ class LivePadTakeTest {
     fun aPadStoppedBeforeItStartsLeavesNothingAndNothingPastTheEnd() {
         val spans = LivePadTake.spans(clips, emptySet(), listOf(Tap(0, 3.0), Tap(0, 10.0), Tap(2, 70.0)), start = 0, end = 64, beatsPerBar = 4)
         assertEquals(emptyList<Span>(), spans)
-        // Started before the take was armed (on the transport's clock): from the take's start.
+        // Started before the take, it keeps the line it really started on (C18-live-125: « Ma prise garde les
+        // boucles déjà lancées là où je les entendais »), where this test wanted the take's start.
         val before = LivePadTake.spans(clips, emptySet(), listOf(Tap(2, 1.0)), start = 32, end = 64, beatsPerBar = 4)
-        assertEquals(listOf(Span(2, 32.0, 64.0)), before)
+        assertEquals(listOf(Span(2, 16.0, 64.0)), before)
     }
 
     @Test

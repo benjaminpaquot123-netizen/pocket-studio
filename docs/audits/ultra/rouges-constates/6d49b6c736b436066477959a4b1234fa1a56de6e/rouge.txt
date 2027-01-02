@@ -1,0 +1,3 @@
+parent: 76e4201ac43c6b1fadd30ad4ba5109f649971440
+test: T1805MixTest#v2_127_aDoubleTouchBesideALoopPointTakesItAway
+rejoué : 2026-12-30, worktree jetable détaché à 76e4201ac4, gradle-file.sh : « expected:<[12]> but was:<[5, 12]> » ; vert.xml : le même test sur 6d49b6c736

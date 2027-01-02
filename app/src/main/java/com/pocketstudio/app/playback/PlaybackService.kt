@@ -19,7 +19,9 @@ import android.media.AudioManager
 import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -78,7 +80,7 @@ class PlaybackService : Service() {
         .setOnAudioFocusChangeListener { change ->
             // A notification may lower us a moment (duck): keep playing. A call or another player: stop.
             if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
-                _stopRequests.tryEmit("son pris par un appel ou une autre appli")
+                _stopRequests.tryEmit(SOUND_TAKEN)
             }
         }
         .build()
@@ -111,7 +113,10 @@ class PlaybackService : Service() {
         val first = status.value
         if (!foreground(first)) return
         ContextCompat.registerReceiver(this, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
-        getSystemService(AudioManager::class.java)?.requestAudioFocus(focus)
+        // Refused (a call is on): stop at once, as when a call comes in; nobody would tell us later.
+        if (getSystemService(AudioManager::class.java)?.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_FAILED) {
+            _stopRequests.tryEmit(SOUND_TAKEN)
+        }
         // The project, the tempo or a recording change: the notification follows, at most
         // four times a second (a tempo knob turned fast would flood it, and Android drops updates;
         // a StateFlow hands a slow collector only the latest status).
@@ -255,6 +260,7 @@ class PlaybackService : Service() {
             .build()
 
     companion object {
+        internal const val SOUND_TAKEN = "son pris par un appel ou une autre appli"
         internal const val CHANNEL_ID = "playback"
         private const val NOTIFICATION_ID = 7
         private const val ACTION_STOP = "com.pocketstudio.app.STOP"
@@ -275,8 +281,18 @@ class PlaybackService : Service() {
             status.value = next
         }
 
+        /**
+         * The song started. During a phone call (or while the phone rings) no service starts: the stop goes out at once,
+         * without waiting for the service to ask for the sound and be refused (S-40-2). Posted: who starts the song
+         * finishes starting it first. An internet call (MODE_IN_COMMUNICATION) is left to the sound focus.
+         */
         fun start(context: Context) {
             starts++
+            val mode = context.getSystemService(AudioManager::class.java)?.mode
+            if (mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_RINGTONE) {
+                Handler(Looper.getMainLooper()).post { _stopRequests.tryEmit(SOUND_TAKEN) }
+                return
+            }
             runCatching { ContextCompat.startForegroundService(context, Intent(context, PlaybackService::class.java)) }
         }
 

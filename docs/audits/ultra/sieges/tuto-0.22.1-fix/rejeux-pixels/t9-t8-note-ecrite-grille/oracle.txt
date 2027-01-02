@@ -1,0 +1,4 @@
+source=docs/audits/ultra/sieges/tuto-0.22.1-3/lotV/e (branche eq/tuto-series-0.22.1-3)
+defaut=T8 (ch. 5 Pro, tablet 130 %: a tap on a written note moved the grid, the next taps missed)
+rejeu.n=14
+rejeu.attendu=Bravo, geschafft!

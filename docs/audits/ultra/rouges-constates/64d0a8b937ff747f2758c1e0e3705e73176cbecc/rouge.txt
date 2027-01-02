@@ -1,0 +1,9 @@
+com.pocketstudio.app.remix.P49CutModelTest#anAcceptedSendOfBarsPlacedByTheScreenKeepsThePiece : VERT
+
+com.pocketstudio.app.remix.P49CutModelTest#aRefusedSendFromATrackWhoseOwnBarsAreTheSamePutsNothingThere : ROUGE
+java.lang.AssertionError: a refused send put a piece on the bass expected:<[]> but was:<[(0, 2)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49CutModelTest.aRefusedSendFromATrackWhoseOwnBarsAreTheSamePutsNothingThere(P49CutModelTest.kt:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)

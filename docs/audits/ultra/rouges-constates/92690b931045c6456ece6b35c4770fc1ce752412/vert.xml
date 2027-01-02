@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.acid.T1812AcidSlidersTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:48:03.153Z" hostname="vm" time="8.13">
+  <properties/>
+  <testcase name="twoSettingsAreNoDoubleTouch" classname="com.pocketstudio.app.acid.T1812AcidSlidersTest" time="7.002"/>
+  <testcase name="twoTouchesPutASliderBack" classname="com.pocketstudio.app.acid.T1812AcidSlidersTest" time="0.538"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812AcidSlidersTest.twoTouchesPutASliderBack
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

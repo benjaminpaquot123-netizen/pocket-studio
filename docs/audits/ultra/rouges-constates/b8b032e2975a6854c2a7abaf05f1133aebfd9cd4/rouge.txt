@@ -1,0 +1,3 @@
+parent: b92fe2a08f092d76cdfeb0d5d96029054b707d43
+test: P42CouperEnLectureTest#aPartCutAgainBehindThePlayheadKeepsTheMelodyWhereItIs
+rejoué : 2026-12-31, sources de b92fe2a08f092d76cdfeb0d5d96029054b707d43, gradle-file.sh : « cut at 3 expected:<[2, 0, 1, 2, 0, 1, 2]> but was:<[2, 0, 1, 2, 0, 2, 0]> » ; aussi rouge : P42SongPartsTest#aTrackAlreadyCarriedOnIsCarriedOnByTheCut (« from bar 1, cut at 3 expected:<[1, 4]> but was:<[1, 1]> ») ; vert.xml et vert-model.xml : les mêmes tests sur b8b032e2975a6854c2a7abaf05f1133aebfd9cd4 (vert-model.xml rejoué à 09:23 sur 639241e5f9, où le code de project-model est celui de b8b032e297)

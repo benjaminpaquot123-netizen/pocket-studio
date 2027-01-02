@@ -1,0 +1,50 @@
+Écran 120 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simples » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+texte « Energia » @ 95,712
+texte «  Intro » @ 68,714
+texte «  Intro 2 » @ 85,714
+texte «  Drop » @ 70,714
+texte «  Break » @ 78,714
+texte «  Subida » @ 89,714
+texte «  Drop 2 » @ 87,714
+texte «  Fim » @ 59,714
+texte « Intro » @ 73,823
+texte « 16 » @ 73,871
+texte « Intro 2 » @ 198,823
+texte « 16 » @ 198,871
+texte « Drop » @ 338,823
+texte « 32 » @ 338,871
+texte « Break » @ 469,823
+texte « 12 » @ 469,871
+texte « Subida » @ 95,928
+texte « 4 » [coupé] @ 95,973
+texte « Drop 2 » @ 244,928
+texte « 32 » [coupé] @ 245,973
+texte « Fim » @ 360,928
+texte « 16 » [coupé] @ 360,973
+texte « Um bloco é o loop de um só instrumento (o kick, o baixo). Uma parte são vários blocos tocando juntos. » @ 294,301
+texte « • Kick: o bumbo, o “bum” grave da bateria. » @ 294,520
+texte « • Loop: um trecho que se repete sem parar. » @ 294,627
+texte « ▸ Por quê? » @ 294,725
+icône « Reduzir » ⌃ @ 294,788
+bouton ✓ «   Entendi » @ 294,854
+icône ← «  Anterior » @ 136,943
+icône « Próximo  » → @ 452,943
+icône ▶ « a música » @ 231,1047
+texte « 132 Andamento » @ 408,1046
+icône ↶ « Desfazer » @ 42,1047
+image ↷ @ 116,1037
+icône ⋮ « Mais » @ 545,1047
+onglet (lignes et note) « Minha música » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

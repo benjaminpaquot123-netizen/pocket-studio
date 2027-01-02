@@ -1,0 +1,22 @@
+fusion: 226a1aaf839842ed4e2ff52a3f221ddd1ca816c3
+branche: eq/rep-v1-graves
+tete: 39f517a2433ea3d380b6bc52ecaa01772533e0e9
+relecture: docs/audits/ultra/rep-v1-graves-relecture.md
+relu: 2a62c4572adf1150922a98fe21a728318cff6fd9
+filtres: *RepV1VideoSheetStaysTest *RepV1WholeSongCellTest *F12LiveTest *LiveRemixCellTest *TempoSheetBackFirstTest *F31bVideoProgressTest
+paquet: banc-restes-2 banc-traces banc-partage approot t17-retour restes-b t17-mix t17-annuler v1-graves t17-liste t17-feuilles t17-sons tuto-4 tuto-5 t17-padlive-2 padlive-couche banc-lots barre-prise
+selftest commun: docs/audits/ultra/portail/2026-12-23-rep-banc-restes-2
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

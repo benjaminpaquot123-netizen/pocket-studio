@@ -2,8 +2,10 @@
 
 package com.pocketstudio.app.session
 
+import android.os.SystemClock
 import com.pocketstudio.ui.pressScale
 import com.pocketstudio.model.i18n.inSentence
+import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.ScaledBottomSheet
 import com.pocketstudio.ui.ScaledDropdownMenu
 
@@ -19,6 +21,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -31,12 +35,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,7 +69,10 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.pillColors
 
 /** One scene of the song in « Accords du morceau »: its title and its chords, one a bar. */
-class ChordPartUi(val scene: Int, val title: String, val chords: List<String>, val guessed: Boolean)
+class ChordPartUi(val scene: Int, val title: String, val chords: List<String>, val guessed: Boolean,
+    /** V2-077: this part's chords just changed; the song's other parts that still play their old ones. */
+    val kept: List<String> = emptyList(),
+)
 
 /**
  * « Accords du morceau » (phase 37): the key, the ready-made progressions (named in the key), each
@@ -95,13 +107,18 @@ fun songChordsUi(p: Project, tried: RhythmViewModel.ChordTry?, english: Boolean)
     val plain = (0..6).filter { base.harmony.progressionDegree(it) == it }
     fun names(degrees: List<Int>) = degrees.map { ChordTrack.name(base, it, english) }
     val frozen = Freeze.frozenIds(base)
+    // V2-077: one part's chords changed by hand: the song's other parts, still on theirs, are named under it.
+    val scenes = ChordTrack.songScenes(base)
+    val changed = if (tried == null || tried.progression != null) emptyList() else scenes.filter { s -> tried.chords[s].let { !it.isNullOrEmpty() && it != ChordTrack.chordsOf(base, s) } }
+    val others = scenes.filter { it !in changed && ChordTrack.chordsOf(base, it).isNotEmpty() }.map { base.sceneTitle(it) }
     return SongChordsUi(
         key = "${base.harmony.keyName(english)} ${tr(base.harmony.chordKey.scale.label).inSentence()}",
         progressions = Progression.entries.map { pr -> pr to "${pr.labelIn(base.harmony)}  ·  ${names(ChordTrack.degreesOf(base, pr)).joinToString(" ")}" },
         chosen = tried?.progression,
-        parts = ChordTrack.songScenes(base).map { s ->
+        parts = scenes.map { s ->
             val chords = tried?.chords?.get(s)?.takeIf { it.isNotEmpty() }?.let { c -> List(ChordTrack.bars(base, s)) { c[it % c.size] } } ?: ChordTrack.chordsOf(base, s)
-            ChordPartUi(s, base.sceneTitle(s), names(chords), guessed = tried?.chords?.get(s) == null && ChordTrack.isGuessed(base, s))
+            ChordPartUi(s, base.sceneTitle(s), names(chords), guessed = tried?.chords?.get(s) == null && ChordTrack.isGuessed(base, s),
+                kept = if (s in changed) others else emptyList())
         },
         choices = plain.map { it to pads[it].name(english) },
         tracks = base.instrumentTracks.map { t ->
@@ -114,6 +131,14 @@ fun songChordsUi(p: Project, tried: RhythmViewModel.ChordTry?, english: Boolean)
     )
 }
 
+/**
+ * When « Appliquer à tout le morceau » was touched, 0 once shown: [SongChordsStrip] comes into view, at once on the
+ * song's page, or when it opens within [CHORDS_AWAITED_MS] (the notes page applies chords too, V1-133).
+ */
+internal var chordsAppliedAt by mutableLongStateOf(0L)
+
+private const val CHORDS_AWAITED_MS = 5 * 60_000L
+
 /** « Accords du morceau » over the screen, wired to [vm]; closing it without « Appliquer » gives the song back. */
 @Composable
 fun SongChordsRoute(vm: RhythmViewModel, close: () -> Unit) {
@@ -125,7 +150,7 @@ fun SongChordsRoute(vm: RhythmViewModel, close: () -> Unit) {
         ui,
         SongChordsActions(
             tryProgression = vm::tryProgression, tryChord = vm::tryChord, setFollow = vm::setFollowsChords,
-            apply = { vm.applyChords(); close() }, cancel = { vm.cancelChords(); close() },
+            apply = { vm.applyChords(); close(); chordsAppliedAt = SystemClock.uptimeMillis() }, cancel = { vm.cancelChords(); close() },
         ),
         close = { vm.cancelChords(); close() },
     )
@@ -133,10 +158,34 @@ fun SongChordsRoute(vm: RhythmViewModel, close: () -> Unit) {
 
 @Composable
 fun SongChordsSheet(ui: SongChordsUi, actions: SongChordsActions, close: () -> Unit) {
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("song_chords_sheet")) {
+    // V2-002: left (« retour », a touch beside, a swipe) while other chords are heard, it stays and asks what to do with them.
+    var asking by remember { mutableStateOf(false) }
+    val trying by rememberUpdatedState(ui.trying)
+    val state = rememberModalBottomSheetState(
+        skipPartiallyExpanded = true,
+        confirmValueChange = { to -> (to != SheetValue.Hidden || !trying).also { if (!it) asking = true } },
+    )
+    if (asking && ui.trying) ChordsTriedDialog(keep = actions.apply, drop = actions.cancel, stay = { asking = false })
+    ScaledBottomSheet(onDismissRequest = { if (trying) asking = true else close() }, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("song_chords_sheet")) {
         SongChordsContent(ui, actions)
     }
+}
+
+/** The chords being tried are not in the song yet: kept (one step to undo), or the old ones back; beside: still trying. */
+@Composable
+private fun ChordsTriedDialog(keep: () -> Unit, drop: () -> Unit, stay: () -> Unit) {
+    ScaledAlertDialog(
+        onDismissRequest = stay,
+        modifier = Modifier.testTag("song_chords_ask"),
+        title = { Text(tr("Accords du morceau")) },
+        text = { Text(tr("Tu écoutes les nouveaux accords. « Appliquer » les garde (une étape à annuler), « Annuler » remet ceux d'avant.")) },
+        confirmButton = {
+            TextButton(onClick = keep, modifier = Modifier.heightIn(min = 48.dp).testTag("song_chords_ask_keep")) { Text(tr("Appliquer à tout le morceau")) }
+        },
+        dismissButton = {
+            TextButton(onClick = drop, modifier = Modifier.heightIn(min = 48.dp).testTag("song_chords_ask_drop")) { Text(tr("Annuler")) }
+        },
+    )
 }
 
 /** The sheet's body (drawn alone in the screenshots). */
@@ -154,7 +203,7 @@ fun SongChordsContent(ui: SongChordsUi, actions: SongChordsActions) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 onClick = actions.apply, enabled = ui.trying,
-                colors = ButtonDefaults.buttonColors(containerColor = Neon.Magenta, contentColor = Neon.OnAccent),
+                colors = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent),
                 modifier = Modifier.pressScale(enabled = ui.trying).weight(1f).heightIn(min = 48.dp).testTag("song_chords_apply"),
             ) { Text(tr("Appliquer à tout le morceau"), maxLines = 2) }
             OutlinedButton(onClick = actions.cancel, modifier = Modifier.heightIn(min = 48.dp).testTag("song_chords_cancel")) {
@@ -208,7 +257,7 @@ private fun PartChords(part: ChordPartUi, choices: List<Pair<Int, String>>, acti
                     Box(
                         Modifier.widthIn(min = 56.dp).heightIn(min = 48.dp)
                             .background(Neon.SurfaceHigh, RoundedCornerShape(10.dp))
-                            .border(1.dp, Neon.Magenta.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
+                            .border(1.dp, Neon.Outline, RoundedCornerShape(10.dp))
                             .clickable(role = Role.Button) { open = true }
                             .padding(horizontal = 10.dp)
                             .testTag("chord_${part.scene}_$bar"),
@@ -225,6 +274,10 @@ private fun PartChords(part: ChordPartUi, choices: List<Pair<Int, String>>, acti
                 }
             }
         }
+        if (part.kept.isNotEmpty()) Text(
+            tr("Toujours avec les anciens accords : %s.", part.kept.joinToString(", ")),
+            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_chords_kept_${part.scene}"),
+        )
     }
 }
 
@@ -233,21 +286,38 @@ private fun PartChords(part: ChordPartUi, choices: List<Pair<Int, String>>, acti
  * « Accords du morceau ».
  */
 @Composable
-internal fun SongChordsStrip(parts: List<Pair<String, List<String>>>, open: () -> Unit) {
+internal fun SongChordsStrip(parts: List<Pair<String, List<String>>>, sizes: List<Int> = List(parts.size) { 1 }, open: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
+    // V1-133: the chords just applied are shown, wherever the page was left.
+    val inView = remember { BringIntoViewRequester() }
+    LaunchedEffect(chordsAppliedAt) {
+        val at = chordsAppliedAt
+        if (at == 0L) return@LaunchedEffect
+        // Shown once, even when a finger on the page stops it on its way.
+        try {
+            if (SystemClock.uptimeMillis() - at in 0..CHORDS_AWAITED_MS) inView.bringIntoView()
+        } finally {
+            if (chordsAppliedAt == at) chordsAppliedAt = 0L
+        }
+    }
     Column(
-        Modifier.fillMaxWidth().background(Neon.Magenta.copy(alpha = 0.08f), shape).border(1.dp, Neon.Magenta.copy(alpha = 0.4f), shape)
+        Modifier.fillMaxWidth().bringIntoViewRequester(inView).background(Neon.Surface, shape).border(1.dp, Neon.Outline, shape)
             .clickable(role = Role.Button, onClickLabel = tr("Accords du morceau"), onClick = open).padding(10.dp).testTag("song_chords"),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(tr("Accords du morceau"), style = MaterialTheme.typography.titleSmall, color = Neon.Magenta, fontWeight = FontWeight.Bold)
+        Text(tr("Accords du morceau"), style = MaterialTheme.typography.titleSmall, color = Neon.Cyan, fontWeight = FontWeight.Bold)
         parts.take(6).forEach { (title, chords) ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(title, Modifier.widthIn(max = 140.dp), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // Tour 10, mo1: at large font the part's name was cut at 140 dp; it now has its own line,
+            // whole, and the chords follow under it.
+            Column(Modifier.fillMaxWidth().testTag("song_chords_part"), verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                // L27 (CAPTURES-4): a line many parts share keeps to two lines.
+                Text(title, style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("song_chords_part_name"))
                 Text(chords.joinToString("  "), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (parts.size > 6) Text(com.pocketstudio.model.i18n.trCount(parts.size - 6, "… et 1 autre partie", "… et %d autres parties"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        // L27 (CAPTURES-3): the parts hidden, not the lines.
+        val hidden = sizes.drop(6).sum()
+        if (parts.size > 6) Text(com.pocketstudio.model.i18n.trCount(hidden, "… et 1 autre partie", "… et %d autres parties"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         Text(tr("Touche pour changer les accords de tout le morceau."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
     }
 }

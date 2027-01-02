@@ -1,0 +1,55 @@
+Écran 124 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Voce Microfono » [coupé] @ 82,204
+onglet « Remix Separa » @ 224,204
+bouton « Basso rotondo » @ 375,204
+bouton « Sub puro » ⋮ @ 525,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+texte « batt. » @ 69,316
+bouton « 4 » @ 335,324
+dessin [coupé] @ 69,358
+dessin @ 69,370
+dessin @ 69,391
+texte « Do2 » @ 69,412
+dessin @ 69,433
+dessin @ 69,454
+dessin @ 69,475
+dessin @ 69,496
+dessin @ 69,517
+dessin @ 69,538
+dessin @ 69,559
+dessin @ 69,580
+dessin @ 69,601
+dessin @ 69,622
+dessin [coupé] @ 335,495
+texte « Gli stab di piano Capitolo 7/17 · Passo 1/3 · Pro » @ 220,683
+icône (liste) « Capitoli » @ 471,684
+icône ⌄ @ 559,684
+texte « Ascolta il piano dell'esempio da solo: non suona mai sul 1° battito, cade tra i colpi di cassa e saltella. » @ 308,818
+texte « ▸ Perché? » @ 308,916
+bouton ▶ «  Ascolta l'esempio » @ 308,985
+icône ← «  Indietro » @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

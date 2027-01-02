@@ -1,0 +1,3 @@
+parent: ddf4cb944e088258cc529eb97992f4f3024a2a27
+test: P68MotsMusiqueTest#theArabicMixIsTheTabsWord
+rejoué : 2026-12-31, le test seul sur le parent, gradle-file.sh : « org.junit.ComparisonFailure: « مزج » for « Mix » expected:<[]> but was:<[ar/access: « Le Mix simple » → « المزج البسيط » ar/c18t_47: « Les effets du Live sont remis. Les réglages des pistes (Égaliseur, Bri » → « أُعيدت مؤثرات المباشر. إعدادات المسارات (المعادل، لامع، الفضاء) تبقى: تجدها في مزج. » ar » ; vert.xml : le même test sur ad3ad330bc0f2832a808dce425c6f40c6b7f885a

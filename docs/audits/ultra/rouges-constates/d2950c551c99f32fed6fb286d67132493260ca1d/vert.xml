@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-30T14:49:14.582Z" hostname="vm" time="6.259">
+  <properties/>
+  <testcase name="theShelvedMessageIsReadWhole" classname="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" time="0.59"/>
+  <testcase name="saidOnTheSmallScreen" classname="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" time="1.123"/>
+  <testcase name="shelvedOnTheSmallScreen" classname="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" time="0.932"/>
+  <testcase name="shelvedOnTheWidePhone" classname="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" time="0.68"/>
+  <testcase name="shelvedOnThePhone" classname="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" time="0.615"/>
+  <testcase name="shelvedAt130" classname="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" time="0.542"/>
+  <testcase name="shelvedAt150" classname="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" time="0.492"/>
+  <testcase name="saidAt150" classname="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" time="0.713"/>
+  <testcase name="saidOnTheWidePhone" classname="com.pocketstudio.app.remix.RepRestesEcransCutChipTest" time="0.554"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepRestesEcransCutChipTest.saidOnTheSmallScreen
+BenchPristine: Compose's state pump revived before RepRestesEcransCutChipTest.shelvedOnTheSmallScreen
+BenchPristine: Compose's state pump revived before RepRestesEcransCutChipTest.shelvedOnTheWidePhone
+BenchPristine: Compose's state pump revived before RepRestesEcransCutChipTest.shelvedOnThePhone
+BenchPristine: Compose's state pump revived before RepRestesEcransCutChipTest.shelvedAt130
+BenchPristine: Compose's state pump revived before RepRestesEcransCutChipTest.shelvedAt150
+BenchPristine: Compose's state pump revived before RepRestesEcransCutChipTest.saidAt150
+BenchPristine: Compose's state pump revived before RepRestesEcransCutChipTest.saidOnTheWidePhone
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

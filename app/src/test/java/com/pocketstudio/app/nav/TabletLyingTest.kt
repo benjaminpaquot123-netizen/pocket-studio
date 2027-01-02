@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneShare
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -169,7 +170,7 @@ class TabletLyingTest {
     @Test
     fun theShareButtonIsOnScreenAt130() {
         h.start(scale = 1.3f)
-        tap("top_share")
+        tap(compose.oneShare())
         // The sheet is a window of its own: the screen's is the first root.
         val screen = compose.onAllNodes(androidx.compose.ui.test.isRoot()).fetchSemanticsNodes().first().boundsInRoot
         val go = compose.onNodeWithTag("share_go").fetchSemanticsNode()

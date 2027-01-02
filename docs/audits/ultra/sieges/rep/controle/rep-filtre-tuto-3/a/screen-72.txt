@@ -1,0 +1,16 @@
+Écran 72 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Charleys et percussions Chapitre 4/16 · Étape 4/5 · Pro » @ 513,48
+icône ⌄ @ 1143,48
+texte « À toi : sur le pad « Cymbale », pose des croches, pour le Drop. » @ 378,129
+texte « ▸ Pourquoi ? » [coupé] @ 600,159
+icône « Lire la suite » ⌄ @ 600,195
+bouton (doigt qui touche) «   Y aller » @ 600,267
+bouton ▶ «  Écouter l'exemple » @ 307,351
+bouton (œil) «  Montre-moi » @ 892,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

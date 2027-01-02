@@ -1,0 +1,19 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tuto_panel/tab_simple_Rythme
+dialogue:tempo_sheet
+tab_simple_Rythme
+dialogue:tuto_key_sheet
+dialogue:roll_menu
+tab_simple_Clavier
+tuto_panel/tab_simple_Clavier
+tuto_panel/tab_simple_Morceau
+tab_simple_Morceau
+tab_simple_Mix
+tuto_panel/tab_simple_Mix
+tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Compartilhar minha música · Mi »
+dialogue:share_bilan
+tuto_panel/tab_simple_Envoyer

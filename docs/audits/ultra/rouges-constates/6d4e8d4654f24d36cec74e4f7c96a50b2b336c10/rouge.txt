@@ -1,0 +1,15 @@
+parent: 059f90ec5fa1f9f35aad189374c9492d11fbf3d5
+test: RepPaquet56CutTest#leftBeforeItsFirstBarsTheTrackLookedAtGetsNothing
+rejoué : 2027-01-01, gradle-file.sh, sur 059f90ec5fa1f9f35aad189374c9492d11fbf3d5 : 5 tests, 1 rouge
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#refusedTwiceOnTheTrackOpenedItIsThereOnce : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#refusedFromATrackOnlyLookedAtPutsNothingThere : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#barsMovedOnTheTrackLookedAtMakeItItsOwn : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#backOnTheTrackOpenedItIsStillThereOnce : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#leftBeforeItsFirstBarsTheTrackLookedAtGetsNothing : ROUGE
+java.lang.AssertionError: nothing on the bass expected:<0> but was:<1>
+	at com.pocketstudio.app.remix.RepPaquet56CutTest.leftBeforeItsFirstBarsTheTrackLookedAtGetsNothing(RepPaquet56CutTest.kt:60)

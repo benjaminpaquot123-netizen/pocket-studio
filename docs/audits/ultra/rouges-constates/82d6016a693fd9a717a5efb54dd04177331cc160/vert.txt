@@ -1,0 +1,10 @@
+commit: 82d6016a693fd9a717a5efb54dd04177331cc160
+rejoué : 2026-12-30, le même test sur 82d6016a69 : sa sortie, telle quelle
+
+engine_tests (scripts/host-tests.sh), commit 82d6016a693fd9a717a5efb54dd04177331cc160
+$ engine_tests p36_held_note_keeps_its_pitch_when_the_root_moves
+  root 60: 220 Hz; root moved to 48: held note 215 Hz, next note 440 Hz
+  glide: held note 215 Hz, the next key slides to 215 Hz
+[ OK ] p36_held_note_keeps_its_pitch_when_the_root_moves
+ALL PASSED (0 failures)
+exit code 0

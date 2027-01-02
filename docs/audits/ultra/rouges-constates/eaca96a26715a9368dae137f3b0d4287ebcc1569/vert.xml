@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.C18t90TracksTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-25T12:43:12.565Z" hostname="vm" time="11.01">
+  <properties/>
+  <testcase name="control_aTrackIsAddedAfterAnotherOfEightIsDeleted" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="1.75"/>
+  <testcase name="myMelodyTakesTheSoundOfTheMelodyNamedInEnglish" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="1.765"/>
+  <testcase name="control_aNewNameIsWritten" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="0.62"/>
+  <testcase name="aMelodyTrackNamedInAnotherLanguageIsStillTheMelody" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="0.207"/>
+  <testcase name="inEnglishMyMelodyIsFoundAgainAfterAnUntouchedRename" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="1.741"/>
+  <testcase name="aTrackIsDuplicatedAfterTheFirstOfEightIsDeleted" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="0.617"/>
+  <testcase name="control_inFrenchMyMelodyIsFoundAgain" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="1.745"/>
+  <testcase name="aTrackIsAddedAfterTheFirstOfEightIsDeleted" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="0.616"/>
+  <testcase name="control_aNinthTrackIsRefused" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="0.206"/>
+  <testcase name="control_inEnglishMyMelodyTakesThatSound" classname="com.pocketstudio.app.rhythm.C18t90TracksTest" time="1.737"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

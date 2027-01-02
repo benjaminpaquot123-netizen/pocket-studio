@@ -1,0 +1,9 @@
+parent: cfb2fc4111bfa165fc17683600e616dce55da5a4
+test: P06PriseCoreenTest#inBigText
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: 1: the sheet: « 어디에 둘까요? 곡 템포로 반복돼요. » is cut inside a word » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06PriseCoreenTest#inHugeTextAndABigInterface
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: 1: the sheet: « 어디에 둘까요? 곡 템포로 반복돼요. » is cut inside a word » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06PriseCoreenTest#inHugeText
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: 1: the sheet: « 어디에 둘까요? 곡 템포로 반복돼요. » is cut inside a word » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot
+test: P06PriseCoreenTest#at130
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de la base 942162519 sauf RecordBar.kt), test au contenu exact du commit rouge : « java.lang.AssertionError: 1: the question: « 아직 어디에도 없어요. 자리를 정하지 않으면 사라져요. » is cut inside a word » ; vert.xml : le même test, dans l'arbre qui porte toutes les corrections du lot

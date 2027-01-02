@@ -11,7 +11,6 @@
   "Ajouter une capture": "Dodaj zrzut ekranu",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "Dodane obrazy: %1$d / %2$d. „Zrób zrzut ekranu”: przejdź do ekranu, który chcesz pokazać, i dotknij 📸.",
   "%1$d / %2$d images : c'est le maximum.": "Obrazy: %1$d / %2$d – to maksimum.",
-  "Joindre le projet": "Dołącz projekt",
   "« %s » : le fichier du morceau, sans ses sons": "„%s”: plik utworu, bez jego dźwięków",
   "Ce qui sera envoyé": "Co zostanie wysłane",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "Nic nie wychodzi samo: „Udostępnij” otwiera menu Androida, a ty wybierasz odbiorcę.",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "Ostatnie ekrany i gesty (%1$d) oraz błędy (%2$d)",
   "Le rapport du plantage de la dernière fois": "Raport z ostatniej awarii",
   "Captures d'écran : %d": "Zrzuty ekranu: %d",
-  "Le projet « %s » (sans ses sons)": "Projekt „%s” (bez dźwięków)",
   "La capture n'a pas marché.": "Zrzut ekranu się nie udał.",
   "Une image n'a pas pu être ajoutée.": "Nie udało się dodać obrazu.",
   "Rapport de bug": "Zgłoszenie błędu",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "Nie udało się przygotować zgłoszenia.",
   "Voir le rapport tel qu'il partira": "Zobacz zgłoszenie tak, jak zostanie wysłane",
   "Masquer le rapport": "Ukryj zgłoszenie",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "Nazwa i ustawienia otwartego projektu (styl, tempo, pozycja)",
   "%d images au plus : les autres ne sont pas ajoutées.": "Maksymalnie %d obrazów: pozostałe nie zostaną dodane."
 }

@@ -1,0 +1,22 @@
+fusion: 397f3d74c5287be88cfea238f7ca25d276dcc192
+branche: eq/c18t-49
+tete: 502eb29e10b5ab41b922467bf8ee3edc505a4cb0
+relecture: docs/audits/ultra/c18t-49-relecture.md
+relu: 0d3935fe6da109e8b928d54dd7de459090f6d2b9
+filtres: *.C18t07CreationsTest *.C18t14BoutPorteTest *.C18t32RetourAssistantTest *.C18t33PoubelleTest *.C18t34OuvertureTest *.C18t43GuideTest *.C18t76bLibraryNamesTest *.C18t88PadsTest *.C18t91bBoardRouterTest *.C18t91bLimitsTest *.CutLeftThumbD2Test *.CutStaleMessageTest *.FinalAuditDataAppTest *.HelpCoverageTest *.SessionSynthTimelineFitTest *.RemixStemEditsJourneyTest *.SeparationAfterLostCancelTest *.SeparationServiceTest *.StemBoardRouterTest *.TrackSendSaysWhereTest *.WhatPlaysTest *.Tour3RenameIdleTest *.C18t34CopieTest *.RepRvmUnreadableTest *.RestoredPhoneTest *.UpgradeFromReleasesTest *.LivePadsFullScreenTest *.C18t57aLivePadsMicTest *.C18t36LivePadsTest *.Restes1Cma97PadsHelpTest *.LiveScreenTest *.C18t41LiveScrollTest *.LiveGesturesTest *.StillPadsEverywhereTest
+paquet: 24 41 28b 88 91b 89 83 49 84 54 86
+selftest commun: docs/audits/ultra/portail/2026-12-30-c18t-24
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

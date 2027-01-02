@@ -262,6 +262,7 @@ class CaptureMatrixTablet11LandTest(screen: String, lang: String, font: String) 
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h914dp-xxhdpi")
+@com.pocketstudio.app.GardeTransverse
 class AccessibilityScanTest(screen: String) :
     CaptureMatrixTest(Case(screen, "fr", "phone411", "1.0"), setOf(LayoutScan.Kind.TARGET, LayoutScan.Kind.LABEL, LayoutScan.Kind.CONTRAST)) {
     companion object {

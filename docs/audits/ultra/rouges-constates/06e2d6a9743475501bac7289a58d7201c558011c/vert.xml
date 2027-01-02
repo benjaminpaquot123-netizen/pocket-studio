@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.nav.RepT17MixConsoleTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-30T07:47:02.310Z" hostname="vm" time="5.6">
+  <properties/>
+  <testcase name="seeItsSoundsListsTheDrumSoundsUnderThisName" classname="com.pocketstudio.app.nav.RepT17MixConsoleTest" time="3.859"/>
+  <testcase name="myTracksSheetIsStillThereAfterWhatPlays" classname="com.pocketstudio.app.nav.RepT17MixConsoleTest" time="1.69"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepT17MixConsoleTest.seeItsSoundsListsTheDrumSoundsUnderThisName
+BenchPristine: Compose's state pump revived before RepT17MixConsoleTest.myTracksSheetIsStillThereAfterWhatPlays
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

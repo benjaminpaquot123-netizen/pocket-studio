@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -83,38 +84,52 @@ class InstrumentUi(
 
 /** Where the synth track's sound comes from: our synth, or one of 128 General MIDI instruments. */
 @Composable
-fun InstrumentPanel(ui: InstrumentUi) {
-    var showLibrary by rememberSaveable { mutableIntStateOf(if (ui.current != null) 1 else 0) }
+fun InstrumentPanel(
+    ui: InstrumentUi,
+    /** The track shown: another one starts on its own source, its own family (C18T-75, C18-rythme-54 and 218). */
+    trackKey: Any? = null,
+    /** The glide times set, by track and sound ([SampledPanel]). */
+    glides: MutableMap<String, Float> = rememberGlides(),
+) = key(trackKey) { TrackInstrument(ui, trackKey, glides) }
+
+@Composable
+private fun TrackInstrument(ui: InstrumentUi, trackKey: Any?, glides: MutableMap<String, Float>) {
+    // What is looked at: 0 the source playing, 1 the banks, 2 the real instruments. Back to the source whenever it changes.
+    var showLibrary by rememberSaveable(ui.synthEngine, ui.current == null) { mutableIntStateOf(if (ui.current != null) 1 else 0) }
+    val real = showLibrary == 2 || (showLibrary == 0 && ui.current == null && ui.synthEngine >= 3)
+    val banks = showLibrary == 1 || (showLibrary == 0 && ui.current != null)
+    // S-89-4: the engine already on is only shown again, not chosen again.
+    fun engine(n: Int) { showLibrary = 0; if (ui.current != null || ui.synthEngine != n) ui.selectEngine(n) }
     NeonCard(modifier = Modifier.testTag("instrument_panel")) {
         SectionLabel(tr("Instrument"), help = Glossary.SOURCE, foldKey = "Instrument")
         Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FamilyChip(
                 tr("Synthé"), Icons.Filled.Tune, Neon.Cyan, selected = ui.current == null && showLibrary == 0 && ui.synthEngine == 0,
-                onClick = { showLibrary = 0; ui.selectEngine(0) },
+                onClick = { engine(0) },
             )
             FamilyChip(
-                "Plaits", Icons.Filled.Hub, Neon.Cyan, selected = ui.current == null && showLibrary == 0 && ui.synthEngine == 1,
-                onClick = { showLibrary = 0; ui.selectEngine(1) }, modifier = Modifier.testTag("source_plaits"),
+                tr("Plaits"), Icons.Filled.Hub, Neon.Cyan, selected = ui.current == null && showLibrary == 0 && ui.synthEngine == 1,
+                onClick = { engine(1) }, modifier = Modifier.testTag("source_plaits"),
             )
             FamilyChip(
                 tr("Sample"), Icons.Filled.GraphicEq, Neon.Cyan, selected = ui.current == null && showLibrary == 0 && ui.synthEngine == 2,
-                onClick = { showLibrary = 0; ui.selectEngine(2) }, modifier = Modifier.testTag("source_sampled"),
+                onClick = { engine(2) }, modifier = Modifier.testTag("source_sampled"),
             )
             if (ui.real != null) FamilyChip(
                 tr("Instruments réels"), Icons.Filled.Piano, Neon.Cyan,
-                selected = ui.current == null && (showLibrary == 2 || (showLibrary == 0 && ui.synthEngine >= 3)),
+                selected = real,
                 onClick = { showLibrary = 2 }, modifier = Modifier.testTag("source_real"),
             )
             FamilyChip(
-                tr("Instruments"), Icons.Filled.LibraryMusic, Neon.Cyan, selected = ui.current != null || showLibrary == 1,
+                tr("Instruments"), Icons.Filled.LibraryMusic, Neon.Cyan, selected = banks,
                 onClick = { showLibrary = 1; ui.open() }, modifier = Modifier.testTag("source_instruments"),
             )
         }
-        if (ui.real != null && ui.current == null && (showLibrary == 2 || (showLibrary == 0 && ui.synthEngine >= 3))) RealInstruments(ui.real)
+        if (ui.real != null && real) RealInstruments(ui.real)
         if (showLibrary == 0 && ui.current == null && ui.synthEngine == 1) PlaitsPanel(ui)
-        if (showLibrary == 0 && ui.current == null && ui.synthEngine == 2) SampledPanel(ui)
-        if (showLibrary == 1 || ui.current != null) {
-            LaunchedEffect(Unit) { ui.open() }
+        if (showLibrary == 0 && ui.current == null && ui.synthEngine == 2) SampledPanel(ui, glides, "$trackKey")
+        if (banks) {
+            LaunchedEffect(ui.current?.bankId) { ui.open() }  // S-82-3: « Annuler » brings back an instrument of another bank
             val bank = InstrumentLibrary.bank(ui.bankId)
             Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 InstrumentLibrary.BANKS.forEach { b ->
@@ -162,7 +177,8 @@ private fun Browser(
     select: (InstrumentChoice?) -> Unit,
     loadKit: (Preset) -> Unit,
 ) {
-    var family by rememberSaveable {
+    // The family of the instrument playing, whenever it changes.
+    var family by rememberSaveable(current?.bank, current?.program) {
         mutableIntStateOf(if (current?.bank == 128) KITS else current?.program?.div(8) ?: 0)
     }
     Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -190,7 +206,9 @@ private fun Browser(
         val chosen = kits.firstOrNull { current?.bankId == bankId && current.bank == 128 && current.program == it.program }
         if (chosen != null) {
             Button(onClick = { loadKit(chosen) }, modifier = Modifier.pressScale().fillMaxWidth().testTag("kit_to_pads")) {
-                Text(tr("Mettre « %s » sur les 16 pads du Rythme", chosen.name))
+                // The pads' page has another name in each mode (C18T-91A, C18-rythme-291).
+                val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
+                Text(if (simple) tr("Mettre « %s » sur les 16 pads du Rythme", chosen.name) else tr("Mettre « %s » sur les 16 pads de la Batterie", chosen.name))
             }
         }
         return

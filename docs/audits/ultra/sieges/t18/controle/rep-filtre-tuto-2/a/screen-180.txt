@@ -1,0 +1,30 @@
+Écran 180 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 60,180
+onglet (touches de piano) « Sons » @ 60,240
+onglet (curseurs) « Mix » @ 60,300
+onglet « Live » (neuf points) [coupé] @ 60,345
+onglet « Ligne du temps » @ 245,186
+onglet « Parties » [sélectionné] @ 406,186
+titre « LE MORCEAU » [coupé] @ 274,217
+texte « ? » [coupé] @ 365,217
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 394,270
+texte « Ajouter : » @ 203,338
+titre « BRIQUES » @ 783,279
+bouton « ? » @ 851,279
+texte « Une brique = la batterie, l'acide et les notes d'une partie. Les parties du morceau en sont faites. Touche-en une pour la modifier, maintiens et glisse pour la déplacer. » [coupé] @ 925,339
+icône « À toi : dans « Structure », ajoute dans l'ordre Intro, Intro 2, Drop, Break, Montée, Drop 2 et Fin (chacune arrive avec la longueur de sa boucle, 8 mesures ou 4 pour la Montée ; l'étape suivante règle les durées). Lire » ⌃ @ 564,432
+icône ⌃ @ 1143,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

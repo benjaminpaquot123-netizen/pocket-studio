@@ -1,0 +1,14 @@
+Écran 97 (1200x540)
+texte « Effets · Basse » @ 287,60
+bouton + « Élargisseur » @ 266,152
+bouton + « Écho » @ 432,152
+bouton + « Écho ping-pong » @ 623,152
+bouton + « Réverbe » @ 829,152
+texte « Dynamique » @ 230,212
+bouton + « Compresseur » @ 277,272
+bouton + « Pompe » @ 464,272
+bouton + « Noise gate » @ 637,272
+bouton + « OTT multibande » @ 857,272
+bouton + « Écrêteur doux » @ 279,347
+texte « Créatifs » [coupé] @ 212,394
+texte « Fermer » @ 974,468

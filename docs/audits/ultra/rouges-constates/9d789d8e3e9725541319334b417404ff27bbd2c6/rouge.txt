@@ -1,0 +1,3 @@
+parent: 7b955fa4b406181262054dd652e91ad44e164ba1
+test: RepRestesEcransNoticeBarsTest#aFailedSaveStaysReadAt200
+rejoué : 2026-12-30, sur 7b955fa4b406181262054dd652e91ad44e164ba1, gradle-file.sh --rerun-tasks : 11 tests, 8 rouges, « the message Rect… covers save_error / tempo_banner / crash_banner / cut_screen » (à 200 %, « The component with TestTag = 'tempo_banner' is not displayed! ») ; vert.xml : les mêmes tests avec la correction, plus aWholeLineIsReadAt130 (12 verts).

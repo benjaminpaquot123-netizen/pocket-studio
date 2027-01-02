@@ -94,7 +94,7 @@ internal class GridClock {
 internal var liveGridClockRunning = false
 
 /**
- * The clock of [GridClock], run on each frame while [running] (playing, animations on); it reads
+ * The clock of [GridClock], run on each step of the shared grid of what moves while [running] (playing, animations on); it reads
  * the polled transport step ([clockOf]) and smooths it with the frame time at [bpm].
  */
 @Composable
@@ -110,7 +110,9 @@ internal fun rememberGridClock(running: Boolean, clockOf: () -> Int, bpm: Double
         var last = Int.MIN_VALUE
         var lastAt = 0L
         while (true) {
-            androidx.compose.animation.core.withInfiniteAnimationFrameNanos { now ->
+            // Report 0.22.1-7: stepped on each frame, the clock had Live drawn at every vsync (594 frames in 5 s);
+            // it steps on the shared grid of what moves, with every other light.
+            com.pocketstudio.ui.withInfiniteMovingFrame { now ->
                 val s = clock()
                 if (s < 0) {
                     c.steps = -1f

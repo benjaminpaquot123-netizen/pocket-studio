@@ -1,0 +1,11 @@
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "Nessun pezzo sotto la linea arancione: tocca la curva su un pezzo.",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "Questa traccia ha già %d pezzi, il massimo: togli un pezzo per tagliare ancora.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Troppi pezzi: una traccia ne tiene al massimo %d. Non è cambiato nulla. Togli dei pezzi o ingrandisci un passaggio più corto.",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "La linea arancione è troppo vicina al bordo del pezzo: allontanala un po'.",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "Non c'è posto per un loop di un tempo tra i pezzi vicini.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "Tagliato solo fino a %1$s: una traccia tiene al massimo %2$d pezzi.",
+  "Cette piste a déjà 1 bout, le maximum : enlève-le pour couper encore.": "Questa traccia ha già 1 pezzo, il massimo: toglilo per tagliare ancora.",
+  "Trop de bouts : une piste en garde 1 au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Troppi pezzi: una traccia ne tiene al massimo 1. Non è cambiato nulla. Togli dei pezzi o ingrandisci un passaggio più corto.",
+  "Coupé jusqu'à %1$s seulement : une piste garde 1 bout au plus.": "Tagliato solo fino a %1$s: una traccia tiene al massimo 1 pezzo."
+}

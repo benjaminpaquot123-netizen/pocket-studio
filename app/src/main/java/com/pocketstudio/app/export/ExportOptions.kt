@@ -2,6 +2,8 @@ package com.pocketstudio.app.export
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.rhythm.ExportFormat
@@ -48,11 +50,11 @@ data class ExportOptions(
     }
 
     /**
-     * The file's bits: 32 (float) without a limiter in WAV, or asked in WAV; 16 for an M4A's source;
+     * The file's bits: 32 (float) by default without a limiter in WAV (an explicit choice is kept), or asked in WAV; 16 for an M4A's source;
      * FLAC at most 24.
      */
     fun bitsFor(format: ExportFormat, limited: Boolean, bits16: Boolean): Int = when {
-        format == ExportFormat.Wav && !limited -> 32
+        format == ExportFormat.Wav && !limited && bits == null -> 32
         format == ExportFormat.M4a -> 16
         else -> {
             val b = bits ?: if (bits16) 16 else 24
@@ -88,7 +90,11 @@ data class ExportOptions(
         }
         val from = fromBar ?: return null
         val to = toBar ?: return null
-        val first = ((from.coerceAtLeast(1) - 1).toLong() * p.stepsPerBar).coerceIn(0, total)
+        if (total <= 0) return null
+        // Bars past the song's end (parts removed since they were chosen): cut at its end; a selection
+        // starting after it keeps the song's last bar (never a crash, never a blip of a sixteenth).
+        val start = (from.coerceAtLeast(1) - 1).toLong() * p.stepsPerBar
+        val first = if (start >= total) (total - p.stepsPerBar).coerceAtLeast(0) else start
         val last = (to.coerceAtLeast(from).toLong() * p.stepsPerBar).coerceIn(first + 1, total)
         return Math.round(first * sixteenth) until Math.round(last * sixteenth)
     }
@@ -126,7 +132,7 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
     val open = openState.value
     com.pocketstudio.ui.WithHelp(
         com.pocketstudio.app.help.ScreenHelp.FINAL_FILE,
-        about = listOf("export_final", "export_rate_*", "export_bits_*", "export_shaping", "export_range_*", "export_fade_in_*", "export_trim", "export_end_silence_*",
+        about = listOf("export_final", "export_rate_*", "export_bits_*", "export_shaping", "export_range_*", "export_fade_*", "export_trim", "export_end_silence_*",
             "export_artist", "export_cover", "export_report"),
     ) {
         // Chantier 2 (G4): a fold of its own (it opens in place), its rate and bits said on it, a changed one in orange.
@@ -138,14 +144,14 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
     if (!open) return
     val rate = o.rateFor(export.format, export.cdRate)
     val bits = o.bitsFor(export.format, export.limited, export.bits16)
-    androidx.compose.material3.Text(tr("Fréquence"), style = title)
+    androidx.compose.material3.Text(tr("Fréquence du fichier"), style = title)
     row {
         ExportOptions.RATES.forEach { r ->
             if (export.format == ExportFormat.M4a && r > OfflineExport.SAMPLE_RATE) return@forEach
             chip(rate == r, rateLabel(r), "export_rate_$r") { set(o.copy(rate = r)) }
         }
     }
-    if (export.format != ExportFormat.M4a && !(export.limiterOff && export.format == ExportFormat.Wav)) {
+    if (export.format != ExportFormat.M4a) {
         androidx.compose.material3.Text(tr("Bits"), style = title)
         row {
             ExportOptions.BITS.forEach { b ->
@@ -154,30 +160,41 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
             }
             if (bits == 16) chip(o.shaping, tr("Dither mis en forme"), "export_shaping") { set(o.copy(shaping = !o.shaping)) }
         }
+        // Relecture T13: 16 or 24 bits chosen without a limiter cut a peak over 0 dB; 32 float keeps it.
+        if (!export.limited && bits < 32) androidx.compose.material3.Text(
+            tr("Le son risque de saturer : il est trop fort pour le fichier."),
+            style = small, color = com.pocketstudio.ui.Neon.Amber, modifier = Modifier.testTag("export_bits_clip"),
+        )
         if (bits == 16) androidx.compose.material3.Text(
             tr("En 16 bits, un léger bruit (dither) évite le grain des fondus ; mis en forme, il part dans les aigus où l'oreille l'entend moins."),
             style = small, color = com.pocketstudio.ui.Neon.TextSecondary,
         )
     }
     if (hasSong && export.what != com.pocketstudio.app.rhythm.ExportWhat.Loop) {
+        // V2-413: held to the song, as the file is (the song may have been made shorter since).
+        val lastBar = if (export.songBars > 0) export.songBars else Int.MAX_VALUE
+        val from = (o.fromBar ?: 1).coerceIn(1, lastBar)
+        val to = (o.toBar ?: from).coerceIn(from, lastBar)
         androidx.compose.material3.Text(tr("Plage exportée"), style = title)
         row {
             chip(!o.ranged, tr("Tout le morceau"), "export_range_all") { set(o.copy(part = null, fromBar = null, toBar = null)) }
             chip(o.part != null, if (o.part != null) tr("Partie %d", o.part + 1) else tr("Une partie"), "export_range_part") {
                 set(o.copy(part = ((o.part ?: -1) + 1).takeIf { it < export.parts } ?: 0, fromBar = null, toBar = null))
             }
-            chip(o.fromBar != null, if (o.fromBar != null) tr("Mesures %1\$d à %2\$d", o.fromBar, o.toBar ?: o.fromBar) else tr("Une sélection"), "export_range_bars") {
+            chip(o.fromBar != null, if (o.fromBar != null) tr("Mesures %1\$d à %2\$d", from, to) else tr("Une sélection"), "export_range_bars") {
                 set(o.copy(part = null, fromBar = o.fromBar ?: 1, toBar = o.toBar ?: minOf(8, export.songBars.coerceAtLeast(1))))
             }
         }
         if (o.fromBar != null) {
             val total = export.songBars.coerceAtLeast(1).toFloat()
-            androidx.compose.material3.Text(tr("Début : mesure %d", o.fromBar), style = small)
-            com.pocketstudio.ui.ProSlider(value = o.fromBar.toFloat(), onValueChange = { v -> val f = v.toInt().coerceAtLeast(1); set(o.copy(fromBar = f, toBar = maxOf(f, o.toBar ?: f))) },
-                valueRange = 1f..total, label = tr("Début"), valueText = tr("Début : mesure %d", o.fromBar), modifier = Modifier.testTag("export_range_from"))
-            androidx.compose.material3.Text(tr("Fin : mesure %d", o.toBar ?: o.fromBar), style = small)
-            com.pocketstudio.ui.ProSlider(value = (o.toBar ?: o.fromBar).toFloat(), onValueChange = { v -> set(o.copy(toBar = maxOf(o.fromBar, v.toInt()))) },
-                valueRange = 1f..total, label = tr("Fin"), valueText = tr("Fin : mesure %d", o.toBar ?: o.fromBar), modifier = Modifier.testTag("export_range_to"))
+            val setFrom = { f: Int -> set(o.copy(fromBar = f, toBar = maxOf(f, to))) }
+            val setTo = { t: Int -> set(o.copy(toBar = t)) }
+            BarLine(tr("Début : mesure %d", from), from, 1..total.toInt(), enabled, "export_range_from", setFrom)
+            com.pocketstudio.ui.ProSlider(value = from.toFloat(), onValueChange = { v -> setFrom(v.toInt().coerceAtLeast(1)) },
+                valueRange = 1f..total, label = tr("Début"), valueText = tr("Début : mesure %d", from), modifier = Modifier.testTag("export_range_from"))
+            BarLine(tr("Fin : mesure %d", to), to, from..total.toInt(), enabled, "export_range_to", setTo)
+            com.pocketstudio.ui.ProSlider(value = to.toFloat(), onValueChange = { v -> setTo(maxOf(from, v.toInt())) },
+                valueRange = 1f..total, label = tr("Fin"), valueText = tr("Fin : mesure %d", to), modifier = Modifier.testTag("export_range_to"))
         }
     }
     if (!stems) {
@@ -217,18 +234,41 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
         label = { androidx.compose.material3.Text(tr("Artiste")) },
         modifier = Modifier.fillMaxWidth().testTag("export_artist"),
     )
-    androidx.compose.material3.Text(tr("Titre, tempo et tonalité viennent du projet."), style = small, color = com.pocketstudio.ui.Neon.TextSecondary)
-    actions.controller?.let { c ->
-        val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> uri?.let(c::setCover) }
-        row {
+    androidx.compose.material3.Text(tr("Titre, tempo et tonalité viennent du morceau."), style = small, color = com.pocketstudio.ui.Neon.TextSecondary)
+    row {
+        actions.controller?.let { c ->
+            val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> uri?.let(c::setCover) }
             androidx.compose.material3.OutlinedButton(onClick = { pick.launch(arrayOf("image/*")) }, enabled = enabled, modifier = Modifier.testTag("export_cover")) {
                 androidx.compose.material3.Text(tr("Choisir une pochette"))
             }
-            if (!stems) chip(o.report, tr("Rapport avec le fichier"), "export_report") { set(o.copy(report = !o.report)) }
         }
+        // Lot P-03, V2-307: track by track there is no report: its choice stays in sight, greyed, and says why.
+        androidx.compose.material3.FilterChip(
+            selected = o.report && !stems, onClick = { set(o.copy(report = !o.report)) }, enabled = enabled && !stems,
+            label = { androidx.compose.material3.Text(tr("Rapport avec le fichier")) }, colors = colors, modifier = Modifier.testTag("export_report"),
+        )
     }
+    if (stems) androidx.compose.material3.Text(
+        tr("Le rapport mesure le morceau entier : il n'y en a pas piste par piste."),
+        style = small, color = com.pocketstudio.ui.Neon.TextSecondary, modifier = Modifier.testTag("export_report_why"),
+    )
 }
 
+/** Lot P-03, V2-413: the bar chosen, moved one bar at a time among [bars] (the slider under it goes far). */
+@androidx.compose.runtime.Composable
+private fun BarLine(label: String, bar: Int, bars: IntRange, enabled: Boolean, tag: String, set: (Int) -> Unit) = androidx.compose.foundation.layout.Row(
+    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
+) {
+    androidx.compose.material3.Text(label, style = androidx.compose.material3.MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+    @androidx.compose.runtime.Composable
+    fun step(sign: String, said: String, to: Int, end: String) = androidx.compose.material3.OutlinedButton(
+        onClick = { set(to) }, enabled = enabled && to in bars,
+        modifier = Modifier.testTag("${tag}_$end").semantics { contentDescription = "$label, $said" },
+    ) { androidx.compose.material3.Text(sign) }
+    step("−", tr("Une mesure de moins"), bar - 1, "less")
+    step("+", tr("Une mesure de plus"), bar + 1, "more")
+}
 
 private fun rateLabel(r: Int): String = if (r == OfflineExport.CD_RATE) tr("44,1 kHz") else "${r / 1000} kHz"
 private fun seconds(ms: Int): String = if (ms % 1000 == 0) "${ms / 1000}" else String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", ms / 1000.0)
@@ -243,5 +283,8 @@ internal fun finalFileSummary(export: com.pocketstudio.app.rhythm.ExportUi): Str
     val bits = export.pro.bitsFor(export.format, export.limited, export.bits16)
     // Audit ultra round 2 (n° 10, seat A d): an M4A says its bit rate, never « 16 bits » (AAC has no bits per sample).
     if (export.format == ExportFormat.M4a) return rateLabel(rate) + " · " + tr("%d kb/s", AacEncoder.BIT_RATE / 1000)
-    return rateLabel(rate) + " · " + if (bits == 32) tr("32 bits flottants") else tr("%d bits", bits)
+    return rateLabel(rate) + " · " + bitsLabel(bits)
 }
+
+/** A file's bits per sample in words. */
+internal fun bitsLabel(bits: Int): String = if (bits == 32) tr("32 bits flottants") else tr("%d bits", bits)

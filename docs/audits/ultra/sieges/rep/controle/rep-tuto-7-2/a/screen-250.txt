@@ -1,0 +1,9 @@
+Écran 250 (1200x540)
+texte « C'est prêt » @ 301,94
+texte « Mon-morceau-club-20261231-052629.m4a, une copie est aussi dans Musique › BenStudio. » @ 600,172
+texte « −8,2 LUFS intégrés · crête −2,1 dBTP » @ 382,221
+texte « M4A, 48 kHz, 256 kb/s · 3 min 53 s » @ 375,254
+texte « Cible : Club · −7,5 LUFS » @ 323,287
+texte « Écart avec la cible : −0,7 LU. Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible. » @ 600,334
+texte « Voir mes fichiers » @ 779,433
+texte « OK » @ 940,433

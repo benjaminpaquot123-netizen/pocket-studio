@@ -1,0 +1,50 @@
+Écran 111 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 92  Tempo » @ 75,114
+bouton « ? » @ 543,114
+icône ← @ 18,186
+bouton « Basse sub » [coupé] @ 46,186
+bouton « Mélodie Cordes » @ 129,186
+bouton « Accords Piano électrique » ⋮ @ 321,186
+icône ♪ « Son » @ 501,186
+icône → @ 570,186
+icône « Partie : A » ▾ @ 82,264
+dessin « Si♭2 » [coupé] @ 69,306
+dessin « La2 » @ 69,328
+dessin « La♭2 » @ 69,358
+dessin « Sol2 » @ 69,388
+dessin « Sol♭2 » @ 69,418
+dessin « Fa2 » @ 69,448
+dessin « Mi2 » @ 69,478
+dessin « Mi♭2 » @ 69,508
+dessin « Ré2 » @ 69,538
+dessin « Ré♭2 » @ 69,568
+texte « Do2 » @ 69,598
+dessin « Si1 » @ 69,628
+dessin « Si♭1 » [coupé] @ 69,651
+dessin « Grille des notes : 0 note » [12 en pointillé, pointillé @ 110,448, pointillé @ 110,328, pointillé @ 335,448, pointillé @ 335,328, pointillé @ 475,448, pointillé @ 475,328, coupé] @ 321,480
+texte « À toi : touche la note du bas de chaque accord en pointillé de la mesure 1 : tout l'accord se pose. » [coupé] @ 294,690
+icône « Lire la suite » ⌄ @ 294,741
+bouton (doigt qui touche) «   Y aller » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône (liste) « Chapitres » @ 307,978
+icône « Suivant  » → @ 493,978
+icône ↶ « Annuler » @ 74,1062
+image ↷ @ 183,1052
+bouton ▶ « le morceau » @ 301,1062
+texte « 92 Tempo » @ 424,1062
+icône ⋮ « Plus » @ 540,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

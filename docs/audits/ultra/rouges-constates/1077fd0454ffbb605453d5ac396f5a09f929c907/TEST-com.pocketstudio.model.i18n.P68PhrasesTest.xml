@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.i18n.P68PhrasesTest" tests="6" skipped="0" failures="1" errors="0" timestamp="2026-12-31T09:12:32.455Z" hostname="vm" time="0.451">
+  <properties/>
+  <testcase name="theTurkishSwingAndTheHindiChorusReadWell" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.191"/>
+  <testcase name="theGermanCopySentencesHaveOneVerb" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.042"/>
+  <testcase name="theHindiVerseAndTheArabicFillReadWell" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.044">
+    <failure message="org.junit.ComparisonFailure: hi expected:&lt;[]&gt; but was:&lt;[hi/tuto_bass: « À toi : règle la tonalité sur La mineur, gamme « Mineure », tonique «  » → « तुम्हारी बारी: key को A माइनर पर सेट करो, स्केल “माइनर”, टॉनिक “A”। F – Em – Am – Am प्रोग्रेशन Netsky के Memory Lane के मुखड़ा वाला है, ट्रांसपोज़ कि »&#10;hi/tuto_hiphop: « Un morceau de boom bap commence souvent par un couplet : trois couplet » → « Boom bap गाना अक्सर अंतरा से शुरू होता है: 16 बार के तीन अंतरे, हर एक के बीच 8 का मुखड़ा। एनर्जी रैपर से आती है, लूप कम बदलता है। »&#10;hi/tuto_hiphop: « Tout enlever d'un coup au milieu du couplet : le MC se retrouve seul a » → « अंतरा के बीच में एक झटके में सब हटाना: MC बेस के साथ अकेला रह जाता है, उसकी आवाज़ चटकती है। »&#10;hi/tuto_hiphop: « Moins de briques au Couplet : la voix passe devant. » → « अंतरा में कम ईंटें: आवाज़ आगे निकलती है। »&#10;hi/tuto_hiphop: « Un couplet de 16 mesures de l'appli ne durerait que 27 secondes : trop » → « ऐप के 16 बार का अंतरा सिर्फ़ 27 सेकंड चलेगा: असली अंतरा के लिए बहुत छोटा। »]&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: hi expected:&lt;[]&gt; but was:&lt;[hi/tuto_bass: « À toi : règle la tonalité sur La mineur, gamme « Mineure », tonique «  » → « तुम्हारी बारी: key को A माइनर पर सेट करो, स्केल “माइनर”, टॉनिक “A”। F – Em – Am – Am प्रोग्रेशन Netsky के Memory Lane के मुखड़ा वाला है, ट्रांसपोज़ कि »
+hi/tuto_hiphop: « Un morceau de boom bap commence souvent par un couplet : trois couplet » → « Boom bap गाना अक्सर अंतरा से शुरू होता है: 16 बार के तीन अंतरे, हर एक के बीच 8 का मुखड़ा। एनर्जी रैपर से आती है, लूप कम बदलता है। »
+hi/tuto_hiphop: « Tout enlever d'un coup au milieu du couplet : le MC se retrouve seul a » → « अंतरा के बीच में एक झटके में सब हटाना: MC बेस के साथ अकेला रह जाता है, उसकी आवाज़ चटकती है। »
+hi/tuto_hiphop: « Moins de briques au Couplet : la voix passe devant. » → « अंतरा में कम ईंटें: आवाज़ आगे निकलती है। »
+hi/tuto_hiphop: « Un couplet de 16 mesures de l'appli ne durerait que 27 secondes : trop » → « ऐप के 16 बार का अंतरा सिर्फ़ 27 सेकंड चलेगा: असली अंतरा के लिए बहुत छोटा। »]&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.pocketstudio.model.i18n.P68Zones.none(P68BoutonsTest.kt:20)
+	at com.pocketstudio.model.i18n.P68PhrasesTest.theHindiVerseAndTheArabicFillReadWell(P68PhrasesTest.kt:50)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <testcase name="theDropMessageReadsWellInItalianAndHindi" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.058"/>
+  <testcase name="theJapaneseAndKoreanFamilyIsTheLibrarys" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.09"/>
+  <testcase name="theTurkishChannelsLackAFreeTrack" classname="com.pocketstudio.model.i18n.P68PhrasesTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

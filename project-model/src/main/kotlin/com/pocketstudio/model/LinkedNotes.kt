@@ -13,15 +13,17 @@ object LinkedNotes {
     /** The tracks of [p] that double [bass] in every scene (none when [bass] is itself such a track). */
     fun followers(p: Project, bass: Int): List<Follower> {
         val tracks = p.instrumentTracks
-        if (tracks.none { it.id == bass } || role(tracks.first { it.id == bass }.name) != null) return emptyList()
+        val source = tracks.firstOrNull { it.id == bass } ?: return emptyList()
+        // A copy (« Dupliquer ») neither leads nor follows: the assistant's tracks stay with the bass they were written from.
+        if (source.copied || role(source.name) != null) return emptyList()
         // Nearly every project has none: nothing compared then (this runs on each edit of notes).
-        if (tracks.none { it.id != bass && role(it.name) != null }) return emptyList()
+        if (tracks.none { it.id != bass && !it.copied && role(it.name) != null }) return emptyList()
         val places = places(p)
         val bassNotes = places.map { sorted(clipOf(p, it, bass)?.notes.orEmpty()) }
         if (bassNotes.all { it.isEmpty() }) return emptyList()
         return tracks.mapNotNull { t ->
             val sub = role(t.name) ?: return@mapNotNull null
-            if (t.id == bass || Freeze.isFrozen(p, t.id)) return@mapNotNull null
+            if (t.id == bass || t.copied || Freeze.isFrozen(p, t.id)) return@mapNotNull null
             val same = places.indices.all { i ->
                 val own = sorted(clipOf(p, places[i], t.id)?.notes.orEmpty())
                 own == if (sub) StarterWizard.subNotes(bassNotes[i]) else bassNotes[i]

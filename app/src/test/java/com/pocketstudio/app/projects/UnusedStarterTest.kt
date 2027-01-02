@@ -82,6 +82,28 @@ class UnusedStarterTest {
         }
     }
 
+    /** REV-229 (m1): never gone for good at once: a mistaken comparison one day still leaves it in the trash. */
+    @Test
+    fun anUntouchedFirstProjectGoesToTheTrash() {
+        starterLeft()
+        projectsStart()
+        val catalog = projectCatalog(app)
+        org.junit.Assert.assertTrue("in the trash, not deleted for good", catalog.trashed().any { it.entry.contains(starterId) })
+    }
+
+    /**
+     * REV-229 (m2): after the rescue (« BenStudio s'est fermé deux fois en ouvrant … Le projet est gardé tel quel »),
+     * no project is open: the first project is kept, as the message says.
+     */
+    @Test
+    fun aRescuedFirstProjectIsKept() {
+        store.save(starterId, RhythmViewModel.starterProject().sanitized())
+        CurrentProject.rememberStarter(app, starterId, store.load(starterId)!!)
+        CurrentProject.set(app, CurrentProject.NONE)
+        projectsStart()
+        assertNotNull("the rescue said « gardé tel quel »: kept", store.load(starterId))
+    }
+
     @Test
     fun aTakeWaitingInItsFolderKeepsIt() {
         starterLeft()

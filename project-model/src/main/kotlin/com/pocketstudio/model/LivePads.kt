@@ -35,14 +35,27 @@ data class LiveClip(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val attack: Float = 0f,
     /** Pad Live B2: stopped, it fades out over this many seconds (0 .. [MAX_RELEASE]; 0: the short click-free fade). */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val release: Float = 0f,
+    /** Remix audit 1215, X7: the workshop piece's colour ([CutShelf.COLORS] of them, shown as the workshop shows it); 0: none. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
 ) {
     /** It is stretched to the project's tempo. */
     val follows: Boolean get() = !oneShot && bpm > 0.0
 
     val isSafe: Boolean get() = PadSample(file, name).isSafe
 
+    /**
+     * This sound put on the pad where [old] was: the pad's own settings stay (volume, group, pitch,
+     * direction, fades, « Coup », « Tenir » for a loop); the length and the tempo are this sound's.
+     * T18-13, V2-144: a pad in « Coup » stays one, also with a loop on it (back in « Boucle », it has this sound's length).
+     */
+    fun onPadOf(old: LiveClip?): LiveClip = if (old == null) this else copy(
+        gain = old.gain, group = old.group, pitch = old.pitch, reverse = old.reverse,
+        attack = old.attack, release = old.release,
+        oneShot = oneShot || old.oneShot, hold = old.hold && !oneShot && !old.oneShot,
+    )
+
     fun sanitized() = copy(
-        name = name.take(40),
+        name = name.takeWhole(40),
         beats = beats.coerceIn(1, LivePads.MAX_BEATS),
         gain = gain.takeIf { it.isFinite() }?.coerceIn(0f, 2f) ?: 1f,
         bpm = bpm.takeIf { it.isFinite() && it in AutoTempo.MIN_BPM..AutoTempo.MAX_BPM } ?: 0.0,
@@ -51,6 +64,7 @@ data class LiveClip(
         pitch = pitch.coerceIn(-PITCH_RANGE, PITCH_RANGE),
         attack = attack.takeIf { it.isFinite() }?.coerceIn(0f, MAX_ATTACK) ?: 0f,
         release = release.takeIf { it.isFinite() }?.coerceIn(0f, MAX_RELEASE) ?: 0f,
+        color = color.takeIf { it in 1..CutShelf.COLORS } ?: 0,
     )
 
     companion object {
@@ -135,11 +149,16 @@ data class LivePads(
         /** Loop lengths offered, in beats (1 beat, 2 beats, then bars). */
         val BEATS = listOf(1, 2, 4, 8, 16, 32)
 
-        /** The loop length closest to a sound of [seconds] at [bpm]: a kick gives 1 beat, a 2-bar loop 8. */
-        fun beatsFor(seconds: Double, bpm: Double): Int {
+        /** [BEATS] in bars of [beatsPerBar]: 1 beat, 2 beats, then 1, 2, 4 and 8 bars (at most [MAX_BEATS]). */
+        fun beatsIn(beatsPerBar: Int): List<Int> =
+            if (beatsPerBar == 4) BEATS
+            else (listOf(1, 2) + listOf(1, 2, 4, 8).map { it * beatsPerBar }).filter { it in 1..MAX_BEATS }.distinct()
+
+        /** The loop length closest to a sound of [seconds] at [bpm], in bars of [beatsPerBar]: a kick gives 1 beat, a 2-bar loop 8 in 4/4. */
+        fun beatsFor(seconds: Double, bpm: Double, beatsPerBar: Int = 4): Int {
             val exact = seconds * bpm / 60.0
             if (!exact.isFinite() || exact <= 1.0) return 1
-            return BEATS.minBy { abs(ln(it / exact)) }
+            return beatsIn(beatsPerBar).minBy { abs(ln(it / exact)) }
         }
     }
 }
@@ -168,10 +187,10 @@ fun padGrid(count: Int, w: Float, h: Float, gap: Float): PadGrid {
     }.maxWith(compareBy<PadGrid> { it.padW * it.padH }.thenBy { -it.cols })
 }
 
-/** Every sample file the project uses (drum pads of every scene, live pads, audio clips, sampled instruments). */
+/** Every sample file the project uses (drum pads of every scene, live pads and the ones the last performance kept, audio clips, sampled instruments). */
 val Project.sampleFiles: Set<String> get() =
     (allScenes.flatMap { s -> s.drums.lanes.flatMap { it.sample?.files.orEmpty() } } +
-        drums.lanes.flatMap { it.sample?.files.orEmpty() } + live.all.mapNotNull { it?.file } + remix.cells.map { it.file } +
+        drums.lanes.flatMap { it.sample?.files.orEmpty() } + live.all.mapNotNull { it?.file } + padLive.take?.clips?.values.orEmpty().map { it.file } + remix.cells.map { it.file } +
         audioTracks.mapNotNull { it.clip?.file } + allTrackSounds.mapNotNull { it.sampled.file }).toSet()
 
 /**
@@ -193,7 +212,13 @@ fun Project.withoutSounds(files: Set<String>): Project {
         drums = drums.cleaned(),
         scenes = scenes.map { it.copy(drums = it.drums.cleaned()) },
         live = live.copy(clips = live.clips.map { c -> c?.takeIf { it.file !in files } }, more = live.more.map { c -> c?.takeIf { it.file !in files } }),
+        // The pad stays among those the performance played: « Pistes séparées » says its name.
+        padLive = padLive.copy(take = padLive.take?.let { r -> r.copy(clips = r.clips.filterValues { it.file !in files }) }),
         remix = remix.copy(cells = remix.cells.filter { it.file !in files }),
+        // C18T-N4: a version of the song kept its own passages and pads: it no longer asks for the sounds taken out.
+        songVersions = songVersions.map { v ->
+            v.copy(passages = v.passages?.filter { it.file !in files }, scenes = v.scenes.map { it.copy(drums = it.drums.cleaned()) })
+        },
         audioTracks = audioTracks.map { t ->
             t.mapTakes { c -> c.takeIf { it.file !in files } }
         },

@@ -1,5 +1,10 @@
 package com.pocketstudio.app.human
 
+import androidx.lifecycle.ViewModelProvider
+import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.guide.PcmListenPlayer
+import com.pocketstudio.app.library.SoundLibraryViewModel
+import com.pocketstudio.app.library.SoundRef
 import com.pocketstudio.model.songBars
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -23,6 +28,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class BenchRecetteTest : HumanTester("recette") {
     @Before
     fun notOnTheBench() = assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())
@@ -196,34 +202,80 @@ class BenchRecetteTest : HumanTester("recette") {
     }
 
     /**
-     * T5-Fc-31, the seat's own route (F c #29-#32): a demo playing, « Le beat de départ » touched; the page stays under the
-     * « Simple ou Pro ? » step (NewProjectPage's pending), so its DisposableEffect has not run: the code keeps the demo
-     * playing there and stops it once a mode is chosen (the page left). Not the bench: what the app's code does on that
-     * route, which tel-16 (« Retour ») never took.
+     * T5-Fc-31, the seat's own route (F c #29-#32): a demo playing, « Le beat de départ » touched; the « Simple ou Pro ? »
+     * step takes the list's place, so the list is left and the demo stops there (lot F25, DIALOG-31, 28c2b859d), not
+     * only once a mode is chosen. Replaces theDemoGoesOnUnderTheModeStepUntilAModeIsChosen (lot P13-R), which kept the
+     * demo playing under the step.
      */
     @Test
-    fun theDemoGoesOnUnderTheModeStepUntilAModeIsChosen() {
+    fun theDemoStopsAtTheModeStepAsTheListIsLeft() {
         demoPlaying()
         // Tour 5, chantier 5 (Benjamin's answer 3A): a mode chosen once, a new song no longer asks it. The step is still
-        // there on a phone where none was chosen yet (a project from before 2026-10-29): that phone's route, T5-Fc-31
-        // left as it was (non-tranché).
+        // there on a phone where none was chosen yet (a project from before 2026-10-29): that phone's route.
         androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()
             .getSharedPreferences("project_modes", 0).edit().remove("last").commit()
-        val before = BenchAudioTrack.cutsBeforeTheEnd()
+        // R.1 review (G1): the page's own stop counted, not the demo's natural end.
+        val cuts = BenchAudioTrack.cutsThrough(STOP_DEMO)
         tap("starter_starter")
         waitFor("« Simple ou Pro ? »") { centerOf("mode_card_simple") != null }
-        assertTrue("the app's code keeps the demo under the mode step (T5-Fc-31 fixed in the app if this fails)", demoHeard())
-        assertEquals("nothing cut the demo on the way to the mode step", before, BenchAudioTrack.cutsBeforeTheEnd())
-        // R.1 review (G1): as above, the page's own stop counted, not the demo's natural end (nor the library's ViewModel
-        // cleared as the new project opens, which also cuts it).
-        val byPage = BenchAudioTrack.cutsThrough(STOP_DEMO)
+        assertTrue("the app stopped the demo as the list was left for the mode step (DIALOG-31)", BenchAudioTrack.cutsThrough(STOP_DEMO) > cuts)
+        assertFalse("the demo stopped under the mode step\n" + screenLines().joinToString("\n"), demoHeard())
         tap("mode_card_simple")
-        assertTrue("the app stopped the demo as the page was left (not its natural end)", BenchAudioTrack.cutsThrough(STOP_DEMO) > byPage)
-        assertFalse("the demo stops once the page is left\n" + screenLines().joinToString("\n"), demoHeard())
+        assertFalse("the demo stays stopped once a mode is chosen\n" + screenLines().joinToString("\n"), demoHeard())
     }
 
     private companion object {
         /** The library's stop of a demo, called by « Nouveau projet » as it goes (NewProjectPage's DisposableEffect). */
         const val STOP_DEMO = "stopDemoPreview"
+        const val SILENT = "rien ne joue"
+    }
+
+    /*
+     * Tour 18, wave 1 (seats Ee #71, Fe #13, Hf #37, Ie #45 and #93, Ce #41): « Son : rien ne joue. » after a touch that did
+     * play a sound: a library sound of a fifth of a second is over before the screen is taken, and the Guide's comparison
+     * (« Sans / Avec ») was no source of the sound line at all. That the app plays: V26LibraryPreviewPlaysTest, without the bench.
+     */
+
+    private fun silentPhone() {
+        begin()
+        act("attends 0.5")
+        val before = act("attends 0.5")
+        assertTrue("silent before the touch: $before", SILENT in before)
+    }
+
+    @Test
+    fun aShortLibrarySoundIsHeardOnceOver() {
+        silentPhone()
+        onApp { s -> s.onActivity { ViewModelProvider(it)[SoundLibraryViewModel::class.java].preview(SoundRef.Kit(0)) } }
+        // The sound is made on another thread: the seat's next screens, a few at most.
+        val screens = (0 until 20).map { act("attends 1") }
+        val told = screens.filter { SILENT !in it }
+        assertTrue("the library's sound is never heard: ${screens.distinct()}", told.isNotEmpty())
+        assertTrue("said as the library's: $told", told.all { "bibliothèque" in it })
+        assertTrue("told on its screen only, not on the next ones: $screens", told.size <= 2 && SILENT in screens.last())
+    }
+
+    @Test
+    fun aComparisonIsHeardWhileItPlaysThenOnceOver() {
+        silentPhone()
+        val player = PcmListenPlayer()
+        onApp { s -> s.onActivity { assertTrue(player.play(Pcm(FloatArray(2 * 8 * 48_000), 2, 48_000)) {}) } }
+        val during = act("attends 1")
+        assertTrue("the comparison plays: $during", "une écoute joue" in during)
+        val end = act("attends 12")
+        assertTrue("it ended since the screen before: $end", "a joué" in end)
+        assertTrue("then nothing", SILENT in act("attends 1"))
+    }
+
+    @Test
+    fun aSoundCutByTheAppIsNoLongerPlaying() {
+        silentPhone()
+        val player = PcmListenPlayer()
+        onApp { s -> s.onActivity { player.play(Pcm(FloatArray(2 * 8 * 48_000), 2, 48_000)) {} } }
+        act("attends 1")
+        onApp { s -> s.onActivity { player.stop() } }
+        act("attends 0.2")
+        val after = act("attends 0.2")
+        assertFalse("stopped: $after", "une écoute joue" in after)
     }
 }

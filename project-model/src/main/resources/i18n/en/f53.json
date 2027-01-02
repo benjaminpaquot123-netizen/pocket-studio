@@ -1,0 +1,10 @@
+{
+  "Ton projet passera à %s.": "Your project will switch to %s.",
+  "%1$s suivra ton tempo (%2$s), sans changer de hauteur.": "%1$s will follow your tempo (%2$s), without changing pitch.",
+  "Ton morceau va s'allonger pour durer autant que la chanson (%s).": "Your song will get longer to last as long as the track (%s).",
+  "La fin de %1$s sera coupée : elle dure %2$s de plus que ton morceau.": "The end of %1$s will be cut: it lasts %2$s longer than your song.",
+  "À jouer dans Sons › Batterie.": "Play them in Sounds › Drums.",
+  "encore quelques minutes": "a few minutes left",
+  "encore moins d'une minute": "less than a minute left",
+  "encore environ %d min": "about %d min left"
+}

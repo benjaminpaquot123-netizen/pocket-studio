@@ -1,0 +1,43 @@
+Écran 246 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+icône « Intro batt. 1/96 » ▾ @ 257,123
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 459,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+bouton « Automatizza » [coupé] @ 172,166
+bouton « Cosa suona » [coupé] @ 444,166
+titre « CURVE » [état « Espanso »] @ 209,270
+bouton « ? » @ 201,270
+bouton ● « Registra » @ 475,270
+texte « Fai muovere un parametro da solo: sceglilo, poi disegna la sua curva (col dito, o una linea con due tocchi). » @ 308,372
+bouton + «  Automatizza un parametro » @ 281,474
+bouton (vagues) «  Cosa suona » @ 175,555
+texte « Ancora non si muove niente. Idea: il filtro di un pad che si apre in 8 battute. » @ 308,639
+titre « USCITA GENERALE » [état « Espanso »] @ 209,760
+bouton « ? » @ 354,760
+texte « Volume: — » @ 115,812
+texte « Volume generale » [coupé] @ 255,883
+texte « −6,0 dB » [coupé] @ 521,886
+texte « Gli effetti Capitolo 14/17 · Passo 2/2 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône « Tocca a te: automatizza il “Cutoff” del filtro della traccia “Accordi” sul Build-up: “Automatizza un parametro”, “Accordi”, “Filtro (sweep)”, “Per parte”, e una curva che sale. Leggi » ⌃ @ 308,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

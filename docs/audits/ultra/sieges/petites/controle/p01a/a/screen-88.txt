@@ -1,0 +1,51 @@
+Écran 88 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « Accords Piano électrique » ⋮ @ 132,186
+icône ♪ « Son » @ 312,186
+bouton « Basse ronde » @ 425,186
+bouton « Mélodie Son court » [coupé] @ 520,186
+icône → @ 570,186
+icône « Partie : A » ▾ @ 82,264
+texte « mes. » @ 69,322
+bouton « 1 » @ 124,334
+bouton « 2 » @ 180,334
+bouton « 3 » @ 236,334
+bouton « 4 » @ 292,334
+bouton « 5 » @ 348,334
+bouton « 6 » @ 404,334
+bouton « 7 » @ 460,334
+bouton « 8 » @ 516,334
+dessin « Do♯3 » @ 69,390
+texte « Do3 » @ 69,437
+dessin « Si2 » @ 69,484
+dessin « La♯2 » @ 69,531
+dessin « La2 » @ 69,578
+dessin « Sol♯2 » @ 69,625
+dessin « Sol2 » @ 69,672
+dessin « Fa♯2 » @ 69,719
+dessin « Fa2 » @ 69,766
+dessin « Mi2 » @ 69,813
+dessin « Ré♯2 » @ 69,859
+dessin « Grille des notes : 135 notes » [coupé] @ 321,624
+texte « Gamme et accords ↓ » @ 294,918
+texte « Reprendre le tuto » @ 147,990
+texte « Recommencer le tuto » @ 441,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 116 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

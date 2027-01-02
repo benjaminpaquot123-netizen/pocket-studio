@@ -4,7 +4,7 @@ import com.pocketstudio.model.PendingTakes
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.addAudioTrack
-import com.pocketstudio.model.withTakes
+import com.pocketstudio.model.TakeJournalStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -57,7 +57,8 @@ class TakeVaultTest {
         val waiting = PendingTakes.read(folder)
         assertEquals(1, waiting.size)
         assertTrue(java.io.File(folder, "samples/${waiting[0].file}").length() > 48000 * 4)
-        val reopened = store.load("p")!!.withTakes(waiting)
+        // P-33, S-02-7 (« `withTakes`, qui ne sert qu'aux tests, disparaît, et les tests passent par le chemin de l'ouverture »).
+        val reopened = ProjectOpener("p", store, TakeJournalStore(tmp.newFolder("journals"))).open().project
         assertEquals(waiting[0].file, reopened.audioTracks[0].clip?.file)
         assertEquals(1.0, reopened.audioTracks[0].clip!!.seconds, 1e-9)
     }

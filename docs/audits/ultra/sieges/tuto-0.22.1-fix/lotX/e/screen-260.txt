@@ -1,0 +1,42 @@
+Écran 260 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+icône « Intro batt. 1/96 » ▾ @ 257,123
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 459,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+texte « Volume obiettivo » [coupé] @ 153,179
+bouton « ? » [coupé] @ 287,180
+bouton « Auto (stile) · −9 LUFS » @ 211,246
+bouton « Club · −8 LUFS » @ 168,327
+bouton « Streaming · −14 LUFS » @ 213,408
+bouton « Apple Music · −16 LUFS » [coupé] @ 227,471
+bouton « Libero » [coupé] @ 488,471
+texte « Il mastering Capitolo 16/17 · Passo 1/1 · Pro » @ 220,528
+icône (liste) « Capitoli » @ 471,529
+icône ⌄ @ 559,529
+texte « Tocca a te: in “Uscita generale”, imposta “Volume obiettivo” su “Club”: il tuo brano suona forte come in un club (verso −8 LUFS). » @ 308,686
+texte « ▸ Perché? » @ 308,807
+bouton (doigt qui touche) «   Lo faccio io » @ 308,876
+bouton ▶ «  Ascolta l'esempio » @ 161,974
+bouton (œil) «  Mostrami » @ 454,974
+icône ← «  Indietro » @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

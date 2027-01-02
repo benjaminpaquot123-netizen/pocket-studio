@@ -87,7 +87,8 @@ class LexiconWordsTest {
             named + toured
         }
         assertTrue("not the same word:\n" + wrong.take(20).joinToString("\n"), wrong.isEmpty())
-        assertTrue(french.count { "Fais-moi un morceau" in it } >= 10)
+        // Tour 9 (T30): the « Déjà prêt » steps no longer send back to the assistant; six texts still name it.
+        assertTrue(french.count { "Fais-moi un morceau" in it } >= 5)
     }
 
     /** The Guide (the bar of cards) has one word per language wherever a text says « le Guide ». */

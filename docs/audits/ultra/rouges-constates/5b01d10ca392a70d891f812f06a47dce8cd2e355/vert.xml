@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.padlive.RepPadliveCoucheTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2027-01-01T05:53:16.693Z" hostname="vm" time="44.879">
+  <properties/>
+  <testcase name="aLargeTextCutsNothingNewOnAnotherScreen" classname="com.pocketstudio.app.padlive.RepPadliveCoucheTest" time="18.882"/>
+  <testcase name="aLargeTextCutsNothingNew" classname="com.pocketstudio.app.padlive.RepPadliveCoucheTest" time="7.847"/>
+  <testcase name="theGermanAcidLoopIsWhole" classname="com.pocketstudio.app.padlive.RepPadliveCoucheTest" time="0.301"/>
+  <testcase name="lyingDownAScrollShowsTheLineOfBothTakes" classname="com.pocketstudio.app.padlive.RepPadliveCoucheTest" time="0.734"/>
+  <testcase name="lyingDownTheLineOfBothTakesIsWhole" classname="com.pocketstudio.app.padlive.RepPadliveCoucheTest" time="8.588"/>
+  <testcase name="noNameTouchesTheWordOfItsPad" classname="com.pocketstudio.app.padlive.RepPadliveCoucheTest" time="7.902"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepPadliveCoucheTest.aLargeTextCutsNothingNew
+BenchPristine: Compose's state pump revived before RepPadliveCoucheTest.theGermanAcidLoopIsWhole
+BenchPristine: Compose's state pump revived before RepPadliveCoucheTest.lyingDownAScrollShowsTheLineOfBothTakes
+BenchPristine: Compose's state pump revived before RepPadliveCoucheTest.lyingDownTheLineOfBothTakesIsWhole
+BenchPristine: Compose's state pump revived before RepPadliveCoucheTest.noNameTouchesTheWordOfItsPad
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

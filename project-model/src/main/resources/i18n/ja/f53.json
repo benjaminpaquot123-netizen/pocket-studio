@@ -1,0 +1,10 @@
+{
+  "Ton projet passera à %s.": "プロジェクトは %s になります。",
+  "%1$s suivra ton tempo (%2$s), sans changer de hauteur.": "%1$s はあなたのテンポ（%2$s）に合わせます。音程は変わりません。",
+  "Ton morceau va s'allonger pour durer autant que la chanson (%s).": "曲の長さに合わせて、あなたの曲が長くなります（%s）。",
+  "La fin de %1$s sera coupée : elle dure %2$s de plus que ton morceau.": "%1$s の最後はカットされます：あなたの曲より %2$s 長いです。",
+  "À jouer dans Sons › Batterie.": "サウンド › ドラム で演奏できます。",
+  "encore quelques minutes": "残り数分",
+  "encore moins d'une minute": "残り1分未満",
+  "encore environ %d min": "残り約%d分"
+}

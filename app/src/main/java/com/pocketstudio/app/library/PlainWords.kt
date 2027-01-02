@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 
@@ -19,7 +20,18 @@ import com.pocketstudio.ui.Neon
  */
 internal object PlainWords {
     /** A word of the trade as it appears in the French texts, and its explanation. */
-    private class Term(val pattern: Regex, val plain: () -> String)
+    private class Term(pattern: Regex, val plain: () -> String) {
+        /**
+         * Tour 9, F079 (t9-31): `\b` is not a letter boundary on the JVM (« é » is not a word letter there), so « accordé »
+         * gave the « Accord » line. Each `\b` of a pattern is read as a boundary between a letter or digit and anything else.
+         */
+        val pattern = Regex(pattern.pattern.replace("\\b", BOUNDARY), pattern.options)
+    }
+
+    private const val BOUNDARY = """(?:(?<![\p{L}\p{N}])(?=[\p{L}\p{N}])|(?<=[\p{L}\p{N}])(?![\p{L}\p{N}]))"""
+
+    private val KICK = Term(Regex("""(?i)\bkicks?\b""")) { tr("Kick : la grosse caisse, le « boum » grave de la batterie.") }
+    private val HAT = Term(Regex("""(?i)\bcharleys?\b|\bhi-hats?\b""")) { tr("Charley : la petite cymbale qui fait « tss », le tic-tac du rythme.") }
 
     private val TERMS = listOf(
         Term(Regex("""\bBPM\b""")) { tr("BPM : la vitesse du morceau, en battements par minute.") },
@@ -28,8 +40,8 @@ internal object PlainWords {
         Term(Regex("""(?i)\bsub\b""")) { tr("Sub : la basse la plus grave, celle qu'on sent dans le ventre.") },
         Term(Regex("""(?i)\boctaves?\b""")) { tr("Octave : la même note, plus grave ou plus aiguë.") },
         // Audit ultra round 1, n° 37 (seats A b, D b, D d): the words of the trade the Mode simple still showed bare.
-        Term(Regex("""(?i)\bkicks?\b""")) { tr("Kick : la grosse caisse, le « boum » grave de la batterie.") },
-        Term(Regex("""(?i)\bcharleys?\b|\bhi-hats?\b""")) { tr("Charley : la petite cymbale qui fait « tss », le tic-tac du rythme.") },
+        KICK,
+        HAT,
         Term(Regex("""(?i)\btriolets?\b""")) { tr("Triolet : trois coups serrés dans la place de deux.") },
         Term(Regex("""(?i)\broulements?\b""")) { tr("Roulement : des coups très rapides à la suite, comme un tambour qui roule.") },
         Term(Regex("""\bDrops?\b""")) { tr("Drop : le moment fort du morceau, quand tout revient d'un coup.") },
@@ -53,20 +65,42 @@ internal object PlainWords {
         Term(Regex("""\b707\b""")) { tr("707 : une boîte à rythmes célèbre, ses sons de batterie.") },
         Term(Regex("""(?i)\bswing\b""")) { tr("Swing : décaler un coup sur deux pour que le rythme balance.") },
         Term(Regex("""(?i)\bbreaks?\b""")) { tr("Break : un moment plus calme, le kick et la basse se taisent.") },
+        // Tour 9, F065 (t9-01, t9-42, t9-52, t9-62): the acid words were never explained.
+        Term(Regex("""\b303\b""")) { tr("303 : une petite machine à basse, son son qui couine et grogne fait l'acid.") },
+        Term(Regex("""(?i)\baccents?\b""")) { tr("Accent : une note jouée plus fort que les autres.") },
+        Term(Regex("""(?i)\bslides?\b""")) { tr("Slide : la note glisse jusqu'à la suivante au lieu de sauter.") },
+        Term(Regex("""(?i)\bglides?\b""")) { tr("Glide : le son glisse doucement d'une note à l'autre.") },
+        // Tour 9, lot « tuto-fix-0.22.1 », T7: four more words of the trade the tutorial said bare.
+        Term(Regex("""(?i)\bkits?\b""")) { tr("Kit : tous les sons de batterie sur tes pads (kick, caisse claire, charley…).") },
+        Term(Regex("""(?i)\bvélocités?\b""")) { tr("Vélocité : la force d'une note, du plus doux au plus fort.") },
+        Term(Regex("""\bLUFS\b""")) { tr("LUFS : la mesure du volume qu'on entend ; plus le chiffre est près de 0, plus c'est fort.") },
+        Term(Regex("""(?i)\bstreaming\b""")) { tr("Streaming : la musique écoutée en ligne (Spotify, Deezer, YouTube…), qui baisse le son des morceaux trop forts.") },
     )
 
     /** The plain lines for the words of the trade in [french] (French keys), each once, in the list's order. */
     fun of(vararg french: String?): List<String> {
         val texts = french.filterNotNull()
-        return TERMS.filter { t -> texts.any { t.pattern.containsMatchIn(it) } }.map { it.plain() }
+        return found(texts).map { it.plain() }
+    }
+
+    private fun found(texts: List<String>) = TERMS.filter { t -> texts.any { t.pattern.containsMatchIn(it) } }
+
+    /**
+     * DIALOG-119: [of] for the drum line [role]: the drum defined is the line's own. The snare's line says what a snare
+     * is, and a line whose texts only mention the kick or the hi-hat in passing does not define them.
+     */
+    fun ofLine(role: StarterWizard.Role, vararg french: String?): List<String> {
+        val own = if (role == StarterWizard.Role.Snare) listOf(tr("Caisse claire : le « clac » sec de la batterie.")) else emptyList()
+        val hat = role == StarterWizard.Role.Hat || role == StarterWizard.Role.OpenHat
+        return own + found(french.filterNotNull()).filter { (it !== KICK || role == StarterWizard.Role.Kick) && (it !== HAT || hat) }.map { it.plain() }
     }
 }
 
-/** The plain lines of [PlainWords.of], in the Mode simple only. */
+/** The plain lines of [PlainWords.of] (of [PlainWords.ofLine] on the drum line [role]), in the Mode simple only. */
 @Composable
-internal fun PlainWordsLines(vararg french: String?, modifier: Modifier = Modifier) {
+internal fun PlainWordsLines(vararg french: String?, modifier: Modifier = Modifier, role: StarterWizard.Role? = null) {
     if (!com.pocketstudio.app.settings.observedSettings().simpleMode) return
-    val lines = PlainWords.of(*french)
+    val lines = if (role == null) PlainWords.of(*french) else PlainWords.ofLine(role, *french)
     if (lines.isEmpty()) return
     Column(modifier.testTag("wizard_plain_words"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         lines.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }

@@ -42,6 +42,7 @@ import java.io.File
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@com.pocketstudio.app.GardeTransverse
 class StillPadsEverywhereTest {
     @get:Rule
     val compose = createComposeRule()

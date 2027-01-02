@@ -1,0 +1,35 @@
+Écran 192 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simples » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Andamento » @ 130,144
+icône « Intro 1/128 » ▾ @ 340,144
+bouton « ? » @ 543,144
+icône « Parte: D · Drop » ▾ @ 173,216
+texte « A mixagem: os volumes 14/15 » @ 200,296
+icône (liste) « Capítulos » @ 437,296
+icône ⌄ @ 531,296
+texte « Sua vez: na aba “Mix”, abaixe um pouco os faders das faixas “Acordes” e “Melodia”. » [coupé] @ 294,424
+texte « ▸ Por quê? » @ 294,524
+icône « Continuar lendo » ⌄ @ 294,587
+bouton (doigt qui touche) «   Eu faço » @ 294,719
+bouton ▶ «  Ouvir o exemplo » @ 154,831
+bouton (œil) «  Mostre-me » @ 433,831
+icône ← «  Anterior » @ 136,943
+icône « Próximo  » → @ 452,943
+icône ▶ « a música » @ 231,1047
+texte « 132 Andamento » @ 408,1046
+icône ↶ « Desfazer » @ 42,1047
+image ↷ @ 116,1037
+icône ⋮ « Mais » @ 545,1047
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

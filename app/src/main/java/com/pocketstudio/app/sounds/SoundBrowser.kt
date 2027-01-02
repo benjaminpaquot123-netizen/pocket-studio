@@ -9,7 +9,9 @@ import com.pocketstudio.app.library.ShelfBrowserUi
 import com.pocketstudio.app.library.SoundOption
 import com.pocketstudio.app.library.SoundRef
 import com.pocketstudio.app.library.SoundShelf
+import com.pocketstudio.app.library.keyOf
 import com.pocketstudio.app.library.shelfSearch
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.remember
 
 import com.pocketstudio.ui.fadingHorizontalScroll
@@ -49,11 +51,41 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.NamedSound
+import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.SoundCategories
+import com.pocketstudio.model.TrackRoles
 import com.pocketstudio.ui.FamilyChip
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.SoundTile
 import com.pocketstudio.ui.TileGrid
+
+/**
+ * T12-35: the ☆ of the ready-made synth sounds, by [presetMark], in the same notebook as the other sounds'; null: no ☆
+ * (a browser shown alone). Beside the browser, not in [SoundBrowserUi]: the screens rebuild it field by field.
+ */
+internal val LocalPresetStars = androidx.compose.runtime.compositionLocalOf<com.pocketstudio.app.library.SoundMarksUi?> { null }
+
+/** Gives the browsers of [content] their ☆ ([LocalPresetStars]), from the app's one notebook. */
+@Composable
+internal fun PresetStars(content: @Composable () -> Unit) {
+    val vm: com.pocketstudio.app.library.SoundLibraryViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val favorites by vm.favorites.collectAsStateWithLifecycle()
+    val stars = remember(vm, favorites) { com.pocketstudio.app.library.SoundMarksUi(favorites = favorites, toggle = vm::toggleFavorite) }
+    androidx.compose.runtime.CompositionLocalProvider(LocalPresetStars provides stars, content = content)
+}
+
+/**
+ * What a ready-made sound is starred by: its synth and its name (a hash, so any name makes a well-formed key), never its
+ * place in the list, which moves when sounds are added.
+ */
+internal fun presetMark(s: NamedSound<*>): SoundRef {
+    val engine = when (s.sound) {
+        is PlaitsPatch -> "plaits"
+        is com.pocketstudio.model.SynthPatch -> "synth"
+        else -> "acid"
+    }
+    return SoundRef.Mine("preset_${engine}_" + java.util.UUID.nameUUIDFromBytes(s.name.toByteArray()))
+}
 
 /** What a sound browser shows: built-in sounds by family, the user's favourites, and the current sound. */
 class SoundBrowserUi(
@@ -85,6 +117,8 @@ class SoundBrowserUi(
     val keptAs: String? = null,
     /** « Renommer » a kept sound (its index in [favorites], the new name); null: not offered. */
     val rename: ((Int, String) -> Unit)? = null,
+    /** The track these sounds are for (null: only one, or not known): another one shown closes the search of the one before. */
+    val owner: Int? = null,
 )
 
 /**
@@ -92,7 +126,8 @@ class SoundBrowserUi(
  * → Nappes…), null when its name says none (audit ultra round 1, n° 35).
  */
 fun familyOfTrack(name: String): String? {
-    val n = name.lowercase()
+    // « Basson » is no bass (AIL-36).
+    val n = TrackRoles.withoutBassoon(name)
     return when {
         "808" in n || "bass" in n -> "Basses"
         "accord" in n || "nappe" in n || "chord" in n || n.startsWith("pad") -> "Nappes"
@@ -104,36 +139,94 @@ fun familyOfTrack(name: String): String? {
 }
 
 /**
+ * Lot C10 (SONS-47): the family a track's sounds open on. Its name first ([familyOfTrack]); a name that says none
+ * (« Piste 2 »): its notes, low (median under C3) the basses, else the leads; never the basses for a melodic track,
+ * nor for a bassoon, which plays low.
+ */
+fun familyOfTrack(track: com.pocketstudio.model.InstrumentTrack): String {
+    familyOfTrack(track.name)?.let { return it }
+    if (TrackRoles.isBassoonName(track.name)) return "Leads"
+    val pitches = track.notes.notes.map { it.pitch }.sorted()
+    return if (pitches.isNotEmpty() && pitches[pitches.size / 2] < 48) "Basses" else "Leads"
+}
+
+/**
  * Ready-made sounds (settings, not files) in the app's one sound browser ([ShelfBrowser], 7d):
  * search, the kept ones as « Favoris », the families as folders, opened on the sound playing now;
  * a touch puts the sound on (and plays it). « Au hasard » and « Garder ce son » under it.
  */
 @Composable
 fun SoundBrowser(ui: SoundBrowserUi) {
-    val shelves = remember(ui.categories, ui.sounds) { presetShelves(ui) }
-    val mine = remember(ui.favorites) { ui.favorites.mapIndexed { i, s -> presetOption(SoundRef.Preset(i, saved = true), s, ui) } }
+    val shelves = remember(ui.categories, ui.sounds, com.pocketstudio.model.i18n.I18n.everyday) { presetShelves(ui) }
+    val stars = LocalPresetStars.current
+    val starred = remember(ui.sounds, stars) {
+        val keys = stars?.favorites.orEmpty().withIndex().associate { it.value to it.index }
+        // Last starred first, as the other sounds' « Favoris ».
+        ui.sounds.indices.mapNotNull { i -> keys[keyOf(presetMark(ui.sounds[i]))]?.let { it to i } }.sortedBy { it.first }.map { it.second }
+    }
+    val kept = remember(ui.favorites) { ui.favorites.mapIndexed { i, s -> presetOption(SoundRef.Preset(i, saved = true), s, ui) } }
+    // T12-35: one « Favoris »: the sounds kept, then the ready-made ones starred.
+    val mine = remember(kept, starred, com.pocketstudio.model.i18n.I18n.everyday) { kept + starred.map { i -> presetOption(SoundRef.Preset(i), ui.sounds[i], ui) } }
     val current = ui.sounds.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it) }
         ?: ui.favorites.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it, saved = true) }
     // Opened on the family of the sound playing now, whenever it changes (another track shown, a
     // sound chosen elsewhere): never the folder left open for the previous track.
-    val start = when (current) {
-        is SoundRef.Preset -> if (current.saved) SAVED else ui.sounds[current.index].category
+    // T12-35: a starred sound touched in « Favoris » stays there, to try the next one (a kept one does too).
+    var fromFavorites by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
+    // C18-rythme-380: a result of the search tried leaves the search open: the folder it was opened from ([searchedAt])
+    // stays the start while that sound plays, and until it does (the one before still plays: [triedOver]).
+    var tried by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
+    var triedOver by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
+    var searchedAt by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
+    // How many times a sound changed elsewhere closed such a search: its family then opens, the folder searched from or not.
+    var left by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf(0) }
+    // Whose search it is ([SoundBrowserUi.owner]): another track shown closes it, the same sound playing there or not.
+    var triedFor by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<Int?>(null) }
+    val another = triedFor != null && ui.owner != null && ui.owner != triedFor
+    // A slider moved: the sound is none of these now, and the page stays under the finger (SYNTH-6).
+    val searching = tried != null && !another && (current == null || ui.current == tried || ui.current == triedOver)
+    androidx.compose.runtime.LaunchedEffect(ui.current, tried, searching) {
+        if (tried != null && !searching) {
+            tried = null
+            left++
+        } else if (ui.current == tried) triedOver = ""
+    }
+    val start = if (searching) searchedAt else when (current) {
+        is SoundRef.Preset -> if (current.saved || (ui.current == fromFavorites && current.index in starred)) SAVED else ui.sounds[current.index].category
         // A sound of its own (not one of these): the track's family (n° 35), else the first one, its sounds one touch away.
         else -> ui.family?.takeIf { it in ui.categories } ?: ui.categories.firstOrNull()
     }
+    fun choose(o: com.pocketstudio.app.library.SoundOption) {
+        val r = o.ref as? SoundRef.Preset ?: return
+        fromFavorites = if (!r.saved && mine.any { it === o }) ui.sounds[r.index].name else null
+        if (r.saved) ui.pickFavorite(r.index) else ui.pick(r.index)
+    }
     var naming by androidx.compose.runtime.saveable.rememberSaveable(stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
+    // Lot REP-ACCUEIL, T17-47: a name typed, then « Retour »: there again when the same window opens (the same sound and favorites).
+    var draft by androidx.compose.runtime.saveable.rememberSaveable(ui.tag, ui.current, ui.favorites.map { it.name }, stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag(ui.tag)) {
         ShelfBrowser(
             ShelfBrowserUi(
                 shelves = shelves, kind = ui.categories.firstOrNull().orEmpty(), chosen = current, tag = ui.tag, pickOnTap = true,
                 mine = mine.takeIf { it.isNotEmpty() }, mineTitle = tr("Favoris"),
-                search = { q -> shelfSearch(shelves + listOf(SoundShelves.Shelf(SAVED, SAVED, emptyList(), mine)), q) },
-                start = start, stateKey = "${ui.tag}:$start",
+                search = { q -> shelfSearch(shelves + listOf(SoundShelves.Shelf(SAVED, SAVED, emptyList(), kept)), q) },
+                start = start, stateKey = "${ui.tag}:$start:$left",
                 kindOf = { o -> (o.ref as? SoundRef.Preset)?.let { r -> (if (r.saved) ui.favorites else ui.sounds).getOrNull(r.index)?.category } },
                 tileTag = { o -> (o.ref as? SoundRef.Preset)?.let { r -> if (r.saved) "${ui.tag}_fav_${r.index}" else "${ui.tag}_${r.index}" }.orEmpty() },
+                starred = stars?.let { { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { it.index in starred } } },
             ),
             ShelfBrowserActions(
-                choose = { o -> (o.ref as? SoundRef.Preset)?.let { r -> if (r.saved) ui.pickFavorite(r.index) else ui.pick(r.index) } },
+                toggleFavorite = { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { r -> stars?.toggle?.invoke(presetMark(ui.sounds[r.index])) } },
+                choose = ::choose,
+                chooseResult = { o ->
+                    (o.ref as? SoundRef.Preset)?.let { r ->
+                        searchedAt = start
+                        tried = (if (r.saved) ui.favorites else ui.sounds)[r.index].name
+                        triedOver = ui.current
+                        triedFor = ui.owner
+                    }
+                    choose(o)
+                },
                 remove = { o -> (o.ref as? SoundRef.Preset)?.takeIf { it.saved }?.let { ui.deleteFavorite(it.index) } },
             ),
         )
@@ -141,7 +234,7 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         // buttons grow together, never « Garder ce » cut.
         if (ui.extras) Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             val tight = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
-            OutlinedButton(onClick = ui.random, contentPadding = tight, modifier = Modifier.weight(1f).fillMaxHeight().testTag("${ui.tag}_random")) {
+            OutlinedButton(onClick = { draft = null; ui.random() }, contentPadding = tight, modifier = Modifier.weight(1f).fillMaxHeight().testTag("${ui.tag}_random")) {
                 Icon(Icons.Filled.Casino, contentDescription = null)
                 com.pocketstudio.ui.WholeWordsText(tr("Au hasard"), Modifier.padding(start = 6.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
@@ -168,12 +261,15 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         naming?.let { ask ->
             KeptNameDialog(
                 title = if (ask.index < 0) tr("Garder ce son") else tr("Renommer le son"),
-                start = ask.name, tag = ui.tag,
+                start = draft?.takeIf { it.index == ask.index }?.name ?: ask.name, tag = ui.tag,
                 done = { name ->
                     naming = null
+                    draft = null
                     if (ask.index < 0) ui.saveNamed?.invoke(name) else ui.rename?.invoke(ask.index, name)
                 },
-                cancel = { naming = null },
+                cancel = { naming = null; draft = null },
+                // Untouched, it is no draft: the next window suggests its own name.
+                dismiss = { typed -> naming = null; draft = NameAsk(ask.index, typed).takeIf { typed != ask.name } },
             )
         }
         if (ui.extras && ui.favorites.isEmpty()) {
@@ -194,11 +290,11 @@ private data class NameAsk(val index: Int, val name: String) {
 
 /** « Garder ce son » / « Renommer le son »: its name, typed (n° 35), « Garder » or « Annuler ». */
 @Composable
-private fun KeptNameDialog(title: String, start: String, tag: String, done: (String) -> Unit, cancel: () -> Unit) {
+private fun KeptNameDialog(title: String, start: String, tag: String, done: (String) -> Unit, cancel: () -> Unit, dismiss: (String) -> Unit) {
     var text by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(start) }
     // At the interface's size, as every window (ScaledWindowsTest).
     com.pocketstudio.ui.ScaledAlertDialog(
-        onDismissRequest = cancel,
+        onDismissRequest = { dismiss(text) },
         title = { Text(title) },
         text = {
             KeptNameField(text, { text = it }, tag)
@@ -229,8 +325,34 @@ internal fun KeptNameField(text: String, onText: (String) -> Unit, tag: String) 
 private const val SAVED = MINE
 
 /** A ready-made sound as a browser option: its name, and its few words in small. */
-private fun presetOption(ref: SoundRef, s: NamedSound<*>, ui: SoundBrowserUi): SoundOption =
-    SoundOption(ref, ui.describe(s)?.takeIf { it.isNotBlank() && !com.pocketstudio.ui.repeatsName(tr(s.name), it) }?.let { "${s.name} · $it" } ?: s.name, SoundLooks.waveOf(s.sound))
+private fun presetOption(ref: SoundRef, s: NamedSound<*>, ui: SoundBrowserUi): SoundOption {
+    // DIALOG-81 (lot F10): the Mode simple says what a sound is like, never how it is made (« FM 6 op. · banque 2 »).
+    val simple = com.pocketstudio.model.i18n.I18n.everyday
+    val name = if (simple) plainName(s) else s.name
+    val words = (if (simple) plainWords(s) else null) ?: ui.describe(s)
+    return SoundOption(ref, words?.takeIf { it.isNotBlank() && !com.pocketstudio.ui.repeatsName(tr(s.name), it) }?.let { "$name · $it" } ?: name, SoundLooks.waveOf(s.sound))
+}
+
+/** The Mode simple's words under a Plaits sound: its everyday hint, the FM engines' as « Sons numériques des années 80 ». */
+internal fun plainWords(s: NamedSound<*>): String? = when (val p = s.sound) {
+    is PlaitsPatch -> SoundLooks.PLAITS_HINTS.getOrNull(if (p.model in FM_MODELS) DIGITAL_80S_HINT else p.model)
+    is com.pocketstudio.model.SynthPatch -> SoundLooks.describePlain(p)
+    else -> null
+}
+
+/** Plaits' FM engines (2 to 4: six operators, 10: two), named after the DX7 in their hints. */
+private val FM_MODELS = setOf(2, 3, 4, 10)
+private const val DIGITAL_80S_HINT = 13
+private val FM_WORD = Regex("(?i)(^|[\\s\\-])FM(?=$|[\\s\\-])-?")
+
+/** A sound's name as the Mode simple shows it, in the language: « Piano FM » is « Piano » (its words say the rest). */
+internal fun plainName(s: NamedSound<*>): String {
+    val name = s.name
+    val shown = tr(s.name)
+    if (!FM_WORD.containsMatchIn(shown)) return name
+    val plain = shown.replace(FM_WORD, " ").replace(Regex("\\s+"), " ").trim()
+    return if (plain.isEmpty()) name else plain.replaceFirstChar { it.uppercase() }
+}
 
 /** One folder per family, in the browser's order, its sounds in the library's order. */
 internal fun presetShelves(ui: SoundBrowserUi): List<SoundShelf> = ui.categories.mapNotNull { c ->

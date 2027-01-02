@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -47,9 +47,13 @@ fun PlayPanel(
      * the tools and the keys showed Bend alone on the A11 at 130 %).
      */
     compact: Boolean = false,
+    /** C18T-75 (C18-rythme-345): false on a sound « Modul. » does nothing to (a sample, a real instrument, the 808): not offered. */
+    modulates: Boolean = true,
 ) {
+    // C18T-04 (C18-langues-22): one line each, never « Modu / l. »; the column grows with the letters, lined up on both rows.
+    val names = if (compact) 52.dp else 52.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
     val bend: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
-        Text(tr("Bend"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(52.dp))
+        Text(tr("Bend"), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false, modifier = Modifier.widthIn(min = names))
         ProSlider(
             value = play.bend, onValueChange = actions.setBend, valueRange = -1f..1f,
             onValueChangeFinished = { actions.setBend(0f) },  // a pitch wheel springs back
@@ -59,26 +63,24 @@ fun PlayPanel(
         )
     }
     val mod: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
-        Text(tr("Modul."), style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(52.dp))
+        Text(tr("Modul."), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false, modifier = Modifier.widthIn(min = names))
         ProSlider(value = play.mod, onValueChange = actions.setMod, modifier = Modifier.weight(1f).testTag("mod"), label = tr("Modul."),
             valueText = com.pocketstudio.model.i18n.percent((play.mod * 100).roundToInt()))
     }
     val toggles: @Composable () -> Unit = {
-        FilterChip(selected = play.sustain, onClick = { actions.setSustain(!play.sustain) }, label = { Text(tr("Sustain")) },
-            modifier = Modifier.testTag("sustain"))
-        FilterChip(selected = play.arp.on, onClick = { actions.setArp(play.arp.copy(on = !play.arp.on)) }, label = { Text(tr("Arpège")) },
-            modifier = Modifier.testTag("arp"))
+        SustainChip(play, actions)
+        ArpChip(play, actions)
     }
     Column(Modifier.fillMaxWidth().testTag("play_panel")) {
         if (compact) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 bend()
-                mod()
+                if (modulates) mod()
                 toggles()
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), content = bend)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), content = mod)
+            if (modulates) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), content = mod)
         }
         if (!compact || play.arp.on) Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (!compact) toggles()
@@ -100,13 +102,30 @@ fun PlayPanel(
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tr("Longueur des notes"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                Text(com.pocketstudio.model.i18n.percent((play.arp.gate * 100).toInt()), color = Neon.Cyan)
+                Text(com.pocketstudio.model.i18n.percent((play.arp.gate * 100).roundToInt()), color = Neon.Cyan)
             }
-            ProSlider(value = play.arp.gate, onValueChange = { actions.setArp(play.arp.copy(gate = it.coerceIn(0.05f, 1f))) }, label = tr("Longueur des notes"), valueText = com.pocketstudio.model.i18n.percent((play.arp.gate * 100).toInt()))
+            ProSlider(value = play.arp.gate, onValueChange = { actions.setArp(play.arp.copy(gate = it.coerceIn(0.05f, 1f))) }, label = tr("Longueur des notes"), valueText = com.pocketstudio.model.i18n.percent((play.arp.gate * 100).roundToInt()))
             Text(tr("Garde des touches enfoncées : l'arpège les joue à tour de rôle, en rythme."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
     }
+}
+
+@Composable
+private fun SustainChip(play: PlayUi, actions: PlayActions) = FilterChip(
+    selected = play.sustain, onClick = { actions.setSustain(!play.sustain) }, label = { Text(tr("Sustain")) }, modifier = Modifier.testTag("sustain"),
+)
+
+@Composable
+private fun ArpChip(play: PlayUi, actions: PlayActions) = FilterChip(
+    selected = play.arp.on, onClick = { actions.setArp(play.arp.copy(on = !play.arp.on)) }, label = { Text(tr("Arpège")) }, modifier = Modifier.testTag("arp"),
+)
+
+/** C18T-75 (C18-rythme-426): the Mode simple has no [PlayPanel]; « Sustain » or « Arpège » left on in Pro still plays, so it shows, to switch it off. */
+@Composable
+internal fun LitPlayChips(play: PlayUi, actions: PlayActions) {
+    if (play.sustain) SustainChip(play, actions)
+    if (play.arp.on) ArpChip(play, actions)
 }
 
 /** The bend in semitones (the wheel's ±1 is ±[com.pocketstudio.app.midi.MidiViewModel.BEND_RANGE]): « 0,0 demi-ton », « +1,5 demi-ton ». */

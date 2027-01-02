@@ -1,0 +1,3 @@
+parent: 80504b12bd46adf2a0a124cfa12aca2a61493579
+test: T1812ChokeGroupTest#aPadOnTheKitsSoundSaysWhyItHasNone
+rejoué : 2026-12-31, sur 80504b12bd même, gradle-file.sh : « java.lang.AssertionError: nothing says why this pad has no choke group expected:<1> but was:<0> » ; vert.xml : la classe au rejeu suivant (sur fa6fc62bc9, qui contient ce vert)

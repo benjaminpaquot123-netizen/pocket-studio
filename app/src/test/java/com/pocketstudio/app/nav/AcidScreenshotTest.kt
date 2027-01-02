@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.pocketstudio.app.testutil.PinnedPackCatalogue
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
@@ -21,6 +22,10 @@ import org.robolectric.annotation.GraphicsMode
 class AcidScreenshotTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
+
+    /** The packs' catalogue without network: no fetch from GitHub outlives the test (BANC-INST-6). */
+    @get:Rule
+    val catalogue = PinnedPackCatalogue()
 
     private val h = AppHarness(compose)
 

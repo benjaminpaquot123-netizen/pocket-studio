@@ -1,0 +1,9 @@
+parent: 2d1cdaac11c81da0d6004d01a5c8ed2ebd56f267
+test: P10CutTouchTest#aTouchOnTheCurveOnlyMovesTheLine
+test: CutF50Test#aTouchOnAPhraseChoosesItAndLightsThePads
+test: CutZoomGestureTest#aTouchNearALinePlacesThePlayHeadAndLeavesTheCutsAlone
+test: CutZoomGestureTest#placingThePlayHeadTicksNothingAndUnticksNothing
+rejoué : 2026-12-31, worktree jetable détaché à 2d1cdaac1, gradle-file.sh : aTouchOnTheCurveOnlyMovesTheLine « java.lang.AssertionError: expected:<[]> but was:<[3]> »
+rejoué : 2026-12-31, worktree jetable détaché à 2d1cdaac1, gradle-file.sh : aTouchOnAPhraseChoosesItAndLightsThePads « java.lang.AssertionError: the curve only moves the line expected:<[]> but was:<[2]> »
+rejoué : 2026-12-31, worktree jetable détaché à 2d1cdaac1, gradle-file.sh : aTouchNearALinePlacesThePlayHeadAndLeavesTheCutsAlone « java.lang.AssertionError: expected:<[]> but was:<[31]> »
+rejoué : 2026-12-31, worktree jetable détaché à 2d1cdaac1, gradle-file.sh : placingThePlayHeadTicksNothingAndUnticksNothing « java.lang.AssertionError: expected:<[5]> but was:<[3, 5, 7]> »

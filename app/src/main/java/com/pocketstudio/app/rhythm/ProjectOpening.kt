@@ -8,7 +8,15 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.TakeJournalStore
 import com.pocketstudio.model.i18n.tr
-import com.pocketstudio.model.withTakes
+import com.pocketstudio.model.partSteps
+import com.pocketstudio.model.passageBase
+import com.pocketstudio.model.takesNotIn
+import com.pocketstudio.model.withKeptTake
+import com.pocketstudio.model.withPadsTrack
+import com.pocketstudio.model.withPassage
+import com.pocketstudio.model.withTake
+import com.pocketstudio.model.withWaitingTake
+import com.pocketstudio.model.withoutSounds
 import com.pocketstudio.model.writeJournal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -19,6 +27,8 @@ class OpenedProject(
     val id: String, val project: Project, val notice: String? = null, val rescued: Boolean = false,
     /** The install's first project was made and written just now (audit ultra round 2, n° 14: [CurrentProject.rememberStarter]). */
     val starterMade: Boolean = false,
+    /** False when the project could not be read nor moved aside (REV-L680): its folder is never written then. */
+    val writable: Boolean = true,
 )
 
 /**
@@ -29,14 +39,17 @@ class OpenedProject(
 class ProjectOpener(private val id: String, private val store: ProjectStore, private val journals: TakeJournalStore) {
     private var notice: String? = null
     private var starterMade = false
+    private var writable = true
 
-    fun open(): OpenedProject = loadOrCreate().let { OpenedProject(id, it, notice, starterMade = starterMade) }
+    fun open(): OpenedProject = loadOrCreate().let { OpenedProject(id, it, notice, starterMade = starterMade, writable = writable) }
 
     private fun loadOrCreate(): Project {
         if (CurrentProject.isNone(id)) return RhythmViewModel.starterProject()
         try {
             val loaded = store.load(id)
             if (loaded != null) return withWaitingLiveTake(withWaitingTakes(loaded))
+            // C18-fichiers-14: no file, but its copy is there (a restore that had no room yet): never the first song written over it.
+            fromCopy(damaged = false)?.let { return it }
             // Audit ultra round 1, n° 22 (seats A c, C e, F d): the project the home offers (« Continuer Mon premier
             // rythme ») is on the phone from its first opening: « Mes projets » lists it, and opening another one
             // (Pad Live's « Live ») never loses it. Not written (a full phone): the session saves it at its first change.
@@ -46,16 +59,47 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             }
         } catch (e: Exception) {
             AppLog.add("Projet illisible : ${e.message} / ${e.cause?.message}")
+            fromCopy(damaged = true)?.let { return it }
             // Never let the first autosave overwrite files we could not read: move them aside.
             val aside = File(store.folder(id).parentFile, "$id${com.pocketstudio.model.ProjectCatalog.UNREADABLE}${System.currentTimeMillis()}")
             val moved = store.folder(id).renameTo(aside)
             notice = if (moved) {
-                tr("Le projet n'a pas pu être relu. Il est mis de côté (%s) et un nouveau projet commence.", aside.name)
+                tr("Le morceau n'a pas pu être relu. Il est mis de côté (%s) et un nouveau morceau commence.", aside.name)
             } else {
-                tr("Le projet n'a pas pu être relu ; un nouveau projet commence.")
+                // Not moved aside: not written over either (like the favourites' file).
+                writable = false
+                tr("Le morceau n'a pas pu être relu ; un nouveau morceau commence.") + " " +
+                    tr("L'ancien reste tel quel : ce que tu fais ici ne sera pas enregistré, commence un morceau dans « Mes projets » pour le garder.")
             }
         }
         return RhythmViewModel.starterProject()
+    }
+
+    /**
+     * C18-fichiers-35: the song from its compact copy ([ProjectStore.loadMirror]) when its own files cannot be read: what
+     * waited for it goes on too, and the user is told. The [damaged] files stay beside (not [damaged]: there is no file
+     * at all). Null: no whole copy.
+     */
+    private fun fromCopy(damaged: Boolean): Project? {
+        var lost = 0
+        val read = store.loadMirror(id) { lost = it.size } ?: return null
+        val takes = read.takesNotIn(store.folder(id))
+        val sounds = lost
+        lost += takes.size
+        val copy = read.withoutSounds(takes)
+        AppLog.add("Projet repris de sa copie, sons absents : $lost")
+        // Not written (a full phone, the damaged files not kept beside yet): the session saves it at its first change.
+        if (store.keepUnreadable(id)) runCatching { store.save(id, copy) }.onFailure { AppLog.add("Copie non écrite : ${it.message}") }
+        else AppLog.add("Fichiers abîmés pas gardés à côté : copie pas écrite")
+        val name = com.pocketstudio.model.DefaultNames.shown(copy.name)
+        val back = when {
+            sounds > 0 -> ProjectOpening.restoredNotice(1)
+            damaged -> tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", name)
+            else -> tr("« %s » est revenu dans tes morceaux.", name)
+        } + if (sounds == 0 && takes.isNotEmpty()) " " + ProjectOpening.takesGoneNotice(takes.size) else ""
+        val opened = withWaitingLiveTake(withWaitingTakes(copy))
+        notice = listOfNotNull(back, notice).joinToString(" ")
+        return opened
     }
 
     /**
@@ -66,18 +110,57 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         val folder = store.folder(id)
         val takes = runCatching { PendingTakes.read(folder) }.getOrElse { emptyList() }
         if (takes.isEmpty()) return loaded
-        val p = loaded.withTakes(takes).sanitized()
         return try {
+            // AIL-37: the takes the new ones push out of those kept (a take finished in the open app names it the same way).
+            val forgotten = mutableListOf<com.pocketstudio.model.AudioClip>()
+            val p = takes.fold(loaded) { p, t ->
+                val next = if (t.punch != null) p.withWaitingPassage(folder, t) else p.withWaitingTake(t)
+                val kept = next.takesKept().map { it.file }.toSet()
+                forgotten += p.takesKept().filter { it.file !in kept }
+                next
+            }.sanitized()
             if (p != loaded) store.save(id, p)
             PendingTakes.clear(folder, takes)
             if (p != loaded) {
                 AppLog.add("Prise récupérée : ${takes.size}")
                 notice = tr("Ta dernière prise a été gardée : elle est sur sa piste audio.")
+                if (forgotten.isNotEmpty()) {
+                    AppLog.add("Prise : les plus anciennes (${forgotten.joinToString { it.file }}) quittent les prises gardées")
+                    notice += forgotten.joinToString("") { " " + tr("Huit prises gardées : la plus ancienne (« %s ») est oubliée.", com.pocketstudio.model.DefaultNames.shownSample(it.name)) }
+                }
             }
             p
         } catch (e: Exception) {
             AppLog.add("Prise en attente : ${e.message}")
             loaded
+        }
+    }
+
+    private fun Project.takesKept() = audioTracks.flatMap { t -> listOfNotNull(t.clip) + t.otherTakes }
+
+    /**
+     * The passage [take] put into its voice, as the screen does it (C18-remix-196: the voice stays
+     * whole); already there when the app closed just after: nothing. Kept on its own in « Prises »
+     * when its voice cannot be read.
+     */
+    private fun Project.withWaitingPassage(folder: java.io.File, take: com.pocketstudio.model.PendingTake): Project {
+        val punch = take.punch ?: return this
+        if (take.spliced != null && audioTracks.any { t -> (listOfNotNull(t.clip) + t.otherTakes).any { it.file == take.spliced } }) return this
+        val voice = passageBase(take) ?: return withTake(take)
+        val samples = java.io.File(folder, "samples")
+        return try {
+            val passage = com.pocketstudio.app.audio.AudioEdits.passage(
+                com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, voice.file)), punch,
+                com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, take.file)), take.start, take.bpm,
+            ) ?: return withKeptTake(take)
+            val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
+            com.pocketstudio.app.audio.FloatWav.write(java.io.File(samples, file), passage.pcm)
+            PendingTakes.write(folder, take.copy(spliced = file))
+            withPassage(take, voice, file, passage.pcm.seconds, passage.leadSeconds)
+        } catch (e: Throwable) {
+            // Out of memory included: the opening goes on, the voice whole and the passage beside it.
+            AppLog.add("Prise en attente : passage gardé à part (${e.message})")
+            withKeptTake(take)
         }
     }
 
@@ -91,14 +174,22 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         // After the writes of the screen that closed (the writer keeps their order).
         val journal = journals.read(id) ?: return loaded
         if (journal.projectId != id) return loaded  // another project's: when it opens
-        val written = loaded.writeJournal(journal, id)
+        val taken = loaded.writeJournal(journal, id)
+        var padsLost: String? = null
+        val written = if (taken.parts == 0) taken
+        else taken.copy(project = withJournalPads(taken.project, journal, if (journal.append) loaded.song.sumOf { loaded.partSteps(it) } else 0) { padsLost = it })
         return try {
             if (written.parts > 0) store.save(id, written.project)
             // Only once the song holding it is on disk (a kill before: written at the next opening).
             journals.drop(id, journal.takeId.ifEmpty { null })
             if (written.parts > 0) {
                 AppLog.add("Prise Live récupérée : ${written.parts} parties")
-                notice = com.pocketstudio.model.i18n.trCount(written.parts, "Ta prise Live a été gardée : elle est dans le morceau (1 partie).", "Ta prise Live a été gardée : elle est dans le morceau (%d parties).")
+                // After what was said of the waiting takes (AIL-37), never in its place.
+                notice = listOfNotNull(
+                    notice,
+                    com.pocketstudio.model.i18n.trCount(written.parts, "Ta prise Live a été gardée : elle est dans le morceau (1 partie).", "Ta prise Live a été gardée : elle est dans le morceau (%d parties)."),
+                    padsLost,
+                ).joinToString(" ")
                 written.project
             } else {
                 if (written.already) AppLog.add("Prise Live déjà dans le morceau : journal effacé")
@@ -109,7 +200,44 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             loaded
         }
     }
+
+    /**
+     * C18-live-04: [p] with the live pads of the take of [journal], bounced as ■ Fin does it, on their track
+     * from song step [songStart]; as it is when they cannot be written ([lost] says it: never in silence).
+     */
+    private fun withJournalPads(p: Project, journal: com.pocketstudio.model.TakeJournal, songStart: Int, lost: (String) -> Unit): Project {
+        val pads = journal.pads?.takeIf { it.spans.isNotEmpty() } ?: return p
+        if (p.audioTracks.size >= com.pocketstudio.model.AudioTrack.MAX) {
+            lost(tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés."))
+            return p
+        }
+        return try {
+            val samples = java.io.File(store.folder(id), "samples")
+            val clips = pads.clipList()
+            val sounds = padSoundsOf(pads.pads, clips) { com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, it)) }
+            if (sounds.isEmpty()) throw java.io.IOException("sounds of the pads not found")
+            // One pad among others that cannot be read: the rest is kept, and this is said.
+            val missing = pads.pads.distinct().count { clips.getOrNull(it) != null } - sounds.size
+            if (missing > 0) lost(com.pocketstudio.model.i18n.trCount(missing, "Il manque un pad dans ta prise : son fichier est illisible.", "Il manque %d pads dans ta prise : leurs fichiers sont illisibles."))
+            // Null: nothing to hear (a pad struck on the take's very end).
+            val pcm = com.pocketstudio.app.audio.PadBounce.render(pads.spans.map { it.span() }, clips, sounds, pads.start, pads.end, pads.bpm) ?: return p
+            val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
+            com.pocketstudio.app.audio.FloatWav.write(java.io.File(samples, file), pcm)
+            p.withPadsTrack(file, pcm.seconds, songStart, pads) ?: p
+        } catch (e: Throwable) {
+            // Out of memory included: the take itself is kept.
+            AppLog.add("Prise Live : pads non écrits (${e.message ?: e.javaClass.simpleName})")
+            lost(tr("Les pads live de cette prise n'ont pas pu être écrits."))
+            p
+        }
+    }
 }
+
+/** The sounds of [pads] ([clips] by pad) as the engine plays them (Pad Live B2: pitch, reverse, attack); one that cannot be read is left out. Blocking. */
+internal fun padSoundsOf(pads: List<Int>, clips: List<com.pocketstudio.model.LiveClip?>, read: (String) -> com.pocketstudio.app.audio.Pcm): Map<Int, com.pocketstudio.app.audio.Pcm> =
+    pads.distinct().mapNotNull { pad ->
+        clips.getOrNull(pad)?.let { c -> runCatching { pad to com.pocketstudio.app.padlive.PadSound.shaped(read(c.file), c) }.getOrNull() }
+    }.toMap()
 
 /**
  * The project read before the screens exist (audit 14/15/16: reading it in the ViewModel's
@@ -136,6 +264,7 @@ object ProjectOpening {
      */
     suspend fun prepare(context: Context): OpenedProject {
         val app = context.applicationContext
+        val leaving = Leaving.watch(app)
         val opened = withContext(Dispatchers.IO) {
             // Waited for off the main thread (CI 242, ForegroundSoundTest): on the main dispatcher these waits' clock is the
             // main looper's, which a test (Robolectric, a paused looper) or a stalled frame may never move: the opening
@@ -144,7 +273,7 @@ object ProjectOpening {
             if (!ClosingSaves.awaitIdle(WAIT_MS)) AppLog.add("Ouverture : une sauvegarde s'écrit encore")
             val restored = restoreFromBackupOnce(app)
             val id = CurrentProject.get(app)
-            if (!CurrentProject.isNone(id) && markOpening(app, id) > RESCUE_AFTER) {
+            if (!CurrentProject.isNone(id) && (leaving?.marking { markOpening(app, id) } ?: markOpening(app, id)) > RESCUE_AFTER) {
                 AppLog.add("Ouverture sautée : le projet a fermé l'appli deux fois")
                 clearMark(app)
                 CurrentProject.set(app, CurrentProject.NONE)
@@ -152,7 +281,7 @@ object ProjectOpening {
                     ?.let { com.pocketstudio.model.DefaultNames.shown(it) } ?: id
                 OpenedProject(
                     CurrentProject.NONE, RhythmViewModel.starterProject(),
-                    tr("BenStudio s'est fermé deux fois en ouvrant « %s ». Le projet est gardé tel quel : rouvre-le depuis Mes projets, ou commence un projet vide.", name),
+                    tr("BenStudio s'est fermé deux fois en ouvrant « %s ». Le morceau est gardé tel quel : rouvre-le depuis Mes projets, ou commence un morceau vide.", name),
                     rescued = true,
                 )
             } else {
@@ -161,7 +290,8 @@ object ProjectOpening {
                     if (o.starterMade) runCatching { projectStore(app).load(o.id) }.getOrNull()?.let { com.pocketstudio.app.projects.CurrentProject.rememberStarter(app, o.id, it) }
                 }.let { o ->
                     // Audit ultra §5 bis: a phone set up again says once that its projects came back without their sounds.
-                    if (restored > 0 && o.notice == null) OpenedProject(o.id, o.project, restoredNotice(restored), o.rescued) else o
+                    // C18-fichiers-14: beside what the song itself has to say.
+                    if (restored > 0) OpenedProject(o.id, o.project, listOfNotNull(restoredNotice(restored), o.notice).joinToString(" "), o.rescued, writable = o.writable) else o
                 }
             }
         }
@@ -184,6 +314,82 @@ object ProjectOpening {
     /** The screens have run a moment on the project opened: no crash at its opening. */
     fun settled(context: Context) = clearMark(context.applicationContext)
 
+    /**
+     * C18-parcours-14: the app put behind while a song is still read (« Ouverture du projet… », none of its screens there
+     * yet for [SettledOnceShown]) did not crash: that opening alone is not counted. The ones before it, that closed by
+     * themselves, still are.
+     */
+    private class Leaving(private val app: android.app.Application) : android.app.Application.ActivityLifecycleCallbacks {
+        private var marked = false
+        private var left = false
+
+        /** The mark written by [mark], and taken back at once when the app was left before it. */
+        fun marking(mark: () -> Int): Int = synchronized(LOCK) {
+            mark().also { marked = true; if (left) takeBack() }
+        }
+
+        override fun onActivityStopped(activity: android.app.Activity) {
+            if (activity.isChangingConfigurations) return
+            synchronized(LOCK) {
+                if (current !== this) return
+                left = true
+                if (marked) takeBack()
+            }
+        }
+
+        private fun takeBack() {
+            end()
+            val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val tries = prefs.getInt(KEY_TRIES, 0) - 1
+            // Synchronous: the app may be swiped away right after.
+            if (tries > 0) prefs.edit().putInt(KEY_TRIES, tries).commit() else clearMark(app)
+        }
+
+        override fun onActivityCreated(activity: android.app.Activity, state: android.os.Bundle?) = Unit
+        override fun onActivityStarted(activity: android.app.Activity) = Unit
+        override fun onActivityResumed(activity: android.app.Activity) = Unit
+        override fun onActivityPaused(activity: android.app.Activity) = Unit
+        override fun onActivitySaveInstanceState(activity: android.app.Activity, state: android.os.Bundle) = Unit
+        override fun onActivityDestroyed(activity: android.app.Activity) = Unit
+
+        companion object {
+            private val LOCK = Any()
+            private var current: Leaving? = null
+
+            /** The opening that starts now, in place of the one before. */
+            fun watch(context: Context): Leaving? = synchronized(LOCK) {
+                end()
+                (context as? android.app.Application)?.let { app -> Leaving(app).also { current = it; app.registerActivityLifecycleCallbacks(it) } }
+            }
+
+            /** Nothing left to take back: the song's screens ran, or it was left. */
+            fun end() = synchronized(LOCK) {
+                current?.let { it.app.unregisterActivityLifecycleCallbacks(it) }
+                current = null
+            }
+        }
+    }
+
+    /**
+     * The screens ran on the project opened: a moment, or until its user leaves them (C18-parcours-14: the app put
+     * behind before that moment did not crash either; twice so and the song was taken for one that closes the app).
+     */
+    @androidx.compose.runtime.Composable
+    fun SettledOnceShown(key: Any) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val life = androidx.lifecycle.compose.LocalLifecycleOwner.current
+        androidx.compose.runtime.LaunchedEffect(key) {
+            androidx.compose.runtime.withFrameNanos { }
+            kotlinx.coroutines.delay(3000)
+            settled(context)
+        }
+        androidx.compose.runtime.DisposableEffect(key, life) {
+            val leaving = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_STOP) settled(context) }
+            life.lifecycle.addObserver(leaving)
+            onDispose { life.lifecycle.removeObserver(leaving) }
+        }
+    }
+
     /** Notes one more opening of [id]; returns how many in a row never settled, this one included. */
     internal fun markOpening(context: Context, id: String): Int {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -194,6 +400,7 @@ object ProjectOpening {
     }
 
     private fun clearMark(context: Context) {
+        Leaving.end()
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_ID).remove(KEY_TRIES).commit()
     }
 
@@ -205,18 +412,28 @@ object ProjectOpening {
      */
     /** What a phone set up again says once, at its first opening ([restoreFromBackupOnce] brought [n] projects back). */
     fun restoredNotice(n: Int): String =
-        tr("Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.", n)
+        tr("Morceaux retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.", n)
 
-    /** Returns how many projects came back (0: none, or already done on this install). */
+    /** A song back from its copy with everything that plays: only [n] of its older takes are not on the phone any more. */
+    fun takesGoneNotice(n: Int): String = com.pocketstudio.model.i18n.trCount(
+        n, "Une ancienne prise manque : son fichier n'est plus sur le téléphone.", "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.",
+    )
+
+    /**
+     * Returns how many projects came back (0: none, or already done on this install). C18-fichiers-14: one that could not
+     * be written (a full phone) is tried again at the next opening; the mark waits for the last of them.
+     */
     private fun restoreFromBackupOnce(app: Context): Int {
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (prefs.getBoolean(KEY_SET_UP, false)) return 0
         val catalog = com.pocketstudio.app.projects.projectCatalog(app)
-        val n = runCatching { catalog.restoreFromBackup() }.getOrDefault(0)
+        var waiting = 0
+        val n = runCatching { catalog.restoreFromBackup { waiting++ } }.getOrElse { waiting++; 0 }
         // An app updated from a version without the copies: every project gets one now.
         runCatching { catalog.mirrorMissing() }
         if (n > 0) AppLog.add("Projets retrouvés dans la sauvegarde Android : $n")
-        prefs.edit().putBoolean(KEY_SET_UP, true).commit()
+        if (waiting == 0) prefs.edit().putBoolean(KEY_SET_UP, true).commit()
+        else AppLog.add("Projets de la sauvegarde Android pas encore écrits : $waiting")
         return n
     }
 }

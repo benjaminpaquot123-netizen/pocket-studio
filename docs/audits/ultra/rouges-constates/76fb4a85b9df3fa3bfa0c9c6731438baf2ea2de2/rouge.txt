@@ -1,0 +1,3 @@
+parent: fdbfbf76aa3070f76f3e6a8a576ee4f5b4566578
+test: P06LegendeTest#noWordIsCutInTheMixCard
+rejoué : 2026-12-30, dans l'arbre de travail avant toute correction de ce sujet (code de l'appli de 8d2ec06ab), test au contenu exact du commit rouge : « java.lang.AssertionError: 30: / ES, 328 dp × 2.0: « Agudos » needs 197.5 px and has 157 / PT_BR, 328 dp × 2.0: « Agudos » needs 197.5 px and has 157 » ; vert.xml : la même classe, dans l'arbre qui porte toutes les corrections du lot

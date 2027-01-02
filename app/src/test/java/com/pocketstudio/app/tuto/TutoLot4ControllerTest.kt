@@ -129,6 +129,9 @@ class TutoLot4ControllerTest {
         val fx = c.ui.value!!.chapters.indexOfFirst { it.id == "fx" }
         c.goTo(fx, 0)
         assertEquals("reverb", c.ui.value!!.current.id)
+        // Tour 11, B2: the step chosen from the chapters shows its place first.
+        idle(300)
+        goes.clear()
         c.doIt()
         await("went") { goes.isNotEmpty() }
         assertEquals(padCh, goes.last().effects)

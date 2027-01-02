@@ -30,6 +30,22 @@ class TargetReachTest {
         assertEquals("−10.6 LUFS instead of −9: any louder, the sound would get crushed.", TargetReach.words(reached, -9.0))
     }
 
+    /** Report 0.22.1, F1: « −9,0 LUFS intégrés » then « −8,7 LUFS au lieu de −8 »: the second one is the Drop's, said so in every language. */
+    @Test
+    fun aDropAimedShortfallNamesTheDropInEveryLanguage() {
+        assertEquals("Drop : −8,7 LUFS au lieu de −8 : plus fort, le son s'écraserait.", TargetReach.words(-8.7, -8.0, drop = true))
+        val drop = mapOf(Lang.FR to "Drop", Lang.EN to "Drop", Lang.DE to "Drop", Lang.ES to "Drop", Lang.IT to "Drop", Lang.PL to "Drop",
+            Lang.PT_BR to "Drop", Lang.NL to "Drop", Lang.TR to "Drop", Lang.HI to "ड्रॉप", Lang.AR to "دروب", Lang.JA to "ドロップ", Lang.KO to "드롭", Lang.ID to "Drop", Lang.ZH_CN to "高潮")
+        for (l in Lang.entries) {
+            I18n.lang = l
+            val said = TargetReach.words(-8.7, -8.0, drop = true)
+            val word = drop[l] ?: error("no Drop word for $l")
+            org.junit.Assert.assertTrue("$l: $said", said.contains(word) && said.contains("LUFS"))
+            org.junit.Assert.assertNotEquals("$l untranslated", I18n.lang != Lang.FR && said.startsWith("Drop : "), true)
+            org.junit.Assert.assertFalse("$l whole song names the Drop: ${TargetReach.words(-8.7, -8.0)}", TargetReach.words(-8.7, -8.0).contains(word))
+        }
+    }
+
     @Test
     fun enormesDropAimedExportIsJudgedOnItsDrop() {
         // enorme.report.json (« Comme le style »): the Drop at −9.5 for −7.5, loss 2.97 (cap 3).

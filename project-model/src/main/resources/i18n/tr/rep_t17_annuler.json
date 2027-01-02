@@ -1,0 +1,13 @@
+{
+  "« %1$s » est sur le pad %2$d, à la place de « %3$s ».": "“%1$s” artık %2$d. pad'de, “%3$s” yerine.",
+  "« %1$s » rejoue dans « %2$s ».": "“%1$s” yine “%2$s” içinde çalıyor.",
+  "« %1$s » ne joue plus dans « %2$s ».": "“%1$s” artık “%2$s” içinde çalmıyor.",
+  "Courbe retirée.": "Eğri kaldırıldı.",
+  "Courbe effacée.": "Eğri silindi.",
+  "Fait : kit %s. Tes sons sont restés sur leurs pads.": "Tamam: %s kiti. Kendi seslerin pad'lerinde kaldı.",
+  "Notes effacées : %d": "Silinen notalar: %d",
+  "Volumes remis au départ.": "Ses düzeyleri başlangıca döndü.",
+  "Nouveau pattern : il remplace l'ancien.": "Yeni pattern: eskisinin yerine geçti.",
+  "Ce son ne joue pas dans « %1$s » : tu l'écoutes dans « %2$s ».": "Bu ses “%1$s” içinde çalmıyor: onu “%2$s” içinde dinliyorsun.",
+  "Enregistrer les mouvements de réglage": "Düğme hareketlerini kaydet"
+}

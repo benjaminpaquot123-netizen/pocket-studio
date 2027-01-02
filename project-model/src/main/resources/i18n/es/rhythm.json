@@ -16,7 +16,6 @@
   "%d demi-tons": "%d semitonos",
   "%d mes.": "%d comp.",
   "%d tranches → pads %d à %d (Annuler possible)": "%d rodajas → pads %d a %d (se puede deshacer)",
-  "%s (synthétisé)": "%s (sintetizado)",
   "%s demi-tons": "%s semitonos",
   "+%d demi-ton": "+%d semitono",
   "+%d demi-tons": "+%d semitonos",
@@ -164,12 +163,13 @@
   "Rumble": "Rumble",
   "Place du coup %d": "Pan del golpe %d",
   "Place du pad": "Pan del pad",
-  "Pad %d : qu'est-ce que tu mets dessus ?": "Pad %d: ¿qué le pones?",
   "Maintenant : %s": "Ahora: %s",
   "Enregistrement… %s s": "Grabando… %s s",
   "Sons de l'appli": "Sonidos de la app",
   "Régler": "Ajustar",
   "Touche : jouer · appui long : changer": "Toca: tocar · mantén pulsado: cambiar",
   "Moins de pads": "Menos pads",
-  "Plus de pads": "Más pads"
+  "Plus de pads": "Más pads",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "I 30, D 45: el sonido del pad está a la izquierda o a la derecha.",
+  "FX : le pad a ses propres effets.": "FX: el pad tiene sus propios efectos."
 }

@@ -1,0 +1,55 @@
+Écran 180 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simples » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Andamento » @ 130,144
+icône « Intro 1/128 » ▾ @ 340,144
+bouton « ? » @ 543,144
+icône « Parte: F · Subida » ▾ @ 191,240
+bouton « 3 » @ 79,325
+bouton « 4 » [sélectionné] @ 162,325
+texte « ▶ » [désactivé] @ 245,325
+bouton « Seguir » @ 376,325
+texte « Compasso 4/4 » @ 192,399
+texte « Palma · 2 batidas a mais aqui (riscadas) » @ 298,477
+bouton « 1 » [état « batida, intensidade 90% »] @ 70,576
+bouton [état « batida, intensidade 91% »] @ 133,576
+bouton [état « batida, intensidade 92% »] @ 197,577
+bouton [état « batida, intensidade 93% »] @ 261,577
+bouton « 2 » [état « batida, intensidade 93% »] @ 325,577
+bouton [état « batida, intensidade 94% »] @ 389,577
+bouton [état « batida, intensidade 95% »] @ 453,577
+bouton [état « batida, intensidade 96% »] @ 517,577
+bouton « 3 » [état « batida, intensidade 97% »] @ 70,655
+bouton [état « batida, intensidade 98% »] @ 133,655
+bouton [état « batida, intensidade 98% »] @ 197,656
+bouton [état « batida, intensidade 99% »] @ 261,656
+bouton « 4 » [état « vazio »] @ 325,656
+bouton [état « vazio »] @ 389,656
+bouton [état « batida, intensidade 88%, riscado: tire »] @ 453,656
+bouton [état « batida, intensidade 89%, riscado: tire »] @ 517,656
+texte « Preencher » @ 135,741
+texte « tudo » @ 287,741
+texte « 1/2 » @ 386,741
+texte « 1/4 » @ 471,741
+texte « Deslocamento » [coupé] @ 179,808
+texte « ⇠ » [coupé] @ 347,806
+texte « ⇢ » [coupé] @ 422,806
+icône « Sua vez: no fim da Subida, apague as batidas do último tempo: um silêncio antes do Drop 2. Ler » ⌃ @ 258,921
+icône ⌃ @ 531,921
+icône ▶ « a música » @ 231,1047
+texte « 132 Andamento » @ 408,1046
+icône ↶ « Desfazer » @ 42,1047
+image ↷ @ 116,1037
+icône ⋮ « Mais » @ 545,1047
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

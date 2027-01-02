@@ -1,0 +1,2 @@
+<testsuite name="com.pocketstudio.app.audit.ScreenScanTest" tests="1" failures="0" timestamp="2026-12-29T03:45:30.829Z"><testcase name="census[ScreenshotTest.mixerExporting]" classname="com.pocketstudio.app.audit.ScreenScanTest" time="0.217" />
+  </testsuite>

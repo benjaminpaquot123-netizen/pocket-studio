@@ -1,0 +1,13 @@
+{
+  "« %1$s » est sur le pad %2$d, à la place de « %3$s ».": "「%3$s」の代わりに「%1$s」がパッド %2$d に入りました。",
+  "« %1$s » rejoue dans « %2$s ».": "「%1$s」は「%2$s」でまた鳴ります。",
+  "« %1$s » ne joue plus dans « %2$s ».": "「%1$s」は「%2$s」では鳴らなくなりました。",
+  "Courbe retirée.": "カーブを外しました。",
+  "Courbe effacée.": "カーブを消しました。",
+  "Fait : kit %s. Tes sons sont restés sur leurs pads.": "完了：キット %s。自分の音はそのままパッドに残っています。",
+  "Notes effacées : %d": "消したノート：%d",
+  "Volumes remis au départ.": "音量を最初に戻しました。",
+  "Nouveau pattern : il remplace l'ancien.": "新しいパターン：前のものと入れ替わりました。",
+  "Ce son ne joue pas dans « %1$s » : tu l'écoutes dans « %2$s ».": "この音は「%1$s」では鳴りません。「%2$s」で聴いています。",
+  "Enregistrer les mouvements de réglage": "ノブの動きを録音"
+}

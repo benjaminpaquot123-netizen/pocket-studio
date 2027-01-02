@@ -59,9 +59,12 @@ object NewTracks {
     /**
      * Four bars of melody in [project]'s key (its scale, else [style]'s usual key), on the
      * assistant's chords for that feeling: the style's riff, or [FALLBACK_RIFF] when the style
-     * arpeggiates. Returns the notes and the key they are in.
+     * arpeggiates, in the song's own bars ([inBarsOf]). Returns the notes and the key they are in.
+     *
+     * V1-192: never the line a track already plays, nor one of [written] (asked for before): the
+     * other styles' riffs come in turn, in the same key.
      */
-    fun melody(project: Project, style: StarterWizard.Style?): Pair<NoteClip, Harmony> {
+    fun melody(project: Project, style: StarterWizard.Style?, written: List<NoteClip> = emptyList()): Pair<NoteClip, Harmony> {
         val s = style ?: StarterWizard.style(FALLBACK_STYLE) ?: StarterWizard.STYLES.first()
         val mood = when (project.harmony.scale) {
             Scale.Major -> StarterWizard.Mood.Happy
@@ -71,20 +74,51 @@ object NewTracks {
         }
         val harmony = if (project.harmony.scale != Scale.Off) project.harmony else StarterWizard.harmonyOf(s, mood).copy(lock = false)
         val riffStyle = if (s.melody.leadPattern.isBlank()) s.copy(melody = s.melody.copy(leadPattern = FALLBACK_RIFF)) else s
-        return StarterWizard.startingNotes(StarterWizard.Part.Lead, riffStyle, mood, harmony) to harmony
+        val lines = (sequenceOf(riffStyle) + otherRiffs(riffStyle)).map { inBarsOf(StarterWizard.startingNotes(StarterWizard.Part.Lead, it, mood, harmony), project.stepsPerBar) }
+        val played = project.instrumentTracks.map { lineOf(it.notes) }.toSet()
+        val asked = written.map(::lineOf).toSet()
+        val line = lines.firstOrNull { lineOf(it).let { l -> l !in played && l !in asked } }
+            ?: lines.firstOrNull { lineOf(it) !in played && lineOf(it) != written.lastOrNull()?.let(::lineOf) }
+            ?: lines.first()
+        return line to harmony
+    }
+
+    /** What makes two melodies the same: when each note starts, and its pitch. */
+    private fun lineOf(clip: NoteClip): List<Pair<Int, Int>> = clip.notes.map { it.start to it.pitch }.sortedWith(compareBy({ it.first }, { it.second }))
+
+    /** [style] with the riff of each other style instead of its own; no slide ('/') where its sound does not glide. */
+    private fun otherRiffs(style: StarterWizard.Style): Sequence<StarterWizard.Style> =
+        StarterWizard.STYLES.asSequence().map { it.melody }
+            .filter { it.leadPattern.isNotBlank() && it.leadKind != StarterWizard.LeadKind.Arp && it.leadPattern != style.melody.leadPattern }
+            .filter { style.melody.leadGlide || '/' !in it.leadPattern + it.leadAnswer }
+            .distinctBy { it.leadPattern }
+            .map { m -> style.copy(melody = style.melody.copy(leadPattern = m.leadPattern, leadAnswer = m.leadAnswer, leadKind = m.leadKind, leadOnKey = m.leadOnKey)) }
+
+    /** The assistant writes in 4/4: as many bars of [bar] steps, each one starting as its own (a shorter bar loses its end). */
+    private fun inBarsOf(clip: NoteClip, bar: Int): NoteClip {
+        val four = 16 * NoteClip.TICKS_PER_STEP
+        val ticks = bar * NoteClip.TICKS_PER_STEP
+        if (ticks == four) return clip
+        val bars = (clip.steps / 16).coerceIn(1, NoteClip.MAX_STEPS / bar)
+        fun at(tick: Int) = tick / four * ticks + minOf(tick % four, ticks)
+        val notes = clip.notes.filter { it.start % four < ticks && it.start / four < bars }.map { n ->
+            val start = at(n.start)
+            n.copy(start = start, length = (minOf(at(n.start + n.length), bars * ticks) - start).coerceAtLeast(1), played = null)
+        }
+        return clip.copy(steps = bars * bar, notes = notes)
     }
 
     /**
-     * [project] with a new [kind] track (null when all eight exist): its name, its sound, an
+     * [project] with a new [kind] track (null when all eight exist; the first one's place, id 0, when it was deleted and no other is left): its name, its sound, an
      * arpeggiator for [TrackKind.Arp]; with [write], four bars of melody ([melody]) in the scene
-     * shown, and a key given to a project that had none.
+     * shown, none of [written]; the project's scale is never changed.
      */
-    fun add(project: Project, kind: TrackKind, style: StarterWizard.Style?, write: Boolean = false): Project? {
+    fun add(project: Project, kind: TrackKind, style: StarterWizard.Style?, write: Boolean = false, written: List<NoteClip> = emptyList()): Project? {
         val sound = sound(kind, style)
-        val added = project.addTrack(kind.trackName) ?: return null
-        val track = added.tracks.first { t -> project.tracks.none { it.id == t.id } }
-        val written = if (write) melody(project, style) else null
-        var notes = written?.first ?: track.notes
+        val added = project.addTrackOrFirst(kind.trackName) ?: return null
+        val track = added.tracks.firstOrNull { t -> project.tracks.none { it.id == t.id } } ?: added.track(0)
+        val line = if (write) melody(project, style, written) else null
+        var notes = line?.first ?: track.notes
         if (kind == TrackKind.Arp) notes = notes.copy(performance = notes.performance.copy(arp = ArpMode.UpDown, arpRate = style?.melody?.arpRate ?: NoteClip.TICKS_PER_STEP))
         // The style's line slides where it says '/' (its bass, the riff a Melody track writes).
         val glides = (kind == TrackKind.Bass && style?.melody?.bassGlide == true) ||
@@ -100,8 +134,8 @@ object NewTracks {
         // At the level the assistant gives that part (its sound already calibrated): the bass up
         // front, a held pad behind; not louder than the song it joins.
         val held = kind == TrackKind.Chords && (style == null || WizardMix.holds(style, sound))
-        var next = WizardMix.withPartLevel(added.withTrack(made), made.id, part(kind), held)
-        if (written != null && project.harmony.scale == Scale.Off) next = next.copy(harmony = written.second)
-        return next
+        // The song's scale stays as it is (DIALOG-101): a song without one keeps none, its melody
+        // written in the style's usual key, the one its other parts were made in.
+        return WizardMix.withPartLevel(added.withTrack(made), made.id, part(kind), held)
     }
 }

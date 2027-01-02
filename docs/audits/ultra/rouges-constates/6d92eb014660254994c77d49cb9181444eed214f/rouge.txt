@@ -1,0 +1,3 @@
+parent: f834ce6ac13819cd7648376841d1e46334c0b1c5
+test: RepDemoCoupesTest#aCutTakenAwayDuringTheSearchStaysAway
+rejoué : 2026-12-31T02:07:28.676Z, dans l'arbre de travail au contenu exact de f834ce6ac13819cd7648376841d1e46334c0b1c5 (commité juste après), gradle-file.sh : « expected:<[0.0, 0.45, 0.6]> but was:<[0.0, 0.3, 0.45, 0.6]> » ; vert.xml : le même test, vert, sur le contenu de 6d92eb014660254994c77d49cb9181444eed214f

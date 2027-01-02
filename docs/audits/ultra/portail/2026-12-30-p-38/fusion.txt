@@ -1,0 +1,22 @@
+fusion: 9cea7f17939eecd832aa2f6fd123125d76299e43
+branche: eq/p-38
+tete: e93bd5fcd5c510f7d961163749a347c55a048b01
+relecture: docs/audits/ultra/p-38-relecture.md
+relu: e65629bf094e310be22fd6395ebb9c98533b0dc8
+filtres: *P38*
+paquet: 04 01 03 02 07 05 37 38 33
+selftest commun: docs/audits/ultra/portail/2026-12-30-p-04
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

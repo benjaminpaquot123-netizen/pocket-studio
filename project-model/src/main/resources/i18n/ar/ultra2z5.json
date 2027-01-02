@@ -3,7 +3,6 @@
   "Copier ces %d notes": "انسخ هذه النوتات (%d)",
   "Supprimer la note": "احذف النوتة",
   "Supprimer ces %d notes": "احذف هذه النوتات (%d)",
-  "Touche une case : ajoute une note. Touche une note : la choisit. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "اضغط خانة: تضيف نوتة. اضغط نوتة: تحددها. ضغطة مطوّلة: قائمتها (نسخ، حذف…). اسحب: تحرّكها، ومن طرفها: تطيلها. الأرقام في الأعلى: مازورة كاملة. الشريط السفلي: اسحب لضبط القوة (velocity).",
   "%s demi-ton": "%s نصف تون",
   "Régler le son (filtre, enveloppe…)": "اضبط الصوت (المرشّح، الغلاف…)",
   "Un passe-bas à %s : il garde le grave et adoucit l'aigu.": "مرشّح تمرير منخفض عند %s: يُبقي الجهير ويليّن الحادّ.",

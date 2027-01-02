@@ -1,0 +1,17 @@
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "ذرواته مرتفعة جدًا أصلًا ولا يمكن رفعه حتى الهدف.",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "للاقتراب منه: اخفض الترددات المنخفضة قليلًا، ثم أنشئ الملف من جديد.",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "يُخفض صوت M4A قليلًا كي لا يتشوّش: اختر WAV للاقتراب من الهدف.",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "المكس خافت جدًا ولا يبلغ الهدف: ارفع مستوى الصوت النهائي، ثم أنشئ الملف من جديد.",
+  "Volume visé : %1$s, %2$s": "علوّ الصوت المستهدف: %1$s، %2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "بعد المازورة الأخيرة يترك الملف الصوت يتلاشى: 10 ثوانٍ إضافية على الأكثر.",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "التلاشي يخفض الصوت في النهاية: لن تتصل الحلقة ببعضها. لكي تدور، اختر «لا شيء».",
+  "Piste par piste, il n'y a pas de fondu de fin.": "مسارًا مسارًا، لا يوجد تلاشٍ في النهاية.",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "التقرير يقيس الأغنية كاملة: لا يوجد تقرير مسارًا مسارًا.",
+  "Créer le fichier des mesures %1$d à %2$d": "إنشاء ملف المازورات من %1$d إلى %2$d",
+  "Créer le fichier de la mesure %d": "إنشاء ملف المازورة %d",
+  "Créer le fichier de la partie %d": "إنشاء ملف الجزء %d",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "مكالمة أو تطبيق آخر يستخدم الصوت: أعد المحاولة لاحقًا.",
+  "Ce fichier n'est plus sur le téléphone.": "لم يعد هذا الملف على الهاتف.",
+  "Pour t'en approcher : baisse un peu les graves.": "للاقتراب منه: اخفض الترددات المنخفضة قليلًا."
+}

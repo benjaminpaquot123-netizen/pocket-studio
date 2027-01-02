@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -107,9 +108,16 @@ open class GuideScreenshotTest {
     }) {
         tap("guide_bar"); compose.onNodeWithTag("guide_effects").performScrollTo()
     }
+    /** Before the check's card shows (its measure starts there): [GuideCheckBusyScreenshotTest] keeps the workers busy. */
+    protected open fun beforeCheck() = Unit
+
     /** G4: a check of stage 6, the phone's speaker. */
     @Test fun check() = shot("check") {
+        beforeCheck()
         tap("guide_bar"); tap("guide_stage_6"); tap("guide_item_mix.phone")
+        // Robolectric has no engine: the card's measure always fails and says so, but on the coroutine workers. Wait for
+        // that line, so that the capture never depends on how busy the JVM is (lot FIX-CV19, C2).
+        await { compose.onAllNodesWithText("pas pu écouter", substring = true).fetchSemanticsNodes().isNotEmpty() }
     }
     @Test fun spot() = shot("spot") {
         tap("guide_bar"); tap("guide_stage_0"); tap("guide_item_frame.form"); tap("guide_open_parts")

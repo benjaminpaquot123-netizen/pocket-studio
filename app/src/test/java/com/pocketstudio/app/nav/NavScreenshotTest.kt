@@ -1,5 +1,7 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneMore
+import com.pocketstudio.app.oneShare
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -78,11 +80,14 @@ open class NavScreenshotTest {
         prepare()
         // G5: the Guide's bar says the step once it has read the song: waited for, so that a capture never
         // depends on when the analysis ends (G3 review: `mission_sound` was unstable).
+        // T10-PROJETS defect 5: not only its first analysis, the one of the song as `prepare` left it (a take
+        // recorded there is read again after the Guide's debounce, on a worker: captured before, the bar was stale).
         val end = System.currentTimeMillis() + 60_000
-        while (h.vm.guide.ui.value.loading && System.currentTimeMillis() < end) {
+        while (!guideReadTheSong() && System.currentTimeMillis() < end) {
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(100))
             compose.waitForIdle()
         }
+        org.junit.Assert.assertTrue("the Guide never read the song as it is", guideReadTheSong())
         // Saved before the capture: « Sauvegardé » always shows (the wait above let the autosave run or not).
         // Not with runBlocking: the save may need the main thread, which this test runs on.
         var saved = false
@@ -96,6 +101,15 @@ open class NavScreenshotTest {
         compose.mainClock.advanceTimeBy(800)
         compose.waitForIdle()
         captureScreenRoboImage("screenshots/$prefix$name.png")
+    }
+
+    /** The Guide's bar shows what an analysis of the song as it is now says (its step, percent and count). */
+    private fun guideReadTheSong(): Boolean {
+        val ui = h.vm.guide.ui.value
+        if (ui.loading) return false
+        val now = com.pocketstudio.app.guide.GuideViewModel.clockForTest?.invoke() ?: System.currentTimeMillis()
+        val r = com.pocketstudio.model.guide.GuideAnalyzer.analyze(h.vm.project.value, ui.simple, now)
+        return r.header == ui.header && r.percent == ui.percent && r.done == ui.done
     }
 
     @Test fun structure() = shot("structure")
@@ -112,7 +126,7 @@ open class NavScreenshotTest {
     @Test fun simpleRhythm() = shot("simple_rhythm", simple = true) { tap("tab_simple_Rythme") }
     @Test fun simpleKeys() = shot("simple_keys", simple = true) { tap("tab_simple_Clavier") }
     @Test fun simpleSend() = shot("simple_send", simple = true) { tap("tab_simple_Envoyer") }
-    @Test fun simpleMore() = shot("simple_more", simple = true) { tap("top_more") }
+    @Test fun simpleMore() = shot("simple_more", simple = true) { tap(compose.oneMore()) }
     @Test fun welcomeMode() = shot("welcome_mode", firstLaunch = true)
     @Test fun launch() = shot("launch", launchChoice = true)
     @Test fun launchSimple() = shot("launch_simple", simple = true, launchChoice = true)
@@ -156,7 +170,7 @@ open class NavScreenshotTest {
         compose.onNodeWithTag("pad_settings").performScrollTo().performClick()
         compose.waitForIdle()
     }
-    @Test fun sheetShare() = shot("sheet_share") { tap("top_share") }
+    @Test fun sheetShare() = shot("sheet_share") { tap(compose.oneShare()) }
 
     /** Lot 2 review: Sons › a track after a take (lying down: the take's card beside the keys). */
     @Test fun sonsSynthTake() = shot("sons_synth_take") {

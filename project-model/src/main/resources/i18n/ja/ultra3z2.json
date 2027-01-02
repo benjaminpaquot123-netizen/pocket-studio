@@ -8,7 +8,6 @@
   "Pour sonner aussi fort, les crêtes sont tassées de %s dB (3 au plus : le son garde son punch).": "この大きさにするため、ピークを %s dB 押さえています（最大 3：音のパンチは残ります）。",
   "Pour le reprendre sur un autre appareil : un fichier .zip avec tous ses sons, à ouvrir là-bas dans Mes projets › Importer.": "別の端末で続けるには：すべての音が入った .zip ファイルを、向こうでマイプロジェクト › 読み込むから開きます。",
   "Nom du morceau envoyé": "送る曲の名前",
-  "Le projet garde son nom « %s ».": "プロジェクトの名前は「%s」のままです。",
   "%s (coupée)": "%s（ミュート）",
   "Sans fichier : %s.": "ファイルなし：%s。",
   "Le morceau a changé depuis cet export : exporte à nouveau pour envoyer la nouvelle version.": "この書き出しのあとで曲が変わりました：新しいバージョンを送るには、もう一度書き出してください。",

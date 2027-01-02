@@ -1,0 +1,15 @@
+Écran 113 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Le riff Chapitre 7/16 · Étape 2/3 · 1/2 · Pro » @ 513,48
+icône ⌄ @ 1143,48
+texte « À toi : crée la piste Mélodie (son « Lead filtré ») et écris le riff de 2 mesures : Fa grave, Fa aigu, Fa grave, puis la même chose terminée par La♭. « Copier sur les mesures suivantes ». » [coupé] @ 600,129
+icône « Lire la suite » ⌄ @ 600,180
+bouton ⊕ «   Créer la piste Mélodie » @ 600,267
+bouton ▶ «  Écouter l'exemple » @ 307,351
+bouton (œil) «  Montre-moi » @ 892,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

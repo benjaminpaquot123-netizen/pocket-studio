@@ -41,7 +41,7 @@ object PackSearch {
             for (s in m.sounds) {
                 // Round 3, n° 33: the family's name as the app shows it too (« Snare », « Trampet »…).
                 val label = SoundPacks.KIND_LABELS[s.kind].orEmpty()
-                val text = fold(listOf(s.name, com.pocketstudio.model.i18n.tr(s.name), s.tags.joinToString(" "), label, com.pocketstudio.model.i18n.tr(label), s.kind).joinToString(" ")) + " " + packText
+                val text = fold(listOf(s.name, com.pocketstudio.model.i18n.tr(s.name), s.tags.joinToString(" "), label, com.pocketstudio.model.i18n.tr(label), s.kind, everyday(s.kind)).joinToString(" ")) + " " + packText
                 if (words.all { it in text }) {
                     hits += Hit(m, s)
                     if (hits.size >= limit) return hits
@@ -51,9 +51,45 @@ object PackSearch {
         return hits
     }
 
-    /** Lower case, no accents, words of letters and digits of any script (round 3, n° 33: « 스네어 », « 军鼓 » were nothing). */
+    /**
+     * Lower case, no accents, words of letters and digits of any script (round 3, n° 33: « 스네어 », « 军鼓 » were nothing).
+     * Only the accents of Latin, Greek and Cyrillic letters go (L34 reste 8): a Hindi vowel sign or a Japanese dakuten is
+     * part of its word (« ガ » is not « カ »), so the marks stay and the text is put back together.
+     */
     fun fold(s: String): String =
-        Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+        Normalizer.normalize(
+            plainLetters(Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(ACCENTS, ""))
+                .replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), " ").trim(),
+            Normalizer.Form.NFC,
+        )
+
+    /**
+     * DIALOG-13 (lot BIBLIO-2): the Latin letters that carry their mark inside (no accent to take off), typed
+     * without it on a plain keyboard: « cirpma » finds « çırpma » (the Turkish dotless ı), « lodz » « łódź ».
+     */
+    private fun plainLetters(s: String): String {
+        if (s.none { it in PLAIN }) return s
+        val out = StringBuilder(s.length + 4)
+        for (c in s) out.append(PLAIN[c] ?: c)
+        return out.toString()
+    }
+
+    private val PLAIN = mapOf('ı' to "i", 'ł' to "l", 'ø' to "o", 'đ' to "d", 'ð' to "d", 'ħ' to "h", 'ß' to "ss", 'æ' to "ae", 'œ' to "oe", 'þ' to "th")
+
+    /**
+     * DIALOG-12 (lot BIBLIO-2): the common word of each language for a sound, beside the app's own names (« alkış »,
+     * the clap in Turkish). Looked up by the sound's kind or name (« clap », « Claps »); empty when none is known.
+     */
+    fun everyday(name: String): String = EVERYDAY_WORDS[fold(name)].orEmpty()
+
+    private val CLAP_WORDS = listOf(
+        "alkış", "el çırpma", "applause", "applaus", "applaudissements", "aplauso", "aplausos", "applauso",
+        "oklaski", "klaskanie", "tepuk tangan", "tepukan", "拍手", "掌声", "박수", "ताली", "تصفيق",
+    ).joinToString(" ")
+
+    private val EVERYDAY_WORDS: Map<String, String> = mapOf("clap" to CLAP_WORDS, "claps" to CLAP_WORDS)
+
+    private val ACCENTS = Regex("(?<=[\\p{IsLatin}\\p{IsGreek}\\p{IsCyrillic}])\\p{M}+")
 }
 
 /**

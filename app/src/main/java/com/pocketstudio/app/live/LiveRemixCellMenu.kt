@@ -49,12 +49,16 @@ import com.pocketstudio.model.Scene
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 
-/** The song's bar heard at [seconds] into it (its first beat at [Remix.firstBeat]), 0 at least. */
-internal fun Remix.barAt(seconds: Double): Int =
-    if (songBpm <= 0.0) 0 else (((seconds - firstBeat) * songBpm / 240.0) + 1e-6).toInt().coerceAtLeast(0)
+/**
+ * The song's bar heard at [seconds] into it (its first beat at [Remix.firstBeat], [beats] beats a bar), 0 at least.
+ * A passage starts on a whole sample, up to a hair before its bar line: that hair is not the bar before.
+ */
+internal fun Remix.barAt(seconds: Double, beats: Int): Int =
+    if (songBpm <= 0.0) 0 else ((seconds - firstBeat) * songBpm / (60.0 * beats.coerceAtLeast(1)) + 0.01).toInt().coerceAtLeast(0)
 
-/** The song's bars ([Remix.seconds] long, 4/4 at its tempo); 1 when not known. */
-internal val Remix.songBars: Int get() = if (songBpm <= 0.0 || seconds <= 0.0) 1 else ((seconds - firstBeat) * songBpm / 240.0).toInt().coerceAtLeast(1)
+/** The song's bars of [beats] beats ([Remix.seconds] long at its tempo); 1 when not known. */
+internal fun Remix.songBars(beats: Int): Int =
+    if (songBpm <= 0.0 || seconds <= 0.0) 1 else ((seconds - firstBeat) * songBpm / (60.0 * beats.coerceAtLeast(1))).toInt().coerceAtLeast(1)
 
 /**
  * Lot D2, « case Remix du Live »: the menu of brick [scene]'s cell of the remix column (a long
@@ -77,9 +81,11 @@ internal fun RemixCellMenu(
     val remix = project.remix
     val now = remix.cell(scene)
     var stem by rememberSaveable(scene) { mutableIntStateOf(now?.stem ?: RemixCell.WHOLE) }
-    var from by rememberSaveable(scene) { mutableIntStateOf(now?.let { remix.barAt(it.from) } ?: 0) }
-    var bars by rememberSaveable(scene) { mutableIntStateOf(now?.bars?.takeIf { it in RemixCell.LENGTHS } ?: 4) }
-    val last = (remix.songBars - 1).coerceAtLeast(0)
+    var from by rememberSaveable(scene) { mutableIntStateOf(now?.let { remix.barAt(it.from, project.beatsPerBar) } ?: 0) }
+    var bars by rememberSaveable(scene) { mutableIntStateOf(now?.bars ?: 4) }
+    // C18-live-39: a passage of three bars (« Découper ») keeps its length: it has its own chip.
+    val lengths = remember(now?.bars) { (RemixCell.LENGTHS + listOfNotNull(now?.bars)).distinct().sorted() }
+    val last = (remix.songBars(project.beatsPerBar) - 1).coerceAtLeast(0)
     Box(
         Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = cancel)
@@ -129,7 +135,7 @@ internal fun RemixCellMenu(
             }
             Text(tr("Longueur (mesures)"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                RemixCell.LENGTHS.forEach { n ->
+                lengths.forEach { n ->
                     FilterChip(
                         selected = bars == n, onClick = { bars = n }, label = { Text("$n", maxLines = 1) },
                         modifier = Modifier.heightIn(min = 40.dp).testTag("remix_cell_bars_$n"),

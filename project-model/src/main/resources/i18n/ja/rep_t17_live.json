@@ -1,0 +1,6 @@
+{
+  "Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».": "退出するとテイクが止まり、今の曲と置き換わります。前の曲は消えず、「%s」に残ります。",
+  "Quitter et garder les deux": "両方残して退出",
+  "Des boucles tournent": "ループが再生中",
+  "Enregistré sans le bouton M (muet). Break : ■.": "M(ミュート)ボタンは録音されません。ブレイク: ■"
+}

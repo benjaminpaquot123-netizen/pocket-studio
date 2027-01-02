@@ -1,0 +1,22 @@
+fusion: fff0f95a5f65b76bdd03e6df92f047d4b4d273a2
+branche: eq/rep-t17-padlive-2
+tete: 3a08c6331abbea6c6c334cfed333bba917cc7a7e
+relecture: docs/audits/ultra/rep-t17-padlive-2-relecture.md
+relu: be5bc2d47b5bfc158276d93767a38ee75116dbf1
+filtres: *CaptureMatrixPhone360Test *CaptureMatrixPhone411Test *CaptureMatrixPhoneLandTest *CaptureMatrixTablet8Test *CaptureMatrixTablet11LandTest *CaptureMatrixBigFontTest *Lot6PadKeptBandTest *RepT17PadliveStillPadsTest *RepT17PadliveWordsTest *RepT17PadliveScreenTest *StillPadsEverywhereTest
+paquet: banc-restes-2 banc-traces banc-partage approot t17-retour restes-b t17-mix t17-annuler v1-graves t17-liste t17-feuilles t17-sons tuto-4 tuto-5 t17-padlive-2 padlive-couche banc-lots barre-prise
+selftest commun: docs/audits/ultra/portail/2026-12-23-rep-banc-restes-2
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

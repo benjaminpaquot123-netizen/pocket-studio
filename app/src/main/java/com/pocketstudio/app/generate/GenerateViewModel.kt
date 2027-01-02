@@ -19,6 +19,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicBoolean
@@ -31,9 +32,14 @@ class Generated(val pcm: Pcm, val prompt: String, val seed: Long) {
 }
 
 sealed interface GenerateState {
+    /** A sound is being made, checked or stopped: nothing else starts. */
+    val busy: Boolean get() = this is Checking || this is Running || this is Cancelling
+
     data object Idle : GenerateState
     data object Checking : GenerateState
     data class Running(val progress: Float) : GenerateState
+    /** « Annuler » was heard; the work stops at its next look (S-10-2). */
+    data object Cancelling : GenerateState
     data class Failed(val message: String) : GenerateState
 }
 
@@ -85,7 +91,10 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun refresh() {
-        _installed.value = withContext(Dispatchers.IO) { GenerationModel.isInstalled(getApplication()) }
+        val there = withContext(Dispatchers.IO) { GenerationModel.isInstalled(getApplication()) }
+        // Lot C18T-10, C18-remix-72: the model is back, « Modèle abîmé » is no longer true.
+        if (there && !_installed.value) dismissError()
+        _installed.value = there
     }
 
     fun downloadModel() {
@@ -93,11 +102,12 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
         SeparationService.downloadGenerationModel(getApplication())
     }
 
-    fun cancelDownload() = SeparationService.cancel(getApplication())
+    fun cancelDownload() = SeparationService.cancelGenerationDownload(getApplication())
 
     fun removeModel() {
         if (GenerationJob.generating.get()) return
         stopPreview()
+        dismissError()
         viewModelScope.launch {
             withContext(Dispatchers.IO) { GenerationModel.remove(getApplication()) }
             verified = false
@@ -108,7 +118,7 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Each call is a new take (a new random seed), even with the same words. */
     fun generate(prompt: String, seconds: Float) {
-        if (_state.value is GenerateState.Running || _state.value is GenerateState.Checking) return
+        if (_state.value.busy) return
         val text = prompt.trim()
         if (text.isEmpty()) {
             _state.value = GenerateState.Failed(tr("Écris d'abord ce que tu veux entendre."))
@@ -132,17 +142,21 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
             // The native work cannot be interrupted halfway: it always finishes (or sees the cancel flag).
             val outcome = withContext(Dispatchers.Default + NonCancellable) {
                 try { runCatching {
-                    if (!verify(app)) return@runCatching tr("Modèle abîmé, supprimé : retélécharge-le.")
+                    val sound = verify(app) ?: return@runCatching null
+                    if (!sound) return@runCatching tr("Modèle abîmé, supprimé : retélécharge-le.")
+                    // Lot C18T-10, C18-remix-39: « Annuler » is heard from the check on, not only once the sound is being made.
+                    if (cancelled.get()) return@runCatching null
                     val memory = ActivityManager.MemoryInfo()
                     app.getSystemService(ActivityManager::class.java).getMemoryInfo(memory)
                     if (memory.availMem < NEEDED_RAM) {
                         return@runCatching tr("Pas assez de mémoire libre (%.1f Go, il en faut %.1f). Ferme des applis et réessaie.", memory.availMem / 1e9, NEEDED_RAM / 1e9)
                     }
                     val tokens = tokenizerFor(app).encode(text)
-                    _state.value = GenerateState.Running(0f)
+                    if (cancelled.get()) return@runCatching null
+                    progress(0f)
                     val started = System.nanoTime()
                     val audio = StableAudio.generate(GenerationModel.dir(app), tokens, seconds, seed) { p ->
-                        _state.value = GenerateState.Running(p)
+                        progress(p)
                         !cancelled.get()
                     }
                     if (audio == null) return@runCatching if (cancelled.get()) null else tr("Le modèle a échoué (mémoire ou fichiers) : réessaie.")
@@ -158,11 +172,18 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             _state.value = outcome?.let { GenerateState.Failed(it) } ?: GenerateState.Idle
-            if (outcome == null && _result.value != null && !cancelled.get() && visible) play()
+            if (outcome == null && _result.value != null && !cancelled.get()) playWhenDone()
         }
     }
 
-    fun cancel() = cancelled.set(true)
+    /** « Annuler », seen at once: the check and the model only stop at their next look. */
+    fun cancel() {
+        cancelled.set(true)
+        _state.update { if (it.busy) GenerateState.Cancelling else it }
+    }
+
+    /** How far the sound is, unless « Annuler » was touched. */
+    private fun progress(p: Float) = _state.update { if (it is GenerateState.Cancelling) it else GenerateState.Running(p) }
 
     fun dismissError() {
         if (_state.value is GenerateState.Failed) _state.value = GenerateState.Idle
@@ -175,10 +196,13 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
 
     @Volatile private var verified = false
 
-    // A corrupt model could crash ONNX Runtime: checked once per launch (a few seconds).
-    private fun verify(app: Application): Boolean {
+    // A corrupt model could crash ONNX Runtime: checked once per launch (a few seconds). Null: cancelled on the way.
+    private fun verify(app: Application): Boolean? {
         if (verified) return true
-        val ok = GenerationModel.SPECS.all { VerifiedDownload.verify(it, GenerationModel.file(app, it)) }
+        val ok = GenerationModel.SPECS.all {
+            if (cancelled.get()) return null // not checked to the end: nothing is said of the model, nothing is deleted
+            VerifiedDownload.verify(it, GenerationModel.file(app, it))
+        }
         if (!ok) {
             GenerationModel.remove(app)
             _installed.value = false
@@ -191,22 +215,87 @@ class GenerateViewModel(app: Application) : AndroidViewModel(app) {
         GenerationModel.file(app, GenerationModel.SPECS.first { it.fileName == "tokenizer.json" }).readText(),
     ).also { tokenizer = it }
 
-    private val player = com.pocketstudio.app.audio.PcmPlayer { _playing.value = false }
+    private val player = com.pocketstudio.app.audio.PcmPlayer {
+        _playing.value = false
+        releaseFocus()
+    }
+
+    // REV-30: the preview takes the audio focus (another app's music ducks or pauses) and gives it back.
+    private val audio = app.getSystemService(android.media.AudioManager::class.java)
+    private val focus: android.media.AudioFocusRequest =
+        android.media.AudioFocusRequest.Builder(android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(
+                android.media.AudioAttributes.Builder()
+                    .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build(),
+            )
+            .setOnAudioFocusChangeListener { change ->
+                if (change == android.media.AudioManager.AUDIOFOCUS_LOSS || change == android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stopPreview()
+            }
+            .build()
+    private var focusHeld = false
+
+    private fun releaseFocus() {
+        if (!focusHeld) return
+        focusHeld = false
+        audio?.abandonAudioFocusRequest(focus)
+    }
+
+    /** A sound just finished plays by itself, on its page only. */
+    internal fun playWhenDone() {
+        if (visible && !away) play()
+    }
+
+    // C18-remix-177: the app left (another one in front), a preview stops and a sound just made waits for its ▶.
+    private var away = false
+    private val screens = object : android.app.Application.ActivityLifecycleCallbacks {
+        private val started = mutableSetOf<android.app.Activity>()
+        override fun onActivityStarted(activity: android.app.Activity) {
+            started += activity
+            away = false
+        }
+
+        override fun onActivityStopped(activity: android.app.Activity) {
+            started -= activity
+            if (started.isNotEmpty() || activity.isChangingConfigurations) return
+            away = true
+            stopPreview()
+        }
+
+        override fun onActivityCreated(activity: android.app.Activity, state: android.os.Bundle?) = Unit
+        override fun onActivityResumed(activity: android.app.Activity) = Unit
+        override fun onActivityPaused(activity: android.app.Activity) = Unit
+        override fun onActivitySaveInstanceState(activity: android.app.Activity, state: android.os.Bundle) = Unit
+        override fun onActivityDestroyed(activity: android.app.Activity) = Unit
+    }
+
+    init {
+        app.registerActivityLifecycleCallbacks(screens)
+    }
 
     /** Plays the result on its own, outside the project (Android's player, not the engine). */
     fun play() {
         val r = _result.value ?: return
+        // The previous sound stops first (its focus given back), then the focus is asked for this one.
+        player.stop()
+        focusHeld = audio?.requestAudioFocus(focus) == android.media.AudioManager.AUDIOFOCUS_REQUEST_GRANTED
         if (!player.play(r.pcm)) {
+            releaseFocus()
             _state.value = GenerateState.Failed(tr("L'écoute n'a pas pu démarrer : pose le son et écoute-le dans le projet."))
             return
         }
         _playing.value = true
     }
 
-    fun stopPreview() = player.stop()
+    fun stopPreview() {
+        player.stop()
+        releaseFocus()
+    }
 
     override fun onCleared() {
         cancelled.set(true)
+        getApplication<Application>().unregisterActivityLifecycleCallbacks(screens)
         stopPreview()
     }
 

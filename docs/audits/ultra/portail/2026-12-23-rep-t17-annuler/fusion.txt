@@ -1,0 +1,22 @@
+fusion: e2ee03f0a3698c710c31f0c5c014cccf4feb65a7
+branche: eq/rep-t17-annuler
+tete: ac83f1c0657954d1a8a0a936c65aa2f28ecaa2dc
+relecture: docs/audits/ultra/rep-t17-annuler-relecture.md
+relu: 2c86eff50a6707a20ec5adbc825b77422d30c67d
+filtres: *RepT17Annuler* *SongArrangementTest *T12ClearTrackUndoTest *Tour5AppProof3Test *F12DLiveTest *RemixNoticeOverBarsTest *C04UndoSaysWhatTest *T14KitNameFollowsStyleTest *Kit808Test *F02TutoKitWholeTest *LiveRemixCellTest *LiveCellJourneyTest *RepPadliveStateTest *PadLiveSceneTest *PadLiveTakeTest *PadLayersTest *WizardAcidStepTest *MySoundZipTest *L26SameNamePadsTest *PlaceFromLibraryTest *MySoundsJourneyTest *SimpleMixTest *RepT17MixSimpleTest *TakeLoopLineTest *TakeLoopTest *RepApprootRougesTest *CountWordsTest *TutoReadabilityBudgetTest *TutoLot4Test *Coquille2SeatTest *RepT17RetourRougesTest
+paquet: banc-restes-2 banc-traces banc-partage approot t17-retour restes-b t17-mix t17-annuler v1-graves t17-liste t17-feuilles t17-sons tuto-4 tuto-5 t17-padlive-2 padlive-couche banc-lots barre-prise
+selftest commun: docs/audits/ultra/portail/2026-12-23-rep-banc-restes-2
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

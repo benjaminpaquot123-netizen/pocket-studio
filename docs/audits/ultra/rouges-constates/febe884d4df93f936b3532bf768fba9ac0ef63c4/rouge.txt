@@ -1,0 +1,3 @@
+parent: 93b64fcdda4b529eea860921739619b5f18001a3
+test: C18t35PriseSonTest#aTakeKeepsItsBarThereAndBack
+rejoué : 2026-12-25, worktree jetable détaché à 93b64fcdd, gradle-file.sh : « java.lang.AssertionError: back in its part, its bar is lost expected:<32> but was:<0> » ; vert.xml : le même test sur febe884d4

@@ -18,7 +18,7 @@ export VERSION_CODE SIGNING_PASSWORD
 APK=app/build/outputs/apk/release/app-release.apk
 EXPECTED="$(sed -n 's/^ *EXPECTED_CERT_SHA256: *\([0-9a-f]*\).*/\1/p' .github/workflows/ci.yml)"
 APKSIGNER="$(ls -d "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}"/build-tools/*/apksigner | sort -V | tail -1)"
-"$APKSIGNER" verify --print-certs "$APK" | grep -q "SHA-256 digest: $EXPECTED" || { echo "FAIL: $APK is not signed with the stable key" >&2; exit 1; }
+"$APKSIGNER" verify --print-certs "$APK" | grep "SHA-256 digest: $EXPECTED" > /dev/null || { echo "FAIL: $APK is not signed with the stable key" >&2; exit 1; }
 mkdir -p dist
 cp "$APK" dist/pocket-studio.apk
 echo "OK: dist/pocket-studio.apk (versionCode $VERSION_CODE, stable key)"

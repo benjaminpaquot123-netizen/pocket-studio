@@ -1,0 +1,3 @@
+parent: 6b97dd388af9197cfbb687a894a8ee7f23c8fb81
+test: P68RecetteHindiTest#theHindiMilestoneSaysWhatTheFrenchOneSays
+rejoué : 2026-12-31, le test seul sur le parent, gradle-file.sh : « java.lang.AssertionError: भरोसेमंद बेंच : बाकी 10 टेस्ट (8 फ़ोन पर हो चुके, शुक्रिया). हर पॉइंट में मोड, एक-एक करके कदम, और लिखने वाला जवाब है. » ; vert.xml : le même test sur 7c03958f9815c97f728ce21da48e324eb1808bc3

@@ -1,0 +1,22 @@
+fusion: 1f9c87b917670145a547fb9a2e52f5bccefaba6d
+branche: eq/rep-rvm
+tete: 90fd0841608759b9052db6347134a5342b962a57
+relecture: docs/audits/ultra/rep-rvm-relecture.md
+relu: 36356168
+filtres: *RepRvm* *C04UndoSaysWhatTest *Coquille7KeptSoundsTest *F09ExportTest
+paquet: rvm padlive ecoute
+selftest commun: docs/audits/ultra/portail/2026-12-22-rep-rvm
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

@@ -1,0 +1,4 @@
+parent: 6c83b5e79f78097abdfc1ad981eb0427c6ea1ef0
+test: P57TropCourteTest#notesWrittenAreNotSaidToBeNothing
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57TropCourteTest#notesWrittenAreNotSaidToBeNothing : « java.lang.AssertionError: « Prise trop courte : rien n'a été écrit. », and my note is there »

@@ -1,0 +1,62 @@
+Écran 80 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  BPM » @ 73,114
+bouton « ? » @ 543,114
+icône ← @ 18,186
+bouton « Accords Piano électrique » [coupé] @ 92,186
+bouton « Basse ronde » @ 211,186
+bouton « Mélodie Pluck » ⋮ @ 357,186
+icône ♪ « Son » @ 501,186
+icône → @ 570,186
+texte « Partie : A » @ 67,249
+bouton « Accords » @ 109,321
+bouton « Basse en fantôme » @ 296,321
+texte « En rythme 50 % » [coupé] @ 480,321
+texte « mes. » @ 69,378
+bouton « 1 » @ 124,390
+bouton « 2 » @ 180,390
+bouton « 3 » @ 236,390
+bouton « 4 » @ 292,390
+bouton « 5 » @ 348,390
+bouton « 6 » @ 404,390
+bouton « 7 » @ 460,390
+bouton « 8 » @ 516,390
+dessin « Ré4 » @ 69,438
+dessin « Do♯4 » @ 69,468
+texte « Do4 » @ 69,498
+dessin « Si3 » @ 69,528
+dessin « La♯3 » @ 69,558
+dessin « La3 » @ 69,588
+dessin « Sol♯3 » @ 69,618
+dessin « Sol3 » @ 69,648
+dessin « Fa♯3 » @ 69,678
+dessin « Fa3 » @ 69,708
+dessin « Mi3 » @ 69,738
+dessin « Ré♯3 » @ 69,768
+dessin « Ré3 » @ 69,798
+dessin « Do♯3 » @ 69,828
+texte « Do3 » @ 69,858
+dessin « Si2 » [coupé] @ 69,877
+dessin « Grille des notes : 37 notes » [coupé] @ 321,652
+texte « Gamme et accords ↓ » @ 294,918
+texte « Reprendre le tuto » @ 147,990
+texte « Recommencer le tuto » @ 441,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 116 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

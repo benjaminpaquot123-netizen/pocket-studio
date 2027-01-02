@@ -1,0 +1,49 @@
+Écran 85 (540x1170)
+icône (dossier ouvert) ✓ « मेरा प्रोजेक्ट 1 » @ 113,42
+bouton « सिंपल » @ 266,42
+bouton ● @ 351,42
+bouton ▶ « यह पार्ट » @ 423,42
+icône ⋮ @ 495,42
+bouton « 132 टेम्पो » @ 46,139
+bouton « ? » @ 495,139
+bouton « बेस Plaits » ⋮ @ 87,235
+icône ♪ « साउंड » @ 234,236
+bouton + «  ट्रैक » @ 379,236
+icône « पार्ट: A » ▾ @ 72,314
+bouton « बेस · बार 4/8 1 डॉटेड नोट दबाना बाकी है » @ 270,386
+texte « बार » @ 69,448
+bouton « 4 » @ 297,456
+dessin [coupé] @ 69,493
+dessin @ 69,504
+dessin @ 69,518
+dessin @ 69,532
+dessin @ 69,546
+dessin @ 69,560
+dessin @ 69,574
+dessin @ 69,588
+dessin @ 69,602
+dessin @ 69,616
+dessin @ 69,630
+dessin @ 69,644
+dessin @ 69,658
+dessin @ 69,672
+dessin [coupé] @ 69,684
+dessin [coupé] @ 297,589
+texte « बेस अध्याय 5/15 · स्टेप 4/4 · आसान » @ 198,740
+icône (liste) « अध्याय » @ 411,741
+icône ⌃ @ 483,741
+icône « तुम्हारी बारी: बार 4 के नोट्स दबाओ (आख़िर एक दर्जा ऊपर जाता है, फिर ऊपर कूदता है), फिर से “कॉपी”। पढ़ें » ⌃ @ 270,853
+icône ↶ « पूर्ववत करो » @ 68,951
+image ↷ @ 172,936
+bouton ▶ « गाना » @ 270,951
+texte « 132 टेम्पो » @ 374,951
+icône ⋮ « और » @ 478,951
+onglet (lignes et note) « मेरा गाना » @ 49,1050
+onglet (quatre carrés) « रिदम » @ 160,1050
+onglet (touches de piano) « कीबोर्ड » [sélectionné] @ 271,1050
+onglet (curseurs) « मिक्स » @ 381,1050
+onglet (trois points reliés) « शेयर करो » @ 491,1050
+texte « ●  REC » @ 310,1140
+texte « ✎  नोट करो » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « प्रतिक्रिया मोड » @ 137,1140

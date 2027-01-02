@@ -54,7 +54,7 @@ class RemixUnderstoodTest {
         compose.onNodeWithText("Partir de la mesure 3 de la chanson").assertIsDisplayed()
         assertFalse(layout("remix_start_bar").hasVisualOverflow)
         compose.onNodeWithTag("remix_keys").assertIsDisplayed()
-        compose.onNodeWithText("Tonalité : projet en Fa mineur, chanson en La mineur").assertExists()
+        compose.onNodeWithText("Tonalité : ton morceau en Fa mineur, la chanson en La mineur").assertExists()
         // The switch that fits the song to the project's tempo has its name before it is on.
         compose.onNodeWithTag("remix_follow_tempo_label").assertIsDisplayed()
         compose.onNodeWithText("Caler au tempo").assertExists()
@@ -67,7 +67,7 @@ class RemixUnderstoodTest {
         }
         compose.onNodeWithTag("song_info_${song.id}").assertExists()
         compose.onNodeWithText("0:40 · 120 BPM · La mineur").assertExists()
-        compose.onNodeWithText("Ton projet : 174 BPM · Fa mineur").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Ton morceau : 174 BPM · Fa mineur").performScrollTo().assertIsDisplayed()
     }
 
     @Test

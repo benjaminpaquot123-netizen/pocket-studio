@@ -21,11 +21,18 @@ class PlayStripLogicTest {
 
     @Test
     fun stoppedTheStripSaysWhereTheSongStarts() {
+        // Review G1 (tour 9): stopped, the strip says where ▶ starts, even while another part (B) is edited.
         assertEquals(PlayPosition("Intro", 1, 6), playPosition(song, playing = false, songIndex = -1, bar = -1, playFrom = 0, loopPart = false))
         assertEquals(PlayPosition("Refrain", 2, 6), playPosition(song, false, -1, -1, playFrom = 1, loopPart = false))
         assertEquals(PlayPosition("Intro", 6, 6), playPosition(song, false, -1, -1, playFrom = 2, loopPart = false))
-        // A start point gone with its part: the song's start.
         assertEquals(PlayPosition("Intro", 1, 6), playPosition(song, false, -1, -1, playFrom = 7, loopPart = false))
+        // A shown: the start point when it is one of its parts; a start picked on another part (« Jouer depuis… ») stays said.
+        val a = song.switchScene(0)
+        assertEquals(PlayPosition("Intro", 1, 6), playPosition(a, false, -1, -1, playFrom = 0, loopPart = false))
+        assertEquals(PlayPosition("Intro", 6, 6), playPosition(a, false, -1, -1, playFrom = 2, loopPart = false))
+        assertEquals(PlayPosition("Refrain", 2, 6), playPosition(a, false, -1, -1, playFrom = 1, loopPart = false))
+        // A start point gone with its part: the song's start.
+        assertEquals(PlayPosition("Intro", 1, 6), playPosition(a, false, -1, -1, playFrom = 7, loopPart = false))
         // « ⟳ Partie »: the scene shown, over its own bars.
         assertEquals(PlayPosition("Refrain", 1, 2, loop = true), playPosition(song, false, -1, -1, playFrom = 0, loopPart = true))
     }
@@ -50,11 +57,15 @@ class PlayStripLogicTest {
     @Test
     fun theEditorsSayWhichPartIsEditedAndWhenItLoops() {
         // Stopped, nothing to add.
-        assertEquals(PartHeaderUi("Partie : B · Refrain"), partHeader(song, playing = false, songPlaying = false, loopPart = false, armedBySelf = false))
+        // Tour 9, F103: B holds nothing yet, said as empty (its menu offers an empty part, not a copy).
+        assertEquals(PartHeaderUi("Partie : B · Refrain", empty = true), partHeader(song, playing = false, songPlaying = false, loopPart = false, armedBySelf = false))
         // The song plays and the screens follow it: a touch keeps the part.
         val following = partHeader(song, playing = true, songPlaying = true, loopPart = false, armedBySelf = false)
         assertEquals("Partie : B · Refrain", following.title)
-        assertTrue(following.note!!.contains("touche la grille"))
+        // Lot C18T-N7 (V1-239): « Le texte dit de toucher la grille : la grille est visible sur le même écran. » The note shows
+        // on screens without a grid too: « modifie cette partie » replaces « touche la grille ».
+        assertTrue(following.note!!, following.note!!.contains("modifie cette partie"))
+        assertFalse(following.note!!, following.note!!.contains("grille"))
         assertFalse(following.loop)
         // « ⟳ Partie » went on by itself (a hit touched): said, with the way back to the song.
         val armed = partHeader(song, playing = true, songPlaying = false, loopPart = true, armedBySelf = true)
@@ -65,7 +76,7 @@ class PlayStripLogicTest {
         assertTrue(loop.loop)
         assertTrue(loop.note!!.contains("⟳ Boucler"))
         // Without a song, « ⟳ Partie » means nothing: nothing said.
-        assertEquals(PartHeaderUi("Partie : A"), partHeader(Project(), playing = false, songPlaying = false, loopPart = true, armedBySelf = false))
+        assertEquals(PartHeaderUi("Partie : A", empty = true), partHeader(Project(), playing = false, songPlaying = false, loopPart = true, armedBySelf = false))
     }
 
     @Test

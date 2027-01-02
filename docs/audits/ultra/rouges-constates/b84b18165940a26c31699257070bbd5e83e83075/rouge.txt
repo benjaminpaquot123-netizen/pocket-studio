@@ -1,0 +1,43 @@
+com.pocketstudio.app.rhythm.P14KeptLevelTest#aPacksInstrumentKeepsTheVolumeISet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theTrackTakesTheNameOfMySound : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theMessageAboutTheNoteGoesOnceTheNoteIsSet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theVolumeOfADeletedTrackStaysGone : ROUGE
+java.lang.AssertionError: expected:<SynthPatch(values=[0.0, 0.0, 0.7, 0.5, 0.3, 0.5, 0.0, 0.0, 0.36, 0.2, 0.4, 0.0, 0.3, 0.3, 0.3, 0.05, 0.3, 0.8, 0.2, 0.5, 0.0, 0.12, 0.25, 0.6, 0.67, 0.35, 0.0, 0.0, 0.5833333, 0.0, 0.0, 0.0, 0.43, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 1.0, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.125])> but was:<SynthPatch(values=[0.0, 0.0, 0.7, 0.5, 0.3, 0.5, 0.0, 0.0, 0.36, 0.2, 0.4, 0.0, 0.3, 0.3, 0.3, 0.05, 0.3, 0.8, 0.2, 0.5, 0.0, 0.12, 0.25, 0.37, 0.67, 0.35, 0.0, 0.0, 0.5833333, 0.0, 0.0, 0.0, 0.43, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 1.0, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.125])>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.rhythm.P14KeptLevelTest.theVolumeOfADeletedTrackStaysGone(P14KeptLevelTest.kt:168)
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#aLibrarySoundAlsoKeptKeepsTheVolumeISet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theMessageAboutTheNoteGoesWithItsTrack : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#anotherSampledSoundKeepsTheVolumeISet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theVolumeOfAKeptSoundGoesWithIt : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theMessageAboutTheNoteDoesNotFollowOntoAnotherTrack : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#anotherSynthSoundKeepsTheVolumeISet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theVolumeISetComesBackAfterAnUndo : ROUGE
+java.lang.AssertionError: expected:<0.37> but was:<0.21>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:577)
+	at org.junit.Assert.assertEquals(Assert.java:701)
+	at com.pocketstudio.app.rhythm.P14KeptLevelTest.theVolumeISetComesBackAfterAnUndo(P14KeptLevelTest.kt:150)
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theVolumeOfAKeptSoundAlreadyThereGoesWithIt : ROUGE
+java.lang.AssertionError: expected:<SynthPatch(values=[0.0, 0.0, 0.7, 0.5, 0.3, 0.5, 0.0, 0.0, 0.36, 0.2, 0.4, 0.0, 0.3, 0.3, 0.3, 0.05, 0.3, 0.8, 0.2, 0.5, 0.0, 0.12, 0.25, 0.6, 0.67, 0.35, 0.0, 0.0, 0.5833333, 0.0, 0.0, 0.0, 0.43, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 1.0, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.125])> but was:<SynthPatch(values=[0.0, 0.0, 0.7, 0.5, 0.3, 0.5, 0.0, 0.0, 0.36, 0.2, 0.4, 0.0, 0.3, 0.3, 0.3, 0.05, 0.3, 0.8, 0.2, 0.5, 0.0, 0.12, 0.25, 0.21, 0.67, 0.35, 0.0, 0.0, 0.5833333, 0.0, 0.0, 0.0, 0.43, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 1.0, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.125])>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.rhythm.P14KeptLevelTest.theVolumeOfAKeptSoundAlreadyThereGoesWithIt(P14KeptLevelTest.kt:134)
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#aVolumeNeverSetIsTheSoundsOwn : VERT

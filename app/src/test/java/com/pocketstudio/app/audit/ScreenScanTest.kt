@@ -42,6 +42,7 @@ import java.lang.reflect.InvocationTargetException
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")
+@com.pocketstudio.app.GardeTransverse
 class ScreenScanTest(private val screen: String) {
     companion object {
         val SCREENS: Map<String, ScreenRegistry.Screen> by lazy { ScreenRegistry.screens().associateBy { it.id } }

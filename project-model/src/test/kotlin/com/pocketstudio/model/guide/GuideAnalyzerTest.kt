@@ -6,6 +6,7 @@ import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectJson
 import com.pocketstudio.model.StarterWizard
+import com.pocketstudio.model.asNewProject
 import com.pocketstudio.model.StarterWizard.Mood
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.withBeatsPerBar
@@ -234,5 +235,26 @@ class GuideAnalyzerTest {
         val unknown = GuideAnalyzer.analyze(build("techno").copy(style = "polka"))
         assertEquals(GuideParcours.GENERIC, unknown.parcours.style)
         assertEquals(GuideParcours.GENERIC, GuideLibrary.forProject(Project(style = GuideLibrary.ALERTS)).style)
+    }
+
+    /**
+     * L33 KICK-CORRIGE-3: a new project's automatic duck (the bass under the kick on the Musique bus) is not
+     * the learner's sidechain: the step « sidechain » holds only once the duck was set by hand.
+     */
+    @Test
+    fun theNewProjectAutomaticDuckIsNotTheLearnersSidechain() {
+        val styled = build("deep_house")
+        val auto = styled.copy(mixer = styled.mixer.copy(sidechainKey = -1, musicBus = null)).asNewProjectDuckOnly()
+        assertNotNull("the new project's duck", auto.mixer.musicBus)
+        assertFalse("the automatic duck validated the sidechain step", GuideFacts.of(auto).holds("sidechain", GuideRoles.SONG))
+        val byHand = auto.copy(mixer = auto.mixer.copy(musicBus = auto.mixer.musicBus!!.copy(depth = 0.2f, lowDepth = 0.6f)))
+        assertTrue("a duck set by hand", GuideFacts.of(byHand).holds("sidechain", GuideRoles.SONG))
+    }
+
+    /** The new project's duck alone (Project.withNewKick), on a song that already has notes and hits. */
+    private fun Project.asNewProjectDuckOnly(): Project {
+        val blank = Project().asNewProject()
+        val members = blank.mixer.musicBus!!.members
+        return copy(mixer = mixer.copy(sidechainKey = blank.mixer.sidechainKey, musicBus = blank.mixer.musicBus!!.copy(members = members)))
     }
 }

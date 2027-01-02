@@ -1,0 +1,3 @@
+parent: febe884d4df93f936b3532bf768fba9ac0ef63c4
+test: C18t35MoletteTest#theModWheelLinkedToASettingMovesIt
+rejoué : 2026-12-25, worktree jetable détaché à febe884d4, gradle-file.sh : « java.lang.AssertionError: the wheel linked to the volume does not move it » ; vert.xml : le même test sur fdad0a39d

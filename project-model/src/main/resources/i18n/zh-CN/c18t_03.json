@@ -1,0 +1,8 @@
+{
+  "L'écoute s'arrête à une minute : ce passage est plus long.": "试听在一分钟处停止：这个片段更长。",
+  "Le pad live %1$d : il tient maintenant « %2$s », il n'est pas remplacé.": "Live 打击垫 %1$d 现在是“%2$s”：不会被替换。",
+  "Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.": "Live 打击垫 %s 现在是其他声音：不会被替换。",
+  "Toutes les briques sont prises : chacune a déjà un passage, ou joue ta chanson dans le morceau.": "所有积木都已占用：每块都已有片段，或在作品中播放你的歌曲。",
+  "Plus de brique libre pour le dernier bout.": "没有空闲积木放最后一段了。",
+  "Plus de brique libre pour les %d derniers bouts.": "没有空闲积木放最后 %d 段了。"
+}

@@ -1,0 +1,33 @@
+Écran 115 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » [sélectionné] @ 60,240
+onglet (curseurs) « Mix » @ 60,300
+onglet « Live » (neuf points) [coupé] @ 60,345
+onglet « Batterie 16 pads » @ 199,183
+onglet « Voix Micro » @ 330,183
+onglet « Remix Séparer » @ 460,183
+bouton « Basse Plaits » @ 588,183
+bouton « Accords Pluck » ⋮ @ 735,183
+icône ♪ « Son » @ 880,183
+bouton « Effets » @ 1006,183
+bouton «  Piste » + [coupé] @ 1123,183
+icône → @ 1182,183
+texte « Force » [coupé] @ 183,224
+texte « Touche une case : ajoute une note. Touche une note : l'enlève ; si elle est choisie, il faut deux touches : « Aucune », puis la note. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force. » [coupé] @ 660,330
+icône « À toi : crée la piste Accords (son « Pluck », un pluck court, écho dub), puis écris la mesure 1 : deux stabs de Fa mineur, à côté des temps (pas 4 et 11). Lire » ⌃ @ 564,432
+icône ⌃ @ 1143,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

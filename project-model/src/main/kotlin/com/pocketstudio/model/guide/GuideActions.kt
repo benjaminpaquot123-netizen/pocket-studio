@@ -7,6 +7,7 @@ import com.pocketstudio.model.Channel
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Insert
 import com.pocketstudio.model.LoudnessTarget
+import com.pocketstudio.model.MidiMapping
 import com.pocketstudio.model.LoudnessTargets
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.MusicBus
@@ -23,7 +24,9 @@ import com.pocketstudio.model.Layers
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
 import com.pocketstudio.model.freeInsertSlot
+import com.pocketstudio.model.insertsOf
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.newScene
 import com.pocketstudio.model.longFxLimitNotice
 import com.pocketstudio.model.longFxOverLimit
 import com.pocketstudio.model.withoutStaleInsertLanes
@@ -120,7 +123,8 @@ object GuideActions {
      * with that option (refused for good when the action says so), its changes in the history as one
      * group ([GuideChange.id]). Unchanged when there is no such card or option; unchanged with a
      * [GuideOutcome.problem] when the option finds nothing to change or would go past the engine's
-     * long effects ([com.pocketstudio.model.longFxOverLimit]).
+     * long effects ([com.pocketstudio.model.longFxOverLimit]). T17-62: a card none of whose options has anything to
+     * change is passed over ([GuideStatus.SKIPPED]), its [GuideOutcome.problem] saying so.
      */
     fun tryApply(p: Project, cardId: String, optionId: String, at: Long, parcours: GuideParcours = GuideLibrary.forProject(p)): GuideOutcome {
         val card = cardOf(p, cardId, parcours) ?: return GuideOutcome(p)
@@ -134,7 +138,7 @@ object GuideActions {
         if (!action.edits && action.type != GuideAction.REFUSE && !isAlert(card.id) && p.guide.statusOf(card.id) == GuideStatus.DONE) return GuideOutcome(p)
         val keys = if (isAlert(card.id)) GuideFacts.of(p).list.firstOrNull { it.id == card.id.removePrefix("alert.") }?.tracks else null
         val edited = if (action.edits) perform(p, card, action, keys) ?: return GuideOutcome(p, tr("Plus de place pour une courbe : le morceau en a déjà 16.")) else p
-        if (action.edits && edited == p) return GuideOutcome(p, tr("Rien à changer ici : la piste n'a pas cet effet ou il est déjà réglé."))
+        if (action.edits && edited == p) return nothingToChange(p, card, option, at, parcours)
         edited.mixer.longFxOverLimit(p.mixer)?.let { return GuideOutcome(p, longFxLimitNotice(it)) }
         // The edit's own state (« Placer chaque piste » moves the measures with the faders), its baseline from before.
         val base = edited.guide.withBase(p, parcours)
@@ -147,6 +151,27 @@ object GuideActions {
         if (action.type == GuideAction.REFUSE) state = state.withRefusal(card.id, "", at)
         state = state.copy(seen = seenAfter(state.seen, p, edited, card))
         return GuideOutcome(edited.copy(guide = state))
+    }
+
+    /** Actions on the song's parts (its Breaks, its verses, the ends of its parts), not on a track's effects. */
+    private val ON_THE_SONG = setOf(GuideAction.SUBTRACT, GuideAction.CURVE, GuideAction.FILL, GuideAction.MUTE)
+
+    /**
+     * T17-62: [option] of [card] has nothing to change: said as it is (the part the song does not have, or the
+     * effect). When no other option of the card has either, the card is passed over: the Guide does not stay on
+     * it. An alert, one effect put aside or back, or a card
+     * the song's plan does not offer, is left as it is. « Ailleurs ? » does not count: reusing or copying is no step of the plan.
+     */
+    private fun nothingToChange(p: Project, card: GuideCard, option: GuideProposal, at: Long, parcours: GuideParcours): GuideOutcome {
+        val why = if (option.action.type in ON_THE_SONG) tr("Rien à changer ici : le morceau n'a pas la partie qu'il faut, ou c'est déjà fait.")
+        else tr("Rien à changer ici : la piste n'a pas cet effet ou il est déjà réglé.")
+        val another = card.proposals.any { o ->
+            o.id != option.id && !p.guide.refused(card.id, o.id) && o.action.edits && (o.action.type == GuideAction.BALANCE || perform(p, card, o.action)?.let { it != p } == true)
+        }
+        // A card that does not go with the song (no drums at all) is not a step the Guide would stay on.
+        val step = GuideFacts.of(p).let { facts -> card.applicable.all { facts.holds(it, card.target) } }
+        if (!step || another || isAlert(card.id) || isDynamic(option.id) || p.guide.statusOf(card.id).settled) return GuideOutcome(p, why)
+        return GuideOutcome(skip(p, card.id, at, parcours = parcours), why + " " + tr("Le Guide passe à la suite."))
     }
 
     /** Card [cardId] passed over (« Sauter »); [forever]: refused, never offered again. An alert is only put off (or refused). */
@@ -218,6 +243,7 @@ object GuideActions {
             if (q.automation.size + removed.size > AutomationLane.MAX_LANES) return GuideOutcome(p, tr("Trop de courbes dans le morceau pour ramener celle-ci."))
             q = q.copy(automation = q.automation + removed)
         }
+        q = knobsBack(p, q, group)
         val history = p.guide.history.map { if (it.id == id) it.copy(reverted = true) else it }
         return GuideOutcome(q.copy(guide = p.guide.copy(history = history, lastUsed = maxOf(p.guide.lastUsed, at))))
     }
@@ -238,7 +264,8 @@ object GuideActions {
         if (p.song.any { it.scene == i || i in it.play.values }) return null
         val all = p.allScenes
         if (i !in all.indices || i == p.scene) return null
-        return p.copy(scenes = all.mapIndexed { k, s -> if (k == i) Scene() else s }, automation = p.automation.map { it.copy(sceneValues = it.sceneValues - i) }).syncScenes()
+        return p.copy(scenes = all.mapIndexed { k, s -> if (k == i) p.newScene() else s }, automation = p.automation.map { it.copy(sceneValues = it.sceneValues - i) },
+            metreBefore = p.metreBefore.movedBy { k -> k.takeIf { it != i } }).syncScenes()
     }
 
     /** A free note on the song (or on track [track]). */
@@ -367,7 +394,12 @@ object GuideActions {
             }
             else -> c
         }
-        return if (next == c) p else withStrip(p, t.channel, next)
+        if (next == c) return p
+        // C18T-73: a learned knob left on a free slot does not take the effect put there.
+        val knobs = p.midiMap.movedOn(t.channel) { slot ->
+            slot.takeIf { c.inserts.getOrNull(it)?.effect != EffectType.NONE || next.inserts.getOrNull(it)?.effect == EffectType.NONE }
+        }
+        return withStrip(p, t.channel, next).let { if (knobs == p.midiMap) it else it.copy(midiMap = knobs) }
     }
 
     /** The actions on a track's strip (the bass's reach its Basse 2 too). */
@@ -431,7 +463,10 @@ object GuideActions {
                 (listOf(cut) + c.inserts.filterIndexed { i, _ -> i != free }).take(Mixer.INSERTS)
             }
             q = withStrip(q, t.channel, c.copy(inserts = inserts))
-            if (eq < 0) q = q.copy(automation = shiftedLanes(q, t.channel, c.inserts.indexOfFirst { it.effect == EffectType.NONE }))
+            if (eq < 0) {
+                val free = c.inserts.indexOfFirst { it.effect == EffectType.NONE }
+                q = q.copy(automation = shiftedLanes(q, t.channel, free), midiMap = q.midiMap.movedOn(t.channel) { slot -> if (slot < free) slot + 1 else slot.takeIf { it != free } })
+            }
         }
         return q
     }
@@ -440,6 +475,43 @@ object GuideActions {
     private fun shiftedLanes(p: Project, ch: Int, free: Int) = p.automation.map { l ->
         val t = l.target
         if (t.kind == AutoTarget.INSERT_PARAM && t.ch == ch && t.slot < free) l.copy(target = t.copy(slot = t.slot + 1)) else l
+    }
+
+    /** The learned knobs of strip [ch]'s effects, each at the slot [to] gives for its own (null: its effect is gone, the knob with it). */
+    private fun List<MidiMapping>.movedOn(ch: Int, to: (Int) -> Int?): List<MidiMapping> = mapNotNull { m ->
+        val t = m.target
+        if (t.kind != AutoTarget.INSERT_PARAM || t.ch != ch) m else to(t.slot)?.let { if (it == t.slot) m else m.copy(target = t.copy(slot = it)) }
+    }
+
+    /**
+     * [q] (the changes of [group] of [p] brought back) with the learned knobs of [p] on the effects they
+     * were learned on: moved back where a low cut had pushed the chain down a slot, dropped where the
+     * effect went. The curves have their own way back (their lines in the history).
+     */
+    private fun knobsBack(p: Project, q: Project, group: List<GuideChange>): Project {
+        var knobs = q.midiMap
+        // S-73-3: a chain copied by hand puts other effects there, even of the same kind; the Guide only sets the one it finds.
+        val copied = group.any { it.origin == GuideChange.USER }
+        for (ch in knobs.mapNotNull { m -> m.target.ch.takeIf { m.target.kind == AutoTarget.INSERT_PARAM } }.distinct()) {
+            val now = p.insertsOf(ch)
+            val was = q.insertsOf(ch)
+            if (now == was) continue
+            val free = pushedDown(now, was, group, ch)
+            knobs = knobs.movedOn(ch) { slot ->
+                if (free != null) when { slot == 0 -> null; slot <= free -> slot - 1; else -> slot }
+                else slot.takeIf { if (copied) now.getOrNull(it) == was.getOrNull(it) else now.getOrNull(it)?.type == was.getOrNull(it)?.type }
+            }
+        }
+        return if (knobs == q.midiMap) q else q.copy(midiMap = knobs)
+    }
+
+    /** The slot that was free in [was] when chain [now] is the same one behind a new low cut ([lowCuts]), else null. */
+    private fun pushedDown(now: List<Insert>, was: List<Insert>, group: List<GuideChange>, ch: Int): Int? {
+        // A chain copied by hand is another chain, even when it looks like that one behind a cut.
+        if (group.any { it.origin == GuideChange.USER } || group.none { it.field == "${SLOT}0" && GuideTrack.channelOf(it.track) == ch }) return null
+        if (now.firstOrNull()?.effect != EffectType.PARAM_EQ) return null
+        val free = was.indexOfFirst { it.effect == EffectType.NONE }
+        return free.takeIf { it > 0 && now.size == was.size && (0 until it).all { i -> now[i + 1] == was[i] } && (it + 1 until was.size).all { i -> now[i] == was[i] } }
     }
 
     /** Each track at its place: the low end and the voice in the centre, the others a little apart, one side then the other. */
@@ -526,7 +598,10 @@ object GuideActions {
         val source = tracks.firstOrNull { it.key == from }?.let { strip(p, it) } ?: return GuideOutcome(p)
         val target = tracks.firstOrNull { it.key == to }?.takeIf { it.key != from } ?: return GuideOutcome(p)
         val c = strip(p, target) ?: return GuideOutcome(p)
-        val edited = withStrip(p, target.channel, c.copy(inserts = source.inserts, sends = source.sends)).withoutStaleInsertLanes(p)
+        val copied = withStrip(p, target.channel, c.copy(inserts = source.inserts, sends = source.sends)).withoutStaleInsertLanes(p)
+        // S-73-3: another effect of the same kind is not the one a knob was learned on.
+        val knobs = copied.midiMap.movedOn(target.channel) { slot -> slot.takeIf { c.inserts.getOrNull(it) == source.inserts.getOrNull(it) } }
+        val edited = if (knobs == copied.midiMap) copied else copied.copy(midiMap = knobs)
         if (edited == p) return GuideOutcome(p, tr("Cette piste a déjà la même chaîne."))
         edited.mixer.longFxOverLimit(p.mixer)?.let { return GuideOutcome(p, longFxLimitNotice(it)) }
         return GuideOutcome(withTrackEdit(p, edited, at))

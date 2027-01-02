@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.remix.P09EcouteTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T23:35:25.004Z" hostname="vm" time="5.596">
+  <properties/>
+  <testcase name="aSongThatCannotBeReadGivesTheSoundBack" classname="com.pocketstudio.app.remix.P09EcouteTest" time="4.552"/>
+  <testcase name="aRefusedSoundIsSaid" classname="com.pocketstudio.app.remix.P09EcouteTest" time="0.127"/>
+  <testcase name="anotherSongKeepsTheSound" classname="com.pocketstudio.app.remix.P09EcouteTest" time="0.063"/>
+  <testcase name="aSeparatedSongKeepsItsWholeName" classname="com.pocketstudio.app.remix.P09EcouteTest" time="0.206"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

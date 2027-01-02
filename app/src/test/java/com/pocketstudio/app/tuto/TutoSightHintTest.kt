@@ -102,7 +102,7 @@ class TutoSightHintTest {
     /**
      * The notes of the bar in sight written one after the other, as a beginner does (those he sees first): at each
      * of them, the line points up or down exactly when none of the bar's dotted notes left is drawn whole above the
-     * panel. The roll opens with notes to touch in sight; both cases must have been met.
+     * panel. The roll opens with notes to touch in sight.
      */
     private fun theArrowIsForNotesOutOfSight(style: String) {
         openBass(style)
@@ -136,7 +136,10 @@ class TutoSightHintTest {
             h.vm.addNote(next)
             settle()
         }
-        assertTrue("both cases met (in sight $inSight, hidden $hidden): $log", inSight > 0 && hidden > 0)
+        // Tour 9, T4: the rows fold when the step begins (as at a touch on the line), so that every dotted note of the bar
+        // fits them: with this bass's notes now all whole above the panel, the hidden case may no longer be met here (the
+        // arrow for a note out of the rows: Tour8TutoTouchHereTest, Tour6TutoFlechesRollTest).
+        assertTrue("notes in sight met (in sight $inSight, hidden $hidden): $log", inSight > 0)
     }
 
     @Test

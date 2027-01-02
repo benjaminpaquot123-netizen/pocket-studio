@@ -80,7 +80,8 @@ class SongGuideTest {
         assertTrue(pages.size >= 3)
         pages.drop(1).forEach { assertTrue(it.title, it.lines.size in 1..3) }
         assertTrue(pages.all { it.lines.isNotEmpty() })
-        assertTrue(all.contains("tout le morceau") && all.contains("« ⟳ Boucler », juste sous ▶"))
+        // V2-327: « Je lis dans la visite rapide où sont ▶, ↶ et ↷ sur mon écran, et ce que joue chaque ▶. » (two named ▶, 2026-11-11).
+        assertTrue(all.contains("« ▶ le morceau », à côté de ↶ ↷, joue tout le morceau") && all.contains("« ▶ cette partie », tout en haut"))
         assertTrue(all.contains("Intro → Couplet → Pré-refrain → Refrain → Post-refrain → Couplet → Pré-refrain → Refrain → Pont → Refrain → Fin : environ "))
         // The Pont is the song's fourth part, and the drop before each Refrain is told.
         assertTrue(first.lines.any { it.startsWith("D · Pont") })
@@ -102,7 +103,8 @@ class SongGuideTest {
         assertTrue(clubPages.flatMap { it.lines }.none { it.contains("ligne 303") })
         val withAcid = StarterWizard.planFor(house, house.lines.map { it.role }.toSet(), setOf(StarterWizard.Part.Bass, StarterWizard.Part.Pad), true)
         assertTrue(songGuide("House", withAcid, inKey = true, acid = true).flatMap { it.lines }.any { it.startsWith("Acide : ta ligne 303 joue dans Groove et Drop.") })
-        assertTrue(songSummary(house, club).startsWith("Intro → Groove → Montée → Drop → Break → Montée → Drop → Fin"))
+        // P-04, V2-408 « Le plan de mon morceau est celui du résumé. »: the song plays its Intro again, then its « Fin ».
+        assertTrue(songSummary(house, club).startsWith("Intro → Groove → Montée → Drop → Break → Montée → Drop → Intro → Fin"))
     }
 
     @Test

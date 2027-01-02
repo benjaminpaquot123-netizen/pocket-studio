@@ -80,6 +80,8 @@ class SongArrangementTest {
         assertEquals(3, vm.project.value.song[1].repeats)
         vm.removeSongPart(3)
         assertEquals(listOf(2, 2, 1, 1), vm.songScenes())
+        // Report 0.22.1-6: a part gone with no trace. Every removal is written in the journal.
+        assertTrue(com.pocketstudio.app.report.AppLog.dump().lines().takeLast(5).any { it.contains("Partie 4 retirée (5 parties → 4)") })
         // Each edit undoes on its own, in reverse.
         vm.undo(); assertEquals(listOf(2, 2, 1, 0, 1), vm.songScenes())
         vm.undo(); assertEquals(listOf(2, 1, 0, 1), vm.songScenes()); assertEquals(3, vm.project.value.song[0].repeats)
@@ -335,7 +337,10 @@ class SongArrangementTest {
                 SongPart(0, 1, play = mapOf(SongPart.ACID to 1), from = mapOf(SongPart.DRUMS to 1), bars = 3),
             ),
         ).sanitized()
+        // L01, REV-154: the wait for a lone touch is the double-tap timeout the screen itself uses, not a fixed delay.
+        var doubleTap = 0L
         compose.setContent {
+            doubleTap = androidx.compose.ui.platform.LocalViewConfiguration.current.doubleTapTimeoutMillis
             PocketStudioTheme {
                 com.pocketstudio.app.session.TimelineScreen(
                     com.pocketstudio.app.session.TimelineUi(
@@ -359,7 +364,8 @@ class SongArrangementTest {
         val inDrums = with(compose.density) { androidx.compose.ui.geometry.Offset(16.dp.toPx(), 32.dp.toPx()) }
         compose.onNodeWithTag("timeline_grid").performTouchInput { click(inDrums) }
         // Phase 36: two touches on a clip open it, so one touch waits to know it is alone.
-        compose.mainClock.advanceTimeBy(600)
+        assertTrue("the screen's double-tap timeout read", doubleTap > 0)
+        compose.mainClock.advanceTimeBy(doubleTap + 1)
         compose.waitForIdle()
         assertEquals(listOf("0 drums"), toggled)
         // A long press: the clip's actions, then « Changer de scène… ».
@@ -499,7 +505,7 @@ class SongArrangementTest {
             ),
         )
         // The song comes first and shows the section names.
-        compose.onNodeWithTag("part_play_0").assertTextContains("A · Intro", substring = true)
+        compose.onNodeWithTag("part_open_0").assertTextContains("A · Intro", substring = true)
         compose.onNodeWithTag("part_play_1").performClick()
         compose.onNodeWithTag("part_menu_1").performClick()
         compose.onNodeWithTag("part_up_1").performClick()
@@ -512,6 +518,7 @@ class SongArrangementTest {
         compose.onNodeWithTag("pick_scene_1").performClick()
         compose.onNodeWithTag("part_menu_2").performClick()
         compose.onNodeWithTag("part_remove_2").performClick()
+        compose.onNodeWithTag("part_remove_confirm_2").performScrollTo().performClick()
         assertEquals(listOf("play 1", "move 1 0", "move 0 1", "dup 2", "insert 1 1", "remove 2"), calls)
     }
 

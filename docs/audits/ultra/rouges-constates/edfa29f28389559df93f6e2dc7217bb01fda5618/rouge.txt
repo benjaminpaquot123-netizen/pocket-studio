@@ -1,0 +1,3 @@
+parent: c9100dd0699b8d24f4194947887c2303bf53c945
+test: C18t59ReviewTest#theSubLeftOutAloneDoublesItsBassAgain
+rejoué : 2026-12-24, worktree jetable détaché à c9100dd06, gradle-file.sh : « java.lang.AssertionError: expected:<[]> but was:<[tech_house Sad, dnb Sad, dnb Jazz, dnb Epic, dnb House, jump_up Epic, jump_up House, afro_house Pop, afro_house Jazz, afro_house House, speed_garage E » ; vert.xml : le même test sur edfa29f28

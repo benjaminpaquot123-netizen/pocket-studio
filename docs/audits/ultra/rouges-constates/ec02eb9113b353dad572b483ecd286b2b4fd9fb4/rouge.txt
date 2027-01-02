@@ -1,0 +1,3 @@
+parent: 058701715df8a7452b37b837b5ec5f8c4d498406
+test: RepDemoTrackBarTest#aLongPressOnAnotherTrackLeavesMineChosen
+rejoué : 2026-12-31T02:27:03.024Z, dans l'arbre de travail au contenu exact de 058701715df8a7452b37b837b5ec5f8c4d498406 (commité juste après), gradle-file.sh : « nothing chosen by the press expected:<[]> but was:<[select 1]> » ; vert.xml : le même test, vert, sur le contenu de ec02eb9113b353dad572b483ecd286b2b4fd9fb4

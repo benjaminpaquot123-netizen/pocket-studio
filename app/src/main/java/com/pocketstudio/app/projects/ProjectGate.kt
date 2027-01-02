@@ -1,6 +1,8 @@
 package com.pocketstudio.app.projects
 
 import android.app.Application
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,8 +14,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -84,8 +91,49 @@ class ProjectOpeningViewModel(app: Application) : AndroidViewModel(app) {
 fun ProjectGate(content: @Composable () -> Unit) {
     val opening: ProjectOpeningViewModel = viewModel()
     val ready by opening.ready.collectAsStateWithLifecycle()
+    BackWhileOpening(ready)  // before the screens: what they do of Back comes first
     if (ready) content() else OpeningScreen()
 }
+
+/**
+ * REP-ETAGE-1B: a song just made or chosen rebuilds the screens, and none of them is there to take Back while it is read:
+ * Android then closed the app (« Retour » from a new song, meant for the home screen). Back is held meanwhile, and given
+ * once to the screens as soon as one of them takes it. The app just started, nothing of it seen yet: Back leaves it.
+ */
+@Composable
+private fun BackWhileOpening(ready: Boolean) {
+    val dispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher ?: return
+    var screensSeen by rememberSaveable { mutableStateOf(false) }  // kept through the rebuild another song brings
+    val hold = remember {
+        object : OnBackPressedCallback(enabled = screensSeen) {
+            var asked = false
+            override fun handleOnBackPressed() { asked = true }
+        }
+    }
+    DisposableEffect(dispatcher) {
+        dispatcher.addCallback(hold)
+        onDispose { hold.remove() }
+    }
+    LaunchedEffect(ready) {
+        if (!ready) return@LaunchedEffect
+        screensSeen = true
+        if (!hold.isEnabled) return@LaunchedEffect
+        // The studio's own Back is set a few frames after its first one (its window's focus, what is open over it).
+        repeat(BACK_FRAMES) {
+            withFrameNanos { }
+            hold.isEnabled = false
+            if (dispatcher.hasEnabledCallbacks()) {
+                if (hold.asked) dispatcher.onBackPressed()
+                return@LaunchedEffect
+            }
+            hold.isEnabled = true
+        }
+        // A window over the screens has its own Back (the assistant, a sheet): the one held is dropped, the app stays.
+        hold.isEnabled = false
+    }
+}
+
+private const val BACK_FRAMES = 60
 
 @Composable
 private fun OpeningScreen() {

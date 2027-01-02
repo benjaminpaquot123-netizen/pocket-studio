@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-30T17:41:48.207Z" hostname="vm" time="41.966">
+  <properties/>
+  <testcase name="aWholeLineIsReadAt130" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="19.332"/>
+  <testcase name="aWholeLineIsReadAt150" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.881"/>
+  <testcase name="aFailedSaveStaysReadAt130" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.729"/>
+  <testcase name="aFailedSaveStaysReadAt150" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.805"/>
+  <testcase name="aFailedSaveStaysReadAt200" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.311"/>
+  <testcase name="theTemposUndoStaysTouchableAt130" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.395"/>
+  <testcase name="theTemposUndoStaysTouchableAt150" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.311"/>
+  <testcase name="theTemposUndoStaysTouchableAt200" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.337"/>
+  <testcase name="theRunningTakesStopStaysTouchableAt200" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.161"/>
+  <testcase name="theFoldedStripComesBackWithCompris" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.037"/>
+  <testcase name="overTheCutTheMessageKeepsItsCardInTheCompleteMode" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="2.203"/>
+  <testcase name="theCrashLineStaysTouchableAt150" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.043"/>
+  <testcase name="overTheCutTheMessageKeepsItsCard" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.865"/>
+  <testcase name="theEmptyTakeStaysReadAt200" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.156"/>
+  <testcase name="theTakesChoiceStaysTouchableAt200" classname="com.pocketstudio.app.ui.RepRestesEcransNoticeBarsTest" time="1.096"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.aWholeLineIsReadAt150
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.aFailedSaveStaysReadAt130
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.aFailedSaveStaysReadAt150
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.aFailedSaveStaysReadAt200
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.theTemposUndoStaysTouchableAt130
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.theFoldedStripComesBackWithCompris
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.overTheCutTheMessageKeepsItsCardInTheCompleteMode
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.theCrashLineStaysTouchableAt150
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.overTheCutTheMessageKeepsItsCard
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.theEmptyTakeStaysReadAt200
+BenchPristine: Compose's state pump revived before RepRestesEcransNoticeBarsTest.theTakesChoiceStaysTouchableAt200
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

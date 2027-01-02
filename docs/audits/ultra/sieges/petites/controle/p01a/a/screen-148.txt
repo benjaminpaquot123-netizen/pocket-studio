@@ -1,0 +1,5 @@
+Écran 148 (588x1278)
+texte « Gamme et accords » @ 198,513
+texte « La tonalité du morceau (par exemple La mineur) et les accords qui vont avec. Le clavier montre les notes qui sonnent juste ; verrouillé, il ne joue plus qu'elles. » @ 294,621
+texte « ▶ Écouter un exemple » @ 283,753
+texte « Compris » @ 489,753

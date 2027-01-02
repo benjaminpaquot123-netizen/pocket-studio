@@ -16,7 +16,6 @@
   "Ce pad boucle sur": "이 패드의 루프 길이",
   "%d pas": "%d스텝",
   "Comme la boucle": "루프와 같게",
-  "Polyrythme : ce pad repart tous les %d pas, les autres tous les %d.": "폴리리듬: 이 패드는 %d스텝마다, 나머지는 %d스텝마다 다시 시작해요.",
   "Chance de jouer": "재생 확률",
   "Accords du morceau": "곡 코드",
   "Tonalité : %s. Les pistes qui suivent changent avec les accords, dans toutes les parties.": "키: %s. 코드를 따라가는 트랙은 모든 파트에서 코드와 함께 바뀌어요.",

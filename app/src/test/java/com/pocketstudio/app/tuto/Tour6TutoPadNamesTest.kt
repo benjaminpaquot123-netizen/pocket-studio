@@ -13,6 +13,7 @@ import org.junit.Test
  * 「バスドラム類」). Each pad a consigne names between quotes is a pad's shown name (the kit's, [DrumKitInfo.names],
  * or a studio voice's, RhythmScreen.padVoiceName), and each translation names it as that language's pad does.
  */
+@com.pocketstudio.app.GardeTransverse
 class Tour6TutoPadNamesTest {
     @After
     fun end() { I18n.lang = Lang.FR }

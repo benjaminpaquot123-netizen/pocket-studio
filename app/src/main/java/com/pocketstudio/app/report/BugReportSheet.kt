@@ -23,9 +23,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -72,6 +74,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
@@ -104,7 +107,7 @@ class BugReportUi(
     val shots: List<ShotUi> = emptyList(),
     val maxShots: Int = BugReportViewModel.MAX_ADDED,
     val attachProject: Boolean = false,
-    /** The open project's name (null: none, no « Joindre le projet »). */
+    /** The open project's name (null: none, no « Joindre le morceau »). */
     val projectName: String? = null,
     /** Reporting the previous session's crash. */
     val crash: Boolean = false,
@@ -125,6 +128,8 @@ class BugReportActions(
     /** « Prendre une capture »: the sheet hides, the 📸 chip waits. */
     val takePicture: () -> Unit = {},
     val remove: (Long) -> Unit = {},
+    /** The previous session's crash taken out of the report. */
+    val removeCrash: () -> Unit = {},
     /** « Voir le rapport » / « Masquer le rapport ». */
     val togglePreview: () -> Unit = {},
     val share: () -> Unit = {},
@@ -163,8 +168,11 @@ fun BugReportContent(ui: BugReportUi, actions: BugReportActions, modifier: Modif
                 Icon(Icons.Filled.Warning, contentDescription = null, tint = Neon.Amber)
                 Text(
                     tr("L'appli s'est fermée d'un coup la dernière fois : ce qui s'est passé avant est joint."),
-                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 10.dp),
+                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).padding(start = 10.dp),
                 )
+                IconButton(onClick = actions.removeCrash, modifier = Modifier.testTag("bug_crash_remove")) {
+                    Icon(Icons.Filled.Close, contentDescription = tr("Retirer"), tint = Neon.TextSecondary)
+                }
             }
         }
         OutlinedTextField(
@@ -203,7 +211,7 @@ fun BugReportContent(ui: BugReportUi, actions: BugReportActions, modifier: Modif
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         ui.projectName?.let { name ->
-            SwitchRow(tr("Joindre le projet"), tr("« %s » : le fichier du morceau, sans ses sons", name), ui.attachProject, actions.setAttachProject, "bug_attach_project")
+            SwitchRow(tr("Joindre le morceau"), tr("« %s » : le fichier du morceau, sans ses sons", name), ui.attachProject, actions.setAttachProject, "bug_attach_project")
         }
         // What leaves the phone, said plainly before anything does.
         Column(
@@ -309,7 +317,12 @@ fun BugReportSheet(ui: BugReportUi, actions: BugReportActions) {
  */
 @Composable
 fun CaptureChip(capture: () -> Unit, cancel: () -> Unit) {
-    val lift = with(LocalDensity.current) { 96.dp.roundToPx() }
+    // V2-370 (lot P-06): above the bar at the thumb (48 dp) and the tabs (80 dp, about 100 with the biggest letters, drawn
+    // over the system's own bar). Lying down there is neither.
+    val density = LocalDensity.current
+    val upright = LocalConfiguration.current.let { it.screenHeightDp >= it.screenWidthDp }
+    val system = WindowInsets.navigationBars.getBottom(density)
+    val lift = with(density) { (if (upright) 160.dp else 96.dp).roundToPx() } + system
     ScaledPopup(alignment = Alignment.BottomCenter, offset = IntOffset(0, -lift), properties = PopupProperties(focusable = false)) {
         CaptureChipContent(capture, cancel)
     }
@@ -381,11 +394,11 @@ fun bugSummary(s: BugReportState, projectName: String?): List<String> = buildLis
         },
     )
     // Always in report.md, ticked or not: said plainly.
-    if (projectName != null) add(tr("Le nom et les réglages du projet ouvert (style, tempo, position)"))
+    if (projectName != null) add(tr("Le nom et les réglages du morceau ouvert (style, tempo, position)"))
     if (s.crash != null) add(tr("Le rapport du plantage de la dernière fois"))
     val shots = (if (s.attachAuto && s.autoShot != null) 1 else 0) + s.shots.size
     if (shots > 0) add(tr("Captures d'écran : %d", shots))
-    if (s.attachProject && projectName != null) add(tr("Le projet « %s » (sans ses sons)", projectName))
+    if (s.attachProject && projectName != null) add(tr("Le morceau « %s » (sans ses sons)", projectName))
 }
 
 /**
@@ -403,7 +416,10 @@ fun BugReportHost(vm: BugReportViewModel, projectName: String?) {
         withFrameNanos { }
         vm.opened(captureScreen(view))
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(BugReportViewModel.MAX_ADDED)) { uris -> vm.picked(uris) }
+    // The picker offers only the places left (Android's multiple picker needs 2 at least).
+    val slots = pickerSlots(BugReportViewModel.MAX_ADDED - s.shots.size)
+    val pickMany = rememberLauncherForActivityResult(remember(slots) { ActivityResultContracts.PickMultipleVisualMedia(slots.coerceAtLeast(2)) }) { uris -> vm.picked(uris) }
+    val pickOne = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> vm.picked(listOfNotNull(uri)) }
     if (s.capturing) {
         CaptureChip(capture = { vm.captured(captureScreen(view)) }, cancel = vm::cancelCapture)
     }
@@ -426,10 +442,14 @@ fun BugReportHost(vm: BugReportViewModel, projectName: String?) {
         BugReportActions(
             setText = vm::setText, setAttachAuto = vm::setAttachAuto, setAttachProject = vm::setAttachProject,
             addPicture = {
-                runCatching { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                val request = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                runCatching { if (slots >= 2) pickMany.launch(request) else if (slots == 1) pickOne.launch(request) }
                     .onFailure { Journal.error("sélecteur de photos", it) }
             },
-            takePicture = vm::startCapture, remove = vm::remove, togglePreview = vm::togglePreview, share = vm::share, copy = vm::copyText, close = vm::close,
+            takePicture = vm::startCapture, remove = vm::remove, removeCrash = vm::removeCrash, togglePreview = vm::togglePreview, share = vm::share, copy = vm::copyText, close = vm::close,
         ),
     )
 }
+
+/** How many pictures the photo picker offers when [roomLeft] places are left (0: it does not open). */
+internal fun pickerSlots(roomLeft: Int): Int = roomLeft.coerceIn(0, BugReportViewModel.MAX_ADDED)

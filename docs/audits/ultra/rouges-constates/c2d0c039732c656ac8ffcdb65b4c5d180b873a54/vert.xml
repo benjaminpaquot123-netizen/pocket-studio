@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.T1812DrumStepsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:40:31.582Z" hostname="vm" time="8.945">
+  <properties/>
+  <testcase name="theDrumGridHoldsStillBetweenTouches" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="6.692"/>
+  <testcase name="aHitRolledThenPlaceSetsThatHit" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.382"/>
+  <testcase name="theHitsSliderStillComesInSight" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.336"/>
+  <testcase name="aHitTakenAwayLeavesNoSlider" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.271"/>
+  <testcase name="aHitTouchedThenPlaceSetsThatHit" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.252"/>
+  <testcase name="aHitHeldThenPlaceSetsThatHit" classname="com.pocketstudio.app.rhythm.T1812DrumStepsTest" time="0.456"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812DrumStepsTest.aHitRolledThenPlaceSetsThatHit
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.theHitsSliderStillComesInSight
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.aHitTakenAwayLeavesNoSlider
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.aHitTouchedThenPlaceSetsThatHit
+BenchPristine: Compose's state pump revived before T1812DrumStepsTest.aHitHeldThenPlaceSetsThatHit
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

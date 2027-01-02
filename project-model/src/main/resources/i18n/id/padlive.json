@@ -42,13 +42,11 @@
   "Lancer la ligne": "Mulai baris",
   "Arrêter la ligne %d": "Hentikan baris %d",
   "Lancer la ligne %d à la mesure": "Mulai baris %d tepat di birama",
-  "Prêt : ça part à la mesure": "Siap: mulai di birama berikutnya",
   "1 mesure · touche pour finir": "1 birama · ketuk untuk selesai",
   "%d mesures · touche pour finir": "%d birama · ketuk untuk selesai",
   "Ça finit à la mesure…": "Selesai di birama berikutnya…",
   "Ta prise : 1 mesure": "Rekamanmu: 1 birama",
   "Ta prise : %d mesures": "Rekamanmu: %d birama",
-  "Où la mettre ? Elle tourne en boucle au tempo du projet.": "Taruh di mana? Diputar berulang di tempo proyek.",
   "Sur le pad vide %s": "Di pad kosong %s",
   "Aucun pad vide": "Tidak ada pad kosong",
   "Dans une brique du Live": "Di blok Live",
@@ -72,6 +70,7 @@
   "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.": "Halaman ini perlu pad “pukul”: pilih paket atau halaman lain.",
   "Écoute le rythme, puis refais-le sur les pads.": "Dengarkan ritmenya, lalu mainkan lagi di pad.",
   "Écoute bien… regarde les pads qui s'allument.": "Dengarkan baik-baik… lihat pad yang menyala.",
+  "Les pads du défi arrivent…": "Pad tantangan sedang disiapkan…",
   "À toi ! Joue-le sur les pads.": "Giliranmu! Mainkan di pad.",
   "À toi ! %1$d sur %2$d": "Giliranmu! %1$d dari %2$d",
   "À moi !": "Giliranku!",
@@ -110,5 +109,8 @@
   "C'est prêt (fichiers : %d). Une copie est aussi dans Musique › BenStudio.": "Siap (berkas: %d). Salinannya juga ada di Musik › BenStudio.",
   "C'est prêt (fichiers : %d). Choisis l'appli pour les envoyer.": "Siap (berkas: %d). Pilih aplikasi untuk mengirimnya.",
   "Partager les pistes": "Bagikan trek",
-  "À taper : %s": "Ketuk: %s"
+  "À taper : %s": "Ketuk: %s",
+  "À revoir : %s": "Ulangi: %s",
+  "coup %1$d (%2$s)": "ketukan %1$d (%2$s)",
+  "à taper maintenant": "ketuk sekarang"
 }

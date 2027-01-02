@@ -1,0 +1,13 @@
+{
+  "« %1$s » est sur le pad %2$d, à la place de « %3$s ».": "“%1$s” è sul pad %2$d, al posto di “%3$s”.",
+  "« %1$s » rejoue dans « %2$s ».": "“%1$s” suona di nuovo in “%2$s”.",
+  "« %1$s » ne joue plus dans « %2$s ».": "“%1$s” non suona più in “%2$s”.",
+  "Courbe retirée.": "Curva rimossa.",
+  "Courbe effacée.": "Curva svuotata.",
+  "Fait : kit %s. Tes sons sont restés sur leurs pads.": "Fatto: kit %s. I tuoi suoni sono rimasti sui loro pad.",
+  "Notes effacées : %d": "Note cancellate: %d",
+  "Volumes remis au départ.": "Volumi riportati all'inizio.",
+  "Nouveau pattern : il remplace l'ancien.": "Nuovo pattern: sostituisce quello vecchio.",
+  "Ce son ne joue pas dans « %1$s » : tu l'écoutes dans « %2$s ».": "Questo suono non suona in “%1$s”: lo ascolti in “%2$s”.",
+  "Enregistrer les mouvements de réglage": "Registra i movimenti delle manopole"
+}

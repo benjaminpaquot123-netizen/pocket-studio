@@ -1,0 +1,31 @@
+Écran 88 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » [coupé] @ 60,171
+onglet « Batterie 16 pads » @ 199,171
+onglet « Voix Micro » @ 330,171
+onglet « Remix Séparer » @ 460,171
+bouton « Basse Plaits » ⋮ @ 608,171
+icône ♪ « Son » @ 741,171
+bouton « Effets » @ 867,171
+bouton + «  Piste » @ 1021,171
+icône « À toi : touche « Régler le son de la piste ↓ » : ce bouton est tout en haut de la page des notes, juste sous « Clavier » et « Notes » (fais défiler la page vers le haut pour le voir). La page descend jusqu'au son de la piste. Monte la « Coupure » d'au moins 15. La basse s'ouvre et devient plus mordante. Lire » ⌃ @ 528,264
+icône ⌃ @ 1071,264
+icône ⌄ @ 1143,264
+bouton (doigt qui touche) «   Y aller » @ 600,348
+icône ← «  Précédent » @ 107,432
+icône (liste) « Chapitres » @ 613,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

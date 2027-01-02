@@ -1,0 +1,3 @@
+parent: dc370cda83fa8e491ac29bc3eedf567a1e0cca8f
+test: P10PassageBarsTest#eightBarsAreEightBarsAtEveryTempoWhereverTheyAreTaken
+rejoué : 2026-12-31, dans l'arbre de travail à dc370cda8 avant la correction, gradle-file.sh : eightBarsAreEightBarsAtEveryTempoWhereverTheyAreTaken « java.lang.AssertionError: 4908 wrong: [bar 8 at 188.4, … » ; eightBarsFromBar33At110AreEightBars « expected:<128> but was:<129> » ; côté appli, C18t49HuitMesuresTest#eightBarsFromBar33At110MakeASongOfEightBars « expected:<8> but was:<9> »

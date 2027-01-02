@@ -1,5 +1,4 @@
 {
-  "Nom du morceau (et du projet)": "Name des Songs (und des Projekts)",
   "Prêt à partager ?": "Bereit zum Teilen?",
   "une partie en boucle": "ein loopender Teil",
   "1 partie": "1 Teil",
@@ -32,6 +31,5 @@
   "masquer": "ausblenden",
   "%s LUFS · crête %s dBTP": "%s LUFS · Spitze %s dBTP",
   "Tout réentendre": "Alle wieder hören",
-  "Coupé dans Mes pistes, donc absent du fichier : %s.": "In Meine Spuren stummgeschaltet, also nicht in der Datei: %s.",
-  "« Partager » renomme aussi le projet « %s ».": "„Teilen“ benennt auch das Projekt „%s“ um."
+  "Coupé dans Mes pistes, donc absent du fichier : %s.": "In Meine Spuren stummgeschaltet, also nicht in der Datei: %s."
 }

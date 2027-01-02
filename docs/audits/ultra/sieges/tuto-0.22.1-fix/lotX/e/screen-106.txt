@@ -1,0 +1,59 @@
+Écran 106 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Batteria 16 pad » [coupé] @ 43,204
+onglet « Voce Microfono » @ 165,204
+onglet « Remix Separa » @ 336,204
+bouton « Basso rotondo » ⋮ @ 505,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+texte « − » [coupé] @ 155,301
+texte « + » [coupé] @ 332,301
+texte « A tempo 50% » [coupé] @ 521,351
+bouton « Accordi » @ 119,351
+bouton « Basso fantasma » @ 332,351
+bouton « Basso · battuta 1/8 Ancora 2 note tratteggiate da toccare » @ 308,453
+texte « batt. » @ 69,535
+bouton « 1 » @ 335,543
+dessin [coupé] @ 69,583
+dessin @ 69,601
+dessin @ 69,622
+dessin @ 69,643
+dessin @ 69,664
+dessin @ 69,685
+dessin @ 69,706
+dessin @ 69,727
+dessin @ 69,748
+dessin @ 69,769
+texte « Do2 » @ 69,790
+dessin @ 69,811
+dessin @ 69,832
+dessin @ 69,853
+dessin @ 69,874
+dessin [coupé] @ 69,890
+dessin [coupé] @ 335,735
+texte « Il basso Capitolo 5/17 · Passo 2/2 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône « Tocca a te: crea la traccia Basso e scrivi la battuta 1 (La, salto d'ottava), “Copia” (battuta 2 in La, battuta 3 trasposta su Re, il IV), poi la battuta 4: ancora Re, e il suo turnaround Mi–Sol che riporta a La. Leggi » ⌃ @ 308,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

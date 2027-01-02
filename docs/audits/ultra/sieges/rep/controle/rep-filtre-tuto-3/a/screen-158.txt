@@ -1,0 +1,37 @@
+Écran 158 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Comprendre les parties Chapitre 9/16 · Étape 7/9 · Pro » @ 513,48
+icône ⌄ @ 1143,48
+texte « Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie. » @ 435,129
+texte « Exemple passé sans l'écouter. » @ 170,171
+texte « ▸ Pourquoi ? » @ 600,210
+texte « Intro » @ 89,255
+texte « 16 » @ 89,279
+texte « Énergie » @ 58,246
+texte «  Intro » @ 45,247
+texte «  Intro 2 » @ 53,247
+texte «  Drop » @ 46,247
+texte «  Break » @ 50,247
+texte «  Montée » @ 58,247
+texte «  Drop 2 » @ 56,247
+texte «  Fin » @ 38,247
+texte « Intro 2 » @ 229,255
+texte « 16 » @ 229,279
+texte « Drop » @ 435,255
+texte « 32 » @ 435,279
+texte « Break » @ 624,255
+texte « 12 » @ 624,279
+texte « Montée » @ 723,255
+texte « 4 » @ 723,279
+texte « Drop 2 » @ 906,255
+texte « 32 » @ 906,279
+texte « Fin » @ 1111,255
+texte « 16 » @ 1111,279
+texte « Chaque nombre : la durée de la partie en mesures. » @ 251,316
+bouton ▶ «  Écouter l'exemple » @ 600,348
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

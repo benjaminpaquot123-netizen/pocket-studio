@@ -1,0 +1,33 @@
+com.pocketstudio.app.remix.P49BoardTest#aSlideTakenAwayByThePhoneKeepsTheStretch : ROUGE
+java.lang.AssertionError: expected:<(3, 20, 70)> but was:<(1, 60, 101)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.remix.P49BoardTest.aSlideTakenAwayByThePhoneKeepsTheStretch(P49BoardTest.kt:120)
+
+com.pocketstudio.app.remix.P49BoardTest#controlAFingerLiftedStillWorks : VERT
+
+com.pocketstudio.app.remix.P49BoardTest#aStillFingerTakenAwayByThePhoneKeepsTheStretch : ROUGE
+java.lang.AssertionError: the stretch chosen (stem, first beat, end beat) expected:<(3, 20, 70)> but was:<(-1, 0, 0)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49BoardTest.aStillFingerTakenAwayByThePhoneKeepsTheStretch(P49BoardTest.kt:108)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+
+com.pocketstudio.app.remix.P49BoardTest#aHandleTakenAwayByThePhoneKeepsTheStretch : ROUGE
+java.lang.AssertionError: expected:<(3, 20, 70)> but was:<(3, 20, 43)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.remix.P49BoardTest.aHandleTakenAwayByThePhoneKeepsTheStretch(P49BoardTest.kt:132)
+
+com.pocketstudio.app.remix.P49BoardTest#aSlideTakenAwayWithNothingChosenChoosesNothing : ROUGE
+java.lang.AssertionError: expected:<null> but was:<StemSelection(setId=song, stem=1, startFrame=1440000, endFrame=2424000, fadeInMs=4, fadeOutMs=12, piece=)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.remix.P49BoardTest.aSlideTakenAwayWithNothingChosenChoosesNothing(P49BoardTest.kt:144)

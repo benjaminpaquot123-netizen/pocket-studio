@@ -1,0 +1,3 @@
+parent: bf8765362554534ebe4ba9e75d50ca57a41f86e6
+test: T16TimbalesPadTest#timbalesStepsNameThePadShown
+rejoué : 2027-01-01, worktree jetable détaché à bf8765362554534ebe4ba9e75d50ca57a41f86e6, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: en: Your turn: “Switch to 2 bars”, then on the timbales pad, the 4 dotted cells at the end of bar 2: a little roll that relaunches the loop. (pad shown: Rim) en: Your turn: in the “Pre-chorus” part, last bar, timbales pad: tap 2 cells in a row just before the last beat, a r » ; vert.xml : la même classe sur 2c5c4541e9639410261a08f8172887c810b649a2, 2027-01-01, 1 tests, 0 rouge.

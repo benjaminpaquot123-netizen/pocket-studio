@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.P09KitsTest" tests="21" skipped="0" failures="1" errors="0" timestamp="2026-12-30T23:51:12.788Z" hostname="vm" time="10.845">
+  <properties/>
+  <testcase name="aFileOfAlmostFiveMinutesIsNotSaidTooLongOnATrack" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="5.874"/>
+  <testcase name="theCutsTouchedDuringTheSearchStayAsLeft" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.189"/>
+  <testcase name="aCaptureCancelledWhileItWaitsNeverComes" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.309"/>
+  <testcase name="anotherPadLeavesTheErrorBehind" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.114"/>
+  <testcase name="noRoomForALayerIsSaidOverThePadSheet" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.342">
+    <failure message="java.lang.AssertionError: said over the windows: «  »" type="java.lang.AssertionError">java.lang.AssertionError: said over the windows: «  »
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.app.rhythm.P09KitsTest.noRoomForALayerIsSaidOverThePadSheet(P09KitsTest.kt:219)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="theCaptureWaitsForTheInstrument" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.51"/>
+  <testcase name="oneUndoTakesTheSoundAndTheTrackMadeForIt" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.146"/>
+  <testcase name="aSoundLandingDuringTheDemonstrationLandsInTheProject" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.121"/>
+  <testcase name="clearingAPadSaysHowManyHitsWentWithUndo" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.114"/>
+  <testcase name="aSettingMadeWhileTheFileArrivesStays" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.154"/>
+  <testcase name="aLongFileInPlaceOfAClipPlayedOnceIsNotSaidTooLongForALoop" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.183"/>
+  <testcase name="aFileOfAlmostTwoMinutesIsNotSaidTooLong" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.174"/>
+  <testcase name="theTempoChangedWhileTheCaptureWaitsGivesItsLength" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.336"/>
+  <testcase name="aKeptClipHasItsVolumeAndItsFades" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.166"/>
+  <testcase name="aLayerAboveOneAt127IsSaidToHaveNoRoom" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.322"/>
+  <testcase name="theBarsSaidAreTheLongestLoops" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.143"/>
+  <testcase name="aCaptureIsToldWhatTheExportIs" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.443"/>
+  <testcase name="aFileInPlaceOfALoopKeepsItsSettings" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.167"/>
+  <testcase name="aReferenceKeepsItsWholeName" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.189"/>
+  <testcase name="aChangeWhileTheSoundArrivesKeepsItsOwnStep" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.118"/>
+  <testcase name="aCellTouchedDuringTheDemonstrationSilencesIt" classname="com.pocketstudio.app.rhythm.P09KitsTest" time="0.108"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

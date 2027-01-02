@@ -11,6 +11,7 @@
 
 #include "Sample.h"
 #include "Smoother.h"
+#include "Sequencer.h"
 #include "SpscQueue.h"
 
 namespace ps {
@@ -84,15 +85,29 @@ public:
     // `steps`, `stepFrames`: where the transport is now (Sequencer::position) and its step length:
     // a copy for the tempo playing now picks up there (not where the old copy, which played on at
     // the old tempo while the copy was made, had got to). NaN: no transport (the preview).
-    void install(StemBundle* bundle, double steps = std::numeric_limits<double>::quiet_NaN(), double stepFrames = 0.0);
+    // With nothing playing, a song starts there at once; a copy of a song that has ended or was
+    // stopped does not (the next "play" starts it), unless no frame of that song was played.
+    // `clock`: the transport itself, for a song still to come in: its step is where the beat plays it.
+    void install(StemBundle* bundle, double steps = std::numeric_limits<double>::quiet_NaN(), double stepFrames = 0.0,
+                 const Sequencer* clock = nullptr);
     void setParam(int stem, int param, float value);
     // Step 5b: a field of piece `clip` of `stem`'s next edits (kept aside until committed).
     void setClipField(int stem, int clip, int field, int64_t value);
     // The pieces set aside become `stem`'s edits, its first `count` ones (-1: no edits, the stem
     // plays as separated; 0: silent). Pieces overlapping: the later one is heard.
     void commitClips(int stem, int count);
-    // Negative: that many frames of silence before the song's first frame.
-    void setStartFrame(int64_t frame) { startFrame_ = frame; }
+    // Negative: that many frames of silence before the song, which then comes in at its frame `entry`
+    // (0: its first one; a frame of the bundle playing, as the start frame; unused without a silence).
+    void setStartFrame(int64_t frame, int64_t entry = 0) {
+        startFrame_ = frame;
+        entryFrame_ = frame < 0 && entry > 0 ? entry : 0;
+    }
+    // The tempo moved while the transport runs: a silence before the song is the project's time, so many
+    // steps. `oldStep`, `newStep`: a step's length in frames before and after.
+    void retime(double oldStep, double newStep);
+    // Every block, once `clock` has gone through its `numFrames` frames and before render(): a song still
+    // to come in does so with the beat of its step, whatever the tempo and the swing became since.
+    void follow(const Sequencer& clock, int numFrames);
 
     // Starts `offset` frames into the next render() call, with a 5 ms fade in (what was playing
     // fades out under it).
@@ -138,13 +153,21 @@ private:
     std::array<bool, StemBundle::kStems> solo_{};
     std::array<Smoother, StemBundle::kStems> smooth_{};
     int64_t startFrame_ = 0;
-    int64_t pos_ = 0;
+    int64_t entryFrame_ = 0;  // the song's frame heard once a negative start frame has gone by
+    int64_t pos_ = 0;         // (negative: the silence left before the song comes in)
     // The transport's step the song started on, the start frame it started from in the bundle
     // playing, and its lead-in in steps (a negative start frame).
     double startSteps_ = 0.0, pendingSteps_ = 0.0, pendingStepFrames_ = 0.0, leadSteps_ = 0.0;
-    int64_t playStart_ = 0;
+    int64_t playStart_ = 0, playEntry_ = 0;
+    // `pos` counted from the lead-in's end, as a frame of the song.
+    int64_t entered(int64_t pos) const { return playStart_ < 0 && pos >= 0 ? pos + playEntry_ : pos; }
+    // The step a song with a lead-in comes in on, on the transport's count.
+    double entryStep(double stepFrames) const { return startSteps_ - static_cast<double>(startFrame_) / stepFrames; }
     int pendingStart_ = -1;
+    // The frame of the next render() where the pending start's song comes in (NaN: not known).
+    double dueAt_ = std::numeric_limits<double>::quiet_NaN();
     bool playing_ = false;
+    bool unheard_ = false;    // handed over while the transport ran, not one frame of it played yet
     int fadeLeft_ = 0;
     int fadeLength_ = 240;
     int fadeIn_ = 0;          // > 0: fading in (start, or the new bundle of a crossfade)

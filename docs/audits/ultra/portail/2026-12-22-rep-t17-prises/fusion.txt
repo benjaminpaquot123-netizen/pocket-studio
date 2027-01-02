@@ -1,0 +1,22 @@
+fusion: 8467d85354dd8d11aa04ee3e42074a56edc4e3f4
+branche: eq/rep-t17-prises
+tete: 4f0a536ef0290db31c8a30049cae51193400aaef
+relecture: docs/audits/ultra/rep-t17-prises-relecture.md
+relu: 062e5c32
+filtres: *RepT17Prises* *T17TakeSheetBackTest *T17StopKeepsPlayedTest *RecordWithoutFearTest *RecordZone4Test *F15TakeUndoConfirmTest
+paquet: banc-rejeux banc-relance banc-instables morceau robot tests mix coupe partage t17-petits accueil t17-prises aide mots t17-mots t17-remix t17-padlive t17-partage barres t17-live tuto-2 restes-a restes-c tuto-3 synthe
+selftest commun: docs/audits/ultra/portail/2026-12-22-rep-banc-rejeux
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

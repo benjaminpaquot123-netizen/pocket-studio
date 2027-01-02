@@ -166,6 +166,8 @@ data class Project(
      * it stays hidden while it is still blank ([firstTrackDeleted]). Left out of the file when false.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val firstTrackHidden: Boolean = false,
+    /** What the time signature tried did not keep, to give it back ([withBeatsPerBar], [MetreBefore]). Left out of the file when empty. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val metreBefore: MetreBefore = MetreBefore(),
 ) {
     /** Sixteenths in a bar. */
     val stepsPerBar: Int get() = beatsPerBar * 4
@@ -188,14 +190,14 @@ data class Project(
         plaits = plaits.sanitized(),
         sampled = sampled.sanitized(),
         live = live.sanitized(),
-        synthTrackName = synthTrackName.take(InstrumentTrack.MAX_NAME).ifBlank { "Synthé" },
+        synthTrackName = synthTrackName.takeWhole(InstrumentTrack.MAX_NAME).ifBlank { "Synthé" },
         synthTrackColor = synthTrackColor.coerceIn(0, InstrumentTrack.COLORS - 1),
         tracks = tracks.filter { it.id in 1 until InstrumentTrack.MAX }.distinctBy { it.id }.sortedBy { it.id }.map { it.sanitized() },
         beatsPerBar = beatsPerBar.coerceIn(MIN_BEATS, MAX_BEATS),
         midiMap = MidiMapping.sanitize(midiMap),
         audioTracks = audioTracks.filter { it.id in 0 until AudioTrack.MAX }.distinctBy { it.id }.sortedBy { it.id }.map { a ->
             // The frozen sound of a track that is not there any more is an ordinary audio track.
-            a.sanitized().let { s -> if (s.frozenFrom != null && s.frozenFrom != 0 && tracks.none { it.id == s.frozenFrom }) s.copy(frozenFrom = null, frozenSignature = 0) else s }
+            a.sanitized().let { s -> if (s.frozenFrom != null && s.frozenFrom != 0 && tracks.none { it.id == s.frozenFrom }) s.copy(frozenFrom = null, frozenSignature = 0, frozenContext = null) else s }
         },
         liveQuantum = liveQuantum.takeIf { it in LiveSlots.QUANTA } ?: 1,
         liveFx = liveFx.sanitized(),
@@ -214,7 +216,20 @@ data class Project(
         voice808 = voice808.copy(kind = PadVoice.BASS_808).sanitized(),
         guide = guide.sanitized(),
         synthLayers = Layers.sanitize(synthLayers),
-    ).syncScenes().withFittedSampleRoots()
+    ).syncScenes().withMetreMemoryFitted().withFittedSampleRoots().withStemPadNames()
+
+    /** REV-98: pads cut from the remixed song by an older version (« Batterie Da Funk ») named as today (« Batterie · Da Funk »). */
+    private fun withStemPadNames(): Project {
+        val song = remix.name
+        if (song.isBlank()) return this
+        fun fixed(d: DrumPattern): DrumPattern {
+            if (d.lanes.none { l -> l.sample?.let { DefaultNames.oldStemPad(it.name, song) } != null }) return d
+            return d.copy(lanes = d.lanes.map { l -> l.sample?.let { s -> DefaultNames.oldStemPad(s.name, song)?.let { l.copy(sample = s.copy(name = it)) } } ?: l })
+        }
+        val d = fixed(drums)
+        val sc = scenes.map { fixed(it.drums).let { f -> if (f === it.drums) it else it.copy(drums = f) } }
+        return if (d === drums && sc.indices.all { sc[it] === scenes[it] }) this else copy(drums = d, scenes = sc)
+    }
 
     companion object {
         const val FORMAT_VERSION = 1
@@ -257,15 +272,43 @@ data class Project(
     }
 }
 
+/**
+ * A drum loop before the time signature changed: [steps] long in [beats]/4, [now] in the one tried. [repeated]: its groove
+ * was repeated into the longer bar, from [steps] to [now] (those hits go when the signature is undone, unless one was changed).
+ * The loop grown past [now] plays over the end left out, from [now] to [steps]: [under] keeps the hits every pad had past [now]
+ * and [over] those it has there once grown, so that shortened again, nothing changed there, it gives them back.
+ */
+@OptIn(ExperimentalSerializationApi::class)
+@Serializable
+data class DrumMetre(
+    val beats: Int,
+    val steps: Int,
+    val now: Int,
+    val repeated: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val under: List<Map<Int, Hit>> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val over: List<Map<Int, Hit>> = emptyList(),
+) {
+    internal val leftOut: IntRange get() = now until steps
+    internal val past: IntRange get() = now until DrumPattern.MAX_STEPS
+
+    internal val isClean: Boolean get() = beats in Project.MIN_BEATS..Project.MAX_BEATS &&
+        listOf(steps, now).all { it in DrumPattern.MIN_STEPS..DrumPattern.MAX_STEPS && it % 4 == 0 } &&
+        under.size == over.size && (under.isEmpty() || under.size == DrumPattern.PAD_COUNT) &&
+        (under + over).all { pad -> pad.all { (step, hit) -> step in past && hit == hit.sanitized() } }
+}
+
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class DrumPattern(
     val steps: Int = 16,
     val lanes: List<DrumLane> = List(PAD_COUNT) { DrumLane() },
+    /** The loop before the time signature tried ([inMetre]); it counts only while the loop still lasts [DrumMetre.now]. Left out of the file when none. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val metreBefore: DrumMetre? = null,
 ) {
     fun sanitized(): DrumPattern {
         val s = steps.coerceIn(MIN_STEPS, MAX_STEPS) / 4 * 4
         // Already clean: the pattern itself (an edit on a big project rebuilds only what changed).
-        if (s == steps && lanes.size == PAD_COUNT && lanes.all { it.isClean() }) return this
+        if (s == steps && lanes.size == PAD_COUNT && lanes.all { it.isClean() } && metreBefore?.isClean != false) return this
         val fixedLanes = (lanes + List((PAD_COUNT - lanes.size).coerceAtLeast(0)) { DrumLane() }).take(PAD_COUNT)
         return copy(
             steps = s,
@@ -278,41 +321,123 @@ data class DrumPattern(
                     length = lane.length.coerceIn(0, MAX_STEPS),
                 )
             },
+            metreBefore = metreBefore?.takeIf { it.isClean },
         )
     }
+
+    /**
+     * This loop with bars of [to] sixteenths instead of [from]: as many bars. A longer bar repeats the groove instead of
+     * leaving silent beats, unless hits wait past the end: those come back as they were. The loop it starts from is kept
+     * in [metreBefore], and every other signature tried starts from there again: back in the first one, the loop is as it
+     * was, its silences too (C18-rythme-384); what was written meanwhile stays. A repeat changed by hand is the user's
+     * loop: it is then the one kept, whole, and comes back in its own signature.
+     */
+    internal fun inMetre(from: Int, to: Int): DrumPattern {
+        if (from == to) return this
+        val m = metreBefore?.takeIf { it.now == steps && it.under.isEmpty() && it.beats * 4 != from && stepsInMetre(it.steps, it.beats * 4, from) == steps }
+        if (m != null && m.repeated && lanes.any { l -> (m.steps until m.now).any { l.hits[it] != l.hits[it % m.steps] } }) {
+            if (to != m.beats * 4) return copy(metreBefore = null).inMetre(from, to)
+            return copy(steps = m.steps, metreBefore = DrumMetre(from / 4, steps, m.steps))
+        }
+        val home = when {
+            m == null -> copy(metreBefore = null)
+            !m.repeated -> copy(steps = m.steps, metreBefore = null)
+            else -> copy(steps = m.steps, metreBefore = null, lanes = lanes.map { l ->
+                l.copy(hits = l.hits.filter { (st, hit) -> st !in m.steps until m.now || hit != l.hits[st % m.steps] })
+            })
+        }
+        val bar = m?.let { it.beats * 4 } ?: from
+        if (to == bar) return home
+        val n = stepsInMetre(home.steps, bar, to)
+        val written = home.lanes.any { it.hits.isNotEmpty() }
+        val repeats = n > home.steps && written && home.lanes.none { lane -> lane.hits.keys.any { it >= home.steps } }
+        return home.copy(
+            steps = n,
+            lanes = if (!repeats) home.lanes else home.lanes.map { lane ->
+                lane.copy(hits = lane.hits + (home.steps until n).mapNotNull { st -> lane.hits[st % home.steps]?.let { st to it } })
+            },
+            // An empty loop has nothing to give back but its length.
+            metreBefore = DrumMetre(bar / 4, home.steps, n, repeats).takeIf { written || stepsInMetre(n, to, bar) != home.steps },
+        )
+    }
+
+    private fun stepsInMetre(steps: Int, from: Int, to: Int): Int =
+        ((steps / from).coerceAtLeast(1) * to).coerceIn(MIN_STEPS, MAX_STEPS / to * to)
 
     /**
      * The loop at [newSteps] (whole beats, [MIN_STEPS] to [MAX_STEPS]: 16 bars since step 7a). A shorter one keeps the hits past its end, unheard
      * (as [sanitized] does): grown again, they are back. A longer one repeats the current loop, so the
      * groove keeps going, only over stretches of it (each the old loop's length) that hold no hit yet
-     * on any pad: what was kept there comes back as it was, never overwritten nor doubled.
+     * on any pad: what was kept there comes back as it was, never overwritten nor doubled. The end of the bar a shorter
+     * time signature left out ([metreBefore]) is no bar kept: grown past it, the loop repeats over it (C18-rythme-120), and
+     * shortened again it gives it back, unless something was written there meanwhile.
      */
     fun withSteps(newSteps: Int): DrumPattern {
         val n = (newSteps.coerceIn(MIN_STEPS, MAX_STEPS) / 4) * 4
         if (n == steps) return this
-        if (n < steps) return copy(steps = n)
+        fun List<DrumLane>.within(range: IntRange) = map { lane -> lane.hits.filterKeys { it in range } }
+        // Grown over what the signature left out, and nothing changed there since.
+        val grown = metreBefore?.takeIf { it.under.isNotEmpty() && lanes.within(it.past) == it.over }
+        val metre = grown ?: metreBefore?.takeIf { it.under.isNotEmpty() || it.now >= steps }
+        if (n < steps) {
+            if (grown == null || n > grown.now) return copy(steps = n, metreBefore = metre)
+            return copy(
+                steps = n,
+                lanes = lanes.mapIndexed { i, lane -> lane.copy(hits = lane.hits.filterKeys { it !in grown.past } + grown.under[i]) },
+                metreBefore = grown.copy(under = emptyList(), over = emptyList()),
+            )
+        }
         val old = steps.coerceAtLeast(1)
+        val leftOut = if (metre != null && metre.under.isEmpty() && metre.now < n) metre.leftOut else IntRange.EMPTY
         // The stretches past the old end with a hit kept there: left as they are.
-        val kept = lanes.flatMapTo(HashSet()) { lane -> lane.hits.keys.filter { it in old until n }.map { it / old } }
-        return copy(
-            steps = n,
-            lanes = lanes.map { lane ->
-                val repeated = (old until n).filter { it / old !in kept }.mapNotNull { st -> lane.hits[st % old]?.let { st to it } }
-                lane.copy(hits = lane.hits + repeated)
-            },
-        )
+        val kept = lanes.flatMapTo(HashSet()) { lane -> lane.hits.keys.filter { it in old until n && it !in leftOut }.map { it / old } }
+        val longer = lanes.map { lane ->
+            val repeated = (old until n).filter { it / old !in kept }.mapNotNull { st -> lane.hits[st % old]?.let { st to it } }
+            lane.copy(hits = lane.hits.filterKeys { it !in leftOut || it / old in kept } + repeated)
+        }
+        val memory = when {
+            metre == null || n <= metre.now -> metre
+            metre.leftOut.isEmpty() -> null
+            grown == null && metre.under.isNotEmpty() -> metre
+            else -> metre.copy(under = if (grown == null) lanes.within(metre.past) else grown.under, over = longer.within(metre.past))
+        }
+        return copy(steps = n, lanes = longer, metreBefore = memory)
     }
 
     private fun withHits(lane: Int, hits: Map<Int, Hit>): DrumPattern =
         copy(lanes = lanes.toMutableList().also { it[lane] = it[lane].copy(hits = hits) })
 
-    /** A hit every [every] steps over the whole loop (replacing the lane's hits). */
-    fun fill(lane: Int, every: Int, velocity: Float = 1f): DrumPattern =
-        withHits(lane, (0 until steps step every.coerceAtLeast(1)).associateWith { Hit(velocity) })
+    /**
+     * A hit every [every] steps over the whole loop (replacing the lane's hits there). The lane's hits kept past the loop's
+     * end stay; a lane with none there, in a pattern that keeps some, is filled that far too: the loop grown again, it
+     * plays in every bar (C18-rythme-11).
+     */
+    fun fill(lane: Int, every: Int, velocity: Float = 1f): DrumPattern {
+        val reach = maxOf(steps, lanes[lane].loopSteps(steps))
+        val kept = lanes[lane].hits.filterKeys { it >= reach }
+        val last = if (kept.isEmpty()) lanes.maxOf { l -> l.hits.keys.maxOrNull() ?: 0 } else 0
+        val leftOut = metreBefore?.takeIf { it.now == steps && last < it.steps }
+        val end = when {
+            last < reach -> reach
+            leftOut != null -> leftOut.steps
+            else -> ((last / steps + 1) * steps).coerceAtMost(MAX_STEPS)
+        }
+        return withHits(lane, kept + (0 until end).filter { it % steps % every.coerceAtLeast(1) == 0 }.associateWith { Hit(velocity) })
+    }
 
-    /** The lane's hits moved by [by] steps, wrapping around the loop (those past its end stay put). */
-    fun rotate(lane: Int, by: Int): DrumPattern =
-        withHits(lane, lanes[lane].hits.mapKeys { (step, _) -> if (step < steps) Math.floorMod(step + by, steps) else step })
+    /**
+     * The lane's hits moved by [by] steps, wrapping around the loop it plays, its own when it has one (those past its end
+     * stay put). A triplet that would ring past the loop's end takes the whole lane further the same way, to the first
+     * place where it fits: cut in two it would lose hits, and moved alone it would change the rhythm.
+     */
+    fun rotate(lane: Int, by: Int): DrumPattern {
+        val loop = lanes[lane].loopSteps(steps)
+        val (played, kept) = lanes[lane].hits.entries.partition { it.key < loop }
+        fun fits(move: Int) = played.all { (step, hit) -> step + hit.span > loop || Math.floorMod(step + move, loop) + hit.span <= loop }
+        val way = Integer.signum(by)
+        val move = (0 until loop).firstNotNullOfOrNull { more -> (by + more * way).takeIf(::fits) } ?: by
+        return withHits(lane, (played.map { (step, hit) -> Math.floorMod(step + move, loop) to hit } + kept.map { it.toPair() }).toMap())
+    }
 
     /**
      * Next roll for a hit (the « Roulements » tool): 1 → 2 → 3 → 4 → 1; a triplet goes back to one hit.
@@ -357,14 +482,14 @@ data class DrumPattern(
 
     /**
      * A burst of 32nd notes over the beat of [step] (its four 16ths, each doubled, [ramp] as in
-     * [withRoll]): the steps without a hit get one; the hit's own strength is kept on the others.
+     * [withRoll]): the steps without a hit get the one held, its note, side and strength; the others keep theirs.
      */
     fun burst(lane: Int, step: Int, ramp: Int = 1): DrumPattern {
         if (step !in 0 until steps) return this
         val first = step / 4 * 4
-        val velocity = lanes[lane].hits[step]?.velocity ?: 1f
+        val held = lanes[lane].hits[step] ?: Hit(1f)
         val added = (first until minOf(first + 4, steps)).associateWith { st ->
-            (lanes[lane].hits[st] ?: Hit(velocity)).copy(repeats = 2, ramp = ramp.coerceIn(-1, 1), span = 1)
+            (lanes[lane].hits[st] ?: held).copy(repeats = 2, ramp = ramp.coerceIn(-1, 1), span = 1)
         }
         return withHits(lane, lanes[lane].hits + added)
     }
@@ -567,7 +692,7 @@ data class PadSample(
         val s = start.finite(0f).coerceIn(0f, 0.999f)
         val e = end.finite(1f).coerceIn(0.001f, 1f)
         return copy(
-            name = name.take(40),
+            name = name.takeWhole(MAX_NAME),
             start = minOf(s, e - 0.001f).coerceAtLeast(0f),
             end = maxOf(e, s + 0.001f).coerceAtMost(1f),
             pitch = pitch.finite(0f).coerceIn(-24f, 24f),
@@ -596,6 +721,8 @@ data class PadSample(
     fun fittedFrames(bpm: Double): Long = Math.round(fitBeats * 60.0 / bpm * 48_000)
 
     companion object {
+        /** A sound's name, at most (C18-rythme-13: long enough for « Son enregistré » and its room, [DefaultNames.KIT_ROOM]). */
+        const val MAX_NAME = 60
         private val SAFE_NAME = Regex("[A-Za-z0-9._-]+")
         const val CHOKE_GROUPS = 4
         val FIT_BEATS = listOf(0, 1, 2, 4, 8, 16, 32)
@@ -636,7 +763,7 @@ data class PadLayer(
          */
         fun cleaned(layers: List<PadLayer>): List<PadLayer> {
             val out = ArrayList<PadLayer>()
-            for (l in layers.filter { it.isSafe }.map { it.copy(name = it.name.take(40), from = it.from.coerceIn(FROM_RANGE)) }.sortedBy { it.from }) {
+            for (l in layers.filter { it.isSafe }.map { it.copy(name = it.name.takeWhole(40), from = it.from.coerceIn(FROM_RANGE)) }.sortedBy { it.from }) {
                 if (out.size >= MAX) break
                 val from = maxOf(l.from, (out.lastOrNull()?.from ?: FROM_RANGE.first - 1) + 1)
                 if (from <= FROM_RANGE.last) out += l.copy(from = from)
@@ -779,17 +906,26 @@ data class Mixer(
      * song made by hand, every strip at 0 dB). Left out of the file when empty.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val startVolumes: List<Float> = emptyList(),
+    /** V2-010: the « Sortie » ([masterDb]) as the assistant left the song, kept with [startVolumes] (null: see [startMaster]). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val startMasterDb: Float? = null,
     /** Lot E (« Master pro »): the pro master's settings (null: none touched, the master as before). Left out of the file when null. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val pro: MasterPro? = null,
 ) {
     /** Strip [ch]'s volume as the assistant left it (0 dB without one). */
     fun startVolume(ch: Int): Float = startVolumes.getOrNull(ch) ?: DEFAULT_VOLUME
 
-    /** The volumes as they are now kept as the assistant's ([startVolume]). */
-    fun withStartVolumes(): Mixer = copy(startVolumes = channels.map { it.volume })
+    /**
+     * V2-010: the « Sortie » the song started with: the assistant's, or a new project's. The assistant's songs saved
+     * before it was kept have [startVolumes] alone: theirs is the assistant's usual one.
+     */
+    val startMaster: Float get() = startMasterDb ?: if (startVolumes.isEmpty()) NEW_PROJECT_DB else WizardMix.MASTER_DB
 
-    /** Every strip's volume back to the assistant's (the master's index left alone). */
-    fun atStartVolumes(): Mixer = copy(channels = channels.mapIndexed { i, c -> if (i == MASTER) c else c.copy(volume = startVolume(i)) })
+    /** The volumes as they are now kept as the assistant's ([startVolume], [startMaster]); a gain of 0 dB becomes a new project's ([asNewProject]). */
+    fun withStartVolumes(): Mixer = copy(startVolumes = channels.map { it.volume }, startMasterDb = if (masterDb == 0f) NEW_PROJECT_DB else masterDb)
+
+    /** Every strip's volume and the « Sortie » back to the start's (the master's index in [channels] left alone). */
+    fun atStartVolumes(): Mixer =
+        copy(channels = channels.mapIndexed { i, c -> if (i == MASTER) c else c.copy(volume = startVolume(i)) }, masterDb = startMaster)
 
     /** [masterDb] as a linear gain, for the engine. */
     val masterGain: Float get() = Math.pow(10.0, masterDb / 20.0).toFloat()
@@ -816,6 +952,7 @@ data class Mixer(
         sidechainKey = sidechainKey.takeIf { it in 0 until CHANNELS && it != MASTER } ?: -1,
         musicBus = musicBus?.sanitized(),
         startVolumes = startVolumes.take(CHANNELS).map { v -> v.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: DEFAULT_VOLUME },
+        startMasterDb = startMasterDb?.takeIf { it.isFinite() }?.coerceIn(MASTER_MIN_DB, MASTER_MAX_DB),
         pro = pro?.sanitized()?.takeUnless { it.isDefault },
     )
 
@@ -886,9 +1023,45 @@ data class MusicBus(
 /**
  * [this] as a new project starts (blank, demo, starter, wizard): its master at
  * [Mixer.NEW_PROJECT_DB] unless it chose a gain of its own. Never applied to a project loaded.
+ * A blank one (no drum hit yet) also gets [withNewKick].
  */
-fun Project.asNewProject(): Project =
-    if (mixer.masterDb == 0f) copy(mixer = mixer.copy(masterDb = Mixer.NEW_PROJECT_DB)) else this
+fun Project.asNewProject(): Project {
+    val leveled = if (mixer.masterDb == 0f) copy(mixer = mixer.copy(masterDb = Mixer.NEW_PROJECT_DB)) else this
+    val blank = allScenes.none { s -> s.drums.lanes.any { it.hits.isNotEmpty() } }
+    return if (blank) leveled.withNewKick() else leveled
+}
+
+/**
+ * Lot KICK-CORRIGE (K1, K3): the kit v1's synthetic kick rang 3.6 dB over its own tail and drowned
+ * under the bass. A blank project's Kick 1 plays the retro techno style's free recorded kick
+ * (54 dB over its tail, its pad still named « Kick »), unless it has a voice or a sample of its own;
+ * the acid and every instrument track (a bass added later included) duck under it on the Musique
+ * bus, unless a sidechain was chosen. The kit itself stays v1.
+ */
+private fun Project.withNewKick(): Project {
+    val lane = 0
+    val ownKick = kitVersion != Project.KIT_V1 || lane in padVoices || drums.lanes.getOrNull(lane)?.sample != null
+    val voiced = if (ownKick) this else copy(padVoices = padVoices + (lane to NEW_KICK))
+    if (mixer.sidechainKey >= 0 || mixer.musicBus != null) return voiced
+    val members = setOf(ACID_CHANNEL) + (0 until InstrumentTrack.MAX).map(InstrumentTrack::mixerChannel)
+    val bus = MusicBus(members = members, depth = NEW_DUCK_DEPTH, lowDepth = NEW_DUCK_LOW, release = NEW_DUCK_RELEASE).sanitized()
+    return voiced.copy(mixer = voiced.mixer.copy(sidechainKey = Mixer.padChannel(lane), musicBus = bus))
+}
+
+/** The retro techno style's free kick ([StudioDrums.FREE_KICKS]), at its own pitch. */
+private val NEW_KICK = PadVoice(
+    PadVoice.KICK_SAMPLE,
+    mapOf(PadVoice.SAMPLE to PadVoice.FREE_SDBKIT.toFloat(), PadVoice.PITCH to 0f, PadVoice.GAIN to 0.944f),
+).sanitized()
+private const val ACID_CHANNEL = 1
+// Measured on the reference song in « Club » (kick_punch.sh): 0.2/0.6/0.35 lifted the kick 2.72 dB,
+// these 4.67 dB at the same loudness (the lows give way under each kick, back up in about 435 ms).
+private const val NEW_DUCK_DEPTH = 0.3f
+private const val NEW_DUCK_LOW = 1.0f
+private const val NEW_DUCK_RELEASE = 0.7f
+
+/** Effects of its own, those « FX » on a pad stands for: its volume and its place are no effect (C18T-36, V1-144). */
+fun Channel.showsFx(): Boolean = inserts.any { it.type != 0 } || macros != Macros.DEFAULTS || sends.any { it > 0f }
 
 /** Something on the strip changes the sound (a pad's strip is only used then). */
 fun Channel.hasOwnFx(): Boolean =
@@ -897,6 +1070,7 @@ fun Channel.hasOwnFx(): Boolean =
 /** A pad plays through its own strip: it changes the sound ([hasOwnFx]), it is muted (« Couper ce pad ») or soloed. */
 fun Channel.routesPad(): Boolean = hasOwnFx() || mute || solo
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class Channel(
     val volume: Float = 0.8f,
@@ -908,6 +1082,8 @@ data class Channel(
     val sends: List<Float> = List(Buses.COUNT) { 0f },
     /** The quick controls ([Macros]: colour, dirt, motion, space), after the inserts. */
     val macros: List<Float> = Macros.DEFAULTS,
+    /** S-60-1: the print of the effects the assistant put here ([fxPrint]); 0: it put none, or nobody knows. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val fxMade: Long = 0L,
 ) {
     fun sanitized(): Channel = copy(
         volume = volume.finite(0.8f).coerceIn(0f, 1f),
@@ -917,4 +1093,8 @@ data class Channel(
             .map { v -> v.takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 0f },
         macros = Macros.sanitized(macros),
     )
+
+    // Without [fxMade], which changes nothing heard: a track frozen before it stays up to date (Freeze.signature reads this text).
+    override fun toString(): String =
+        "Channel(volume=$volume, pan=$pan, mute=$mute, solo=$solo, inserts=$inserts, sends=$sends, macros=$macros)"
 }

@@ -3,3 +3,4 @@ numpy==2.5.4
 soundfile==0.14.0
 tokenizers==0.23.3
 scipy==1.18.1
+pedalboard==0.9.26

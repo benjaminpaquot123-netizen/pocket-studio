@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.guide.C18t08GuidePanelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-25T00:28:54.834Z" hostname="vm" time="8.567">
+  <properties/>
+  <testcase name="lesTroisSortiesDeLaCarteSontVisibles" classname="com.pocketstudio.app.guide.C18t08GuidePanelTest" time="6.76"/>
+  <testcase name="leCompteDuPlanResteSurUneLigneA200" classname="com.pocketstudio.app.guide.C18t08GuidePanelTest" time="0.214"/>
+  <testcase name="lesTroisSortiesDeLaCarteSontVisiblesA130" classname="com.pocketstudio.app.guide.C18t08GuidePanelTest" time="0.197"/>
+  <testcase name="lesTroisSortiesDeLaCarteSontVisiblesA200" classname="com.pocketstudio.app.guide.C18t08GuidePanelTest" time="0.157"/>
+  <testcase name="ecouterSeulProposeUnAutreSonJusteDessous" classname="com.pocketstudio.app.guide.C18t08GuidePanelTest" time="0.144"/>
+  <testcase name="lesTroisSortiesDeLaCarteSontVisiblesEnAllemandA130" classname="com.pocketstudio.app.guide.C18t08GuidePanelTest" time="0.259"/>
+  <testcase name="sansAutreSonLaCarteNeDitPasDeChanger" classname="com.pocketstudio.app.guide.C18t08GuidePanelTest" time="0.134"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t08GuidePanelTest.leCompteDuPlanResteSurUneLigneA200
+BenchPristine: Compose's state pump revived before C18t08GuidePanelTest.lesTroisSortiesDeLaCarteSontVisiblesA130
+BenchPristine: Compose's state pump revived before C18t08GuidePanelTest.lesTroisSortiesDeLaCarteSontVisiblesA200
+BenchPristine: Compose's state pump revived before C18t08GuidePanelTest.ecouterSeulProposeUnAutreSonJusteDessous
+BenchPristine: Compose's state pump revived before C18t08GuidePanelTest.lesTroisSortiesDeLaCarteSontVisiblesEnAllemandA130
+BenchPristine: Compose's state pump revived before C18t08GuidePanelTest.sansAutreSonLaCarteNeDitPasDeChanger
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

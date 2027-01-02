@@ -1,0 +1,3 @@
+parent: dc30b97ee2cb864b24b97baa5c3647b62e0ee7d2
+test: CountWordsTest#aCountedWordGoesThroughThePluralRule
+rejoué : 2026-12-25, worktree jetable détaché à dc30b97ee, gradle-file.sh : « java.lang.AssertionError: A number and its word through tr(): « 1 parts » in English, « 2 takty / 5 taktów » lost in Polish. Use trCount(n, "1 …", "%d …") (a sentence with two counts: one trCount each » ; vert.xml : le même test sur f46627682

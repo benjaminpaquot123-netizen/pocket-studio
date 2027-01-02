@@ -1,0 +1,9 @@
+parent: cc8b77ea6512e013db7a8057e4fcb1d387d4a3bc
+test: P09KitsTest#theBarsSaidAreTheLongestLoops
+test: P09KitsTest#oneUndoTakesTheSoundAndTheTrackMadeForIt
+test: P09KitsTest#aChangeWhileTheSoundArrivesKeepsItsOwnStep
+test: P09KitsTest#aFileOfAlmostTwoMinutesIsNotSaidTooLong
+test: P09KitsTest#aFileOfAlmostFiveMinutesIsNotSaidTooLongOnATrack
+test: P09KitsTest#aFileInPlaceOfALoopKeepsItsSettings
+test: P09KitsTest#aSettingMadeWhileTheFileArrivesStays
+rejoué : 2026-12-30, sur le commit rouge lui-même (cc8b77ea65), avant toute correction de ce sujet : theBarsSaidAreTheLongestLoops : « java.lang.AssertionError: said: À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « p09 » joue en entier. » ; oneUndoTakesTheSoundAndTheTrackMadeForIt : « java.lang.AssertionError: audio tracks left expected:<0> but was:<1> » ; aChangeWhileTheSoundArrivesKeepsItsOwnStep : « java.lang.AssertionError: audio tracks left expected:<0> but was:<1> » ; aFileOfAlmostTwoMinutesIsNotSaidTooLong : « java.lang.AssertionError: said: Ce fichier dure plus de 2 minutes : seul le début est gardé. » ; aFileOfAlmostFiveMinutesIsNotSaidTooLongOnATrack : « java.lang.AssertionError: said: Ce fichier dure plus de 5 minutes : seul le début est gardé. » ; aFileInPlaceOfALoopKeepsItsSettings : « java.lang.AssertionError: gain, fades expected:<[0.4, 0.2, 0.3]> but was:<[1.0, 0.0, 0.01]> » ; aSettingMadeWhileTheFileArrivesStays : « java.lang.AssertionError: gain, start expected:<(0.3, 32)> but was:<(1.0, 16)> » ; vert.xml : la même classe, sur le commit vert

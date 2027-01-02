@@ -1,0 +1,10 @@
+Écran 190 (1200x540)
+texte « Que veux-tu faire bouger ? » @ 400,108
+texte « 1. Choisis la piste : » @ 265,171
+bouton « Batterie » [sélectionné] @ 242,240
+bouton « Acid 303 » @ 401,240
+bouton « Basse » @ 551,240
+bouton « Accords » @ 699,240
+bouton « Mélodie » @ 856,240
+bouton « Réverbe et écho communs » [coupé] @ 338,316
+texte « Fermer » @ 974,419

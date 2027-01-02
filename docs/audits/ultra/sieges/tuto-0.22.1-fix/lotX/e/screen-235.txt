@@ -1,0 +1,50 @@
+Écran 235 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 113,42
+bouton « Pro » @ 255,42
+bouton « F » ▾ @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+icône « Intro batt. 1/96 » ▾ @ 257,123
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 459,123
+bouton « ? » @ 571,123
+onglet « Batteria 16 pad » [sélectionné] @ 93,204
+onglet « Voce Microfono » @ 275,204
+onglet « Remix Separa » @ 446,204
+bouton « Basso rotondo » [coupé] @ 560,204
+image → @ 605,205
+texte « Parte: F · Drop 2 » @ 129,273
+texte « Shaker » [coupé] @ 105,315
+bouton « 1 » [coupé, état « colpo, forza 100 % »] @ 73,367
+bouton [coupé, état « vuoto »] @ 141,367
+bouton [coupé, état « colpo, forza 100 % »] @ 208,367
+bouton [coupé, état « vuoto »] @ 275,367
+bouton « 2 » [coupé, état « colpo, forza 100 % »] @ 342,367
+bouton [coupé, état « vuoto »] @ 409,367
+bouton [coupé, état « colpo, forza 100 % »] @ 476,367
+bouton [coupé, état « vuoto »] @ 543,367
+texte « Gli effetti Capitolo 14/17 · Passo 1/2 · Pro » @ 220,436
+icône (liste) « Capitoli » @ 471,437
+icône ⌄ @ 559,437
+texte « Tocca a te: nella griglia della batteria, tocca il pad “Clap”, poi “Effetti del pad”: alza “Mandata reverb”. Fai lo stesso in Mix sulla traccia “Accordi”. Un reverb un po' sporco, non troppo lungo: quello dei dischi del 1990. » @ 308,640
+texte « ▸ Perché? » @ 308,807
+bouton (doigt qui touche) «   Lo faccio io » @ 308,876
+bouton ▶ «  Ascolta l'esempio » @ 161,974
+bouton (œil) «  Mostrami » @ 454,974
+icône ← «  Indietro » @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

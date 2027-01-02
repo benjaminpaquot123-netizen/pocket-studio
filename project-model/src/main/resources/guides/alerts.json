@@ -93,11 +93,14 @@
    "kind": "decide",
    "title": "Le morceau sature",
    "why": "Des crêtes dépassent la limite : ça craque sur certains lecteurs.",
+   "simpleWhy": "Il est trop fort : ça craque sur certains lecteurs.",
    "proposals": [
     {
      "id": "master",
      "label": "Baisser le master",
      "why": "Un ou deux dB suffisent.",
+     "simpleLabel": "Baisser le volume final",
+     "simpleWhy": "Un petit peu suffit.",
      "action": {
       "type": "open",
       "spot": "mixer.master"

@@ -265,7 +265,7 @@ class TutoLot5Test {
         val clap = step("clap_do").text + step("clap_do").why.orEmpty()
         assertTrue("au-dessus de la grille" in clap && "pendant la lecture" in clap)
         // b/10-20: where the key is set first.
-        assertTrue("« Je le fais » ouvre la fiche Tonalité" in step("key").textPro!!)
+        assertTrue("« Y aller » ouvre la fiche Tonalité" in step("key").textPro!!)
         // c §13: Facile, the key's two buttons are just names to touch.
         assertTrue("Pas besoin de retenir" in step("key").text + step("key").why.orEmpty())
         // a/40: Facile only does the hats.

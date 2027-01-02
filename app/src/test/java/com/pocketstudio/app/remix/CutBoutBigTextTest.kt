@@ -126,7 +126,7 @@ class CutBoutBigTextTest {
     fun theTitleAndTheSendButtonsReadWholeInPortugueseAtTwiceTheText() {
         I18n.lang = Lang.PT_BR
         show(430.dp, 2f)
-        for (word in listOf("Cortar a música", "Guardar", "Nos pads", "No Live", "Numa faixa")) {
+        for (word in listOf("Cortar a música", "Num pad", "Na música", "No Live")) {
             bringIntoViewText(word)
             assertTrue("« $word » cut or split at 200 %", whole(word))
         }
@@ -146,11 +146,11 @@ class CutBoutBigTextTest {
     fun theChipsAndTheSendButtonsStayWithTheMessageInPortugueseAtTwiceTheText() {
         I18n.lang = Lang.PT_BR
         show(430.dp, 2f, message = "“Voz 1” está numa nova faixa de áudio, no compasso 3.")
-        for (tag in listOf("cut_stem_0", "cut_stem_3", "cut_message", "cut_to_pads", "cut_to_live", "cut_to_library", "cut_to_track")) {
+        for (tag in listOf("cut_stem_0", "cut_stem_3", "cut_message", "cut_to_pads", "cut_to_track", "cut_to_live")) {
             bringIntoView(tag)
             compose.onNodeWithTag(tag, useUnmergedTree = true).assertIsDisplayed()
         }
-        for (word in listOf("Nos pads", "No Live", "Guardar", "Numa faixa")) {
+        for (word in listOf("Num pad", "Na música", "No Live")) {
             bringIntoViewText(word)
             assertTrue("« $word » gone or cut with the message shown", compose.onAllNodesWithText(word, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() && whole(word))
         }

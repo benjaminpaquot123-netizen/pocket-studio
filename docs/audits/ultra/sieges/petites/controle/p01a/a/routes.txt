@@ -1,0 +1,9 @@
+tab_simple_Rythme
+tab_simple_Clavier
+dialogue:tuto_chapter_list
+synth/tab_simple_Clavier
+rhythm/tab_simple_Rythme
+dialogue:help_listen
+dialogue:roll_note_menu
+dialogue:mode_switch
+synth/tab_Sons

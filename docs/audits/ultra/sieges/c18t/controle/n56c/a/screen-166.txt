@@ -1,0 +1,8 @@
+Écran 166 (588x1278)
+texte « Mes fichiers » @ 143,477
+texte « Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. » @ 294,565
+texte « Mon-morceau-club-20261224- 193402.m4a » @ 192,654
+icône ▶ @ 391,667
+texte « Partager » @ 489,667
+texte « 24 déc. 2026 19:34 · 32,4 Mo » @ 170,697
+texte « Fermer » @ 497,789

@@ -1,0 +1,5 @@
+Écran 17 (588x1278)
+texte « Mesure » @ 101,528
+texte « Un groupe de temps, en général 4 (« 1, 2, 3, 4 »). La grille de batterie montre une mesure découpée en 16 cases. » @ 294,621
+texte « ▶ Écouter un exemple » @ 283,738
+texte « Compris » @ 489,738

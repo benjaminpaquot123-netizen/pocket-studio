@@ -1,0 +1,14 @@
+Écran 197 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Range tes parties Chapitre 11/16 · Fait · Pro » @ 513,48
+icône ⌄ @ 1143,48
+image (coupe) @ 57,165
+texte « Bravo, chapitre fini ! » @ 194,138
+texte « Écoute ton morceau tel qu'il est maintenant, puis passe au chapitre suivant : « Les transitions : les passages entre les parties ». » @ 625,180
+icône ← « Précédent » @ 60,432
+bouton ▶ «  Écouter mon morceau » @ 373,432
+bouton « Chapitre suivant  » → @ 766,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

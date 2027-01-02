@@ -160,6 +160,29 @@ class VerifiedDownloadTest {
         assertFalse(VerifiedDownload.verify(spec(), target))
     }
 
+    /** The file goes away between its size being read and its bytes: it is not there, nothing is thrown (packet 52's red). */
+    @Test
+    fun aFileGoneWhileItIsCheckedIsNotThere() {
+        val gone = object : File(tmp.root, "gone.onnx") {
+            override fun length() = body.size.toLong()
+        }
+        assertFalse(VerifiedDownload.verify(spec(), gone))
+    }
+
+    /** A file still there that will not open (no descriptor left) is not said missing: the callers delete what is. */
+    @Test
+    fun aFileThereThatWillNotOpenIsNotSaidMissing() {
+        val shut = object : File(tmp.newFolder("shut.onnx").path) { // a folder: it exists and never opens
+            override fun length() = body.size.toLong()
+        }
+        try {
+            VerifiedDownload.verify(spec(), shut)
+            fail("the read error must be thrown")
+        } catch (_: IOException) {
+            assertTrue(shut.exists())
+        }
+    }
+
     @Test
     fun aCancelStopsAndDropsWhatCame() {
         val target = File(tmp.root, "model.onnx")

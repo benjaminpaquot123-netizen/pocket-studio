@@ -1,0 +1,40 @@
+Écran 110 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+titre « LE MORCEAU » @ 154,279
+bouton « ? » @ 245,279
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 294,353
+texte « Ajouter : » @ 83,421
+bouton « + A · Refrain » [coupé] @ 141,480
+bouton « + B · Intro » [coupé] @ 336,480
+icône (liste) « Chapitres » @ 444,555
+texte « Construis tes parties Chapitre 8/14 · Étape 2/2 · 1/2 · Pro » @ 207,555
+icône ⌄ @ 531,555
+texte « À toi : crée le Couplet à partir du Refrain : sans la phrase de cordes, sans le shaker ni le charley ouvert. » @ 294,672
+texte « ▸ Pourquoi ? » @ 294,750
+bouton ⊕ «   Créer la partie « Couplet » » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 148,1062
+icône ↷ « Rétablir » [désactivé] @ 239,1062
+bouton ▶ « le morceau » @ 338,1062
+texte « 92 Tempo » @ 443,1062
+icône (trois points reliés) « Partager » @ 540,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

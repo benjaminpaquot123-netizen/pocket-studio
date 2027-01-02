@@ -106,8 +106,8 @@ object VideoPlanner {
     }
 
     /**
-     * The first song part where a voice (a recorded or imported clip, not a frozen track) is
-     * heard, -1 without any: the video then shows the voice first (03 M9).
+     * The first song part where the user's voice (a take recorded at the mic) is heard, -1 without any: the video then
+     * shows the voice first (03 M9). V1-219: an imported or separated sound, a frozen track, is not « ta voix ».
      */
     fun voicePart(p: Project): Int {
         var step = 0L
@@ -115,7 +115,7 @@ object VideoPlanner {
             val length = p.partSteps(part).toLong()
             val heard = p.audioTracks.any { t ->
                 val c = t.clip
-                c != null && t.frozenFrom == null && c.gain > 0f && p.audioPlays(t.id, part) &&
+                c != null && t.frozenFrom == null && (c.take > 0 || OLD_TAKE.matches(c.name)) && c.gain > 0f && p.audioPlays(t.id, part) &&
                     (!c.song || (c.start < step + length && c.start + c.steps(p.tempoBpm) > step))
             }
             if (heard) return i
@@ -123,6 +123,12 @@ object VideoPlanner {
         }
         return -1
     }
+
+    /** A take's own name (« Prise 14:32 »), the only trace of one made before the takes had numbers. */
+    private val OLD_TAKE = Regex("Prise( \\d{1,2}:\\d{2})?")
+
+    /** V1-222: when each song part starts, in seconds: two « Refrain » are told apart by their moment. */
+    fun partStarts(p: Project): List<Double> = p.song.runningFold(0L) { step, part -> step + p.partSteps(part) }.dropLast(1).map { seconds(p, it) }
 
     /** The part a new video is about: where the voice is, else [pickPart]. */
     fun defaultPart(p: Project): Int = voicePart(p).takeIf { it >= 0 } ?: pickPart(p)

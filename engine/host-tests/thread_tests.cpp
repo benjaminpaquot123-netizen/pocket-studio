@@ -205,12 +205,44 @@ void liveThreads() {
     delete take;
     for (auto* z : zombies) delete z;
 }
+
+// L12 (REV-11, REV-111): the readings tests and the app may take from the UI thread while the
+// audio thread plays: the transport's state, a synth's voices, the acid notes played and the
+// commands the full queue refused.
+void l12Readings() {
+    ps::Engine engine(kRate);
+    std::atomic<bool> stop{false};
+    std::thread audio([&] {
+        std::vector<float> out(256 * 2);
+        while (!stop.load(std::memory_order_relaxed)) engine.process(nullptr, 0, 0, out.data(), 256, 2);
+    });
+    ps::AcidStep step;
+    step.gate = true;
+    for (int i = 0; i < 16; ++i) engine.post({ps::CommandType::SetAcidStep, 0.0f, i, step.pack()});
+    engine.post({ps::CommandType::SetSynthNote, 0.8f, 0, ps::NoteTrack::pack(0, 40, 60)});
+    engine.post({ps::CommandType::SetSynthNoteCount, 0.0f, 1});
+    engine.post({ps::CommandType::SetTempo, 240.0f});
+    uint64_t sum = 0;
+    for (int round = 0; round < 300; ++round) {
+        if (round % 30 == 0) engine.post({ps::CommandType::SetTransport, round % 60 == 0 ? 1.0f : 0.0f, 0});
+        sum += engine.transportRunning() ? 1u : 0u;
+        sum += static_cast<uint64_t>(engine.synthActiveVoices(0));
+        sum += engine.acidNotesPlayed();
+        sum += engine.commandsDropped();
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    }
+    stop = true;
+    audio.join();
+    CHECK(sum > 0);
+    CHECK(engine.acidNotesPlayed() > 0);
+}
 }  // namespace
 
 int main() {
     queueAndRing();
     engineThreads();
     liveThreads();
+    l12Readings();
     std::printf(g_failures == 0 ? "THREADS OK\n" : "THREADS FAILED (%d)\n", g_failures);
     return g_failures == 0 ? 0 : 1;
 }

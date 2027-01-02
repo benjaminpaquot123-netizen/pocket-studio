@@ -1,5 +1,6 @@
 package com.pocketstudio.app.nav
 
+import com.pocketstudio.app.oneMore
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
@@ -100,7 +101,7 @@ class RemixFindableTest {
     fun inTheModeSimpleItIsTwoTouches() {
         h.start(simple = true)
         compose.withinGestures("Remixer une chanson (Mode simple)", FROM_A_SPACE) {
-            tap("top_more")
+            tap(compose.oneMore())
             compose.onNodeWithTag("plus_remix").assertTextContains("Remix")
             tap("plus_remix")
         }

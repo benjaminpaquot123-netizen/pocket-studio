@@ -1,0 +1,9 @@
+commit: bddf04d649a87c7ca801b5c3b24b042f12f63d4b
+rejoué : 2026-12-30, le même test sur bddf04d649 : sa sortie, telle quelle
+
+engine_tests (scripts/host-tests.sh), commit bddf04d649a87c7ca801b5c3b24b042f12f63d4b
+$ engine_tests p36_strip_emptied_in_use_lets_its_effect_go_at_once
+  0.2793 40 ms after its filter is taken out, 0.2801 settled
+[ OK ] p36_strip_emptied_in_use_lets_its_effect_go_at_once
+ALL PASSED (0 failures)
+exit code 0

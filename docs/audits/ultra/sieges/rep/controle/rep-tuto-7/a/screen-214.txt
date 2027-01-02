@@ -1,0 +1,22 @@
+Écran 214 (1200x540)
+image (courbe) @ 0,0
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+texte « Partage ton morceau Chapitre 16/16 · Étape 2/2 · Pro » @ 513,126
+icône (liste) « Chapitres » @ 1056,126
+icône ⌄ @ 1143,126
+texte « À toi : touche « Partager » et envoie ton morceau. « Tout est prêt : aucun solo oublié » veut dire qu'aucune piste n'est restée en solo, à jouer toute seule. » @ 600,225
+texte « ▸ Pourquoi ? » @ 600,285
+bouton (doigt qui touche) «   Y aller » @ 600,348
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

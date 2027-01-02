@@ -50,6 +50,55 @@ class RemixVoiceTest {
         assertEquals(7, Project(remix = song.copy(atStep = 7)).remixFromStepAlone(0))
     }
 
+    /** C18-remix-76: « Quelle que soit la mesure d'où part la chanson, je ne l'entends pas avant l'endroit où je l'ai posée. » */
+    @Test
+    fun aSongStartedFurtherInWaitsForItsPlaceThenComesInThere() {
+        val rate = 48_000
+        val placed = Project(tempoBpm = 120.0, remix = song.copy(startBar = 2, atStep = 64))
+        // Four bars of silence (6000 frames a sixteenth), then the song from its bar 3, stretched with it.
+        assertEquals(RemixEntry(-64 * 6000L, 2 * 96_000L), placed.remixEntry(rate, 1.0, 0))
+        assertEquals(RemixEntry(-16 * 6000L, 288_000L), placed.remixEntry(rate, 1.5, 48))
+        // Its copy on its way: the wait is the project's time already, the entry a frame of the song that plays now.
+        val slower = placed.copy(tempoBpm = 90.0, remix = placed.remix.copy(followTempo = true))
+        assertEquals(RemixEntry(-64 * 8000L, 192_000L), slower.remixEntry(rate, 1.0, 0))
+        // On its place or after it: as before, no wait left.
+        for (step in listOf(64, 80)) assertEquals(RemixEntry(placed.remixStemStart(rate, 1.0, step), 0L), placed.remixEntry(rate, 1.0, step))
+        // From its first bar, what comes before its first beat still leads into the place.
+        val upbeat = placed.copy(remix = placed.remix.copy(startBar = 0, firstBeat = 0.25))
+        assertEquals(RemixEntry(-64 * 6000L + 12_000, 0L), upbeat.remixEntry(rate, 1.0, 0))
+    }
+
+    /**
+     * ECOUTE-COPIE: ▶ far into the song while its copy at the project's tempo is still being made (the song as it is
+     * plays: ratio 1). The engine lengthens a positive start by the copy's ratio when the copy lands: the start sent
+     * is then the same musical place, before and after.
+     */
+    @Test
+    fun whileItsCopyIsMadeTheSongStartsAtItsOwnPlace() {
+        val rate = 48_000
+        val p = Project(tempoBpm = 90.0, remix = song.copy(followTempo = true))
+        // Step 64 = 16 beats: 8 s into a song at 120, 10.67 s into its copy at 90.
+        assertEquals(384_000L, p.remixStemStart(rate, 1.0, 64))
+        assertEquals(512_000L, p.remixStemStart(rate, 120.0 / 90.0, 64))
+        // A faster project too, with the song's own start bar and first beat.
+        val later = Project(tempoBpm = 150.0, remix = song.copy(followTempo = true, startBar = 2, firstBeat = 0.25, atStep = 16))
+        assertEquals(Math.round(rate * (0.25 + 4.0 + 6.0)), later.remixStemStart(rate, 1.0, 64))
+        // Before it comes in: a silence is the project's time, the same for the song and its copy.
+        val waiting = p.copy(remix = p.remix.copy(atStep = 80))
+        assertEquals(-128_000L, waiting.remixStemStart(rate, 1.0, 64))
+        assertEquals(-128_000L, waiting.remixStemStart(rate, 120.0 / 90.0, 64))
+    }
+
+    /** No copy ever comes (the song does not follow, or its tempo is too far, over twice or under half): counted as before. */
+    @Test
+    fun aSongNoCopyIsMadeOfStartsAsBefore() {
+        val rate = 48_000
+        val free = Project(tempoBpm = 90.0, remix = song.copy(followTempo = false))
+        assertEquals(512_000L, free.remixStemStart(rate, 1.0, 64))
+        val far = Project(tempoBpm = 174.0, remix = song.copy(songBpm = 60.0, followTempo = true))
+        assertEquals(Math.round(64 * 15.0 / 174.0 * rate), far.remixStemStart(rate, 1.0, 64))
+    }
+
     @Test
     fun aLaterSongEndsLater() {
         val p = Project(tempoBpm = 120.0, remix = song)

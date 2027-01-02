@@ -107,7 +107,9 @@ class EightAudioTracksTest {
         // A clip on track 7: its stem is the strip 34; its live slot is 17.
         var p = vm.project.value
         p = p.withAudioTrack(p.audioTracks.first { it.id == 6 }.copy(clip = AudioClip("x.wav", "Voix", 2.0)))
-        assertTrue(stripSounds(p, song = false).any { (label, heard) -> label.second == 34 && heard && label.first.startsWith("audio7") })
+        val seventh = stripSounds(p, song = false).firstOrNull { (label, _) -> label.second == 34 }
+        // Its file is named after the track as shown (« Audio 7 »), and it is heard.
+        assertEquals("audio-7" to 34 to true, seventh)
         assertEquals(17, LiveSlots.of(SongPart.audio(6)))
     }
 

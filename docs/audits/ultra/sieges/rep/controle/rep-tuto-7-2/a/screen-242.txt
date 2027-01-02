@@ -1,0 +1,52 @@
+Écran 242 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+icône « Drop mes. 33/128 » ▾ @ 235,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1037,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » @ 60,240
+onglet (curseurs) « Mix » [sélectionné] @ 60,300
+onglet « Live » (neuf points) [coupé] @ 60,345
+image (courbe) @ 0,0
+bouton (casque) [coupé, état « désactivé »] @ 147,163
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 142,216] @ 142,252
+texte « +0,0 dB » [coupé] @ 139,331
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 198,163
+bouton (casque) [coupé, état « désactivé »] @ 252,163
+curseur [état « +0,0 dB », à 80 %, poignée @ 225,216] @ 225,252
+texte « +0,0 dB » @ 225,331
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 318,163
+bouton (casque) [coupé, état « désactivé »] @ 372,163
+curseur [état « +0,0 dB », à 80 %, poignée @ 345,216] @ 345,252
+texte « +0,0 dB » @ 345,331
+icône (étincelles) « 1 » [coupé] @ 345,358
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 438,163
+bouton (casque) [coupé, état « désactivé »] @ 492,163
+curseur [état « -1,9 dB », à 71 %, poignée @ 465,226] @ 465,252
+texte « -1,9 dB » @ 465,331
+icône (étincelles) « 2 » [coupé] @ 465,358
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 558,163
+bouton (casque) [coupé, état « désactivé »] @ 612,163
+curseur [état « -1,9 dB », à 71 %, poignée @ 585,226] @ 585,252
+texte « -1,9 dB » @ 585,331
+icône (étincelles) « 1 » [coupé] @ 567,358
+image (courbe) [coupé] @ 598,362
+texte « 1 » [coupé] @ 616,361
+texte « Dessine au doigt ; deux touches rapides effacent un point. « Lisser » adoucit un trait tremblé, « Annuler » le défait. » [coupé] @ 925,157
+texte « 18,0 kHz » @ 745,191
+texte « 849 Hz » @ 748,281
+texte « 40 Hz » [coupé] @ 754,363
+icône « À toi : automatise la « Coupure » de la piste « Mélodie » sur le Drop : « Automatiser un réglage », « Mélodie », « Filtre (balayage) », « Par partie », et dessine sur la boucle du Drop (1 mesure) une courbe qui monte jusqu'au milieu puis redescend : le filtre s'ouvre et se ferme à chaque mesure. Lire » ⌃ @ 564,432
+icône ⌃ @ 1143,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

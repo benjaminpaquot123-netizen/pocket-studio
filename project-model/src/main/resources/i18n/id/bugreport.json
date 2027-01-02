@@ -11,7 +11,6 @@
   "Ajouter une capture": "Tambah screenshot",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "%1$d / %2$d gambar ditambahkan. “Ambil screenshot”: buka layar yang mau ditunjukkan, lalu sentuh 📸.",
   "%1$d / %2$d images : c'est le maximum.": "%1$d / %2$d gambar: sudah maksimal.",
-  "Joindre le projet": "Lampirkan proyek",
   "« %s » : le fichier du morceau, sans ses sons": "“%s”: file lagunya, tanpa suaranya",
   "Ce qui sera envoyé": "Yang akan dikirim",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "Tidak ada yang terkirim sendiri: “Bagikan” membuka menu Android dan kamu pilih mau dikirim ke siapa.",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "%1$d layar dan gerakan terakhir, dan %2$d error",
   "Le rapport du plantage de la dernière fois": "Laporan crash terakhir kali",
   "Captures d'écran : %d": "Screenshot: %d",
-  "Le projet « %s » (sans ses sons)": "Proyek “%s” (tanpa suaranya)",
   "La capture n'a pas marché.": "Screenshot gagal.",
   "Une image n'a pas pu être ajoutée.": "Satu gambar tidak bisa ditambahkan.",
   "Rapport de bug": "Laporan bug",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "Laporan tidak bisa disiapkan.",
   "Voir le rapport tel qu'il partira": "Lihat laporan seperti yang akan dikirim",
   "Masquer le rapport": "Sembunyikan laporan",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "Nama dan pengaturan proyek yang terbuka (gaya, tempo, posisi)",
   "%d images au plus : les autres ne sont pas ajoutées.": "Maksimal %d gambar: sisanya tidak ditambahkan."
 }

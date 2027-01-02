@@ -1,0 +1,8 @@
+{
+  "%s sur l'appareil": "设备上占用 %s",
+  "Aucun son trouvé : essaie un autre mot.": "没找到音色：换个词试试。",
+  "Chercher un son": "搜索音色",
+  "Chercher un son (%s…)": "搜索音色（%s…）",
+  "Pack %1$s : %2$s sur l'appareil.": "%1$s 音色包：设备上有 %2$s。",
+  "Plus de sons %1$s : un pack de %2$s (%3$s), à télécharger seulement si tu veux.": "更多 %1$s 音色：一个包含 %2$s的音色包（%3$s），想要再下载。"
+}

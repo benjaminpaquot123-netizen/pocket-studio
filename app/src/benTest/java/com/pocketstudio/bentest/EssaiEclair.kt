@@ -14,6 +14,8 @@ interface Sonde {
         val lufs: Float = Float.NaN, val drive: Float = Float.NaN, val lane: Float? = null,
         /** The slowest callback (render time over its sound's duration, not smoothed) and the longest wait between two callbacks (in callbacks) since the reading before; 0: unknown. */
         val cpuWorst: Float = 0f, val gapWorst: Float = 0f,
+        /** Tour 9, C3: the stream's block (frames), output buffer (frames) and rate (Hz), to read a gap in ms; 0: unknown. */
+        val burst: Int = 0, val buffer: Int = 0, val rate: Int = 0,
     )
 
     fun lire(): Lecture
@@ -33,8 +35,82 @@ interface Appli {
     /** BenStudio Test's screen in front with [question]; waits (at most [maxMs]) for the answer, null without one. */
     fun demander(question: String, maxMs: Long): Boolean?
 
+    /** The open project, in memory and read back from its file (« Scénarios »); null when it cannot be read. */
+    fun projet(): ProjetVu? = null
+
+    /** The open project itself, to put back with [remettre] (lot H3, G5); null when not possible here. */
+    fun instantane(): Any? = null
+
+    /** Puts back a project [instantane] gave, as one step « Annuler » takes back; false when not possible here. */
+    fun remettre(projet: Any): Boolean = false
+
+    /** Android's « retour » on the studio (a full-screen view, the Live's pads, a dialog close by it). Default: nothing. */
+    fun retour() = Unit
+
+    /** Whether the studio's activity is the one in front (Tracker's resumed state); null when unknown. */
+    fun studioDevant(): Boolean? = null
+
+    /** Every project on the disk (« Mes projets »): its id to what its file holds; null when it cannot be read here. */
+    fun projets(): Map<String, ProjetVu.Disque>? = null
+
+    /** Whether the open project is Pad Live's own (« Continuer » then reopens Pad Live, never the studio); null when unknown. */
+    fun projetLive(): Boolean? = null
+
+    /** The open project's id (cheap: nothing read from the disk); null when unknown. */
+    fun projetId(): String? = null
+
+    /** The songs « Mes projets » lists (never Pad Live's project, never an unreadable one); null when it cannot be read here. */
+    fun chansons(): Set<String>? = null
+
+    /** A new song on the disk (not opened), as « Mes projets › Nouveau » makes one; its id, null when not possible here. */
+    fun creerChanson(): String? = null
+
+    /** The song's part the app plays (its index); null when unknown here or not playing. */
+    fun partieJouee(): Int? = null
+
+    /**
+     * The studio behind another screen (BenStudio Test's own, as when the user leaves for another app) while
+     * [pendant] runs, then in front again. False: not possible here (nothing run).
+     */
+    fun arrierePlan(pendant: () -> Unit): Boolean = false
+
+    /** The studio closed (its screen finished, the process kept), then opened again as from the phone's icon. False: not possible here. */
+    fun relancerStudio(): Boolean = false
+
+    /**
+     * Another app's sound takes the audio focus while [pendant] runs, then gives it back: a notification that may
+     * lower ours ([duck]) or a call that takes it. False: not possible here (nothing run).
+     */
+    fun prendreSon(duck: Boolean, pendant: () -> Unit): Boolean = false
+
+    /** The studio's screen refresh rate (Hz); null when unknown. */
+    fun rafraichissementHz(): Float? = null
+
+    /** Whether the phone's battery saver is on; null when unknown. */
+    fun economieEnergie(): Boolean? = null
+
+    /** The media volume ([niveau] out of [max]), the music stream muted ([muet]), the phone silent ([silencieux]). */
+    data class Volume(val niveau: Int, val max: Int, val silencieux: Boolean = false, val muet: Boolean = false) {
+        /** No sound out of the speaker to measure with: the volume at 0 or under [MIN] of its course, the stream muted, the phone silent. */
+        fun coupe(): Boolean = muet || silencieux || niveau <= 0 || (max > 0 && niveau.toDouble() / max < MIN)
+
+        companion object {
+            /** Under a fifth of the course, the sweep or the latency's click is lost in the room. */
+            const val MIN = 0.2
+        }
+
+        fun text() = "volume média $niveau sur $max" + (if (muet) ", coupé" else "") + (if (silencieux) ", mode silencieux" else "")
+    }
+
     /** [seconds]: the length the app measured on its file (null: none). */
-    data class ExportVu(val running: Boolean, val files: List<File>, val error: String?, val seconds: Double? = null)
+    data class ExportVu(
+        val running: Boolean, val files: List<File>, val error: String?, val seconds: Double? = null,
+        /** The export's summary lines under « Exporter » (level, file, target), and whether its target is the whole song's (false: the Drop's). */
+        val bilan: List<String> = emptyList(), /** The target aims at the Drop and its loudness was measured (the bilan then says « Drop : »); null: no bilan. */
+        val cibleDrop: Boolean? = null,
+        /** What the export card will render: « Loop » or « Song » (null: not known). */
+        val quoi: String? = null,
+    )
 
     // T1 (« Tout tester »): what the robot reads of the phone and the app besides the screens. The defaults: nothing known.
 
@@ -52,6 +128,24 @@ interface Appli {
 
     /** What the last failed [latence] said. */
     fun latenceEchec(): String = ""
+
+    /** The path the last [latence] went through: the microphone's mode and the speaker's buffer and estimate. */
+    fun latenceMode(): String = ""
+
+    /** Whether the app may record from the microphone (RECORD_AUDIO); null: unknown. */
+    fun microAutorise(): Boolean? = null
+
+    /** Why the phone's speaker cannot be measured now ([SortieSon.raison]: the car, a headset), null when it plays. */
+    fun sonAilleurs(): String? = null
+
+    /** The phone's media volume (STREAM_MUSIC) and its silent mode, read before a measure through the speaker; null: unknown. */
+    fun volume(): Volume? = null
+
+    /**
+     * D13: the phone's sleep delay (Settings.System.SCREEN_OFF_TIMEOUT, ms); null: unknown. The default reads the
+     * running app's own setting, so the phone's robot has it without its own override.
+     */
+    fun veilleMs(): Long? = Veille.lire()
 
     /** The app's memory (PSS, MB). */
     fun memoireMo(): Int? = null
@@ -132,6 +226,9 @@ class EssaiEclair(
     /** How long ▶ may take to start the transport, and the sound to come out once it runs. */
     private val demarrageMs: Long = 10_000,
 ) {
+    /** D25: the media volume in the logbook, at the start, at each change and at the end. */
+    internal val volume = SuiviVolume(carnet) { appli.volume() }
+
     fun etapes(): List<Etape> = listOf(
         etape("ouverture", "Ouverture du studio", 120_000) { ouverture() },
     ) + STYLES.map { s -> etape("style_$s", "Style ${StarterWizard.style(s)?.name ?: s}", 360_000) { style(s) } } + listOf(
@@ -143,6 +240,7 @@ class EssaiEclair(
     /** A step whose failure leaves what the robot saw in the logbook. */
     private fun etape(name: String, label: String, maxMs: Long, work: () -> String) = Etape(name, label, maxMs) {
         try {
+            volume.relever(name)
             work()
         } catch (t: Throwable) {
             noterEcran(name)
@@ -217,6 +315,7 @@ class EssaiEclair(
      */
     fun lancerLecture(): String {
         val touched = ArrayList<String>()
+        volume.relever()
         if (!sonde.lire().playing) {
             for (tag in PLAY) {
                 if (!j.exists(tag)) continue
@@ -301,9 +400,13 @@ class EssaiEclair(
 
     fun question(): String {
         // Only once the engine played a song: with none, « non » would say nothing of the phone's sound.
-        val heard = carnet.lines().count { it.kind == Carnet.REUSSI && it.step.startsWith("style_") }
-        check(heard > 0) { "pas posée : aucun morceau n'a joué" }
-        val answer = appli.demander(QUESTION, 600_000)
+        val answer = try {
+            val heard = carnet.lines().count { it.kind == Carnet.REUSSI && it.step.startsWith("style_") }
+            check(heard > 0) { "pas posée : aucun morceau n'a joué" }
+            appli.demander(QUESTION, 600_000)
+        } finally {
+            volume.fin("question")
+        }
         carnet.add(Carnet.NOTE, "question", "$QUESTION ${answer?.let { if (it) "oui" else "non" } ?: "pas de réponse"}")
         check(answer != null) { "pas de réponse" }
         check(answer) { "Benjamin n'a pas entendu la musique" }
@@ -354,16 +457,66 @@ class EssaiEclair(
         j.await("launch")
     }
 
+    /** The last song the studio showed: the one opened again after Pad Live took its place. */
+    private var dernierMorceau: String? = null
+
+    /** Pad Live in front: closed by its own « ← » (else the phone's « retour »), which leads home. */
+    private fun fermerPadLive() {
+        if (!j.exists("padlive")) return
+        if (j.exists("padlive_back")) runCatching { j.tap("padlive_back", 2_000) }.onFailure { appli.retour() } else appli.retour()
+        j.awaitGone("padlive", 5_000)
+        j.awaitAny("launch", "projects", *STUDIO, timeoutMs = 10_000)
+    }
+
+    /** From home or « Mes projets », with Pad Live's project open: a song opened from the list (made when there is none). */
+    private fun ouvrirMorceau() {
+        var ids = appli.chansons() ?: error("le projet ouvert est celui du Pad Live et la liste des morceaux ne se lit pas ici")
+        var cree = false
+        if (ids.isEmpty()) {
+            ids = setOf(appli.creerChanson() ?: error("le projet ouvert est celui du Pad Live et aucun morceau ne peut être créé"))
+            cree = true
+        }
+        if (!j.exists("projects")) {
+            j.tap("launch_projects")
+            j.await("projects")
+        }
+        fun visible() = ids.filter { j.exists("project_$it") }.let { v -> v.firstOrNull { it == dernierMorceau } ?: v.firstOrNull() }
+        if (!attendre(20_000) { visible() != null } && !cree) {
+            // Songs there but none on the screen (a long list, Pad Live's project on top): a new one comes first.
+            ids = setOf(appli.creerChanson() ?: error("aucun morceau visible dans « Mes projets » et aucun ne peut être créé"))
+            cree = true
+            attendre(20_000) { visible() != null }
+        }
+        val id = visible() ?: error("le morceau à rouvrir n'apparaît pas dans « Mes projets »")
+        j.tap("project_$id")
+        carnet.add(Carnet.NOTE, "robot", "le projet ouvert était celui du Pad Live : " + (if (cree) "un morceau est créé et ouvert" else "un morceau est rouvert") + " pour retrouver le studio")
+        j.awaitAny(*STUDIO, "padlive", "wizard", "new_project", timeoutMs = 30_000)
+        fermerAssistant()
+    }
+
     /** From anywhere to the open song with the Pro tabs (the top bar's mode chip › Pro when the app is in the Mode simple). */
     internal fun auStudioPro() {
         if (j.exists("welcome")) plusTard()
         fermerAssistant()
-        if (j.exists("projects") && !j.exists("launch")) {
-            j.tap("projects_back")
-            j.await("launch")
+        fermerPadLive()
+        // v20: once Pad Live was opened its « Live » project is the open one, and « Continuer » reopens Pad Live (by
+        // design): the studio then only comes by opening a song from « Mes projets ».
+        if ((j.exists("launch") || j.exists("projects")) && appli.projetLive() == true) {
+            ouvrirMorceau()
+        } else {
+            if (j.exists("projects") && !j.exists("launch")) {
+                j.tap("projects_back")
+                j.await("launch")
+            }
+            if (j.exists("launch")) j.continueLastProject()
         }
-        if (j.exists("launch")) j.continueLastProject()
-        j.awaitAny(*STUDIO, timeoutMs = 30_000)
+        j.awaitAny(*STUDIO, "padlive", timeoutMs = 30_000)
+        if (j.exists("padlive")) {
+            fermerPadLive()
+            ouvrirMorceau()
+            j.awaitAny(*STUDIO, timeoutMs = 30_000)
+        }
+        if (appli.projetLive() == false) appli.projetId()?.let { dernierMorceau = it }
         if (j.exists("guide_panel")) runCatching { j.tap("guide_bar") }
         if (!j.exists("tab_Mix")) {
             j.tap("top_mode")
@@ -375,6 +528,7 @@ class EssaiEclair(
 
     /** ■ on what plays (the thumb bar's or the top bar's « le morceau »). */
     internal fun arreter() {
+        volume.relever()
         if (!sonde.lire().playing) return
         runCatching { j.tap(if (j.exists("thumb_play")) "thumb_play" else "top_song") }
         attendre(5_000) { !sonde.lire().playing }
@@ -409,6 +563,7 @@ class EssaiEclair(
             nonFinite = nonFinite || r.nonFinite
             if (r.playing) playing++
             if (reads % 4 == 0) {
+                volume.relever(step)
                 if (secondPeak > 0.01f) loud++
                 secondPeak = 0f
             }
@@ -457,5 +612,90 @@ class EssaiEclair(
 
         fun fmt(v: Double) = String.format(Locale.ROOT, "%.2f", v)
         fun pct(v: Float) = String.format(Locale.ROOT, "%.0f %%", v * 100)
+    }
+}
+
+/**
+ * D25: the phone's media volume in the logbook, « volume;<quoi>;<niveau>/<max>[;coupé][;silencieux][;avant=<niveau>/<max>] »
+ * ([Carnet.NOTE]): at the start ([DEPART]), at each change Benjamin or the phone made ([CHANGE]), the robot's own for its
+ * microphone listenings ([ROBOT_REGLE], [ROBOT_REMIS], [HautParleurReel]) and at the end ([FIN]). The last level is
+ * shared by every [SuiviVolume] on the same logbook, so the robot's own change is never read as Benjamin's.
+ */
+class SuiviVolume(private val carnet: Carnet, private val lire: () -> Appli.Volume?) {
+    /** The volume read: written when it is the first, or when it is not the last one written. */
+    fun relever(step: String = STEP) {
+        val v = runCatching { lire() }.getOrNull() ?: return
+        synchronized(DERNIERS) {
+            when (dernier()) {
+                null -> ecrire(step, DEPART, v)
+                niveau(v) -> Unit
+                else -> ecrire(step, CHANGE, v)
+            }
+        }
+    }
+
+    /** The volume at the end of a run (the next read starts again with [DEPART]). */
+    fun fin(step: String = STEP) {
+        val v = runCatching { lire() }.getOrNull() ?: return
+        synchronized(DERNIERS) { ecrire(step, FIN, v) }
+    }
+
+    /** The robot's own change ([ROBOT_REGLE], [ROBOT_REMIS]), [avant]: the volume it changed. */
+    fun robot(quoi: String, v: Appli.Volume, avant: Appli.Volume? = null) = synchronized(DERNIERS) { ecrire(STEP, quoi, v, avant) }
+
+    private fun cle() = carnet.file.absolutePath
+
+    /**
+     * The last level written in this logbook: kept in memory, read back from the logbook when unknown or when the
+     * logbook is another one (its first line changed: « Recommencer » deleted it, a new run started it).
+     */
+    private fun dernier(): String? {
+        val known = DERNIERS[cle()]
+        if (known != null && known.second == premiere()) return known.first.takeIf { it.isNotEmpty() }
+        val last = carnet.lines().lastOrNull { it.kind == Carnet.NOTE && it.text.startsWith("$PREFIXE;") }?.text?.split(";")
+        val level = if (last == null || last.getOrNull(1) == FIN) "" else last.getOrNull(2).orEmpty()
+        DERNIERS[cle()] = level to premiere()
+        return level.takeIf { it.isNotEmpty() }
+    }
+
+    /** The logbook's first line (its start time): which logbook it is. */
+    private fun premiere(): String = runCatching { carnet.file.bufferedReader(Charsets.UTF_8).use { it.readLine() } }.getOrNull().orEmpty()
+
+    private fun ecrire(step: String, quoi: String, v: Appli.Volume, avant: Appli.Volume? = null) {
+        carnet.add(
+            Carnet.NOTE, step,
+            "$PREFIXE;$quoi;${niveau(v)}" + (if (v.muet) ";coupé" else "") + (if (v.silencieux) ";silencieux" else "") + (avant?.let { ";avant=${niveau(it)}" } ?: ""),
+        )
+        DERNIERS[cle()] = (if (quoi == FIN) "" else niveau(v)) to premiere()
+    }
+
+    companion object {
+        const val PREFIXE = "volume"
+        const val STEP = "volume"
+        const val DEPART = "depart"
+        const val CHANGE = "change"
+        const val ROBOT_REGLE = "robot_regle"
+        const val ROBOT_REMIS = "robot_remis"
+        const val FIN = "fin"
+
+        fun niveau(v: Appli.Volume) = "${v.niveau}/${v.max}"
+
+        /** Per logbook file: the last level written ("" none) and the logbook's first line then (another: a new logbook). */
+        private val DERNIERS = HashMap<String, Pair<String, String>>()
+    }
+}
+
+/** D13: the phone's sleep delay, read from the running app (no context needed); null when unknown (the JVM tests). */
+internal object Veille {
+    fun lire(): Long? = runCatching {
+        val app = Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null) as? android.content.Context
+        app?.let { android.provider.Settings.System.getLong(it.contentResolver, android.provider.Settings.System.SCREEN_OFF_TIMEOUT, -1L) }
+    }.getOrNull()?.takeIf { it > 0 }
+
+    /** « 30 s », « 10 min », « 1.5 min ». */
+    fun duree(ms: Long): String = when {
+        ms < 60_000 -> "${ms / 1000} s"
+        ms % 60_000 == 0L -> "${ms / 60_000} min"
+        else -> String.format(Locale.ROOT, "%.1f min", ms / 60_000.0)
     }
 }

@@ -1,0 +1,22 @@
+fusion: 089568523e3f3774776d814f1b0cce8734bd73ae
+branche: eq/rep-restes-c
+tete: 68e5bc5276f710f4e3701480e63b68ef6c162ccc
+relecture: docs/audits/ultra/rep-restes-c-relecture.md
+relu: cfdbae7bf707218fee35265ff83c21ee9dc18382
+filtres: *RepRestesC* *F38PartSheetStaysTest *L27SessionSheetTest *CurvesFindTest *T13AutomationDrawTest *ScenariosRemiseTest
+paquet: banc-rejeux banc-relance banc-instables morceau robot tests mix coupe partage t17-petits accueil t17-prises aide mots t17-mots t17-remix t17-padlive t17-partage barres t17-live tuto-2 restes-a restes-c tuto-3 synthe
+selftest commun: docs/audits/ultra/portail/2026-12-22-rep-banc-rejeux
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

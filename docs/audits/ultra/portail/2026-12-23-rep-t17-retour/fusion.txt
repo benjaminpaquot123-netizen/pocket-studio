@@ -1,0 +1,22 @@
+fusion: 7296ef5f4c50c44d278c7a02551920e1bfcff4a0
+branche: eq/rep-t17-retour
+tete: 464d6c71ebbbb26143fc76dd1eb01073ad72a064
+relecture: docs/audits/ultra/rep-t17-retour-relecture.md
+relu: de416ef9b27e42c32b7bbed8fc7e2e6eb69a4b47
+filtres: *RepT17Retour* *SimpleModeAuditTest *HomeAndPadsTest *OpenOnPadsTest *C04ContinueKeepsTabTest *F08PlusOpensAtTopTest *NavigationMapTest *NavigationMapProTest *GuidePanelTest *F01PadLiveBackTest *HumanPadLivePersonasTest *Zone3Round3LogicTest *Synth6BackTest *C07CoquilleBackTest *BackClosesSheetFirstTest
+paquet: banc-restes-2 banc-traces banc-partage approot t17-retour restes-b t17-mix t17-annuler v1-graves t17-liste t17-feuilles t17-sons tuto-4 tuto-5 t17-padlive-2 padlive-couche banc-lots barre-prise
+selftest commun: docs/audits/ultra/portail/2026-12-23-rep-banc-restes-2
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

@@ -1,0 +1,22 @@
+fusion: d6307d5fae79ace8874920de9d7ded51a636a1d5
+branche: eq/rep-decoupe-approot
+tete: 267c3d68c5225db8cddfa0f6e81921c465f531e5
+relecture: docs/audits/ultra/rep-decoupe-approot-relecture.md
+relu: ce56fbd03415dddcfe721aada8e421897153bf7e
+filtres: ArchitectureRulesTest BoardSongHeadTest RestesAAppRootSongWordTest C18t89KeptAcidTest AppRootZipSenderTest PlayingRecomposeTest FrameBudget1215Test C18t07CreationsTest C18t30NotificationGenererTest RepT17RetourRougesTest GuideJourneyTest
+paquet: restes-planche decoupe-approot etage-1 etage-1b
+selftest commun: docs/audits/ultra/portail/2026-12-30-rep-restes-planche
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

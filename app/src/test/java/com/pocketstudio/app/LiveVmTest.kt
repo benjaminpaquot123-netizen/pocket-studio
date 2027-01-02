@@ -2,6 +2,7 @@ package com.pocketstudio.app
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.rhythm.ClosingSaves
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.live.TakeUi
 import com.pocketstudio.model.AutoTarget
@@ -498,8 +499,19 @@ class LiveVmTest {
         vm.launchPad(SongPart.DRUMS, 1)
         vm.liveLaunchedForTest(LiveSlots.DRUMS, 1, 32)
         vm.takeClockForTest = 45
-        owner.clear()  // onCleared, Recording
-        val again = screens.open { RhythmViewModel(app) }
+        // L01, REV-165: in the full suite the shared machine was slow to write the journal, past the 3 s the next
+        // opening waits for it. Here its write is held 3.5 s the same way.
+        val journals = vm.journalsForTest
+        journals.beforeMove = { Thread.sleep(3500) }
+        val again = try {
+            owner.clear()  // onCleared, Recording
+            // The test waits for what a slow machine may take, not the app's 3 s: the journal, then the closing saves.
+            assertTrue("the journal written", journals.awaitIdle(30_000))
+            ClosingSaves.awaitIdleBlocking(30_000)
+            screens.open { RhythmViewModel(app) }
+        } finally {
+            journals.beforeMove = null
+        }
         assertEquals(2, again.project.value.song.size)
         assertTrue(again.notice.value!!.contains("gardée"))
     }

@@ -107,10 +107,13 @@ class RemixLeftThumbSeatTest : HumanTester("remix2") {
     fun a8_oneCutButtonInProject() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
         val id = separate()
-        // « Cortar lo que quiero » puts the song in the project (its board loads) and opens the cut screen; close it,
-        // and the Remix page shows the project panel (seat screen 41).
-        openCut(id)
-        repeat(30) { if (node("remix_project") != null) return@repeat; runCatching { tap("cut_close") }; act("attends 1") }
+        // Was: « « Cortar lo que quiero » puts the song in the project (its board loads) and opens the cut screen; close
+        // it, and the Remix page shows the project panel (seat screen 41). » Since A8 (audit remix 1215) that button opens
+        // the song apart and leaves the project alone; the song comes in by « Otras opciones… › Poner … en mi proyecto ».
+        tap("use_$id")
+        if (node("remix_dest_existing") != null) { tap("remix_dest_existing"); tap("remix_dest_project_${rhythm()!!.projectId}") }
+        tap("import_go")
+        repeat(30) { if (node("remix_project") != null) return@repeat; act("attends 1") }
         // One « Cortar la canción » on the panel, not two.
         assertTrue("the project panel never came:\n" + screenLines().joinToString("\n"), node("remix_project") != null)
         assertEquals("two « Découper la chanson » buttons", 1, countText("Cortar la canción"))
@@ -118,9 +121,13 @@ class RemixLeftThumbSeatTest : HumanTester("remix2") {
         assertEquals("a second ✂ on the page", 0, countText("Cortar lo que quiero"))
     }
 
-    /** Control Ba-2 (screens 19-29): in « Frases », a touch on a voice piece of the curve chooses it, with the left thumb. */
+    /**
+     * Lot P-10, V1-158: « Je touche la courbe : seule la ligne orange bouge, aucun bout n'est coché. » Replaces
+     * a7_touchingAVoicePieceChoosesIt (control Ba-2, screens 19-29), which asked the touch on the curve to choose the
+     * piece. What Ba-2 was after stays: with the left thumb and no change of grip, a voice piece is chosen, by its own box.
+     */
     @Test
-    fun a7_touchingAVoicePieceChoosesIt() {
+    fun a7_theLeftThumbChoosesAVoicePieceByItsBoxNotByTheCurve() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
         openCut(separate())
         tap("cut_auto")
@@ -129,17 +136,33 @@ class RemixLeftThumbSeatTest : HumanTester("remix2") {
         val wave = node("cut_wave") ?: error("no curve:\n" + screenLines().joinToString("\n"))
         val m = app.resources.displayMetrics
         val b = BenchWindows.drawnBounds(wave, m)
-        // A point on the curve's body (not its number band), within the left thumb, on a voice piece.
+        // The points of the curve's body (not its number band) within the left thumb.
         val points = (1..9).flatMap { i -> (5..8).map { j -> b.left + (b.right - b.left) * i / 10f to b.top + (b.bottom - b.top) * j / 10f } }
             .filter { (x, y) -> SeatOptions.reachable(LEFT, x, y, m.widthPixels, m.heightPixels, m.density) }
         assertTrue("no point of the curve within the left thumb", points.isNotEmpty())
-        val before = sendEnabled()
-        assertTrue("a piece was chosen before any touch", !before)
-        for ((x, y) in points) {
-            act("touche $x $y")
-            if (sendEnabled()) break
+        assertTrue("a piece was chosen before any touch", !sendEnabled())
+        for ((x, y) in points) act("touche $x $y")
+        assertTrue("a touch on the curve chose a piece", !sendEnabled())
+        // The other way: a piece's box. The page moves up under short strokes made within the left thumb.
+        val (x, from, to) = Triple(100f, 588f, 540f)
+        for (y in listOf(from, to)) assertTrue("the stroke leaves the left thumb", SeatOptions.reachable(LEFT, x, y, m.widthPixels, m.heightPixels, m.density))
+        // The middle of what is seen of the box, once it shows at least half and lies within the thumb.
+        fun box(): Pair<Float, Float>? {
+            val n = node("cut_piece_0") ?: return null
+            val d = BenchWindows.drawnBounds(n, m)
+            if (d.bottom - d.top < n.size.height / 2f) return null
+            val at = (d.left + d.right) / 2f to (d.top + d.bottom) / 2f
+            return at.takeIf { SeatOptions.reachable(LEFT, it.first, it.second, m.widthPixels, m.heightPixels, m.density) }
         }
-        assertTrue("touching a voice piece chose nothing (« En los pads » stays grey)", sendEnabled())
+        for (i in 1..16) {
+            if (box() != null) break
+            act("glisse $x $from $x $to")
+            act("attends 1")
+        }
+        val at = box() ?: error("the box of piece 1 never came within the left thumb")
+        assertTrue("moving the page chose a piece", !sendEnabled())
+        act("touche ${at.first} ${at.second}")
+        assertTrue("the box of piece 1 chose nothing (« En los pads » stays grey)", sendEnabled())
     }
 
     private fun sendEnabled(): Boolean = node("cut_to_pads")?.config?.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled) == false

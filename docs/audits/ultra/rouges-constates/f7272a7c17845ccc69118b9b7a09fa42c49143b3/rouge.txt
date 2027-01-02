@@ -1,0 +1,3 @@
+parent: 46ef51960807a98f28b39b0bf7455ed8dda63590
+test: P68PhrasesTest#theGermanCopySentencesHaveOneVerb
+rejoué : 2026-12-31, le test seul sur le parent, gradle-file.sh : « org.junit.ComparisonFailure: two verbs expected:<[]> but was:<[de/tuto_autres: « À toi : crée la piste Basse et écris la mesure 1 : La tenu sur le 1, L » → « Du bist dran: Erstell die Bass-Spur und schreib Takt 1: A gehalten auf der 1, A auf dem „und“ der 2 und auf der 3, dann E und F♯, die zum näch » ; vert.xml : le même test sur f7272a7c17845ccc69118b9b7a09fa42c49143b3

@@ -40,7 +40,7 @@ Avant de dire « j'ai fini » :
 6. N'écris rien de plus fort que ta preuve (verdicts, rapport, DECISIONS).
 7. Regarde en entier les captures des écrans touchés, en Simple et en Pro.
 8. Le suivi est à jour dans le lot : `verdicts.tsv`, PLAN-RESTE, journal.
-9. Tes décisions vont dans `docs/decisions/<tour-N>-<zone>.md` (une ligne par choix), **jamais** dans `docs/DECISIONS.md` : le portail y ajoute lui-même le lien vers ton fichier. Refusé à partir du paquet 2.
+9. Tes décisions vont dans `docs/decisions/<tour-N>-<zone>.md` (une ligne par choix), **jamais** dans `docs/DECISIONS.md` : le portail y ajoute lui-même le lien vers ton fichier. Refusé à partir du paquet 2. Lot empilé sur d'autres (« Relais ») : le fichier d'un autre lot passe s'il est, à l'octet près, une version de la branche `eq/` poussée de ce lot ; n'y change donc jamais rien, écris chez toi (`scripts/bench/decisions-empilees.sh`, 2026-12-25).
 10. Un rejeu touche un bouton par son étiquette de test (`touche <étiquette>`, aussi `appui-long`, `double-touche`), jamais par ses pixels : un changement de mise en page ne le casse plus.
 11. Ton rapport de zone `docs/audits/ultra/<tour-N>-<zone>-rapport.md`, commité **dans la branche**, contient (refusé sinon à partir du paquet 2 ; `scripts/bench/rapport-zone.py`) :
     - une ligne `tests: <filtres Gradle>` (tes tests ciblés, que le portail rejoue après la fusion), ou `tests: aucun : <raison>` ;
@@ -94,6 +94,10 @@ Avant de dire « j'ai fini » :
 ## Après chaque fusion (point 7.1 du plan)
 
 Le portail relance `fuse-reports.py docs/audits/ultra/sieges/<tour-N> --tour <tour-N> --maj-base` (les nouvelles clés vont dans `base.tsv`) puis `tableau-de-bord.py` sur tous les tours, et met ce qu'ils écrivent (`base.tsv`, `clusters*.md`, `promesses.tsv`, `incidents-banc.tsv`, `tableau-de-bord.md`) dans le commit des traces. Si l'un d'eux échoue, la fusion est annulée comme pour toute trace.
+
+## Le self-test coupé par la limite du shell (T12-89)
+
+`scripts/bench/selftest.sh <lot>` dépasse la limite de 10 minutes d'une commande. Deux façons de faire, au choix : le lancer en arrière-plan, ou relancer **la même commande** après la coupure, autant de fois qu'il faut. Il reprend où il s'est arrêté et dit chaque étape gardée (« reprise : … »). Il repart de zéro si le commit, un fichier (docs/ compris) ou les sièges du lot ont changé ; un test rouge vu avant la coupure reste rouge, mais une passe où Gradle s'est arrêté sans résultat (gel, mémoire) est rejouée ; un verdict rendu, vert ou rouge, ferme la reprise. Ne rien écrire dans le dépôt entre deux appels. « un self-test tourne déjà pour ce lot » : l'ancien n'est pas mort, attendre sa fin.
 
 ## Ce que le pré-vol ne voit pas
 

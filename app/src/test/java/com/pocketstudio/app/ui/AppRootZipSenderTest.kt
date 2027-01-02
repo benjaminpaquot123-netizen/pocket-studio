@@ -15,10 +15,13 @@ import java.io.File
  * [rememberProjectZipSender]: com.pocketstudio.app.export.rememberProjectZipSender
  */
 class AppRootZipSenderTest {
-    private val source = File("src/main/java/com/pocketstudio/app/ui/AppRoot.kt").readText()
+    /** AppRoot.kt and the files cut out of it (lot decoupe-approot). */
+    private val files = File("src/main/java/com/pocketstudio/app/ui").listFiles { f -> f.name.startsWith("AppRoot") && f.extension == "kt" }!!.sortedBy { it.name }
+    private val source = files.joinToString("\n") { it.readText() }
 
     @Test
     fun appRootSendsEveryProjectZipThroughTheOneSender() {
+        assertTrue("AppRoot.kt and its files: ${files.size}", files.size > 50)
         val made = Regex("""val\s+(\w+)\s*=\s*(?:com\.pocketstudio\.app\.export\.)?rememberProjectZipSender\(""").findAll(source).toList()
         assertEquals("AppRoot makes the one sender once: ${made.map { it.value }}", 1, made.size)
         val sender = made.single().groupValues[1]

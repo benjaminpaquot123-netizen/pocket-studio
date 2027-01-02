@@ -58,7 +58,8 @@ class BassRecipesTest {
     fun popIsHappyAndMakesASongWithItsHook() {
         val pop = style("pop")
         assertEquals(Mood.Happy, pop.melody.mood)
-        assertEquals(Scale.Major to listOf(0, 4, 5, 3), pop.melody.progressions[Mood.Happy])
+        // ECOUTE-POP-ACID EPA-02: vi-IV-I-V replaces I-V-vi-IV (the old [0, 4, 5, 3]), the loop heard as « ringard ».
+        assertEquals(Scale.Major to listOf(5, 3, 0, 4), pop.melody.progressions[Mood.Happy])
         assertEquals(StarterWizard.SongForm.Song, pop.form)
         assertEquals(setOf(Part.Bass, Part.Pad, Part.Lead), StarterWizard.defaultParts(pop))
         // The hook is previewed in the Intro, thinned out in the Couplet, whole in the Refrain (which the piano lifts); the snare doubles the clap from the Couplet on.

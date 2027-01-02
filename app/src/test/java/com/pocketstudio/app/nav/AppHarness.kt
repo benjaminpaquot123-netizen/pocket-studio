@@ -5,6 +5,8 @@ import androidx.compose.ui.test.performClick
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -63,6 +65,9 @@ internal class AppHarness(val compose: AndroidComposeTestRule<ActivityScenarioRu
         SettingsStore.update(app) {
             it.copy(guideSeen = !firstLaunch, simpleMode = simple, uiScale = scale, language = lang, englishNotes = lang != com.pocketstudio.model.i18n.Lang.FR)
         }
+        // REP-ETAGE-1, point 3: FileProvider keeps, for the whole process, the folders of the first test that shared a file:
+        // « Partager » of any later one failed (« Le menu de partage n'a pas pu s'ouvrir »). Emptied, as a new process has it.
+        com.pocketstudio.app.human.BenchPristine.forgetShareFolders()
         org.robolectric.Shadows.shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         // Made here with this test's application (the default factory keeps the first test's one).
         val factory = object : ViewModelProvider.Factory {
@@ -109,8 +114,14 @@ internal class AppHarness(val compose: AndroidComposeTestRule<ActivityScenarioRu
     fun awaitGuide(timeoutMs: Long = 20_000) {
         val end = System.currentTimeMillis() + timeoutMs
         fun loaded(): Boolean {
-            if (compose.onAllNodesWithTag("guide_bar", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) return true
-            return compose.onAllNodesWithTag("guide_bar_step", useUnmergedTree = true).fetchSemanticsNodes().any { n ->
+            val bars = compose.onAllNodesWithTag("guide_bar", useUnmergedTree = true).fetchSemanticsNodes()
+            if (bars.isEmpty()) return true
+            val steps = compose.onAllNodesWithTag("guide_bar_step", useUnmergedTree = true).fetchSemanticsNodes()
+            // GUIDE-4: the Guide folded in the thumb's bar (its pill) has no step line: its name says the step once loaded.
+            if (steps.isEmpty()) return bars.any { n ->
+                n.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription) { emptyList() }.any { " · " in it }
+            }
+            return steps.any { n ->
                 n.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }.any { it.text.isNotBlank() }
             }
         }
@@ -267,7 +278,17 @@ internal fun GestureBudget.holdAndSlide(tag: String, from: Offset, to: Offset, c
 
 /** A slide on node [tag] (a fader): one gesture. */
 internal fun GestureBudget.slide(tag: String, compose: AndroidComposeTestRule<*, *>, up: Boolean = true) {
-    compose.onNodeWithTag(tag).performTouchInput { if (up) swipeUp() else swipeDown() }
+    // Tour 9 L2 (F024): a fader is taken only near its cap, so the finger lands on the cap (from the fader's value).
+    val p = compose.onNodeWithTag(tag).fetchSemanticsNode().config
+        .getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ProgressBarRangeInfo)
+    val f = p?.let { ((it.current - it.range.start) / (it.range.endInclusive - it.range.start)).coerceIn(0f, 1f) }
+    compose.onNodeWithTag(tag).performTouchInput {
+        if (f == null) { if (up) swipeUp() else swipeDown() }
+        else {
+            val start = Offset(centerX, height * (1f - f))
+            swipe(start, Offset(centerX, if (up) 0f else height - 1f), durationMillis = 300)
+        }
+    }
     count("slide $tag")
     compose.waitForIdle()
 }

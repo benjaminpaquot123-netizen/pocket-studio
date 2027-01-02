@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.session.T11AppTallPartKeepsButtonsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-31T11:04:11.086Z" hostname="vm" time="8.301">
+  <properties/>
+  <testcase name="aTallPartRowLeavesTheNextButtonInPlace" classname="com.pocketstudio.app.session.T11AppTallPartKeepsButtonsTest" time="7.647"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

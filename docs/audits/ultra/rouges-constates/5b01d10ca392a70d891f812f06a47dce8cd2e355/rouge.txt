@@ -1,0 +1,3 @@
+parent: 67591c32481f318c576369a947104ed68be0f11d
+test: RepPadliveCoucheTest#aLargeTextCutsNothingNewOnAnotherScreen
+rejoué : 2027-01-01, worktree jetable détaché à 67591c32481f318c576369a947104ed68be0f11d, gradle-file.sh, la classe entière : 6 tests, 1 rouge : « cut in a large text (1): [692x336 2.0 ar: حلقة Acid 303] » ; vert.xml : la même classe sur 5b01d10ca392a70d891f812f06a47dce8cd2e355, 2027-01-01, 6 tests, 0 rouge.

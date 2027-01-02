@@ -1,0 +1,4 @@
+parent: 14e65842e01c5019108af80fb2de7d49b15aada3
+test: P57ChronoTest#aFasterTempoDoesNotTurnTheClockBack
+rejoué : 2026-12-31, copie de travail jetable détachée au parent, scripts/bench/gradle-file.sh
+vu : P57ChronoTest#aFasterTempoDoesNotTurnTheClockBack : « java.lang.AssertionError: the clock went back from 20 s to 10 s »

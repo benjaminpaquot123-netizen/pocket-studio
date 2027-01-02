@@ -13,14 +13,27 @@ object Glossary {
         tr("Partie"),
         tr("Un moment du morceau (Intro, Couplet, Drop…) : il joue une brique pendant quelques mesures. Le morceau enchaîne les parties, du début à la fin."),
     )
-    /** Lot 2: the grid of A to H, apart from the song's parts. */
-    val BRICK: Help get() = Help(
+    /**
+     * Lot 2: the grid of A to H, apart from the song's parts. AIDE-SYNTH-1, CMA-96: in the Mode simple, the path the
+     * user sees there (the Pro one has no Structure space in it); read when the « ? » is drawn, which a mode switch redraws.
+     */
+    val BRICK: Help get() = brickFor(com.pocketstudio.app.settings.SettingsStore.state.value.simpleMode)
+
+    fun brickFor(simple: Boolean): Help = if (simple) Help(
+        tr("Brique"),
+        tr("Une boucle de batterie, de basse et de notes. Dans Mon morceau, chaque partie joue une brique (le refrain peut rejouer celle du couplet) ; changer une brique change toutes les parties qui la jouent."),
+    ) else Help(
         tr("Brique"),
         tr("Une des cases A, B, C… de Structure › Parties : une boucle de batterie, de basse et de notes. Chaque partie du morceau joue une brique (le refrain peut rejouer la brique du couplet) ; changer une brique change toutes les parties qui la jouent. Touche son carré : elle prend le relais à la fin de la mesure."),
     )
     val SONG: Help get() = Help(
         tr("Morceau"),
         tr("Les parties mises bout à bout, chacune répétée autant de fois que tu veux. Dans la ligne du temps, chaque carré allume ou coupe une piste dans une partie."),
+    )
+    /** F38-B, DIALOG-140: the Mode simple has no timeline; its help says what its card shows. */
+    fun songFor(simple: Boolean): Help = if (!simple) SONG else Help(
+        tr("Morceau"),
+        tr("Les parties de ton morceau, dans l'ordre où elles jouent, chacune répétée autant de fois que tu veux. Touche une partie pour régler sa longueur ; « Ce qui joue » montre qui joue dans chaque partie."),
     )
     val LIVE_PADS: Help get() = Help(
         tr("Pads live"),
@@ -200,6 +213,11 @@ object Glossary {
         tr("Filtre"),
         tr("Rend le son plus sourd (fermé) ou plus brillant (ouvert). La résonance le fait siffler autour de sa fréquence."),
     )
+    /** T17-113: « Coupure », the word on the Acid's and the automation's sliders. */
+    val CUTOFF: Help get() = Help(
+        tr("Coupure"),
+        tr("Règle où le filtre coupe : plus bas, le son devient sourd ; plus haut, il redevient brillant. La bouger pendant que ça joue fait monter la tension."),
+    )
     val ACCENT_SLIDE: Help get() = Help(
         tr("Accent et glisse"),
         tr("Accent : la note tape plus fort et plus brillante. Glisse : elle se lie à la suivante en glissant, typique de l'acide."),
@@ -320,7 +338,11 @@ object Glossary {
     val REMIX: Help get() = Help(
         tr("Remix"),
         // Audit ultra round 1, n° 1: the help says where the cutting is (the song's card), as it is.
-        tr("L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « Découper ce que je veux » : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live."),
+        // T17-127: the button is called otherwise in the library (« Découper « Boys » »): both names, as each screen writes them.
+        tr(
+            "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1\$s » (dans la bibliothèque, sous « %2\$s », c'est %3\$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.",
+            tr("Découper ce que je veux"), tr("Tes chansons séparées"), tr("Découper « %s »", "…"),
+        ),
     )
     val AUDIO_TRACK: Help get() = Help(
         tr("Piste audio"),
@@ -354,7 +376,7 @@ object Glossary {
         SCENE, BRICK, SONG, TIMELINE, LIVE, LIVE_TAKE, LIVE_PADS, LOOP, TEMPO, BAR, STEP, SWING, METRONOME, COUNT_IN, TIME_SIGNATURE,
         PAD, KIT, VELOCITY, PAN, PITCH, SAMPLE, ROLL, FIT_TEMPO, SLICE, ENVELOPE, CHOKE, SOUND_LIBRARY, SOUND_PACK,
         TRACK, SOURCE, PIANO_ROLL, SCALE, SCALE_LOCK, CHORD, PROGRESSION, ARPEGGIO, QUANTIZE, SYNTH, PLAITS, GENERAL_MIDI,
-        UNISON, SAMPLED, ROOT_NOTE, GLIDE, ACID, FILTER, ACCENT_SLIDE, MIDI, MIDI_LEARN, BEND, SUSTAIN,
+        UNISON, SAMPLED, ROOT_NOTE, GLIDE, ACID, FILTER, CUTOFF, ACCENT_SLIDE, MIDI, MIDI_LEARN, BEND, SUSTAIN,
         MIXER, MUTE_SOLO, INSERT, SEND, REVERB, DELAY, COMPRESSOR, EQ, MACROS, XY_PAD, FX_PRESET, AUTOMATION, PERFORMANCE,
         MASTER, REVERB_DELAY, HARMONY, ACID_STEP, LIMITER, SPECTRUM, FORMATS, LUFS, STEMS, EXPORT_MIDI, REMIX, AUDIO_TRACK, GENERATE, TUNER, LATENCY,
     )

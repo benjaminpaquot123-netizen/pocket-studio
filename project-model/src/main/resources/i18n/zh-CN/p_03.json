@@ -1,0 +1,17 @@
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "峰值已经太高，没法再提到目标音量。",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "想更接近目标：把低音调低一点，再重新生成文件。",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "M4A 会稍微调低，避免爆音：想更接近目标，就选 WAV。",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "混音太轻，达不到目标：把总音量调高，再重新生成文件。",
+  "Volume visé : %1$s, %2$s": "目标响度：%1$s，%2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "最后一小节之后，文件会让声音自然消失：最多多 10 秒。",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "淡出会让结尾变小声：循环接不上。想让它循环，就选“无”。",
+  "Piste par piste, il n'y a pas de fondu de fin.": "逐条音轨没有结尾淡出。",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "报告测量的是整首曲子：逐条音轨没有报告。",
+  "Créer le fichier des mesures %1$d à %2$d": "生成第 %1$d 到 %2$d 小节的文件",
+  "Créer le fichier de la mesure %d": "生成第 %d 小节的文件",
+  "Créer le fichier de la partie %d": "生成段落 %d 的文件",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "有通话或其他应用正在使用声音：稍后再试。",
+  "Ce fichier n'est plus sur le téléphone.": "这个文件已经不在手机上了。",
+  "Pour t'en approcher : baisse un peu les graves.": "想更接近目标：把低音调低一点。"
+}

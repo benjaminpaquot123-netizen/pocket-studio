@@ -11,7 +11,6 @@
   "Ajouter une capture": "스크린샷 추가",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "이미지 %1$d / %2$d개 추가됨. “스크린샷 찍기”: 보여 줄 화면으로 가서 📸를 탭하세요.",
   "%1$d / %2$d images : c'est le maximum.": "이미지 %1$d / %2$d개: 최대예요.",
-  "Joindre le projet": "프로젝트 첨부",
   "« %s » : le fichier du morceau, sans ses sons": "“%s”: 곡 파일, 사운드 제외",
   "Ce qui sera envoyé": "보내는 내용",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "자동으로 보내지 않아요. “공유”를 누르면 Android 메뉴가 열리고 받을 사람을 직접 골라요.",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "최근 화면과 동작 %1$d개, 오류 %2$d개",
   "Le rapport du plantage de la dernière fois": "지난번 비정상 종료 보고서",
   "Captures d'écran : %d": "스크린샷: %d",
-  "Le projet « %s » (sans ses sons)": "프로젝트 “%s” (사운드 제외)",
   "La capture n'a pas marché.": "캡처가 안 됐어요.",
   "Une image n'a pas pu être ajoutée.": "이미지를 추가할 수 없었어요.",
   "Rapport de bug": "버그 신고서",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "신고서를 준비할 수 없었어요.",
   "Voir le rapport tel qu'il partira": "보낼 신고서 그대로 보기",
   "Masquer le rapport": "신고서 숨기기",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "열린 프로젝트의 이름과 설정 (스타일, 템포, 위치)",
   "%d images au plus : les autres ne sont pas ajoutées.": "이미지는 최대 %d개: 나머지는 추가되지 않아요."
 }

@@ -43,11 +43,14 @@ class Tour6TutoForeignWordsTest {
             val table = I18n.table(lang)
             // The parts' names as the app shows them (« Drop » in Hindi Pro; the Mode simple writes them in the script).
             val parts = Scene.SECTIONS.mapNotNull { table[it] }.flatMap { latin.findAll(it).map { m -> m.value }.toList() }.toSet()
+            // P-68, S-mots-2: « les mots de musique sont courants et les mêmes partout (Mix, nappe, …) »: a title says the
+            // nappe with the app's own word, « Pad » in Chinese (and nowhere else a Latin word).
+            val nappe = if (lang == Lang.ZH_CN) setOf("Pad") else emptySet()
             for (t in titles) {
                 val v = table[t] ?: continue
                 val words = latin.findAll(v).map { it.value }.filter { w ->
                     !(w.all { it.isUpperCase() || it == '-' } || w.lowercase() in styles || w.split('-').all { it.lowercase() in styles } ||
-                        w in parts || w in PROPER || v.contains(Regex("""\d-?$w""")))
+                        w in parts || w in nappe || w in PROPER || v.contains(Regex("""\d-?$w""")))
                 }.toList()
                 if (words.isNotEmpty()) bad += "${lang.code}: « $t » → « $v » $words"
             }

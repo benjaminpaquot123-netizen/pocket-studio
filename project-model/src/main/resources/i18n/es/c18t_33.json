@@ -1,0 +1,9 @@
+{
+  "Tu n'as pas de réseau : connecte-toi avant de télécharger.": "No tienes red: conéctate antes de descargar.",
+  "« %s » joue dans %s.": "“%s” suena en %s.",
+  "Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ».": "Para poder borrarla, abre cada canción y toca “Quitar de la canción”.",
+  "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "Para una canción de la papelera: restáurala y quita esta de ella, o vacía la papelera.",
+  "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "“%s” acaba de usarse en una canción: la app la guarda por si vuelves atrás. Podrás borrarla a partir de: %s.",
+  "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "Ahora mismo no se pueden leer tus canciones: “%s” se guarda, por si alguna la usa. Inténtalo más tarde.",
+  "Ses bouts de l'atelier partiront avec elle : %d.": "Sus trozos del taller se irán con ella: %d."
+}

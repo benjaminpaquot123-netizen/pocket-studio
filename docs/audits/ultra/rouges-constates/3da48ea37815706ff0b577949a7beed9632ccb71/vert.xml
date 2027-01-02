@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.remix.C18t03TravauxCroisesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T23:41:22.550Z" hostname="vm" time="7.216">
+  <properties/>
+  <testcase name="withoutTheRemixToStopThePieceStays" classname="com.pocketstudio.app.remix.C18t03TravauxCroisesTest" time="5.409"/>
+  <testcase name="leavingThePageStopsThePieceHeard" classname="com.pocketstudio.app.remix.C18t03TravauxCroisesTest" time="0.58"/>
+  <testcase name="touchingThePieceHeardAgainStopsIt" classname="com.pocketstudio.app.remix.C18t03TravauxCroisesTest" time="0.29"/>
+  <testcase name="aPieceJustPlayedStaysInTheEngine" classname="com.pocketstudio.app.remix.C18t03TravauxCroisesTest" time="0.248"/>
+  <system-out><![CDATA[CHERCHE18 piece ready after 7 ms
+CHERCHE18 piece ready after 2 ms
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

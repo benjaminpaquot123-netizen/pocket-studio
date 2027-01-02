@@ -12,6 +12,7 @@ import com.pocketstudio.model.PackSound
 import com.pocketstudio.model.tuto.TutoChecks
 import com.pocketstudio.model.tuto.TutoKit
 import com.pocketstudio.model.tuto.TutoTarget
+import com.pocketstudio.model.i18n.tr
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -24,6 +25,7 @@ import java.time.Duration
 
 /** Lot 6, T2 (its `loadTutoKit` part, seat D b #31): after the tutorial's kit, the rumble's pad keeps the name the step says (« Rumble »). */
 @RunWith(RobolectricTestRunner::class)
+@com.pocketstudio.app.GardeTransverse
 class Lot6VmTutoKitNameTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 
@@ -74,7 +76,10 @@ class Lot6VmTutoKitNameTest {
         assertEquals(true, ok)
         assertTrue(vm.project.value.drums.lanes[lane].sample != null)
         assertEquals("the pad the step names « Rumble »", "Rumble", padName(vm.project.value, lane))
-        // A pad the step names by the kit's name keeps the kit's name (the step renames it, tutoPadNames).
-        assertEquals("Techno · Kick", padName(vm.project.value, 0))
+        // KICK-3b, K3-3 (Benjamin's choice, CHOIX.md n°1): the techno tuto's kick is the studio kick, so its pad keeps the
+        // studio voice's name. Replaces the old tr("Kick") (Tour 9, F132: a kit's own sound on the kick's pad); F132 still
+        // holds for the kit's other pads: none shows « Techno · ».
+        assertEquals(tr("Kick studio"), padName(vm.project.value, 0))
+        assertTrue((0 until vm.project.value.drums.lanes.size).none { padName(vm.project.value, it).startsWith("Techno ·") })
     }
 }

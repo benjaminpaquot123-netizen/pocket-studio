@@ -1,8 +1,11 @@
 package com.pocketstudio.app.library
 
 import android.app.Application
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
@@ -20,6 +23,8 @@ import com.pocketstudio.model.PackIndex
 import com.pocketstudio.model.PackManifest
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.SynthPatch
+import com.pocketstudio.ui.LocalFoldStore
+import com.pocketstudio.ui.MemoryFoldStore
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -79,10 +84,18 @@ class WizardPlainWordsTest {
         return vm
     }
 
+    /**
+     * With folds of its own (I2): the default store is one for the whole process, and another class's fold of
+     * the kick's card cut this one's plain words away (WizardPlainWordsOrderTest plays that order).
+     */
     private fun show(vm: SoundLibraryViewModel, packs: PacksUi = PacksUi()) = compose.setContent {
         val ui by vm.wizard.collectAsState()
-        PocketStudioTheme { WizardScreen(ui, packs, null, WizardActions()) }
+        OwnFolds { PocketStudioTheme { WizardScreen(ui, packs, null, WizardActions()) } }
     }
+
+    @Composable
+    private fun OwnFolds(content: @Composable () -> Unit) =
+        CompositionLocalProvider(LocalFoldStore provides remember { MemoryFoldStore() }, content = content)
 
     @Test
     fun inTheModeSimpleTheKickStepExplainsTwoStepAndHidesTheLetters() {
@@ -119,7 +132,7 @@ class WizardPlainWordsTest {
         compose.setContent {
             val ui by vm.wizard.collectAsState()
             val packs by vm.packs.collectAsState()
-            PocketStudioTheme { WizardScreen(ui, packs, null, WizardActions()) }
+            OwnFolds { PocketStudioTheme { WizardScreen(ui, packs, null, WizardActions()) } }
         }
         compose.onNodeWithTag("wizard_style_message").assertIsDisplayed()
     }
@@ -135,7 +148,7 @@ class WizardPlainWordsTest {
         var packs by androidx.compose.runtime.mutableStateOf(PacksUi(IndexState.Ready(index), downloading = jumpUp.packs.associateWith { 0.4f }))
         compose.setContent {
             val ui by vm.wizard.collectAsState()
-            PocketStudioTheme { WizardScreen(ui, packs, null, WizardActions()) }
+            OwnFolds { PocketStudioTheme { WizardScreen(ui, packs, null, WizardActions()) } }
         }
         compose.onNodeWithTag("wizard_style_packs_progress").assertIsDisplayed()
         compose.onNodeWithText("Téléchargement… 40 %").assertExists()

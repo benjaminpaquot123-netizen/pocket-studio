@@ -2,6 +2,7 @@ package com.pocketstudio.model.learn
 
 import com.pocketstudio.model.AcidGenerator
 import com.pocketstudio.model.AcidPattern
+import com.pocketstudio.model.AcidStep
 import com.pocketstudio.model.ArpMode
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
@@ -73,6 +74,11 @@ object SoundGlossary {
             listOf("Basse")) { one(withBass(groove(), "Basse ronde")) },
         SoundWord("acid", tr("Acid 303"), tr("Le son de la Roland TB-303 : une basse qui couine et qui « parle » quand son filtre s'ouvre. Né avec l'acid house."),
             listOf("Acid 303", "Basse acide", "Acide")) { one(acid()) },
+        // T17-07: the 303 grid's two switches, on one same line without them then with them.
+        SoundWord("accent", tr("Accent"), tr("Une note jouée plus fort et plus brillante que les autres : elle fait rebondir la ligne. La même ligne, d'abord sans accents, puis avec."),
+            listOf("Accent")) { before(acidLine(), acidLine(accents = setOf(0, 3, 6, 10, 13))) },
+        SoundWord("slide", tr("Glisse"), tr("La note rejoint la suivante en glissant, sans s'arrêter (« slide » en anglais) : le son typique de l'acide. La même ligne, d'abord sans, puis avec."),
+            listOf("Glisse", "Slide")) { before(acidLine(), acidLine(slides = setOf(1, 4, 7, 9, 12, 14))) },
         SoundWord("pad", tr("Nappe"), tr("Un son doux et long qui tient les accords en fond, comme un tapis sous le morceau."),
             listOf("Nappe")) { one(withChords(Project(tempoBpm = 110.0).asStart(), "Nappe")) },
         SoundWord("lead", tr("Lead"), tr("La mélodie principale, celle qu'on retient et qu'on chante. Elle passe devant tout le reste."),
@@ -82,8 +88,11 @@ object SoundGlossary {
         // --- Notes and time ---
         SoundWord("chord", tr("Accord"), tr("Plusieurs notes jouées ensemble. Ici, un accord majeur (joyeux) puis un accord mineur (plus triste)."),
             listOf("Accord")) { one(majorMinor()) },
-        SoundWord("scale", tr("Gamme"), tr("Les notes qui vont bien ensemble dans un morceau, rangées de la plus grave à la plus aiguë. Ici, La mineur."),
+        SoundWord("scale", tr("Gamme"), tr("Les notes qui vont bien ensemble dans un morceau, rangées de la plus grave à la plus aiguë. Écoute : une gamme jouée note après note, en montant."),
             listOf("Gamme", "Gamme et accords")) { one(scaleRun()) },
+        // V2-168 (lot P-06): « Tonalité » alone, in the catalogues, is a sound's tone: the word here is the song's.
+        SoundWord("key", tr("Tonalité du morceau"), tr("Les notes autour desquelles tourne le morceau : une note « maison » et sa gamme, par exemple Do majeur. Écoute : la même mélodie dans une tonalité, puis dans une autre, plus haute."),
+            listOf("Tonalité")) { twoKeys() },
         SoundWord("tonic", tr("Note tonique"), tr("La note « maison » de la gamme : une mélodie qui finit dessus sonne terminée. Écoute : la première phrase reste en l'air, la deuxième rentre à la maison."),
             listOf("Note d'origine")) { tonic() },
         SoundWord("tempo", tr("Tempo (BPM)"), tr("La vitesse du morceau, en battements par minute. Le même rythme à 90, puis à 140."),
@@ -147,8 +156,8 @@ object SoundGlossary {
     /** The headings the list is shown under, each with the keys of its words (in [ALL]'s order). */
     val GROUPS: List<Pair<String, List<String>>> get() = listOf(
         tr("La batterie") to listOf("kick", "snare", "hat", "clap", "808"),
-        tr("Les instruments") to listOf("bass", "acid", "pad", "lead", "arp"),
-        tr("Les notes et le temps") to listOf("chord", "scale", "tonic", "tempo", "swing", "quantize", "bar"),
+        tr("Les instruments") to listOf("bass", "acid", "accent", "slide", "pad", "lead", "arp"),
+        tr("Les notes et le temps") to listOf("chord", "scale", "key", "tonic", "tempo", "swing", "quantize", "bar"),
         tr("Les parties d'un morceau") to listOf("part", "intro", "verse", "chorus", "buildup", "drop", "break", "fill"),
         tr("Les effets et le mix") to listOf("sidechain", "reverb", "echo", "filter", "compressor", "ott", "saturation", "automation", "mix", "pan", "master", "loudness"),
     )
@@ -242,8 +251,8 @@ object SoundGlossary {
 
     private val PROGRESSION = listOf(0, 5)  // i–VI over the two bars
 
-    private fun bassLine(pattern: String = "X..x..X.X..x..x.") = NoteClip().withBassLine(PROGRESSION, MINOR, pattern, octaveRoot = 33)
-    private fun chordClip() = NoteClip().withChords(PROGRESSION, MINOR, octaveRoot = 57, velocity = 0.7f)
+    private fun bassLine(pattern: String = "X..x..X.X..x..x.") = NoteClip().withBassLine(PROGRESSION, MINOR, pattern, octaveRoot = 24)
+    private fun chordClip() = NoteClip().withChords(PROGRESSION, MINOR, octaveRoot = 48, velocity = 0.7f)
 
     /** A short hook in A minor, two bars. */
     private fun hook(): NoteClip {
@@ -271,6 +280,14 @@ object SoundGlossary {
         val line = AcidGenerator(Random(303)).generate(AcidPattern(root = 33), AcidGenerator.NOTE_SETS[0])
         val squelchy = SoundLibrary.ACID.first { it.name == "Squelchy" }.sound
         return groove(126.0).copy(acid = line.copy(sound = squelchy))
+    }
+
+    /** A 303 line written by hand, all its steps played, with [accents] and [slides] on those steps only. */
+    private fun acidLine(accents: Set<Int> = emptySet(), slides: Set<Int> = emptySet()): Project {
+        val notes = listOf(0, 0, 12, 0, 3, 10, 0, 0, 12, 7, 0, 3, 0, 10, 0, 12)
+        val steps = List(AcidPattern.MAX_STEPS) { i -> AcidStep(note = notes[i % 16], gate = i < 16, accent = i in accents, slide = i in slides) }
+        val sound = SoundLibrary.ACID.first { it.name == "Squelchy" }.sound
+        return Project(tempoBpm = 122.0, drums = drums(0 to "X...X...X...X..."), acid = AcidPattern(root = 33, steps = steps, sound = sound)).asStart()
     }
 
     private fun arpeggio(): Project {
@@ -301,6 +318,17 @@ object SoundGlossary {
             return Project(tempoBpm = 110.0, harmony = Harmony(0, Scale.Major)).asStart().firstTrack("Piano électrique", NoteClip(steps = 32, notes = notes).sanitized())
         }
         return SoundExample(listOf(phrase(62), phrase(60)), labels = listOf(tr("En l'air"), tr("À la maison")))
+    }
+
+    /** One tune in C major, then the same five half-tones higher, in F major. */
+    private fun twoKeys(): SoundExample {
+        val t = NoteClip.TICKS_PER_STEP
+        fun tune(root: Int): Project {
+            val line = listOf(60, 64, 67, 64, 65, 62, 60)
+            val notes = line.mapIndexed { i, p -> Note(i * 4 * t, if (i == line.lastIndex) 8 * t else 3 * t, p + root, 0.8f) }
+            return Project(tempoBpm = 110.0, harmony = Harmony(root, Scale.Major)).asStart().firstTrack("Piano électrique", NoteClip(steps = 32, notes = notes).sanitized())
+        }
+        return before(tune(0), tune(5), tr("Première tonalité"), tr("Deuxième tonalité"))
     }
 
     private fun bars(): Project = Project(tempoBpm = 120.0, drums = drums(0 to "X...X...X...X...", 5 to "..x...x...x...x.", 12 to "X...............")).asStart()

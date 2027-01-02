@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.acid.T1812AcidGridTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-31T11:18:14.281Z" hostname="vm" time="0.899">
+  <properties/>
+  <testcase name="aLockedSilenceTouchedStaysSilent" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.115"/>
+  <testcase name="aFingerDownHoldsTheGridStill" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.131"/>
+  <testcase name="onlyTheNoteIsHeld" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.125"/>
+  <testcase name="onceTheMarksShowTheGridHoldsStillForGood" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.163"/>
+  <testcase name="theGridHoldsStillBetweenTouches" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.142"/>
+  <testcase name="aLockedSilenceHeldStaysSilent" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.111"/>
+  <testcase name="aLockedCellTouchedKeepsItsNote" classname="com.pocketstudio.app.acid.T1812AcidGridTest" time="0.105"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812AcidGridTest.aLockedSilenceTouchedStaysSilent
+BenchPristine: Compose's state pump revived before T1812AcidGridTest.aFingerDownHoldsTheGridStill
+BenchPristine: Compose's state pump revived before T1812AcidGridTest.onlyTheNoteIsHeld
+BenchPristine: Compose's state pump revived before T1812AcidGridTest.onceTheMarksShowTheGridHoldsStillForGood
+BenchPristine: Compose's state pump revived before T1812AcidGridTest.theGridHoldsStillBetweenTouches
+BenchPristine: Compose's state pump revived before T1812AcidGridTest.aLockedSilenceHeldStaysSilent
+BenchPristine: Compose's state pump revived before T1812AcidGridTest.aLockedCellTouchedKeepsItsNote
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

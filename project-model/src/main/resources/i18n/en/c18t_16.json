@@ -1,0 +1,10 @@
+{
+  "Toutes les parties de « Mon morceau », dans l'ordre.": "Every part of “My song”, in order.",
+  "Le morceau est vide : ajoute des parties dans « Mon morceau ».": "The song is empty: add parts in “My song”.",
+  "1 point par temps": "1 point per beat",
+  "Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.": "One value per beat over the whole song; it glides from point to point.",
+  "La chaîne pro est en place.": "The pro chain is in place.",
+  "Prêt pour le mastering : moins fort, c'est normal sans limiteur": "Ready for mastering: quieter, that's normal without the limiter",
+  "Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur": "Ready for mastering: peaks go over the limit, that's normal without the limiter",
+  "Toutes les places sont prises : retire un effet dans « Effets » pour mettre la chaîne entière.": "Every slot is taken: remove an effect in “Effects” to add the whole chain."
+}

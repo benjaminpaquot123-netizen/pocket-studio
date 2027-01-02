@@ -1,0 +1,15 @@
+Écran 74 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Le mix Chapitre 14/16 · Étape 1/3 · 2/2 · Pro » @ 513,48
+icône ⌄ @ 1143,48
+texte « Posé : Clap, Charley, Charley ouvert, Rim, Cymbale, Accords, Mélodie, Kick studio, Rumble, Basse. » @ 509,126
+icône « Lire la suite » ⌄ @ 600,183
+bouton (doigt qui touche) «   Y aller » @ 600,267
+bouton ▶ «  Écouter l'exemple » @ 307,351
+bouton (œil) «  Montre-moi » @ 892,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

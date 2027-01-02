@@ -24,10 +24,12 @@
   "Pince pour zoomer": "핀치해서 확대",
   "Plus de pad libre pour le dernier bout.": "마지막 조각을 놓을 빈 패드가 없어요.",
   "Plus de pad libre pour les %d derniers bouts.": "마지막 %d개 조각을 놓을 빈 패드가 없어요.",
-  "Sur une piste": "트랙으로",
+  "Dans le morceau": "곡에",
   "Tes bouts · %d": "내 조각 · %d",
   "Tout choisir": "모두 선택",
   "sur le temps": "박자에 딱",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "\"%s\"은(는) 저작자의 것이에요: 이 리믹스는 개인적으로만 써요.",
-  "À la mesure": "마디"
+  "À la mesure": "마디",
+  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$d개를 새 오디오 트랙 \"%2$s\"에 곡 속 원래 자리에 놓았어요. 첫 번째는 %3$d마디, \"%4$s\" 중간이에요.",
+  "Sur un pad": "패드에"
 }

@@ -1,0 +1,15 @@
+com.pocketstudio.app.remix.P49RemoveHeardTest#theButtonIsSpokenInFull : ROUGE
+java.lang.AssertionError: Failed to assert the following: (ContentDescription = [Enlever le bout 2])
+Semantics of the node:
+Node #225 at (l=783.0, t=1070.0, r=981.0, b=1304.0)px, Tag: 'cut_remove'
+Focused = 'false'
+Role = 'Button'
+Shape = 'RoundedCornerShape(topStart = CornerSize(size = 14.0.dp), topEnd = CornerSize(size = 14.0.dp), bottomEnd = CornerSize(size = 14.0.dp), bottomStart = CornerSize(size = 14.0.dp))'
+
+com.pocketstudio.app.remix.P49RemoveHeardTest#listeningToAPieceMovesNothingOnThePage : ROUGE
+java.lang.AssertionError: the page while piece 2 is heard expected:<[Rect.fromLTRB(351.0, 1094.0, 549.0, 1286.0), Rect.fromLTRB(783.0, 1094.0, 981.0, 1286.0), Rect.fromLTRB(36.0, 1358.0, 366.0, 1406.0)]> but was:<[Rect.fromLTRB(351.0, 1070.0, 549.0, 1262.0), Rect.fromLTRB(783.0, 1070.0, 981.0, 1304.0), Rect.fromLTRB(36.0, 1376.0, 366.0, 1424.0)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49RemoveHeardTest.listeningToAPieceMovesNothingOnThePage(P49RemoveHeardTest.kt:91)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)

@@ -299,13 +299,33 @@ internal object BenchPristine {
     /** No coroutine worker in the app's code any more, waited for (the main looper running) [capMs] at most. */
     private fun appWorkEnded(capMs: Long): Boolean {
         val until = System.currentTimeMillis() + capMs
-        while (appThreads().isNotEmpty() || appMainCoroutines().isNotEmpty()) {
-            if (System.currentTimeMillis() >= until) return false
+        // Tour 9, L9: work still waiting in the coroutine scheduler's queues (every worker busy: a loaded machine) runs on no
+        // worker yet, so no worker shows the app's code: waited for until a worker takes it (then named) or the queues empty.
+        // Queued work that never shows the app's code by the cap is not the app's: not this test's leak.
+        // L01, REV-260 (CI 936): a worker that has just taken the work from the queue is not yet in the app's code, so the
+        // queue and the workers read empty for a moment. A first calm reading ends at once (an ordinary test costs nothing);
+        // once work was seen, only a calm of QUIET_MS in a row says it ended.
+        var seen = false
+        var calmSince = -1L
+        while (true) {
+            val busy = appThreads().isNotEmpty() || appMainCoroutines().isNotEmpty() || queuedWork() > 0
+            val now = System.currentTimeMillis()
+            if (!busy) {
+                if (!seen) return true
+                if (calmSince < 0) calmSince = now
+                if (now - calmSince >= QUIET_MS) return true
+            } else {
+                seen = true
+                calmSince = -1L
+            }
+            if (now >= until) return appThreads().isEmpty() && appMainCoroutines().isEmpty()
             runCatching { org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(10)) }
             Thread.sleep(10)
         }
-        return true
     }
+
+    /** L01, REV-260: the calm, after work was seen, that says it ended (a worker between the queue and the app's code). */
+    private const val QUIET_MS = 150L
 
     /**
      * After a test that carries [BenchPristineRule] (`StrictTestApplication.afterTest`, its @After done): what it leaves is
@@ -314,6 +334,7 @@ internal object BenchPristine {
      * seat (`-Phuman.dir`) is never made red: the next seat's rule puts it back and writes it in its journal.
      */
     fun afterATestWithTheRule(test: String) {
+        foldsAfresh()
         if (!System.getProperty("ps.human.dir").isNullOrBlank()) {
             uncaughtError(test)?.let { println("BenchPristine: ${it.message}") }
             return
@@ -346,6 +367,19 @@ internal object BenchPristine {
         if (closingBusy() > 0) println("BenchPristine: ${closingBusy()} closing save(s) still running after $capMs ms (put back all the same)")
     }
 
+    /**
+     * Android's FileProvider keeps, for the whole process, the folders of the first app that shared a file. A phone has one
+     * app per process; the bench opens one per seat in the same JVM, each with its own folders: the next seat's file was
+     * refused, « Partager » made it and nothing opened (tour 18, seats Ae, Gd and Jd). Emptied as a new process has it.
+     */
+    fun forgetShareFolders() {
+        val kept = androidx.core.content.FileProvider::class.java.declaredFields
+            .filter { java.lang.reflect.Modifier.isStatic(it.modifiers) && Map::class.java.isAssignableFrom(it.type) }
+            .map { f -> f.isAccessible = true; f.get(null) as MutableMap<*, *> }
+        if (kept.isEmpty()) println("BenchPristine: FileProvider's kept folders not found (another androidx.core?): a second seat could not share")
+        kept.forEach { m -> synchronized(m) { m.clear() } }
+    }
+
     private fun closingBusy(): Int =
         (staticField(com.pocketstudio.app.rhythm.ClosingSaves::class.java, "busy") as? java.util.concurrent.atomic.AtomicInteger)?.get() ?: 0
 
@@ -371,9 +405,29 @@ internal object BenchPristine {
         runCatching { setStaticField(ViewModelProvider.AndroidViewModelFactory::class.java, "_instance", null) }
         BenchMic.unplug()
         com.pocketstudio.app.ui.DoubleTouchGuard.reset()
+        foldsAfresh()
         com.pocketstudio.app.rhythm.TakeVault.app.awaitIdleBlocking(15_000)
         File(app.filesDir, "projects").deleteRecursively()
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
+    }
+
+    /**
+     * The cards' folds as a just-started process has them, after every test: what a test folded in the default store
+     * (`LocalFoldStore`'s, one for the process) is open again, « everything open » is over, and the header heights kept by
+     * title are forgotten (a folded card is only drawn folded once its header's height is known: a neighbour's height made
+     * the next class's first frame another). Never a red of the test that folded: folding is what it is there for.
+     * `FoldsStartAfreshBetweenClassesTest` is the proof, and the alarm if these names change (the app's or Compose's).
+     */
+    private fun foldsAfresh() {
+        com.pocketstudio.ui.FoldOverride.openAll = false
+        runCatching {
+            (staticField(Class.forName("com.pocketstudio.ui.ComponentsKt"), "headerBottoms") as MutableMap<*, *>).clear()
+            val holder = androidx.compose.runtime.CompositionLocal::class.java.getDeclaredField("defaultValueHolder")
+                .apply { isAccessible = true }.get(com.pocketstudio.ui.LocalFoldStore)
+            val store = holder.javaClass.getDeclaredField("current\$delegate").apply { isAccessible = true }.get(holder) as Lazy<*>
+            // Never read yet: no card was shown, nothing to open.
+            if (store.isInitialized()) (store.value as com.pocketstudio.ui.MemoryFoldStore).unfoldAll()
+        }.onFailure { e -> println("BenchPristine: the cards' folds not put back ($e)") }
     }
 
     private fun takeVaultBusy(): Int =
@@ -391,6 +445,22 @@ internal object BenchPristine {
         }
         return appThreads().isEmpty()
     }
+
+    /**
+     * Tasks waiting in the coroutine scheduler shared by Dispatchers.Default and IO (its two global queues and each
+     * worker's own), not yet run by any worker. 0 when its inside cannot be read (another kotlinx-coroutines).
+     */
+    fun queuedWork(): Int = runCatching {
+        val dispatcher = Class.forName("kotlinx.coroutines.scheduling.DefaultScheduler").getField("INSTANCE").get(null)
+        val scheduler = Class.forName("kotlinx.coroutines.scheduling.SchedulerCoroutineDispatcher")
+            .getDeclaredField("coroutineScheduler").apply { isAccessible = true }.get(dispatcher)
+        val sizeOf = Class.forName("kotlinx.coroutines.internal.LockFreeTaskQueue").getMethod("getSize")
+        val global = listOf("globalCpuQueue", "globalBlockingQueue").sumOf { sizeOf.invoke(scheduler.javaClass.getField(it).get(scheduler)) as Int }
+        val worker = Class.forName("kotlinx.coroutines.scheduling.CoroutineScheduler\$Worker")
+        val local = worker.getField("localQueue")
+        val localSize = Class.forName("kotlinx.coroutines.scheduling.WorkQueue").getMethod("getSize\$kotlinx_coroutines_core")
+        global + liveThreads().filter { worker.isInstance(it) }.sumOf { localSize.invoke(local.get(it)) as Int }
+    }.getOrDefault(0)
 
     private fun liveThreads(): List<Thread> {
         var root = Thread.currentThread().threadGroup

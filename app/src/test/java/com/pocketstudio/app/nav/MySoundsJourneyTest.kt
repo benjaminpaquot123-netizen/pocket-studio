@@ -95,6 +95,8 @@ class MySoundsJourneyTest {
     @Test
     fun keepRenameFindOnAPadAndOnTheKeysThenDelete() {
         libraryDir.deleteRecursively()
+        kotlinx.coroutines.runBlocking { MySoundLibrary.refresh(h.app) }
+        assertEquals("another test left its sounds in the library", emptyList<Any>(), MySoundLibrary.sounds.value)
         h.appViewModelsOfThisTest()
         h.start(simple = true)
         h.vm.selectPad(1)
@@ -102,19 +104,23 @@ class MySoundsJourneyTest {
         val first = h.vm.project.value.drums.lanes[1].sample!!
         tap("tab_simple_Rythme")
 
-        // One touch: kept for every project, in the pad's family (pad 2 is a kick), said where to find it.
+        // One touch: kept for every project, said where to find it. A cry on the kick's pad is no kick (V1-166).
         tap("pad_keep_library")
         until("never kept") { MySoundLibrary.sounds.value.isNotEmpty() }
         val kept = MySoundLibrary.sounds.value.single()
         assertEquals("Mon cri", kept.name)
-        assertEquals("kick", kept.kind)
+        assertEquals("fx", kept.kind)
         assertEquals(0.4, kept.seconds, 0.01)
         compose.onNodeWithText("« Mon cri » est dans ta bibliothèque", substring = true).assertExists()
         compose.onNodeWithText("Compris").performClick()
         compose.waitForIdle()
 
-        // « Changer le son »: the library opens on the pad's family, « À moi » first, the same tiles with a badge.
+        // « Changer le son »: the library opens on the pad's family (the kicks, without the cry); in its own, « À moi »
+        // first, the same tiles with a badge.
         tap("open_library")
+        h.awaitTag("library_kind_fx")
+        assertFalse("filed with the kicks", exists("library_mine_0"))
+        tap("library_kind_fx")
         h.awaitTag("library_mine_0")
         compose.onNodeWithTag("library_mine_0").assertTextContains("Mon cri", substring = true).assertTextContains("À moi", substring = true)
 
@@ -127,7 +133,7 @@ class MySoundsJourneyTest {
         compose.onNodeWithTag("library_mine_save").performClick()
         compose.waitForIdle()
         until("never renamed") { MySoundLibrary.sounds.value.single().let { it.name == "Cri perso" && it.kind == "vocal" } }
-        assertFalse("not with the kicks any more", exists("library_mine_0"))
+        assertFalse("not in its old family any more", exists("library_mine_0"))
 
         // Found in « Voix » (its family, first in the row now), heard, then put on the pad.
         tap("library_kind_vocal")

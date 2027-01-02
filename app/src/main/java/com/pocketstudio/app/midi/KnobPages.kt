@@ -107,9 +107,26 @@ object KnobPages {
         SynthPatch.OSC2_DETUNE, SynthPatch.WIDTH, SynthPatch.LEVEL,
     )
 
-    private fun plaits(track: Int): List<KnobSlot> {
+    /**
+     * The Plaits models that shape their own decay: they never read « Déclin » nor « Couleur » ([OWN_DECAY_KNOBS]).
+     * The same list as the panel's (PlaitsPanel, lot C18T-62), held to it by C18tN8KnobPagesTest.
+     */
+    private val OWN_DECAY_MODELS = setOf(2, 3, 4, 7, 19, 20, 21, 22, 23)
+    private val OWN_DECAY_KNOBS = 4..5
+
+    /** The module's seven settings; where the track's [model] does not hear one, its knob sets the track's pan or reverb send. */
+    private fun plaits(track: Int, model: Int): List<KnobSlot> {
         val names = listOf(tr("Harmoniques"), tr("Timbre"), tr("Morph"), tr("Déclin"), tr("Couleur"), tr("Relâche"), tr("Volume"))
-        return names.mapIndexed { i, n -> KnobSlot(KnobTarget(AutoTarget.plaits(track, i + 1)), n) }
+        val ch = InstrumentTrack.mixerChannel(track)
+        val instead = listOf(
+            KnobSlot(KnobTarget(AutoTarget(AutoTarget.PAN, ch)), tr("Gauche / droite")),
+            KnobSlot(KnobTarget(AutoTarget(AutoTarget.SEND, ch, 0)), tr("Envoi réverbe")),
+        )
+        return names.mapIndexed { i, n ->
+            val param = i + 1
+            if (model in OWN_DECAY_MODELS && param in OWN_DECAY_KNOBS) instead[param - OWN_DECAY_KNOBS.first]
+            else KnobSlot(KnobTarget(AutoTarget.plaits(track, param)), n)
+        }
     }
 
     private val LIVE: List<KnobSlot> get() = listOf(
@@ -145,7 +162,7 @@ object KnobPages {
         KnobScreen.Mixeur -> if (faders >= 4) pansAndSends(strips) else faders(strips)
         KnobScreen.Synthe -> when (p.track(track).engine) {
             0 -> if (p.track(track).instrument == null) SYNTH_FIRST.map { synth(track, it) } else strip(InstrumentTrack.mixerChannel(track))
-            1 -> plaits(track) + KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, InstrumentTrack.mixerChannel(track))), tr("Volume de la piste"))
+            1 -> plaits(track, p.track(track).plaits.model) + KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, InstrumentTrack.mixerChannel(track))), tr("Volume de la piste"))
             else -> strip(InstrumentTrack.mixerChannel(track))
         }
     }.take(SLOTS)
@@ -195,9 +212,31 @@ object KnobPages {
         val base = slots(screen, p, track, strips, faders)
         if (overrides.isEmpty()) return base
         val all = candidates(screen, p, track, strips, faders)
+        // A choice made for another track's sound is not on this page.
+        val standIns = standIns(screen, p, track, base, overrides.filterValues { key -> all.any { it.target.key == key } }, all)
         return List(maxOf(base.size, (overrides.keys.maxOrNull() ?: -1) + 1).coerceAtMost(SLOTS)) { i ->
-            overrides[i]?.let { key -> all.firstOrNull { it.target.key == key } } ?: base.getOrNull(i) ?: KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, 0)), tr("Volume"))
+            overrides[i]?.let { key -> all.firstOrNull { it.target.key == key } } ?: standIns[i] ?: base.getOrNull(i) ?: KnobSlot(KnobTarget(AutoTarget(AutoTarget.VOLUME, 0)), tr("Volume"))
         }
+    }
+
+    /**
+     * S-n8-6: a pan or a send the user put on another knob is not on its own knob as well. On a Plaits model's page,
+     * where they stand in for the two settings it does not hear ([plaits]): the first setting of the track's strip no
+     * knob has. Elsewhere: the setting the user's choice took the place of, else the first of [all] no knob has.
+     */
+    private fun standIns(screen: KnobScreen, p: Project, track: Int, base: List<KnobSlot>, overrides: Map<Int, Long>, all: List<KnobSlot>): Map<Int, KnobSlot> {
+        val t = p.track(track)
+        val model = screen == KnobScreen.Synthe && t.engine == 1
+        val taken = overrides.values + base.map { it.target.key }
+        val displaced = base.filterIndexed { i, s -> i in overrides && s.target.key !in overrides.values }
+        val free = (if (model) strip(InstrumentTrack.mixerChannel(track)).filter { it.target.key !in taken } else displaced + all.filter { it.target.key !in taken }).iterator()
+        val out = HashMap<Int, KnobSlot>()
+        for ((i, s) in base.withIndex()) {
+            if (s.target.target.kind != AutoTarget.PAN && s.target.target.kind != AutoTarget.SEND) continue
+            if (i in overrides || s.target.key !in overrides.values || !free.hasNext()) continue
+            out[i] = free.next()
+        }
+        return out
     }
 
     /** Where [t]'s setting is now, 0..1, as its knob on screen shows it. */

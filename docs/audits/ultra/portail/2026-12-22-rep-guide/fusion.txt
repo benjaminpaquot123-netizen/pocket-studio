@@ -1,0 +1,20 @@
+fusion: 020aac514e110c77524f680a73dcc756bb4123fa
+branche: eq/rep-guide
+tete: 0be514c730e3b6cf95be64f972798e55c3838cc8
+relecture: docs/audits/ultra/rep-guide-relecture.md
+relu: 93f842bd
+filtres: com.pocketstudio.app.library.RepGuideSongLanguageTest com.pocketstudio.app.guide.RepGuideMacrosSheetTest com.pocketstudio.app.nav.RepGuideScreenTest com.pocketstudio.app.library.SongGuideRestoreTest com.pocketstudio.app.library.SongGuideTest com.pocketstudio.app.library.RtlPunctuationTest com.pocketstudio.app.nav.GuideJourneyTest com.pocketstudio.app.session.Tour9DoneBarGoesTest
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

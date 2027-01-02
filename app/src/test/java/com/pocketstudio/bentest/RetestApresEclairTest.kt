@@ -89,7 +89,7 @@ class RetestApresEclairTest {
     private val appli = object : Appli {
         override fun ouvrirStudio() {
             opened = System.currentTimeMillis()
-            studioDevant()
+            mettreStudioDevant()
         }
 
         override fun export(): Appli.ExportVu {
@@ -149,7 +149,7 @@ class RetestApresEclairTest {
     }
 
     /** The studio in front (AppliReelle.ouvrirStudio: startActivity, singleTask): resumed and shown, the bench stopped and hidden. */
-    private fun studioDevant() {
+    private fun mettreStudioDevant() {
         banc?.let { b -> if (b.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) b.pause().stop(); montrer(b.get(), false) }
         val s = studio
         if (s == null) {
@@ -214,7 +214,7 @@ class RetestApresEclairTest {
     fun aStoppedStudioUnderTheBenchIsNotReadByTheRobot() {
         essaiEclair()
         val j = Journey(driver)
-        assertTrue("the bench is in front", j.exists("bentest_verdict"))
+        assertTrue("the bench is in front", j.exists("bentest_generer_rapport"))
         assertFalse("the stopped studio's top bar is not there: ${driver.ecran()}", j.exists("top_projects"))
         assertFalse(driver.ecran().toString(), driver.ecran().any { it == "space_bar" || it == "thumb_play" })
     }
@@ -229,7 +229,8 @@ class RetestApresEclairTest {
     @Test
     fun theRetestOfFiveStepsAfterTheEssaiEclairStartsFromTheStudio() {
         essaiEclair()
-        val chosen = listOf("style_techno", "style_hard_techno", "style_liquid_dnb", "images", "ecran_eteint")
+        // Lot C2 (v23): the three styles v23 passed left every program; three styles still offered stand in.
+        val chosen = listOf("style_trance", "style_house", "style_dubstep", "images", "ecran_eteint")
         val carnet = Carnet(File(dir, "retest.tsv"))
         driver.note = { carnet.add(Carnet.NOTE, "robot", it) }
         var step = ""
@@ -273,37 +274,22 @@ class RetestApresEclairTest {
         val c = Robot.carnet(app)
         c.add(Carnet.DEBUT, "ouverture"); c.add(Carnet.REUSSI, "ouverture", "studio ouvert")
         c.add(Carnet.DEBUT, "style_house"); c.add(Carnet.REUSSI, "style_house", "ok")
-        c.add(Carnet.DEBUT, "style_techno"); c.add(Carnet.ECHEC, "style_techno", "nothing tagged launch after 15000 ms")
+        c.add(Carnet.DEBUT, "style_trance"); c.add(Carnet.ECHEC, "style_trance", "nothing tagged launch after 15000 ms")
         c.add(Carnet.FINI, "")
         File(Robot.dir(app), "passage.txt").writeText(Robot.ECLAIR)
         val candidats = Robot.candidats(app)
         assertFalse("the opening is not offered: ${candidats.map { it.id }}", candidats.any { it.id == "ouverture" })
-        assertEquals(listOf("style_techno"), candidats.filter { it.coche }.map { it.id })
+        // The new tests never played are ticked too (chef, 2026-11-24).
+        // Lot C2: style_techno passed v23 and is not offered any more; style_trance stands in.
+        assertEquals(listOf("style_trance"), candidats.filter { it.coche && it.id !in Retest.NOUVEAUX }.map { it.id })
         assertEquals(Feu.VERT, candidats.single { it.id == "style_house" }.feu)
     }
 
-    /** Nothing ticked (no run saved at all): the checklist says what to do; once « Retester » is touched it is gone. */
+    /** No run saved at all: only the new tests are ticked. Lot BENTEST-NEUF (Benjamin, 2026-12-29: « Et tu fais un uniquement des paquets de 50 à cliquet avec un vert quand c'est fait. »): the checklist's screen is gone, its sums stay. */
     @Test
-    fun theChecklistWithNothingTickedSaysToTickAndClosesBeforeTheRun() {
-        var etat by androidx.compose.runtime.mutableStateOf(Robot.Etat())
-        var started: Set<String>? = null
+    fun onlyTheNewTestsAreTickedWithoutARun() {
         val candidats = Robot.candidats(app)
-        assertTrue(candidats.none { it.coche })
-        banc = Robolectric.buildActivity(ComponentActivity::class.java).setup().also { c ->
-            c.get().setContent {
-                PocketStudioTheme {
-                    BenTestScreen(etat, emptyList(), BenTestActions(startRetest = { ids -> started = ids; etat = Robot.Etat(running = true, passage = Robot.TOUT, step = "Style Techno") }), candidats)
-                }
-            }
-        }
-        val j = Journey(driver)
-        j.tap("bentest_retest")
-        j.await("bentest_retest_aide")
-        j.tap("bentest_retest_style_techno")
-        j.tap("bentest_retest_go")
-        assertEquals(setOf("style_techno"), started)
-        j.await("bentest_step")
-        assertTrue("nothing of the checklist is left: ${driver.ecran()}", j.tagsMatching(Regex("bentest_retest.*")).isEmpty())
+        assertEquals(candidats.filter { it.id in Retest.NOUVEAUX }.map { it.id }, candidats.filter { it.coche }.map { it.id })
     }
 
     companion object {

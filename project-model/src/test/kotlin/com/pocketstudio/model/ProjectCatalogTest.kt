@@ -68,7 +68,8 @@ class ProjectCatalogTest {
         val bytes = java.io.ByteArrayOutputStream().also { catalog.exportZip(a, it) }.toByteArray()
         val b = catalog.importZip(bytes.inputStream()).id
         assertNotEquals(a, b)
-        assertEquals("Voyage", catalog.store.load(b)!!.name)
+        // P-05, C18-parcours-08 (was « Voyage » twice): « Dans Mes projets, chaque morceau que l'appli ajoute a un nom à lui. »
+        assertEquals("Voyage 2", catalog.store.load(b)!!.name)
         assertEquals("boum", File(catalog.store.folder(b), "samples/kick.wav").readText())
         assertFalse(File(catalog.store.folder(b), "samples/old.wav").exists())  // unused sounds stay home
         // Not a project: refused, nothing left behind.
@@ -181,6 +182,33 @@ class ProjectCatalogTest {
         File(catalog.store.folder(sound), "samples").apply { mkdirs() }.resolve("k.wav").writeText("kick")
         assertFalse(catalog.isUntouched(sound))
         assertFalse(catalog.isUntouched("p-missing"))
+        dir.deleteRecursively()
+    }
+
+    /** Lot RESTES-C, défaut 6: « Un projet vide que j'ai renommé reste dans Mes projets. » */
+    @Test
+    fun aBlankProjectTheUserRenamedIsTouched() {
+        val renamed = catalog.create(Project(name = catalog.nextName()).asNewProject())
+        catalog.rename(renamed, "Ma chanson d'été")
+        assertFalse("a project the user named is kept", catalog.isUntouched(renamed))
+        // The names the app gives on its own stay untouched (blank, « Mon projet », « Mon projet 7 »).
+        for (name in listOf("", Project().name, "Mon projet", "Mon projet 7")) {
+            val id = catalog.create(Project(name = name).asNewProject())
+            if (catalog.store.load(id)?.name == name) assertTrue("« $name » is the app's own name", catalog.isUntouched(id))
+        }
+        // Any edit keeps it.
+        val fresh = Project(name = "Mon projet 9").asNewProject()
+        for ((what, edited) in listOf(
+            "tempo" to fresh.copy(tempoBpm = fresh.tempoBpm + 1),
+            "swing" to fresh.copy(swing = 0.3),
+        )) {
+            if (edited.sanitized() == fresh.sanitized()) continue
+            assertFalse("$what edited: kept", catalog.isUntouched(catalog.create(edited)))
+        }
+        // An empty samples folder is no sound: still untouched.
+        val empty = catalog.create(Project(name = "Mon projet 10").asNewProject())
+        File(catalog.store.folder(empty), "samples").mkdirs()
+        assertTrue(catalog.isUntouched(empty))
         dir.deleteRecursively()
     }
 

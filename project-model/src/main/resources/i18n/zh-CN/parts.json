@@ -31,7 +31,6 @@
   "Fondu de sortie": "淡出",
   "Fort": "强",
   "Insérer après": "在后面插入",
-  "Jouée %d fois dans le morceau. Modifier :": "在歌曲中播放 %d 次。编辑：",
   "Kit : %s": "鼓组：%s",
   "Kit de batterie": "鼓组",
   "Kits General MIDI": "General MIDI 鼓组",
@@ -55,7 +54,6 @@
   "Variation": "变奏",
   "Variation, fill, break…": "变奏、加花、间奏…",
   "Volume du pad": "打击垫音量",
-  "jouée %d fois": "播放 %d 次",
   "mesures": "小节",
   "Égal": "均匀",
   "Énergie : %d": "能量：%d",
@@ -69,5 +67,13 @@
   "dans le triolet": "在三连音里",
   "triolet, %1$d coups sur %2$d cases": "三连音，%2$d 格 %1$d 下",
   "Fin (partie)": "结束",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "打击垫只发声，格子保存打击。长按：更换音色。"
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "打击垫只发声，格子保存打击。长按：更换音色。",
+  "Un son reste pour qu'elle ne soit pas muette.": "保留一个声音，让它不会无声。",
+  "Fait : un Couplet ajouté à la fin du morceau": "完成：在歌曲结尾加了一段主歌",
+  "Une mesure de moins": "少一小节",
+  "Une mesure de plus": "多一小节",
+  "%d bouts": "%d 段",
+  "Voir les bouts": "显示各段",
+  "Cacher les bouts": "隐藏各段",
+  "Ajouter un Couplet": "添加主歌"
 }

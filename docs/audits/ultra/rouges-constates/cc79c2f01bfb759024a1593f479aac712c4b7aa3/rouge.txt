@@ -1,0 +1,3 @@
+parent: fca0cd27636d2c0fbd8bbcff3f1d88b16247f036
+test: C01KeyKeptTest#aWrittenMelodyLeavesASongWithoutAScaleWithoutOne
+rejoué : 2027-01-01, worktree jetable détaché à fca0cd27636d2c0fbd8bbcff3f1d88b16247f036, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: expected:<Harmony(root=4, scale=Off, lock=false)> but was:<Harmony(root=9, scale=Major, lock=false)> » ; vert.xml : la même classe sur cc79c2f01bfb759024a1593f479aac712c4b7aa3, 2027-01-01, 1 tests, 0 rouge.

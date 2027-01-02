@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.remix.C18t35EnleverGardeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-25T14:10:05.430Z" hostname="vm" time="1.834">
+  <properties/>
+  <testcase name="takingAwayALongPhraseLeavesTheNotesKeptPastTheLoop" classname="com.pocketstudio.app.remix.C18t35EnleverGardeTest" time="0.614"/>
+  <testcase name="takingAwayAPhraseOnAnotherKeyLeavesTheNoteThatWasThere" classname="com.pocketstudio.app.remix.C18t35EnleverGardeTest" time="0.609"/>
+  <testcase name="takingAwayAPhraseOnTheSameKeyLeavesTheNoteThatWasThere" classname="com.pocketstudio.app.remix.C18t35EnleverGardeTest" time="0.608"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before C18t35EnleverGardeTest.takingAwayALongPhraseLeavesTheNotesKeptPastTheLoop
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

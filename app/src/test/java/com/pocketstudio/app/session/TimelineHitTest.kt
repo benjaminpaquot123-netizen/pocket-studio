@@ -15,7 +15,7 @@ class TimelineHitTest {
         TimelineRow(SongPart.DRUMS, "Batterie", Color.Red),
         TimelineRow(SongPart.ACID, "Acid 303", Color.Green),
     )
-    private val lanes = listOf(TimelineLane(0, SongPart.DRUMS, "Volume · Batterie"), TimelineLane(3, null, "Volume · Sortie générale"))
+    private val lanes = listOf(TimelineLane(0, SongPart.DRUMS, "Volume"), TimelineLane(3, null, "Volume · Sortie générale"))
 
     @Test
     fun curvesGoUnderTheirTrackAndTheMixLast() {

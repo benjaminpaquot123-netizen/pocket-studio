@@ -1,0 +1,4 @@
+{
+  "Tu recevras un fichier %1$s par piste, sur la partie %2$d : %3$s.": "你会得到段落 %2$d 每条音轨一个 %1$s 文件：%3$s。",
+  "Tu recevras un fichier %1$s par piste, de la mesure %2$d à la mesure %3$d : %4$s.": "你会得到第 %2$d 小节到第 %3$d 小节每条音轨一个 %1$s 文件：%4$s。"
+}

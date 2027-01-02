@@ -1,0 +1,34 @@
+Écran 18 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet « Sons » (touches de piano) [coupé, sélectionné] @ 60,228
+onglet « Batterie 16 pads » [sélectionné] @ 201,180
+onglet « Voix Micro » @ 335,180
+onglet « Remix Séparer » @ 465,180
+bouton + «  Piste » @ 618,180
+image ▾ @ 0,0
+bouton « Kick studio » [coupé] @ 198,243
+bouton « Kick 2 » [coupé] @ 328,243
+bouton « Caisse » [coupé] @ 459,243
+bouton « Rumble FX » [coupé, sélectionné] @ 590,243
+texte « Rumble · Encore 4 cases en pointillé ici » [coupé] @ 912,223
+icône « À toi : sur le pad « Rumble », pose un coup sur chaque temps : un second kick long, noyé de réverbe et saturé, filtré sous 200 Hz, que la pompe baisse à chaque kick. Lire » ⌃ @ 528,291
+icône ⌃ @ 1071,291
+icône ⌄ @ 1143,291
+bouton (doigt qui touche) «   Y aller » @ 600,366
+icône ← «  Précédent » @ 107,441
+icône « Suivant  » → @ 1105,441
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

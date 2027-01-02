@@ -1,0 +1,8 @@
+{
+  "L'écoute s'arrête à une minute : ce passage est plus long.": "試聴は1分で止まります：この区間はもっと長いです。",
+  "Le pad live %1$d : il tient maintenant « %2$s », il n'est pas remplacé.": "ライブパッド%1$dには今「%2$s」が入っています：置き換えません。",
+  "Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.": "ライブパッド%sには今ほかの音が入っています：置き換えません。",
+  "Toutes les briques sont prises : chacune a déjà un passage, ou joue ta chanson dans le morceau.": "どのブロックも使用中です：すでに区間があるか、トラックであなたの歌を鳴らしています。",
+  "Plus de brique libre pour le dernier bout.": "最後の 1 個に空きブロックがありません。",
+  "Plus de brique libre pour les %d derniers bouts.": "最後の %d 個に空きブロックがありません。"
+}

@@ -1,0 +1,40 @@
+Écran 193 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 152,42
+bouton « Pro » @ 333,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Linea del tempo » [désactivé] @ 156,204
+onglet « Parti » [sélectionné] @ 342,204
+titre « IL BRANO » [état « Espanso »] @ 149,298
+bouton « ? » @ 234,298
+texte « La timeline mette le tue parti in ordine, ognuna con la sua durata in battute. Aggiungili in ordine. » @ 308,387
+texte « Aggiungi: » @ 105,473
+bouton « + A · Groove » [coupé] @ 163,518
+bouton « + B · Intro » [coupé] @ 395,518
+texte « Costruisci le tue parti Capitolo 11/17 · Passo 5/6 · Pro » @ 220,574
+icône (liste) « Capitoli » @ 471,575
+icône ⌄ @ 559,575
+texte « Tocca a te: crea il Drop 2: tutto, sulla batteria dell'esempio (4 battute, un rilancio a fine frase). » @ 308,709
+texte « ▸ Perché? » @ 308,807
+bouton ⊕ «   Crea la parte “Drop 2” » @ 308,876
+bouton ▶ «  Ascolta l'esempio » @ 161,974
+bouton (œil) «  Mostrami » @ 454,974
+icône ← «  Indietro » @ 109,1069
+icône « Avanti  » → @ 516,1069
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

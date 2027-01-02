@@ -1,0 +1,5 @@
+{
+ "La copie sur l'appareil n'a pas pu se faire. Garde le fichier par le menu de partage : %s.": "Nie udało się zrobić kopii na urządzeniu. Zachowaj plik przez menu udostępniania: %s.",
+ "Seul le fichier s'appelle « %1$s » : le morceau garde son nom « %2$s ».": "Tylko plik nazywa się „%1$s”: utwór zachowuje nazwę „%2$s”.",
+ "Reprendre ton morceau sur un autre appareil : « Partager » › « Partager le morceau (.zip) » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».": "Kontynuowanie utworu na innym urządzeniu: „Udostępnij” › „Udostępnij utwór (.zip)” (.zip ze wszystkimi dźwiękami), potem na drugim urządzeniu Moje projekty › „Importuj utwór (.zip)”."
+}

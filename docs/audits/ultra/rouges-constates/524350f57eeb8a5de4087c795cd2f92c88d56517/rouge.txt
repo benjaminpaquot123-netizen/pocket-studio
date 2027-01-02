@@ -1,0 +1,6 @@
+parent: 4221000027cbdf74c80b571db88f842d1617917e
+test: T1812DrumStepsTest#slowTouchesHoldTheDrumGridStillToo
+rejoué : 2026-12-31, sur 4221000027 même, gradle-file.sh :
+- T1812AcidGridTest#aFingerDownHoldsTheGridStill : « java.lang.AssertionError: the grid moved under the finger expected:<1326.0> but was:<624.0> »
+- T1812DrumStepsTest#slowTouchesHoldTheDrumGridStillToo : « java.lang.AssertionError: the grid moved after step 0 expected:<464.0> but was:<352.0> »
+vert-T1812AcidGridTest.xml, vert.xml : rejoué sur afac23d859 (code final)

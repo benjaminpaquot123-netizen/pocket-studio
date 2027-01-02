@@ -31,7 +31,6 @@
   "Fondu de sortie": "Fundido de salida",
   "Fort": "Fuerte",
   "Insérer après": "Insertar después",
-  "Jouée %d fois dans le morceau. Modifier :": "Suena %d veces en la canción. Editar:",
   "Kit : %s": "Kit: %s",
   "Kit de batterie": "Kit de batería",
   "Kits General MIDI": "Kits General MIDI",
@@ -55,7 +54,6 @@
   "Variation": "Variación",
   "Variation, fill, break…": "Variación, fill, break…",
   "Volume du pad": "Volumen del pad",
-  "jouée %d fois": "suena %d veces",
   "mesures": "compases",
   "Égal": "Igual",
   "Énergie : %d": "Energía: %d",
@@ -69,5 +67,13 @@
   "dans le triolet": "dentro del tresillo",
   "triolet, %1$d coups sur %2$d cases": "tresillo, %1$d golpes en %2$d casillas",
   "Fin (partie)": "Fin",
-  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Los pads suenan, las casillas guardan los golpes. Mantén pulsado: cambiar el sonido."
+  "Les pads sonnent, les cases gardent les coups. Appui long : changer le son.": "Los pads suenan, las casillas guardan los golpes. Mantén pulsado: cambiar el sonido.",
+  "Un son reste pour qu'elle ne soit pas muette.": "Queda un sonido para que no se quede muda.",
+  "Fait : un Couplet ajouté à la fin du morceau": "Hecho: una Estrofa añadida al final de la canción",
+  "Une mesure de moins": "Un compás menos",
+  "Une mesure de plus": "Un compás más",
+  "%d bouts": "%d trozos",
+  "Voir les bouts": "Ver los trozos",
+  "Cacher les bouts": "Ocultar los trozos",
+  "Ajouter un Couplet": "Añadir una estrofa"
 }

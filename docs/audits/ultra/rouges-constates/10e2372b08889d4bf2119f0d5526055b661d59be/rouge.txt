@@ -1,0 +1,3 @@
+parent: 1ff82bcb017eb9965e340c98635e31d992dfa82a
+test: RepPageAudioWaitingTest#recordStaysAsAPartWaitsAt200
+rejoué : 2026-12-30, atelier au parent, gradle-file.sh : « « Enregistrer » moved as another part was picked expected:<704.0> but was:<844.0> » (70 dp ; à 150 % 593 puis 705, 56 dp ; 3 rouges sur 5) ; vert.xml : la même classe sur 10e2372b08

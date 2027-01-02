@@ -1,0 +1,3 @@
+parent: 6eb93a32d7045801e558cfc8d94b76d842bdf212
+test: C18t35NotesImporteesTest#theNotesGoOnTheTrackTheyWereAskedForEvenIfAnotherIsShownMeanwhile
+rejoué : 2026-12-25, worktree jetable détaché à 6eb93a32d, gradle-file.sh : « java.lang.AssertionError: the other track's own tune was replaced expected:<[Note(start=96, length=24, pitch=48, velocity=0.85, played=null)]> but was:<[Note(start=0, length=96, pitch=72, velocity=0.9 » ; vert.xml : le même test sur 93b64fcdd

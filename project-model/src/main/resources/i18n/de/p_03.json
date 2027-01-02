@@ -1,0 +1,17 @@
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "Die Spitzen sind schon zu hoch, um bis zum Ziel anzuheben.",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "Um näher heranzukommen: Senk die Bässe etwas ab und erstell die Datei neu.",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "Die M4A ist etwas leiser, damit sie nicht knistert: Wähl WAV, um dem Ziel näher zu kommen.",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "Der Mix ist zu leise für das Ziel: Dreh die Master-Lautstärke auf und erstell die Datei neu.",
+  "Volume visé : %1$s, %2$s": "Ziel-Lautheit: %1$s, %2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "Nach dem letzten Takt lässt die Datei den Klang ausklingen: höchstens 10 s mehr.",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "Das Fade-out senkt den Ton am Ende: Der Loop läuft nicht nahtlos weiter. Damit er rund läuft, wähl „Keiner“.",
+  "Piste par piste, il n'y a pas de fondu de fin.": "Spur für Spur gibt es kein Fade-out.",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "Der Bericht misst den ganzen Song: Spur für Spur gibt es keinen.",
+  "Créer le fichier des mesures %1$d à %2$d": "Datei der Takte %1$d bis %2$d erstellen",
+  "Créer le fichier de la mesure %d": "Datei von Takt %d erstellen",
+  "Créer le fichier de la partie %d": "Datei von Teil %d erstellen",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "Ein Anruf oder eine andere App nutzt gerade den Ton: Versuch es danach noch mal.",
+  "Ce fichier n'est plus sur le téléphone.": "Diese Datei ist nicht mehr auf dem Handy.",
+  "Pour t'en approcher : baisse un peu les graves.": "Um näher heranzukommen: Senk die Bässe etwas ab."
+}

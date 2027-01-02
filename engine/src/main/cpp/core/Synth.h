@@ -102,6 +102,8 @@ public:
 
     void prepare(int sampleRate);  // not real-time safe the first time (filter setup)
     void setParam(Param param, float value);  // value 0..1
+    // Charge (CHARGE-MOTEUR): the post stages sleep on silence (tests).
+    bool postAsleep() const { return postQuiet_ >= postQuietFrames_; }
     float param(Param param) const { return params_[static_cast<size_t>(param)]; }
 
     void noteOn(int midiNote, float velocity, int frameOffset = 0);
@@ -219,6 +221,7 @@ private:
     template <bool Wide, bool Over>
     void renderLeads(int from, int to);
     void renderLegacy(float* mono, int numFrames);
+    void flushVoiceSettings();
     void setOversampled(bool on);
     void updateShape();
     // The track-wide stages after the voices (S4): formant, drive, mid layer, mono lows.
@@ -232,6 +235,16 @@ private:
     };
     void queue(const Event& e);
     void updateVoiceSettings(Voice& v);
+    // The voices sounding now, in their order (gate open or envelope running). An idle voice
+    // starts only on an event, so the render loops take this list again after each one instead
+    // of looking at every voice on every frame; a voice that stops mid-block is still skipped.
+    int liveVoices(std::array<uint8_t, kVoices>& live) const {
+        int count = 0;
+        for (size_t k = 0; k < voices_.size(); ++k) {
+            if (voices_[k].gate || voices_[k].ampEnv.IsRunning()) live[static_cast<size_t>(count++)] = static_cast<uint8_t>(k);
+        }
+        return count;
+    }
     void updateSweepRate();
     float noise();
 
@@ -260,6 +273,7 @@ private:
     // a wide sound glides (widthNow_, layerNow_: Width and MidLayer as played, a few milliseconds
     // behind), and the sound goes back to mono only once its side has died away: no jump.
     bool overWanted_ = false;
+    bool voicesDirty_ = false;  // settings changed, the voices not yet told (flushVoiceSettings)
     float duckGain_ = 1.0f, duckStep_ = 1.0f / 144.0f;
     float widthNow_ = 0.0f, layerNow_ = 0.0f, widthGlide_ = 0.007f;
     bool switching() const {
@@ -283,6 +297,11 @@ private:
     std::array<float, 1024> midDelay_{};  // the mid layer's side: itself 11 ms later (mono-compatible width)
     int midDelayPos_ = 0;
     bool postActive_ = false;  // the post stages ran last block (their state is warm)
+    // Charge (CHARGE-MOTEUR): frames the post stages have had silence in and (almost) silence out.
+    // Past postQuietFrames_, with the mid layer's glide at rest, they are not run on silence: they
+    // would give back silence (their filters and drives keep no time of their own).
+    int postQuiet_ = 0;
+    int postQuietFrames_ = 96000;  // 2 s, set from the rate in prepare()
     // --- Lots B to D state (deterministic: from their seeds again when the transport starts).
     static constexpr uint32_t kClickSeed = 0x2545F491u, kPhaseSeed = 0x9E3779B9u;
     uint32_t clickState_ = kClickSeed, phaseState_ = kPhaseSeed;

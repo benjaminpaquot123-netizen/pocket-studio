@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.T11AppPartBeforeEndingTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T11:14:27.722Z" hostname="vm" time="6.214">
+  <properties/>
+  <testcase name="aPartAddedFromTheListGoesBeforeTheEndingToo" classname="com.pocketstudio.app.rhythm.T11AppPartBeforeEndingTest" time="5.057"/>
+  <testcase name="aNewPartGoesBeforeTheEnding" classname="com.pocketstudio.app.rhythm.T11AppPartBeforeEndingTest" time="0.52"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -23,12 +23,14 @@ object ShareSong {
      * heard, which end on bar [audioBars]), with a short fade; M4A (small, plays everywhere)
      * unless « Prêt à partager ? » asked for a WAV ([format]). [chosenBars]: the loop's length the user picked (in
      * « Prêt à partager ? » or in Mix, the same setting), which wins over the default (T5-8MES: 16 asked, 8 sent).
+     * [noLimiter]: « Sans limiteur » ticked, in a WAV only: its 32 bits keep what goes over, an M4A would clip it.
      */
-    fun settings(hasSong: Boolean, sceneBars: Int, audioBars: Int = 0, format: ExportFormat = ExportFormat.M4a, chosenBars: Int? = null): ExportUi = ExportUi(
+    fun settings(hasSong: Boolean, sceneBars: Int, audioBars: Int = 0, format: ExportFormat = ExportFormat.M4a, chosenBars: Int? = null, noLimiter: Boolean = false): ExportUi = ExportUi(
         what = if (hasSong) ExportWhat.Song else ExportWhat.Loop, whatChosen = true,
         format = format,
         fade = ExportFade.Short, fadeChosen = true,
         bars = chosenBars ?: loopBars(sceneBars, audioBars), barsChosen = true,
+        noLimiter = noLimiter && format == ExportFormat.Wav,
     ).forScene(sceneBars, audioBars)
 
     /**
@@ -66,16 +68,22 @@ object ShareSong {
         }.flatMap(::everyLanguage).toSet()
     }
 
-    /** True when [name] was not chosen by the user (empty, "Mon projet 3", a template's or a style's name, in any language). */
+    /** C18-parcours-09: the number the app adds to a name already taken (« House 2 »: [ProjectCatalog.freeName]). */
+    private val COUNT = Regex(" \\d+$")
+
+    /** True when [name] was not chosen by the user (empty, "Mon projet 3", a template's or a style's name, numbered or not, in any language). */
     fun isDefaultName(name: String): Boolean {
         val clean = name.trim()
-        return clean.isEmpty() || NUMBERED.matches(clean) || clean in TEMPLATE_NAMES
+        return clean.isEmpty() || NUMBERED.matches(clean) || clean in TEMPLATE_NAMES || clean.replace(COUNT, "") in TEMPLATE_NAMES
     }
 
-    /** What the « Nomme ton morceau » field starts with: the style's name is a fine start, a number is not. */
+    /**
+     * What the « Nomme ton morceau » field starts with: the style's name is a fine start, « Mon projet 3 » is not.
+     * « House 2 » keeps its number: under « House », « Mes fichiers » would take two songs for two versions of one.
+     */
     fun suggestedName(name: String): String {
         val clean = name.trim()
-        return if (clean.isEmpty() || NUMBERED.matches(clean)) tr("Mon morceau") else clean.take(ProjectCatalog.MAX_NAME)
-
+        if (clean.isEmpty() || NUMBERED.matches(clean)) return tr("Mon morceau")
+        return clean.take(ProjectCatalog.MAX_NAME)
     }
 }

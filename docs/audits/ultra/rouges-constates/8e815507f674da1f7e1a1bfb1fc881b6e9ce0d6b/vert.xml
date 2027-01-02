@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.mixer.P02CurvesTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-30T15:32:38.102Z" hostname="vm" time="11.447">
+  <properties/>
+  <testcase name="theSongChipCanBeBroughtIntoViewByAStep" classname="com.pocketstudio.app.mixer.P02CurvesTest" time="8.205"/>
+  <testcase name="aSlideOnAnEmptyDialSetsAFlatCurve" classname="com.pocketstudio.app.mixer.P02CurvesTest" time="0.411"/>
+  <testcase name="everyBarNumberAndTheWordPartAreWhole" classname="com.pocketstudio.app.mixer.P02CurvesTest" time="0.366"/>
+  <testcase name="aCurveEmptiedAfterSmoothingIsNoLongerSaidSmoothed" classname="com.pocketstudio.app.mixer.P02CurvesTest" time="0.323"/>
+  <testcase name="aSlideOnTheDialMovesTheSongsCurve" classname="com.pocketstudio.app.mixer.P02CurvesTest" time="0.254"/>
+  <testcase name="smoothingASecondCurveSaysSoUnderItsGrid" classname="com.pocketstudio.app.mixer.P02CurvesTest" time="0.302"/>
+  <testcase name="everyBarNumberAndTheWordPartAreWholeInBigText" classname="com.pocketstudio.app.mixer.P02CurvesTest" time="0.321"/>
+  <testcase name="aSlideOnTheDialMovesTheWholeCurve" classname="com.pocketstudio.app.mixer.P02CurvesTest" time="0.19"/>
+  <testcase name="smoothingSaysTheWholeCurveWasSmoothedAndTheGridStays" classname="com.pocketstudio.app.mixer.P02CurvesTest" time="0.209"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P02CurvesTest.aSlideOnAnEmptyDialSetsAFlatCurve
+BenchPristine: Compose's state pump revived before P02CurvesTest.everyBarNumberAndTheWordPartAreWhole
+BenchPristine: Compose's state pump revived before P02CurvesTest.aCurveEmptiedAfterSmoothingIsNoLongerSaidSmoothed
+BenchPristine: Compose's state pump revived before P02CurvesTest.aSlideOnTheDialMovesTheSongsCurve
+BenchPristine: Compose's state pump revived before P02CurvesTest.smoothingASecondCurveSaysSoUnderItsGrid
+BenchPristine: Compose's state pump revived before P02CurvesTest.everyBarNumberAndTheWordPartAreWholeInBigText
+BenchPristine: Compose's state pump revived before P02CurvesTest.aSlideOnTheDialMovesTheWholeCurve
+BenchPristine: Compose's state pump revived before P02CurvesTest.smoothingSaysTheWholeCurveWasSmoothedAndTheGridStays
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

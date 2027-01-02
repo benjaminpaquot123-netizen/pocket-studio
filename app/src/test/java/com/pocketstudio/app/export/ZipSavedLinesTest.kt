@@ -9,9 +9,9 @@ class ZipSavedLinesTest {
     @Test
     fun savedIsNotSaidWhenTheCopyInDocumentsFailed() {
         val kept = zipSavedLines("a.pocketstudio.zip", kept = true)
-        assertEquals("Projet sauvegardé : a.pocketstudio.zip", kept.first())
+        assertEquals("Morceau sauvegardé : a.pocketstudio.zip", kept.first())
         val failed = zipSavedLines("a.pocketstudio.zip", kept = false)
-        assertTrue(failed.toString(), failed.none { "Projet sauvegardé" in it })
+        assertTrue(failed.toString(), failed.none { "Morceau sauvegardé" in it })
         assertTrue(failed.toString(), failed.any { "a.pocketstudio.zip" in it && "n'a pas pu" in it })
     }
 }

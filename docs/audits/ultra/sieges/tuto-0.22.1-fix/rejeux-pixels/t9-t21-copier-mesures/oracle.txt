@@ -1,0 +1,4 @@
+source=docs/audits/ultra/sieges/tuto-0.22.1-3/lotV/e (branche eq/tuto-series-0.22.1-3)
+defaut=T21 (ch. 5 Pro, tablet 130 %: « Kopieren » did nothing on a one-bar bass track)
+rejeu.n=16
+rejeu.attendu=Takt 1/8

@@ -16,7 +16,15 @@ internal object EverydayWords {
     // Feature and button names, and what one types in the sound search (« dark techno kick », «kick»): kept as written.
     private val PROTECTED = listOf("Drum & bass", "Pad Live", "Pad المباشر", "→ Pad", "drum loop", "warm pad", "Think break", "dark techno kick", "«kick»", "«echo»", "«reverb»")
 
-    private class Rules(val regex: Regex?, val words: Map<String, String>)
+    private class Rules(val regex: Regex?, val words: Map<String, String>) {
+        val everyday = words.values.mapTo(HashSet()) { it.lowercase() }
+    }
+
+    // T17-142: « Kick (bombo) » becomes « Bombo (bombo) » : a parenthesis that only says the everyday word again goes.
+    private val REPEATED = Regex("""(?<![\p{L}\p{M}])(\p{L}[\p{L}\p{M} -]*?)\s*[(（]\1[)）]""", RegexOption.IGNORE_CASE)
+
+    /** An everyday word, alone or after its article (« El bombo », « O bumbo »). */
+    private fun saysEveryday(text: String, r: Rules): Boolean = text.lowercase().let { it in r.everyday || it.substringAfter(' ') in r.everyday }
 
     private fun rulesOf(lang: Lang): Rules = rules.getOrPut(lang) {
         val stream = EverydayWords::class.java.classLoader?.getResourceAsStream("i18n/${lang.code}/mots_simples.json")
@@ -38,9 +46,12 @@ internal object EverydayWords {
         var masked = text
         PROTECTED.forEachIndexed { i, p -> if (p in masked) masked = masked.replace(p, "\u0000$i\u0000") }
         val replaced = regex.replace(masked) { m ->
-            val word = r.words[m.groupValues[2].lowercase()] ?: return@replace m.value
+            val found = r.words[m.groupValues[2].lowercase()] ?: return@replace m.value
+            // Tour 9 (T18, Spanish): a word that opens a sentence (« Kick » → « Bombo ») keeps its capital.
+            val word = if (m.groupValues[2].first().isUpperCase()) found.replaceFirstChar { it.uppercaseChar() } else found
             if (m.groupValues[1].isEmpty()) word else if (word.startsWith("ال")) word else "ال$word"
         }
-        return PROTECTED.foldIndexed(replaced) { i, acc, p -> acc.replace("\u0000$i\u0000", p) }
+        val once = if (replaced == masked) masked else REPEATED.replace(replaced) { m -> if (saysEveryday(m.groupValues[1], r)) m.groupValues[1] else m.value }
+        return PROTECTED.foldIndexed(once) { i, acc, p -> acc.replace("\u0000$i\u0000", p) }
     }
 }

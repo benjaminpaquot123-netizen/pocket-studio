@@ -1,0 +1,22 @@
+Écran 214 (616x1371)
+texte « Registra » @ 53,18
+texte « Suona questa parte » @ 101,36
+texte « Condividi » @ 61,18
+texte « Parte in modifica » @ 101,36
+texte « Loop della parte » @ 101,36
+texte « Suona dal vivo » @ 93,18
+texte « I miei progetti » @ 98,42
+texte « Tempo » @ 54,123
+texte « Suona da una parte » @ 257,130
+texte « Le tue tracce » @ 308,267
+texte « Scorri per posare » @ 308,554
+bouton « Nascondi le etichette » @ 153,1017
+bouton « 🐞 Segnala un bug » @ 464,996
+texte « Ordine delle parti » @ 112,1147
+texte « Volumi » @ 307,1165
+texte « Progetti, aiuto » @ 515,1165
+texte « Le tue tracce » @ 182,1285
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

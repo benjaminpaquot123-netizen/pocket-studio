@@ -1,0 +1,3 @@
+parent: 191d9d353f806bf6dc21e79700e6973720b2f371
+test: C18tN2TunerTest#aMainsHumUnderANoteDoesNotLowerIt
+rejoué : 2026-12-24, worktree jetable détaché à 191d9d353, gradle-file.sh : « java.lang.AssertionError: 196.0 Hz, [1.0], a hum at 100.0 Hz expected:<55> but was:<43> » ; vert.xml : le même test sur 14e9358ad

@@ -1,0 +1,37 @@
+Écran 92 (588x1278)
+icône (dossier ouvert) ✓ @ 125,42
+bouton « Simples » @ 295,42
+bouton ● @ 384,42
+bouton ▶ « esta parte » @ 463,42
+icône ⋮ @ 543,42
+bouton « 132 Andamento » @ 130,144
+bouton « ? » @ 543,144
+bouton « Baixo Plaits » @ 89,233
+bouton « Acordes Som curto » ⋮ @ 317,233
+icône ♪ « Som » [coupé] @ 517,234
+image → @ 577,234
+texte « O stab (um acorde curto) Capítulo 6/15 · Etapa 3/3 · Fácil » @ 200,383
+icône (liste) « Capítulos » @ 437,383
+icône ⌄ @ 531,383
+texte « Sua vez: toque na nota de baixo de cada acorde pontilhado do compasso 4 (um degrau acima), e “Copiar” de novo. » [coupé] @ 294,519
+texte « ▸ Por quê? » @ 294,557
+icône « Continuar lendo » ⌄ @ 294,620
+bouton (doigt qui touche) «   Eu faço » @ 294,695
+bouton ▶ «  Ouvir o exemplo » @ 154,807
+bouton (œil) «  Mostre-me » @ 433,807
+icône ← «  Anterior » @ 136,919
+icône « Próximo  » → @ 452,919
+texte « 132 Andamento » @ 408,1022
+icône ↶ « Desfazer » @ 42,1023
+image ↷ @ 116,1013
+icône ▶ « a música » @ 231,1023
+icône ⋮ « Mais » @ 545,1023
+onglet (lignes et note) « Minha música » @ 54,1146
+onglet (quatre carrés) « Ritmo » @ 174,1146
+onglet (touches de piano) « Teclado » [sélectionné] @ 294,1146
+onglet (curseurs) « Mix » @ 414,1146
+onglet (trois points reliés) « Compartilhar » @ 534,1146
+texte « ●  REC » @ 297,1248
+texte « ✎  Anotar » @ 428,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 127,1248

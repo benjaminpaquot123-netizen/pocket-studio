@@ -104,4 +104,27 @@ class PadChallengeTest {
         assertEquals(listOf(0, 9), back.take!!.pads)
         assertEquals(0.5f, back.take!!.clipList()[9]!!.release, 0f)
     }
+
+    /** T17-05, T17-121: one hand is enough, so the first voice is the kick under the thumb, never the Clap on top. */
+    @Test
+    fun theFirstChallengesAreUnderTheThumbAndStartOnTheKick() {
+        val starter = PadLive.placed(LivePads(), 0, LiveStarter.PADS.map { p -> LiveClip("x.wav", p.name, if (p.oneShot) 1 else p.beats, p.oneShot, p.gain) })
+        val shots = PadChallenge.shotsOf(starter, 0)
+        val first = PadChallenge.make(1, shots, 100.0)!!
+        val pads = first.hits.map { it.pad }.distinct()
+        assertEquals("the first challenge has one pad: the kick", listOf(8), pads)
+        val second = PadChallenge.make(2, shots, 100.0)!!.hits.map { it.pad }.distinct().sorted()
+        assertEquals("then its lower-row neighbour", listOf(8, 9), second)
+        assertTrue("no pad is lost: $shots", shots.toSet() == (0 until PadLive.PAGE_SIZE).filter { i -> starter.at(i)?.let { PadLive.modeOf(it) == PadMode.SHOT } == true }.toSet())
+    }
+
+    /** The kick leads wherever a pack puts it; a page without one keeps its lower rows first. */
+    @Test
+    fun theKickLeadsWhereverItIs() {
+        fun shot(name: String) = LiveClip("x.wav", name, 1, oneShot = true)
+        val top = PadLive.placed(LivePads(), 0, listOf(shot("Clap"), shot("Grosse caisse 2")) + List(6) { shot("Loop") } + listOf(shot("Snare")))
+        assertEquals(1, PadChallenge.shotsOf(top, 0).first())
+        val none = PadLive.placed(LivePads(), 0, List(8) { shot("Laser") } + listOf(shot("Clap"), shot("Snare")))
+        assertEquals(listOf(8, 9, 0, 1), PadChallenge.shotsOf(none, 0).take(4))
+    }
 }

@@ -1,0 +1,5 @@
+{
+  "Polyrythme : ce pad repart à chaque pas, les autres tous les %d.": "Polyrhythmus: Dieses Pad startet bei jedem Step neu, die anderen alle %d.",
+  "Polyrythme : ce pad repart tous les %s, les autres tous les %d.": "Polyrhythmus: Dieses Pad startet alle %s neu, die anderen alle %d.",
+  "C'est le dernier pad : il n'y en a plus après lui pour les autres tranches. Mets ce son sur un autre pad pour le découper.": "Das ist das letzte Pad: Danach kommt keins mehr für die anderen Slices. Leg den Sound auf ein anderes Pad, um ihn zu schneiden."
+}

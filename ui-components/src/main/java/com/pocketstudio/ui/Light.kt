@@ -3,9 +3,6 @@ package com.pocketstudio.ui
 import android.graphics.Bitmap
 import android.os.Build
 import android.provider.Settings
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -88,7 +85,8 @@ fun rememberBreath(playing: () -> Boolean, step: () -> Int, bpm: () -> Float): B
             var beat = Int.MIN_VALUE
             var start = 0L
             while (true) {
-                withInfiniteAnimationFrameNanos { now ->
+                // Report 0.22.1 / report 3: on the app's shared grid of what moves, with every other light.
+                withInfiniteMovingFrame { now ->
                     val s = stepOf()
                     if (s < 0) {
                         breath.level.floatValue = 0f
@@ -119,7 +117,7 @@ fun rememberBreath(playing: () -> Boolean, step: () -> Int, bpm: () -> Float): B
  */
 @Composable
 fun Modifier.liveGlow(on: Boolean, color: Color, shape: Shape = CircleShape, radius: Dp = 12.dp, inset: Dp = 0.dp): Modifier {
-    val fade = animateFloatAsState(if (on) 1f else 0f, tween(if (on) 150 else 250), label = "live-glow")
+    val fade = rememberMovingFade(if (on) 1f else 0f, 150, 250)
     val breath = LocalBreath.current
     val still = rememberReducedMotion()
     val glow = remember(shape, color, radius, inset) { DropShadowPainter(shape, Shadow(radius = radius, color = color, spread = -inset)) }

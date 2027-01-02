@@ -110,7 +110,8 @@ class KeptSoundTest {
         val kept = vm.favorites.value.synth.last()
         assertEquals("Ma basse", kept.name)
         assertEquals("its effects kept with it", EffectType.COMPRESSOR, kept.fx?.inserts?.first()?.effect)
-        assertTrue(vm.notice.value!!.contains("avec ses effets"))
+        // Lot P-41, S-21-5: « Je garde un son et l'écriture rate : je ne lis pas « gardé » d'abord. » Said once it is written.
+        waitUntil("kept, said with its effects") { vm.notice.value?.contains("avec ses effets") == true }
         // The same again: said, nothing new.
         val count = vm.favorites.value.synth.size
         vm.saveSynthFavorite()
@@ -136,6 +137,7 @@ class KeptSoundTest {
         assertEquals("Basse ronde", vm.favorites.value.synth[i].name)
         vm.selectTrack(2)
         vm.saveSynthFavorite("Lead")
+        waitUntil("the lead kept, said") { vm.notice.value?.contains("Lead") == true }
         vm.renameSynthFavorite(vm.favorites.value.synth.indexOfFirst { it.name == "Lead" }, "Basse ronde")
         assertTrue(vm.favorites.value.synth.any { it.name == "Lead" })
         assertTrue(vm.notice.value!!.contains("déjà"))

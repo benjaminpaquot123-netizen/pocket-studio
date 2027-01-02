@@ -1,0 +1,22 @@
+Écran 46 (540x1170)
+texte « हिट 16 » @ 234,126
+icône ✕ @ 486,126
+texte « वेलोसिटी » @ 67,191
+bouton « ज़ोरदार » [sélectionné] @ 82,257
+bouton « मीडियम » @ 221,257
+bouton « सॉफ़्ट » @ 351,257
+texte « हिट 16 का खिसकाव » @ 228,322
+texte « +0 ms » @ 480,323
+curseur [état « +0 ms », à 50 %, poignée @ 270,388] @ 270,388
+texte « रोल » @ 39,453
+bouton « ×1 » [sélectionné] @ 58,519
+bouton « ×2 » @ 148,519
+bouton « ×3 » @ 240,519
+bouton « ×4 » @ 334,519
+bouton « ×6 » @ 427,519
+bouton « ×8 » @ 61,591
+texte « ट्रिपलेट » @ 56,656
+bouton « 2 खानों में 3 » [désactivé] @ 109,722
+bouton « ↗ ऊपर जाता » [désactivé] @ 115,803
+bouton « बराबर » [désactivé, sélectionné] @ 275,803
+bouton « ↘ नीचे जाता » [désactivé] @ 111,875

@@ -1,0 +1,9 @@
+Écran 203 (588x1278)
+texte « Está pronto » @ 183,289
+texte « Minha-música-20261129-234719.m4a, uma cópia também está em Música › BenStudio. » @ 294,461
+texte « Duração: 3 min 53 s » @ 214,605
+texte « Nível: como a música em streaming (−14) » @ 294,689
+texte « Sem saturação. » @ 175,773
+texte « Arquivo M4A: leve, toca em qualquer aparelho. » @ 294,857
+texte « Ver meus arquivos » @ 250,985
+texte « OK » @ 504,985

@@ -116,10 +116,12 @@ class LiveCellsTest {
         val hits = listOf(PlayedMemory.KeptHit(1, 0.9f, 16.0), PlayedMemory.KeptHit(2, 0.5f, 20.2), PlayedMemory.KeptHit(1, 0.9f, 16.0 + 64.0 + 3.0))
         val out = p.withRecordedCell(SongPart.DRUMS, 1, emptyList(), hits, origin = 16.0, end = 16.0 + 20 * 16.0)!!
         val d = out.allScenes[1].drums
-        // Twenty bars played: the drum loop holds sixteen, the last sixteen (bars 5 to 20).
+        // Ended after twenty bars, the last pad hit in bar 5: the drum loop holds sixteen. C18T-67
+        // (C18-rythme-394): « Live : je m'arrête de jouer et finis la case plus tard, ce que j'ai joué
+        // y est ; si c'est plus long que la case, elle garde les dernières mesures jouées. »
         assertEquals(256, d.steps)
-        assertEquals(setOf(3), d.lanes[1].hits.keys)  // the one played in bar 5
-        assertTrue(d.lanes[2].hits.isEmpty())  // played in bar 1: before the bars kept
+        assertEquals(setOf(0, 67), d.lanes[1].hits.keys)  // bars 1 and 5
+        assertEquals(setOf(4), d.lanes[2].hits.keys)
         // A recording of the bars in time.
         val two = p.withRecordedCell(SongPart.DRUMS, 1, emptyList(), hits.take(2), origin = 16.0, end = 48.0)!!.allScenes[1].drums
         assertEquals(32, two.steps)

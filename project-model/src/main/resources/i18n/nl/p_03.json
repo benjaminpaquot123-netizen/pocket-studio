@@ -1,0 +1,17 @@
+{
+  "Ses crêtes sont déjà trop hautes pour monter jusqu'à la cible.": "De pieken zijn al te hoog om tot het doel te stijgen.",
+  "Pour t'en approcher : baisse un peu les graves, puis refais le fichier.": "Om dichterbij te komen: zet de lage tonen iets lager en maak het bestand opnieuw.",
+  "Le M4A est un peu baissé pour ne pas grésiller : choisis WAV pour t'approcher de la cible.": "De M4A staat iets zachter zodat hij niet kraakt: kies WAV om dichter bij het doel te komen.",
+  "Le mix est trop doux pour atteindre la cible : monte le volume général, puis refais le fichier.": "De mix is te zacht om het doel te halen: zet het hoofdvolume hoger en maak het bestand opnieuw.",
+  "Volume visé : %1$s, %2$s": "Doelvolume: %1$s, %2$s",
+  "Après la dernière mesure, le fichier laisse le son s'éteindre : 10 s de plus au maximum.": "Na de laatste maat laat het bestand het geluid uitklinken: hooguit 10 s extra.",
+  "Le fondu baisse le son à la fin : la boucle ne s'enchaînera pas. Pour qu'elle tourne, choisis « Aucun ».": "De fade-out verlaagt het geluid aan het eind: de loop loopt niet mooi door. Kies ‘Geen’ om hem te laten doorlopen.",
+  "Piste par piste, il n'y a pas de fondu de fin.": "Spoor per spoor is er geen fade-out.",
+  "Le rapport mesure le morceau entier : il n'y en a pas piste par piste.": "Het rapport meet het hele nummer: spoor per spoor is er geen.",
+  "Créer le fichier des mesures %1$d à %2$d": "Bestand van maten %1$d tot en met %2$d maken",
+  "Créer le fichier de la mesure %d": "Bestand van maat %d maken",
+  "Créer le fichier de la partie %d": "Bestand van deel %d maken",
+  "Un appel ou une autre appli utilise le son : réessaie après.": "Een oproep of een andere app gebruikt het geluid: probeer het daarna opnieuw.",
+  "Ce fichier n'est plus sur le téléphone.": "Dit bestand staat niet meer op de telefoon.",
+  "Pour t'en approcher : baisse un peu les graves.": "Om dichterbij te komen: zet de lage tonen iets lager."
+}

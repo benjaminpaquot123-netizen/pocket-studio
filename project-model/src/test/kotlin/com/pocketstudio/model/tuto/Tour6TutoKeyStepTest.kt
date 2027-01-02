@@ -14,7 +14,7 @@ class Tour6TutoKeyStepTest {
     /** N3: « règle la tonalité sur Fa phrygien… » said neither where nor how: the key's step names its button. */
     @Test
     fun theKeyStepSaysWhereItIsSet() {
-        val bad = steps.filter { (_, s, l) -> s.check == "key" && "« Je le fais »" !in s.textFor(l) }.map { (st, s, l) -> "$st/${s.id}/${l.code}: ${s.textFor(l)}" }.distinct()
+        val bad = steps.filter { (_, s, l) -> s.check == "key" && "« Y aller »" !in s.textFor(l) }.map { (st, s, l) -> "$st/${s.id}/${l.code}: ${s.textFor(l)}" }.distinct()
         report("key steps that do not say where", bad)
     }
 }

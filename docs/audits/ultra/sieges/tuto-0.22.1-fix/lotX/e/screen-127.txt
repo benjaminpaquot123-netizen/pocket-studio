@@ -1,0 +1,61 @@
+Écran 127 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 » @ 112,42
+bouton « Pro » @ 254,42
+bouton « A » ▾ @ 332,42
+bouton ● @ 408,42
+bouton ▶ « questa parte » @ 489,42
+icône (trois points reliés) @ 571,42
+bouton « 122  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Remix Separa » [coupé] @ 74,204
+bouton « Basso rotondo » @ 207,204
+bouton « Sub puro » @ 339,204
+bouton « Accordi Piano FM » ⋮ @ 497,204
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+bouton « Accordi · battuta 1/8 Accordi tratteggiati da toccare: 4 » @ 308,336
+texte « batt. » @ 69,398
+bouton « 1 » @ 335,406
+dessin [coupé] @ 69,442
+dessin @ 69,456
+dessin @ 69,477
+dessin @ 69,498
+dessin @ 69,519
+dessin @ 69,540
+texte « Do4 » @ 69,561
+dessin @ 69,582
+dessin @ 69,603
+dessin @ 69,624
+dessin @ 69,645
+dessin @ 69,666
+dessin @ 69,687
+dessin @ 69,708
+dessin @ 69,729
+dessin @ 69,750
+dessin @ 69,771
+dessin @ 69,792
+texte « Do3 » @ 69,813
+dessin @ 69,834
+dessin @ 69,855
+dessin @ 69,876
+dessin [coupé] @ 69,891
+dessin [coupé] @ 335,667
+texte « Gli stab di piano Capitolo 7/17 · Passo 2/3 · Pro » @ 220,945
+icône (liste) « Capitoli » @ 471,946
+icône ⌃ @ 559,946
+icône « Tocca a te: crea la traccia Accordi e scrivi gli stab, senza fondamentale (ce l'ha il basso): Am9 = Do Mi Sol Si (battute 1-2), D9 = Do Mi Fa♯ La (battute 3-4). Due note restano, due si muovono: il “voice leading” dei pianisti. Il ritmo evita il 1° battito; la battuta 4 varia per chiudere la frase. Leggi » ⌃ @ 308,1058
+icône ↶ « Annulla » @ 69,1154
+icône ↷ « Ripristina » [désactivé] @ 184,1154
+bouton ▶ « il brano » @ 302,1154
+texte « 122 Tempo » @ 415,1154
+icône (trois points reliés) « Condividi » @ 536,1154
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋯ « Altro » @ 559,1251
+texte « ●  REC » @ 380,1341
+texte « ✎  Annota » @ 480,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 172,1341

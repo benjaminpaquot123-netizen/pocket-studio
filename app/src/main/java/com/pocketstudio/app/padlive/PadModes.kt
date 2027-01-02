@@ -15,6 +15,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -32,6 +37,12 @@ import com.pocketstudio.ui.ProSlider
 import com.pocketstudio.ui.ScaledBottomSheet
 import com.pocketstudio.ui.pillColors
 
+/** LP-34: a pad's name, short enough for its square. */
+internal const val PAD_NAME_MAX = 24
+
+/** T18-13, V2-091: the choice of a pad's sound is open over Pad Live: closed, the sheet it was opened from comes back. */
+internal val LocalPadSoundChoice = compositionLocalOf { false }
+
 /**
  * A pad's settings (its corner touched, or a long touch for TalkBack): how it plays (« Coup », «
  * Boucle », « Tenir »), its « un seul à la fois » group, a loop's length, its volume, another
@@ -39,7 +50,7 @@ import com.pocketstudio.ui.pillColors
  */
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions, close: () -> Unit) {
+internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions, beatsPerBar: Int = 4, changing: () -> Unit = {}, close: () -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val chips = pillColors()
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("padlive_settings")) {
@@ -84,10 +95,13 @@ internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions,
             if (!clip.oneShot) {
                 Text(tr("Longueur de la boucle"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LivePads.BEATS.forEach { b ->
+                    // LP-45: in the project's own bars (3/4: a bar is 3 beats), with the length the loop has (a take of 3 bars).
+                    val bar = beatsPerBar.coerceAtLeast(1)
+                    val lengths = (listOf(1, 2) + listOf(1, 2, 4, 8).map { it * bar }.filter { it <= LivePads.MAX_BEATS } + clip.beats).distinct().sorted()
+                    lengths.forEach { b ->
                         FilterChip(
                             selected = clip.beats == b, onClick = { actions.setBeats(pad, b) },
-                            label = { Text(if (b < 4) com.pocketstudio.model.i18n.trCount(b, "1 temps", "%d temps") else barsShort(b / 4)) }, colors = chips,
+                            label = { Text(if (b % bar != 0) com.pocketstudio.model.i18n.trCount(b, "1 temps", "%d temps") else barsShort(b / bar)) }, colors = chips,
                             modifier = Modifier.testTag("padlive_beats_$b"),
                         )
                     }
@@ -97,12 +111,27 @@ internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions,
             ProSlider(clip.gain, { actions.setGain(pad, it) }, valueRange = 0f..2f, label = tr("Volume"), valueText = com.pocketstudio.model.i18n.percent(kotlin.math.round(clip.gain * 100).toInt()), modifier = Modifier.testTag("padlive_gain"))
             PadSoundSettings(pad, clip, actions)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { close(); actions.browse(pad) }, modifier = Modifier.weight(1f).testTag("padlive_change_sound")) {
+                OutlinedButton(onClick = { close(); changing(); actions.browse(pad) }, modifier = Modifier.weight(1f).testTag("padlive_change_sound")) {
                     Text(tr("Changer le son"))
                 }
                 OutlinedButton(onClick = { close(); actions.clear(pad) }, modifier = Modifier.weight(1f).testTag("padlive_clear")) {
                     Text(tr("Vider"))
                 }
+            }
+            // LP-34: a take put on a pad is named here (« Ma prise 1 » had no way to change in Pad Live).
+            // Last: above, it pushed « Changer le son » below the sheet, one gesture more (PadLiveTouchCountTest).
+            var typed by remember(pad) { mutableStateOf(DefaultNames.shownSample(clip.name)) }
+            androidx.compose.runtime.DisposableEffect(pad) {
+                actions.nameOpen(pad)
+                onDispose { actions.nameDone() }
+            }
+            com.pocketstudio.ui.WithHelp(
+                com.pocketstudio.ui.Help(tr("Nom"), tr("Le nom écrit sur le pad. Change-le pour retrouver ton son d'un coup d'œil : le son, lui, ne change pas.")), Modifier.fillMaxWidth(), about = listOf("padlive_name_field"),
+            ) {
+                com.pocketstudio.app.ui.NameField(
+                    typed, { typed = it; actions.setName(pad, it) }, PAD_NAME_MAX, tr("Nom"),
+                    modifier = Modifier.weight(1f).testTag("padlive_name_field"),
+                )
             }
         }
     }

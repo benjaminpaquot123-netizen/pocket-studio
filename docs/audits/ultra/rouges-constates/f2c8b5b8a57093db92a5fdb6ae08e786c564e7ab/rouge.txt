@@ -1,0 +1,6 @@
+parent: cece41cb2478782a738481edebd2f70604daac79
+test: P09KitsTest#aCellTouchedDuringTheDemonstrationSilencesIt
+test: P09KitsTest#theCaptureWaitsForTheInstrument
+test: P09KitsTest#aCaptureCancelledWhileItWaitsNeverComes
+test: P09KitsTest#aReferenceKeepsItsWholeName
+rejoué : 2026-12-30, sur le commit rouge lui-même (cece41cb24), avant toute correction de ce sujet : aCellTouchedDuringTheDemonstrationSilencesIt : « java.lang.AssertionError: heard expected:<120.0> but was:<77.0> » ; theCaptureWaitsForTheInstrument : « java.lang.AssertionError: captured without its instrument expected:<0> but was:<1> » ; aCaptureCancelledWhileItWaitsNeverComes : « java.lang.AssertionError: captures expected:<0> but was:<1> » ; aReferenceKeepsItsWholeName : « java.lang.AssertionError: expected:<[Mr. Oizo, v1.2, v1.2, Oizo]> but was:<[Mr, v1, v1.2, Oizo]> » ; vert.xml : la même classe, sur le commit vert

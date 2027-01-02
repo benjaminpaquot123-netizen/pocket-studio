@@ -1,0 +1,15 @@
+parent: 06dcac0aa18d610c9834f01ec08abd677030b7f8
+test: RepPaquet56CutTest#leftBeforeItsFirstBarsTheTrackLookedAtGetsNothing
+rejoué : 2027-01-01, gradle-file.sh, sur 06dcac0aa18d610c9834f01ec08abd677030b7f8 : 5 tests, 1 rouge
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#refusedTwiceOnTheTrackOpenedItIsThereOnce : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#refusedFromATrackOnlyLookedAtPutsNothingThere : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#barsMovedOnTheTrackLookedAtMakeItItsOwn : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#backOnTheTrackOpenedItIsStillThereOnce : VERT
+
+com.pocketstudio.app.remix.RepPaquet56CutTest#leftBeforeItsFirstBarsTheTrackLookedAtGetsNothing : ROUGE
+java.lang.AssertionError: sent from the voice expected:<1> but was:<0>
+	at com.pocketstudio.app.remix.RepPaquet56CutTest.leftBeforeItsFirstBarsTheTrackLookedAtGetsNothing(RepPaquet56CutTest.kt:65)

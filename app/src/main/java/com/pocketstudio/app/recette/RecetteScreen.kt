@@ -67,7 +67,14 @@ fun RecetteScreen(
                 item {
                     NeonCard(accent = Neon.Magenta) {
                         SectionLabel(tr("Nouveautés"), color = Neon.Magenta)
-                        Text(state.changelog, style = MaterialTheme.typography.bodyMedium)
+                        // V1-087: each text in its own direction, whatever word a line begins with (« BenStudio Test » in Arabic).
+                        val rtl = state.changelog.any { Character.getDirectionality(it) == Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC }
+                        Text(
+                            state.changelog,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                textDirection = if (rtl) androidx.compose.ui.text.style.TextDirection.Rtl else androidx.compose.ui.text.style.TextDirection.Ltr,
+                            ),
+                        )
                     }
                 }
             }

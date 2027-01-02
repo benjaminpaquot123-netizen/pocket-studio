@@ -1,0 +1,8 @@
+Écran 103 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 1 Le tempo et la tonalité En cours · il reste l'étape 1 0/4 » @ 600,157
+bouton « 2 Le kick et le grondement 0/4 » @ 600,252
+bouton « 3 Le clap 0/1 » @ 600,333
+bouton « 4 Charleys et percussions 0/5 » @ 600,414
+bouton « 5 La basse 0/5 » [coupé] @ 600,487

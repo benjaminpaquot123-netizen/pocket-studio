@@ -44,7 +44,9 @@ def needs_of(job):
 
 
 class QuickChecksFirst(unittest.TestCase):
-    """Point 4: the checks of a few seconds run first on GitHub; nothing long starts before they are green."""
+    """Point 4, then lot « file-rapide » (Réglage 5): the quick job is seconds (the version code and the run's scope) and
+    every long job waits for it; the bench tests and the pre-flight run BESIDE the long jobs, in every scope, by one
+    script that a packet's entry plays too; nothing is published when they are red."""
 
     def setUp(self):
         self.jobs = jobs_of(read(".github", "workflows", "ci.yml"))
@@ -53,19 +55,42 @@ class QuickChecksFirst(unittest.TestCase):
         self.assertIn("quick", self.jobs, "ci.yml has no « quick » job")
         self.assertEqual(needs_of(self.jobs["quick"]), [], "the quick job must start at once")
 
-    def test_the_quick_job_runs_the_bench_tests_and_the_preflight(self):
+    def test_the_quick_job_is_seconds_and_gives_the_scope(self):
         quick = self.jobs.get("quick", "")
-        self.assertIn("scripts/bench/pre-vol.sh --ci --rapide", quick)
+        self.assertIn("scripts/ci/etendue.py decide", quick, "the quick job computes the run's scope")
+        self.assertRegex(quick, r"(?m)^      etendue: ", "the scope is an output of the quick job")
         self.assertNotIn("gradlew", quick, "no Gradle in the quick job")
+        # Réglage 5: « les jobs n'attendent plus derrière Quick checks » (the pre-flight alone took five minutes there).
+        self.assertNotIn("pre-vol.sh", quick, "the pre-flight no longer holds every job")
+        self.assertNotIn("controles-rapides.sh", quick, "the bench tests no longer hold every job")
 
-    def test_every_other_job_waits_for_it(self):
-        # Directly or through another job: the long jobs never start on a red quick check.
+    def test_the_bench_tests_and_the_preflight_run_beside_the_long_jobs(self):
+        self.assertIn("outils", self.jobs, "ci.yml has no « outils » job")
+        outils = self.jobs["outils"]
+        self.assertEqual(needs_of(outils), [], "the bench tests start at once")
+        self.assertNotRegex(outils, r"(?m)^    if:", "the bench tests run in every scope")
+        self.assertIn("scripts/ci/controles-rapides.sh", outils)
+        self.assertNotIn("gradlew", outils, "no Gradle in the bench tests' job")
+        script = read("scripts", "ci", "controles-rapides.sh")
+        for line in ("scripts/bench/pre-vol.sh --ci --rapide", "scripts/ci/shards.py policy", "scripts/ci/garde-marbre.py",
+                     "scripts/bench/garde-integration.sh --fetch", "scripts/ci/garde-workflow.py", "scripts/ci/test_etendue.py"):
+            self.assertIn(line, script, f"controles-rapides.sh no longer plays « {line} »")
+
+    def test_every_long_job_waits_for_the_quick_job_and_names_its_scopes(self):
+        # Directly or through another job: the long jobs never start before the scope is known.
         def waits(name, seen=()):
             needs = needs_of(self.jobs[name])
             return "quick" in needs or any(waits(n, seen + (name,)) for n in needs if n not in seen and n in self.jobs)
-        for name in self.jobs:
-            if name != "quick":
-                self.assertTrue(waits(name), f"job « {name} » does not wait for « quick »")
+        for name, job in self.jobs.items():
+            if name in ("quick", "outils"):
+                continue
+            self.assertTrue(waits(name), f"job « {name} » does not wait for « quick »")
+            self.assertRegex(job, r"(?m)^    if:[^\n]*needs\.quick\.outputs\.etendue", f"job « {name} » runs for a text too")
+
+    def test_nothing_is_published_on_red_bench_tests(self):
+        publish = self.jobs.get("publish", "")
+        self.assertIn("outils", needs_of(publish), "the publish job must wait for the bench tests")
+        self.assertIn("needs.outils.result == 'success'", publish)
 
     def test_the_preflight_lists_its_quick_mode(self):
         pre_vol = read("scripts", "bench", "pre-vol.sh")

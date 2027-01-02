@@ -1,0 +1,33 @@
+com.pocketstudio.app.remix.P49BoardTest#everyActionIsReachableUnderAMessageOnAShortPageLargestText : ROUGE
+java.lang.AssertionError: under the message wherever the page is slid, until « OK » expected:<[]> but was:<[board_fade_small, board_chop, board_cut]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49BoardTest.reachable(P49BoardTest.kt:232)
+	at com.pocketstudio.app.remix.P49BoardTest.everyActionIsReachableUnderAMessageOnAShortPageLargestText(P49BoardTest.kt:197)
+
+com.pocketstudio.app.remix.P49BoardTest#everyActionIsReachableUnderAMessageOnATallPage : VERT
+
+com.pocketstudio.app.remix.P49BoardTest#everyActionIsReachableUnderAMessageInProLargeText : ROUGE
+java.lang.AssertionError: under the message wherever the page is slid, until « OK » expected:<[]> but was:<[board_fade_small, board_fade_medium, board_fade_none, board_chop, board_cut]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49BoardTest.reachable(P49BoardTest.kt:232)
+	at com.pocketstudio.app.remix.P49BoardTest.everyActionIsReachableUnderAMessageInProLargeText(P49BoardTest.kt:193)
+
+com.pocketstudio.app.remix.P49BoardTest#everyActionIsReachableUnderAMessageInPro : ROUGE
+java.lang.AssertionError: under the message wherever the page is slid, until « OK » expected:<[]> but was:<[board_play, board_fade_small, board_fade_medium, board_fade_none, board_chop, board_cut]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49BoardTest.reachable(P49BoardTest.kt:232)
+	at com.pocketstudio.app.remix.P49BoardTest.everyActionIsReachableUnderAMessageInPro(P49BoardTest.kt:191)
+
+com.pocketstudio.app.remix.P49BoardTest#everyActionIsReachableUnderAMessageOnAShortPage : ROUGE
+java.lang.AssertionError: under the message wherever the page is slid, until « OK » expected:<[]> but was:<[board_chop, board_cut]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49BoardTest.reachable(P49BoardTest.kt:232)
+	at com.pocketstudio.app.remix.P49BoardTest.everyActionIsReachableUnderAMessageOnAShortPage(P49BoardTest.kt:195)

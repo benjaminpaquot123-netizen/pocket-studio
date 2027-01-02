@@ -1,5 +1,4 @@
 {
-  "Nom du morceau (et du projet)": "Nome da música (e do projeto)",
   "Prêt à partager ?": "Pronto para compartilhar?",
   "une partie en boucle": "uma parte em loop",
   "1 partie": "1 parte",
@@ -15,7 +14,7 @@
   "Le son risque de saturer : il est trop fort pour le fichier.": "O som pode saturar: está alto demais para o arquivo.",
   "Baisser le volume général": "Baixar o volume master",
   "Fabrication du son en WAV, qualité studio.": "Criando o som em WAV, qualidade de estúdio.",
-  "Pose un rythme": "Crie uma batida",
+  "Pose un rythme": "Crie a base",
   "Ajoute une basse": "Adicione um baixo",
   "Ajoute une mélodie": "Adicione uma melodia",
   "Fais une deuxième partie": "Faça uma segunda parte",
@@ -32,6 +31,5 @@
   "masquer": "esconder",
   "%s LUFS · crête %s dBTP": "%s LUFS · pico %s dBTP",
   "Tout réentendre": "Ouvir tudo de novo",
-  "Coupé dans Mes pistes, donc absent du fichier : %s.": "Silenciada em Minhas faixas, então fora do arquivo: %s.",
-  "« Partager » renomme aussi le projet « %s ».": "“Compartilhar” também renomeia o projeto “%s”."
+  "Coupé dans Mes pistes, donc absent du fichier : %s.": "Silenciada em Minhas faixas, então fora do arquivo: %s."
 }

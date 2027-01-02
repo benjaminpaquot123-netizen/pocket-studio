@@ -146,15 +146,17 @@ class LiveScreenTest {
         take = TakeUi.Armed(16, 11)
         compose.onNodeWithTag("live_record").assertTextContains("Prêt")
         compose.onNodeWithTag("live_take_replace").performClick()
-        // Recording: the clock and the song's bar, ■ Fin in the line and on the button.
+        // Recording: the clock and the song's bar, ■ Arrêter in the line, Arrêter on the button (T17-146: it read « Fin », the last part's name).
         take = TakeUi.Recording(16, 42, 21)
         compose.onNodeWithTag("live_take_clock").assertTextContains("REC 0:42 · mesure 21")
-        compose.onNodeWithTag("live_record").assertTextContains("Fin")
+        compose.onNodeWithTag("live_record").assertTextContains("Arrêter")
         compose.onNodeWithTag("live_take_end").performClick()
         // Done: what was written, Annuler and Écouter.
         take = TakeUi.Done(parts = 3, settings = 2, firstPart = 0)
         compose.onNodeWithTag("live_take_done").assertTextContains("Morceau écrit : 3 parties, 2 réglages")
         compose.onNodeWithTag("live_take_undo").performClick()
+        // Annuler asks first (lot F12, LP-22): « Effacer » wipes.
+        compose.onNodeWithTag("live_take_undo_confirm").performClick()
         compose.onNodeWithTag("live_take_listen").performClick()
         assertEquals(listOf("append true", "record", "append false", "record", "undo", "listen"), calls)
     }
@@ -236,12 +238,11 @@ class LiveScreenTest {
     }
 
     @Test
-    fun fullScreenFoldsThePanelAndATabOpensItAgain() {
+    fun fullScreenKeepsTheOpenPanel() {
+        // V1-227 (was fullScreenFoldsThePanelAndATabOpensItAgain): « Je suis sur « Effets » et je passe en plein écran : « Effets » reste ouvert. »
         compose.setContent { PocketStudioTheme { LiveScreen(LiveScreenUi(project, LiveState.on(0), clock = 5, playing = true), LiveActions(), initialTab = com.pocketstudio.app.live.LivePanelTab.Effets) } }
         compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
         compose.onNodeWithTag("live_fullscreen").performClick()
-        compose.onNodeWithTag("live_fx_acid").assertDoesNotExist()
-        compose.onNodeWithTag("live_tab_Effets").performClick()
         compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
         // Back out of full screen: nothing else changes.
         compose.onNodeWithTag("live_fullscreen").performClick()

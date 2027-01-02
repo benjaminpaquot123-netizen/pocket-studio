@@ -1,0 +1,3 @@
+parent: 44baafc17c193377cb3ed4dee628aba31c6df4e2
+test: C18t23LiveNoteTest#aKeyHeldOverALaunchStaysInItsBrick
+rejoué : 2026-12-25, worktree jetable détaché à 44baafc17, gradle-file.sh : « java.lang.AssertionError: notes in A [], in B [(48, 60)] expected:<(1, 0)> but was:<(0, 1)> » ; vert.xml : le même test sur 4ae2f32e2

@@ -51,6 +51,9 @@ data class Note(
     }
 }
 
+/** The [chosen] notes of [from] on their way, [by] semitones from where they were: they stand on [spots] (start, pitch). */
+internal class NoteWalk(val from: NoteClip, val chosen: Set<Note>, val by: Int, val spots: Set<Pair<Int, Int>>)
+
 /**
  * The synth's notes: a loop of [steps] sixteenths (whole bars of the time signature, up to 16 bars of 4/4). [notes] are the ones in the loop
  * (played, shown, exported); [hidden] the ones past its end after it was shortened: kept unheard
@@ -64,6 +67,14 @@ data class NoteClip(
     val hidden: List<Note> = emptyList(),
 ) {
     val ticks: Int get() = steps * TICKS_PER_STEP
+
+    /**
+     * Lot C18T-18 (C18-notes-05): notes moved up or down onto others are one note with them; this remembers what they
+     * were, so the next semitone takes them off again ([NoteEdits.transpose]). Not saved, not compared, and any other
+     * edit (a [copy]) forgets it: the notes made one then stay one.
+     */
+    @kotlinx.serialization.Transient
+    internal var walk: NoteWalk? = null
 
     fun sanitized(): NoteClip {
         val s = loopSteps(steps)
@@ -145,11 +156,43 @@ data class NoteClip(
     /** Notes the clip can still take before [MAX_NOTES] (the ones hidden past its end count). */
     val room: Int get() = (MAX_NOTES - notes.size - hidden.size).coerceAtLeast(0)
 
-    fun add(note: Note) = copy(notes = notes + note).sanitized()
+    /** Whether every note of [added] fits: one played again at the same place and pitch takes no room ([merged]). */
+    fun hasRoomFor(added: List<Note>): Boolean = added.count { a -> notes.none { it.start == a.start && it.pitch == a.pitch } } <= room
+
+    fun add(note: Note) = copy(notes = placed(notes, note)).sanitized()
 
     fun remove(note: Note) = copy(notes = notes - note)
 
-    fun replace(old: Note, new: Note) = copy(notes = notes.map { if (it == old) new else it }).sanitized()
+    /** [old] made [new]; moved or lengthened onto another of the same pitch, no overlap ([placed]). */
+    fun replace(old: Note, new: Note): NoteClip {
+        if (old !in notes) return sanitized()
+        // A strength alone cuts nothing.
+        if (new.start == old.start && new.length == old.length && new.pitch == old.pitch) return copy(notes = notes.map { if (it == old) new else it }).sanitized()
+        return copy(notes = placed(notes.filter { it != old }, new)).sanitized()
+    }
+
+    /**
+     * SONS-31: [note] put among [others], never over one of its pitch: the one already sounding is cut where
+     * [note] starts, and [note] stops where the next one starts. (Same start: [merged].)
+     */
+    private fun placed(others: List<Note>, note: Note): List<Note> {
+        val next = others.filter { it.pitch == note.pitch && it.start > note.start }.minOfOrNull { it.start }
+        val fits = if (next != null && note.end > next) note.copy(length = next - note.start) else note
+        return others.map { if (it.pitch == note.pitch && it.start < note.start && it.end > note.start) it.copy(length = note.start - it.start) else it } + fits
+    }
+
+    /**
+     * SONS-31, several notes at once (a group dropped, copied or lengthened): this clip with every note that was not in
+     * [before] (same start, length and pitch) laid as [add] lays one, so none is over another of its pitch. The notes
+     * that were there already keep the overlaps they had, a changed strength cuts nothing.
+     */
+    fun laidOver(before: NoteClip): NoteClip {
+        fun spot(n: Note) = Triple(n.start, n.length, n.pitch)
+        val was = (before.notes + before.hidden).mapTo(HashSet(), ::spot)
+        // In order of start: a note is only cut by one that starts later, never after it was laid whole.
+        return notes.filter { spot(it) !in was }.sortedBy { it.start }
+            .fold(this) { clip, n -> clip.copy(notes = placed(clip.notes.filter { it != n }, n)) }.sanitized()
+    }
 
     /**
      * [tick] folded into the loop: a note quantized onto the loop's end (the next « 1 ») starts the
@@ -186,21 +229,22 @@ data class NoteClip(
     val anyMovedInTime: Boolean get() = notes.any { it.played != null }
 
     /**
-     * Replaces the whole clip with [progression] in [harmony]: one chord per bar, 4 bars, the
+     * Replaces the whole clip with [progression] in [harmony]: one chord per bar of [barSteps], 4 bars, the
      * scale's own chords ([Harmony.progressionDegree]).
      */
-    fun withProgression(progression: Progression, harmony: Harmony, octaveRoot: Int = 48): NoteClip =
-        withChords(progression.degrees, harmony, octaveRoot)
+    fun withProgression(progression: Progression, harmony: Harmony, octaveRoot: Int = 48, barSteps: Int = 16): NoteClip =
+        withChords(progression.degrees, harmony, octaveRoot, barSteps = barSteps)
 
     /**
      * A bass line: each chord's root (one chord per bar on the scale [degrees]) in the bass, on
-     * [pattern] (one character per step: 'X' strong, 'x' medium, 'o' soft, '.' nothing); each note
+     * [pattern] (one character per step of a bar of 4/4: 'X' strong, 'x' medium, 'o' soft, '.' nothing); each note
      * lasts until the next one (two beats at most). A diminished or augmented degree plays its
      * closest major or minor chord's root ([Harmony.progressionDegree]), as [withChords] does.
      */
-    fun withBassLine(degrees: List<Int>, harmony: Harmony, pattern: String = "X.x.X.x.X.x.X.x.", octaveRoot: Int = 36): NoteClip {
-        val hits = pattern.take(16).mapIndexedNotNull { i, c ->
-            when (c) {
+    fun withBassLine(degrees: List<Int>, harmony: Harmony, pattern: String = "X.x.X.x.X.x.X.x.", octaveRoot: Int = 36, barSteps: Int = 16): NoteClip {
+        val hits = (0 until barSteps).mapNotNull { i ->
+            // One beat pattern for a bar of 4/4: a shorter bar takes its start, a longer one goes on from it.
+            when (pattern.getOrNull(i % 16)) {
                 'X' -> i to 0.9f
                 'x' -> i to 0.75f
                 'o' -> i to 0.6f
@@ -210,12 +254,12 @@ data class NoteClip(
         val notes = degrees.flatMapIndexed { bar, degree ->
             val pitch = harmony.degreeRoot(harmony.progressionDegree(degree), octaveRoot)
             hits.mapIndexed { i, (step, velocity) ->
-                val next = hits.getOrNull(i + 1)?.first ?: 16
-                Note((bar * 16 + step) * TICKS_PER_STEP, (next - step).coerceIn(1, 8) * TICKS_PER_STEP, pitch, velocity)
+                val next = hits.getOrNull(i + 1)?.first ?: barSteps
+                Note((bar * barSteps + step) * TICKS_PER_STEP, (next - step).coerceIn(1, 8) * TICKS_PER_STEP, pitch, velocity)
             }
         }
         // A new clip: notes hidden by an earlier shortening do not come back inside it.
-        return copy(steps = 16 * degrees.size.coerceAtLeast(1), notes = notes, hidden = emptyList()).sanitized()
+        return copy(steps = barSteps * degrees.size.coerceAtLeast(1), notes = notes, hidden = emptyList()).sanitized()
     }
 
     /**
@@ -223,12 +267,12 @@ data class NoteClip(
      * seven-note scale ([Scale.parent]: the minor pentatonic and the blues take the minor's,
      * « Libre » the major's), a diminished or augmented one replaced ([Harmony.progressionDegree]).
      */
-    fun withChords(degrees: List<Int>, harmony: Harmony, octaveRoot: Int = 48, velocity: Float = 0.8f): NoteClip {
-        val bar = 16 * TICKS_PER_STEP
+    fun withChords(degrees: List<Int>, harmony: Harmony, octaveRoot: Int = 48, velocity: Float = 0.8f, barSteps: Int = 16): NoteClip {
+        val bar = barSteps * TICKS_PER_STEP
         val chords = degrees.flatMapIndexed { i, degree ->
             harmony.chord(harmony.degreeRoot(harmony.progressionDegree(degree), octaveRoot)).map { Note(i * bar, bar, it, velocity) }
         }
-        return copy(steps = 16 * degrees.size.coerceAtLeast(1), notes = chords, hidden = emptyList()).sanitized()
+        return copy(steps = barSteps * degrees.size.coerceAtLeast(1), notes = chords, hidden = emptyList()).sanitized()
     }
 
     companion object {
@@ -257,7 +301,7 @@ data class NoteClip(
                 if (!s.gate) return@mapNotNull null
                 Note(
                     start = step * TICKS_PER_STEP,
-                    length = if (s.slide) TICKS_PER_STEP else TICKS_PER_STEP / 2,
+                    length = if (acid.holdsIntoNext(step % acid.length)) TICKS_PER_STEP else TICKS_PER_STEP / 2,
                     pitch = acid.root + s.note + 12 * s.octave,
                 )
             }
@@ -275,3 +319,10 @@ fun Note.inTime(grid: Int, strength: Float, loopTicks: Int): Note {
     val start = Math.floorMod((from + (target - from) * strength).roundToInt(), loopTicks.coerceAtLeast(1))
     return copy(start = start, played = from.takeIf { it != start })
 }
+
+/**
+ * Whether step [i] of the 303 is held until the next one, as it is heard (AcidTrack.cpp): « Glisse » with a note on
+ * the step that follows (the first one again after the last); into an empty step it stops at half its step, as any note.
+ */
+internal fun AcidPattern.holdsIntoNext(i: Int): Boolean =
+    steps.getOrNull(i)?.slide == true && steps.getOrNull((i + 1) % length.coerceAtLeast(1))?.gate == true

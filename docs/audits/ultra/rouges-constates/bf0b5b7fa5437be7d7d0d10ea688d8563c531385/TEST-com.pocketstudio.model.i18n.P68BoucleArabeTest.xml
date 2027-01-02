@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.i18n.P68BoucleArabeTest" tests="2" skipped="0" failures="2" errors="0" timestamp="2026-12-31T08:59:51.525Z" hostname="vm" time="0.223">
+  <properties/>
+  <testcase name="aNumberedLoopIsALoop" classname="com.pocketstudio.model.i18n.P68BoucleArabeTest" time="0.143">
+    <failure message="org.junit.ComparisonFailure: expected:&lt;[حلقة] %d&gt; but was:&lt;[تكرار] %d&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: expected:&lt;[حلقة] %d&gt; but was:&lt;[تكرار] %d&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.model.i18n.P68BoucleArabeTest.aNumberedLoopIsALoop(P68BoucleArabeTest.kt:21)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <testcase name="theLoopIsNeverTheRepetition" classname="com.pocketstudio.model.i18n.P68BoucleArabeTest" time="0.077">
+    <failure message="org.junit.ComparisonFailure: another word for a loop expected:&lt;[]&gt; but was:&lt;[ar/browser: « Boucle Acid 303 » → « لوب Acid 303 »&#10;ar/browser: « Boucle de basse » → « لوب باس »&#10;ar/browser: « Boucle de kick » → « لوب كيك »&#10;ar/c18t_09: « Pas la place pour une boucle d'un temps entre les bouts voisins. » → « لا مكان لتكرار من نبضة واحدة بين القطع المجاورة. »&#10;ar/c18t_18: « Plus de place : la boucle est déjà à sa longueur maximale. » → « لم يعد هناك مكان: التكرار في أقصى طول له. »&#10;ar/c18t_18: « La boucle s'est allongée pour que tout y tienne : %s. » → « طال التكرار ليتسع كل شيء: %s. »&#10;ar/c18t_18: « Boucle plus courte » → « تكرار أقصر »&#10;ar/c18t_18: « Boucle plus longue » → « تكرار أطول »&#10;ar/c18t_65: « Raccourcir la boucle de ce pad » → « تقصير تكرار هذا الباد »&#10;ar/c18t_65: « Allonger la boucle de ce pad » → « إطالة تكرار هذا الباد »&#10;ar/guide: « La basse rejoue la même boucle de %1$d mesures %2$d fois de suite dans » → « الباص يعزف التكرار نفسه من %1$d مازورات %2$d مرات متتالية في %3$s. »&#10;ar/guide: « Une même boucle de 4 mesures répétée tout le Drop lasse : une variatio » → « التكرار نفسه من 4 مازورات مكررًا طوال الدروب يُتعب: تنويع، أوكتاف، نبضتا صمت في نهاية الـ16. »&#10;ar/guide: « Une même boucle de 4 mesures répétée tout le refrain lasse : une varia » → « التكرار نفسه من 4 مازورات مكررًا طوال اللازمة يُتعب: تنويع، أوكتاف، نبضتا صمت في نهاية الـ16. »&#10;ar/guide: « Varier la fin de la boucle » → « نوّع نهاية التكرار »&#10;ar/mixer: « Lance la lecture et bouge un réglage : il s'enregistre pas à pas sur l » → « شغّل الموسيقى وحرّك إعدادًا: يُسجَّل خطوة خطوة على التكرار. »&#10;ar/mixer: « Longueur de la boucle » → « طول التكرار »&#10;ar/mixer: « La même courbe à chaque tour de boucle (%d pas). » → « المنحنى نفسه في كل دورة للتكرار (الخطوات: %d). »&#10;ar/mixer: « À chaque tour de boucle. » → « في كل دورة للتكرار. »&#10;ar/model: « Boucles » → « تكرارات »&#10;ar/model: « Caisse claire sèche sur les temps 2 et 4. Autour, de petits coups très » → « سنير جاف على النبضتين 2 و4. حوله، ضربات صغيرة ناعمة جدًا («نوتات شبحية») تجعل الإيقاع يتدحرج، وضربة مزدوجة في النهاية تعيد إطلاق التكرار. »&#10;ar/model: « Charleys rapides et réguliers, avec une petite rafale à la fin de la b » → « هاي هات سريعة ومنتظمة مع رشقة صغيرة في نهاية التكرار. »&#10;ar/model: « La techno des clubs de Berlin : un gros kick sur chaque temps, une bas » → « Techno نوادي برلين: طبل كبير ثقيل على كل نبضة، باص يتدحرج بين الضربات، تكرارات منوِّمة. »&#10;ar/model: « Le rap à l'ancienne de New York : une boucle de piano jazz, un kick ro » → « راب نيويورك القديم: تكرار بيانو جازي، طبل كبير مستدير، سنير حاد وغروف متمايل. »&#10;ar/model: « Seulement sur le 1 et juste après le 3 : ce trou au milieu fait sautil » → « فقط على 1 وبعد 3 مباشرة: هذا الفراغ في المنتصف يجعل الإيقاع كله يقفز (الـ«2-step»). في النهاية تمامًا، ضربة صغيرة ناعمة تعلن التكرار التالي. »&#10;ar/model: « Sur 2 et 4, sec et claquant. À la fin de la deuxième mesure, un petit  » → « على 2 و4، جاف وحاد. في نهاية المازورة الثانية، صدى صغير أنعم بعده مباشرة يعيد إطلاق التكرار. »&#10;ar/model: « Un charley ouvert en fin de mesure : il arrive au refrain et relance l » → « هاي هات مفتوح في نهاية المازورة: يدخل في اللازمة ويعيد إطلاق التكرار. »&#10;ar/model: « Un charley ouvert à la fin du break pour relancer la boucle. » → « هاي هات مفتوح في نهاية الفاصل لإعادة تشغيل التكرار. »&#10;ar/model: « Un charley ouvert à la toute fin relance la boucle. » → « هاي هات مفتوح في النهاية تمامًا يعيد تشغيل التكرار. »&#10;ar/model: « Un coup sur chaque temps, du début à la fin. À la fin de la deuxième m » → « ضربة على كل نبضة، من البداية إلى النهاية. في نهاية المازورة الثانية، ضربة صغيرة إضافية أنعم تعيد إطلاق التكرار (الـ«Jack» الشيكاغوي). »&#10;ar/model: « Un petit motif de « toc » sur deux mesures qui accroche l'oreille : la » → « نمط صغير من «التوك» على مازورتين يأسر الأذن: علامة تكرارات الـTech house. »&#10;ar/model: « Un petit roulement de timbales (des toms aigus) en fin de boucle, pour » → « رول ‏Timbale صغير (طبول توم عالية) في نهاية التكرار، لإعادة الإطلاق. »&#10;ar/model: « Une caisse claire énorme sur 2 et 4 : c'est elle qui fait sauter la sa » → « سنير ضخم على 2 و4: هذا ما يجعل الجمهور يقفز. رول صغير في نهاية المازورة 2 يعيد إطلاق التكرار. »&#10;ar/model: « Une petite boucle de notes rapides (un arpège), comme dans « Your Love » → « تكرار صغير من نوتات سريعة (أربيجيو)، كما في «Your Love» لـFrankie Knuckles. »&#10;ar/model: « Une techno fine et hypnotique : des petits clics précis, une basse dis » → « Techno دقيق ومنوِّم: نقرات صغيرة دقيقة، باص خفي وتكرارات تتغير بلمسات صغيرة. »&#10;ar/nav: « « Générer » fabrique une boucle à partir d'une phrase (Sons › Voix › G » → « «توليد» يصنع تكرارًا من جملة (الأصوات › الغناء › توليد)، ثم يضعه على باد حي حر. »&#10;ar/nav: « Boucle de %s » → « تكرار ‏%s »&#10;ar/nav: « Pas encore de morceau : la piste joue dans la boucle. » → « لا أغنية بعد: المسار يُعزف في التكرار. »&#10;ar/nav: « Une des cases A, B, C… de Structure › Parties : une boucle de batterie » → « أحد الصناديق A، B، C… في البنية › الأجزاء: تكرار من الطبول والباص والنوتات. كل جزء من الأغنية يعزف كتلة (اللازمة يمكن أن تعيد كتلة المقطع)؛ تغيير كتلة »&#10;ar/record: « Tes notes s'ajoutent à la boucle de la partie que joue la piste, comme » → « تُضاف نوتاتك إلى تكرار الجزء الذي يعزفه المسار، مثل الـLooper، كل واحدة على جزئها السادس عشر. »&#10;ar/rep_aide: « %s LUFS sur toute la boucle : le volume où Spotify et YouTube ramènent » → « %s LUFS على التكرار كله: مستوى الصوت الذي يعيد إليه Spotify وYouTube كل الأغاني. »&#10;ar/rep_aide: « %s LUFS sur toute la boucle : le volume où Apple Music ramène les morc » → « %s LUFS على التكرار كله: مستوى الصوت الذي يعيد إليه Apple Music الأغاني. »&#10;ar/rep_aide: « %s LUFS sur toute la boucle, la valeur que tu choisis. » → « %s LUFS على التكرار كله، القيمة التي تختارها. »&#10;ar/rep_aide: « Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par pro » → « علوّ الصوت المستهدف بوحدة LUFS: كلما اقترب من 0 كان أعلى. هدف واحد لكل مشروع، هو نفسه في المكس وعند المشاركة. يُقاس Auto ‏(%1$s LUFS، علوّ أسلوبك) وCl »&#10;ar/rep_t17_live: « Des boucles tournent » → « التكرارات تعمل »&#10;ar/rhythm: « Pratique pour en faire une boucle. Pour garder ton son, choisis « Non  » → « مفيد لتحويله إلى تكرار. للإبقاء على صوتك اختر «لا»؛ وسهم التراجع في الأعلى يعيده أيضًا. »&#10;ar/song: « Boucle %1$d–%2$d » → « تكرار %1$d–%2$d »&#10;ar/song: « Boucle %d » → « تكرار %d »&#10;ar/synth: « Boucle UK garage » → « تكرار UK garage »&#10;ar/synth: « Boucle afro house » → « تكرار Afro house »&#10;ar/synth: « Boucle batterie » → « تكرار طبول »&#10;ar/synth: « Boucle drill » → « تكرار Drill »&#10;ar/synth: « Boucle drum &amp; bass » → « تكرار Drum &amp; bass »&#10;ar/synth: « Boucle house » → « تكرار House »&#10;ar/synth: « Boucle jersey club » → « تكرار Jersey club »&#10;ar/synth: « Plus de place : allonge la boucle pour que tout y tienne. » → « لا مكان بعد: أطِل التكرار ليتسع كل شيء. »&#10;ar/write: « Comme la boucle » → « مثل التكرار »]&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: another word for a loop expected:&lt;[]&gt; but was:&lt;[ar/browser: « Boucle Acid 303 » → « لوب Acid 303 »
+ar/browser: « Boucle de basse » → « لوب باس »
+ar/browser: « Boucle de kick » → « لوب كيك »
+ar/c18t_09: « Pas la place pour une boucle d'un temps entre les bouts voisins. » → « لا مكان لتكرار من نبضة واحدة بين القطع المجاورة. »
+ar/c18t_18: « Plus de place : la boucle est déjà à sa longueur maximale. » → « لم يعد هناك مكان: التكرار في أقصى طول له. »
+ar/c18t_18: « La boucle s'est allongée pour que tout y tienne : %s. » → « طال التكرار ليتسع كل شيء: %s. »
+ar/c18t_18: « Boucle plus courte » → « تكرار أقصر »
+ar/c18t_18: « Boucle plus longue » → « تكرار أطول »
+ar/c18t_65: « Raccourcir la boucle de ce pad » → « تقصير تكرار هذا الباد »
+ar/c18t_65: « Allonger la boucle de ce pad » → « إطالة تكرار هذا الباد »
+ar/guide: « La basse rejoue la même boucle de %1$d mesures %2$d fois de suite dans » → « الباص يعزف التكرار نفسه من %1$d مازورات %2$d مرات متتالية في %3$s. »
+ar/guide: « Une même boucle de 4 mesures répétée tout le Drop lasse : une variatio » → « التكرار نفسه من 4 مازورات مكررًا طوال الدروب يُتعب: تنويع، أوكتاف، نبضتا صمت في نهاية الـ16. »
+ar/guide: « Une même boucle de 4 mesures répétée tout le refrain lasse : une varia » → « التكرار نفسه من 4 مازورات مكررًا طوال اللازمة يُتعب: تنويع، أوكتاف، نبضتا صمت في نهاية الـ16. »
+ar/guide: « Varier la fin de la boucle » → « نوّع نهاية التكرار »
+ar/mixer: « Lance la lecture et bouge un réglage : il s'enregistre pas à pas sur l » → « شغّل الموسيقى وحرّك إعدادًا: يُسجَّل خطوة خطوة على التكرار. »
+ar/mixer: « Longueur de la boucle » → « طول التكرار »
+ar/mixer: « La même courbe à chaque tour de boucle (%d pas). » → « المنحنى نفسه في كل دورة للتكرار (الخطوات: %d). »
+ar/mixer: « À chaque tour de boucle. » → « في كل دورة للتكرار. »
+ar/model: « Boucles » → « تكرارات »
+ar/model: « Caisse claire sèche sur les temps 2 et 4. Autour, de petits coups très » → « سنير جاف على النبضتين 2 و4. حوله، ضربات صغيرة ناعمة جدًا («نوتات شبحية») تجعل الإيقاع يتدحرج، وضربة مزدوجة في النهاية تعيد إطلاق التكرار. »
+ar/model: « Charleys rapides et réguliers, avec une petite rafale à la fin de la b » → « هاي هات سريعة ومنتظمة مع رشقة صغيرة في نهاية التكرار. »
+ar/model: « La techno des clubs de Berlin : un gros kick sur chaque temps, une bas » → « Techno نوادي برلين: طبل كبير ثقيل على كل نبضة، باص يتدحرج بين الضربات، تكرارات منوِّمة. »
+ar/model: « Le rap à l'ancienne de New York : une boucle de piano jazz, un kick ro » → « راب نيويورك القديم: تكرار بيانو جازي، طبل كبير مستدير، سنير حاد وغروف متمايل. »
+ar/model: « Seulement sur le 1 et juste après le 3 : ce trou au milieu fait sautil » → « فقط على 1 وبعد 3 مباشرة: هذا الفراغ في المنتصف يجعل الإيقاع كله يقفز (الـ«2-step»). في النهاية تمامًا، ضربة صغيرة ناعمة تعلن التكرار التالي. »
+ar/model: « Sur 2 et 4, sec et claquant. À la fin de la deuxième mesure, un petit  » → « على 2 و4، جاف وحاد. في نهاية المازورة الثانية، صدى صغير أنعم بعده مباشرة يعيد إطلاق التكرار. »
+ar/model: « Un charley ouvert en fin de mesure : il arrive au refrain et relance l » → « هاي هات مفتوح في نهاية المازورة: يدخل في اللازمة ويعيد إطلاق التكرار. »
+ar/model: « Un charley ouvert à la fin du break pour relancer la boucle. » → « هاي هات مفتوح في نهاية الفاصل لإعادة تشغيل التكرار. »
+ar/model: « Un charley ouvert à la toute fin relance la boucle. » → « هاي هات مفتوح في النهاية تمامًا يعيد تشغيل التكرار. »
+ar/model: « Un coup sur chaque temps, du début à la fin. À la fin de la deuxième m » → « ضربة على كل نبضة، من البداية إلى النهاية. في نهاية المازورة الثانية، ضربة صغيرة إضافية أنعم تعيد إطلاق التكرار (الـ«Jack» الشيكاغوي). »
+ar/model: « Un petit motif de « toc » sur deux mesures qui accroche l'oreille : la » → « نمط صغير من «التوك» على مازورتين يأسر الأذن: علامة تكرارات الـTech house. »
+ar/model: « Un petit roulement de timbales (des toms aigus) en fin de boucle, pour » → « رول ‏Timbale صغير (طبول توم عالية) في نهاية التكرار، لإعادة الإطلاق. »
+ar/model: « Une caisse claire énorme sur 2 et 4 : c'est elle qui fait sauter la sa » → « سنير ضخم على 2 و4: هذا ما يجعل الجمهور يقفز. رول صغير في نهاية المازورة 2 يعيد إطلاق التكرار. »
+ar/model: « Une petite boucle de notes rapides (un arpège), comme dans « Your Love » → « تكرار صغير من نوتات سريعة (أربيجيو)، كما في «Your Love» لـFrankie Knuckles. »
+ar/model: « Une techno fine et hypnotique : des petits clics précis, une basse dis » → « Techno دقيق ومنوِّم: نقرات صغيرة دقيقة، باص خفي وتكرارات تتغير بلمسات صغيرة. »
+ar/nav: « « Générer » fabrique une boucle à partir d'une phrase (Sons › Voix › G » → « «توليد» يصنع تكرارًا من جملة (الأصوات › الغناء › توليد)، ثم يضعه على باد حي حر. »
+ar/nav: « Boucle de %s » → « تكرار ‏%s »
+ar/nav: « Pas encore de morceau : la piste joue dans la boucle. » → « لا أغنية بعد: المسار يُعزف في التكرار. »
+ar/nav: « Une des cases A, B, C… de Structure › Parties : une boucle de batterie » → « أحد الصناديق A، B، C… في البنية › الأجزاء: تكرار من الطبول والباص والنوتات. كل جزء من الأغنية يعزف كتلة (اللازمة يمكن أن تعيد كتلة المقطع)؛ تغيير كتلة »
+ar/record: « Tes notes s'ajoutent à la boucle de la partie que joue la piste, comme » → « تُضاف نوتاتك إلى تكرار الجزء الذي يعزفه المسار، مثل الـLooper، كل واحدة على جزئها السادس عشر. »
+ar/rep_aide: « %s LUFS sur toute la boucle : le volume où Spotify et YouTube ramènent » → « %s LUFS على التكرار كله: مستوى الصوت الذي يعيد إليه Spotify وYouTube كل الأغاني. »
+ar/rep_aide: « %s LUFS sur toute la boucle : le volume où Apple Music ramène les morc » → « %s LUFS على التكرار كله: مستوى الصوت الذي يعيد إليه Apple Music الأغاني. »
+ar/rep_aide: « %s LUFS sur toute la boucle, la valeur que tu choisis. » → « %s LUFS على التكرار كله، القيمة التي تختارها. »
+ar/rep_aide: « Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par pro » → « علوّ الصوت المستهدف بوحدة LUFS: كلما اقترب من 0 كان أعلى. هدف واحد لكل مشروع، هو نفسه في المكس وعند المشاركة. يُقاس Auto ‏(%1$s LUFS، علوّ أسلوبك) وCl »
+ar/rep_t17_live: « Des boucles tournent » → « التكرارات تعمل »
+ar/rhythm: « Pratique pour en faire une boucle. Pour garder ton son, choisis « Non  » → « مفيد لتحويله إلى تكرار. للإبقاء على صوتك اختر «لا»؛ وسهم التراجع في الأعلى يعيده أيضًا. »
+ar/song: « Boucle %1$d–%2$d » → « تكرار %1$d–%2$d »
+ar/song: « Boucle %d » → « تكرار %d »
+ar/synth: « Boucle UK garage » → « تكرار UK garage »
+ar/synth: « Boucle afro house » → « تكرار Afro house »
+ar/synth: « Boucle batterie » → « تكرار طبول »
+ar/synth: « Boucle drill » → « تكرار Drill »
+ar/synth: « Boucle drum &amp; bass » → « تكرار Drum &amp; bass »
+ar/synth: « Boucle house » → « تكرار House »
+ar/synth: « Boucle jersey club » → « تكرار Jersey club »
+ar/synth: « Plus de place : allonge la boucle pour que tout y tienne. » → « لا مكان بعد: أطِل التكرار ليتسع كل شيء. »
+ar/write: « Comme la boucle » → « مثل التكرار »]&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.pocketstudio.model.i18n.P68Zones.none(P68BoutonsTest.kt:20)
+	at com.pocketstudio.model.i18n.P68BoucleArabeTest.theLoopIsNeverTheRepetition(P68BoucleArabeTest.kt:15)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

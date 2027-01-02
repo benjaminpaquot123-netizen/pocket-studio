@@ -1,0 +1,48 @@
+Écran 236 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 328,42
+texte « Pro » @ 683,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 73,114
+icône « Drop mes. 33/128 » ▾ @ 235,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1037,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » @ 60,240
+onglet (curseurs) « Mix » [sélectionné] @ 60,300
+onglet « Live » (neuf points) [coupé] @ 60,345
+image (courbe) @ 0,0
+texte « Batterie » [coupé] @ 147,156
+bouton (casque) [coupé, état « désactivé »] @ 147,207
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 142,270] @ 142,306
+texte « Acid 303 » [coupé] @ 225,156
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 198,207
+bouton (casque) [état « désactivé »] @ 252,207
+curseur [état « +0,0 dB », à 80 %, poignée @ 225,270] @ 225,306
+texte « Basse » [coupé] @ 345,156
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 318,207
+bouton (casque) [état « désactivé »] @ 372,207
+curseur [état « +0,0 dB », à 80 %, poignée @ 345,270] @ 345,306
+texte « Accords » [coupé] @ 465,156
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 438,207
+bouton (casque) [état « désactivé »] @ 492,207
+curseur [état « -5,2 dB », à 59 %, poignée @ 465,295] @ 465,306
+texte « Mélodie » [coupé] @ 585,156
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 558,207
+bouton (casque) [état « désactivé »] @ 612,207
+curseur [état « -3,0 dB », à 67 %, poignée @ 585,285] @ 585,306
+bouton « Auto (Techno) · −7,5 LUFS » [coupé] @ 850,147
+bouton « Club · −7,5 LUFS » @ 801,207
+bouton « Streaming · −14 LUFS » @ 827,288
+bouton « Apple Music · −16 LUFS » [coupé] @ 838,355
+bouton « Libre » [coupé] @ 1042,355
+icône « Un limiteur intégré, toujours en fin de chaîne (absent des « Effets »), empêche le son de dépasser. Pas d'OTT (compresseur très fort) ici : il écraserait l'attaque du kick. À toi : dans « Sortie générale », règle « Volume visé » sur « Club » : −8 LUFS (le volume perçu ; le streaming est à −14). Lire » ⌃ @ 564,432
+icône ⌃ @ 1143,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

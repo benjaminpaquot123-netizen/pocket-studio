@@ -1,0 +1,7 @@
+com.pocketstudio.app.remix.P49BoardTest#aTrackMutedWhileTheBoardIsOpenSaysSo : ROUGE
+java.lang.AssertionError: « coupée » is said expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P49BoardTest.aTrackMutedWhileTheBoardIsOpenSaysSo(P49BoardTest.kt:174)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)

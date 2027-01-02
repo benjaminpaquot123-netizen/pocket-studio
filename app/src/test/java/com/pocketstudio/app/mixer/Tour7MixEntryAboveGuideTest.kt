@@ -17,9 +17,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Tour 7, D3 (seat 3b, screen 43): « en fr, deux mains, phone à 100 %, Mode Pro : depuis Mix, je vois « Voir les
- * courbes » et « Ce qui joue » entiers au-dessus de la barre du Guide ». The console's faders took the page's
- * height and the two buttons stood cut at the fold, the Guide's bar right under them.
+ * Tour 7, D3 asked, on opening the Pro Mix, for « Voir les courbes » and « Ce qui joue » whole above the Guide's bar.
+ * Its place was given since to the overall volume: V1-122, « J'ouvre le Mix : le volume général est visible, même avec
+ * les courbes ouvertes. » (docs/decisions/t18-05.md: right under the tracks' volumes, before the curves' entry). So
+ * the overall volume is the one whole above the bar on opening, and one finger's scroll shows both buttons whole.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -58,16 +59,22 @@ class Tour7MixEntryAboveGuideTest : HumanTester("t7-mix-entry") {
         waitFor("the song's spaces") { centerOf("tab_Mix") != null }
         tap("tab_Mix")
         waitFor("the mixer") { node("automation_entry_overview") != null }
+        wholeAboveTheBar("$device $font % on opening", "master_gain")
+        act("glisse 200 600 200 300")
+        wholeAboveTheBar("$device $font % after one scroll", "automation_entry_open", "automation_entry_overview")
+    }
+
+    private fun wholeAboveTheBar(at: String, vararg tags: String) {
         val m = ApplicationProvider.getApplicationContext<android.app.Application>().resources.displayMetrics
         val bar = node("guide_bar")
         assertNotNull("no Guide bar on Mix\n" + screenLines().joinToString("\n"), bar)
         val barTop = BenchWindows.drawnBounds(bar!!, m).top
-        for (tag in listOf("automation_entry_open", "automation_entry_overview")) {
+        for (tag in tags) {
             val n = node(tag)
-            assertNotNull("$tag missing", n)
+            assertNotNull("$at: $tag missing", n)
             val b = BenchWindows.drawnBounds(n!!, m)
             assertTrue(
-                "$device $font %: $tag cut ($b, its size ${n.size}, the Guide's bar at $barTop)\n" + screenLines().joinToString("\n"),
+                "$at: $tag cut ($b, its size ${n.size}, the Guide's bar at $barTop)\n" + screenLines().joinToString("\n"),
                 shownWhole(n) && b.height >= n.size.height - 1f && b.bottom <= barTop + 1f,
             )
         }

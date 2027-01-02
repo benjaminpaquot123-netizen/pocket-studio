@@ -1,0 +1,964 @@
+cle	groupe	classement	preuve
+cut_screen|bouton de mode قطعة واحدة et استمع الى القطعة 6 نبضات|affichage	CMA-01	ouvert	
+cut_screen|texte 0 00 / 0 40 · inicio @ 350 342|affichage	CMA-02	ouvert	
+dialogue:song_import|import_go|affichage	CMA-02	ouvert	
+?|icone + @ 510 549|affichage	CMA-03	ouvert	
+cut_screen/tab_Sons|bouton bateria @ 199 444|affichage	CMA-03	ouvert	
+cut_screen/tab_Sons|cut up the song drums piece handles|affichage	CMA-03	ouvert	
+cut_screen/tab_Sons|un trozo / escuchar el trozo / pas de forme d onde|affichage	CMA-03	ouvert	
+cut_screen|bouton ✂ un trozo ▾ @ 131 474|affichage	CMA-03	ouvert	
+cut_screen|dessin morceau 2 de la voix forme d onde droite|affichage	CMA-03	ouvert	
+cut_screen|minicarte de la chanson au-dessus de comp 2 a 5|affichage	CMA-03	ouvert	
+cut_screen|texte fin du bout etat 0 07 00|affichage	CMA-03	ouvert	
+cut_screen|titre comp 2 a 5|affichage	CMA-03	ouvert	
+tab_Sons|cut_song_3a02635f77d71cd9a979f25b|affichage	CMA-03	ouvert	
+cut_screen|cut_end|incompris	CMA-04	ouvert	
+cut_screen|cut_to_pads|affichage	CMA-05	ouvert	
+cut_screen|texte ok @ 508 741|affichage	CMA-05	ouvert	
+?|cut_to_track|sans-nom	CMA-06	ouvert	
+cut_screen|regle des temps 1 3 5 sous la forme d onde|affichage	CMA-07	ouvert	
+cut_screen|remix_back|incompris	CMA-08	ouvert	
+cut_screen|remix_back|perdu	CMA-09	ouvert	
+cut_screen|texte 2 trozos elegidos · 0 07 en total|sans-aide	CMA-10	ouvert	
+live_grid/tab_Live|rail lateral acid 303 فتح acid 303|affichage	CMA-100	ouvert	
+cut_screen/tab_Sons|texte ma chanson preferee|affichage	CMA-101	ouvert	
+live_grid/tab_Live|titre de colonne ma chanson pr|affichage	CMA-101	ouvert	
+live_grid/tab_Live|voz · 2 ma chanson preferee · a|rien	CMA-102	ouvert	
+live_side_by_side/tab_Live|touchable acid 303 のルーフ 2 小節 @ 1627 706|affichage	CMA-103	ouvert	
+mission_overlay|bulle ayar burada rehber seni asagıdaki cubukta bekliyor|rien	CMA-104	ouvert	
+?|cut_song_3a02635f77d71cd9a979f25b|affichage	CMA-11	ouvert	
+cut_screen|texte حدد قطعا لارسالها|affichage	CMA-11	ouvert	
+dialogue:cut_auto_0|cut_auto_1|affichage	CMA-11	ouvert	
+cut_screen|thumb_undo|perdu	CMA-13	ouvert	
+cut_screen/tab_Sons|titre comp 2 a 5|sans-aide	CMA-14	ouvert	
+cut_screen|titre comp 2 a 5|rien	CMA-14	ouvert	
+cut_screen|titre المازورات 2 الى 5|rien	CMA-14	ouvert	
+?|bouton ✂ cortar la cancion @ 294 903|incompris	CMA-16	ouvert	
+?|remix_pick_thumb|incompris	CMA-16	ouvert	
+launch|launch_remix|incompris	CMA-16	ouvert	
+?|texte pronto o modelo esta no seu celular escolha uma musica coupe|affichage	CMA-17	ouvert	
+?|remix_cut_thumb|texte-faux	CMA-18	ouvert	
+?|separando “ma chanson preferee”|lent	CMA-19	ouvert	
+?|splitting “ma chanson preferee” 90%|lent	CMA-19	ouvert	
+dialogue:remix_home|“ma chanson preferee” 분리 중 15%|lent	CMA-19	ouvert	
+?|pads sound cells keep the hits|incompris	CMA-20	ouvert	
+?|use_3a02635f77d71cd9a979f25b|incompris	CMA-21	ouvert	
+?|vocals remix simple mode|sans-aide	CMA-22	corrigé	CutScreen.kt:715 « Sur les pads » (cut_to_pads) sans condition de mode, écran Découper du Mode simple (CutScreen.kt:210, 420)
+remix_project|→ pad|affichage	CMA-23	ouvert	
+tab_simple_Clavier|acid_step_13|incompris	CMA-27	ouvert	
+simple_mix/tab_simple_Mix|bouton dossier mes fichiers retrouver et renvoyer m4a wav video zip › @ 272 894|affichage	CMA-29	ouvert	
+tab_simple_Clavier|bandeau nouveau son vibraphone fm / annuler|affichage	CMA-29	ouvert	
+tab_simple_Clavier|bouton basse · mesure 4/8 encore 2 notes en pointille a toucher|affichage	CMA-31	ouvert	
+tab_simple_Clavier|chords · bar 1/8|incompris	CMA-32	ouvert	
+tab_simple_Clavier|e♭4|texte-faux	CMA-34	ouvert	
+tab_simple_Clavier|help_labels_button|sans-aide	CMA-35	idée	suggestion : aide autre que des étiquettes (son, image)
+help_labels|het scherm labelen|affichage	CMA-36	ouvert	
+help_labels|interrupteur podpisz ekran etiquettes wiecej opcji przewodnik zapetl czesc graj od czesci|rien	CMA-36	ouvert	
+live_grid|help_labels_button|affichage	CMA-36	ouvert	
+tab_simple_Morceau|help_labels_button|affichage	CMA-36	ouvert	
+tab_simple_Clavier|noch 1 gestrichelte note zu tippen|perdu	CMA-37	ouvert	
+tab_simple_Clavier|onglet mix mode simple|incompris	CMA-38	ouvert	
+tab_simple_Clavier|record_start|perdu	CMA-39	ouvert	
+tab_simple_Clavier|rehber sıra sende “bir acid 303 cizgisi uret” dugmesine dokun|incompris	CMA-40	ouvert	
+tab_simple_Clavier|texte 직접 해 보세요 2마디 끝의 노트를 쓰세요|sans-aide	CMA-41	ouvert	
+tab_simple_Clavier|top_undo|affichage	CMA-43	ouvert	
+tab_simple_Clavier|المس هنا|perdu	CMA-44	ouvert	
+tab_simple_Clavier|撤销 mode 简单|sans-aide	CMA-45	ouvert	
+auto_lane_0/tab_Mix|courbe filter cutoff pro teil|rien	CMA-47	ouvert	
+auto_lane_0/tab_Mix|texte 18 0 khz @ 81 805|affichage	CMA-48	ouvert	
+mixer/tab_Mix|18 0 khz|affichage	CMA-48	ouvert	
+mixer/tab_Mix|texte de l axe de la courbe 18 0 ki 849 h schla|affichage	CMA-48	ouvert	
+mixer/tab_Mix|18 0 khz|perdu	CMA-49	ouvert	
+console/tab_Mix|bouton 808 808|affichage	CMA-50	ouvert	
+tab_Mix|drums nom de piste du mix|rien	CMA-50	ouvert	
+tab_Mix|tuto_do|?geste promis par l'écran sans effet ; je ne peux pas régler moi-même l'envoi d'écho	CMA-50	ouvert	
+tab_Mix|トラック名をタッフてエフェクトとカーフ|rien	CMA-50	ouvert	
+mixer/tab_Mix|akordy|rien	CMA-51	ouvert	
+mixer/tab_Mix|page mix + otomasi pengaturan faders akor/melodi chip klub|?gel-tactile	CMA-51	ouvert	
+tab_Mix|curseur akkoorden +0 0 db a 80 %|rien	CMA-51	ouvert	
+tab_Mix|curseur etat +0 0 db a 80 % @ 204 516|affichage	CMA-51	ouvert	
+tab_Mix|curseur etat +0 0 db a 80 % @ 451 516 コート|rien	CMA-51	ouvert	
+mixer/tab_Mix|bouton automatisieren coupe @ 243 1029|affichage	CMA-52	ouvert	
+mixer/tab_Mix|chip klub · −8 lufs|affichage	CMA-52	ouvert	
+tab_Mix|help_目標ラウドネス|affichage	CMA-52	ouvert	
+mixer/tab_Mix|analyser|rien	CMA-53	ouvert	
+mixer/tab_Mix|auto_show_0|rien	CMA-54	ouvert	
+mixer/tab_Mix|lautstarke −14 0 · wie streaming-musik −14|sans-nom	CMA-55	ouvert	
+mixer/tab_Mix|valeurs sous les faders +0 0 / -6 5|sans-nom	CMA-55	ouvert	
+live_grid/tab_Live|texte – @ 135 42|incompris	CMA-56	ouvert	
+mixer/tab_Mix|texte 30 2|sans-nom	CMA-56	ouvert	
+mixer/tab_Mix|length 33 s|incompris	CMA-57	ouvert	
+mixer/tab_Mix|pergi ke bagian “build-up”|?navigation	CMA-58	ouvert	
+mixer/tab_Mix|rapport sous eksportuj takty 8|perdu	CMA-59	idée	suggestion : historique des exports et durée dans le rapport
+mixer/tab_Mix|reduction du compresseur master puis piste ecran 82|rien	CMA-60	ouvert	
+mixer/tab_Mix|sobre a parte inteira · 4 comp|texte-faux	CMA-62	ouvert	
+mixer/tab_Mix|solo_1|incompris	CMA-63	ouvert	
+mixer/tab_Mix|strip_more_0|affichage	CMA-64	ouvert	
+mixer/tab_Mix|the whole song|incompris	CMA-65	ouvert	
+mixer/tab_Mix|top_projects|rien	CMA-67	ouvert	
+mixer/tab_Mix|vumetres des tranches batterie et acid 303|rien	CMA-69	ouvert	
+mixer/tab_Mix|好了 现在轮到你|?état flou après « 示范给我看 »	CMA-70	ouvert	
+tab_Mix|loudness_details|perdu	CMA-71	ouvert	
+tab_Mix|strip_more_0|mauvais-ecran	CMA-72	ouvert	
+tab_Mix|sua vez no mix aumente o “envio de reverb” no canal do pad “caixa”|incompris	CMA-72	ouvert	
+tab_Mix|sua vez no mix abaixe um pouco o fader da faixa “melodia”|affichage	CMA-73	ouvert	
+tab_Mix|texte サフ @ 444 380 tranches de la ミックス|affichage	CMA-73	ouvert	
+simple_mix/tab_simple_Mix|mix_fader_5|affichage	CMA-74	ouvert	
+tab_simple_Mix|mix_fader_6|affichage	CMA-74	ouvert	
+simple_mix/tab_simple_Mix|mix_fader_7|lent	CMA-75	ouvert	
+tab_simple_Mix|image rond coche @ 0 0|sans-nom	CMA-76	ouvert	
+tab_simple_Mix|tocca a te alza cio che deve sentirsi abbassa cio che disturba tocca ▶ per ascoltare una traccia da sola|affichage	CMA-77	ouvert	
+synth/tab_Sons|liste d effets chorus bitcrusher wobble|incompris	CMA-79	corrigé	zh-CN/model.json:55 « Bitcrusher », :92 « Chorus », :736 « Wobble » traduits
+?|android retour depuis geri · ayarlar|mauvais-ecran	CMA-80	ouvert	
+?|bouton ハック ハーティー @ 1573 132|affichage	CMA-82	ouvert	
+?|tout le morceau enregistrer sur|affichage	CMA-83	ouvert	
+?|ecran projet barre haute + 124 tempo + ← sarkım + rehber + barre du bas|rien	CMA-84	ouvert	
+audio_track_0|audio_take_0_1|incompris	CMA-85	ouvert	
+audio_track_0|piste voz minha musica|incompris	CMA-86	ouvert	
+audio_track_0|remix_back|incompris	CMA-87	ouvert	
+audio_tracks|audio_record_0|mauvais-ecran	CMA-89	ouvert	
+audio_tracks|dans:audio_target|texte-faux	CMA-90	ouvert	
+audio_tracks|muted in my tracks so missing from the file drums acid 303|incompris	CMA-91	ouvert	
+audio_tracks|puce take 1 · 11 4 s|rien	CMA-92	ouvert	
+audio_tracks|zone take 2 · 8 6 s|affichage	CMA-93	ouvert	
+help_page|help_glossary|incompris	CMA-94	ouvert	
+live_grid/tab_Live|help_Odpal|incompris	CMA-95	ouvert	
+help_page|texte jedno z pol a b c w struktura › czesci petla perkusji basu i nut|texte-faux	CMA-96	ouvert	
+live_screen|help_Pady|texte-faux	CMA-97	ouvert	
+live_grid/tab_Live|bouton horloge et fleche garder ce que je viens de jouer @ 418 489|affichage	CMA-98	ouvert	
+live_grid/tab_Live|bouton kick studio fx|texte-faux	CMA-99	ouvert	
+dialogue:acid_sound_sheet|اغلاق|affichage	DIALOG-01	ouvert	
+dialogue:automation_picker|eine einstellung automatisieren > spur|rien	DIALOG-02	ouvert	
+dialogue:effects_box_20|send_20_0|incompris	DIALOG-04	ouvert	
+dialogue:effects_box_2|手指按住一个氛围来试听 梦境|rien	DIALOG-05	ouvert	
+dialogue:effects_box_3|fx_genre_dnb|incompris	DIALOG-06	ouvert	
+dialogue:effects_box_5|fx_close|incompris	DIALOG-07	ouvert	
+dialogue:effects_box_7|send_7_1|affichage	DIALOG-08	ouvert	
+dialogue:glossary|▶ posłuchaj przykładu aide acid 303 puis posłuchaj „acid 303” posłuchaj „akord”|rien	DIALOG-09	ouvert	
+dialogue:help_listen|help_listen|rien	DIALOG-09	ouvert	
+dialogue:lang_dialog|lang_en|texte-faux	DIALOG-10	ouvert	
+settings/tab_Plus|barre guide · 멜로디 더하기|rien	DIALOG-10	ouvert	
+settings/tab_Plus|lang_button|texte-faux	DIALOG-10	ouvert	
+dialogue:top_more_menu|more_help|rien	DIALOG-100	ouvert	
+dialogue:track_add_sheet|track_add_write|incompris	DIALOG-101	ouvert	
+dialogue:track_add_sheet|添加音轨|sans-aide	DIALOG-102	idée	suggestion : créer une piste directement avec un son favori
+dialogue:track_menu_sheet|track_menu_settings|affichage	DIALOG-103	ouvert	
+dialogue:video_sheet|create the video under a minute usually|lent	DIALOG-104	ouvert	
+dialogue:video_sheet|이미지와 압축 sns용 영상|affichage	DIALOG-104	ouvert	
+dialogue:welcome|ecran de bienvenue cartes creer mon premier morceau partir de zero|incompris	DIALOG-105	banc	corrections.tsv T3-17 banc : Accueil sans « Reprendre » (le banc fait un premier lancement)
+dialogue:welcome|je muziekstudio in je broekzak / kies een nummer op je telefoon|incompris	DIALOG-106	ouvert	
+dialogue:welcome|welcome_empty|incompris	DIALOG-108	ouvert	
+dialogue:welcome|welcome_voice|incompris	DIALOG-109	ouvert	
+dialogue:library_delete_confirm|usun paczka texte usuniesz jednym dotknieciem|rien	DIALOG-11	ouvert	
+dialogue:what_plays|act_send_1_0_go|incompris	DIALOG-110	ouvert	
+dialogue:what_plays|ce qui joue carte courbes et effets|rien	DIALOG-111	ouvert	
+dialogue:what_plays|what_plays_scene_0|incompris	DIALOG-111	ouvert	
+dialogue:wizard_close_confirm|fenetre a deux boutons et menu ⋮ ecran 37|sans-aide	DIALOG-112	ouvert	
+dialogue:wizard|16 cases de rythme sous kick bass drum|rien	DIALOG-113	ouvert	
+dialogue:wizard|assistant etape 5 sur 10|rien	DIALOG-114	ouvert	
+dialogue:wizard|bouton sub bass ناعم · ممدود @ 1086 723|texte-faux	DIALOG-115	ouvert	
+dialogue:wizard|caisse claire 1 phonk aussi charley 2 phonk ecran 14 caisse claire 1 ecran 20|incompris	DIALOG-115	ouvert	
+dialogue:wizard|sons caisse claire 4 10 piste bas · basse 1 ecran 23|incompris	DIALOG-115	ouvert	
+dialogue:wizard|bouton باص تناظري تناظري @ 1338 1096|texte-faux	DIALOG-116	ouvert	
+dialogue:wizard|couplet · la place de la voix kick basse et melodie sans accords|incompris	DIALOG-117	ouvert	
+dialogue:wizard|अंतरा · आवाज के लिए जगह kick बेस और मेलोडी बिना कॉरडस|texte-faux	DIALOG-117	ouvert	
+dialogue:wizard|empat blok + lagunya intro → verse → pre-chorus → reff → akhir|incompris	DIALOG-118	ouvert	
+dialogue:wizard|etape snare encadre • kick de basdrum|incompris	DIALOG-119	ouvert	
+dialogue:library|champ ses ara trampet conga siren|rien	DIALOG-12	ouvert	
+dialogue:wizard|geluiden van de stijl downloaden|lent	DIALOG-120	ouvert	
+dialogue:wizard|gros bouton orange en bas a droite|lent	DIALOG-121	corrigé	corrections.tsv tour-2 n° 12 corrigé 66f4488 : aBeatPlaysOneTouchAfterTheStyle
+dialogue:wizard|kick bass drum verse और chorus में बजता है intro bar 1/104|incompris	DIALOG-122	ouvert	
+dialogue:wizard|snare|texte-faux	DIALOG-122	ouvert	
+dialogue:wizard|techno 10 stile et house 9 stile ecran 9|rien	DIALOG-123	ouvert	
+dialogue:wizard|texte الاغنية intro → لازمة → مقطع → لازمة → مقطع → لازمة → النهاية نحو 3 د|texte-faux	DIALOG-124	ouvert	
+dialogue:wizard|الاغنية intro → لازمة → مقطع → النهاية listes هاي هات مغلق pad اللحن|incompris	DIALOG-124	ouvert	
+dialogue:wizard|wizard_create_now|incompris	DIALOG-125	ouvert	
+dialogue:wizard|wizard_create|incompris	DIALOG-126	ouvert	
+dialogue:wizard|wizard_family_Techno|incompris	DIALOG-127	ouvert	
+dialogue:wizard|wizard_style_listen_techno|sans-nom	DIALOG-128	corrigé	code : app/.../library/WizardScreen.kt:161 (ListenButton contentDescription « Écouter »)
+dialogue:wizard|wizard_style_play_house|incompris	DIALOG-129	ouvert	
+dialogue:library|champ ses ara|rien	DIALOG-13	ouvert	
+dialogue:wizard|हर bar में सिरफ एक clap groove|rien	DIALOG-130	ouvert	
+dialogue:« Allow BenStudio to send you no »|मेरी मेलोडी रिकॉरड करो|incompris	DIALOG-131	ouvert	
+dialogue:« Condividi il mio brano · Primo »|champ nome del brano inviato|texte-faux	DIALOG-132	ouvert	
+dialogue:« Défi »|du cadre defi|sans-aide	DIALOG-133	idée	suggestion : aide du Défi en image, son ou voix
+dialogue:« Défi »|du defi|sans-aide	DIALOG-133	idée	suggestion : aide du Défi en image, son ou voix
+dialogue:« La canción pasa 0:38 del final »|texte entendido @ 481 687|affichage	DIALOG-134	ouvert	
+dialogue:« Mijn nummer delen · Liedje-voo »|niveau op het doel auto stijl|incompris	DIALOG-135	corrigé	verdicts.tsv T5-Fa-11 corrigé : Tour5AppProof4Test#theSimpleShareReportSaysTheLevelOnce (88e36490)
+dialogue:« شارك أغنيتي · أغنيتي-الأولى-ال »|resume جاهز|incompris	DIALOG-135	corrigé	verdicts.tsv T5-Fa-11 corrigé : Tour5AppProof4Test#theSimpleShareReportSaysTheLevelOnce (88e36490)
+dialogue:« मेरा गाना शेयर करो · Pehla-gaa »|resume तैयार है|incompris	DIALOG-135	corrigé	verdicts.tsv T5-Fa-11 corrigé : Tour5AppProof4Test#theSimpleShareReportSaysTheLevelOnce (88e36490)
+dialogue:« My exports »|what is “my exports”|sans-aide	DIALOG-136	ouvert	
+dialogue:« Pages et packs »|aide pages et packs|sans-aide	DIALOG-137	ouvert	
+dialogue:« Share my song · My-first-beat- »|−8 0 lufs integrated|incompris	DIALOG-138	ouvert	
+dialogue:« Target loudness »|aide target loudness|rien	DIALOG-139	ouvert	
+dialogue:library|library_folder_Autres|affichage	DIALOG-14	ouvert	
+dialogue:library|library_folder_Sons|affichage	DIALOG-14	ouvert	
+dialogue:library|library_folder_Techno|affichage	DIALOG-14	ouvert	
+dialogue:library|library_sound_fav_0|affichage	DIALOG-14	ouvert	
+dialogue:library|noms des sons dans la liste fete|affichage	DIALOG-14	ouvert	
+dialogue:« Utwór »|co to jest „utwor” mode prosty puis co gra w utworze|rien	DIALOG-140	ouvert	
+dialogue:« أدوات القطع »|aide ما معنى ادوات القطع ؟|rien	DIALOG-141	ouvert	
+dialogue:« मेरा गाना शेयर करो · मेरा-गाना »|−8 5 lufs इंटीगरेटेड · पीक −7 6 dbtp|incompris	DIALOG-142	corrigé	corrections.tsv T3-14 corrigé 0bb71bf : theSimpleReportHasNoJargon (chiffres identiques = banc T3-14)
+dialogue:library|library_kind_stab|incompris	DIALOG-15	ouvert	
+dialogue:library|library_sound_0|rien	DIALOG-16	ouvert	
+dialogue:library|poser klaxon de dj puis klaxon dancehall ecran 32|rien	DIALOG-17	ouvert	
+dialogue:mode_step|bouton simple para empezar 5 pestanas botones grandes y palabras de todos los dias|affichage	DIALOG-18	ouvert	
+dialogue:mode_step|bouton simple pour debuter 5 onglets de gros boutons et des mots de tous les jours|affichage	DIALOG-18	ouvert	
+dialogue:mode_step|carte simple|rien	DIALOG-18	ouvert	
+dialogue:mode_step|simple|rien	DIALOG-18	ouvert	
+dialogue:remix_dest|remix_dest_new|affichage	DIALOG-18	ouvert	
+dialogue:mode_step|fleche retour ecran 2 croix fermer ecran 3 ▶ d ecoute des styles ecran 4 poignee du panneau ecran 9|sans-nom	DIALOG-19	ouvert	
+dialogue:mode_step|mode_card_simple|affichage	DIALOG-20	ouvert	
+dialogue:mode_step|mode_card_simple|texte-faux	DIALOG-21	ouvert	
+dialogue:mode_switch|mode_card_pro|affichage	DIALOG-22	ouvert	
+dialogue:mode_switch|mode_card_pro|incompris	DIALOG-23	ouvert	
+dialogue:mode_switch|mode_card_pro|texte-faux	DIALOG-24	ouvert	
+dialogue:mode_switch|mode_card_simple|incompris	DIALOG-25	ouvert	
+plus/tab_Plus|plus_mode|incompris	DIALOG-25	ouvert	
+dialogue:my_exports|dans:my_export|incompris	DIALOG-26	ouvert	
+dialogue:my_exports|dans:my_export|texte-faux	DIALOG-26	ouvert	
+dialogue:my_exports|my_export_send|texte-faux	DIALOG-26	ouvert	
+dialogue:« Nummer delen · 2 »|texte opnieuw versturen @ 388 564|incompris	DIALOG-26	ouvert	
+dialogue:my_exports|liste my exports|rien	DIALOG-27	voulu	verdicts.tsv T5-Cc-41c voulu (Tour5AppProof4Test#myExportsGivesEachFileItsTime) ; taille 1 KB = banc T5-Cc-41b
+dialogue:my_exports|mes exports retrouver et renvoyer un fichier|perdu	DIALOG-28	corrigé	verdicts.tsv T5-Cd-68 corrigé : Tour5AppProofTest#myExportsListsTheProjectZipJustSent (f3c283e)
+dialogue:my_exports|my_export_send|affichage	DIALOG-29	ouvert	
+dialogue:my_exports|texte trap-20261112-195658 pocketstudio zip|affichage	DIALOG-29	ouvert	
+dialogue:share_bilan|share_bilan_files|affichage	DIALOG-29	ouvert	
+dialogue:new_project|bouton continuer pro mon projet 1 boucle de 4 mes sauvegarde a l instant|texte-faux	DIALOG-30	ouvert	
+dialogue:new_project|starter_starter|rien	DIALOG-31	ouvert	
+dialogue:new_project|starter_wizard|lent	DIALOG-32	ouvert	
+dialogue:wizard|मेरा पहला गाना बनाओ puis सिंपल puis hip-hop puis carte trap puis बनाओ और सुनो|rien	DIALOG-32	ouvert	
+dialogue:new_project|チル|rien	DIALOG-33	ouvert	
+dialogue:part_header_menu|part_new|incompris	DIALOG-34	ouvert	
+dialogue:part_header_menu|part_new|sans-nom	DIALOG-35	ouvert	
+dialogue:pick_scene_0|add_part_new_empty|incompris	DIALOG-35	ouvert	
+dialogue:part_header_menu|part_pick_2|rien	DIALOG-36	ouvert	
+dialogue:part_sheet|part_bars_field|incompris	DIALOG-37	ouvert	
+dialogue:part_sheet|part_duplicate_2|sans-aide	DIALOG-38	ouvert	
+dialogue:part_sheet|part_duplicate_2|texte-faux	DIALOG-38	ouvert	
+dialogue:part_sheet|part_edit_all|incompris	DIALOG-39	ouvert	
+dialogue:part_sheet|part_rename_2|incompris	DIALOG-40	ouvert	
+dialogue:section_Intro|section_Refrain|texte-faux	DIALOG-40	ouvert	
+dialogue:play_from_menu|play_from_6|incompris	DIALOG-41	ouvert	
+dialogue:project_delete_p-0cdccf11|#2266|mauvais-ecran	DIALOG-42	ouvert	
+dialogue:project_name_field|champ nom du projet renommer depuis mes projets|incompris	DIALOG-43	ouvert	
+dialogue:project_name_field|name_clear|incompris	DIALOG-44	banc	verdicts.tsv T4-19/T5-Dc-4/T5-Db-16/T5-Ac-61 banc fermé : Tour5AppProof3Test#theClearButtonEmptiesTheFieldAndKeepsItsCursor ; RECETTE tel-01 ✅
+dialogue:synth_sounds_name_dialog|name_clear|perdu	DIALOG-44	banc	verdicts.tsv T4-19/T5-Dc-4/T5-Db-16/T5-Ac-61 banc fermé : Tour5AppProof3Test#theClearButtonEmptiesTheFieldAndKeepsItsCursor ; RECETTE tel-01 ✅
+dialogue:track_name_field|champ nom 0/24 contenu|rien	DIALOG-44	banc	verdicts.tsv T4-19/T5-Dc-4/T5-Db-16/T5-Ac-61 banc fermé : Tour5AppProof3Test#theClearButtonEmptiesTheFieldAndKeepsItsCursor ; RECETTE tel-01 ✅
+dialogue:project_name_field|project_name_field|incompris	DIALOG-45	voulu	corrections.tsv T1-26e (NameFieldTest) et T3-16 (Zone3Round3FieldTest) : renommer remplace l'ancien nom, voulu
+dialogue:projects|bouton retour|mauvais-ecran	DIALOG-46	ouvert	
+dialogue:projects|icone ← @ 54 54|mauvais-ecran	DIALOG-46	ouvert	
+dialogue:projects|projects_back|mauvais-ecran	DIALOG-46	ouvert	
+dialogue:projects|liste i miei progetti|perdu	DIALOG-47	ouvert	
+dialogue:projects|liste マイフロシェクト|rien	DIALOG-47	ouvert	
+launch|launch_projects|perdu	DIALOG-47	ouvert	
+plus|plus_projects|perdu	DIALOG-47	ouvert	
+dialogue:projects|project_menu_p-042c3e99|incompris	DIALOG-48	idée	suggestion : option « garder le .zip sur le téléphone »
+dialogue:projects|project_p-bbb5bf98|incompris	DIALOG-49	ouvert	
+dialogue:projects|project_p-d85f77a1|incompris	DIALOG-50	ouvert	
+dialogue:remix_dest|remix_dest_project_projet-1|incompris	DIALOG-51	ouvert	
+dialogue:remix_dest|touchable faire un morceau a partir de cette chanson un nouveau projet a son tempo et dans sa tonalite 120 bpm la mineur avec ses pistes pretes|affichage	DIALOG-52	ouvert	
+dialogue:remix_home|annuler de la separation|lent	DIALOG-53	ouvert	
+dialogue:remix_home|bateria bajo resto voz|sans-nom	DIALOG-54	ouvert	
+dialogue:remix_home|bouton utiliser cette chanson|affichage	DIALOG-55	ouvert	
+dialogue:remix_model_ask|remix_model_ask_ok|incompris	DIALOG-57	ouvert	
+dialogue:roll_menu|roll_close|incompris	DIALOG-58	ouvert	
+dialogue:scene_menu|scene_pick_0|affichage	DIALOG-59	ouvert	
+dialogue:scene_menu|scene_pick_0|sans-aide	DIALOG-59	ouvert	
+tab_Sons|top_scene|sans-aide	DIALOG-59	ouvert	
+tuto_panel/tab_Sons|top_scene|sans-aide	DIALOG-59	ouvert	
+dialogue:scene_menu|scene_pick_1|rien	DIALOG-60	banc	verdicts.tsv T5-Fb-73 banc fermé : Tour5AppProof3Test#aPartPickedWhileTheSongPlaysTakesOverOnTheNextBar
+dialogue:scene_menu|scene_pick_3|mauvais-ecran	DIALOG-61	ouvert	
+dialogue:section_Intro|rinomina sur une copie de e · ritornello 2|rien	DIALOG-62	ouvert	
+dialogue:share_bilan|share_bilan_files|texte-faux	DIALOG-64	banc	verdicts.tsv T5-Cc-41b banc fermé : Tour5AppProof3Test#myExportsSaysTheFilesOwnSize (faux encodeur du banc)
+dialogue:share_bilan|share_bilan_ok|incompris	DIALOG-65	ouvert	
+dialogue:share_sheet|share my song pendant making the sound · 71% dans mix|perdu	DIALOG-66	ouvert	
+dialogue:share_sheet|share_format_Wav|affichage	DIALOG-67	ouvert	
+dialogue:share_sheet|share_target_AUTO|texte-faux	DIALOG-68	ouvert	
+dialogue:simple_track_sheet|#2139|affichage	DIALOG-69	ouvert	
+dialogue:simple_track_sheet|simple_track_mute|sans-nom	DIALOG-70	ouvert	
+dialogue:song_chords_sheet|song_chords_apply|incompris	DIALOG-71	ouvert	
+dialogue:song_chords_sheet|song_chords_apply|rien	DIALOG-71	ouvert	
+dialogue:song_import|import_cancel|affichage	DIALOG-72	ouvert	
+dialogue:wizard|wizard_style_play_lofi|affichage	DIALOG-72	ouvert	
+dialogue:song_import|import_cancel|mauvais-ecran	DIALOG-73	ouvert	
+dialogue:song_import|import_go|incompris	DIALOG-75	ouvert	
+dialogue:song_import|import_go|sans-aide	DIALOG-76	ouvert	
+dialogue:song_import|import_go|texte-faux	DIALOG-77	ouvert	
+dialogue:sound_chooser|champ ses ara sons du synth|rien	DIALOG-78	ouvert	
+dialogue:sound_chooser|plaits_sounds_10|incompris	DIALOG-79	ouvert	
+dialogue:sound_chooser|plaits_sounds_15|incompris	DIALOG-80	ouvert	
+dialogue:sound_chooser|sons fm-piano 6-op fm · bank 2 greep veeg omlaag om te sluiten|rien	DIALOG-81	ouvert	
+dialogue:sound_chooser|sons بيانو fm fm بـ6 مشغلات · البنك 2 modal ii° صول dim ecran 39 db au mixage|rien	DIALOG-81	ouvert	
+dialogue:sound_chooser|synth_sounds_fav_0|incompris	DIALOG-82	ouvert	
+dialogue:synth_sounds_name_dialog|synth_sounds_name_ok|texte-faux	DIALOG-82	ouvert	
+dialogue:sound_chooser|synth_sounds_fav_0|mauvais-ecran	DIALOG-83	ouvert	
+dialogue:sound_chooser|synth_sounds_folder_Leads|affichage	DIALOG-84	ouvert	
+dialogue:sound_chooser|点声音上的 ☆ 就能在“收藏”里找到它|rien	DIALOG-84	ouvert	
+dialogue:strip_sheet|ambiance punch|perdu	DIALOG-85	ouvert	
+dialogue:strip_sheet|fx_category_favourites|rien	DIALOG-86	idée	suggestion : garder sa propre chaîne d'effets en favori
+dialogue:strip_sheet|klimat pod woda aide klimat efektow nakłada kilka efektow naraz|rien	DIALOG-87	ouvert	
+dialogue:strip_sheet|macros salete mouvement espace|sans-aide	DIALOG-88	ouvert	
+dialogue:strip_sheet|place gauche 63|sans-aide	DIALOG-88	ouvert	
+dialogue:strip_sheet|texte glisse le doigt pour triturer le son en direct deux touchers retour au son de depart|incompris	DIALOG-89	ouvert	
+dialogue:synth_sounds_name_dialog|synth_sounds_name_ok|incompris	DIALOG-90	ouvert	
+dialogue:« 已有名为“我的低音”的保存音色：请换个名字。 »|保留 nom 我的低音 deja pris|rien	DIALOG-90	ouvert	
+dialogue:« 已有名为“明亮Reese”的保存音色：请换个名字。 »|#2873|perdu	DIALOG-90	ouvert	
+dialogue:tempo_sheet|tempo_close|incompris	DIALOG-91	ouvert	
+dialogue:tempo_sheet|tempo_key_1|perdu	DIALOG-92	ouvert	
+dialogue:tempo_sheet|tempo_key_5|incompris	DIALOG-93	ouvert	
+dialogue:tempo_sheet|tempo_preset_140|affichage	DIALOG-94	ouvert	
+dialogue:thumb_more_menu|thumb_more_remix|incompris	DIALOG-95	ouvert	
+dialogue:thumb_more_menu|thumb_more_rename|affichage	DIALOG-96	ouvert	
+dialogue:wizard|wizard_create|affichage	DIALOG-96	ouvert	
+rhythm/tab_simple_Rythme|mon premier r nom mes projets|affichage	DIALOG-96	ouvert	
+rhythm/tab_simple_Rythme|titre mon premier r sauvegarde|affichage	DIALOG-96	ouvert	
+dialogue:thumb_more_menu|thumb_more_rename|sans-nom	DIALOG-97	ouvert	
+dialogue:thumb_more_menu|touchable remix|affichage	DIALOG-98	ouvert	
+dialogue:top_more_menu|menu ⋮ du studio|sans-aide	DIALOG-99	ouvert	
+cut_screen/tab_Sons|cut_to_live|incompris	LP-01	ouvert	
+cut_screen/tab_Sons|cut_to_live|texte-faux	LP-01	ouvert	
+dialogue:pad_sheet|pad_sound_1|rien	LP-02	ouvert	
+dialogue:padlive_pack_fete|padlive_pack_house|rien	LP-03	ouvert	
+dialogue:padlive_pack_fete|padlive_pack_trap|incompris	LP-04	ouvert	
+dialogue:padlive_take_sheet|padlive_take_brick|incompris	LP-05	ouvert	
+padlive|live_record|affichage	LP-05	ouvert	
+padlive|padlive_perf_listen|affichage	LP-05	ouvert	
+dialogue:padlive_take_sheet|padlive_take_pad|affichage	LP-06	ouvert	
+dialogue:wizard|sub bass reese bass باص music ecran 3 loop mix ok snare build-up live|rien	LP-07	ouvert	
+dialogue:« Condividi il mio brano · Il-mi »|livello come la musica in streaming −14|sans-aide	LP-08	ouvert	
+dialogue:« The live pads of your take are »|#2192|incompris	LP-09	ouvert	
+dialogue:« テイクのライブパッドはオーディオトラック「Pads live »|テイクのライフハットはオーティオトラック pads live に入っています|sans-nom	LP-10	ouvert	
+padlive_pads_side|padlive_live|incompris	LP-10	ouvert	
+help_labels|legendes live bouton lecture|affichage	LP-11	ouvert	
+launch|launch_padlive|incompris	LP-12	ouvert	
+launch|launch_padlive|perdu	LP-13	voulu	verdicts.tsv T5-TEL10 voulu (prise gardée après Pad Live, tel-10 ✅ téléphone)
+launch|launch_padlive|rien	LP-14	ouvert	
+live_grid/tab_Live|live_mute_remix|texte-faux	LP-15	ouvert	
+live_grid/tab_Live|live_pad_remix_0|incompris	LP-16	ouvert	
+live_grid/tab_Live|live_pad_remix_0|texte-faux	LP-16	ouvert	
+live_grid/tab_Live|live_tab_Pads|affichage	LP-17	ouvert	
+live_grid/tab_Live|■ wszystko et ■ zatrzymaj sciezke onglet live|rien	LP-18	corrigé	verdicts.tsv T4-01 corrigé c423455d (Tour5AppProof3Test#liveStopAllStopsTheSong)
+live_side_by_side/tab_Live|■ 全部 / ■ トラックを停止 / 全部止める vue live|rien	LP-18	corrigé	verdicts.tsv T4-01 corrigé c423455d (Tour5AppProof3Test#liveStopAllStopsTheSong)
+live_grid|live_record|incompris	LP-19	ouvert	
+live_grid|live_take_undo|incompris	LP-20	voulu	verdicts.tsv T5-Bb-58 voulu (Tour5AppProof2Test, annulation juste)
+live_pads_grid|detener todo|rien	LP-21	corrigé	verdicts.tsv T5-Ed-11 corrigé e6531060 (« ■ Tout » arrête aussi la musique du projet)
+padlive_pads_side|padlive_stop_all|incompris	LP-21	corrigé	verdicts.tsv T5-Ed-11 corrigé e6531060 (« ■ Tout » arrête aussi la musique du projet)
+live_side_by_side/tab_Live|live_take_undo|perdu	LP-22	ouvert	
+padlive_pads_side|124 السرعة en haut / السرعة 120 dans le defi|affichage	LP-23	ouvert	
+padlive_pads_side|bouton jaune ✓ apres l exemple|incompris	LP-24	ouvert	
+padlive_pads_side|padlive_challenge_finish|incompris	LP-24	ouvert	
+padlive_pads_side|bouton ハック テクノ|affichage	LP-25	ouvert	
+padlive|padlive_pad_16|affichage	LP-25	ouvert	
+dialogue:welcome|launch_challenges|lent	LP-26	ouvert	
+padlive_pads_side|cadre defi texte finissant par autre page|rien	LP-26	ouvert	
+padlive_pads_side|carte defis etoile|lent	LP-26	ouvert	
+padlive_pads_side|fleche retour orange en haut a gauche|perdu	LP-28	ouvert	
+padlive_pads_side|pad vide +|sans-aide	LP-29	ouvert	
+padlive_pads_side|padlive_challenge_close|incompris	LP-30	ouvert	
+padlive_pads_side|padlive_challenge_next|sans-aide	LP-31	corrigé	verdicts.tsv T5-Ca-14 corrigé 3d30f11d (Tour5AppProof4Test#theChallengesDotsNameTheirPad)
+padlive_pads_side|ronds jaunes du niveau 2|rien	LP-31	corrigé	verdicts.tsv T5-Ca-14 corrigé 3d30f11d (Tour5AppProof4Test#theChallengesDotsNameTheirPad)
+padlive_pads_side|padlive_fx_filter|rien	LP-32	ouvert	
+padlive|filtre grave aigu|rien	LP-32	ouvert	
+padlive|filtre · grave ↔ aigu|affichage	LP-32	ouvert	
+padlive_pads_side|padlive_live|mauvais-ecran	LP-33	ouvert	
+padlive_pads_side|padlive_pad_22|incompris	LP-34	ouvert	
+padlive_pads_side|padlive_pad_4|incompris	LP-35	ouvert	
+padlive_pads_side|padlive_played|incompris	LP-36	ouvert	
+padlive|padlive_played|sans-aide	LP-36	ouvert	
+padlive_pads_side|padlive_row_2|rien	LP-37	banc	corrections.tsv tour-3 T3-02 banc 60c7a2f (Tour3AppProofTest#padLiveRowsAndStopAllGoToTheEngine, ▶ de ligne sans effet)
+padlive_pads_side|padlive_tempo_less|rien	LP-38	ouvert	
+padlive_pads_side|tempo − 122 +|rien	LP-38	ouvert	
+padlive_pads_side|padlive_undo|perdu	LP-39	ouvert	
+padlive_pads_side|元に戻す sous その他 juste apres 全部止める|perdu	LP-39	ouvert	
+padlive_pads_side|padlive_undo|texte-faux	LP-40	ouvert	
+padlive_pads_side|pads pendant a toi bouton main|rien	LP-41	ouvert	
+padlive_party|ecran 大きいハット|rien	LP-42	ouvert	
+padlive_party|padlive_party_play|incompris	LP-43	ouvert	
+padlive|#1755|perdu	LP-44	banc	verdicts.tsv T5-Ad-13 verdict banc (feuille invisible, Tour11PadLiveVerdictsTest#theTakesSheetIsDrawnWithItsButtons)
+padlive|1 mesure · touche pour finir|incompris	LP-45	ouvert	
+padlive|aide halaman dan paket “batal” mengembalikannya|rien	LP-46	ouvert	
+padlive|strony i paczki pad live|rien	LP-46	ouvert	
+padlive|bouton parti / paket a cote de a b c d|sans-nom	LP-47	ouvert	
+padlive|padlive_pack|sans-nom	LP-47	ouvert	
+padlive|jouer transport|incompris	LP-48	ouvert	
+padlive|live_record|texte-faux	LP-49	ouvert	
+padlive|nom talkback fechar planilha|incompris	LP-50	ouvert	
+padlive|padlive_mode_5|mauvais-ecran	LP-51	ouvert	
+padlive|padlive_more|affichage	LP-52	ouvert	
+padlive|tout couper|affichage	LP-52	ouvert	
+padlive|padlive_pad_2|incompris	LP-53	ouvert	
+padlive|padlive_pad_3|rien	LP-53	ouvert	
+padlive|padlive_perf_listen|perdu	LP-54	ouvert	
+padlive|padlive_perf_listen|sans-aide	LP-55	ouvert	
+padlive|padlive_played|texte-faux	LP-56	ouvert	
+padlive|padlive_tempo|affichage	LP-57	ouvert	
+padlive|pads claquement de mains boucle acid 303 boucle de basse|rien	LP-58	ouvert	
+padlive|pads kick don acid 30 buyuk d acık hi- bouton caldıgımı kay|affichage	LP-58	ouvert	
+padlive|panneau meydan okuma 1 · bum|affichage	LP-59	ouvert	
+timeline_grid/tab_Structure|piste pads live de la timeline|rien	LP-60	ouvert	
+help_page/tab_Plus|top_projects|affichage	LP-61	ouvert	
+plus/tab_Plus|onglet ⋯ meer selectionne|sans-nom	LP-61	ouvert	
+midi/tab_Plus|ouvrir/importer un fichier midi aucun bouton trouve|rien	LP-62	ouvert	
+midi/tab_Plus|tableau 노브 1~8 page midi|rien	LP-63	ouvert	
+midi/tab_Plus|이 기기는 midi를 지원하지 않아요 + 노브 연결 midi 클록 보내기|rien	LP-64	ouvert	
+plus/tab_Plus|tool_Midi|incompris	LP-64	ouvert	
+plus/tab_Plus|tool_Midi|texte-faux	LP-64	ouvert	
+midi/tab_Plus|컨트롤러 노브 midi 런|incompris	LP-65	ouvert	
+plus/tab_Plus|plus_mode|perdu	LP-68	ouvert	
+plus/tab_Plus|tool_Reglages|texte-faux	LP-69	ouvert	
+plus|tool_Recette|texte-faux	LP-71	ouvert	
+settings/tab_Plus|lang_button|affichage	LP-72	ouvert	
+settings/tab_Plus|lang_button|incompris	LP-72	ouvert	
+settings/tab_Plus|noms de notes 도레미|incompris	LP-74	ouvert	
+settings/tab_Plus|settings_reset|incompris	LP-75	ouvert	
+settings/tab_Plus|음 이름 도레미|perdu	LP-76	ouvert	
+tab_Plus|help_steps|mauvais-ecran	LP-77	ouvert	
+tab_Plus|schon bereit die 909 des assistenten kick „crunch“ sattigung echo und pumpen|rien	LP-78	ouvert	
+session/tab_simple_Morceau|add_part_3|affichage	SEA-01	ouvert	
+session/tab_simple_Morceau|bouton + c · 인트로 2|mauvais-ecran	SEA-01	ouvert	
+tab_Structure|add_part_0|perdu	SEA-01	ouvert	
+tab_Structure|add_part_3|affichage	SEA-01	ouvert	
+tab_Structure|bouton + e · フレイク|affichage	SEA-01	ouvert	
+tab_Structure|boutons + d ajout de part chapitre 9|affichage	SEA-01	ouvert	
+tab_simple_Morceau|add_part_2|affichage	SEA-01	ouvert	
+tab_simple_Morceau|add_part_3|affichage	SEA-01	ouvert	
+tab_simple_Morceau|am ende hinzufugen|affichage	SEA-01	ouvert	
+tab_simple_Morceau|bouton + b · مقدمة|affichage	SEA-01	ouvert	
+tab_simple_Morceau|bouton + c · montee @ 166 327|perdu	SEA-01	ouvert	
+session/tab_Structure|add_part_0|mauvais-ecran	SEA-02	ouvert	
+session/tab_Structure|add_part_new_copy|texte-faux	SEA-03	ouvert	
+session/tab_Structure|bandeau fatto variazione di e · drop finale|affichage	SEA-04	ouvert	
+session/tab_Structure|bandeau 新音色 梦幻主音 / 取消|affichage	SEA-04	ouvert	
+session/tab_Structure|bloc c hook milano blocchi|perdu	SEA-05	ouvert	
+session/tab_Structure|geschafft nachster schritt tonart auf a dorisch|rien	SEA-06	ouvert	
+session/tab_Structure|liste il brano et grille blocchi|affichage	SEA-07	ouvert	
+tab_simple_Morceau|add_part_6|affichage	SEA-07	ouvert	
+tab_simple_Morceau|h · groove 2 7 mes|affichage	SEA-07	ouvert	
+session/tab_Structure|part_menu_25|incompris	SEA-08	ouvert	
+session/tab_Structure|part_play_0|mauvais-ecran	SEA-09	ouvert	
+session/tab_Structure|part_play_6|incompris	SEA-10	ouvert	
+session/tab_Structure|una volta in piu lignes · mix|sans-aide	SEA-11	ouvert	
+session/tab_simple_Morceau|19 parties|incompris	SEA-12	ouvert	
+session/tab_Structure|tuto_next_folded|texte-faux	SEA-13	ouvert	
+session/tab_simple_Morceau|add_part_5|texte-faux	SEA-13	ouvert	
+tab_Structure|add_part_5|texte-faux	SEA-13	ouvert	
+session/tab_simple_Morceau|champ nom du morceau et du projet contenu techno de detroit|perdu	SEA-14	ouvert	
+session/tab_simple_Morceau|dans:part_8|incompris	SEA-15	ouvert	
+midi|envoyer le projet pour le reprendre sur un autre appareil un fichier zip avec tous ses sons a ouvrir la-bas dans mes projets › importer|affichage	SEA-16	ouvert	
+session/tab_simple_Morceau|envoyer le projet pour le reprendre sur un autre appareil un fichier zip avec tous ses sons a ouvrir la-bas dans mes projets › importer|affichage	SEA-16	ouvert	
+share_sheet/tab_simple_Envoyer|autres exports / wav flac m4a|affichage	SEA-16	ouvert	
+share_sheet/tab_simple_Envoyer|share_go|affichage	SEA-16	ouvert	
+simple_mix/tab_simple_Mix|bouton boite fleche vers le bas › salva il brano in zip per un altro dispositivo o una copia di sicurezza|affichage	SEA-16	ouvert	
+timeline_screen/tab_Structure|thumb_share|affichage	SEA-16	ouvert	
+session/tab_simple_Morceau|fold_Mes|incompris	SEA-17	ouvert	
+launch|accueil pendant separando|sans-aide	SEA-18	ouvert	
+session/tab_simple_Morceau|onglet اغنيتي|perdu	SEA-18	ouvert	
+session/tab_simple_Morceau|onglets keyboard acid 303 bassline oktaf 3 ecran 80|incompris	SEA-19	ouvert	
+session/tab_simple_Morceau|part_menu_0|texte-faux	SEA-20	ouvert	
+session/tab_simple_Morceau|part_menu_8|sans-nom	SEA-21	corrigé	code: SessionScreen.kt:933 et :954 contentDescription tr("Plus d'actions") sur part_menu_*
+guide_panel/tab_simple_Morceau|panneau panduan · ganti satu suara|affichage	SEA-22	ouvert	
+session/tab_simple_Morceau|part_play_0|rien	SEA-22	ouvert	
+session/tab_simple_Morceau|song_chords|affichage	SEA-22	ouvert	
+share_sheet/tab_simple_Envoyer|bouton + nouvelle partie vide coupe @ 190 934|affichage	SEA-22	ouvert	
+session/tab_simple_Morceau|part_play_1|texte-faux	SEA-23	ouvert	
+session/tab_simple_Morceau|thumb_play|rien	SEA-24	ouvert	
+session/tab_simple_Morceau|thumb_play|texte-faux	SEA-25	ouvert	
+launch|launch_continue|incompris	SEA-26	ouvert	
+session/tab_simple_Morceau|top_loop_part|incompris	SEA-26	ouvert	
+simple_tracks/tab_simple_Morceau|tocar barre du bas 231 1152|rien	SEA-26	ouvert	
+tab_simple_Morceau|montee mesure 2/4 choix de partie / boucle|sans-aide	SEA-26	ouvert	
+session/tab_simple_Morceau|top_play|incompris	SEA-27	ouvert	
+session/tab_simple_Morceau|新しい曲 ワンタッフてスタイルを またはアシスタントとステッフことに|perdu	SEA-28	ouvert	
+simple_tracks/tab_simple_Morceau|ecran du morceau et listes en simple अनडू और ऑपशन लूप में सुनो वॉलयूम मयूट pad कैंसल ● rec 6-op fm · बैंक 2 off-beat snare hi-hats|rien	SEA-29	ouvert	
+simple_tracks/tab_simple_Morceau|onglet mon morceau et titre lo|affichage	SEA-30	ouvert	
+audio_track_0|top_position|incompris	SEA-31	ouvert	
+rhythm/tab_simple_Rythme|part_header_pick|incompris	SEA-31	ouvert	
+simple_tracks/tab_simple_Morceau|top_position|incompris	SEA-31	ouvert	
+tab_Structure|ascolta appena prima del primo grande momento|rien	SEA-32	ouvert	
+tab_Structure|part_menu_0|mauvais-ecran	SEA-33	ouvert	
+tab_Structure|part_play_4|affichage	SEA-34	ouvert	
+tab_Structure|structure_parts|incompris	SEA-35	ouvert	
+tab_simple_Morceau|bouton + جزء جديد نسخة من a · دروب|affichage	SEA-36	ouvert	
+tab_simple_Morceau|chanson courte مقدمة، ثم الصعود، ثم اللحظة القوية ecran 8|rien	SEA-37	ouvert	
+tab_simple_Morceau|choix d un nouveau son pour melodie|sans-aide	SEA-38	ouvert	
+mixer/tab_Mix|export|affichage	SEA-39	ouvert	
+tab_simple_Morceau|curseur coupe etat normal a 80 % @ 216 486|affichage	SEA-39	ouvert	
+tab_simple_Morceau|ecouter batterie seul en boucle|rien	SEA-40	ouvert	
+tab_simple_Morceau|house sauvegarde nom mes projets|rien	SEA-42	ouvert	
+tab_Sons|mode_notes|affichage	SEA-43	ouvert	
+tab_simple_Clavier|thumb_more|affichage	SEA-43	ouvert	
+tab_simple_Morceau|onglet gonder de la barre laterale|affichage	SEA-43	ouvert	
+tab_simple_Morceau|thumb_more|affichage	SEA-43	ouvert	
+tab_simple_Morceau|कीबोरड|affichage	SEA-43	ouvert	
+tab_simple_Morceau|texte bravo capitolo finito coupe|affichage	SEA-44	ouvert	
+tab_simple_Morceau|thumb_undo|perdu	SEA-45	corrigé	corrections.tsv tour-9 F037 (tenté) 47ca6a1d Tour9TutoUndoMakesItToDoAgainTest#undoingThePartMakesTheStepToDoAgain
+tab_simple_Morceau|titre ayara git / ayar burada|incompris	SEA-46	ouvert	
+simple_mix/tab_simple_Mix|تراجع|rien	SEA-47	ouvert	
+tab_simple_Morceau|top_redo|perdu	SEA-47	ouvert	
+tab_simple_Morceau|touchable 1 nom الخطوة 1 etat فارغ @ 90 495|incompris	SEA-48	ouvert	
+timeline_grid|appui-long sur la partie f · strofa 2 dans la timeline|incompris	SEA-50	ouvert	
+timeline_grid|vedi tutto il brano|rien	SEA-51	ouvert	
+timeline_screen/tab_Structure|timeline_fit|affichage	SEA-51	ouvert	
+timeline_screen/tab_Structure|barre du haut et barre du bas annulla ripristina ferma tempo condividi|rien	SEA-52	ouvert	
+timeline_screen/tab_Structure|timeline_expand|affichage	SEA-52	ouvert	
+plus/tab_Plus|onglet curseurs mix @ 294 1158|mauvais-ecran	SEA-53	ouvert	
+timeline_screen/tab_Structure|bouton auto house · −8 lufs selectionne|affichage	SEA-53	ouvert	
+mixer/tab_Mix|export 1 bar / making the sound · 63%|lent	SEA-54	ouvert	
+mixer/tab_Mix|export_final|incompris	SEA-55	ouvert	
+mixer/tab_Mix|export_midi|rien	SEA-56	ouvert	
+mixer/tab_Mix|export_my_exports|sans-aide	SEA-57	ouvert	
+mixer/tab_Mix|sauvegarde dans musique › benstudio 141600 mid|incompris	SEA-57	ouvert	
+mixer/tab_Mix|export_my_exports|texte-faux	SEA-58	ouvert	
+mixer/tab_Mix|export_target_STREAMING|texte-faux	SEA-59	ouvert	
+mixer/tab_Mix|the song has changed since this export export again to send the new version|rien	SEA-60	ouvert	
+mixer/tab_Mix|thumb_undo|perdu	SEA-60	ouvert	
+mixer/tab_Mix|top_share|incompris	SEA-61	ouvert	
+share_sheet/tab_simple_Envoyer|bouton piu tardi|affichage	SEA-62	ouvert	
+share_sheet/tab_simple_Envoyer|champ nom du morceau et du projet|rien	SEA-63	ouvert	
+tab_simple_Envoyer|ok renommer depuis plus|perdu	SEA-63	ouvert	
+share_sheet/tab_simple_Envoyer|ecouter onglet envoyer|rien	SEA-64	ouvert	
+dialogue:share_bilan|share_bilan_files|perdu	SEA-65	ouvert	
+share_sheet/tab_simple_Envoyer|share_my_exports|perdu	SEA-65	ouvert	
+share_sheet/tab_simple_Envoyer|share_other|incompris	SEA-66	ouvert	
+mixer/tab_Mix|volume −14 0 · comme la musique en streaming / maintenant −13 6|rien	SEA-67	ouvert	
+share_sheet/tab_simple_Envoyer|share_other|texte-faux	SEA-67	ouvert	
+tab_Mix|thumb_share|texte-faux	SEA-67	ouvert	
+timeline_screen/tab_Structure|thumb_share|texte-faux	SEA-67	ouvert	
+?|texte sua musica esta vazia adicione suas partes na ordem em que tocam intro verso refrao|incompris	SEA-68	ouvert	
+share_sheet/tab_simple_Envoyer|texte ton morceau est vide ajoute tes parties dans l ordre ou elles jouent intro couplet refrain @ 294 752|incompris	SEA-68	ouvert	
+share_sheet/tab_simple_Envoyer|top_projects|incompris	SEA-69	ouvert	
+share_sheet/tab_simple_Envoyer|↓ la suite plus bas glisse vers le haut pour la voir|affichage	SEA-70	ouvert	
+tab_Sons|top_share|affichage	SEA-71	ouvert	
+tab_simple_Envoyer|przewodnik twoja kolej dotknij „wygeneruj linie acid 303” / ↗ wygeneruj linie acid 303|rien	SEA-72	ouvert	
+launch|bouton quatre vagues remix track separation drums bass vocals and the rest → @ 294 274|affichage	SEA-73	ouvert	
+launch|bouton ★ ★ ★ challenges listen to a rhythm play it back on the pads win stars → @ 294 722|incompris	SEA-74	ouvert	
+launch|carte devam et accueil|affichage	SEA-75	ouvert	
+launch|launch_continue|affichage	SEA-75	ouvert	
+launch|carte lanjut simpel proyekku 1 et carte aku belajar|sans-aide	SEA-76	ouvert	
+launch|carte nouveau morceau un style en une touche|rien	SEA-77	ouvert	
+launch|drapeau orange en bas de l accueil|sans-aide	SEA-78	ouvert	
+launch|launch_challenges|incompris	SEA-79	ouvert	
+launch|launch_continue|mauvais-ecran	SEA-80	ouvert	
+launch|retour android avec le clavier de saisie ouvert sur गाने का नाम|perdu	SEA-83	ouvert	
+launch|texte d accueil panduan langkah pertama ada di ⋮ › bantuan dan langkah pertama|sans-aide	SEA-84	ouvert	
+session/tab_simple_Morceau|liste des parties e · intro 2 a · intro 7 mes a · intro 1 mes · melange|incompris	SEA-85	ouvert	
+session/tab_simple_Morceau|song_chords|incompris	SEA-85	ouvert	
+tab_simple_Morceau|e · intro 2 × 1 · 8 mes|incompris	SEA-85	ouvert	
+timeline_screen/tab_Structure|thumb_share|incompris	SEA-86	ouvert	
+guide_panel/tab_simple_Morceau|bouton charley g 30|sans-aide	SEA-87	ouvert	
+acid/tab_Sons|acid_key_10|texte-faux	SONS-01	ouvert	
+acid/tab_Sons|notes 303 c# a# b / feuille tonart b♭ b|incompris	SONS-01	ouvert	
+acid/tab_Sons|acid_notation|texte-faux	SONS-02	corrigé	project-model/.../NoteNames.kt:22-29 (allemand : B→H, B♭→B, promesse t5-Bc-3)
+acid/tab_Sons|acid_step_28|sans-aide	SONS-05	ouvert	
+tab_simple_Clavier|acid_step_13|texte-faux	SONS-05	ouvert	
+board/tab_Sons|stem board lanes|perdu	SONS-06	ouvert	
+cut_screen/tab_Sons|cut_to_pads|incompris	SONS-08	ouvert	
+cut_screen/tab_Sons|cut_to_pads|rien	SONS-08	ouvert	
+cut_screen/tab_Sons|ecran cortar la cancion|perdu	SONS-09	ouvert	
+live_grid/tab_Live|bouton un trozo nom cortes un trozo|perdu	SONS-09	ouvert	
+cut_screen/tab_Sons|numero 1 au-dessus de l onde|sans-nom	SONS-10	ouvert	
+cut_screen/tab_Sons|pieces 1 to 6 cut up the song|sans-nom	SONS-10	ouvert	
+cut_screen/tab_Sons|texte marca trozos para enviarlos|sans-nom	SONS-10	ouvert	
+cut_screen|texte قطعة واحدة مختارة · المجموع 0 03|sans-nom	SONS-10	ouvert	
+cut_screen|tranches de la forme d onde|sans-nom	SONS-10	ouvert	
+cut_screen/tab_Sons|rec / note / overlay|incompris	SONS-12	ouvert	
+piano_roll/tab_Sons|grille du piano roll|perdu	SONS-14	ouvert	
+piano_roll/tab_Sons|une note posee bord droit|rien	SONS-15	ouvert	
+rhythm/tab_Sons|die dichten hi-hats in zwei starken jede zweite leiser|rien	SONS-16	ouvert	
+tab_simple_Rythme|step_15|sans-aide	SONS-16	ouvert	
+rhythm/tab_Sons|drums|affichage	SONS-17	ouvert	
+rhythm/tab_simple_Rythme|bouton batterie ▸ etat ferme|affichage	SONS-17	ouvert	
+synth/tab_simple_Clavier|bouton batteria ▸|affichage	SONS-17	ouvert	
+tab_Mix|tuto_do|affichage	SONS-17	ouvert	
+tab_Sons|noms des pistes du mix|affichage	SONS-17	ouvert	
+tuto_spot_ring|akkord e nom de tranche du mixeur|affichage	SONS-17	ouvert	
+rhythm/tab_Sons|grille tous les pads touchable sans nom|sans-nom	SONS-18	ouvert	
+rhythm/tab_Sons|pad_0|incompris	SONS-19	ouvert	
+rhythm/tab_Sons|pad_0|rien	SONS-20	banc	tour-1-banc.md:28 (limite du banc : les pads touchés par le testeur ne s'entendent pas)
+rhythm/tab_simple_Rythme|pad_5|rien	SONS-20	banc	tour-1-banc.md:28 (limite du banc : les pads touchés par le testeur ne s'entendent pas)
+rhythm/tab_simple_Rythme|pad_8|rien	SONS-20	banc	tour-1-banc.md:28 (limite du banc : les pads touchés par le testeur ne s'entendent pas)
+rhythm/tab_Sons|sons_Acide|incompris	SONS-21	ouvert	
+tab_Sons|sons_Acide|incompris	SONS-21	ouvert	
+rhythm/tab_simple_Rythme|caisse|perdu	SONS-22	ouvert	
+rhythm/tab_simple_Rythme|interrupteur loop nom كرر الجزء بدل تشغيل الاغنية coche etat يعمل @ 148 114|texte-faux	SONS-23	ouvert	
+rhythm/tab_simple_Rythme|open_library|incompris	SONS-25	ouvert	
+rhythm/tab_simple_Rythme|pad_2|texte-faux	SONS-26	ouvert	
+rhythm/tab_simple_Rythme|texte chute grave|affichage	SONS-27	ouvert	
+rhythm/tab_simple_Rythme|texte octave 3|texte-faux	SONS-28	ouvert	
+synth/tab_Sons|akor · birama 1/8|perdu	SONS-29	ouvert	
+synth/tab_Sons|bouton bass plaits ⋮|texte-faux	SONS-30	ouvert	
+synth/tab_Sons|bouton c5 @ 198 1101|incompris	SONS-31	ouvert	
+synth/tab_Sons|case notes selectionne @ 343 270|rien	SONS-32	ouvert	
+synth/tab_Sons|editeur 调整声音|perdu	SONS-32	ouvert	
+synth/tab_Sons|case ✏ draw selectionne @ 221 567|rien	SONS-33	ouvert	
+synth/tab_Sons|grille en mode ✏ draw|rien	SONS-33	ouvert	
+synth/tab_Sons|curseur 齐奏 supersaw 1 复音 / 4 复音|incompris	SONS-34	ouvert	
+synth/tab_Sons|dans:synth|perdu	SONS-35	ouvert	
+synth/tab_Sons|editeur 调整声音 sur pliable|affichage	SONS-36	ouvert	
+synth/tab_Sons|panneau 音色设置 au-dessus du clavier|affichage	SONS-36	ouvert	
+tab_Sons|dans:synth|affichage	SONS-36	ouvert	
+synth/tab_Sons|in time 50% legato humanize paste bar n|sans-aide	SONS-37	ouvert	
+synth/tab_Sons|key_layout_Scale|rien	SONS-38	ouvert	
+synth/tab_Sons|key_layout_Scale|sans-aide	SONS-38	ouvert	
+tab_Sons|stell die tonart auf a dorisch|sans-aide	SONS-38	ouvert	
+synth/tab_Sons|loop_plus|lent	SONS-39	ouvert	
+synth/tab_Sons|mode_notes|affichage	SONS-40	ouvert	
+synth/tab_Sons|see all|affichage	SONS-40	ouvert	
+tab_Sons|ここをタッフ|affichage	SONS-40	ouvert	
+synth/tab_Sons|pola terpasang sisanya disalin|affichage	SONS-41	ouvert	
+synth/tab_Sons|sel_delete|texte-faux	SONS-42	ouvert	
+synth/tab_Sons|sel_paste|incompris	SONS-43	ouvert	
+synth/tab_Sons|sel_paste|perdu	SONS-44	ouvert	
+synth/tab_Sons|touchable sans nom a cote de 截止/共振/释放 libelle sub 贝斯|sans-nom	SONS-45	ouvert	
+synth/tab_Sons|track_sound_0|texte-faux	SONS-46	ouvert	
+synth/tab_Sons|track_sound_1|mauvais-ecran	SONS-47	ouvert	
+synth/tab_Sons|录下我的旋律|rien	SONS-48	ouvert	
+synth/tab_simple_Clavier|mijn melodie opnemen puis touches e4 g4 a4 pendant opname|perdu	SONS-48	ouvert	
+synth/tab_simple_Clavier|record_start|rien	SONS-48	ouvert	
+synth/tab_simple_Clavier|record_stop|rien	SONS-48	ouvert	
+synth/tab_simple_Clavier|top_record|rien	SONS-48	ouvert	
+tab_Sons|clavier du mode 내 멜로디 녹음|incompris	SONS-48	ouvert	
+tab_simple_Clavier|clavier pendant melodimi kaydet|rien	SONS-48	ouvert	
+tab_simple_Clavier|record_start|rien	SONS-48	ouvert	
+tab_simple_Clavier|touches re 4 fa 4 pendant l enregistrement|rien	SONS-48	ouvert	
+synth/tab_Sons|轮到你 创建和弦音轨 一层 pad em9 两小节 然后 am7 和 gmaj7 各延续一小节|?texte-faux (la grille contredit l'accord nommé)	SONS-49	ouvert	
+synth/tab_simple_Clavier|a toi touche les 2 notes en pointille de la mesure 1 elles repondent a la basse|texte-faux	SONS-50	ouvert	
+synth/tab_simple_Clavier|bandeau tu as 4 mesures pour jouer ta melodie puis elle recommence|incompris	SONS-51	ouvert	
+synth/tab_simple_Clavier|curseur مستوى الخرج etat −1 0 db a 76 % @ 1209 513|texte-faux	SONS-52	ouvert	
+synth/tab_simple_Clavier|mode_notes|affichage	SONS-53	ouvert	
+synth/tab_simple_Clavier|moje sciezki prosty et miks ecran 32|incompris	SONS-54	ouvert	
+tab_Sons|texte synth @ 204 379|incompris	SONS-54	ouvert	
+synth/tab_simple_Clavier|record_start|incompris	SONS-56	ouvert	
+tab_Sons|board_chop|sans-aide	SONS-57	ouvert	
+tab_Sons|bouton acordes · compasso 1/4 acordes pontilhados para tocar 2 coupe|affichage	SONS-58	ouvert	
+tab_simple_Clavier|तुमहारी बारी बार 1 और 2 में हर कॉरड का नीचे वाला डॉटेड नोट दबाओ पूरा कॉरड लग जाता है। पढें|rien	SONS-58	ouvert	
+tab_Sons|bouton ✂ cortar la cancion @ 294 903|incompris	SONS-59	ouvert	
+tab_Sons|bouton ✂ cortar lo que quiero coupe|affichage	SONS-60	ouvert	
+tab_Sons|bouton ✂ cortar lo que quiero|affichage	SONS-60	ouvert	
+tab_Sons|dans:rhythm_swing|incompris	SONS-61	ouvert	
+tab_Sons|dans:rhythm_swing|rien	SONS-61	ouvert	
+tab_simple_Rythme|dans:rhythm_swing|sans-aide	SONS-61	ouvert	
+tab_Sons|erstell die akkorde-spur am7 eng „auf die nachsten takte kopieren“|rien	SONS-63	ouvert	
+tab_Sons|hor dir einen ausschnitt detroit techno an ecran 13 tempo-blatt ecran 24 tabelle schliessen|rien	SONS-63	ouvert	
+tab_Sons|icone sua vez crie a faixa melodia som “sino fm” ler ⌃|incompris	SONS-64	ouvert	
+tab_Sons|il mio primo brano con la guida — le sue prime carte|incompris	SONS-65	ouvert	
+tab_Sons|roll_tool|incompris	SONS-68	ouvert	
+tab_Sons|sons_Audio|texte-faux	SONS-70	ouvert	
+tab_Sons|texte c2|affichage	SONS-71	ouvert	
+tab_Sons|thumb_play|sans-aide	SONS-72	ouvert	
+tab_Sons|top_record|mauvais-ecran	SONS-73	ouvert	
+tab_Sons|취소 d une prise micro|incompris	SONS-77	ouvert	
+tab_simple_Rythme|acid 303 ligne de basse|incompris	SONS-78	ouvert	
+tab_simple_Rythme|bandeau c est fait garder ce son / annuler|affichage	SONS-79	ouvert	
+tab_simple_Rythme|encore 4 cases en pointille ici|affichage	SONS-83	ouvert	
+tab_simple_Rythme|grille ritim pad ler et adımlar|rien	SONS-84	ouvert	
+tab_simple_Rythme|help_labels_button|incompris	SONS-85	ouvert	
+tab_simple_Rythme|mesure 2/2 · bord de caisse|mauvais-ecran	SONS-87	ouvert	
+rhythm/tab_Sons|step_15|incompris	TUTOA-01	corrigé	M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+rhythm/tab_Sons|step_15|rien	TUTOA-01	corrigé	M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_0|?texte qui ne correspond pas à la tâche	TUTOA-01	corrigé	M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_26|incompris	TUTOA-01	corrigé	M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_28|texte-faux	TUTOA-01	corrigé	M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_30|incompris	TUTOA-01	corrigé	M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_30|texte-faux	TUTOA-01	corrigé	M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Sons|step_7|texte-faux	TUTOA-01	corrigé	M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_simple_Rythme|step_3|incompris	TUTOA-01	corrigé	M/tuto/TutoChecks.kt:824 (SOFT_HITS_CHECKED, coups doux vérifiés ; DECISIONS 2026-12-01 lot 5 tuto)
+tab_Mix|tuto_do|incompris	TUTOA-02	corrigé	corrections.tsv F033 dfcb7741 Tour9TutoDoItLeavesTheGestureTest
+tuto_panel/tab_Sons|tuto_do|incompris	TUTOA-02	corrigé	corrections.tsv F033 dfcb7741 Tour9TutoDoItLeavesTheGestureTest
+tab_Sons|tuto_listen|rien	TUTOA-03	corrigé	corrections.tsv F039 a77d9d13 T9L17KickPadHeardTest
+tuto_panel/tab_simple_Rythme|tuto_listen|texte-faux	TUTOA-04	corrigé	corrections.tsv F088 403f41171 Tour9L5bTutoWordsTest.f088
+tab_Sons|step_61|texte-faux	TUTOA-05	corrigé	corrections.tsv F090 cfa4e6a3e
+tab_Sons|tuto_mark|incompris	TUTOA-06	corrigé	corrections.tsv F067 87f0c1c5
+tab_simple_Morceau|tuto_do|incompris	TUTOA-07	corrigé	corrections.tsv F060 e458bc72 Tour9TutoL5aPadsTest ; F063 669405e8 (t9-31)
+tab_simple_Rythme|step_59|texte-faux	TUTOA-07	corrigé	corrections.tsv F060 e458bc72 Tour9TutoL5aPadsTest ; F063 669405e8 (t9-31)
+tab_simple_Rythme|tuto_do|texte-faux	TUTOA-07	corrigé	corrections.tsv F060 e458bc72 Tour9TutoL5aPadsTest ; F063 669405e8 (t9-31)
+tab_Sons|step_12|incompris	TUTOA-08	corrigé	corrections.tsv F080 644b936e detroitGapSpeaksOfNoBarTheGridCannotPick
+tab_simple_Rythme|step_63|texte-faux	TUTOA-09	ouvert	
+tab_Sons|step_0|texte-faux	TUTOA-10	corrigé	corrections.tsv F059 644b936e (t9-07, t9-15 pointillés)
+tab_simple_Rythme|step_8|texte-faux	TUTOA-10	corrigé	corrections.tsv F059 644b936e (t9-07, t9-15 pointillés)
+dialogue:tuto_chapter_list|5 bass 0/2 liste des chapitres|rien	TUTOA-11	ouvert	
+rhythm/tab_Sons|tuto_chapters|incompris	TUTOA-11	ouvert	
+tab_Sons|tuto_chapters|texte-faux	TUTOA-11	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_chapters|incompris	TUTOA-11	ouvert	
+tuto_panel/tab_simple_Envoyer|tuto_left_ref|incompris	TUTOA-11	ouvert	
+dialogue:tuto_chapter_list|chapitre 1 de la liste tutorial von a bis z|sans-nom	TUTOA-12	ouvert	
+dialogue:tuto_chapter_list|chapitres finis nom talkback selesai|sans-nom	TUTOA-12	ouvert	
+tab_Sons|step_0|affichage	TUTOA-13	ouvert	
+tab_Sons|step_12|affichage	TUTOA-13	ouvert	
+tab_Sons|tuto_chapter_end_folded|affichage	TUTOA-13	ouvert	
+tab_simple_Rythme|step_10|affichage	TUTOA-13	ouvert	
+tab_simple_Rythme|step_8|affichage	TUTOA-13	ouvert	
+tab_simple_Rythme|tuto_bar_go|affichage	TUTOA-13	ouvert	
+acid/tab_Sons|acid_key_9|affichage	TUTOA-14	ouvert	
+tab_Sons|top_tempo|affichage	TUTOA-14	ouvert	
+tab_Sons|tuto_roll_copy|affichage	TUTOA-14	ouvert	
+tab_simple_Clavier|acid_generate|affichage	TUTOA-14	ouvert	
+tab_simple_Clavier|bouton ヘース · 小節 4/8 タッフする点線のノートかあと 1 個|affichage	TUTOA-14	ouvert	
+tab_simple_Clavier|chord_mode|affichage	TUTOA-14	ouvert	
+tab_simple_Clavier|piano roll de l akor canal pad|affichage	TUTOA-14	ouvert	
+tab_simple_Clavier|तुमहारी बारी बार 1 के 5 डॉटेड नोटस दबाओ। पढें|affichage	TUTOA-14	ouvert	
+tab_simple_Rythme|bouton 1 coupe etat فارغة، منقطة المسها|affichage	TUTOA-14	ouvert	
+tab_simple_Rythme|curseur coupe etat normal a 80 % @ 339 431|affichage	TUTOA-14	ouvert	
+tab_simple_Rythme|step_0|affichage	TUTOA-14	ouvert	
+tab_simple_Rythme|step_57|affichage	TUTOA-14	ouvert	
+tab_simple_Rythme|tuto_next_folded|affichage	TUTOA-14	ouvert	
+tab_simple_Rythme|tuto_text_more|affichage	TUTOA-14	ouvert	
+tuto_panel/tab_Sons|tuto_need|affichage	TUTOA-14	ouvert	
+tuto_panel/tab_Sons|tuto_next_big|affichage	TUTOA-14	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_fold|affichage	TUTOA-14	ouvert	
+tuto_panel/tab_simple_Rythme|mira el mapa la intro 28 compases|affichage	TUTOA-14	ouvert	
+tuto_panel/tab_simple_Rythme|step_0|affichage	TUTOA-14	ouvert	
+tuto_panel/tab_simple_Rythme|texte ここに点線のマスかあと 2 個|affichage	TUTOA-14	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_do|sans-nom	TUTOA-14	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_need|affichage	TUTOA-14	ouvert	
+tuto_spot_ring|texte noch 4 gestrichelte kastchen hier coupe|affichage	TUTOA-14	ouvert	
+tuto_spot_ring|texte 少し下ける coupe|affichage	TUTOA-14	ouvert	
+dialogue:tuto_key_sheet|tuto_key_continue|affichage	TUTOA-15	ouvert	
+tab_simple_Rythme|tuto_mark|affichage	TUTOA-15	ouvert	
+tuto_panel/tab_simple_Rythme|carte du tuto etape 2/3|affichage	TUTOA-15	ouvert	
+tuto_spot_ring|cutoff|sans-aide	TUTOA-15	ouvert	
+tab_Sons|tuto_do|affichage	TUTOA-16	ouvert	
+tab_simple_Rythme|carte kit house / unduh kit house 4 mb|affichage	TUTOA-16	ouvert	
+tab_simple_Rythme|tuto_chapter_end_folded|affichage	TUTOA-16	ouvert	
+tuto_panel/tab_Sons|tuto_kit_later|affichage	TUTOA-16	ouvert	
+tuto_panel/tab_Structure|tuto_kit_later|affichage	TUTOA-16	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_kit_download|affichage	TUTOA-16	ouvert	
+tab_Sons|tuto_listen|affichage	TUTOA-17	ouvert	
+tab_simple_Rythme|pads a 200 % fx g 30 d 40|affichage	TUTOA-17	ouvert	
+tab_simple_Rythme|tuto_do|affichage	TUTOA-17	ouvert	
+tab_simple_Rythme|tuto_listen|affichage	TUTOA-17	ouvert	
+tab_Structure|tuto_listen|affichage	TUTOA-19	ouvert	
+tuto_panel/tab_Sons|tuto_mark|affichage	TUTOA-19	ouvert	
+tuto_panel/tab_simple_Rythme|bouton coupe @ 53 525|affichage	TUTOA-19	ouvert	
+tuto_panel/tab_simple_Rythme|onglet mon morceau|affichage	TUTOA-19	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_do|affichage	TUTOA-19	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_listen|affichage	TUTOA-19	ouvert	
+mission_overlay|guide_spot_close|affichage	TUTOA-19b	ouvert	
+tab_Sons|texte du tuto du bist dran / drum-machine|affichage	TUTOA-19b	ouvert	
+tuto_panel/tab_simple_Mix|tuto_do|affichage	TUTOA-19b	ouvert	
+tab_simple_Rythme|step_0|incompris	TUTOA-20	ouvert	
+tab_simple_Rythme|tuto_chapter_end_folded|incompris	TUTOA-20	ouvert	
+tab_Sons|kit acid techno laden 4 mb|rien	TUTOA-21	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_kit_download|incompris	TUTOA-21	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_kit_download|perdu	TUTOA-21	ouvert	
+tab_Sons|稍后|?finition	TUTOA-22	ouvert	
+tab_simple_Rythme|tuto_kit_download|incompris	TUTOA-22	ouvert	
+tab_Sons|tuto_kit_later|rien	TUTOA-23	ouvert	
+tab_Sons|tuto_kit_download|texte-faux	TUTOA-24	ouvert	
+tab_Sons|tuto_do|mauvais-ecran	TUTOA-25	ouvert	
+tuto_panel/tab_Sons|tuto_do|affichage	TUTOA-25	ouvert	
+tuto_spot_ring|ich mach s swing 15 %|incompris	TUTOA-25	ouvert	
+tuto_panel/tab_Sons|tuto_do|mauvais-ecran	TUTOA-26	ouvert	
+tuto_panel/tab_Structure|tuto_do|affichage	TUTOA-26	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_do|perdu	TUTOA-26	ouvert	
+tuto_panel/tab_Sons|tuto_do|perdu	TUTOA-27	ouvert	
+tuto_panel/tab_Mix|tuto_do|rien	TUTOA-29	ouvert	
+tab_Sons|step_20|affichage	TUTOA-30	ouvert	
+tab_simple_Morceau|tuto_listen|mauvais-ecran	TUTOA-32	ouvert	
+tab_simple_Rythme|tuto_listen|perdu	TUTOA-32	ouvert	
+tab_Sons|tuto_listen|?doublon de boutons	TUTOA-33	ouvert	
+tuto_panel/tab_simple_Envoyer|precedent|sans-nom	TUTOA-33	ouvert	
+tuto_panel/tab_Sons|tuto_do|texte-faux	TUTOA-34	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_listen|texte-faux	TUTOA-34	ouvert	
+tab_simple_Clavier|tuto_fold|incompris	TUTOA-35	ouvert	
+tuto_panel/tab_Mix|tuto_end_back|?liste-tronquee	TUTOA-37	ouvert	
+tuto_panel/tab_simple_Envoyer|and 1 more list ≡|incompris	TUTOA-37	ouvert	
+tuto_panel/tab_Sons|tuto_listen|affichage	TUTOA-38	ouvert	
+tuto_panel/tab_simple_Morceau|icone تابع القراءة ⌄|affichage	TUTOA-39	ouvert	
+session/tab_Structure|tuto_chapter_end_folded|texte-faux	TUTOA-41	ouvert	
+dialogue:projects|nouveau morceau guide retour mes projets|rien	TUTOA-43	ouvert	
+tab_simple_Morceau|guide a toi touche le son de la melodie|affichage	TUTOA-43	ouvert	
+tab_simple_Clavier|guide arrange les parties puis a toi touche plus tard|incompris	TUTOA-44	ouvert	
+guide_panel/tab_simple_Morceau|guide_later|texte-faux	TUTOA-45	ouvert	
+simple_tracks/tab_simple_Morceau|guide शबद सकेल यहाँ a माइनर|incompris	TUTOA-45	ouvert	
+tab_simple_Morceau|guide_open_keys|incompris	TUTOA-46	ouvert	
+tab_simple_Morceau|guide_open_melody|mauvais-ecran	TUTOA-47	ouvert	
+tab_simple_Clavier|guide_sheet|texte-faux	TUTOA-48	ouvert	
+?|guide_open_grid|incompris	TUTOA-49	ouvert	
+rhythm/tab_simple_Rythme|step_18|incompris	TUTOA-49	ouvert	
+tab_simple_Rythme|de 909-drumcomputer en de tamboerijn van de 707 ‘fx|rien	TUTOA-50	ouvert	
+tab_simple_Rythme|kies ‘dorisch een mineurtoonladder|rien	TUTOA-50	ouvert	
+tab_simple_Rythme|kit house drum machine 909 dan tamborin dari 707 “fx”|rien	TUTOA-50	ouvert	
+tuto_panel/tab_simple_Mix|tuto_do|incompris	TUTOA-50	ouvert	
+tuto_panel/tab_simple_Rythme|loop drum-nya 2 bar step 1 step drum bas studio ghost bass sesuai irama 50% grid not|rien	TUTOA-50	ouvert	
+tab_simple_Rythme|step_15|texte-faux	TUTOA-51	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_do|incompris	TUTOA-51	ouvert	
+rhythm/tab_simple_Rythme|step_1|incompris	TUTOA-53	ouvert	
+tab_Sons|step_0|perdu	TUTOA-53	ouvert	
+dialogue:tuto_key_sheet|dorian|perdu	TUTOA-54	ouvert	
+tab_simple_Rythme|tuto_do|incompris	TUTOA-54	ouvert	
+tuto_spot_ring|je le fais|lent	TUTOA-55	ouvert	
+tuto_spot_ring|onglet mix via ich mach s|sans-nom	TUTOA-55	ouvert	
+tuto_spot_ring|melodie plaits|texte-faux	TUTOA-56	ouvert	
+tab_Sons|step_15|incompris	TUTOA-57	ouvert	
+tab_simple_Rythme|step_59|incompris	TUTOA-59	ouvert	
+tab_Sons|step_63|incompris	TUTOA-60	ouvert	
+tab_simple_Rythme|techno 132 bpm tuto house en cours|perdu	TUTOA-61	ouvert	
+tab_Sons|tuto_do|texte-faux	TUTOA-62	ouvert	
+tab_Structure|tuto_show|incompris	TUTOA-62	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_do|mauvais-ecran	TUTOA-63	ouvert	
+tab_Sons|tuto_folded_text|sans-aide	TUTOA-65	ouvert	
+tab_Sons|tuto_mark|texte-faux	TUTOA-66	ouvert	
+tab_Sons|tuto_end_close|affichage	TUTOA-67	ouvert	
+share_sheet/tab_simple_Envoyer|tuto_end_folded|affichage	TUTOA-68	ouvert	
+dialogue:tuto_key_sheet|tuto_scale_Dorian|texte-faux	TUTOB-01	corrigé	TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tab_Sons|top_tempo|texte-faux	TUTOB-01	corrigé	TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tab_simple_Rythme|tuto_next|texte-faux	TUTOB-01	corrigé	TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tuto_panel/tab_Sons|tuto_next|texte-faux	TUTOB-01	corrigé	TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tuto_panel/tab_Structure|tuto_next|texte-faux	TUTOB-01	corrigé	TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+tuto_panel/tab_simple_Rythme|tuto_next|texte-faux	TUTOB-01	corrigé	TutoController.kt:384 (heardSome = u.playing…) ; Tour9TutoListenHeardNotSkippedTest
+synth/tab_Sons|tuto_roll_copy|?bouton sans effet une fois sur trois	TUTOB-02	corrigé	corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_Sons|tuto_need_folded|rien	TUTOB-02	corrigé	corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_Sons|tuto_roll_copy|rien	TUTOB-02	corrigé	corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_simple_Clavier|tuto_need_folded|rien	TUTOB-02	corrigé	corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_simple_Clavier|tuto_need|rien	TUTOB-02	corrigé	corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_simple_Clavier|tuto_roll_copy|rien	TUTOB-02	corrigé	corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tuto_panel/tab_Sons|tuto_need|rien	TUTOB-02	corrigé	corrections tour-9 D09 1dc12b717 ; T9D09CopyOneTouchTest
+tab_Sons|tuto_next_folded|texte-faux	TUTOB-03	corrigé	corrections tour-9 F032 76d693c0 ; T9L17WholeStepTest#aCymbalOnTheDropAndTheDrop2WantsBoth
+tab_Sons|tuto_show|texte-faux	TUTOB-04	corrigé	corrections tour-9 F034 e50d28b0 ; T9L17DemoShowsTheGestureTest#aFillAskingForARollShowsARoll
+tuto_panel/tab_Structure|tuto_show|incompris	TUTOB-05	corrigé	corrections tour-9 F034 t9-08 80563220f ; T9F034DemoShowsThePartMadeTest
+tab_simple_Morceau|tuto_next_big|texte-faux	TUTOB-06	corrigé	corrections tour-9 F058 7f63beaa ; Tour9TutoL5aQuotesTest
+tuto_panel/tab_simple_Clavier|tuto_next_big|texte-faux	TUTOB-06	corrigé	corrections tour-9 F058 7f63beaa ; Tour9TutoL5aQuotesTest
+tab_simple_Morceau|tuto_need|texte-faux	TUTOB-07	corrigé	corrections tour-9 F074 3a56d6e1 ; Tour9TutoL5aPartNamesTest
+tuto_panel/tab_simple_Rythme|tuto_why|sans-aide	TUTOB-08	corrigé	corrections tour-9 F065 1b0b1476 ; Tour9PlainWordsL5aTest#theAcidWordsAreExplained
+tab_simple_Rythme|bouton etape suivante →|incompris	TUTOB-09	corrigé	Tour9L13TutoOneWayOnTest#neverTwoWaysOnAndEachButtonSaysWhatItDoes (F005)
+tab_simple_Rythme|tuto_next_big|incompris	TUTOB-09	corrigé	Tour9L13TutoOneWayOnTest#neverTwoWaysOnAndEachButtonSaysWhatItDoes (F005)
+tab_Mix|tuto_show|mauvais-ecran	TUTOB-10	corrigé	Tour9L13TutoNoDemoBySurpriseTest (F010, t9-24 gestes 82-90)
+tuto_panel/tab_simple_Rythme|tuto_next_big|perdu	TUTOB-11	corrigé	Tour9L13TutoWhyTest (F009, t9-01, t9-22)
+tuto_panel/tab_simple_Rythme|tuto_why|affichage	TUTOB-11	corrigé	Tour9L13TutoWhyTest (F009, t9-01, t9-22)
+tab_simple_Morceau|tuto_need|rien	TUTOB-12	corrigé	Tour9L13TutoMineAfterPartTest (F008, t9-06)
+tuto_panel/tab_Structure|tuto_fold|affichage	TUTOB-13	corrigé	Tour9L13TutoFoldKeptTest (F001, t9-04) ; Tour9L13TutoNeverFullScreenTest
+tuto_panel/tab_Structure|tuto_next_big|affichage	TUTOB-13	corrigé	Tour9L13TutoFoldKeptTest (F001, t9-04) ; Tour9L13TutoNeverFullScreenTest
+tuto_panel/tab_simple_Rythme|tuto_text_more|affichage	TUTOB-14	corrigé	corrections tour-9 D14 ; T9ReadMoreTest (t9-05) ; Tour9L13TutoReadAllTest
+tuto_panel/tab_simple_Rythme|tuto_text_more|rien	TUTOB-14	corrigé	corrections tour-9 D14 ; T9ReadMoreTest (t9-05) ; Tour9L13TutoReadAllTest
+tab_Structure|tuto_next_big|affichage	TUTOB-15	corrigé	Tour9TutoMapInSightTest ; T9S3MapWholeTest ; T9S3MapComesBackTest
+tuto_panel/tab_simple_Morceau|tuto_text_more|affichage	TUTOB-15	corrigé	Tour9TutoMapInSightTest ; T9S3MapWholeTest ; T9S3MapComesBackTest
+dialogue:tuto_key_sheet|tuto_root_4|?décalage de mise en page	TUTOB-16	corrigé	Tour9TutoKeySheetStillTest (T25)
+tab_Sons|tuto_next_big|incompris	TUTOB-17	corrigé	Tour6TutoPanelAlreadyTest (N20, la cymbale jamais touchée)
+tab_simple_Rythme|tuto_next|incompris	TUTOB-17	corrigé	Tour6TutoPanelAlreadyTest (N20, la cymbale jamais touchée)
+tab_simple_Rythme|tuto_next_big|affichage	TUTOB-18	corrigé	Tour7TutoKitInSightTest ; Tour7TutoReadAllKitTest
+tab_simple_Rythme|tuto_next|affichage	TUTOB-18	corrigé	Tour7TutoKitInSightTest ; Tour7TutoReadAllKitTest
+tuto_panel/tab_simple_Rythme|tuto_need|mauvais-ecran	TUTOB-19	corrigé	T14N11GoToTheNamedPadTest
+rhythm/tab_Sons|tuto_next_folded|affichage	TUTOB-20	corrigé	corrections tour-9 F092
+tab_Sons|tuto_next_folded|incompris	TUTOB-21	corrigé	corrections tour-9 F091
+acid/tab_Sons|tuto_fold|incompris	TUTOB-22	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_show|incompris	TUTOB-22	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_show|mauvais-ecran	TUTOB-22	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_show|rien	TUTOB-22	ouvert	
+synth/tab_Sons|tuto_notes_left|perdu	TUTOB-24	ouvert	
+synth/tab_simple_Clavier|tuto_notes_left|affichage	TUTOB-24	ouvert	
+tab_simple_Clavier|bouton ヘース · 小節 4/8 点線の音かあと1個 もっと上 ↑|perdu	TUTOB-24	ouvert	
+tab_simple_Clavier|bouton メロティ · 小節 1/8 点線の音かあと1個 もっと下 ↓|texte-faux	TUTOB-24	ouvert	
+tab_simple_Clavier|du bist dran tippe auf die 3 langen gestrichelten noten in takt 1 und 2|affichage	TUTOB-24	ouvert	
+tab_simple_Clavier|encore 1 note en pointille plus haut ↑|affichage	TUTOB-24	ouvert	
+tab_simple_Clavier|tuto_need_folded|incompris	TUTOB-24	ouvert	
+tab_simple_Clavier|tuto_need_folded|perdu	TUTOB-24	ouvert	
+tab_simple_Clavier|tuto_notes_left|affichage	TUTOB-24	ouvert	
+tab_simple_Clavier|tuto_notes_left|sans-aide	TUTOB-24	ouvert	
+tab_simple_Clavier|tuto_notes_left|texte-faux	TUTOB-24	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_need|mauvais-ecran	TUTOB-24	ouvert	
+synth/tab_simple_Clavier|noch 9 gestrichelte noten weiter oben ↑|incompris	TUTOB-25	ouvert	
+synth/tab_simple_Clavier|quedan 5 notas punteadas mas adelante →|incompris	TUTOB-25	ouvert	
+tab_Sons|808 · takt 1/8 jeszcze 3 kropkowane nuty do dotkniecia|texte-faux	TUTOB-25	ouvert	
+tab_simple_Clavier|bouton melodia · battuta 1/8 ancora 3 note tratteggiate piu avanti → tocca qui|incompris	TUTOB-25	ouvert	
+tab_simple_Clavier|bouton اللحن · المازورة بقيت نوتتان منقطتان|incompris	TUTOB-25	ouvert	
+tab_simple_Clavier|encore 4 notes en pointille plus loin →|texte-faux	TUTOB-25	ouvert	
+tab_simple_Clavier|encore 5 notes en pointille plus haut ↑|texte-faux	TUTOB-25	ouvert	
+tab_simple_Clavier|tuto_next_big|incompris	TUTOB-25	ouvert	
+tab_simple_Clavier|tuto_next_folded|texte-faux	TUTOB-25	ouvert	
+tab_simple_Clavier|tuto_notes_left|incompris	TUTOB-25	ouvert	
+tab_simple_Clavier|↑ encore 2 notes en pointille a toucher|incompris	TUTOB-25	ouvert	
+tab_simple_Rythme|tuto_need|texte-faux	TUTOB-25	ouvert	
+tuto_panel/tab_Sons|tuto_need|texte-faux	TUTOB-25	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_need|texte-faux	TUTOB-25	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_need|texte-faux	TUTOB-25	ouvert	
+rhythm/tab_simple_Rythme|tuto_chapter_end_folded|incompris	TUTOB-26	ouvert	
+tab_Sons|das kit des assistenten fur detroit 909-snare|rien	TUTOB-26	ouvert	
+tab_Sons|step_2|texte-faux	TUTOB-26	ouvert	
+tab_Sons|tuto_need|?texte-faux ; je ne sais plus sur quel pad poser les notes	TUTOB-26	ouvert	
+tab_Sons|tuto_need|texte-faux	TUTOB-26	ouvert	
+tab_Sons|tuto_notes_left|texte-faux	TUTOB-26	ouvert	
+tab_Sons|tuto_text_more|texte-faux	TUTOB-26	ouvert	
+tab_simple_Rythme|kick / clap titres de chapitres pads drum bas studio / tepuk tangan|rien	TUTOB-26	ouvert	
+tab_simple_Rythme|pads caisse fx caisse 2 grosse caisse 1 fx|rien	TUTOB-26	ouvert	
+tab_simple_Rythme|step_12|texte-faux	TUTOB-26	ouvert	
+tab_simple_Rythme|tuto_next_big|texte-faux	TUTOB-26	ouvert	
+tab_simple_Rythme|tuto_next_folded|texte-faux	TUTOB-26	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_need|texte-faux	TUTOB-26	ouvert	
+tuto_panel/tab_simple_Rythme|step_0|texte-faux	TUTOB-26	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_do|texte-faux	TUTOB-26	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_next|incompris	TUTOB-26	ouvert	
+dialogue:tuto_chooser|tuto_style_retro_techno|incompris	TUTOB-27	ouvert	
+rhythm/tab_Sons|tuto_next_folded|sans-aide	TUTOB-27	ouvert	
+tab_simple_Rythme|tuto_next_big|sans-aide	TUTOB-27	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_need|sans-aide	TUTOB-27	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_next_big|incompris	TUTOB-27	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_next_big|sans-aide	TUTOB-27	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_next_big|incompris	TUTOB-27	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_next_big|sans-aide	TUTOB-27	ouvert	
+rhythm/tab_Sons|tuto_next_folded|incompris	TUTOB-28	ouvert	
+tab_Sons|tuto_next_big|sans-aide	TUTOB-28	ouvert	
+tab_simple_Rythme|tuto_next|sans-aide	TUTOB-28	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_next|sans-aide	TUTOB-28	ouvert	
+acid/tab_Sons|acid_step_0|affichage	TUTOB-29	ouvert	
+synth/tab_simple_Clavier|a toi touche les 2 notes en pointille de la mesure 1 elles repondent a la|affichage	TUTOB-29	ouvert	
+tab_Structure|tuto_text_more|affichage	TUTOB-29	ouvert	
+tab_simple_Morceau|tuto_need|affichage	TUTOB-29	ouvert	
+tab_simple_Rythme|tuto_need|affichage	TUTOB-29	ouvert	
+tuto_panel/tab_Structure|tuto_text_more|affichage	TUTOB-29	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_show|affichage	TUTOB-29	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_next_big|affichage	TUTOB-29	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_mark|affichage	TUTOB-29	ouvert	
+tab_simple_Envoyer|tuto_next_folded|texte-faux	TUTOB-30	ouvert	
+tuto_panel/tab_Structure|tuto_next_big|?finition	TUTOB-30	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_next_big|rien	TUTOB-30	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_next_big|affichage	TUTOB-30	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_mark|incompris	TUTOB-31	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_next_big|texte-faux	TUTOB-31	ouvert	
+dialogue:tuto_chooser|tuto_style_house|incompris	TUTOB-32	ouvert	
+dialogue:tuto_chooser|tuto_style_techno|incompris	TUTOB-32	ouvert	
+dialogue:tuto_chooser|tuto_style_techno|texte-faux	TUTOB-32	ouvert	
+tab_Structure|tuto_next_big|texte-faux	TUTOB-33	ouvert	
+tab_simple_Morceau|tuto_need|incompris	TUTOB-33	ouvert	
+tuto_panel/tab_Sons|tuto_next_big|texte-faux	TUTOB-33	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_need|incompris	TUTOB-34	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_next_big|incompris	TUTOB-34	ouvert	
+tab_Structure|tuto_need|texte-faux	TUTOB-35	ouvert	
+tuto_panel/tab_Mix|tuto_need|texte-faux	TUTOB-35	ouvert	
+tab_simple_Clavier|tuto_next|texte-faux	TUTOB-36	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_next|texte-faux	TUTOB-36	ouvert	
+dialogue:tuto_chapter_list|tuto_quit|incompris	TUTOB-37	ouvert	
+dialogue:tuto_key_sheet|tuto_root_6|affichage	TUTOB-39	ouvert	
+dialogue:tuto_key_sheet|tuto_root_9|rien	TUTOB-40	ouvert	
+tab_simple_Envoyer|tuto_next_big|texte-faux	TUTOB-41	ouvert	
+tab_simple_Envoyer|tuto_next_big|affichage	TUTOB-42	ouvert	
+tuto_panel/tab_simple_Envoyer|tuto_next_big|mauvais-ecran	TUTOB-43	ouvert	
+?|bouton bateria|affichage	TUTOB-44	ouvert	
+mission_overlay|puces de pistes acid 303 basliin basse 1 · lo-f eenvo|affichage	TUTOB-44	ouvert	
+tab_Sons|tuto_need|affichage	TUTOB-44	ouvert	
+tab_simple_Clavier|tuto_need|affichage	TUTOB-44	ouvert	
+tab_simple_Morceau|मेलोडी marimba|affichage	TUTOB-44	ouvert	
+tuto_panel/tab_simple_Rythme|tuto_mark|texte-faux	TUTOB-45	ouvert	
+tab_Sons|tuto_need|mauvais-ecran	TUTOB-46	ouvert	
+tab_simple_Clavier|tuto_need|incompris	TUTOB-47	ouvert	
+tab_simple_Rythme|tuto_need|incompris	TUTOB-48	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_need|incompris	TUTOB-49	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_need|rien	TUTOB-50	ouvert	
+session/tab_Structure|tuto_need_folded|texte-faux	TUTOB-51	ouvert	
+tab_Sons|tuto_next|incompris	TUTOB-52	ouvert	
+tab_simple_Morceau|tuto_next|mauvais-ecran	TUTOB-53	ouvert	
+tuto_panel/tab_Structure|tuto_next_big|texte-faux	TUTOB-54	ouvert	
+tab_simple_Rythme|tuto_play_mine|rien	TUTOB-56	ouvert	
+tab_Sons|tuto_show|incompris	TUTOB-57	ouvert	
+tuto_panel/tab_simple_Clavier|tuto_show|incompris	TUTOB-57	ouvert	
+tab_simple_Rythme|tuto_show|incompris	TUTOB-58	ouvert	
+tab_simple_Rythme|tuto_text_more|sans-nom	TUTOB-59	ouvert	
+tuto_panel/tab_Sons|tuto_text_more|texte-faux	TUTOB-60	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_text_more|incompris	TUTOB-61	ouvert	
+tab_Sons|sons_Acide|texte-faux	TUTOB-62	ouvert	
+tab_simple_Morceau|voir le reglage guide et touche le son de la melodie|incompris	TUTOB-62	ouvert	
+tuto_panel/tab_Sons|tuto_play_mine|affichage	TUTOB-63	ouvert	
+tuto_panel/tab_simple_Morceau|tuto_next_big|texte-faux	TUTOB-64	ouvert	
+tab_simple_Morceau|tuto_next_big|affichage	TUTOB-65	ouvert	
+tab_simple_Rythme|tuto_next_folded|sans-aide	TUTOB-66	ouvert	

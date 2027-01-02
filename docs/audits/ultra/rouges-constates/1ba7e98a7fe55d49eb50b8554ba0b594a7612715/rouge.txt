@@ -1,0 +1,5 @@
+parent: 699a9bf34060121fbde00a6aa9e2eca2d57bd03a
+test: T1812FillTest#onAnotherPadTheTutorialsFillSaysEveryBar
+rejoué : 2026-12-31, sur 699a9bf340 même, gradle-file.sh :
+- T1812FillTest#onAnotherPadTheTutorialsFillSaysEveryBar : « java.lang.AssertionError: « Remplir · 2 mesures » is not said expected:<1> but was:<0> »
+vert.xml : rejoué sur afac23d859 (code final)

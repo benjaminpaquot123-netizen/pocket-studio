@@ -1,0 +1,3 @@
+parent: 7e848b97e49e1c6f7ac3095452ca56b60814dabc
+test: P10BassoonTest#aBassoonIsNoBassInAnyLanguage
+rejoué : 2026-12-31, worktree jetable détaché à 7e848b97e, gradle-file.sh : aBassoonIsNoBassInAnyLanguage « java.lang.AssertionError: bassoons taken for a bass expected:<[]> but was:<[Fagoty, Fagotten, Fagotlar, Fagottsolo, 大管, 低音管, バスーン]> »

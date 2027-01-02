@@ -1,0 +1,4 @@
+parent: e60011931729ce7eae22f8ad5ba4a5177943a51b
+test: P09EcouteTest#aRefusedSoundIsSaid
+test: P09EcouteTest#anotherSongKeepsTheSound
+rejoué : 2026-12-30, sur le commit rouge lui-même (e600119317), avant toute correction de ce sujet : aRefusedSoundIsSaid : « java.lang.AssertionError: at « Écouter » expected:<Un appel ou une autre appli utilise le son : réessaie après.> but was:<null> » ; anotherSongKeepsTheSound : « java.lang.AssertionError: the other app's music came back in between expected null, but was:<android.media.AudioFocusRequest@42199e77> » ; vert.xml : la même classe, sur le commit vert

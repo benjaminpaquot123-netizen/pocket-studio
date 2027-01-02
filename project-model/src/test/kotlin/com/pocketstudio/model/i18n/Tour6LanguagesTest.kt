@@ -53,7 +53,8 @@ class Tour6LanguagesTest {
         I18n.lang = Lang.ES
         mapOf(
             tr("mes. %1\$d à %2\$d", 2, 5).upperShown() to "COMPASES 2 A 5", tr("Mes. %1\$d à %2\$d", 2, 5) to "Compases 2 a 5",
-            tr("Refaire mes. %1\$d-%2\$d", 5, 8) to "Rehacer compases 5-8", tr("Refaire la mes. %d", 5) to "Rehacer el compás 5",
+            // P-68, S-t17mots-3: « Refaire un passage et rétablir une action portent deux mots différents en […] espagnol ».
+            tr("Refaire mes. %1\$d-%2\$d", 5, 8) to "Regrabar compases 5-8", tr("Refaire la mes. %d", 5) to "Regrabar el compás 5",
             tr("Coller mes. %d", 3) to "Pegar compás 3",
         ).forEach { (got, want) -> if (got != want) wrong += "es: « $got », not « $want »" }
         I18n.lang = Lang.TR

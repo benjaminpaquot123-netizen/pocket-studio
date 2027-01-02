@@ -1,6 +1,7 @@
 package com.pocketstudio.app.library
 
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -90,5 +91,30 @@ class MySoundsScreenTest {
         compose.onNodeWithTag("library_mine_delete_confirm").performClick()
         compose.waitForIdle()
         assertEquals(listOf("a1"), deleted)
+    }
+
+    /**
+     * A9 (audit remix 1215): a piece cut from a song says which one under its name (« de Chanson B »),
+     * its name shown without the song; a sound kept before (no song remembered) is shown as it was.
+     */
+    @Test
+    fun aKeptPieceSaysWhichSongItComesFrom() {
+        val piece = MySound(
+            "c3", "Voix · Chanson B", "vocal", "c3.wav", seconds = 2.0, bpm = 98.0, origin = "Chanson B",
+            setId = "setB", start = 48_000L, end = 144_000L,
+        )
+        assertEquals("de Chanson B · 98 BPM · 2.0 s", mySoundDetails(piece).replace(',', '.'))
+        assertTrue(!mySoundDetails(voice).contains("de "))
+        compose.setContent {
+            PocketStudioTheme {
+                LibraryScreen(LibraryUi(PacksUi(), target = "le pad 1 (Kick)", startKind = "vocal", mine = listOf(piece, voice)), LibraryActions())
+            }
+        }
+        // The old sound's name is whole, nothing said of a song; the piece is in its song's folder (Lot C).
+        compose.onNode(hasText("Voix · Ma chanson") and hasText("de ", substring = true).not()).assertExists()
+        compose.onNodeWithTag("library_mine_folder_Chanson B").performScrollTo().performClick()
+        compose.waitForIdle()
+        // The piece's tile: « Voix » alone as its name, « de Chanson B » under it.
+        compose.onNode(hasText("Voix") and hasText("À moi · de Chanson B", substring = true)).assertExists()
     }
 }

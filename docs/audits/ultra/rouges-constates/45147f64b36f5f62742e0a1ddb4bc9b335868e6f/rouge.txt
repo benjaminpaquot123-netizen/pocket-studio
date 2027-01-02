@@ -1,0 +1,33 @@
+com.pocketstudio.app.rhythm.P14KeptLevelTest#aPacksInstrumentKeepsTheVolumeISet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theTrackTakesTheNameOfMySound : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theMessageAboutTheNoteGoesOnceTheNoteIsSet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theVolumeOfADeletedTrackStaysGone : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#keepingASoundDoesNotLoseTheVolumeISet : ROUGE
+java.lang.AssertionError: expected:<0.37> but was:<0.6>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:577)
+	at org.junit.Assert.assertEquals(Assert.java:701)
+	at com.pocketstudio.app.rhythm.P14KeptLevelTest.keepingASoundDoesNotLoseTheVolumeISet(P14KeptLevelTest.kt:181)
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#aLibrarySoundAlsoKeptKeepsTheVolumeISet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theMessageAboutTheNoteGoesWithItsTrack : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#anotherSampledSoundKeepsTheVolumeISet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theVolumeOfAKeptSoundGoesWithIt : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theMessageAboutTheNoteDoesNotFollowOntoAnotherTrack : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#anotherSynthSoundKeepsTheVolumeISet : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theVolumeISetComesBackAfterAnUndo : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#theVolumeOfAKeptSoundAlreadyThereGoesWithIt : VERT
+
+com.pocketstudio.app.rhythm.P14KeptLevelTest#aVolumeNeverSetIsTheSoundsOwn : VERT

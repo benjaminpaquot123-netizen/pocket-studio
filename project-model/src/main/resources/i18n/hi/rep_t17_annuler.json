@@ -1,0 +1,13 @@
+{
+  "« %1$s » est sur le pad %2$d, à la place de « %3$s ».": "“%1$s” पैड %2$d पर है, “%3$s” की जगह।",
+  "« %1$s » rejoue dans « %2$s ».": "“%1$s” “%2$s” में फिर से बज रहा है।",
+  "« %1$s » ne joue plus dans « %2$s ».": "“%1$s” अब “%2$s” में नहीं बजता।",
+  "Courbe retirée.": "कर्व हटा दिया।",
+  "Courbe effacée.": "कर्व खाली कर दिया।",
+  "Fait : kit %s. Tes sons sont restés sur leurs pads.": "हो गया: किट %s। तुम्हारे अपने साउंड अपने पैड पर ही हैं।",
+  "Notes effacées : %d": "मिटाए गए नोट: %d",
+  "Volumes remis au départ.": "आवाज़ फिर शुरुआत जैसी।",
+  "Nouveau pattern : il remplace l'ancien.": "नया पैटर्न: यह पुराने की जगह आ गया।",
+  "Ce son ne joue pas dans « %1$s » : tu l'écoutes dans « %2$s ».": "यह साउंड “%1$s” में नहीं बजता: तुम इसे “%2$s” में सुन रहे हो।",
+  "Enregistrer les mouvements de réglage": "नॉब की हरकतें रिकॉर्ड करो"
+}

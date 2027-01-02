@@ -1,14 +1,12 @@
 package com.pocketstudio.ui
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -29,6 +27,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.max
 
@@ -48,15 +47,19 @@ import kotlin.math.max
  */
 @Stable
 class PadLight internal constructor(private val scope: CoroutineScope) {
-    internal val ripple = Animatable(1f)
+    internal val ripple = mutableFloatStateOf(1f)
     internal val at = mutableStateOf(Offset.Unspecified)
+    private var rippling: Job? = null
 
     /** A finger came down at [position] (in the pad): the 200 ms ripple. */
     fun touch(position: Offset) {
         at.value = position
-        scope.launch {
-            ripple.snapTo(0f)
-            ripple.animateTo(1f, tween(RIPPLE_MS, easing = LinearEasing))
+        rippling?.cancel()
+        ripple.floatValue = 0f
+        rippling = scope.launch {
+            // Report 0.22.1: in steps of awaitMovingFrame (about 30 a second), not at every frame.
+            val start = withFrameNanos { it }
+            while (ripple.floatValue < 1f) withMovingFrame { t -> ripple.floatValue = ((t - start) / 1e6f / RIPPLE_MS).coerceIn(0f, 1f) }
         }
     }
 
@@ -92,12 +95,8 @@ fun Modifier.padLight(
     /** Lot B3: how loud the pad sounds now (0..1, read when drawn); null: its light stays full while it plays. */
     level: (() -> Float)? = null,
 ): Modifier {
-    val lit = animateFloatAsState(
-        if (playing) 1f else 0f,
-        tween(if (playing) PadLight.LIGHT_IN_MS else PadLight.LIGHT_OUT_MS),
-        label = "pad-light",
-    )
-    val veiled = animateFloatAsState(if (veil) 1f else 0f, tween(if (veil) PadLight.LIGHT_IN_MS else PadLight.LIGHT_OUT_MS), label = "pad-veil")
+    val lit = rememberMovingFade(if (playing) 1f else 0f, PadLight.LIGHT_IN_MS, PadLight.LIGHT_OUT_MS)
+    val veiled = rememberMovingFade(if (veil) 1f else 0f, PadLight.LIGHT_IN_MS, PadLight.LIGHT_OUT_MS)
     val touch = if (!touchable) Modifier else Modifier.pointerInput(light) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
@@ -159,7 +158,7 @@ fun Modifier.padLight(
             }
             val v = veiled.value
             if (v > 0.004f) drawRoundRect(veilBrush, size = Size(w, h), cornerRadius = round, alpha = v)
-            val t = light.ripple.value
+            val t = light.ripple.floatValue
             val from = light.at.value
             if (t < 1f && from.isSpecified) {
                 drawCircle(Color.White.copy(alpha = 0.28f * (1f - t)), rippleMax * (0.15f + 0.85f * t), from)

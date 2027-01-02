@@ -75,7 +75,10 @@ class MicroReel(private val context: Context) : Micro {
 }
 
 /** The engine's preview player for the sweep (the Guide's « Écouter » plays its sounds the same way), and the music volume. */
-class HautParleurReel(private val context: Context) : HautParleur {
+class HautParleurReel(private val context: Context, carnet: Carnet? = null) : HautParleur {
+    /** D25: the robot's own volume written in the run's logbook (BenStudio Test's, unless one is given). */
+    private val suivi by lazy { SuiviVolume(carnet ?: Robot.carnet(context)) { context.getSystemService(AudioManager::class.java)?.let(::lire) } }
+
     private var stems: NativeStems? = null
 
     /** Benjamin's own volume, kept on disk until put back: BenStudio Test killed in a sound, the next run puts back his, not its 60 %. */
@@ -111,16 +114,28 @@ class HautParleurReel(private val context: Context) : HautParleur {
 
     override fun reglerVolume() {
         val audio = context.getSystemService(AudioManager::class.java) ?: return
+        val avant = lire(audio)
+        // The start's volume first when the run opens on a microphone listening.
+        runCatching { suivi.relever() }
         if (!volumeFile.isFile) runCatching { volumeFile.parentFile?.mkdirs(); volumeFile.writeText(audio.getStreamVolume(AudioManager.STREAM_MUSIC).toString()) }
         val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
         audio.setStreamVolume(AudioManager.STREAM_MUSIC, (max * VOLUME).roundToInt(), 0)
+        runCatching { suivi.robot(SuiviVolume.ROBOT_REGLE, lire(audio), avant) }
     }
 
     override fun remettreVolume() {
         val audio = context.getSystemService(AudioManager::class.java) ?: return
-        runCatching { volumeFile.readText().trim().toInt() }.getOrNull()?.let { audio.setStreamVolume(AudioManager.STREAM_MUSIC, it, 0) }
+        runCatching { volumeFile.readText().trim().toInt() }.getOrNull()?.let {
+            audio.setStreamVolume(AudioManager.STREAM_MUSIC, it, 0)
+            runCatching { suivi.robot(SuiviVolume.ROBOT_REMIS, lire(audio)) }
+        }
         volumeFile.delete()
     }
+
+    private fun lire(audio: AudioManager) = Appli.Volume(
+        audio.getStreamVolume(AudioManager.STREAM_MUSIC), audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC),
+        muet = runCatching { audio.isStreamMute(AudioManager.STREAM_MUSIC) }.getOrDefault(false),
+    )
 
     private companion object {
         /** 60 % of the music volume: loud enough over a quiet room, under the speaker's own limiter. */

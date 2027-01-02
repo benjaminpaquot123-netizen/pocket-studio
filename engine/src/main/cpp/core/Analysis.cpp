@@ -97,7 +97,10 @@ public:
         double bpm = 60.0 / period;
         while (bpm < 70.0) bpm *= 2.0;
         while (bpm >= 180.0) bpm *= 0.5;
-        r.bpm = static_cast<float>(std::round(bpm * 10.0) / 10.0);
+        // To the hundredth: a tenth puts a beat laid on it an eighth of a second away by the end of the
+        // song (C18-remix-193). So close to a whole tempo, it is that one.
+        const double whole = std::round(bpm);
+        r.bpm = static_cast<float>(std::fabs(bpm - whole) < 0.02 ? whole : std::round(bpm * 100.0) / 100.0);
         r.confidence = static_cast<float>(agree) / static_cast<float>(gaps) * strength_;
         // Phase of the longest run's grid, moved back to the first beat of the song.
         const double intercept = (longest->sy - period * longest->sx) / longest->n;

@@ -1,0 +1,3 @@
+parent: 9f0c9095e22707b92cb30c58e0210e275a57dedb
+test: P09KitsTest#theNextPicturesOfADemonstrationTouchedStayAway
+rejoué : 2026-12-31, sur le commit rouge lui-même, la classe entière : 22 tests, 1 rouge : java.lang.AssertionError: shown expected:<120.0> but was:<78.0> ; vert.xml : la même classe, avec le code du commit vert

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.T1812AllPadsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-31T10:42:47.005Z" hostname="vm" time="8.596">
+  <properties/>
+  <testcase name="theChipOpensTheGridBothWays" classname="com.pocketstudio.app.rhythm.T1812AllPadsTest" time="7.475"/>
+  <testcase name="allPadsOpenTheFoldedGrid" classname="com.pocketstudio.app.rhythm.T1812AllPadsTest" time="0.484"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1812AllPadsTest.allPadsOpenTheFoldedGrid
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

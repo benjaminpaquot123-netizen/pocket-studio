@@ -32,6 +32,28 @@ class Tour6TutoLongPressMenuWordsTest {
         assertTrue("${bad.size} steps that say two gestures:\n" + bad.joinToString("\n"), bad.isEmpty())
     }
 
+    /**
+     * Tour 9, T6 (ch3 « Doux »): the step said « Doux » without the gesture that opens it; the long press was only in the
+     * « why », folded. Every step of every course that names a hit menu's choice says « appui long » in its own words.
+     */
+    @Test
+    fun everyMenuChoiceStepSaysTheLongPressItself() {
+        val bad = ArrayList<String>()
+        var seen = 0
+        for (style in TutoCourse.STYLES) {
+            val course = TutoCourse.of(style) ?: continue
+            for (s in course.chapters.flatMap { it.steps }) {
+                for (fr in listOfNotNull(s.text, s.textPro).filter { it.isNotEmpty() && MENU.containsMatchIn(it) }) {
+                    seen++
+                    if ("appui long" !in fr) bad += "fr $style ${s.id}: no « appui long » in: $fr"
+                    for (lang in Lang.entries - Lang.FR) if (I18n.table(lang)[fr].isNullOrBlank()) bad += "${lang.code} $style ${s.id}: no translation"
+                }
+            }
+        }
+        assertTrue("steps met: $seen", seen >= 7)
+        assertTrue("${bad.size} steps that name a menu choice without its long press:\n" + bad.joinToString("\n"), bad.isEmpty())
+    }
+
     companion object {
         val MENU = Regex("« (Doux|Moyen|Fort|Roulement|Triolet) »")
         val TWO_GESTURES = Regex("""si elles? (est|sont) vides?|une fois (le coup )?posé|touche la dernière case|touche-les d'abord""")

@@ -36,6 +36,9 @@ class ComposeRuleDriver(private val compose: ComposeTestRule) : JourneyDriver {
         } while (System.currentTimeMillis() < end)
     }
 
+    override fun enabled(tag: String): Boolean =
+        compose.onAllNodesWithTag(tag).fetchSemanticsNodes().lastOrNull()?.config?.contains(SemanticsProperties.Disabled) == false
+
     override fun tags(pattern: Regex): List<String> =
         compose.onAllNodes(SemanticsMatcher("tag matches $pattern") { n -> n.config.getOrNull(SemanticsProperties.TestTag)?.matches(pattern) == true }, useUnmergedTree = true)
             .fetchSemanticsNodes().mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }

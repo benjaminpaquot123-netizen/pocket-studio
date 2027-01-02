@@ -35,9 +35,11 @@ class Lot6UiShareLevelTest {
     private val base = ShareSheetUi(name = "Nuit trap", seconds = 150, parts = 4, checks = emptyList(), projectName = "Nuit trap")
 
     // Tour 6, seat A c / control Ac-2 (E1): the Mode simple says the file's level as Pro does, same words, same number.
-    private fun expected(v: Double): String {
+    // Tour 9, F121: the words are the share sheet's own (shareLevelWords: « −14 LUFS, le niveau de Spotify et YouTube »).
+    private fun expected(v: Double, aimed: Boolean = true): String {
         I18n.lang = Lang.FR
-        return tr("Volume : %s, %s", String.format(Lang.FR.locale, "%.1f", v).replace('-', '−'), Loudness.describe(v))
+        // Lot P-03, V2-199 (« je vois le mot « visé », ou la valeur mesurée »): it read « Volume : … ».
+        return tr(if (aimed) "Volume visé : %1\$s, %2\$s" else "Volume : %s, %s", String.format(Lang.FR.locale, "%.1f", v).replace('-', '−'), shareLevelWords(v, null))
     }
 
     @Test
@@ -54,7 +56,7 @@ class Lot6UiShareLevelTest {
 
     @Test
     fun withoutATargetTheSimpleLevelIsWhatIsHeard() {
-        assertEquals(expected(-14.0), said(base.copy(lufs = -14.0, exportLufs = null)))
+        assertEquals(expected(-14.0, aimed = false), said(base.copy(lufs = -14.0, exportLufs = null)))
     }
 
     @Test

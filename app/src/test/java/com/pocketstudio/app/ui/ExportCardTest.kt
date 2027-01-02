@@ -44,10 +44,10 @@ class ExportCardTest {
         compose.onNodeWithTag("export_fade_Short").assertIsSelected()
         compose.onNodeWithTag("export_format_M4a").assertIsDisplayed()
         compose.onNodeWithTag("export_format_Wav").assertIsSelected()
-        // Separate tracks, FLAC and MIDI are under « Avancé », folded.
+        // Separate tracks and FLAC are under « Avancé », folded; the MIDI file is in sight (F36, SEA-86).
         compose.onNodeWithTag("export_what_Stems").assertDoesNotExist()
         compose.onNodeWithTag("export_format_Flac").assertDoesNotExist()
-        compose.onNodeWithTag("export_midi").assertDoesNotExist()
+        compose.onNodeWithTag("export_midi").assertIsDisplayed()
         compose.onNodeWithTag("export_advanced").performClick()
         compose.onNodeWithTag("export_what_Stems").assertIsDisplayed()
         compose.onNodeWithTag("export_format_Flac").assertIsDisplayed()

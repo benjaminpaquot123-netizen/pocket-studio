@@ -749,8 +749,8 @@
    "stage": 3,
    "target": "bass",
    "kind": "review",
-   "title": "La basse : ses effets",
-   "why": "Écoute la basse avec et sans ses effets, au même volume : garde ce qui la rend plus présente.",
+   "title": "La basse : Growl",
+   "why": "Une basse qui grogne : saturée jusqu'au métal et écrasée en trois bandes, grasse comme en dubstep.",
    "when": "Une fois le son et le motif posés.",
    "howMuch": "Point de départ, puis écoute : la basse au même volume avec et sans.",
    "howOften": "Une chaîne pour tout le morceau.",
@@ -770,19 +770,30 @@
      }
     },
     {
-     "id": "grain",
-     "label": "Un peu de grain",
-     "why": "Une saturation légère : on l'entend aussi sur un téléphone.",
-     "value": "Drive 25 %",
+     "id": "cleaner",
+     "label": "Moins sale",
+     "why": "Plus de rondeur, moins de grain.",
      "action": {
-      "type": "insert",
-      "effect": "SATURATION",
+      "type": "nudge",
+      "effect": "DISTORTION",
+      "param": 0,
+      "delta": -0.15
+     }
+    },
+    {
+     "id": "dirtier",
+     "label": "Plus sale",
+     "why": "Plus de grain : elle perce sur un téléphone.",
+     "action": {
+      "type": "nudge",
+      "effect": "DISTORTION",
+      "param": 0,
+      "delta": 0.1,
       "params": [
-       0.25,
-       1.0,
-       1.0,
-       0.7,
-       1.0
+       0.3,
+       0.5,
+       0.3,
+       0.6
       ]
      }
     }
@@ -1353,12 +1364,13 @@
    "title": "Qu'est-ce qui rend ce Drop à toi ?",
    "why": "Un détail à toi par partie : un son, un cri, un silence, un fill. Le Guide propose, c'est toi qui tranches.",
    "simpleTitle": "Ta touche à toi",
-   "simpleWhy": "Un détail qui ne vient que de toi.",
+   "simpleWhy": "Choisis l'un des trois et mets-le dans ton morceau. Un fill, c'est un petit roulement de batterie qui annonce la suite.",
    "proposals": [
     {
      "id": "fill",
      "label": "Un fill à moi",
      "why": "Un roulement que tu tapes toi-même.",
+     "simpleWhy": "Tape quelques coups de plus à la fin d'une partie.",
      "action": {
       "type": "open",
       "spot": "rhythm.pattern"
@@ -1627,19 +1639,19 @@
    ],
    "proposals": [
     {
-     "id": "keep",
-     "label": "Garder ces places",
-     "why": "Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.",
-     "action": {
-      "type": "keep"
-     }
-    },
-    {
      "id": "place",
      "label": "Placer pour moi",
      "why": "Le grave au centre, le reste un peu écarté.",
      "action": {
       "type": "pans"
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Garder ces places",
+     "why": "Si les pistes sont déjà placées, écoute-les au casque : c'est réglé.",
+     "action": {
+      "type": "keep"
      }
     }
    ],

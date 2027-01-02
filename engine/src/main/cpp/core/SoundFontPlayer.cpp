@@ -105,6 +105,12 @@ void SoundFontPlayer::allNotesOff() {
     if (instance_) tsf_note_off_all(instance_);
 }
 
+void SoundFontPlayer::drop() {
+    allNotesOff();
+    if (!instance_) return;
+    for (int i = 0; i < instance_->voiceNum; ++i) tsf_voice_kill(&instance_->voices[i]);
+}
+
 void SoundFontPlayer::renderSpan(float* left, float* right, int frames) {
     const TSFOutputMode mode = right ? TSF_STEREO_INTERLEAVED : TSF_MONO;
     // The mode is a plain field (no allocation): a voice's pan was set at its note-on either way.

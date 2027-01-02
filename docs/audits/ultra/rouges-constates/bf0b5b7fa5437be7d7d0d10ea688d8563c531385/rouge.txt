@@ -1,0 +1,3 @@
+parent: b79d728304c77fb2b131ba666c0cb1ab1a037014
+test: P68BoucleArabeTest#theLoopIsNeverTheRepetition
+rejoué : 2026-12-31, le test seul sur le parent, gradle-file.sh : « org.junit.ComparisonFailure: another word for a loop expected:<[]> but was:<[ar/browser: « Boucle Acid 303 » → « لوب Acid 303 » ar/browser: « Boucle de basse » → « لوب باس » ar/browser: « Boucle de kick » → « لوب كيك » ar/c18t_09: « Pas la place pour une boucle d'un temps entre les bouts voisins. »  » ; vert.xml : le même test sur bf0b5b7fa5437be7d7d0d10ea688d8563c531385

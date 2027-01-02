@@ -2,6 +2,8 @@ package com.pocketstudio.app.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertContentDescriptionEquals
@@ -223,6 +225,36 @@ class TopBarTest {
         show(360, scene = SceneChipUi(2, listOf("A · Intro", "B · Couplet", "C · Refrain")))
         compose.onNodeWithTag("top_project_line").assertDoesNotExist()
         compose.onNodeWithText("Mon morceau de dubstep").assertIsDisplayed()
+    }
+
+    /**
+     * Report 0.22.1: on Sons (a scene chip, « Pro », ↶ ↷ at the thumb) « House 3 · ✓ Sauvegardé · Pro » took a line of its
+     * own above the buttons, Structure kept one row. ↶ not shown up here gives its room: one row, the name in it.
+     */
+    @Test
+    fun withUndoAtTheThumbTheSoundsBarKeepsOneRow() {
+        var w by androidx.compose.runtime.mutableIntStateOf(392)
+        compose.setContent {
+                PocketStudioTheme {
+                    Box(Modifier.width(w.dp)) {
+                        TopBar(
+                            TopBarUi(
+                                projectName = "House 3", playing = false, canUndo = true, canRedo = true, saved = true, mode = false, undoAtThumb = true,
+                                scene = SceneChipUi(2, listOf("A · Intro", "B · Couplet", "C · Drop")),
+                            ),
+                            TopBarActions(),
+                        )
+                    }
+                }
+        }
+        for (width in listOf(392, 411)) {
+            w = width
+            compose.waitForIdle()
+            compose.onNodeWithTag("top_project_line").assertDoesNotExist()
+            compose.onNodeWithText("House 3").assertIsDisplayed()
+            compose.onNodeWithTag("top_scene").assertIsDisplayed()
+            compose.onNodeWithTag("top_play").assertIsDisplayed()
+        }
     }
 
     /** Tour 5, moyens M2: during a take on the song both ▶ show ■ and say « Arrêter » (a touch on either stops). */

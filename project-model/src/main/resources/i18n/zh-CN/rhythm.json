@@ -16,7 +16,6 @@
   "%d demi-tons": "%d 个半音",
   "%d mes.": "%d 小节",
   "%d tranches → pads %d à %d (Annuler possible)": "%d 个切片 → 打击垫 %d 到 %d（可撤销）",
-  "%s (synthétisé)": "%s（合成）",
   "%s demi-tons": "%s 个半音",
   "+%d demi-ton": "+%d 个半音",
   "+%d demi-tons": "+%d 个半音",
@@ -164,12 +163,13 @@
   "Rumble": "Rumble",
   "Place du coup %d": "第 %d 下的声像",
   "Place du pad": "打击垫声像",
-  "Pad %d : qu'est-ce que tu mets dessus ?": "打击垫 %d：放什么上去？",
   "Maintenant : %s": "现在：%s",
   "Enregistrement… %s s": "录音中… %s 秒",
   "Sons de l'appli": "应用内音色",
   "Régler": "设置",
   "Touche : jouer · appui long : changer": "点按：演奏 · 长按：更换",
   "Moins de pads": "减少打击垫",
-  "Plus de pads": "增加打击垫"
+  "Plus de pads": "增加打击垫",
+  "G 30, D 45 : le son du pad est placé à gauche ou à droite.": "左 30、右 45：打击垫的声音放在左边或右边。",
+  "FX : le pad a ses propres effets.": "FX：打击垫有自己的效果。"
 }

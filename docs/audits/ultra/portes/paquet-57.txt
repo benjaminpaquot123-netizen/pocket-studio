@@ -105,3 +105,11 @@ filtre: p 23 P23ImportSheetTest
 filtre: p 23 P23RemixPageTest
 filtre: p 23 P23SongLoadTest
 filtre: p 23 P23WorkshopTest
+zone: p 20 474b184249840754938971b62c2660da89016dfe
+filtre: p 20 P20BigPadsEmptyTest
+filtre: p 20 P20ChallengePanelTest
+filtre: p 20 P20FullPadsTest
+filtre: p 20 P20HelpLabelsTest
+filtre: p 20 P20MixFaderTest
+filtre: p 20 P20TakeBackTest
+filtre: p 20 P20TakeKeptTest

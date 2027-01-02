@@ -80,7 +80,7 @@ chemin: Remix, supprimer une chanson | test: P23RemixPageTest#theWindowNamesTheC
 - `C18tN4ImportTempoTest` : la ligne des pistes vides s'ajoute aux lignes sur la chanson ; le test ne regarde que celles-ci. Phrase qui ajoute la ligne : « Je touche « Mettre dans mon projet » : un message dit combien de pistes vides sont retirées. » (V1-225).
 
 ## Vérifications de fin
-- Sur `81036b77da` : tous les tests `app.remix.*`, `*P23*`, `*P58*`, `*RepGel*` : 344 classes, 1 442 tests, 7 rouges, tous déjà rouges sur la base (liste plus bas).
+- Sur `81036b77da` : tous les tests `app.remix.*`, `*P23*`, `*P58*`, `*RepGel*` : 344 classes, 1 442 tests, 7 rouges, tous déjà rouges sur la base : `BoutStaysUntilPlacedTest#refusedTwiceStaysOnePiece`, `CutShelfWiredTest#openingKeepsNothingUntilSent`, `P49CutAskTest` (deux tests), `PieceSheetTest#deletingAPieceASongUsesTakesNothingOutOfTheSong`, `RetouchAsksTest#aPieceThatServesElsewhereSaysSoAndUpdatesItsPadsOnAsk`, `ShelfUndoTest#anotherPieceAfterASendKeepsTheFirst`.
 - Avant cela, sur `43b7d1f763`, grand passage plus large (avec P44, P47, P55, P57, P14 et les anciens tests des autres fichiers touchés) : 1 754 tests, 10 rouges, tous déjà rouges sur la base. Les classes hors de `app.remix` n'ont pas été rejouées depuis, sauf celles de la ligne du dessus et de la garde. Le code changé depuis : des noms de variables dans `DefaultNames.kt`, des guillemets italiens, et le nom du bout porté dans `WorkshopScreen.kt`.
 - `:project-model:test` en entier sur `81036b77da` : 2 748 tests, 1 rouge, `I18nCatalogTest#noTranslationIsLeftUnused`, déjà rouge sur la base.
 - `scripts/bench/garde-transverse.sh` sur `81036b77da` : partie appli verte (48 classes, 757 tests) ; partie langues rouge par ce seul même test.

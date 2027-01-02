@@ -25,3 +25,25 @@ rouge constaté : c8ace51178b95834b29674a8932c4782821e41e2 : rejoué sur fb7b1f1
 
 
 Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `a66269450c84332350e34813806156e4f9aeff50`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **rep-gel-2** : lot 6b6303a8c6 + relais 5d13e48384 → 8717a8039a
+> - Vérifié : code du lot ; aucun fichier commun. Les noms « pad A3 » concordent avec ceux de p-48 (`padSaid`). Les 9 clés « pad live » retirées ne servent plus.
+> - Mineur, antérieur aux relais (déjà dans eq/rep-gel) : `app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt:63` annonce encore « … est sur le pad live 1 » alors que l'appli dit « pad A1 ». `PaquetsTest.kt:334` et `SimuBenjaminTest.kt:496` l'exceptent, donc aucun test ne le signalera.
+> - Non vérifié : compilation, tests, rendu.
+> - Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Commun aux six**
+> - `git show --remerge-diff` est vide partout : chaque relais est exactement la fusion automatique, sans conflit ni retouche à la main.
+> - Fichiers de chaque lot comparés entre sa tête et eq/p-23 (hors i18n) : seuls `CountWordsTest.kt` (p-48, p-25) et `CutModel.kt` (p-25) diffèrent. Les deux s'expliquent par l'autre lot ; rien n'est perdu.
+> - garde-classes.txt : 68 lignes, aucun doublon, identique de eq/rep-gel à eq/p-23 et à eq/paquet-57.
+> - i18n, 14 langues : aucun doublon de clé ajouté par les relais. Je n'ai vu aucune clé retirée encore employée par le code ou attendue par un test.
+> - Aucune déclaration publique ou interne de premier niveau en double dans un même paquet Kotlin (4057 fichiers, script maison).
+> - Textes cités par les consignes de BenStudio Test : aucun texte ne devient introuvable dans l'appli entre eq/rep-gel et eq/p-23 (contrôle approché de `PaquetsTest`).
+
+Verdict : 0 bloquant, 0 grave

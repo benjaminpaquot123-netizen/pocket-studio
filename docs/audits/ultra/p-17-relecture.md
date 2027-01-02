@@ -51,3 +51,26 @@ rouge constaté : 54604c2c2a9273ed95919b3ba2c2cc3baf2ad469 : rejoué sur 542f14c
 rouge constaté : 83bab679ef73c342194a3950050768e413d5c24e : rejoué sur ee5c5c237ba53ed827318809b4c1c51fd8b1d34c : P17NoNotesYetTest#aPartWithA303LineIsNotSaidEmpty : java.lang.AssertionError: [A  ·  pas encore de notes] expected:<[]> but was:<[A  ·  pas encore de notes]>
 
 Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `2367bf566767b71f7904ed1d2103073ec6d64a26`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **p-17** : lot a95b355824 + relais 8717a8039a → cfe2738232
+> - Vérifié : diff du code. Seuls fichiers communs : les 14 `song.json`, avec les retraits des deux côtés présents. `timelineActions(rows, p, actions)` : un seul appelant, à jour (`TimelineScreen.kt:1872`).
+> - `songCurve`, dont dépend `partFades`, n'est modifiée par aucun autre lot.
+> - Mineur : `clipPreviewInSteps` (`project-model/.../Scenes.kt:545`) n'est plus appelée que par des tests ; code mort laissé par le lot.
+> - Non vérifié : compilation, tests, dessin des aperçus ; tests du lot pas lus en détail.
+> - Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Commun aux six**
+> - `git show --remerge-diff` est vide partout : chaque relais est exactement la fusion automatique, sans conflit ni retouche à la main.
+> - Fichiers de chaque lot comparés entre sa tête et eq/p-23 (hors i18n) : seuls `CountWordsTest.kt` (p-48, p-25) et `CutModel.kt` (p-25) diffèrent. Les deux s'expliquent par l'autre lot ; rien n'est perdu.
+> - garde-classes.txt : 68 lignes, aucun doublon, identique de eq/rep-gel à eq/p-23 et à eq/paquet-57.
+> - i18n, 14 langues : aucun doublon de clé ajouté par les relais. Je n'ai vu aucune clé retirée encore employée par le code ou attendue par un test.
+> - Aucune déclaration publique ou interne de premier niveau en double dans un même paquet Kotlin (4057 fichiers, script maison).
+> - Textes cités par les consignes de BenStudio Test : aucun texte ne devient introuvable dans l'appli entre eq/rep-gel et eq/p-23 (contrôle approché de `PaquetsTest`).
+
+Verdict : 0 bloquant, 0 grave

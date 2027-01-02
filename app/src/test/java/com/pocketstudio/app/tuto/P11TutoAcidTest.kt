@@ -261,16 +261,18 @@ internal class P11TutoAcidTest : P11Tuto() {
     @Test
     fun aLineTheButtonWroteIsShownOverWithoutAWord() {
         val c = at303("acid_house", TutoLevel.Facile)
+        // Read now: once the line is there, there is nothing left to ask.
+        val line = asked(c).steps
         open(c)
         touchWrite()
         settle()
         touchWrite()
         assertEquals("witness: the second touch invents a line", 1, random)
-        assertNotEquals("witness: it is not the one asked", asked(c).steps, flow.value.acid.steps)
+        assertNotEquals("witness: it is not the one asked", line, flow.value.acid.steps)
         c.showMe()
         settle()
         assertFalse("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
-        await("the line asked is shown") { c.u.demo == null && flow.value.acid.steps == asked(c).steps }
+        await("the line asked is shown") { c.u.demo == null && flow.value.acid.steps == line }
     }
 
     /** S-n11-3: a cell to empty of the second bar is said as its card is titled (« Mesure 2 · case 3 »), never « n° 19 ». */

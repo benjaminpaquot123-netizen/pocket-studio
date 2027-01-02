@@ -126,3 +126,9 @@ filtre: p 26 P26PadSoundCardTest
 filtre: p 26 P26TakeLineTest
 filtre: p 26 P26WizardGuideTest
 correction: 3ddf059ce04bea7dd6af778e9058e4598fdbaf07 durations of the package's new test classes, unstable tests noted
+zone: p 21 48a028432de46e24a1ca0100157a17c790bfc30e
+filtre: p 21 P21GuidePanelTest
+filtre: p 21 P21TrackSheetTest
+filtre: p 21 P21SoundBackTest
+filtre: p 21 P21SceneVoiceTest
+filtre: p 21 C18t08GuidePanelTest

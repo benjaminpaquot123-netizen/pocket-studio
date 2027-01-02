@@ -351,6 +351,9 @@ private const val TRIES = 80
 /** What a label lying whole on another labelled control is worth in distance: it goes that much further out rather. */
 private val OVER = 60.dp
 
+/** The part of another labelled control a label may cover and still count as beside its own: its corner. */
+private const val CORNER = 0.13f
+
 /** The « ? » of the help strip. */
 private const val HELP_BUTTON = "help_labels_button"
 
@@ -504,7 +507,10 @@ fun HelpLabelsOverlay(registry: SpotRegistry, hide: () -> Unit, reportBug: (() -
                 var ends = 0
                 controls.forEachIndexed { j, o ->
                     if (j != i && o.overlaps(c)) {
-                        over += o.intersect(c).let { it.width * it.height }
+                        val hidden = o.intersect(c).let { it.width * it.height }
+                        over += hidden
+                        // More than a corner of a small button (REC beside « Mes projets »): another place first.
+                        if (hidden > CORNER * o.width * o.height) ends++
                         // A wide bar's words start at its end (the Guide's): a label there only when nowhere else will do.
                         val edge = o.height * 0.3f - 3.dp.toPx()
                         if (o.width > 3 * o.height && c.bottom > o.top + edge && c.top < o.bottom - edge) ends++

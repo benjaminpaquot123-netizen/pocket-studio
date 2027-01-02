@@ -31,8 +31,8 @@ internal class P11GoThereWordsTest : P65Screen() {
     /** « Take me there » in each language. */
     private val there = mapOf(
         Lang.EN to "Take me there", Lang.DE to "Bring mich hin", Lang.ES to "Llévame",
-        Lang.AR to "خذني إلى هناك", Lang.HI to "मुझे वहाँ ले चलो", Lang.ID to "Bawa aku ke sana", Lang.IT to "Portami lì",
-        Lang.JA to "そこへ案内して", Lang.KO to "데려다주세요", Lang.NL to "Breng me erheen", Lang.PL to "Zaprowadź mnie",
+        Lang.AR to "خذني إلى هناك", Lang.HI to "वहाँ ले चलो", Lang.ID to "Antar ke sana", Lang.IT to "Portami lì",
+        Lang.JA to "案内して", Lang.KO to "데려다주세요", Lang.NL to "Neem me mee", Lang.PL to "Prowadź",
         Lang.PT_BR to "Leve-me lá", Lang.TR to "Oraya götür", Lang.ZH_CN to "带我去",
     )
 
@@ -93,5 +93,21 @@ internal class P11GoThereWordsTest : P65Screen() {
             nodes(tag).filter { it.boundsInRoot.width < it.size.width - 1f || it.boundsInRoot.left < right.left - 1f || it.boundsInRoot.right > right.right + 1f }.mapTo(wrong) { "$at: the button leaves the panel" }
         }
         assertTrue("${wrong.size}:\n" + wrong.take(60).joinToString("\n"), wrong.isEmpty())
+    }
+
+    /** On the folded line, the step's words beside the button keep at least the room the longest older word (German) leaves them. */
+    @Test
+    fun theStepsWordsKeepTheirRoomBesideTheButton() {
+        val wrong = ArrayList<String>()
+        for (w in listOf(320, 360)) for (f in listOf(1f, 1.3f, 1.6f, 2f)) {
+            fun room(l: Lang): Int {
+                val u = ui("techno", TutoLevel.Facile) { it.check == "tempo" }
+                show(l, f) { Box(Modifier.width(w.dp)) { TutoPanel(u.copy(open = false, shown = u.current.id), canShow = true, actions = TutoActions(), reducedMotion = true) } }
+                return laid("tuto_folded_text").first().size.width
+            }
+            val least = room(Lang.DE)
+            for (l in Lang.entries) room(l).let { if (it < least) wrong += "${l.code}, $w dp at $f: ${it} px for the step's words beside « ${tr("Y aller")} », $least in German" }
+        }
+        assertTrue("${wrong.size}:\n" + wrong.joinToString("\n"), wrong.isEmpty())
     }
 }

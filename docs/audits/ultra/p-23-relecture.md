@@ -32,3 +32,26 @@ rouge constaté : aaf0b02c5641aab6caceb12071d5562b7fdbe772 : rejoué sur 3db02a1
 rouge constaté : f99a2f2bb9b54ab9bf007ef8459bf7958e54c801 : rejoué sur e450ec0c6c4e3b9fa768f5a6d2a99f24219d1d0f : 6 tests, 1 rouge(s), P23WorkshopTest#theCardUnderTheFingerSaysTheArabicName : java.lang.AssertionError: « Voix · Phrase 1 »
 
 Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `f455b39889b251502d5be0b02eff262f2e1e5ee2`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **p-23** : lot 74e4d41be2 + relais c8f8a874ed → 19879eebaa
+> - Vérifié : diff du code ; aucun fichier commun. `hearPiece` et `isPiece` concordent avec la lecture du routeur de p-48 ; `DefaultNames.kt` n'est touché par aucun autre lot.
+> - Mineur (croisement avec p-25) : retirer la chanson devient une étape d'annulation à part (`RvmRemixLoad.kt:164`), mais `undoneWhat` (`RhythmViewModel.kt:3507-3521`) n'a pas de mot pour la chanson Remix. Si elle seule change, ↶ dira « Annulé : la dernière action ». Le retour lui-même n'est pas touché.
+> - Mineur (propre au lot) : la liste montre le nom traduit d'un bout, mais `AppRootLibrary.kt:132` et `AppRootPadLivePick.kt:76` posent encore le nom français brut ; en langue étrangère, le nom peut différer entre la liste et le pad. Affichage final du pad non suivi.
+> - Non vérifié : compilation, tests, rendu.
+> - Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Commun aux six**
+> - `git show --remerge-diff` est vide partout : chaque relais est exactement la fusion automatique, sans conflit ni retouche à la main.
+> - Fichiers de chaque lot comparés entre sa tête et eq/p-23 (hors i18n) : seuls `CountWordsTest.kt` (p-48, p-25) et `CutModel.kt` (p-25) diffèrent. Les deux s'expliquent par l'autre lot ; rien n'est perdu.
+> - garde-classes.txt : 68 lignes, aucun doublon, identique de eq/rep-gel à eq/p-23 et à eq/paquet-57.
+> - i18n, 14 langues : aucun doublon de clé ajouté par les relais. Je n'ai vu aucune clé retirée encore employée par le code ou attendue par un test.
+> - Aucune déclaration publique ou interne de premier niveau en double dans un même paquet Kotlin (4057 fichiers, script maison).
+> - Textes cités par les consignes de BenStudio Test : aucun texte ne devient introuvable dans l'appli entre eq/rep-gel et eq/p-23 (contrôle approché de `PaquetsTest`).
+
+Verdict : 0 bloquant, 0 grave

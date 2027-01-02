@@ -257,6 +257,59 @@ internal class P11TutoAcidTest : P11Tuto() {
         assertEquals("the second touch invents", 1, random)
     }
 
+    /** All its cells locked, the button changed nothing: the line is still the user's, unlocked later. */
+    @Test
+    fun aLineTheButtonCouldNotChangeIsStillMine() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        touchWrite()
+        flow.value = mine(flow.value).let { p -> p.copy(acid = p.acid.copy(locked = (0 until p.acid.length).toSet())) }
+        settle()
+        val own = flow.value.acid.steps
+        touchWrite()
+        touchWrite()
+        assertEquals("witness: the button wrote over locked cells", 1, random)
+        assertEquals("witness: nothing changed", own, flow.value.acid.steps)
+        flow.value = flow.value.copy(acid = flow.value.acid.copy(locked = emptySet()))
+        settle()
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid.steps)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
+    /** The button's line moved to another base note is the user's: every note of it sounds otherwise. */
+    @Test
+    fun theButtonsLineOnMyBaseNoteIsMine() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        touchWrite()
+        flow.value = flow.value.copy(acid = flow.value.acid.copy(root = flow.value.acid.root + 2))
+        settle()
+        val own = flow.value.acid
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
+    /** The course started again later: the line kept is the song's, no longer one just written. */
+    @Test
+    fun aLineKeptIsMineWhenTheCourseStartsAgain() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        val (chapter, step) = c.u.chapters.indexOfFirst { it.steps.any { s -> s.id == c.u.current.id } }.let { it to c.u.chapters[it].steps.indexOf(c.u.current) }
+        open(c)
+        touchWrite()
+        touchWrite()
+        assertEquals("witness: a line is invented", 1, random)
+        val own = flow.value.acid
+        c.quit()
+        c.start("acid_house", TutoLevel.Facile)
+        c.goTo(chapter, step)
+        settle()
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
     /** Nothing of the user's is lost when the line replaced is the one the 303's button has just written: no word, whatever wrote it. */
     @Test
     fun aLineTheButtonWroteIsShownOverWithoutAWord() {

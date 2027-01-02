@@ -1,0 +1,5 @@
+parent: 13602b4218ca340b062df38c14b554a359efeeeb
+test: RepPaquet57WizardBigTextTest#frenchPhoneAt200
+test: RepPaquet57WizardBigTextTest#hindiSmallPhoneAt200
+rejoué : 2027-01-02, sur l'arbre de 13602b4218ca340b062df38c14b554a359efeeeb sans rien d'autre, gradle-file.sh --rerun, la classe entière : 3 tests, 2 rouges, 1 sauté (le siège du banc) : « wizard_family_Techno is off the screen: (294.0, 1304.5) on 588 x 1278 » et « the style's tile is not seen whole (Rect.fromLTRB(18.0, 1154.0, 522.0, 1170.0)) expected:<253.0> but was:<16.0> »
+Les deux rouges de la fiche, rejoués sur 09c8e369252819684900ab10646c38383ecb4ad8 (même appli que le parent) : L31GuideMelodyInReachTest#frenchPhoneAt200 « nothing to touch: wizard_style_techno » et L31PlusTilesSeenTest#hindiSmallPhoneAt200 « nothing to touch: wizard_style_choose_techno »

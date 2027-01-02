@@ -17,3 +17,16 @@ filtre: p 55 P55PadPrisTest
 filtre: p 55 P55PadsTest
 filtre: p 55 P55RecalerTest
 filtre: p 55 P55SceneTest
+zone: p 47 fc2208a5e679650e066e80337b36848f6e000d98
+filtre: p 47 P47CaseMicroTest
+filtre: p 47 P47CelluleAttendueTest
+filtre: p 47 P47CelluleLanceeTest
+filtre: p 47 P47DecompteRalentiTest
+filtre: p 47 P47DeuxTouchesTest
+filtre: p 47 P47EffetsTest
+filtre: p 47 P47EnvoiUnPasTest
+filtre: p 47 P47LettreVideTest
+filtre: p 47 P47PartieSeuleTest
+filtre: p 47 P47PoseDeuxSonsTest
+filtre: p 47 P47ReglagesTest
+filtre: p 47 P47VieilleCaseTest

@@ -260,6 +260,135 @@ class RepMuetGelTest {
         end(vm)
     }
 
+    /** The columns of the two instruments on the Live page: « coupée » is shown exactly when nothing is heard. */
+    private fun assertShownAsHeard(what: String, vm: RhythmViewModel, frozen: Boolean, other: Boolean) {
+        val cut = vm.liveMuted.value + vm.liveCutElsewhere()
+        assertEquals("$what, heard (frozen, other)", frozen to other, sink.instrument() to sink.strip(lead))
+        assertEquals("$what, shown as heard", frozen to other, (SongPart.inst(0) !in cut) to (SongPart.inst(1) !in cut))
+    }
+
+    /** « Ce que l'écran montre est toujours ce qu'on entend, gelée ou non, et après dégel. » */
+    @Test
+    fun theLiveColumnOfAFrozenTrackSaysWhatIsHeard() {
+        val vm = open()
+        playSong(vm)
+        takeOver(vm)
+        assertShownAsHeard("nothing touched", vm, frozen = true, other = true)
+        vm.toggleMute(ice)
+        pass()
+        assertShownAsHeard("frozen, cut", vm, frozen = false, other = true)
+        vm.toggleMute(ice)
+        pass()
+        assertShownAsHeard("given back", vm, frozen = true, other = true)
+        end(vm)
+    }
+
+    @Test
+    fun aFrozenTrackAloneIsNeverShownCutInTheLive() {
+        val vm = open()
+        playSong(vm)
+        takeOver(vm)
+        vm.toggleSolo(ice)
+        pass()
+        assertShownAsHeard("frozen, alone", vm, frozen = true, other = false)
+        vm.toggleSolo(ice)
+        vm.toggleSolo(lead)
+        pass()
+        assertShownAsHeard("the other alone", vm, frozen = false, other = true)
+        end(vm)
+    }
+
+    /** « Muet » put before the freeze, taken off the frozen sound: it plays, and its column says so. */
+    @Test
+    fun aTrackCutBeforeItsFreezeThenGivenBackIsNotShownCutInTheLive() {
+        val vm = open(song { it.copy(mute = true) })
+        playSong(vm)
+        takeOver(vm)
+        assertShownAsHeard("cut before its freeze", vm, frozen = false, other = true)
+        vm.toggleMute(ice)
+        pass()
+        assertShownAsHeard("given back", vm, frozen = true, other = true)
+        end(vm)
+    }
+
+    /** M on a column shown cut gives its sound back, in one undo step. */
+    @Test
+    fun theLiveColumnOfACutFrozenTrackGivesItsSoundBack() {
+        val vm = open()
+        playSong(vm)
+        takeOver(vm)
+        vm.toggleMute(ice)
+        pass()
+        vm.toggleLiveMute(SongPart.inst(0))
+        pass()
+        assertShownAsHeard("M on the cut column", vm, frozen = true, other = true)
+        assertTrue("said: ${vm.notice.value}", vm.notice.value.orEmpty().contains("coupé dans Mix"))
+        vm.undo()
+        pass()
+        assertEquals("one undo step", true, vm.project.value.mixer.channels[ice].mute)
+        assertEquals("shown cut again", true, SongPart.inst(0) in vm.liveCutElsewhere())
+        end(vm)
+    }
+
+    /** M on the column of the frozen track heard alone silences it, and leaves « Solo » where it is. */
+    @Test
+    fun theLiveColumnOfAFrozenTrackAloneCutsIt() {
+        val vm = open()
+        playSong(vm)
+        takeOver(vm)
+        vm.toggleSolo(ice)
+        pass()
+        vm.toggleLiveMute(SongPart.inst(0))
+        pass()
+        assertShownAsHeard("M on the column alone", vm, frozen = false, other = false)
+        assertEquals("« Solo » stays", true, vm.project.value.mixer.channels[ice].solo)
+        end(vm)
+    }
+
+    /** A sound frozen by an older version left « Muet » on the instrument: shown cut, and M gives it back. */
+    @Test
+    fun aTrackFrozenCutByAnOlderVersionIsGivenBackByItsLiveColumn() {
+        val p = song().strip(inst) { it.copy(mute = true) }
+        val vm = open(p.withAudioTrack(Freeze.audioOf(p, 0)!!.copy(frozenContext = null)))
+        playSong(vm)
+        takeOver(vm)
+        assertShownAsHeard("frozen by an older version", vm, frozen = false, other = true)
+        vm.toggleLiveMute(SongPart.inst(0))
+        pass()
+        assertShownAsHeard("M on its column", vm, frozen = true, other = true)
+        end(vm)
+    }
+
+    @Test
+    fun theLiveColumnOfAThawedTrackSaysWhatIsHeard() {
+        val vm = open()
+        vm.toggleMute(ice)
+        pass()
+        vm.unfreezeTrack(0)
+        pass()
+        vm.toggleTransport(songStep = NativeEngine.OUTSIDE_SONG)
+        pass()
+        assertShownAsHeard("thawed, cut", vm, frozen = false, other = true)
+        vm.toggleLiveMute(SongPart.inst(0))
+        pass()
+        assertShownAsHeard("thawed, M on its column", vm, frozen = true, other = true)
+        end(vm)
+    }
+
+    /** The column cut by M as well, then given back: not a moment of sound goes out. */
+    @Test
+    fun theLiveColumnGivenBackNeverLetsTheCutTrackOut() {
+        val vm = open()
+        playSong(vm)
+        takeOver(vm)
+        vm.toggleLiveMute(SongPart.inst(0))
+        vm.toggleMute(ice)
+        pass()
+        vm.toggleLiveMute(SongPart.inst(0))
+        assertEquals("heard for a moment", false, sink.instrument())
+        end(vm)
+    }
+
     private companion object {
         const val SYNTH_NOTE_COUNT = 27
         const val STAGING = 39

@@ -1,0 +1,17 @@
+parent: 5590cf5db70f3837bfd9d1dbb3ff3c53a0aea090
+test: P21GuidePanelTest#noHundredPerCentWhileACardWaits
+test: P21GuidePanelTest#goingDownToTheCardKeepsTheStep
+test: P21GuidePanelTest#theCardIsOnScreenAtTheFirstTouch
+test: P21GuidePanelTest#theOrderPlayedIsTheOneTheCardSays
+test: P21GuidePanelTest#aSmallScreenInLargeTextKeepsThePageAbove
+test: P21GuidePanelTest#theOpenBarNamesTheCardShown
+test: P21GuidePanelTest#aMessageReadDoesNotComeBack
+rejoué : 2027-01-01, arbre de travail détaché au commit 5590cf5db70f3837bfd9d1dbb3ff3c53a0aea090, gradle-file.sh, la classe entière : 8 tests, 7 rouges
+vu : P21GuidePanelTest#noHundredPerCentWhileACardWaits : « java.lang.AssertionError: « Guide 100 % » with two cards to decide »
+vu : P21GuidePanelTest#goingDownToTheCardKeepsTheStep : « java.lang.AssertionError: the card read went away:  · Ta basse »
+vu : P21GuidePanelTest#theCardIsOnScreenAtTheFirstTouch : « java.lang.AssertionError: the card starts at 453.33334 dp of a view of 181.33333 »
+vu : P21GuidePanelTest#theOrderPlayedIsTheOneTheCardSays : « java.lang.AssertionError: off@inst:0@1: Écouter « Retirer » : sans, puis avec expected:<true> but was:<false> »
+vu : P21GuidePanelTest#aSmallScreenInLargeTextKeepsThePageAbove : « java.lang.AssertionError: the panel takes 237.33334 dp for 200 asked »
+vu : P21GuidePanelTest#theOpenBarNamesTheCardShown : « org.junit.ComparisonFailure: expected:<[Un écho]> but was:<[Ta basse]> »
+vu : P21GuidePanelTest#aMessageReadDoesNotComeBack : « java.lang.AssertionError: the message is back: Guide  · Ta basse 0 % C'est fait. ✕ CHAPITRE 1 · LES SONS ET LES MOTIFS Ta basse La basse porte le morceau avec le kick : choisis un son qui reste clair  »
+vert.xml : la même classe rejouée sur la tête du lot, 0b433f6c54eb7c680175c3a278ac1fe67c98503f

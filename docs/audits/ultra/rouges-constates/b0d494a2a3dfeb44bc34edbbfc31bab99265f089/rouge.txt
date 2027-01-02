@@ -1,0 +1,14 @@
+rejoué sur 42ae4ddedaabb2883530af5896599d8d7e6675b7
+ name="com.pocketstudio.app.remix.P48RouterTest" tests="6" failures="6" errors="0"
+<testcase name="aPieceTakenOffItsLastPadIsStillSaidOnTheFirst"
+<failure message="java.lang.AssertionError: still on drum pad 3
+<testcase name="theSamePadOfAnotherSongDoesNotHideThisOne"
+<failure message="java.lang.AssertionError: « Voix · Phrase 1 2 » est sur le pad A2.
+<testcase name="theCountedPiecesAgreeInEveryLanguage"
+<failure message="java.lang.AssertionError: NL at its part, 2: « 2 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer: het eerste in maat 2, midden in &quot;Intro&quot;. » does not hold « 2 stukjes »&#10;NL past the song, 2: « 2 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun pl
+<testcase name="theSoundsReplacedOnThePadsAreNamed"
+<failure message="org.junit.ComparisonFailure: expected:&lt;... les pads 9 à 10. À [la place de : Tom médium, Tom aigu. À ]jouer dans Sons › Ba...&gt; but was:&lt;... les pads 9 à 10. À []jouer dans Sons › Ba...&gt;
+<testcase name="aPassageOfATrackOnlyLookedAtLandsUnderItsWorkshopName"
+<failure message="org.junit.ComparisonFailure: expected:&lt;Basse [· Bout ]1&gt; but was:&lt;Basse []1&gt;
+<testcase name="aSilentPieceAmongOthersIsNotMarkedInTheSong"
+<failure message="java.lang.AssertionError: expected:&lt;[1, 0, 1]&gt; but was:&lt;[1, 1, 1]&gt;

@@ -120,12 +120,22 @@ private fun Project.withPasses(at: Int, scene: Int, asked: Int): Project {
     return p
 }
 
+/** V2-238: the name of the next empty part (« + Intro » in an empty song), for that part alone; none: a free one. */
+internal object AskedPartName {
+    private var next: String? = null
+
+    fun ask(name: String) { next = name }
+
+    fun take(): String? = next.also { next = null }
+}
+
 /**
  * Audit ultra round 1, n° 24 (seat B b: « seulement A », no way to a part B in the Mode simple): a new part at
  * place [at] of the song (null: at its end), on a scene of its own: a copy of the scene shown ([copy], the usual
  * way to a variation) or an empty one, which the screens then show to change it. One undo step.
  */
 internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
+    val asked = AskedPartName.take()
     if (heldByVoiceTake()) return
     val p = project.value
     if (p.song.size >= SongPart.MAX_PARTS) {
@@ -145,14 +155,15 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
     val recorded = p.audioTracks.mapNotNull { t -> t.clip?.takeIf { !it.song }?.scene }.toSet()
     val written = if (p.song.isEmpty()) p.allScenes.indices.filter { !p.allScenes[it].isEmpty || it in recorded } else emptyList()
     val writtenSong = written.fold(p) { r, scene -> r.insertAsLongAsItsLoops(r.song.size, scene) }.song
-    val place = if (written.isNotEmpty()) writtenSong.size else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
+    // Lot COQUILLE-5, DIALOG-35: an empty part gets a section name of its own (never a slot's old one, nor the
+    // bare letter), so the part list and the timeline read « C · Pont » and not two « Refrain ».
+    val name = if (copy) null else asked?.let { numberedName(it, written.map { s -> p.allScenes[s].label }) } ?: freshPartName(p, target)
+    // V2-238: an intro asked for by its name opens the song it starts (a second one follows the first).
+    val place = if (written.isNotEmpty()) (if (name == "Intro") 0 else writtenSong.size) else (at ?: p.songEndPlace()).coerceIn(0, p.song.size)
     val following = songPlaying()
     val newPart: (Int) -> Int? = { k -> songIndexAfterInsert(k, place) }
     // The new scene made (a copy, or an empty one) and placed in the song while it is the one shown (an empty scene
     // at the end that nothing uses yet is dropped by any other step), then the scene shown before.
-    // Lot COQUILLE-5, DIALOG-35: an empty part gets a section name of its own (never a slot's old one, nor the
-    // bare letter), so the part list and the timeline read « C · Pont » and not two « Refrain ».
-    val name = if (copy) null else freshPartName(p, target)
     fun made(q: Project): Project = (if (copy) q.copySceneWithVoicesTo(target) else q)
         .let { r -> if (written.isNotEmpty()) r.copy(song = writtenSong) else r }
         .switchScene(target).insertAsLongAsItsLoops(place, target)
@@ -184,6 +195,10 @@ internal fun RhythmViewModel.newSongPartBody(copy: Boolean, at: Int?) {
     if (copy) { pushMixer(); pushAudio() }  // AIL-13: the copy's own voice track is there before its bar
     selectScene(target)
 }
+
+/** V2-238: [name], or « [name] 2 » and on when a part of the song is called so ([taken]). */
+private fun numberedName(name: String, taken: List<String>): String =
+    if (name !in taken) name else generateSequence(2) { it + 1 }.map { "$name $it" }.first { it !in taken }
 
 /**
  * DIALOG-35: the name a new empty part [target] takes: the first usual section no other part is called yet

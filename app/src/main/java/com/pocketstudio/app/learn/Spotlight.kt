@@ -788,21 +788,44 @@ internal fun stripFader(view: android.view.View, spot: String): androidx.compose
  * [stripFader] brought whole over the tutorial's panel, its foot on the panel's top, by what is missing only (taller than the
  * room, its top at the page's). [put]: where this left the page the last time, null when it is asked for anew: moved since
  * by the user, the page stays where they put it. Gives where the page is left; null: no such fader here.
+ * P-20, V2-423: the page may end over the panel (« ↓ La suite » has a band of its own): its own foot counts then. And the
+ * fader of a strip half out of its row comes in from the side too, once per asking ([put] null).
  */
 internal fun faderOverThePanel(view: android.view.View, registry: SpotRegistry, spot: String, put: Float?): Float? {
     val fader = stripFader(view, spot) ?: return null
     val page = generateSequence(fader.parent) { it.parent }.firstOrNull {
         it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) && it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)
     } ?: return null
+    if (put == null) broughtFromTheSide(fader)
     val range = page.config[androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange]
     val at = range.value()
     // The room changed may have pushed the page back from its own end: not the user's doing.
     if (put != null && kotlin.math.abs(at - minOf(put, range.maxValue())) > PAGE_REST_PX) return put
-    val missing = (fader.positionInWindow.y + fader.size.height - registry.coverTop).coerceAtMost(fader.positionInWindow.y - page.boundsInWindow.top)
+    val foot = minOf(registry.coverTop, page.boundsInWindow.bottom)
+    val missing = (fader.positionInWindow.y + fader.size.height - foot).coerceAtMost(fader.positionInWindow.y - page.boundsInWindow.top)
     if (missing <= 0f) return at
     page.config[androidx.compose.ui.semantics.SemanticsActions.ScrollBy].action?.invoke(0f, missing)
     return minOf(at + missing, range.maxValue())
 }
+
+/** [fader] whole in the row it scrolls in, clear of the row's faded ends when it can: by what is missing only. */
+private fun broughtFromTheSide(fader: androidx.compose.ui.semantics.SemanticsNode) {
+    val row = generateSequence(fader.parent) { it.parent }.firstOrNull {
+        it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.HorizontalScrollAxisRange) && it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)
+    } ?: return
+    val seen = row.boundsInWindow
+    val left = fader.positionInWindow.x
+    val right = left + fader.size.width
+    // Whole already: the row keeps its place.
+    if (left >= seen.left - 0.5f && right <= seen.right + 0.5f) return
+    val room = (SIDE_ROOM.value * row.layoutInfo.density.density).coerceAtMost((seen.width - fader.size.width) / 2).coerceAtLeast(0f)
+    val by = if (right > seen.right) right + room - seen.right else left - room - seen.left
+    val rtl = row.layoutInfo.layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+    row.config[androidx.compose.ui.semantics.SemanticsActions.ScrollBy].action?.invoke(if (rtl) -by else by, 0f)
+}
+
+/** The faded end of a row, a fader brought in stays clear of it. */
+private val SIDE_ROOM = 28.dp
 
 /**
  * n° 20: « Montre-moi »'s finger over the first of [targets] on the screen ([com.pocketstudio.app.tuto.TutoFinger]),

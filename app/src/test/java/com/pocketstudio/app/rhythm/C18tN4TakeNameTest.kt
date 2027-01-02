@@ -22,9 +22,9 @@ class C18tN4TakeNameTest {
 
     @Test
     fun aLongTakesNameIsNeverCutInAnEmoji() {
-        val name = kept("x".repeat(39) + "🎤 couplet")
+        val name = kept("x".repeat(59) + "🎤 couplet")
         assertFalse("half an emoji at the end of $name", name.last().isHighSurrogate())
-        assertEquals("x".repeat(39), name)
+        assertEquals("x".repeat(59), name)
     }
 
     @Test

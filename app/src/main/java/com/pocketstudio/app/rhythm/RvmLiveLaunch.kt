@@ -9,6 +9,7 @@ import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
+import com.pocketstudio.model.Freeze
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
@@ -22,6 +23,7 @@ import com.pocketstudio.model.remixCellOf
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.switchScene
+import com.pocketstudio.model.track
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -59,6 +61,11 @@ internal fun RhythmViewModel.leaveSongForLive() {
     val g = if (part != null && NativeEngine.isAvailable) gridOfPart(underWay(part), part.scene, liveTransportStep(), slotStatesNow()) else liveNow()
     partOffset = 0
     _liveGrid.value = g.cancelled(LiveSlots.ALL)
+    // REP-GEL-2: the sound of a frozen instrument goes with the song: the instrument itself plays on, in the scene its slot plays.
+    for (id in Freeze.frozenIds(project.value)) {
+        val scene = g.slot(LiveSlots.INST + id).playing
+        if (scene >= 0) pushNotesNow(project.value.sceneView(scene).track(id).notes, id)
+    }
     AppLog.add("Live : le morceau ne suit plus ses parties")
 }
 

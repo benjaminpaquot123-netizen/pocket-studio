@@ -124,6 +124,8 @@ object PadChallenge {
         val firstI = pairs.indexOfFirst { it != null }
         val lastI = pairs.indexOfLast { it != null }
         val tendency = when {
+            // P-20, C18-live-69: a bounce in a fast roll, too far from its touch for [withoutBounces]: without it, all in time.
+            taps.size == total && total >= 2 && inTimeButForABounce(c, taps, at, allRight = right == total) -> 0
             taps.size == total && total >= 2 && !onlyHits ->
                 if (bounced) pace(c.hits[kept.size - 1].beat - first, at[kept.last()]) else pace(c.hits.last().beat - first, at.last())
             lastI <= 0 -> 0
@@ -222,6 +224,12 @@ object PadChallenge {
     private const val BOUNCE_MS = 120.0
 
     /**
+     * P-20: a gap between two touches against its written length, once the bounce is left out. Tighter below: a squeezed roll
+     * has short gaps. Higher than 0.8, a bounce in an unsteady roll is said « trop vite » more often; lower, a squeezed roll is not.
+     */
+    private val BOUNCE_GAP = 0.8..1.3
+
+    /**
      * The touches (their places in [at]) that did not bounce: within [BOUNCE_MS] of the one before, and under half the closest two hits the
      * rhythm has there (on that pad for the same pad, anywhere for another). A bounce is an accident: more than one touch in
      * three that close is a player in a hurry, and all of them count.
@@ -237,6 +245,26 @@ object PadChallenge {
             if (last == null || at[k] - at[last] >= minOf(gap / 2, BOUNCE_MS / c.beatMs)) kept += k
         }
         return if ((at.size - kept.size) * 3 <= at.size) kept else at.indices.toList()
+    }
+
+    /**
+     * P-20: one touch right after another on the same pad ([BOUNCE_MS]) left out, the others are the first hits of [c], each
+     * on its pad and in time, as far from the one before as written ([BOUNCE_GAP]): a squeezed roll is near its hits too.
+     * [allRight]: no hit was missed, so the touch must also come well before the hit it took, or it is that hit played a
+     * little fast (a sixteenth at 120 BPM lasts 125 ms).
+     */
+    private fun inTimeButForABounce(c: Challenge, taps: List<Tap>, at: List<Double>, allRight: Boolean): Boolean = (1 until taps.size).any { b ->
+        val left = taps.indices - b
+        taps[b].pad == taps[b - 1].pad && (at[b] - at[b - 1]) * c.beatMs <= BOUNCE_MS &&
+            (!allRight || at[b] - at[b - 1] < (c.hits[b].beat - c.hits[b - 1].beat) * BOUNCE_GAP.start) &&
+            left.withIndex().all { (i, k) -> taps[k].pad == c.hits[i].pad } &&
+            (1 until left.size).all { i ->
+                (at[left[i]] - at[left[i - 1]]) / (c.hits[i].beat - c.hits[i - 1].beat) in BOUNCE_GAP
+            } &&
+            left.withIndex().map { (i, k) -> at[k] - (c.hits[i].beat - c.hits.first().beat) }.let { off ->
+                val late = off.average()
+                off.all { abs(it - late) <= TIGHT_BEATS }
+            }
     }
 
     /** How far [at] is from the first hits of [c], one touch each, at the player's own tempo (mean gap, in beats). */

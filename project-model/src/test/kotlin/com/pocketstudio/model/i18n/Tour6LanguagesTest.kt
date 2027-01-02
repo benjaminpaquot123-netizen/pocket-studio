@@ -42,7 +42,7 @@ class Tour6LanguagesTest {
         val notContracted = Regex("""(?i)\b(su|di|a|da|in) (il|lo|la|i|gli|le)\b|\b(su|di|a|da|in) l'""")
         // What the sound library fills (AppRoot, libraryTarget) and the take's place (AudioTracksScreen).
         val targets = listOf(
-            tr("le pad %1\$d (%2\$s)", 3, tr("Caisse claire")), tr("le pad live %d", 3), tr("le pad %s", "B1"),
+            tr("le pad %1\$d (%2\$s)", 3, tr("Caisse claire")), tr("le pad %s", "B1"),
             tr("la piste « %s »", "Basse"), tr("la brique %s", "A"),
         )
         val shown = targets.map { tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", it) } +

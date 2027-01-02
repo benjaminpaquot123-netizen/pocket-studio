@@ -37,3 +37,24 @@ rouge constaté : 8de338250410d1ea80d635a127ffecec9ff735cb : rejoué sur 54b9169
 rouge constaté : 475d176501347a34a729a552a6a36f13ff6ae7d5 : rejoué sur a84c4476382581a770bcf37593eef6a8665348b6 : 12 tests, 1 rouge, « the second finger repeats »
 
 Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `65a8ce4bbe5900fafaa0656623639c55a1b621d5`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **P-47**
+> - Parents 0d5abb492a (= origin/eq/p-47) et c62f115a16 ; fusion 65a8ce4bbe.
+> - Vérifié : aucun fichier touché des deux côtés ; résultat identique à la fusion automatique, sans conflit. `garde-classes.txt` intact, i18n sans doublon ni manque nouveau.
+> - Constats : aucun.
+> - Non vérifié : voir la fin.
+> - Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Non vérifié, pour les cinq**
+> - Ni compilation ni test : les accords entre code et tests viennent de la lecture seule.
+> - Les diffs C++ du moteur ne sont lus qu'en partie : fin de NoteTrack, Sequencer, SampleInstrument, PlaitsSynth, SoundFontPlayer et StemPlayer non lus en entier. Aucun lot ne touche au moteur ni au JNI.
+> - i18n : langues comparées entre elles et à l'intégration, pas chaque `tr(...)` du code aux tables.
+> - Fichiers de docs : je n'ai regardé que le côté retenu, pas le contenu.
+
+Verdict : 0 bloquant, 0 grave

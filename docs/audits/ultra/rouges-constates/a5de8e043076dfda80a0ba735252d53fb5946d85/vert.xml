@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.audiotracks.P24PageVoixTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T16:50:51.021Z" hostname="vm" time="9.169">
+  <properties/>
+  <testcase name="myTakeTouchedShowsItsActionsInBigLetters" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="8.082"/>
+  <testcase name="myTakeTouchedShowsItsActions" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.349"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P24PageVoixTest.myTakeTouchedShowsItsActions
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

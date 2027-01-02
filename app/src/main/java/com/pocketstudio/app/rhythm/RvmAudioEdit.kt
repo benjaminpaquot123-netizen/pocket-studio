@@ -28,7 +28,7 @@ internal fun RhythmViewModel.setAudioStartBody(id: Int, bar: Int) {
 }
 
 /** Clip edits: a new sound file each time, so Annuler brings the previous one back. [change]: what else moves on the clip. */
-internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (AudioClip) -> AudioClip = { it }, transform: (Pcm) -> Pcm) {
+internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (AudioClip) -> AudioClip = { it }, said: String? = null, transform: (Pcm) -> Pcm) {
     val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return
     val clip = track.clip ?: return
     audioJob("$label…") {
@@ -39,26 +39,35 @@ internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (Audi
                 tempoFits.madeFrom(new, TempoFits.Origin(o.bpm, { padSamples.native(new) }, { transform(o.read()) }))
             } ?: Unit
         }
-        putEdited(track, clip, pcm, made, change)
+        if (putEdited(track, clip, pcm, made, change = change)) said?.let { saidDone(it) }
     }
 }
 
 /**
  * The edited sound [pcm] of [source], the clip of [touched] when the edit was asked, onto the
  * track as it is now: what was set meanwhile stays, a take chosen or sung meanwhile stays in
- * « Prises », a track emptied stays empty (C18-remix-129).
+ * « Prises », a track emptied stays empty (C18-remix-129). [refit]: the same sound at another
+ * speed: the pass sounding carries on at the same place in the new sound, without a cut (S-74-4).
+ * False when the sound is no longer there to be edited.
  */
-internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, made: (String) -> Unit = {}, change: (AudioClip) -> AudioClip) {
+internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, made: (String) -> Unit = {}, refit: Boolean = false, change: (AudioClip) -> AudioClip): Boolean {
     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, source.name) }
     padSamples.register(prepared)
     made(sample.file)
+    levelAfterEdit(source)?.let { takeLevels[sample.file] = it }
     val known = touched.otherTakes.map { it.file }.toSet()
+    var inPlace = false
+    var put = false
     session.edit { p ->
+        inPlace = false
+        put = false
         val t = p.audioTracks.firstOrNull { it.id == touched.id } ?: return@edit p
         val playing = t.clip ?: return@edit p
         fun edited(c: AudioClip) = change(c).copy(file = sample.file, seconds = pcm.seconds)
-        if (playing.file == source.file) return@edit p.withAudioTrack(t.copy(clip = edited(playing)))
-        val aside = t.otherTakes.firstOrNull { it.file == source.file } ?: return@edit p
+        inPlace = playing.file == source.file
+        put = true
+        if (inPlace) return@edit p.withAudioTrack(t.copy(clip = edited(playing)))
+        val aside = t.otherTakes.firstOrNull { it.file == source.file } ?: run { put = false; return@edit p }
         if (playing.file in known) {
             // Another take was chosen: the edit asked for is heard, the one chosen is a touch away.
             val kept = listOf(playing) + (t.otherTakes - aside)
@@ -69,15 +78,25 @@ internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: Audi
             p.withAudioTrack(t.copy(previous = kept.first(), older = kept.drop(1)))
         }
     }
-    pushAudio()
+    pushAudio(refitted = touched.id.takeIf { refit && inPlace })
     pruneSounds()
+    return put
 }
+
+/**
+ * How much louder than sung [source] was made, for the sound an edit makes of it: a cut or recalled voice stays as loud,
+ * and the bar sung again into it still comes at its level (C18-rythme-378). Null when nothing says it: a voice that
+ * looks normalised, the app opened again since.
+ */
+private suspend fun RhythmViewModel.levelAfterEdit(source: AudioClip): Float? = takeLevels[source.file]
+    ?: withContext(Dispatchers.Default) { runCatching { AudioEdits.peak(padSamples.read(source.file)) }.getOrNull() }
+        ?.takeUnless { AudioEdits.looksNormalized(it, source.gain) }?.let { 1f }
 
 /**
  * « Recaler sur le tempo »: a take recorded at another tempo stretched to the project's, its
  * pitch kept (Signalsmith Stretch, as the pads fitted to the tempo); its start stays on its bar.
  * A new sound file: Annuler brings the old one back. A loop that already plays stretched to the
- * tempo gets a file at that speed, heard the same from its next pass (a passage can then be sung into it).
+ * tempo gets a file at that speed, heard at once from the same place (a passage can then be sung into it).
  */
 internal fun RhythmViewModel.realignTakeBody(id: Int) {
     val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return
@@ -102,14 +121,11 @@ internal fun RhythmViewModel.realignTakeBody(id: Int) {
             ?: throw UserMessage(tr("Cette prise n'a pas pu être recalée (trop courte ou trop longue)."))
         AppLog.add("Piste audio ${id + 1} : recalée de ${clip.bpm.toInt()} à ${bpm.toInt()} BPM")
         val made = { new: String -> tempoFits.madeFrom(new, TempoFits.Origin(from, { padSamples.native(new) }, read)) }
-        putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate), made) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }
+        putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate), made, refit = true) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }
     }
 }
 
-/** Loudest point at -1 dBFS. */
-internal fun RhythmViewModel.normalizeAudioBody(id: Int) = editClipAudio(id, tr("Normalisation")) { AudioEdits.normalize(it) }
-
-internal fun RhythmViewModel.reverseAudioBody(id: Int) = editClipAudio(id, tr("Inversion")) { AudioEdits.reverse(it) }
+internal fun RhythmViewModel.reverseAudioBody(id: Int) = editClipAudio(id, tr("Inversion"), said = tr("Ta prise joue maintenant dans l'autre sens.")) { AudioEdits.reverse(it) }
 
 /** Keeps [from]..[to] (fractions of the clip); what is kept stays where it was heard (see [AudioClip.afterCutStart]). */
 internal fun RhythmViewModel.trimAudioBody(id: Int, from: Float, to: Float) {

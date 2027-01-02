@@ -1,0 +1,7 @@
+rejoué sur be79a1cf1f4780660cc18511156027c07ee8a49d (parent de 87320c9d60c244bb667ed6f595b0f35943dbe2de) : :app:testDebugUnitTest --tests *.P17FadeShownTest
+ROUGE P17FadeShownTest#aFadeInWhoseEndsWereMovedStillShows : java.lang.AssertionError: []
+ROUGE P17FadeShownTest#aFadeBegunBeforeTheLoopsCutShows : java.lang.AssertionError: []
+vert  P17FadeShownTest#aSmallMoveOfTheVolumeIsNoFade
+ROUGE P17FadeShownTest#aFadeOutWhoseEndWasRaisedStillShows : java.lang.AssertionError: []
+vert  P17FadeShownTest#aLoopedTakesFadesShowAtEachTurn
+vert  P17FadeShownTest#aFadeAfterTheLoopsCutDoesNotShow

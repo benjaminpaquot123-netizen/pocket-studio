@@ -1,1 +1,10 @@
-{}
+{
+  "La basse de %1$s sur l'Acid 303 : %2$s.": "Il basso di %1$s sulla Acid 303: %2$s.",
+  "La voix de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "La voce di %1$s in %2$s su una traccia sua: cambia il suono come vuoi.",
+  "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "Il basso di %1$s in %2$s su una traccia sua: cambia il suono come vuoi.",
+  "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "Ascolti dalla battuta %1$d, poco prima di “%2$s”.",
+  "le volume": "il volume",
+  "le rythme": "il ritmo",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Gesto non salvato: dopo la battuta %d, una curva di questa parte non ha più spazio.",
+  "Volume visé : %1$s sur le passage le plus fort, %2$s. Le fichier entier mesure un peu moins.": "Volume obiettivo: %1$s nel passaggio più forte, %2$s. Il file intero misura un po' meno."
+}

@@ -1,0 +1,3 @@
+parent: 2a50c0d47301576ba9cb734f82edf3c30ad3fa36
+test: P24VolumeApresNormaliserTest#aVoiceNormalisedThenTurnedUpSaysItSaturates
+rejoué : 2027-01-01, arbre de travail au commit 2a50c0d47301576ba9cb734f82edf3c30ad3fa36, gradle-file.sh, la classe entière : 2 tests dans la classe, 1 rouge : aVoiceNormalisedThenTurnedUpSaysItSaturates : « java.lang.AssertionError: « null » » ; vert.xml : la même classe rejouée avec la correction de 6545d90d72ec595ed97dff5514e1ad78454e71b1

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.record.P24DernierCoupTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2027-01-01T17:06:26.651Z" hostname="vm" time="10.864">
+  <properties/>
+  <testcase name="theArrowSaysWhatItTakesAway" classname="com.pocketstudio.app.record.P24DernierCoupTest" time="8.218"/>
+  <testcase name="control_aTouchTakesTheLastOneAway" classname="com.pocketstudio.app.record.P24DernierCoupTest" time="0.21"/>
+  <testcase name="theArrowSaysWhatItTakesAwayInHugeText" classname="com.pocketstudio.app.record.P24DernierCoupTest" time="1.102"/>
+  <testcase name="theArrowSaysWhatItTakesAwayInBigText" classname="com.pocketstudio.app.record.P24DernierCoupTest" time="0.703"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P24DernierCoupTest.control_aTouchTakesTheLastOneAway
+BenchPristine: Compose's state pump revived before P24DernierCoupTest.theArrowSaysWhatItTakesAwayInHugeText
+BenchPristine: Compose's state pump revived before P24DernierCoupTest.theArrowSaysWhatItTakesAwayInBigText
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,3 @@
+parent: 3a27241558e324cec18cda9330b053578054baca
+test: P24NiveauRefaitTest#aVoiceNormalisedThenCutTakesABarAsLoudAsItsNeighbours
+rejoué : 2027-01-01, arbre de travail au commit 3a27241558e324cec18cda9330b053578054baca, gradle-file.sh, la classe entière : 3 tests dans la classe, 3 rouges : aVoiceNormalisedThenCutTakesABarAsLoudAsItsNeighbours, aVoiceNormalisedThenRecalledTakesABarAsLoudAsItsNeighbours, aFirstTakeWhoseVolumeTheAppSetIsNotTakenForANormalisedOne : « java.lang.AssertionError: the bar sung again beside the other: 0.56179786 » ; vert.xml : la même classe rejouée avec la correction de b943dfc6c4e385889c5590570887f4bb8d6f4414

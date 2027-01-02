@@ -1,0 +1,3 @@
+parent: d4a6b6755dcb831b1b9e5e844714a8a8dd49fd65
+test: P31TelechargementTest#aFailureIsStillSaidWhenAnotherDownloadStarts
+rejoué : 2027-01-01, worktree jetable détaché à d4a6b6755d, gradle-file.sh : « java.lang.AssertionError: while the other one comes:  » ; vert.xml : le même test sur a492d79e40

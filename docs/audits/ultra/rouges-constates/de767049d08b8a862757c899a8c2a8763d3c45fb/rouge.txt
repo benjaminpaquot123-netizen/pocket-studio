@@ -1,0 +1,6 @@
+parent: c8e5b118a6fad2f6062e4ff06197a78d4253fb5e
+test: P23WorkshopTest#theNameThatTheAppGaveIsSaidInArabic
+test: P23WorkshopTest#theSheetAndTheSearchSayTheArabicName
+rejoué : 2027-01-01, sur le commit c8e5b118a6fad2f6062e4ff06197a78d4253fb5e lui-même, gradle-file.sh, les classes P23 entières : 6 tests 2 red
+P23WorkshopTest#theSheetAndTheSearchSayTheArabicName : « java.lang.AssertionError: « Voix · Phrase 1 اسم القطعة » »
+P23WorkshopTest#theNameThatTheAppGaveIsSaidInArabic : « java.lang.AssertionError: « Voix · Phrase 1 4.0 ث · الغناء » »

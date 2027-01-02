@@ -102,6 +102,8 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: I
                 return@launch
             }
             val shown = project.value.scene
+            // C18-rythme-102: « en 1 note ».
+            val found = com.pocketstudio.model.i18n.trCount(notes.size, "1 note", "%d notes")
             fun Project.on(index: Int) = if (index == this.scene) this else switchScene(index)
             if (acid) {
                 session.edit { now ->
@@ -109,7 +111,7 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: I
                     q.copy(acid = q.acid.copy(length = steps, steps = com.pocketstudio.model.SongMatter.acidSteps(notes, steps, q.acid.root))).on(shown)
                 }
                 pushAcid(project.value.acid)
-                _notice.value = tr("La basse de %1\$s sur l'Acid 303 : %2\$d notes.", song, notes.size)
+                _notice.value = tr("La basse de %1\$s sur l'Acid 303 : %2\$s.", song, found)
             } else {
                 val q = project.value.on(target)
                 val style = (q.style ?: com.pocketstudio.app.library.styleOfProject(q.name))?.let(com.pocketstudio.model.StarterWizard::style)
@@ -134,8 +136,8 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: I
                 pushMixer()
                 if (id == 0) pushAutomation()
                 selectTrack(id)
-                _notice.value = if (voice) tr("La voix de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux.", song, notes.size)
-                else tr("La basse de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux.", song, notes.size)
+                _notice.value = if (voice) tr("La voix de %1\$s en %2\$s sur une piste à elle : change son son comme tu veux.", song, found)
+                else tr("La basse de %1\$s en %2\$s sur une piste à elle : change son son comme tu veux.", song, found)
             }
             if (target != shown) syncEngine()  // the song plays that brick too
             AppLog.add("Remix : ${if (voice) "voix" else "basse"} en ${notes.size} notes${if (acid) " (Acid 303)" else ""}")

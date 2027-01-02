@@ -79,7 +79,8 @@ class P14BoardTest {
         host.undos = 1
         router.undoLast()
         assertEquals("on the pads", 2, router.livePads().count { it != null })
-        assertEquals("Annulé, bouts retirés : 1. Bouts encore en place : 2.", router.state.value.message)
+        // Lot P-48, S-42-9 « Les phrases qui comptent des bouts ou des briques s'accordent au singulier et au pluriel dans toutes les langues. »
+        assertEquals("Annulé : 1 bout en moins. Encore en place : 2 bouts.", router.state.value.message)
     }
 
     /** S-42-4: the pads are full: the phrases left are the shortest ones, not « les dernières ». */
@@ -94,6 +95,7 @@ class P14BoardTest {
         val taken = (0 until 16).filter { it !in listOf(11, 13) }.fold(p.drums) { d, i -> d.withSample(i, PadSample("s$i.wav", "Son $i")) }
         val r = StemBoardRouter(scope, WorkshopTestKit.RouterHost(p.copy(drums = taken), store), phrases, WorkshopTestKit.Player())
         r.chop("a", VOCALS_STEM, 3)
-        assertEquals("2 phrases sur les pads 12 et 14. À jouer dans Sons › Batterie. 1 phrase plus courte est restée de côté.", r.state.value.message)
+        // Lot P-48, S-t17remix-2 « J'envoie des bouts sur les pads : l'appli nomme les sons qu'ils remplacent. »
+        assertEquals("2 phrases sur les pads 12 et 14. À la place de : Cowbell, Shaker. À jouer dans Sons › Batterie. 1 phrase plus courte est restée de côté.", r.state.value.message)
     }
 }

@@ -194,20 +194,105 @@ internal fun RhythmViewModel.takeLost() {
 }
 
 /**
+ * C18-remix-66: the take's notes followed edit by edit, where looking alike does not tell: one changed in length, then in
+ * place, is still the take's; one drawn on its own after the take is the user's, even like a note taken out.
+ */
+internal class TakeTrail {
+    var takes: Map<*, *>? = null
+    var last: Project? = null
+    /** In each clip: every form a note of the take has had, to the note it was at the take's end. */
+    val forms = HashMap<Pair<Int, Int>, HashMap<Note, Note>>()
+    /** In each clip: the notes drawn since. */
+    val drawn = HashMap<Pair<Int, Int>, HashSet<Note>>()
+
+    /** A clip's notes went from [old] to [new] in one edit; [back]: by « Annuler » or « Rétablir ». */
+    fun follow(where: Pair<Int, Int>, old: List<Note>, new: List<Note>, back: Boolean) {
+        val added = new.toMutableList().also { l -> old.forEach { l.remove(it) } }
+        val gone = old.toMutableList().also { l -> new.forEach { l.remove(it) } }
+        val known = forms.getOrPut(where) { HashMap() }
+        val own = drawn.getOrPut(where) { HashSet() }
+        val mine = own.toHashSet()
+        // A drawn note moved or taken out leaves its place free: a note of the take brought there is still the take's.
+        own -= gone.filterTo(HashSet()) { it !in new }
+        if (added.isEmpty()) return
+        // A form it had, brought again by « Annuler », is the note again.
+        if (back) added.removeAll { n -> (n in known).also { if (it) own -= n } }
+        if (gone.isEmpty()) { own += added; return }
+        // Dragged together, all alike: each one's place is known, without trying every pair (hundreds of notes a notch).
+        val order = compareBy<Note>({ it.playedStart }, { it.pitch }, { it.length })
+        val dragged = alike(old, new) ?: alike(gone.sortedWith(order), added.sortedWith(order))
+        if (dragged != null) {
+            val was = dragged.map { (g, _) -> known[g] }
+            dragged.forEach { (g, n) -> if (g !in mine) own -= n }
+            dragged.forEachIndexed { i, (g, n) -> was[i]?.let { known[n] = it }; if (g in mine) own += n }
+            return
+        }
+        fun like(a: Note, b: Note) = listOf(a.playedStart == b.playedStart, a.pitch == b.pitch, a.velocity == b.velocity, a.length == b.length).count { it }
+        val pairs = gone.flatMap { g -> added.map { Triple(g, it, like(g, it)) } }.filter { it.third >= 2 }
+            .sortedWith(compareBy({ -it.third }, { (g, n) -> kotlin.math.abs(g.playedStart - n.playedStart) + kotlin.math.abs(g.pitch - n.pitch) }))
+        pairs.forEach { (g, n) ->
+            if (g !in gone || n !in added) return@forEach
+            gone -= g
+            added -= n
+            known[g]?.let { known[n] = it }
+            if (g in mine) own += n
+        }
+    }
+
+    /** The notes of [from] changed in [to], each with what it became, when they all moved by the same steps and pitches; null otherwise. */
+    private fun alike(from: List<Note>, to: List<Note>): List<Pair<Note, Note>>? {
+        if (from.size != to.size) return null
+        val moved = from.zip(to).filter { (a, b) -> a != b }
+        val (first, its) = moved.firstOrNull() ?: return null
+        return moved.takeIf { l ->
+            l.all { (a, b) -> a.length == b.length && a.velocity == b.velocity &&
+                b.playedStart - a.playedStart == its.playedStart - first.playedStart && b.pitch - a.pitch == its.pitch - first.pitch }
+        }
+    }
+}
+
+/** [p]: the project before its next edit, after the last one: the take's notes and those drawn are followed through it. */
+internal fun RhythmViewModel.followTake(p: Project, back: Boolean = false) {
+    if (_noteTake.value?.phase != com.pocketstudio.app.record.TakePhase.DONE) return
+    val trail = takeTrail
+    val last = trail.last
+    trail.last = p
+    if (trail.takes !== takeNotes || last == null) {
+        trail.takes = takeNotes
+        trail.forms.clear()
+        trail.drawn.clear()
+        takeNotes.forEach { (where, _) -> trail.forms[where] = wholeNotes(where).keys.associateWithTo(HashMap()) { it } }
+        return
+    }
+    if (last === p) return
+    takeNotes.keys.forEach { where ->
+        val old = clipIn(last, where) ?: return@forEach
+        val new = clipIn(p, where) ?: return@forEach
+        if (old != new) trail.follow(where, old.notes + old.hidden, new.notes + new.hidden, back)
+    }
+}
+
+/** The take's notes of [where] as their clip keeps them, each with those it was played as. */
+private fun RhythmViewModel.wholeNotes(where: Pair<Int, Int>): Map<Note, List<Note>> =
+    takeNotes[where].orEmpty().groupBy { it.start to it.pitch }.values.associateBy { asKept(it + coveredBy(it)) }
+
+/**
  * C18-remix-66: which notes of [clip] (indexes) are the take's in [where] (each with the notes it was played as), those edited since too: a note neither the
  * take's as it was nor another one there at the take's end is a take's note that is missing when it is still like it: at least three
  * of its place, length, pitch and strength are the same, or its length and one more (dragged up and aside).
  */
 private fun RhythmViewModel.takeNotesIn(where: Pair<Int, Int>, clip: NoteClip): Map<Int, List<Note>> {
-    val whole = takeNotes[where].orEmpty().groupBy { it.start to it.pitch }.values.associateBy { asKept(it + coveredBy(it)) }
+    val whole = wholeNotes(where)
+    followTake(project.value)
+    val drawn = takeTrail.drawn[where].orEmpty()
     val missing = whole.toMutableMap()
     val found = HashMap<Int, List<Note>>()
-    clip.notes.forEachIndexed { i, n -> missing.remove(n)?.let { found[i] = it } }
+    clip.notes.forEachIndexed { i, n -> if (n !in drawn) missing.remove(n)?.let { found[i] = it } }
     if (missing.isEmpty()) return found
     // The take's end, not its start: arming it may make the loop longer, its notes repeated.
     val others = (clipIn(takeEndProject, where) ?: return found).let { it.notes + it.hidden }.toMutableList()
     whole.keys.forEach { others.remove(it) }
-    val fresh = clip.notes.indices.filter { it !in found && !others.remove(clip.notes[it]) }.toMutableSet()
+    val fresh = clip.notes.indices.filter { it !in found && !others.remove(clip.notes[it]) && clip.notes[it] !in drawn }.toMutableSet()
     fun alike(a: Note, b: Note): Int {
         val same = listOf(a.playedStart == b.playedStart, a.pitch == b.pitch, a.velocity == b.velocity).count { it }
         return if (a.length == b.length) (same + 1).takeIf { same >= 1 } ?: 0 else same.takeIf { it == 3 } ?: 0
@@ -219,6 +304,15 @@ private fun RhythmViewModel.takeNotesIn(where: Pair<Int, Int>, clip: NoteClip): 
         val stood = own.firstOrNull { it.playedStart == kept.playedStart && it.velocity == kept.velocity } ?: own.first()
         coveredBy(own).takeIf { it.isNotEmpty() }?.let { covered[this]?.put(now, it) }
         found[i] = listOf(now) + own.filterNot { it === stood }
+        fresh -= i
+        missing -= kept
+    }
+    // C18-remix-66: followed there, whatever was changed of it.
+    val forms = takeTrail.forms[where].orEmpty()
+    fresh.toList().forEach { i ->
+        val kept = forms[clip.notes[i]] ?: return@forEach
+        if (missing[kept]?.size != 1) return@forEach
+        found[i] = listOf(clip.notes[i])
         fresh -= i
         missing -= kept
     }

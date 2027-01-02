@@ -186,6 +186,7 @@ internal fun Console(
                             st, channels.getOrElse(st.ch) { Channel() }, { meters().getOrElse(st.ch) { 0f } }, actions, moves[st.ch] ?: 0,
                             open = { sheetFor = st.ch }, first = i == 0, faderHeight = faderHeight, width = stripW,
                             openPads = if (st.ch == 0) ({ soundsOpen = true }) else null,
+                            openCurves = { openCurves(st.ch) },
                         )
                     }
                 }
@@ -224,7 +225,7 @@ internal fun stripName(name: String): String {
 
 /** One strip: colour, name (a touch: its sheet), M S, the fader and its meter, the dB, its effects. */
 @Composable
-private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, actions: MixerActions, moves: Int, open: () -> Unit, first: Boolean, faderHeight: Dp, width: Dp = CONSOLE_STRIP_W, openPads: (() -> Unit)? = null) {
+private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, actions: MixerActions, moves: Int, open: () -> Unit, first: Boolean, faderHeight: Dp, width: Dp = CONSOLE_STRIP_W, openPads: (() -> Unit)? = null, openCurves: () -> Unit = {}) {
     val probe = LocalFitProbe.current
     SideEffect { if (!probe) stripCompositions++ }
     val name = stripName(info.name)
@@ -291,8 +292,18 @@ private fun ConsoleStrip(info: StripInfo, c: Channel, meter: () -> Float, action
                     }
                 }
                 if (moves > 0) {
-                    Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = tr("Ce qui bouge sur cette piste"), tint = Neon.Amber, modifier = Modifier.size(14.dp))
-                    Text("$moves", style = MaterialTheme.typography.labelSmall, color = Neon.Amber)
+                    // V2-315: the curves' badge opens them, as the effects' one beside it opens the effects; its own words say what it does too (HELP).
+                    Row(
+                        Modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp).clip(RoundedCornerShape(6.dp))
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr("Effets et courbes de %s", name), onClick = openCurves)
+                            .padding(horizontal = 2.dp).testTag("strip_curves_badge_$index")
+                            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("strip_curves_badge_$index")) },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = tr("Ce qui bouge sur cette piste"), tint = Neon.Amber, modifier = Modifier.size(14.dp))
+                        Text("$moves", style = MaterialTheme.typography.labelSmall, color = Neon.Amber)
+                    }
                 }
             }
         }

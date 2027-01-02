@@ -1,0 +1,3 @@
+parent: 29170e25d5610b90df6a63a6dc97455efc1af9d6
+test: P31BibliothequeTest#inDutchTheButtonThatKeepsMySoundDoesNotSayRecord
+rejoué : 2027-01-01, worktree jetable détaché à 29170e25d5, gradle-file.sh : « java.lang.AssertionError: « Opnemen » is the microphone's expected:<0> but was:<1> » ; vert.xml : le même test sur 71fbc2c972

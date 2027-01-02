@@ -15,7 +15,6 @@
   "Réécouter avec le master": "मास्टर के साथ सुनो",
   "Tu écoutes sans le master : le fichier, lui, passera par le master.": "तुम मास्टर के बिना सुन रहे हो: फ़ाइल मास्टर से होकर ही जाएगी।",
   "Pad %d de Batterie": "ड्रम्स पैड %d",
-  "Pad %d du Live": "लाइव पैड %d",
   "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "%1$s BPM पर रिकॉर्ड हुआ, गाना %2$s BPM पर है: अब ये ठीक बीट पर नहीं बैठता।",
   "Recaler sur le tempo (%s BPM)": "टेम्पो पर फ़िट करो (%s BPM)"
 }

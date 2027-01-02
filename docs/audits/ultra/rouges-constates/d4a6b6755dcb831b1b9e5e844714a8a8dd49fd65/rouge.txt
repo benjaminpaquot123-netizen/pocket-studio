@@ -1,0 +1,3 @@
+parent: c00eb7cfb35a791e6653e91a8ed01b1247c7ac70
+test: P31TelechargementTest#closingTheProjectsMessageKeepsTheNewsOfTheLibrary
+rejoué : 2027-01-01, worktree jetable détaché à c00eb7cfb3, gradle-file.sh : « java.lang.AssertionError: the news is still to be read » ; vert.xml : le même test sur d4a6b6755d

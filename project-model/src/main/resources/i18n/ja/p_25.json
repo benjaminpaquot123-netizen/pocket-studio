@@ -1,1 +1,10 @@
-{}
+{
+  "La basse de %1$s sur l'Acid 303 : %2$s.": "%1$s のベースを Acid 303 に：%2$s。",
+  "La voix de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "%1$s のボーカルを %2$sで専用トラックに：音色は自由に変えてね。",
+  "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "%1$s のベースを %2$sで専用トラックに：音色は自由に変えてね。",
+  "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "%1$d 小節目から再生中。「%2$s」の少し前だよ。",
+  "le volume": "音量",
+  "le rythme": "リズム",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "動きは残らなかったよ：%d 小節目より後は、このパートのカーブに空きがないんだ。",
+  "Volume visé : %1$s sur le passage le plus fort, %2$s. Le fichier entier mesure un peu moins.": "目標ラウドネス：いちばん大きい部分で %1$s、%2$s。ファイル全体の値は少し低くなるよ。"
+}

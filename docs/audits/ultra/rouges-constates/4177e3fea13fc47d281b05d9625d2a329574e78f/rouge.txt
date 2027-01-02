@@ -1,0 +1,4 @@
+parent: 5dad8707554c33677f603b0b0c1be26378fc77a5
+test: P26EmptyStyleTest#theWelcomesEmptySongTakesTheStyleChosen
+rejoué : 2027-01-01, arbre de travail au commit 5dad8707554c33677f603b0b0c1be26378fc77a5, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s)
+- theWelcomesEmptySongTakesTheStyleChosen : « java.lang.AssertionError: Assert failed: The component with TestTag = 'start_empty_style' is not displayed! »

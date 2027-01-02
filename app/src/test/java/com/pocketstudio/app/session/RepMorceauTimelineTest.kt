@@ -111,9 +111,12 @@ class RepMorceauTimelineTest {
 
     private fun rowHeight(): Dp = with(compose.density) { compose.onNodeWithTag("timeline_header_${SongPart.DRUMS}", useUnmergedTree = true).fetchSemanticsNode().size.height.toDp() }
 
-    /** 598 dp high is under the zoom's threshold: the rows must not go large on their own. */
+    /**
+     * 520 dp high is under the zoom's threshold: the rows must not go large on their own. It was 598 dp until lot P-17,
+     * S-morceau-1: « Écran large de 532 à 599 dp de haut : je garde les grandes pistes de la Ligne du temps. »
+     */
     @Test
-    @Config(qualifiers = "w700dp-h598dp-xxhdpi")
+    @Config(qualifiers = "w700dp-h520dp-xxhdpi")
     fun theRowsStaySmallWhileTheZoomDoes() {
         show(project(16, 2), null)
         assertTrue("rows of ${rowHeight()} with the small zoom", rowHeight() <= ROW_MAX + 1.dp)

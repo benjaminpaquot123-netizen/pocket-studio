@@ -1,0 +1,3 @@
+parent: 1e9730fbbd3ce9d11cc7196bad4ebed6fc8021a7
+test: P31TelechargementTest#aSoundPutElsewhereKeepsTheNewsOfTheLibrary
+rejoué : 2027-01-01, worktree jetable détaché à 1e9730fbbd, gradle-file.sh : « java.lang.AssertionError: still to be read » ; vert.xml : le même test sur 973f5918b1

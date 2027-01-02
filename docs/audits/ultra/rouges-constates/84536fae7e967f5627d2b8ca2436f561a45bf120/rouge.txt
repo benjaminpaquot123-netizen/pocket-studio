@@ -1,0 +1,3 @@
+rejoué sur 4453b50ba172846d2d0d4366b07fda646a0fecc2 (parent de 84536fae7e967f5627d2b8ca2436f561a45bf120) : :app:testDebugUnitTest --tests *.P17SpeakerSaidTest
+vert  P17SpeakerSaidTest#theSpeakerSaysTheTrackIsCutInTheWholeSong
+ROUGE P17SpeakerSaidTest#theWordMovesNothingUnderTheFinger : java.lang.AssertionError: expected:<233.0> but was:<277.0>

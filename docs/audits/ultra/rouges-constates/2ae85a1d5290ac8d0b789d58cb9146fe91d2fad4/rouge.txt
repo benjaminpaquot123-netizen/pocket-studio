@@ -1,0 +1,4 @@
+parent: b043f71892384033e94925aabe2ef6a7d8731a79
+test: P26PadSoundCardTest#theWholeSongIsCapturedOnThePadHeld
+rejoué : 2027-01-01, arbre de travail au commit b043f71892384033e94925aabe2ef6a7d8731a79, gradle-file.sh, la classe entière : 4 tests, 1 rouge(s)
+- theWholeSongIsCapturedOnThePadHeld : « org.junit.ComparisonFailure: expected:<[resample 2 on [0]]> but was:<[resample 2 on [3]]> »

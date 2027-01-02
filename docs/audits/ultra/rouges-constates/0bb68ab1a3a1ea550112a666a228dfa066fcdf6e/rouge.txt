@@ -1,0 +1,4 @@
+parent: b2190a96c97c8eab94b14b8cf26d73558bcd251b
+test: P26TakeLineTest#theLineHiddenUnderMyProjectsKeepsItsTime
+rejoué : 2027-01-01, arbre de travail au commit b2190a96c97c8eab94b14b8cf26d73558bcd251b, gradle-file.sh, la classe entière : 5 tests, 1 rouge(s)
+- theLineHiddenUnderMyProjectsKeepsItsTime : « java.lang.AssertionError: the line went unread »

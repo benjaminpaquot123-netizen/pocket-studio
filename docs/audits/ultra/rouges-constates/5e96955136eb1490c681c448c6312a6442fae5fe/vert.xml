@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.P24PackIllisibleTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-01T16:42:04.322Z" hostname="vm" time="6.304">
+  <properties/>
+  <testcase name="whoWaitsForTheSoundSeesItDone" classname="com.pocketstudio.app.rhythm.P24PackIllisibleTest" time="5.347"/>
+  <testcase name="aPadsOwnFailureIsOverOnceTheSoundIsThere" classname="com.pocketstudio.app.rhythm.P24PackIllisibleTest" time="0.123"/>
+  <testcase name="aPackThatCouldNotBeReadIsStillSaidAfterASoundPutOnAPad" classname="com.pocketstudio.app.rhythm.P24PackIllisibleTest" time="0.092"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

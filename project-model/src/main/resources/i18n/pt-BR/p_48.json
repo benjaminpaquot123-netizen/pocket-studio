@@ -1,1 +1,14 @@
-{}
+{
+  "Les bouts placés après sont enlevés : ↶ les remet.": "Os pedaços colocados depois foram removidos: ↶ traz de volta.",
+  "Où les poser ?": "Onde colocá-los?",
+  "%s gardés dans Ma bibliothèque.": "%s na Minha biblioteca.",
+  "%1$s gardés dans Ma bibliothèque, dans le dossier %2$s.": "%1$s na Minha biblioteca, na pasta %2$s.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson.": "%1$s na nova faixa de áudio \"%2$s\", no lugar deles na música.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$s na nova faixa de áudio \"%2$s\", no lugar deles na música: o primeiro no compasso %3$d, dentro de \"%4$s\".",
+  "Annulé : %s en moins.": "Desfeito: %s a menos.",
+  "Encore en place : %s.": "Ainda no lugar: %s.",
+  "Laissé de côté (pas de son) : %s.": "Sem som, ficou de fora: %s.",
+  "À la place de : %s.": "No lugar de: %s.",
+  "L'envoi a été interrompu : le son n'est pas posé. Envoie-le à nouveau.": "O envio foi interrompido: o som não foi colocado. Envie de novo.",
+  "L'envoi a été interrompu : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "O envio foi interrompido: nem todos os seus pedaços foram colocados. Envie de novo os que faltam."
+}

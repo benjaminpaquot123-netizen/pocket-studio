@@ -66,3 +66,5 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.ShelfUndoTest
 *.BoutStaysUntilPlacedTest
 *.HumanRemixJourneyTest
+*.PieceSheetTest
+*.P20HelpLabelsTest

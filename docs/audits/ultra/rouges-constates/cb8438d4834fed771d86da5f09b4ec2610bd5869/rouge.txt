@@ -1,0 +1,4 @@
+parent: d5fdebda7eb7638a14e750fac614a4fc9285acbe
+test: P26LessonLeftTest#theExampleStopsAsIOpenMyProjects
+rejoué : 2027-01-01, arbre de travail au commit d5fdebda7eb7638a14e750fac614a4fc9285acbe, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s)
+- theExampleStopsAsIOpenMyProjects : « java.lang.AssertionError: the example still sounds on « Mes projets » expected:<false> but was:<true> »

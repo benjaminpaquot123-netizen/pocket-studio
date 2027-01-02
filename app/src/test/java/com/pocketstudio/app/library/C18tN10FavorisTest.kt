@@ -27,9 +27,11 @@ class C18tN10FavorisTest {
         PackStore.dir(app).deleteRecursively()
     }
 
+    /** With every starred sound: since S-n10-4 (« une ☆ d'un son disparu ne compte plus ») one the pack does not have takes no room. */
     private fun installPack() {
+        val sounds = stars.indices.joinToString(",") { """{"file":"s$it","kind":"kick","name":"s$it"}""" }
         File(PackStore.dir(app), "mine").mkdirs()
-        File(PackStore.dir(app), "mine/pack.json").writeText("""{"id":"mine","name":"Mine","sounds":[{"file":"s1","kind":"kick","name":"s1"}],"version":1}""")
+        File(PackStore.dir(app), "mine/pack.json").writeText("""{"id":"mine","name":"Mine","sounds":[$sounds],"version":1}""")
     }
 
     private fun starred(before: List<String>): SoundLibraryViewModel {

@@ -1,0 +1,23 @@
+parent: 2f46dc680eadb774b3799ef88b5aaed3286c209c
+test: P21TrackSheetTest#aPadIsCountedWhereItHasAHit
+test: P21TrackSheetTest#aPartChangedInTheSheetIsInItsHistory
+test: P21TrackSheetTest#theOtherPartsComeWhenTouched
+test: P21TrackSheetTest#theSoundHasTheSameNameOnTheTabAndOnTheSheet
+test: P21TrackSheetTest#theChainCopiedIsSaidOnTheScreenIAmOn
+test: P21TrackSheetTest#theSheetCountsThePartsWhereTheTrackIsHeard
+test: P21TrackSheetTest#hearingALayerAloneMovesNoButton
+test: P21TrackSheetTest#aSoundKeptIsSaidWithItsName
+test: P21TrackSheetTest#withNoCurveTheSheetOffersToDrawOne
+test: P21TrackSheetTest#aSoundChosenFromTheSheetIsInItsHistory
+rejoué : 2027-01-01, arbre de travail détaché au commit 2f46dc680eadb774b3799ef88b5aaed3286c209c, gradle-file.sh, la classe entière : 13 tests, 10 rouges
+vu : P21TrackSheetTest#aPadIsCountedWhereItHasAHit : « java.lang.AssertionError: « Joue dans 19 parties sur 19. » expected:<2> but was:<19> »
+vu : P21TrackSheetTest#aPartChangedInTheSheetIsInItsHistory : « java.lang.AssertionError: nothing kept of the part changed »
+vu : P21TrackSheetTest#theOtherPartsComeWhenTouched : « java.lang.AssertionError: the first part is still there »
+vu : P21TrackSheetTest#theSoundHasTheSameNameOnTheTabAndOnTheSheet : « java.lang.AssertionError: the sheet says « SON Lead Écouter seule Changer le son Couches (1/4 sons) », the tab « Mon son 1 » »
+vu : P21TrackSheetTest#theChainCopiedIsSaidOnTheScreenIAmOn : « java.lang.AssertionError: the message is out of sight »
+vu : P21TrackSheetTest#theSheetCountsThePartsWhereTheTrackIsHeard : « java.lang.AssertionError: « Joue dans 20 parties sur 20. » expected:<11> but was:<20> »
+vu : P21TrackSheetTest#hearingALayerAloneMovesNoButton : « java.lang.AssertionError: expected:<{layer_mute_0=Rect.fromLTRB(169.0, 322.0, 254.0, 370.0), layer_sound_0=Rect.fromLTRB(32.0, 376.0, 188.0, 424.0), layer_remove_0=Rect.fromLTRB(196.0, 376.0, 292.0, 4 »
+vu : P21TrackSheetTest#aSoundKeptIsSaidWithItsName : « java.lang.AssertionError: the message is out of sight »
+vu : P21TrackSheetTest#withNoCurveTheSheetOffersToDrawOne : « java.lang.AssertionError: Action performScrollTo() failed. »
+vu : P21TrackSheetTest#aSoundChosenFromTheSheetIsInItsHistory : « java.lang.AssertionError: nothing kept of the sound chosen: [] »
+vert.xml : la même classe rejouée sur la tête du lot, 0b433f6c54eb7c680175c3a278ac1fe67c98503f

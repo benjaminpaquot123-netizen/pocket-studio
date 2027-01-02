@@ -1,1 +1,5 @@
-{}
+{
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "Baris terakhir tidak kosong: kosongkan pad-nya untuk menampilkan lebih sedikit.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "Tidak bisa kurang dari %1$d pad: pad %2$s berisi suara.",
+  "Joué à %d BPM : cet essai garde son tempo.": "Dimainkan di %d BPM: percobaan ini mempertahankan temponya."
+}

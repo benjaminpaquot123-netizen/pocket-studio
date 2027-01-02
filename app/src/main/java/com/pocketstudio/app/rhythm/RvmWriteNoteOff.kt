@@ -22,7 +22,8 @@ internal fun RhythmViewModel.writeNoteOff(pitch: Int) {
         return
     }
     // C18-notes-15: ● armed elsewhere, or a frozen track chosen during the take.
-    if (refusedFrozen(id, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) {
+    if (com.pocketstudio.model.Freeze.isFrozen(project.value, id)) {
+        if (frozenSaid.add(id)) refusedFrozen(id, tr("Piste gelée : « Dégeler » pour modifier ses notes."))
         takeDropped { "key $pitch: track $id frozen" }
         return
     }

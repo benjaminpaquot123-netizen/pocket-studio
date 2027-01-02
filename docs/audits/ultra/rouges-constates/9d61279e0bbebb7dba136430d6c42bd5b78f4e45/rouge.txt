@@ -1,0 +1,6 @@
+parent: 9eb9e020d19f76ea1af7ff4cd627f293584db2e5
+test: P23SongLoadTest#eightBarsInThreeFourAreEightBarsOfMine
+test: P23ImportSheetTest#theSheetAsksForTheBarsItShows
+rejoué : 2027-01-01, sur le commit 9eb9e020d19f76ea1af7ff4cd627f293584db2e5 lui-même, gradle-file.sh, les classes P23 entières : 2 tests 2 red
+P23SongLoadTest#eightBarsInThreeFourAreEightBarsOfMine : « java.lang.AssertionError: the project's bars made for the passage expected:<8> but was:<11> »
+P23ImportSheetTest#theSheetAsksForTheBarsItShows : « java.lang.AssertionError: the bars asked, as shown expected:<8> but was:<6> »

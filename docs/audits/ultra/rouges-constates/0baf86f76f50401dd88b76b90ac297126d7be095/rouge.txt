@@ -1,0 +1,4 @@
+rejoué sur 4aa808665ff88dc46795e140f3623f6744b41132 (parent de 0baf86f76f50401dd88b76b90ac297126d7be095) : :app:testDebugUnitTest --tests *.P17ReadingDirectionTest
+vert  P17ReadingDirectionTest#theSongStillRunsFromTheLeft
+vert  P17ReadingDirectionTest#aFrenchSheetReadsFromTheLeft
+ROUGE P17ReadingDirectionTest#anArabicSheetReadsFromTheRight : java.lang.AssertionError: title 22.5, close 366.0

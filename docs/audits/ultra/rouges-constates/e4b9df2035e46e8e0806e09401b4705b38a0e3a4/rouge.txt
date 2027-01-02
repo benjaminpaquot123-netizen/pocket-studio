@@ -1,0 +1,2 @@
+rejoué sur ce4db38c591ead7f601e626450d85869489227bb (parent de e4b9df2035e46e8e0806e09401b4705b38a0e3a4) : :app:testDebugUnitTest --tests *.P17ZoomClearTest
+ROUGE P17ZoomClearTest#theZoomButtonsNeverLieOverATrack : java.lang.AssertionError: before any scroll: tracks until 891.0, buttons from 835.0

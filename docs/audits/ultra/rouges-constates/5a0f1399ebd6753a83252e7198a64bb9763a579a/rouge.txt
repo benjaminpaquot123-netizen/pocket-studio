@@ -1,0 +1,2 @@
+parent: 313aad95f6d34748f62bb25fce641cc17a26ee95
+test: P25PriseTest#aTakesNoteBroughtWhereADrawnOneWasGoesWithTheTake

@@ -1,0 +1,3 @@
+parent: fa3ab42cb586b9479547d66488456fc2ee5be593
+test: P20PaceTest#aBounceTakenForAHitIsNotSaidTooFast, P20PaceTest#anUnevenlySqueezedRollIsStillSaidTooFast
+rejoué : 2027-01-01, arbre au commit fa3ab42cb586b9479547d66488456fc2ee5be593, gradle-file.sh, la classe entière : 6 tests, 2 rouges : aBounceTakenForAHitIsNotSaidTooFast : « java.lang.AssertionError: 80 BPM expected:<0> but was:<-1> » ; anUnevenlySqueezedRollIsStillSaidTooFast : « java.lang.AssertionError: 80, 80, 89 ms expected:<-1> but was:<0> »

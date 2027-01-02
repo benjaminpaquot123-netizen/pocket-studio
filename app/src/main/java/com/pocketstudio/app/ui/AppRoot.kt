@@ -61,7 +61,7 @@ fun AppRoot() {
     LibraryState(shell)
     val asks = shell.asks
     LibraryDialogs(shell)
-    EffectsWindow(shell)
+    NamedEffectsWindow(shell)
     WizardState(shell)
     WizardPages(shell)
     TutoOpening(shell)
@@ -260,7 +260,7 @@ fun AppRoot() {
                             AcideTab(kept)
                         }
                         AppTab.Synthe -> {
-                            NotesTab(kept)
+                            NamedNotesTab(kept)
                         }
                         // The Mode simple's « Mix »: the same mixer, in big faders and words.
                         AppTab.Mixeur -> if (simple) SimpleMixTab(rhythmVm) else androidx.compose.runtime.key(mixerVisit, mixRetaps) {
@@ -304,7 +304,7 @@ fun AppRoot() {
             }
         }
     }
-    TakeLoopOver(kept)
+    TakeLineOver(kept)
     DoneLine(kept)
     NoticeOver(kept)
     LabelsOver(kept)
@@ -323,6 +323,7 @@ fun AppRoot() {
 
     LaunchPrompts(mainVm)
     PhoneLibrary(rhythmVm)
+    SmallAnswers(shell)
     val bugProject by rhythmVm.project.collectAsStateWithLifecycle()
     com.pocketstudio.app.report.BugReportHost(bugVm, com.pocketstudio.model.DefaultNames.shown(bugProject.name))
 }
@@ -345,5 +346,129 @@ private fun PhoneLibrary(rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel) 
         val words = com.pocketstudio.app.library.troubleNotice(t)
         rhythmVm._notice.update { on -> if (on != null && words in on) on else listOfNotNull(on, words).joinToString("\n\n") }
         sounds.troubleRead()
+    }
+}
+
+/** Lot P-26: what the shell does on its own after a touch on one of its pages. */
+@Composable
+private fun SmallAnswers(shell: Shell) {
+    BigViewLoopSaid(shell)
+    LessonSilentAtHome(shell)
+    GuideInWizard(shell)
+    NewRemixMade(shell)
+    StyledEmptyMade(shell)
+}
+
+/**
+ * V2-280: the effects' window tells its ambiences the track's name, the one of its title (« Pour : Mélodie »). Read
+ * from inside the window, as the window itself holds the strip it is open on. A pad keeps the family of its sound.
+ */
+@Composable
+private fun NamedEffectsWindow(shell: Shell) {
+    val project by shell.rhythmVm.project.collectAsStateWithLifecycle()
+    val named = com.pocketstudio.app.mixer.LocalFxTrackName providesComputed {
+        if (shell.fxFromPadLiveState.value) null else stripShown(project, shell.fxChannelState.value)
+    }
+    androidx.compose.runtime.CompositionLocalProvider(named) { EffectsWindow(shell) }
+}
+
+/** V2-280: the effects card under a sound says its track's name too, as the window it opens. */
+@Composable
+private fun NamedNotesTab(shell: Shell) {
+    val project by shell.rhythmVm.project.collectAsStateWithLifecycle()
+    val track by shell.rhythmVm.selectedTrack.collectAsStateWithLifecycle()
+    val name = stripShown(project, com.pocketstudio.model.InstrumentTrack.mixerChannel(track))
+    androidx.compose.runtime.CompositionLocalProvider(com.pocketstudio.app.mixer.LocalFxTrackName provides name) { NotesTab(shell) }
+}
+
+/** The name of strip [ch] as the screen says it, null when it is no track's. */
+private fun stripShown(project: com.pocketstudio.model.Project, ch: Int): String? =
+    mixerStrips(project).firstOrNull { it.ch == ch }?.let { com.pocketstudio.model.DefaultNames.shown(it.name) }
+
+/** The line of a take that grows its loop. */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.TakeLineOver(shell: Shell) {
+    val rhythmVm = shell.rhythmVm
+    // V2-357: read, it goes by itself; it lies over the tracks' buttons.
+    val grown by rhythmVm.takeLoopGrown.collectAsStateWithLifecycle()
+    val taking by rhythmVm.recording.collectAsStateWithLifecycle()
+    // Its time runs while it shows ([TakeLoopOver]), not under the Live, the big view or « Mes projets ».
+    val timeline by shell.showTimelineState
+    val livePads by shell.showLivePadsState
+    val projects by shell.showProjectsState
+    val shown = grown && taking && !shell.showLive && !timeline && !livePads && !projects
+    LaunchedEffect(shown) {
+        if (!shown) return@LaunchedEffect
+        delay(TAKE_LINE_MS)
+        rhythmVm.dismissTakeLoop()
+    }
+    // R-35-bandeau: in the largest texts the line hid « Arrêter »; its letters stop growing where it still fits above it.
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val fitting = androidx.compose.ui.unit.Density(density.density, minOf(density.fontScale, TAKE_LINE_LETTERS))
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides fitting) { TakeLoopOver(shell) }
+}
+
+private const val TAKE_LINE_MS = 12_000L
+private const val TAKE_LINE_LETTERS = 1.15f
+
+/** V2-202: the big view's loop ends with it; said, never silently. */
+@Composable
+private fun BigViewLoopSaid(shell: Shell) {
+    val rhythmVm = shell.rhythmVm
+    val open by shell.showTimelineState
+    val loop by rhythmVm.songLoop.collectAsStateWithLifecycle()
+    val lit = remember { booleanArrayOf(false) }
+    LaunchedEffect(open, loop) {
+        if (open) { lit[0] = loop != null; return@LaunchedEffect }
+        if (!lit[0]) return@LaunchedEffect
+        lit[0] = false
+        val words = com.pocketstudio.model.i18n.tr("La boucle s'arrête quand tu quittes la grande vue : ▶ joue de nouveau tout le morceau.")
+        rhythmVm._notice.update { on -> if (on != null && words in on) on else listOfNotNull(on, words).joinToString("\n\n") }
+    }
+}
+
+/** V1-185: a lesson's example does not sound on over the home page, nor « Mes projets ». */
+@Composable
+private fun LessonSilentAtHome(shell: Shell) {
+    val projects by shell.showProjectsState
+    val left = shell.studioCovered || projects
+    LaunchedEffect(left) { if (left) shell.tuto.stopListening() }
+}
+
+/** V2-319: the assistant says that the Guide comes with « Mon premier morceau ». */
+@Composable
+private fun GuideInWizard(shell: Shell) {
+    val withGuide by shell.firstSongNextState
+    LaunchedEffect(withGuide) { com.pocketstudio.app.library.WizardWithGuide.on = withGuide }
+}
+
+/** V1-086: « Extraire la voix d'une chanson » in « Nouveau morceau »: a song of its own, opened on its Remix. */
+@Composable
+private fun NewRemixMade(shell: Shell) {
+    val asked = com.pocketstudio.app.projects.NewRemix.asked
+    LaunchedEffect(asked) {
+        if (!asked) return@LaunchedEffect
+        com.pocketstudio.app.projects.NewRemix.asked = false
+        shell.projectsVm.create(com.pocketstudio.model.Project(name = "Remix")) { id ->
+            shell.launch.settled()
+            shell.openRemix()  // kept across the rebuild the new project brings
+            shell.tabAskedState.value = true
+            shell.openProject(id)
+        }
+    }
+}
+
+/** V2-015: the welcome's empty song, in the style chosen there. */
+@Composable
+private fun StyledEmptyMade(shell: Shell) {
+    val asked = com.pocketstudio.app.onboarding.StyledEmptySong.asked
+    LaunchedEffect(asked) {
+        val style = com.pocketstudio.model.StarterWizard.style(asked ?: return@LaunchedEffect)
+        com.pocketstudio.app.onboarding.StyledEmptySong.asked = null
+        val empty = com.pocketstudio.model.Project(name = "").let { if (style == null) it else it.copy(style = style.id, tempoBpm = style.bpm) }
+        shell.projectsVm.create(empty, failed = { shell.projectsVm.sayOnScreen(it); shell.welcomeRefusedState.intValue++ }) { id ->
+            shell.firstLaunchSeen()
+            shell.openProject(id)
+        }
     }
 }

@@ -1,1 +1,14 @@
-{}
+{
+  "Les bouts placés après sont enlevés : ↶ les remet.": "De stukken erna zijn weggehaald: ↶ zet ze terug.",
+  "Où les poser ?": "Waar moeten ze komen?",
+  "%s gardés dans Ma bibliothèque.": "%s bewaard in Mijn bibliotheek.",
+  "%1$s gardés dans Ma bibliothèque, dans le dossier %2$s.": "%1$s bewaard in Mijn bibliotheek, in de map %2$s.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson.": "%1$s op de nieuwe audiotrack \"%2$s\", op hun plek in het nummer.",
+  "%1$s sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "%1$s op de nieuwe audiotrack \"%2$s\", op hun plek in het nummer: het eerste in maat %3$d, midden in \"%4$s\".",
+  "Annulé : %s en moins.": "Ongedaan: %s weggehaald.",
+  "Encore en place : %s.": "Nog op hun plek: %s.",
+  "Laissé de côté (pas de son) : %s.": "Weggelaten (geen geluid): %s.",
+  "À la place de : %s.": "In plaats van: %s.",
+  "L'envoi a été interrompu : le son n'est pas posé. Envoie-le à nouveau.": "Het sturen werd onderbroken: het geluid is niet geplaatst. Stuur het opnieuw.",
+  "L'envoi a été interrompu : tes bouts ne sont pas tous posés. Envoie à nouveau ceux qui manquent.": "Het sturen werd onderbroken: niet al je stukken zijn geplaatst. Stuur de ontbrekende opnieuw."
+}

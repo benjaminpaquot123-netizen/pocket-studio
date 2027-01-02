@@ -1,0 +1,3 @@
+parent: 71fbc2c972e819f700b271adbf3fb7588511138a
+test: P31BibliothequeTest#thePacksAreInTheAlphabeticalOrderOfMyLanguage
+rejoué : 2027-01-01, worktree jetable détaché à 71fbc2c972, gradle-file.sh : « java.lang.AssertionError: expected:<[e, f, z]> but was:<[f, z, e]> » ; vert.xml : le même test sur b4efe72e07

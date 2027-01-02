@@ -92,7 +92,7 @@ class C18t57bSaidTest {
 
     /** The voice of a song put on a pad: which pad is said. */
     @Test
-    fun aSoundPutOnALivePadSaysWhichPad() = assertEquals("« Voix » est sur le pad live 3.", placed(2, "Voix"))
+    fun aSoundPutOnALivePadSaysWhichPad() = assertEquals("« Voix » est sur le pad A3.", placed(2, "Voix"))
 
     /** Pad Live's other pages name their pads « B1 ». */
     @Test
@@ -105,7 +105,7 @@ class C18t57bSaidTest {
         vm.placeOnLive(tone(), "Voix")
         waitUntil("the sound never came") { vm.project.value.live.at(2) != null && vm.sampleTask.value == SampleTask.Idle }
         idle(100)
-        assertEquals("« Voix » est sur le pad live 3.", vm.done.value)
+        assertEquals("« Voix » est sur le pad A3.", vm.done.value)
     }
 
     /** A file of the phone put on a pad. */
@@ -114,7 +114,7 @@ class C18t57bSaidTest {
         vm.importLive(4, soundFile())
         waitUntil("the file never came: ${vm.sampleTask.value}") { vm.project.value.live.at(4) != null && vm.sampleTask.value == SampleTask.Idle }
         idle(100)
-        assertEquals("« c18-57b » est sur le pad live 5.", vm.done.value)
+        assertEquals("« c18-57b » est sur le pad A5.", vm.done.value)
     }
 
     /** Two files at once: the first one there ends the work while the pad of the second still holds its old sound. */

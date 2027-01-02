@@ -5,6 +5,7 @@ import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Remix
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.remixSteps
 import com.pocketstudio.model.withRemixCutAtSongEnd
@@ -27,7 +28,11 @@ internal fun RhythmViewModel.setRemixStartAtBody(fraction: Float) {
     val r = project.value.remix
     val overview = _stemOverview.value ?: return
     val bar = r.barFrames(OfflineExport.SAMPLE_RATE)
-    if (bar <= 0) return
+    if (bar <= 0) {
+        // C18-remix-191: no tempo, no bar to start from: said, never a touch that does nothing.
+        _notice.value = tr("Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.")
+        return
+    }
     val frame = (fraction.coerceIn(0f, 1f) * overview.frames).toLong() - Math.round(r.firstBeat * OfflineExport.SAMPLE_RATE)
     setRemixStartBar((frame / bar).toInt().coerceAtLeast(0))
 }

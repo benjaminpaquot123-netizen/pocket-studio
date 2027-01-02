@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.pocketstudio.app.guide.P21SoundBackTest" tests="2" skipped="0" failures="2" errors="0" timestamp="2027-01-01T20:19:46.969Z" hostname="vm" time="60.163">
+  <properties />
+  <testcase name="theFileOfASoundBroughtBackIsReadAgain" classname="com.pocketstudio.app.guide.P21SoundBackTest" time="30.184">
+    <failure message="java.lang.IllegalStateException: the file of the sound brought back is not read again: not in time" type="java.lang.IllegalStateException">java.lang.IllegalStateException: the file of the sound brought back is not read again: not in time
+	at com.pocketstudio.app.guide.P21SoundBackTest.until(P21SoundBackTest.kt:75)
+	at com.pocketstudio.app.guide.P21SoundBackTest.theFileOfASoundBroughtBackIsReadAgain(P21SoundBackTest.kt:157)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)</failure>
+  </testcase>
+  <testcase name="theBankOfASoundBroughtBackIsOpenAgain" classname="com.pocketstudio.app.guide.P21SoundBackTest" time="28.945">
+    <failure message="java.lang.IllegalStateException: the bank of the sound brought back stays shut: the synth is heard: not in time" type="java.lang.IllegalStateException">java.lang.IllegalStateException: the bank of the sound brought back stays shut: the synth is heard: not in time
+	at com.pocketstudio.app.guide.P21SoundBackTest.until(P21SoundBackTest.kt:75)
+	at com.pocketstudio.app.guide.P21SoundBackTest.theBankOfASoundBroughtBackIsOpenAgain(P21SoundBackTest.kt:135)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$testWithDisposal$1.evaluate(AndroidComposeTestRule.android.kt:426)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)</failure>
+  </testcase>
+  </testsuite>

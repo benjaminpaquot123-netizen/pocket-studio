@@ -1,0 +1,4 @@
+parent: b8602d8c668802f0356e62fc8409b2d189415025
+test: P23RemixPageTest#cancelDoesNotMoveWhileTheSongIsSeparated
+rejoué : 2027-01-01, sur le commit b8602d8c668802f0356e62fc8409b2d189415025 lui-même, gradle-file.sh, les classes P23 entières : 12 tests 1 red
+P23RemixPageTest#cancelDoesNotMoveWhileTheSongIsSeparated : « java.lang.AssertionError: « Annuler » moved with Separating(name=Une chanson au nom assez long, progress=0.02, startedAt=null) expected:<636.0> but was:<762.0> »

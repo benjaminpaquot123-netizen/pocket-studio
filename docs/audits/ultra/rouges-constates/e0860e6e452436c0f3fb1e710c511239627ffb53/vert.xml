@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.P24MotDeLaPriseTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2027-01-01T18:18:11.854Z" hostname="vm" time="6.903">
+  <properties/>
+  <testcase name="aTakeTurnedDownIsNotSaidLouder" classname="com.pocketstudio.app.rhythm.P24MotDeLaPriseTest" time="5.808"/>
+  <testcase name="theTakeAtItsLoudestIsSaid" classname="com.pocketstudio.app.rhythm.P24MotDeLaPriseTest" time="0.134"/>
+  <testcase name="aSilentTakeIsNotSaidLouder" classname="com.pocketstudio.app.rhythm.P24MotDeLaPriseTest" time="0.093"/>
+  <testcase name="theTakePlayedBackwardsIsSaid" classname="com.pocketstudio.app.rhythm.P24MotDeLaPriseTest" time="0.097"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

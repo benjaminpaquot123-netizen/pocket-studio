@@ -72,6 +72,8 @@ import com.pocketstudio.ui.pillColors
 class ChordPartUi(val scene: Int, val title: String, val chords: List<String>, val guessed: Boolean,
     /** V2-077: this part's chords just changed; the song's other parts that still play their old ones. */
     val kept: List<String> = emptyList(),
+    /** V2-210: no chords written and no notes to find them in: the ones shown come from nowhere but the key. */
+    val empty: Boolean = false,
 )
 
 /**
@@ -118,7 +120,8 @@ fun songChordsUi(p: Project, tried: RhythmViewModel.ChordTry?, english: Boolean)
         parts = scenes.map { s ->
             val chords = tried?.chords?.get(s)?.takeIf { it.isNotEmpty() }?.let { c -> List(ChordTrack.bars(base, s)) { c[it % c.size] } } ?: ChordTrack.chordsOf(base, s)
             ChordPartUi(s, base.sceneTitle(s), names(chords), guessed = tried?.chords?.get(s) == null && ChordTrack.isGuessed(base, s),
-                kept = if (s in changed) others else emptyList())
+                kept = if (s in changed) others else emptyList(),
+                empty = tried?.chords?.get(s) == null && ChordTrack.isGuessed(base, s) && !ChordTrack.hasNotes(base, s))
         },
         choices = plain.map { it to pads[it].name(english) },
         tracks = base.instrumentTracks.map { t ->
@@ -247,7 +250,7 @@ fun SongChordsContent(ui: SongChordsUi, actions: SongChordsActions) {
 private fun PartChords(part: ChordPartUi, choices: List<Pair<Int, String>>, actions: SongChordsActions) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
-            part.title + if (part.guessed) "  ·  " + tr("trouvés dans tes notes") else "",
+            part.title + if (part.empty) "  ·  " + tr("pas encore de notes") else if (part.guessed) "  ·  " + tr("trouvés dans tes notes") else "",
             style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -1,1 +1,5 @@
-{}
+{
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "आख़िरी पंक्ति खाली नहीं है: कम पैड दिखाने के लिए उसके पैड खाली करें।",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "%1$d से कम पैड नहीं: पैड %2$s पर एक आवाज़ है।",
+  "Joué à %d BPM : cet essai garde son tempo.": "%d BPM पर बजाया गया: यह कोशिश अपना टेम्पो बनाए रखती है।"
+}

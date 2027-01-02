@@ -1,0 +1,4 @@
+rejoué sur 2baa79315e30a61af548fde4d43d5842c21951b8 (parent de 943e0a35bfe26df9160c81305f9126bad2a6b93c) : :app:testDebugUnitTest --tests *.P17PartStartSaidTest
+vert  P17PartStartSaidTest#aPartsFirstBarNeedsNoWord
+ROUGE P17PartStartSaidTest#aBarInsideAPartSaysThePartStartsOver : java.lang.AssertionError: expected:<[La lecture part du début de la partie.]> but was:<[]>
+ROUGE P17PartStartSaidTest#theHelpSaysItToo : java.lang.AssertionError: expected:<1> but was:<0>

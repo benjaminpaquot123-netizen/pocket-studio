@@ -1,0 +1,4 @@
+rejoué sur 856ba9453a6392f473389ede936c4100860edbb0 (parent de a0cdf83cbd08786b806b4d506d5cad1fb89fba54) : :app:testDebugUnitTest --tests *.P17TightNotesTest
+vert  P17TightNotesTest#sixteenthsStayNotesAtTheOpeningsSmallestZoom
+ROUGE P17TightNotesTest#twoNotesAStepStayTwoNotes : java.lang.AssertionError: 1 notes read: [0.33333334]
+ROUGE P17TightNotesTest#aNoteIsDrawnAtItsPlaceInTheStep : java.lang.AssertionError: expected:<4.5> but was:<4.0666666>

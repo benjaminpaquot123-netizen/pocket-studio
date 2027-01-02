@@ -1,0 +1,3 @@
+parent: 0cfe177830bca79484cb0dc0bfaa2ba4b387541c
+test: P31BibliothequeTest#aNewVersionThatDoesNotComeLeavesNoHole
+rejoué : 2027-01-01, worktree jetable détaché à 0cfe177830, gradle-file.sh : « java.lang.AssertionError: stopped expected:<200.0> but was:<504.0> » ; vert.xml : le même test sur 4661ab2a5a

@@ -31,3 +31,25 @@ rouge constaté : b56933862510aad00d3e36db3f0fccb993a8acdb : rejoué sur 363ccdc
 rouge constaté : 2101100be1f40bdbd8ee8dc508e362f3235fe9aa : rejoué sur b56933862510aad00d3e36db3f0fccb993a8acdb : 3 tests, 1 rouge, java.lang.AssertionError: « Autre message
 
 Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `7c057bbb47c393b605d436d56adb927bad498ea7`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **P-44**
+> - Parents c9d7cb6134 (= origin/eq/p-44) et 65a8ce4bbe ; fusion 7c057bbb47.
+> - Vérifié : aucun fichier touché des deux côtés ; identique à la fusion automatique. `garde-classes.txt` et i18n : rien de perdu ni en double.
+> - Vérifié face au `CountWordsTest` de l'intégration : les textes « Il manque %d pads… » et « %d sons manquent… » ont leur singulier. Le premier passe par `trCount` (ProjectOpening.kt:258 et 260) ; le second a la même forme (ligne 473), mais je n'ai pas vu la ligne de l'appel.
+> - Constats : aucun.
+> - Non vérifié : voir la fin.
+> - Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Non vérifié, pour les cinq**
+> - Ni compilation ni test : les accords entre code et tests viennent de la lecture seule.
+> - Les diffs C++ du moteur ne sont lus qu'en partie : fin de NoteTrack, Sequencer, SampleInstrument, PlaitsSynth, SoundFontPlayer et StemPlayer non lus en entier. Aucun lot ne touche au moteur ni au JNI.
+> - i18n : langues comparées entre elles et à l'intégration, pas chaque `tr(...)` du code aux tables.
+> - Fichiers de docs : je n'ai regardé que le côté retenu, pas le contenu.
+
+Verdict : 0 bloquant, 0 grave

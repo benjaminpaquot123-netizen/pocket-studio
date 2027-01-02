@@ -1,0 +1,5 @@
+parent: f66fa827ad4d65e7423bf9b84c23b7926e5ec0fb
+test: P26NewPartNamesTest#aNameTheSongHasIsNumbered
+rejoué : 2027-01-01, arbre de travail au commit f66fa827ad4d65e7423bf9b84c23b7926e5ec0fb, gradle-file.sh, la classe entière : 5 tests, 2 rouge(s)
+- aNameTheSongHasIsNumbered : « java.lang.AssertionError: expected:<[Couplet, Couplet 2]> but was:<[Couplet, Couplet]> »
+- anEmptySongTakesAnIntro : « org.junit.ComparisonFailure: [, Intro] expected:<[Intro]> but was:<[]> »

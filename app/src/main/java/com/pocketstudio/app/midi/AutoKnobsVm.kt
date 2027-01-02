@@ -372,7 +372,7 @@ fun rhythmKnobHost(vm: RhythmViewModel): KnobHost = object : KnobHost {
                 // N-20-1: a pad starting stops the others of its group, as on Pad Live.
                 com.pocketstudio.model.PadLive.choked(p.live, a.pad, vm.padsSoundingNow()).forEach { vm.cutLive(it) }
                 vm.toggleLive(a.pad, a.velocity)
-                tr("Pad live %d", a.pad + 1)
+                tr("Pad %s", com.pocketstudio.app.padlive.padName(a.pad))
             }
         }
     }

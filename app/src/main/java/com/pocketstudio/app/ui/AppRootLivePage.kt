@@ -85,5 +85,5 @@ internal fun drumPadOnThisLivePad(vm: com.pocketstudio.app.rhythm.RhythmViewMode
     val p = vm.project.value
     if (p.drums.lanes.getOrNull(drum)?.sample == null) return
     vm.liveFromDrumPad(pad, drum)
-    vm.saidDone(tr("« %1\$s » est sur le pad live %2\$d.", com.pocketstudio.app.rhythm.padName(p, drum), pad + 1))
+    vm.saidDone(tr("« %1\$s » est sur le pad %2\$s.", com.pocketstudio.app.rhythm.padName(p, drum), com.pocketstudio.app.padlive.padName(pad)))
 }

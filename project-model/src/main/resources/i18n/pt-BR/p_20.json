@@ -1,1 +1,5 @@
-{}
+{
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "A última fileira não está vazia: esvazie os pads dela para mostrar menos.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "Não menos que %1$d pads: o pad %2$s tem um som.",
+  "Joué à %d BPM : cet essai garde son tempo.": "Tocado a %d BPM: esta tentativa mantém seu andamento."
+}

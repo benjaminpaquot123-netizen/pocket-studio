@@ -72,8 +72,13 @@ internal fun RhythmViewModel.loadPadSamples() {
     }
 }
 
-/** C18-fichiers-01: a copy of the version before the session that opens without some of its sounds says so. */
+/** C18-fichiers-01: a copy of the version before the session that opens without some of its sounds says so; C18-rythme-435: any project does. */
 internal fun RhythmViewModel.sayLostSounds(lost: Set<String>) {
-    if (lost.isEmpty() || !com.pocketstudio.model.ProjectCatalog.isBeforeSession(project.value.name)) return
+    if (lost.isEmpty()) return
+    if (!com.pocketstudio.model.ProjectCatalog.isBeforeSession(project.value.name)) {
+        // What the opening already says stays (a copy put back counts its missing sounds itself).
+        if (_notice.value == null) _notice.value = ProjectOpening.soundsGoneNotice(lost.size)
+        return
+    }
     _notice.value = tr("Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.", lost.size)
 }

@@ -1,0 +1,3 @@
+parent: b2492a1223bec8230fa5a226ae1b6ee86fd803ff
+test: P31FavorisTest#theStarOfASoundGoneFromItsPackTakesNoRoom
+rejoué : 2027-01-01, worktree jetable détaché à b2492a1223, gradle-file.sh : « java.lang.AssertionError: one more star fits: [pack:mine/s0, pack:mine/s1] » ; vert.xml : le même test sur fbfccc3bd2

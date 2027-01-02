@@ -1,0 +1,4 @@
+rejoué sur 29179921b3b4de7283c1e06eb2808464c05b39af (parent de c383a05250ec643bfa27030f171edfc88b731a4c) : :app:testDebugUnitTest --tests *.P17TallRowsTest
+ROUGE P17TallRowsTest#aWideScreen598HighKeepsTheTallRows : java.lang.AssertionError: rows of 132.0 dp
+ROUGE P17TallRowsTest#aWideScreen532HighKeepsTheTallRows : java.lang.AssertionError: rows of 132.0 dp
+vert  P17TallRowsTest#aLowerScreenKeepsTheSmallRows

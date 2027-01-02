@@ -1,0 +1,4 @@
+parent: cf3cc8cfaefeb8a046da83da036fd521a4a42967
+test: P26NewRemixTest#theVoiceOfASongIsTakenOutInASongOfItsOwn
+rejoué : 2027-01-01, arbre de travail au commit cf3cc8cfaefeb8a046da83da036fd521a4a42967, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s)
+- theVoiceOfASongIsTakenOutInASongOfItsOwn : « java.lang.AssertionError: still in the song that was open »

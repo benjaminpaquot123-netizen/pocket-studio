@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuite name="com.pocketstudio.app.guide.P21GuidePanelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2027-01-01T16:27:16.069Z" hostname="vm" time="7.492">
+  <properties />
+  <testcase name="noHundredPerCentWhileACardWaits" classname="com.pocketstudio.app.guide.P21GuidePanelTest" time="5.777" />
+  <testcase name="goingDownToTheCardKeepsTheStep" classname="com.pocketstudio.app.guide.P21GuidePanelTest" time="0.562" />
+  <testcase name="theCardIsOnScreenAtTheFirstTouch" classname="com.pocketstudio.app.guide.P21GuidePanelTest" time="0.216" />
+  <testcase name="theOrderPlayedIsTheOneTheCardSays" classname="com.pocketstudio.app.guide.P21GuidePanelTest" time="0.175" />
+  <testcase name="lyingDownInLargeTextTheCardIsRead" classname="com.pocketstudio.app.guide.P21GuidePanelTest" time="0.151" />
+  <testcase name="aSmallScreenInLargeTextKeepsThePageAbove" classname="com.pocketstudio.app.guide.P21GuidePanelTest" time="0.14" />
+  <testcase name="theOpenBarNamesTheCardShown" classname="com.pocketstudio.app.guide.P21GuidePanelTest" time="0.175" />
+  <testcase name="aMessageReadDoesNotComeBack" classname="com.pocketstudio.app.guide.P21GuidePanelTest" time="0.189" />
+  </testsuite>

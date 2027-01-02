@@ -1,1 +1,15 @@
-{}
+{
+  "Boucler une partie du morceau": "Zapętl część utworu",
+  "Boucle sur %s": "Pętla: %s",
+  "Boucle de %1$s à %2$s": "Pętla od %1$s do %2$s",
+  "Toucher la règle : jouer depuis le début de cette partie.": "Dotknij linijki: graj od początku tej części.",
+  "Règle des mesures : touche pour jouer depuis le début d'une partie": "Linijka taktów: dotknij, żeby grać od początku części",
+  "La lecture part du début de la partie.": "Odtwarzanie zaczyna się od początku części.",
+  "%s : piste coupée dans tout le morceau.": "%s: ścieżka wyciszona w całym utworze.",
+  "%s : piste remise dans tout le morceau.": "%s: ścieżka znów włączona w całym utworze.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Dotknij flagi części: otworzy się jej karta (Przejście, Break, Build-up…).",
+  "Jouer depuis %s": "Graj od: %s",
+  "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: włącz lub wyłącz",
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: otwórz",
+  "pas encore de notes": "jeszcze bez nut"
+}

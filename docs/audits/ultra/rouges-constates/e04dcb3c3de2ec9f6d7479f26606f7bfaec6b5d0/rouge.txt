@@ -1,0 +1,3 @@
+parent: c671ba7c591ef24d37d4ffca0737e483807de633
+test: P24MotDeLaPriseTest#aLoudFileTurnedDownIsNotSaidToHaveSaturated
+rejoué : 2027-01-01, arbre de travail au commit c671ba7c591ef24d37d4ffca0737e483807de633, gradle-file.sh, la classe entière : 5 tests dans la classe, 1 rouge : aLoudFileTurnedDownIsNotSaidToHaveSaturated : « org.junit.ComparisonFailure: expected:<Ta prise est [moins forte : elle ne sature pa]s.> but was:<Ta prise est [un peu moins forte : elle ne sature plu]s.> » ; vert.xml : la même classe rejouée avec la correction de e04dcb3c3de2ec9f6d7479f26606f7bfaec6b5d0

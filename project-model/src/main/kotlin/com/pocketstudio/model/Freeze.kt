@@ -164,7 +164,7 @@ object Freeze {
         return grown.withSwitchesMoved(InstrumentTrack.mixerChannel(id), AudioTrack.mixerChannel(audio.id)).withAudioTrack(
             audio.copy(
                 color = track.color,
-                clip = AudioClip(file, name.takeWhole(40), seconds, start = 0, song = true, bpm = p.tempoBpm),
+                clip = AudioClip(file, DefaultNames.fitted(name, PadSample.MAX_NAME), seconds, start = 0, song = true, bpm = p.tempoBpm),
                 frozenFrom = id,
                 frozenSignature = signature(p, id),
                 frozenContext = context(p, id),

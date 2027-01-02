@@ -1,0 +1,3 @@
+parent: 76bad87f01a21daeec9beeede643b54f56a180e9
+test: RepGel2PadWordsTest#aSoundPutOnAPadOfPageASaysItsPage (et les 7 autres rouges de sa classe), RepGel2DeadTextsTest#theTextsThatNumberedALivePadAreGone, C18t57bSaidTest, C18t57bStemToLiveSaidTest, T1815StemToLiveTest, PadLivePagesSoundTest, P34ControllerTest
+rejoué : 2027-01-01, arbre propre à 76bad87f01a21daeec9beeede643b54f56a180e9 (le commit « rouge: »), gradle-file.sh, la classe entière : 31 tests de l'appli, 18 rouges, et 18 tests du modèle, 1 rouge, org.junit.ComparisonFailure: expected:<...e du son sur le pad [A]3…> but was:<...e du son sur le pad [live ]3…>

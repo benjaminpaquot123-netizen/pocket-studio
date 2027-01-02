@@ -1,0 +1,4 @@
+parent: a1a979fc2b71051fe9b29a82fb3526f6464e5bee
+test: P23WorkshopTest#onlyTheCardHeardLightsUp
+rejoué : 2027-01-01, sur le commit a1a979fc2b71051fe9b29a82fb3526f6464e5bee lui-même, gradle-file.sh, les classes P23 entières : 7 tests 1 red
+P23WorkshopTest#onlyTheCardHeardLightsUp : « java.lang.AssertionError: its copy lights up too »

@@ -128,7 +128,7 @@ data class PacksUi(
 }
 
 /** The download-all queue: [done] of [count] packs, [fraction] of all the bytes, the pack [current]ly coming. */
-data class QueueUi(val done: Int, val count: Int, val current: String?, val fraction: Float)
+data class QueueUi(val done: Int, val count: Int, val current: String?, val fraction: Float, /** The packs it brings. */ val ids: Set<String> = emptySet())
 
 /** One line of the beat in the assistant: used or not, the category shown, the chosen sound ([chosen]: by the user). */
 data class WizardRow(val enabled: Boolean, val category: String, val sound: SoundOption?, val chosen: Boolean = false)
@@ -388,10 +388,8 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         viewModelScope.launch {
             val app = getApplication<Application>()
             val idle = _packs.value.downloading.isEmpty() && _packs.value.queue == null
-            val installed = withContext(Dispatchers.IO) {
-                if (idle) PackStore.cleanLeftovers(app)
-                PackStore.installed(app)
-            }
+            if (idle) withContext(Dispatchers.IO) { PackStore.cleanLeftovers(app) }
+            val installed = readInstalled()
             _packs.update { it.copy(installed = installed, seen = seenPacks() ?: it.seen) }
             // The assistant given back after the phone closed the app: its sounds, now that the packs are known.
             restoreSounds(last = true)
@@ -437,6 +435,21 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
 
     private fun prefs() = getApplication<Application>().getSharedPreferences("packs", android.content.Context.MODE_PRIVATE)
 
+    /** Bumped each time a pack came or went (main thread). */
+    private var packChanges = 0
+
+    /** R-32-16: the packs on the phone, read again when one came or went meanwhile: an old list never takes a new pack back. */
+    private suspend fun readInstalled(): List<PackManifest> {
+        while (true) {
+            val before = packChanges
+            val installed = withContext(Dispatchers.IO) { PackStore.installed(getApplication()) }
+            if (before == packChanges) return installed
+        }
+    }
+
+    /** R-32-16: [e] is among [installed], as new as the list has it: nothing to fetch, whatever the screen still showed. */
+    private fun already(e: com.pocketstudio.model.PackEntry, installed: List<PackManifest>) = installed.any { it.id == e.id && it.version >= e.version }
+
     private fun seenPacks(): Set<String>? = runCatching { prefs().getStringSet("seen", null)?.toSet() }.getOrNull()
 
     private fun markSeen(ids: Collection<String>) {
@@ -457,21 +470,26 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         if (ui.index !is IndexState.Ready || ui.queue != null) return
         val entries = (if (complete) ui.toComplete else ui.toDownload).filter { it.id !in ui.downloading }
         if (entries.isEmpty()) return
+        val ids = entries.map { it.id }.toSet()
         queueStop.set(false)
         waiting.clear()
-        saidBefore = null
-        if (ui.downloading.isEmpty()) failedTogether.clear()
+        // S-n10-2: only the packs asked for again lose their failure, one already seen stays said.
+        failedTogether.keys -= ids
+        queueFailed.keys -= ids
+        saidBefore = if (queueFailed.isEmpty()) null else queueFailedAgain()
         trouble = null
-        _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f), message = said()) }
+        _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f, ids), message = said()) }
         viewModelScope.launch {
             val app = getApplication<Application>()
-            val queue = com.pocketstudio.model.PackQueue({ e, progress, cancelled -> PackStore.install(app, e, progress, cancelled) })
+            val there = readInstalled()
+            val queue = com.pocketstudio.model.PackQueue({ e, progress, cancelled -> if (!already(e, there)) PackStore.install(app, e, progress, cancelled) })
             val result = withContext(Dispatchers.IO + NonCancellable) {
                 queue.run(entries, queueStop::get) { p ->
-                    _packs.update { it.copy(queue = QueueUi(p.done, p.count, p.current?.name, p.fraction)) }
+                    _packs.update { it.copy(queue = QueueUi(p.done, p.count, p.current?.name, p.fraction, ids)) }
                 }
             }
-            val installed = withContext(Dispatchers.IO) { PackStore.installed(app) }
+            packChanges++
+            val installed = readInstalled()
             // Only what got in: a pack that failed stays offered by « Tout compléter ».
             markSeen(installed.map { it.id })
             val names = entries.associate { it.id to packShown(it.name) }
@@ -481,21 +499,19 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             // A pack is still missing (stopped, failed or coming on its own): nothing says that all of them are there.
             val missing = _packs.value.copy(installed = installed).toDownload.isNotEmpty()
             saidBefore = when {
-                result.failed.isNotEmpty() -> {
-                    val failed = result.failed.keys.joinToString(com.pocketstudio.model.i18n.listComma()) { id -> names[id] ?: id }
-                    tr(
-                        "%1\$s ; %2\$s (%3\$s) : touche « Tout compléter » pour réessayer.", packsInstalled(result.installed.size),
-                        trCount(result.failed.size, "1 n'a pas pu venir", "%d n'ont pas pu venir"), failed,
-                    )
-                        .also { m -> AppLog.add(m) }
+                result.failed.isNotEmpty() || queueFailed.isNotEmpty() && !result.cancelled -> {
+                    queueBrought = result.installed.size
+                    result.failed.keys.forEach { id -> queueFailed[id] = names[id] ?: id }
+                    queueFailedWords().also { m -> AppLog.add(m) }
                 }
                 result.cancelled -> tr("Téléchargement arrêté : %s, le reste viendra avec « Tout compléter ».", packsInstalled(result.installed.size))
                 missing -> packsInstalled(result.installed.size)
                 else -> tr("%s : toute la bibliothèque est à jour.", packsInstalled(result.installed.size))
             }
             // Stopped: the packs promised their turn after the queue do not come either, and « Tout compléter » may not hold them.
-            if (result.cancelled && next.isNotEmpty()) {
-                saidBefore += "\n" + tr("Pas téléchargé : %s.", next.values.joinToString(com.pocketstudio.model.i18n.listComma()))
+            val left = (if (result.failed.isEmpty()) queueFailed.values else emptyList()) + next.values
+            if (result.cancelled && left.isNotEmpty()) {
+                saidBefore += "\n" + tr("Pas téléchargé : %s.", left.joinToString(com.pocketstudio.model.i18n.listComma()))
             }
             // News, even in the words of another time.
             readInWizard.keys -= saidBefore.orEmpty().lines().toSet()
@@ -530,22 +546,24 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         markSeen(listOf(id))
         if (_packs.value.downloading.isEmpty()) {
             arrivedTogether.clear()
-            if (!afterQueue) {
-                failedTogether.clear()
-                saidBefore = null
-            }
+            if (!afterQueue && queueFailed.isEmpty()) saidBefore = null
         }
+        // S-n10-2: what could not come stays said until it is asked for again (or read, [closed]).
         failedTogether.remove(id)
+        if (queueFailed.remove(id) != null) saidBefore = if (queueFailed.isEmpty()) null else queueFailedAgain()
         _packs.update { it.copy(downloading = it.downloading + (id to 0f), message = said(), readyNote = null) }
         viewModelScope.launch {
             val app = getApplication<Application>()
             val error = withContext(Dispatchers.IO + NonCancellable) {
                 runCatching {
-                    PackStore.install(app, entry, { p -> _packs.update { it.copy(downloading = it.downloading + (id to p)) } }, stop::get)
+                    if (!already(entry, PackStore.installed(app))) {
+                        PackStore.install(app, entry, { p -> _packs.update { it.copy(downloading = it.downloading + (id to p)) } }, stop::get)
+                    }
                 }.exceptionOrNull()
             }
             cancelled.remove(id)
-            val installed = withContext(Dispatchers.IO) { PackStore.installed(app) }
+            packChanges++
+            val installed = readInstalled()
             if (error == null) arrivedTogether += entry.name
             else if (error !is VerifiedDownload.CancelledException) {
                 failedTogether[id] = tr("Le pack « %s » n'a pas pu être téléchargé : %s.", packShown(entry.name), error.forUser()).also { m ->
@@ -556,6 +574,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             // A pack that came: the network is back.
             if (error == null) listOffline(false)
             val ready = readyWords(arrivedTogether)
+            if (error == null) unread = !_wizard.value.open
             _packs.update {
                 it.copy(
                     installed = installed,
@@ -585,6 +604,22 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
 
     /** How « Tout télécharger » ended, until another download starts afresh (main thread). */
     private var saidBefore: String? = null
+
+    /** What « Tout télécharger » could not bring and was not asked for again, id → name, and how many it brought (main thread). */
+    private val queueFailed = LinkedHashMap<String, String>()
+    private var queueBrought = 0
+
+    private fun queueFailedWords(): String = tr(
+        "%1\$s ; %2\$s (%3\$s) : touche « Tout compléter » pour réessayer.", packsInstalled(queueBrought),
+        trCount(queueFailed.size, "1 n'a pas pu venir", "%d n'ont pas pu venir"),
+        queueFailed.values.joinToString(com.pocketstudio.model.i18n.listComma()),
+    )
+
+    /** [queueFailedWords] with fewer packs: on the page of the assistant that the words it replaces were read on (C18T-N3). */
+    private fun queueFailedAgain(): String {
+        val before = saidBefore
+        return queueFailedWords().also { now -> if (before != null && before in readInWizard) readInWizard[now] = readInWizard[before] }
+    }
 
     /** All there is to say, each thing on its line, none wiping out another: the ▶ that failed, then the packs (main thread). */
     private fun said(): String? {
@@ -629,10 +664,9 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         stopPreview()
         viewModelScope.launch {
             val app = getApplication<Application>()
-            val installed = withContext(Dispatchers.IO) {
-                PackStore.delete(app, id)
-                PackStore.installed(app)
-            }
+            withContext(Dispatchers.IO) { PackStore.delete(app, id) }
+            packChanges++
+            val installed = readInstalled()
             _packs.update { it.copy(installed = installed) }
             // Lines of the assistant that pointed at the deleted pack go back to a sound that exists.
             _wizard.update { w ->
@@ -649,12 +683,16 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** The library opens: answers of another time go. What could not be fetched while it was closed is still to be read (C18-fichiers-17). */
     fun dismissMessage() {
         showing = true
-        forgetAnswers()
+        // S-57-5: « Mes projets » closes its own message with this: news the library has not shown yet stays to be read.
+        forgetAnswers(keepNews = unread)
     }
 
-    private fun forgetAnswers() {
+    /** S-57-5: « C'est prêt » came and neither the library nor the assistant has shown it yet (main thread). */
+    private var unread = false
+
+    private fun forgetAnswers(keepNews: Boolean = false) {
         trouble = null
-        _packs.update { it.copy(message = said(), readyNote = null) }
+        _packs.update { it.copy(message = said(), readyNote = if (keepNews) it.readyNote else null) }
     }
 
     // --- « Ma bibliothèque » ---------------------------------------------------------------------
@@ -783,7 +821,8 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** The sound as audio for a pad or a track ([then] on the main thread; nothing if unreadable). */
     fun use(ref: SoundRef, then: (Pcm) -> Unit) {
         stopPreview()
-        forgetAnswers()
+        // S-57-5: a sound put in place elsewhere shows nothing of the library: its news stays until the library closes.
+        forgetAnswers(keepNews = unread)
         val opened = openings
         viewModelScope.launch {
             val pcm = load(ref)
@@ -807,8 +846,10 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         // Read by now, unless there is more to come.
         if (showing && _packs.value.queue == null && _packs.value.downloading.isEmpty()) {
             saidBefore = null
+            queueFailed.clear()
             failedTogether.clear()
         }
+        if (showing) unread = false
         showing = false
         trouble = null
         _packs.update { it.copy(message = said()) }
@@ -913,18 +954,42 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** [ref] starred, or no longer. A full list keeps its stars and says so over whichever screen the ☆ was touched on (C18-rythme-433). */
     fun toggleFavorite(ref: SoundRef) {
         val key = keyOf(ref) ?: return
-        // The stars of a deleted pack wait for it without taking the room of the others.
-        val packs = HashMap<String, Boolean>()
-        val here = { k: String ->
-            !k.startsWith("pack:") || k.removePrefix("pack:").substringBefore('/').let { id -> packs.getOrPut(id) { PackStore.isInstalled(getApplication(), id) } }
+        val stars = _favorites.value
+        // V1-168: « Annuler », or the ☆ touched again at once: the star back where it was, even in a full list.
+        unstarred?.let { (gone, at) ->
+            if (gone == key && key !in stars) {
+                unstarred = null
+                return keepStars(stars.take(at) + key + stars.drop(at))
+            }
         }
-        if (key !in _favorites.value && com.pocketstudio.model.SoundMarks.isFull(_favorites.value, here)) {
-            val full = tr("Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.", com.pocketstudio.model.SoundMarks.MAX_FAVORITES)
+        unstarred = stars.indexOf(key).takeIf { it >= 0 }?.let { key to it }
+        // The stars of a deleted pack wait for it without taking the room of the others. S-n10-4: nor do those of a sound
+        // its pack no longer has, or of a sound of mine deleted.
+        val packed by lazy { PackStore.installed(getApplication()).flatMap { p -> p.sounds.map { "pack:${p.id}/${it.file}" } }.toSet() }
+        val kept by lazy { MySoundLibrary.store(getApplication()).list().map { "mine:${it.id}" }.toSet() }
+        val here = { k: String ->
+            when (k.substringBefore(':')) {
+                "pack" -> k in packed
+                "mine" -> k in kept
+                else -> true
+            }
+        }
+        val marks = com.pocketstudio.model.SoundMarks
+        val limit = if (marks.isFull(stars, here)) marks.MAX_FAVORITES else marks.MAX_KEPT.takeIf { stars.size >= it }
+        if (key !in stars && limit != null) {
+            val full = tr("Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.", limit)
             android.widget.Toast.makeText(getApplication(), full, android.widget.Toast.LENGTH_LONG).show()
             return
         }
-        _favorites.value = com.pocketstudio.model.SoundMarks.toggled(_favorites.value, key, here)
-        runCatching { marksPrefs().edit().putString("favorites", com.pocketstudio.model.SoundMarks.write(_favorites.value)).apply() }
+        keepStars(com.pocketstudio.model.SoundMarks.toggled(stars, key, here))
+    }
+
+    /** The star last taken off and its place, until another ☆ is touched (main thread). */
+    private var unstarred: Pair<String, Int>? = null
+
+    private fun keepStars(stars: List<String>) {
+        _favorites.value = stars
+        runCatching { marksPrefs().edit().putString("favorites", com.pocketstudio.model.SoundMarks.write(stars)).apply() }
     }
 
     // --- The live pads ready to play ------------------------------------------------------------

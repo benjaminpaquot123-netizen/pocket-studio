@@ -34,25 +34,20 @@ internal fun RhythmViewModel.placeOnLivePadBody(pad: Int, pcm: Pcm, name: String
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return false
     if (pad !in 0 until LivePads.ALL) return true
     // Fix 2, n° 3: Pad Live's pages B to D the same way (tempo, busy guard, a full phone said),
-    // their hits as hits (« coup »), their pads named as Pad Live names them (« B1 »).
+    // their hits as hits (« coup »). S-55-3: every page's pads are named as Pad Live names them (« A3 », « B1 »).
     val paged = pad >= LivePads.MAX
-    val shown = if (paged) com.pocketstudio.app.padlive.padName(pad) else (pad + 1).toString()
+    val shown = com.pocketstudio.app.padlive.padName(pad)
     AppLog.add("Pad live $shown : « $name » de la bibliothèque")
-    val busy = if (paged) tr("Pose du son sur le pad %s…", shown) else tr("Pose du son sur le pad live %d…", pad + 1)
-    sampleJob(busy, live = pad, liveTempo = LiveTempo(known, oneShot, shot = paged && oneShot)) { padSamples.add(pcm, name) }
+    sampleJob(tr("Pose du son sur le pad %s…", shown), live = pad, liveTempo = LiveTempo(known, oneShot, shot = paged && oneShot)) { padSamples.add(pcm, name) }
     // V1-269: which pad it is on, said once it is there (it may be out of sight).
     sayingOnLivePad(pad)
     return true
 }
 
-/** V1-269: which live pad the sound being put on [pad] is on, said once it is there; page B to D as Pad Live names it. */
+/** V1-269: which live pad the sound being put on [pad] is on, said once it is there, named as Pad Live names it. */
 internal fun RhythmViewModel.sayingOnLivePad(pad: Int, before: LiveClip? = null) = onceOnLivePad(pad) {
     if (it == before) return@onceOnLivePad  // another work ended first: still the pad's old sound
-    val said = DefaultNames.shownSample(it.name)
-    saidDone(
-        if (pad >= LivePads.MAX) tr("« %1\$s » est sur le pad %2\$s.", said, com.pocketstudio.app.padlive.padName(pad))
-        else tr("« %1\$s » est sur le pad live %2\$d.", said, pad + 1),
-    )
+    saidDone(tr("« %1\$s » est sur le pad %2\$s.", DefaultNames.shownSample(it.name), com.pocketstudio.app.padlive.padName(pad)))
 }
 
 /** V1-269: [place] puts a sound on the first free live pad, the app's own choice: which one is said once it is there. */

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.library.P31BibliothequeTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2027-01-01T21:51:24.908Z" hostname="vm" time="11.814">
+  <properties/>
+  <testcase name="aDownloadEndsAndThePacksDoNotMove" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="7.388"/>
+  <testcase name="aStarTakenOffIsSaidAndCanBeGivenBack" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.548"/>
+  <testcase name="everythingIsThereAndThePacksDoNotMove" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.473"/>
+  <testcase name="aDownloadThatBringsNothingLeavesNoHole" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.341"/>
+  <testcase name="aDownloadWithoutDrumsEndsAndThePacksDoNotMove" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.275"/>
+  <testcase name="afterTheQueueNoHoleIsLeftUnderThePacks" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.309"/>
+  <testcase name="thePacksAreInTheAlphabeticalOrderOfMyLanguage" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.167"/>
+  <testcase name="inDutchTheButtonThatKeepsMySoundDoesNotSayRecord" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.823"/>
+  <testcase name="turningThePhoneLeavesTheNewsWhereTheyAre" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.251"/>
+  <testcase name="openedAgainTheFavouritesAreWhereTheyWere" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.228"/>
+  <testcase name="aDownloadEndsAndTheSoundsDoNotMove" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.155"/>
+  <testcase name="ofTwoSoundsOfTheSameNameOnlyTheOneThatPlaysIsChecked" classname="com.pocketstudio.app.library.P31BibliothequeTest" time="0.23"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P31BibliothequeTest.aStarTakenOffIsSaidAndCanBeGivenBack
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.everythingIsThereAndThePacksDoNotMove
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.aDownloadThatBringsNothingLeavesNoHole
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.aDownloadWithoutDrumsEndsAndThePacksDoNotMove
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.afterTheQueueNoHoleIsLeftUnderThePacks
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.thePacksAreInTheAlphabeticalOrderOfMyLanguage
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.inDutchTheButtonThatKeepsMySoundDoesNotSayRecord
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.turningThePhoneLeavesTheNewsWhereTheyAre
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.openedAgainTheFavouritesAreWhereTheyWere
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.aDownloadEndsAndTheSoundsDoNotMove
+BenchPristine: Compose's state pump revived before P31BibliothequeTest.ofTwoSoundsOfTheSameNameOnlyTheOneThatPlaysIsChecked
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

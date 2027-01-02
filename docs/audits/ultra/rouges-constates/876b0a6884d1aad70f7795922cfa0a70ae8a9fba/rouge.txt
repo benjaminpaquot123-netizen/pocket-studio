@@ -1,0 +1,3 @@
+parent: d8dea401680ae1b5654665db03ff4d76d5f7d7e0
+test: RepGel2FrozenTest#theEndOfATakeOverTheSongLeavesTheFrozenInstrumentHeard, #theEndOfATakeOverTheLoopedPartLeavesTheFrozenInstrumentHeard
+rejoué : 2027-01-01, arbre propre à d8dea401680ae1b5654665db03ff4d76d5f7d7e0 (le commit « rouge: »), gradle-file.sh, la classe entière : 10 tests, 2 rouges, java.lang.AssertionError: during the take: its frozen sound, not on top of it expected:<false> but was:<true>

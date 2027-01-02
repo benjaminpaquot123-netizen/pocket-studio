@@ -25,7 +25,7 @@ internal fun RhythmViewModel.placeOnLiveBody(pcm: Pcm, name: String) {
         placeOnGrownLive(pcm, name, pad)
         return
     }
-    sampleJob(tr("Pose du son sur le pad live %d…", pad + 1), live = pad) { padSamples.add(pcm, name) }
+    sampleJob(tr("Pose du son sur le pad %s…", com.pocketstudio.app.padlive.padName(pad)), live = pad) { padSamples.add(pcm, name) }
 }
 
 /**
@@ -33,7 +33,7 @@ internal fun RhythmViewModel.placeOnLiveBody(pcm: Pcm, name: String) {
  * (the grid used to grow first, in a step of its own, and stayed bigger when the sound failed). Otherwise as [sampleJob].
  */
 private fun RhythmViewModel.placeOnGrownLive(pcm: Pcm, name: String, pad: Int) {
-    _sampleTask.value = SampleTask.Busy(tr("Pose du son sur le pad live %d…", pad + 1), false)
+    _sampleTask.value = SampleTask.Busy(tr("Pose du son sur le pad %s…", com.pocketstudio.app.padlive.padName(pad)), false)
     viewModelScope.launch {
         try {
             val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }

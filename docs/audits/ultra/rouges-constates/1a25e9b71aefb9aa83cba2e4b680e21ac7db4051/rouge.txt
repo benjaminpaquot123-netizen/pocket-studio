@@ -1,0 +1,6 @@
+parent: bbbdabc2886f2a42f846097ab6ae7aeb946aee03
+test: P26PadSoundCardTest#goingBackToTheKitsSoundIsForThePadHeld, P26PadSoundCardTest#aSliderHeldSetsItsOwnPad, P26PadSoundCardTest#aButtonHeldActsOnItsOwnPad
+rejoué : 2027-01-01, arbre de travail au commit bbbdabc2886f2a42f846097ab6ae7aeb946aee03, gradle-file.sh, la classe entière : 3 tests, 3 rouge(s)
+- goingBackToTheKitsSoundIsForThePadHeld : « org.junit.ComparisonFailure: expected:<[remove_sample on [0]]> but was:<[remove_sample on [3]]> »
+- aSliderHeldSetsItsOwnPad : « org.junit.ComparisonFailure: expected:<[[edit on 0]]> but was:<[[]]> »
+- aButtonHeldActsOnItsOwnPad : « java.lang.AssertionError: expected:<[[import_sample on 0], [record_sample on 0], [import_zip on 0], [import_folder on 0], [open_slicer on 0], [open_library on 0], [pad_keep_library on 0], [pad_to_keyboard on 0], [pad_effects on 0]]> but was:<[[import_sample on 3], [record_sample on 3], [import_zip on 3], [import_folder on 3], [open_slicer on 3], [open_library on 3], [pad_keep_library on 3], [pad_to_keyboard on 3], [pad_effects on 3]]> »

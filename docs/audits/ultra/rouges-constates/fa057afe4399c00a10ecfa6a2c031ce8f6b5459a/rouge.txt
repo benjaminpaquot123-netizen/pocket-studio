@@ -1,0 +1,3 @@
+parent: 7a39a13b15a4f5d1fbc981f9558950efe3aaa8d2
+test: P24RecalerEnJouantTest#aLoopRecalledWhilePlayingCarriesOn
+rejoué : 2027-01-01, arbre de travail au commit 7a39a13b15a4f5d1fbc981f9558950efe3aaa8d2, gradle-file.sh, la classe entière : 3 tests dans la classe, 2 rouges : aLoopRecalledWhilePlayingCarriesOn, aTakeRecalledWhilePlayingCarriesOn : « java.lang.AssertionError: the pass sounding is cut » ; vert.xml : la même classe rejouée avec la correction de fa057afe4399c00a10ecfa6a2c031ce8f6b5459a

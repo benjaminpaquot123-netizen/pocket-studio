@@ -1,1 +1,10 @@
-{}
+{
+  "La basse de %1$s sur l'Acid 303 : %2$s.": "De bas van %1$s op de Acid 303: %2$s.",
+  "La voix de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "De zang van %1$s als %2$s op een eigen spoor: verander de klank zoals je wilt.",
+  "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "De bas van %1$s als %2$s op een eigen spoor: verander de klank zoals je wilt.",
+  "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "Je luistert vanaf maat %1$d, net voor “%2$s”.",
+  "le volume": "het volume",
+  "le rythme": "het ritme",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "Beweging niet bewaard: na maat %d heeft een curve van dit deel geen plaats meer.",
+  "Volume visé : %1$s sur le passage le plus fort, %2$s. Le fichier entier mesure un peu moins.": "Doelvolume: %1$s op de luidste passage, %2$s. Het hele bestand meet iets minder."
+}

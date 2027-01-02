@@ -40,6 +40,8 @@ import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongImport
 import com.pocketstudio.model.SongPlace
 import com.pocketstudio.model.SongSection
+import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.remixSteps
 import com.pocketstudio.model.withRemixPlaced
@@ -203,11 +205,11 @@ private suspend fun partsOrNone(sections: suspend () -> List<SongSection>): List
     }
 
 /**
- * « Seulement un passage » of a song of [total] bars, counted in the project's bars of [beats] beats
- * (C18-remix-187): it starts on bars 1, 5, 9… (C18-remix-184) and never goes past the song's end
+ * « Seulement un passage » of a song of [total] bars, counted in the project's bars, as the import takes them
+ * (C18-remix-187, RhythmViewModel.useSong): it starts on bars 1, 5, 9… (C18-remix-184) and never goes past the song's end
  * (C18-remix-38). The length wished stays in the choice: it comes back where the song has room for it.
  */
-private class PassageBars(val total: Int, private val beats: Int) {
+private class PassageBars(val total: Int) {
     fun start(bar: Int) = bar.coerceIn(0, ((total - 1) / 4 * 4).coerceAtLeast(0))
 
     private fun left(choice: SongImport) = (total - choice.fromBar).coerceAtLeast(1)
@@ -223,8 +225,8 @@ private class PassageBars(val total: Int, private val beats: Int) {
         }.coerceIn(4, 64)
     }
 
-    /** [choice] as the import takes it: no longer than the song, in the song's bars. */
-    fun asked(choice: SongImport) = if (choice.place == SongPlace.Passage) choice.copy(bars = length(choice)).inSongBars(beats) else choice
+    /** [choice] as the import takes it: no longer than the song. */
+    fun asked(choice: SongImport) = if (choice.place == SongPlace.Passage) choice.copy(bars = length(choice)) else choice
 
     companion object {
         fun of(set: StemSet, beatsPerBar: Int): PassageBars {
@@ -232,7 +234,7 @@ private class PassageBars(val total: Int, private val beats: Int) {
             // The song is cut on its own bars of four beats: the fewest project bars that make whole ones.
             val whole = (1..4).first { it * beats % 4 == 0 }
             val songBeats = ((set.seconds - set.info.firstBeat) * set.info.bpm / 60.0 + 1e-6).toInt().coerceAtLeast(0)
-            return PassageBars(songBeats / beats / whole * whole, beats)
+            return PassageBars(songBeats / beats / whole * whole)
         }
     }
 }
@@ -259,8 +261,11 @@ private fun noBrickWords(found: List<SongSection>, missing: Int): String =
  */
 internal fun importNotes(set: StemSet, project: Project, choice: SongImport): List<String> {
     val info = set.info
-    if (info.bpm <= 0) return emptyList()
     val notes = ArrayList<String>()
+    val empty = emptyTracks(project)
+    // Two at most, the drums and the first instrument: the plural says 2 itself.
+    if (empty > 0) notes += trCount(empty, "1 piste vide sera masquée : elle revient dès que tu écris dedans.", "2 pistes vides seront masquées : elles reviennent dès que tu écris dedans.")
+    if (info.bpm <= 0) return notes
     val far = !choice.takeTempo && tooFarToFit(info, project)
     if (tempoToChoose(info, project)) notes += if (choice.takeTempo) tr("Ton projet passera à %s.", bpmText(info.bpm))
     else if (far) tr("Le tempo de ton morceau est trop loin de celui de la chanson pour la caler (de la moitié au double).")
@@ -269,7 +274,8 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     if (tempo <= 0) return notes
     // What is heard, in sixteenths: the whole song from its first beat, or the passage asked for.
     val songBeats = songBeats(set)
-    val beats = if (choice.place == SongPlace.Passage) minOf(choice.bars * 4.0, songBeats - choice.fromBar * 4.0) else songBeats
+    val bar = project.beatsPerBar.coerceAtLeast(1).toDouble()
+    val beats = if (choice.place == SongPlace.Passage) minOf(choice.bars * bar, songBeats - choice.fromBar * bar) else songBeats
     // Not fitted, the song keeps its own speed: it takes more of the project's steps, or fewer.
     val steps = kotlin.math.ceil(beats * 4 * (if (far) tempo / info.bpm else 1.0) - 1e-6).toLong()
     if (steps <= 0) return notes
@@ -290,10 +296,18 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     return notes
 }
 
+/** V1-225: the tracks with nothing written that leave the list when the project's first song comes in: the drums, the first instrument. */
+private fun emptyTracks(project: Project): Int {
+    if (project.remix.setId != null) return 0
+    val noBeat = (project.allScenes.map { it.drums } + project.drums).none { d -> d.lanes.any { it.hits.isNotEmpty() } }
+    val noTune = !project.firstTrackDeleted && com.pocketstudio.model.tuto.TutoChecks.blankFirst(project)
+    return listOf(noBeat, noTune).count { it }
+}
+
 /** The sixteenths of the song part made for [set] in a project that keeps its tempo and has no part yet (RhythmViewModel.useSong). */
 private fun Project.madeFor(set: StemSet, choice: SongImport): Long {
     val whole = Remix(set.id, set.name, set.info.bpm, set.info.firstBeat, seconds = set.seconds, followTempo = true)
-    val put = copy(remix = if (choice.place == SongPlace.Passage) whole.onlyPassage(choice.fromBar, choice.bars) else whole).withRemixPlaced()
+    val put = copy(remix = if (choice.place == SongPlace.Passage) choice.inSongBars(beatsPerBar).let { whole.onlyPassage(it.fromBar, it.bars) } else whole).withRemixPlaced()
     // The song's own parts hold it all, past what one part can be (withSongSections); a single step over is rounding there too.
     val perBar = stepsPerBar.coerceAtLeast(1).toLong()
     if (choice.bricks && choice.place != SongPlace.Passage) return ((put.remixSteps().toLong() - 1 + perBar - 1) / perBar).coerceAtLeast(1) * perBar

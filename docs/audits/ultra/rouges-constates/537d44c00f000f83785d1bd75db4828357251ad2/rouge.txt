@@ -1,0 +1,6 @@
+parent: daa6ecea2d85810646f39be22aaf8bd53b097e06
+test: P23ImportSheetTest#theEmptyTracksThatGoAreCounted
+test: P23ImportSheetTest#aTrackWithNotesIsNotCounted
+rejoué : 2027-01-01, sur le commit daa6ecea2d85810646f39be22aaf8bd53b097e06 lui-même, gradle-file.sh, les classes P23 entières : 17 tests 2 red
+P23ImportSheetTest#aTrackWithNotesIsNotCounted : « java.lang.AssertionError: « Boys suivra ton tempo (120 BPM), sans changer de hauteur. La fin de Boys sera coupée : elle dure 2:53 de plus que ton morceau. » »
+P23ImportSheetTest#theEmptyTracksThatGoAreCounted : « java.lang.AssertionError: nothing says the two empty tracks leave the list: « Ton projet passera à 113 BPM. La fin de Boys sera coupée : elle dure 3:03 de plus que ton morceau. » »

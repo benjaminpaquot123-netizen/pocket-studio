@@ -43,7 +43,7 @@ class F62PolishWordsTest {
     fun padSentencesReadRight() {
         I18n.lang = Lang.PL
         assertEquals("Dla pada 1 (Stopa)", tr("Pour %s", tr("le pad %1\$d (%2\$s)", 1, "Stopa")))
-        assertEquals("Dla pada live 3", tr("Pour %s", tr("le pad live %d", 3)))
+        assertEquals("Dla pada A3", tr("Pour %s", tr("le pad %s", "A3")))
         assertEquals("Dla pada B1", tr("Pour %s", tr("le pad %s", "B1")))
         assertEquals("Dla klocka A", tr("Pour %s", tr("la brique %s", "A")))
         assertEquals("Dla ścieżki „Bas”", tr("Pour %s", tr("la piste « %s »", "Bas")))

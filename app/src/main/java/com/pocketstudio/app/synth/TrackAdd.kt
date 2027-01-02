@@ -96,9 +96,16 @@ fun TrackAddChoices(
 /** « Acid 303 » in « + Piste », a tile as the other kinds (its yellow, no fill of its own): a touch opens its editor. */
 @Composable
 private fun AcidTrackChoice(onClick: () -> Unit) {
-    SoundTile(
-        title = tr("Acid 303"), icon = SoundLooks.of(TrackKind.Bass.family).icon, accent = com.pocketstudio.app.acid.AcidLook.Yellow, selected = false,
-        onClick = onClick, subtitle = tr("La basse qui couine de l'acid house"),
-        modifier = Modifier.fillMaxWidth().testTag("track_add_acid"),
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SoundTile(
+            title = tr("Acid 303"), icon = SoundLooks.of(TrackKind.Bass.family).icon, accent = com.pocketstudio.app.acid.AcidLook.Yellow, selected = false,
+            onClick = onClick, subtitle = tr("La basse qui couine de l'acid house"),
+            modifier = Modifier.fillMaxWidth().testTag("track_add_acid"),
+        )
+        // V2-213: a touch opens its page, the track itself comes with its first step written.
+        Text(
+            tr("Écris une première case : la piste apparaît, et « Annuler » la retire."), color = Neon.TextSecondary,
+            style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("track_add_acid_how"),
+        )
+    }
 }

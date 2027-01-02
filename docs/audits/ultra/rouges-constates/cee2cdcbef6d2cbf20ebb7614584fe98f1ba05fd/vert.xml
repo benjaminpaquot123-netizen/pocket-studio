@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.library.P31TelechargementTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2027-01-01T22:18:18.422Z" hostname="vm" time="36.064">
+  <properties/>
+  <testcase name="aPackAlreadyThereIsNeverFetchedAgainWithAllTheOthers" classname="com.pocketstudio.app.library.P31TelechargementTest" time="4.178"/>
+  <testcase name="closingTheProjectsMessageKeepsTheNewsOfTheLibrary" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.068"/>
+  <testcase name="theFailureIsThereAfterNextThenBack" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.128"/>
+  <testcase name="completingWithoutTheFailedPackKeepsItsFailureSaid" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.118"/>
+  <testcase name="aFailureIsStillSaidWhenAnotherDownloadStarts" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.114"/>
+  <testcase name="aSoundPutElsewhereKeepsTheNewsOfTheLibrary" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.051"/>
+  <testcase name="whatIsLeftOfTheQueuesFailureStaysOnItsPage" classname="com.pocketstudio.app.library.P31TelechargementTest" time="20.126"/>
+  <testcase name="everythingAskedAgainTakesTheOldFailureAway" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.101"/>
+  <testcase name="aFailureGoesWhenTheSamePackComes" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.099"/>
+  <testcase name="aMessageClosedThenASoundPutKeepTheNews" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.05"/>
+  <testcase name="whatTheQueueCouldNotBringIsStillSaidWhenAnotherDownloadStarts" classname="com.pocketstudio.app.library.P31TelechargementTest" time="10.169"/>
+  <testcase name="aPackAlreadyThereIsNeverFetchedAgainOneByOne" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.057"/>
+  <testcase name="control_aPackNoLongerThereIsFetched" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.099"/>
+  <testcase name="aFailureRetriedByTheQueueGoesEvenWhileAnotherComes" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.164"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

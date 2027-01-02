@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.i18n.RepGel2DeadTextsTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2027-01-01T20:46:12.483Z" hostname="vm" time="0.25">
+  <properties/>
+  <testcase name="theTextsTheBoardNoLongerSaysAreGone" classname="com.pocketstudio.model.i18n.RepGel2DeadTextsTest" time="0.245"/>
+  <testcase name="theTextsThatNumberedALivePadAreGone" classname="com.pocketstudio.model.i18n.RepGel2DeadTextsTest" time="0.005">
+    <failure message="java.lang.AssertionError: expected:&lt;[]&gt; but was:&lt;[en: « %1$s » est déjà sur le pad live %2$d : pas de copie., en: « %1$s » est sur le pad live %2$d., en: %1$s vers le pad live %2$d…, en: Pose du son sur le pad live %d…, en: le pad live %d, en: Pad live %d, nl: « %1$s » est déjà sur le pad live %2$d : pas de copie., nl: « %1$s » est sur le pad live %2$d., nl: %1$s vers le pad live %2$d…, nl: Pose du son sur le pad live %d…, nl: le pad live %d, nl: Pad live %d, es: « %1$s » est déjà sur le pad live %2$d : pas de copie., es: « %1$s » est sur le pad live %2$d., es: %1$s vers le pad live %2$d…, es: Pose du son sur le pad live %d…, es: le pad live %d, es: Pad live %d, pt-BR: « %1$s » est déjà sur le pad live %2$d : pas de copie., pt-BR: « %1$s » est sur le pad live %2$d., pt-BR: %1$s vers le pad live %2$d…, pt-BR: Pose du son sur le pad live %d…, pt-BR: le pad live %d, pt-BR: Pad live %d, de: « %1$s » est déjà sur le pad live %2$d : pas de copie., de: « %1$s » est sur le pad live %2$d., de: %1$s vers le pad live %2$d…, de: Pose du son sur le pad live %d…, de: le pad live %d, de: Pad live %d, it: « %1$s » est déjà sur le pad live %2$d : pas de copie., it: « %1$s » est sur le pad live %2$d., it: %1$s vers le pad live %2$d…, it: Pose du son sur le pad live %d…, it: le pad live %d, it: Pad live %d, pl: « %1$s » est déjà sur le pad live %2$d : pas de copie., pl: « %1$s » est sur le pad live %2$d., pl: %1$s vers le pad live %2$d…, pl: Pose du son sur le pad live %d…, pl: le pad live %d, pl: Pad live %d, tr: « %1$s » est déjà sur le pad live %2$d : pas de copie., tr: « %1$s » est sur le pad live %2$d., tr: %1$s vers le pad live %2$d…, tr: Pose du son sur le pad live %d…, tr: le pad live %d, tr: Pad live %d, id: « %1$s » est déjà sur le pad live %2$d : pas de copie., id: « %1$s » est sur le pad live %2$d., id: %1$s vers le pad live %2$d…, id: Pose du son sur le pad live %d…, id: le pad live %d, id: Pad live %d, hi: « %1$s » est déjà sur le pad live %2$d : pas de copie., hi: « %1$s » est sur le pad live %2$d., hi: %1$s vers le pad live %2$d…, hi: Pose du son sur le pad live %d…, hi: le pad live %d, hi: Pad live %d, ar: « %1$s » est déjà sur le pad live %2$d : pas de copie., ar: « %1$s » est sur le pad live %2$d., ar: %1$s vers le pad live %2$d…, ar: Pose du son sur le pad live %d…, ar: le pad live %d, ar: Pad live %d, ja: « %1$s » est déjà sur le pad live %2$d : pas de copie., ja: « %1$s » est sur le pad live %2$d., ja: %1$s vers le pad live %2$d…, ja: Pose du son sur le pad live %d…, ja: le pad live %d, ja: Pad live %d, ko: « %1$s » est déjà sur le pad live %2$d : pas de copie., ko: « %1$s » est sur le pad live %2$d., ko: %1$s vers le pad live %2$d…, ko: Pose du son sur le pad live %d…, ko: le pad live %d, ko: Pad live %d, zh-CN: « %1$s » est déjà sur le pad live %2$d : pas de copie., zh-CN: « %1$s » est sur le pad live %2$d., zh-CN: %1$s vers le pad live %2$d…, zh-CN: Pose du son sur le pad live %d…, zh-CN: le pad live %d, zh-CN: Pad live %d]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected:&lt;[]&gt; but was:&lt;[en: « %1$s » est déjà sur le pad live %2$d : pas de copie., en: « %1$s » est sur le pad live %2$d., en: %1$s vers le pad live %2$d…, en: Pose du son sur le pad live %d…, en: le pad live %d, en: Pad live %d, nl: « %1$s » est déjà sur le pad live %2$d : pas de copie., nl: « %1$s » est sur le pad live %2$d., nl: %1$s vers le pad live %2$d…, nl: Pose du son sur le pad live %d…, nl: le pad live %d, nl: Pad live %d, es: « %1$s » est déjà sur le pad live %2$d : pas de copie., es: « %1$s » est sur le pad live %2$d., es: %1$s vers le pad live %2$d…, es: Pose du son sur le pad live %d…, es: le pad live %d, es: Pad live %d, pt-BR: « %1$s » est déjà sur le pad live %2$d : pas de copie., pt-BR: « %1$s » est sur le pad live %2$d., pt-BR: %1$s vers le pad live %2$d…, pt-BR: Pose du son sur le pad live %d…, pt-BR: le pad live %d, pt-BR: Pad live %d, de: « %1$s » est déjà sur le pad live %2$d : pas de copie., de: « %1$s » est sur le pad live %2$d., de: %1$s vers le pad live %2$d…, de: Pose du son sur le pad live %d…, de: le pad live %d, de: Pad live %d, it: « %1$s » est déjà sur le pad live %2$d : pas de copie., it: « %1$s » est sur le pad live %2$d., it: %1$s vers le pad live %2$d…, it: Pose du son sur le pad live %d…, it: le pad live %d, it: Pad live %d, pl: « %1$s » est déjà sur le pad live %2$d : pas de copie., pl: « %1$s » est sur le pad live %2$d., pl: %1$s vers le pad live %2$d…, pl: Pose du son sur le pad live %d…, pl: le pad live %d, pl: Pad live %d, tr: « %1$s » est déjà sur le pad live %2$d : pas de copie., tr: « %1$s » est sur le pad live %2$d., tr: %1$s vers le pad live %2$d…, tr: Pose du son sur le pad live %d…, tr: le pad live %d, tr: Pad live %d, id: « %1$s » est déjà sur le pad live %2$d : pas de copie., id: « %1$s » est sur le pad live %2$d., id: %1$s vers le pad live %2$d…, id: Pose du son sur le pad live %d…, id: le pad live %d, id: Pad live %d, hi: « %1$s » est déjà sur le pad live %2$d : pas de copie., hi: « %1$s » est sur le pad live %2$d., hi: %1$s vers le pad live %2$d…, hi: Pose du son sur le pad live %d…, hi: le pad live %d, hi: Pad live %d, ar: « %1$s » est déjà sur le pad live %2$d : pas de copie., ar: « %1$s » est sur le pad live %2$d., ar: %1$s vers le pad live %2$d…, ar: Pose du son sur le pad live %d…, ar: le pad live %d, ar: Pad live %d, ja: « %1$s » est déjà sur le pad live %2$d : pas de copie., ja: « %1$s » est sur le pad live %2$d., ja: %1$s vers le pad live %2$d…, ja: Pose du son sur le pad live %d…, ja: le pad live %d, ja: Pad live %d, ko: « %1$s » est déjà sur le pad live %2$d : pas de copie., ko: « %1$s » est sur le pad live %2$d., ko: %1$s vers le pad live %2$d…, ko: Pose du son sur le pad live %d…, ko: le pad live %d, ko: Pad live %d, zh-CN: « %1$s » est déjà sur le pad live %2$d : pas de copie., zh-CN: « %1$s » est sur le pad live %2$d., zh-CN: %1$s vers le pad live %2$d…, zh-CN: Pose du son sur le pad live %d…, zh-CN: le pad live %d, zh-CN: Pad live %d]&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.model.i18n.RepGel2DeadTextsTest.theTextsThatNumberedALivePadAreGone(RepGel2DeadTextsTest.kt:24)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

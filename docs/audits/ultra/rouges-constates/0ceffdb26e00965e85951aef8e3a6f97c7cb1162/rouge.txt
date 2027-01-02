@@ -1,0 +1,3 @@
+parent: 3fc20fa690511597b24dcc559d84ee8e39ca2246
+test: P24PageVoixTest#theChoiceInPlaceIsInSight
+rejoué : 2027-01-01, arbre de travail au commit 3fc20fa690511597b24dcc559d84ee8e39ca2246, gradle-file.sh, la classe entière : 10 tests dans la classe, 6 rouges : aLoopOfHalfABarIsLit, theChoiceInPlaceIsInSightInArabic, aLoopOfThreeBarsIsLit, theChoiceInPlaceIsInSight, aStartInsideABarIsLit, aStartOnBarElevenIsLit : « java.lang.AssertionError: control: 2 lit » ; vert.xml : la même classe rejouée avec la correction de 0ceffdb26e00965e85951aef8e3a6f97c7cb1162

@@ -146,7 +146,7 @@ class T1815StemToLiveTest {
         return vm.done.value
     }
 
-    private val said = "« Batterie · Ma chanson » est sur le pad live 3."
+    private val said = "« Batterie · Ma chanson » est sur le pad A3."
 
     @Test
     fun aTrackSentToTheLiveIsSaidOnTheRemixPage() {

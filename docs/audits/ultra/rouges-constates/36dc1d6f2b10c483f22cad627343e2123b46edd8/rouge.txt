@@ -1,0 +1,7 @@
+parent: 6be92110f86a6c6d248602683699a3dcb16d433d
+test: P21SoundBackTest#theFileOfASoundBroughtBackIsReadAgain
+test: P21SoundBackTest#theBankOfASoundBroughtBackIsOpenAgain
+rejoué : 2027-01-01, sur le parent commité, extrait dans le dépôt, gradle-file.sh --rerun, la classe entière : 2 tests, 2 rouges
+vu : P21SoundBackTest#theFileOfASoundBroughtBackIsReadAgain : « java.lang.IllegalStateException: the file of the sound brought back is not read again: not in time »
+vu : P21SoundBackTest#theBankOfASoundBroughtBackIsOpenAgain : « java.lang.IllegalStateException: the bank of the sound brought back stays shut: the synth is heard: not in time »
+vert.xml : la même classe rejouée sur la tête du lot, 36dc1d6f2b10c483f22cad627343e2123b46edd8

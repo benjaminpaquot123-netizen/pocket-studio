@@ -170,7 +170,7 @@ class P44OpeningTest {
     private fun journal() {
         val pads = PadTakeRecord(0, 0, 16, 120.0, listOf(PadSpanRecord(0, 0.0, 8.0), PadSpanRecord(1, 0.0, 8.0)), mapOf(0 to LiveClip("a.wav", "A"), 1 to LiveClip("b.wav", "B")))
         val j = TakeJournalStore(app.filesDir)
-        j.write(TakeJournal(id, takeId = "t1", start = 0, row = 0, playing = List(LiveSlots.COUNT) { 0 }, starts = List(LiveSlots.COUNT) { 0 }, end = 32, pads = pads))
+        j.write(TakeJournal(id, takeId = "t1", start = 0, row = 0, playing = List(LiveSlots.COUNT) { 0 }, starts = List(LiveSlots.COUNT) { 0 }, end = 32, pads = pads)).get() // on the disk before the song opens
     }
 
     private val where = "Les pads live de ta prise sont sur la piste audio « Pads live »."

@@ -1,0 +1,3 @@
+parent: 15d6c0ed57d3d4e5c76421a1fda02e15aee28d6b
+test: RepGel2FrozenTest#aPadLaunchedLeavesTheFrozenInstrumentHeard, #aPadLaunchedInAnotherPartGivesThatPartsNotes, #aTrackOfTheLiveStoppedLeavesTheFrozenInstrumentHeard
+rejoué : 2027-01-01, arbre propre à 15d6c0ed57d3d4e5c76421a1fda02e15aee28d6b (le commit « rouge: »), gradle-file.sh, la classe entière : 7 tests, 3 rouges, java.lang.AssertionError: nothing is heard expected:<2> but was:<0>

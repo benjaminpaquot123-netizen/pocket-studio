@@ -436,6 +436,15 @@ object ChordTrack {
     /** The clip of track [id] in [scene] (the scene's own; the first track's in [Scene.synthNotes]). */
     private fun clipOf(s: Scene, id: Int): NoteClip? = if (id == 0) s.synthNotes else s.trackNotes[id]
 
+    /** The clips of scene [s] with a note to hear. */
+    private fun heardClips(p: Project, s: Scene): List<NoteClip> = p.instrumentTracks.mapNotNull { t ->
+        clipOf(s, t.id)?.takeIf { c -> c.ticks > 0 && c.notes.any { it.pitch >= LOWEST_HEARD } }
+    }
+
+    /** V2-210: scene [scene] holds notes [guess] can read chords from (a track's, or the 808's line), or a 303's line: nobody is told there are no notes. */
+    fun hasNotes(p: Project, scene: Int): Boolean =
+        p.allScenes.getOrNull(scene)?.let { s -> heardClips(p, s).isNotEmpty() || clip808(p, s) != null || s.acid.steps.take(s.acid.length).any { it.gate } } == true
+
     /**
      * The chords the notes of scene [scene] play, one per bar: for each bar, the chord of the key
      * whose notes sound longest there (the lowest note's pitch class counts more: the bass says the
@@ -445,9 +454,7 @@ object ChordTrack {
     fun guess(p: Project, scene: Int): List<Int> {
         val s = p.allScenes.getOrNull(scene) ?: return listOf(0)
         // Notes below any sound are a noise's (the riser), whatever its name became.
-        val clips = byTheirNotes(p.instrumentTracks.mapNotNull { t ->
-            clipOf(s, t.id)?.takeIf { c -> c.ticks > 0 && c.notes.any { it.pitch >= LOWEST_HEARD } }
-        })
+        val clips = byTheirNotes(heardClips(p, s))
         // The 808's pad is the bass when no track is one (the assistant's trap, drill, phonk…).
         val pad = if (clips.any { it.isBass }) null else clip808(p, s)
         return read(p, bars(p, scene), if (pad == null) clips else clips + Heard(pad, 1.0, isBass = true))

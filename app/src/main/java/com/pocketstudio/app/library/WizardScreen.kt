@@ -225,6 +225,9 @@ private fun TitleWithButton(title: @Composable (Modifier) -> Unit, button: @Comp
     }
 }
 
+/** V2-319: whether the song being made is « Mon premier morceau », made with the Guide (kept by AppRoot). */
+internal object WizardWithGuide { var on by mutableStateOf(false) }
+
 @Composable
 private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions: WizardActions) {
     val style = ui.style
@@ -245,6 +248,11 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                     Text(
                         if (style == null) tr("Étape 1 : choisis un style") else tr("Étape %d sur %d", ui.step + 1, total) + " · ${tr(style.name)}",
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("wizard_step"),
+                    )
+                    // V2-319: « Mon premier morceau » was chosen with the Guide.
+                    if (WizardWithGuide.on) Text(
+                        tr("Le Guide t'accompagne : il t'attend dès que ton morceau est prêt."),
+                        style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("wizard_with_guide"),
                     )
                 }
                 if (searchAtTop && ui.current == StarterWizard.Step.Style) {

@@ -15,7 +15,6 @@
   "Réécouter avec le master": "마스터 켜고 듣기",
   "Tu écoutes sans le master : le fichier, lui, passera par le master.": "마스터 없이 듣고 있어요. 파일은 마스터를 거쳐요.",
   "Pad %d de Batterie": "드럼 패드 %d",
-  "Pad %d du Live": "라이브 패드 %d",
   "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "%1$s BPM으로 녹음했는데 곡은 %2$s BPM이에요. 이제 박에 딱 맞지 않아요.",
   "Recaler sur le tempo (%s BPM)": "템포에 맞추기 (%s BPM)"
 }

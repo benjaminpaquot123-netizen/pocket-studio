@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -38,6 +39,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.audio.Headphones
+import com.pocketstudio.app.audiotracks.ListeningAdvice
 import com.pocketstudio.app.rhythm.RecordTarget
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.settings.SettingsStore
@@ -101,6 +104,7 @@ fun RecordChoiceDialog(
                 }
                 // T18-18, V2-062: a melody hummed becomes the track's notes: it was looked for here, never found.
                 if (import != null) Choice(Icons.Filled.MusicNote, tr("Chanter une mélodie : %s", tr("Importer des notes")), "record_choice_import") { dismiss(); import() }
+                ListeningAdvice(Headphones.state.collectAsState().value)
                 CountInChoice()
             }
         },
@@ -143,6 +147,7 @@ private fun RecordPlaceDialog(vm: RhythmViewModel, start: () -> Unit, dismiss: (
                     else tr("La partie %s tourne en boucle ; ta prise joue une fois à chaque passage de cette partie.", sceneTitle),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                 )
+                ListeningAdvice(Headphones.state.collectAsState().value)
                 CountInChoice()
             }
         },
@@ -167,7 +172,8 @@ internal fun recordChoiceOrder(@Suppress("UNUSED_PARAMETER") first: TakeSource?,
 private fun Choice(icon: ImageVector, label: String, tag: String, onClick: () -> Unit) {
     OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag(tag)) {
         Icon(icon, contentDescription = null, Modifier.size(20.dp), tint = Neon.Red)
-        WholeWordsText("  $label", textAlign = TextAlign.Start, modifier = Modifier.weight(1f))
+        // V2-226: the gap is the button's, not two spaces that only the first line had.
+        WholeWordsText(label, textAlign = TextAlign.Start, modifier = Modifier.weight(1f).padding(start = 8.dp))
     }
 }
 

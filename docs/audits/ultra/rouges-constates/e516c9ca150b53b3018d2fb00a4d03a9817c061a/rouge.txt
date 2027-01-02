@@ -1,0 +1,4 @@
+rejoué sur c2e755a88a6ae2289da0ffccf72d3f3deff2acf0 (parent de e516c9ca150b53b3018d2fb00a4d03a9817c061a) : :app:testDebugUnitTest --tests *.P17PartNumberTest
+ROUGE P17PartNumberTest#theRulerSaysTheSheetsNumber : java.lang.AssertionError: expected:<[Jouer depuis la partie 4, Jouer depuis la partie 1]> but was:<[Jouer depuis la partie 1, Jouer depuis la partie 2]>
+ROUGE P17PartNumberTest#theTracksSayTheSheetsNumberToo : java.lang.AssertionError: [Batterie, partie 1 : allumer ou éteindre, Batterie, partie 1 : ouvrir, Batterie, partie 2 : allumer ou éteindre, Batterie, partie 2 : ouvrir, Synthé, partie 1 : allumer ou éteindre, Synthé, partie 1 : ouvrir, Synthé, partie 2 : allumer ou éteindre, Synthé, partie 2 : ouvrir]
+ROUGE P17PartNumberTest#aPartLaidTwiceIsNotSaidTwiceTheSame : java.lang.AssertionError: [Jouer depuis la partie 1, Jouer depuis la partie 2, Jouer depuis la partie 3]

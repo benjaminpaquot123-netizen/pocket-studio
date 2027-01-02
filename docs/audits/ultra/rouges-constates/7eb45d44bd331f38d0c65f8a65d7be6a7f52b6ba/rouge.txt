@@ -1,0 +1,4 @@
+parent: af40f0d38e068b319fe49482943aaa04432e2dbb
+test: P26NewPartNamesTest#aSecondIntroFollowsTheFirst
+rejoué : 2027-01-01, arbre de travail au commit af40f0d38e068b319fe49482943aaa04432e2dbb, gradle-file.sh, la classe entière : 6 tests, 1 rouge(s)
+- aSecondIntroFollowsTheFirst : « java.lang.AssertionError: expected:<[Intro, Intro 2]> but was:<[Intro 2, Intro]> »

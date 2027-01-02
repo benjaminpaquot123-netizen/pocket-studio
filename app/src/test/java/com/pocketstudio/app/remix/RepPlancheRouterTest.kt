@@ -96,7 +96,8 @@ class RepPlancheRouterTest {
     /** T12-86: in the Mode simple the drums' tab is « Rythme »: « Sons › Batterie » is not on screen. */
     @Test
     fun theWayToThePadsIsTheOneOfTheModeSimple() {
-        assertEquals("2 phrases sur les pads 9 à 10. À jouer dans Rythme.", chopSaid(simple = true, Lang.FR))
+        // Lot P-48, S-t17remix-2 « J'envoie des bouts sur les pads : l'appli nomme les sons qu'ils remplacent. »
+        assertEquals("2 phrases sur les pads 9 à 10. À la place de : Tom médium, Tom aigu. À jouer dans Rythme.", chopSaid(simple = true, Lang.FR))
         val es = chopSaid(simple = true, Lang.ES)
         assertTrue(es, es.endsWith("Para tocar en Ritmo."))
     }
@@ -129,7 +130,8 @@ class RepPlancheRouterTest {
     /** T12-86: the Mode Pro keeps its way, « Sons › Batterie ». */
     @Test
     fun theModeProKeepsItsWay() {
-        assertEquals("2 phrases sur les pads 9 à 10. À jouer dans Sons › Batterie.", chopSaid(simple = false, Lang.FR))
+        // Lot P-48, S-t17remix-2 « J'envoie des bouts sur les pads : l'appli nomme les sons qu'ils remplacent. »
+        assertEquals("2 phrases sur les pads 9 à 10. À la place de : Tom médium, Tom aigu. À jouer dans Sons › Batterie.", chopSaid(simple = false, Lang.FR))
     }
 
     /** T12-86: « Plus » is « Diğer » on the Turkish bar: the take on a brick names that word. */

@@ -32,8 +32,8 @@ internal fun RhythmViewModel.foldSubIntoBassBody(sub: Int): Boolean {
     return true
 }
 
-/** Every audio track's clip and settings to the engine; free slots play nothing. */
-internal fun RhythmViewModel.pushAudio(p: Project = project.value) {
+/** Every audio track's clip and settings to the engine; free slots play nothing. [refitted]: a track whose clip only changed speed: its pass sounding carries on at the same place in the new sound. */
+internal fun RhythmViewModel.pushAudio(p: Project = project.value, refitted: Int? = null) {
     if (!NativeEngine.isAvailable) return
     val part = if (NativeEngine.isCapturing) null else playingPart()
     // A "once" clip comes back with its scene played alone; in a song part, with the next part.
@@ -55,7 +55,7 @@ internal fun RhythmViewModel.pushAudio(p: Project = project.value) {
                 song = clip.song, offsetFrames = clip.offsetFrames(OfflineExport.SAMPLE_RATE),
             )
         }
-        NativeEngine.setAudioClip(id, native, refit = pick.refit)
+        NativeEngine.setAudioClip(id, native, refit = pick.refit || id == refitted)
     }
     fitLoops(p)
 }
@@ -137,16 +137,19 @@ internal fun RhythmViewModel.normalizeTakeBody(id: Int) {
         // The volume as it is now: it may have moved while the sound was read.
         val gain = (clips().firstOrNull { it.file == clip.file } ?: clip).gain
         val known = takeLevels[clip.file]
+        val peak = withContext(Dispatchers.Default) { AudioEdits.peak(source) }
         val (pcm, level) = withContext(Dispatchers.Default) {
-            val peak = AudioEdits.peak(source)
             val from = known ?: if (AudioEdits.looksNormalized(peak, gain)) null else 1f
             val ceiling = AudioEdits.normalizedPeak(gain)
             AudioEdits.normalize(source, ceiling) to from?.takeIf { peak > 1e-6f }?.let { it * ceiling / peak }
         }
         val before = clips().map { it.file }.toSet()
-        putEdited(track, clip, pcm) { it }
+        val put = putEdited(track, clip, pcm) { it }
         val made = clips().firstOrNull { it.file !in before && it.seconds == pcm.seconds }
         if (made != null && level != null) takeLevels[made.file] = level
+        // V2-253: a silence has no louder; a take turned up past what it bears, or a file above -1 dBFS, comes down.
+        val down = peak > AudioEdits.normalizedPeak(gain) * 1.02f
+        if (put && peak > 1e-6f) saidDone(if (down) tr("Ta prise est moins forte : elle ne sature pas.") else tr("Ta prise est maintenant au volume le plus fort."))
     }
 }
 
@@ -155,7 +158,14 @@ internal fun RhythmViewModel.setAudioLoopBarsBody(id: Int, bars: Int) = editClip
 /** Plays once in each part of its scene (true) or loops (false). */
 internal fun RhythmViewModel.setAudioOnceBody(id: Int, once: Boolean) = editClip(id) { it.copy(once = once) }
 
-internal fun RhythmViewModel.setAudioGainBody(id: Int, gain: Float) = editClip(id, "audio-gain-$id") { it.copy(gain = gain) }
+internal fun RhythmViewModel.setAudioGainBody(id: Int, gain: Float) {
+    val clip = project.value.audioTracks.firstOrNull { it.id == id }?.clip
+    editClip(id, "audio-gain-$id") { it.copy(gain = gain) }
+    // C18-rythme-374: the volume asked is kept, and the voice that starts to saturate says so, once, as it gets there.
+    val peak = clip?.let { sampleInfo.value[it.file] }?.peaks?.maxOfOrNull { kotlin.math.abs(it) } ?: return
+    val most = AudioEdits.VOICE_PEAK * 1.02f / peak.coerceAtLeast(1e-6f)
+    if (gain > most && clip.gain <= most) _notice.value = tr("À ce volume, cette prise sature : baisse-le un peu.")
+}
 
 internal fun RhythmViewModel.setAudioFadeInBody(id: Int, seconds: Float) = editClip(id, "audio-in-$id") { it.copy(fadeIn = seconds) }
 

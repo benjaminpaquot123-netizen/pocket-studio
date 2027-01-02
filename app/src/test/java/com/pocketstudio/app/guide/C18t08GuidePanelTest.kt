@@ -99,7 +99,11 @@ class C18t08GuidePanelTest {
     @Test fun lesTroisSortiesDeLaCarteSontVisiblesEnAllemandA130() = threeInView(Lang.DE, 1.3f)
     @Test fun lesTroisSortiesDeLaCarteSontVisiblesA200() = threeInView(Lang.FR, 2f)
 
-    /** A low screen (600 dp: a panel of 200) in text 200 %: the ways out leave the card a room to be read and scrolled in. */
+    /**
+     * A low screen (600 dp: a panel of 200) in text 200 %: the card keeps a room to be read and scrolled in. The ways out were
+     * asked in sight; replaced (P-21, S-08-1): « Téléphone couché ou petit écran debout, texte à 200 % : je lis la carte du
+     * Guide sans fente, et la page au-dessus garde sa place. » They are right under the card, in its scroll.
+     */
     @Test
     @Config(qualifiers = "w360dp-h600dp-port-hdpi")
     fun surUnEcranBasLaCarteGardeSaPlaceA200() {
@@ -107,7 +111,7 @@ class C18t08GuidePanelTest {
         val shown = node("guide_card_sound.bass")!!.boundsInRoot.height / 1.5f
         println("C18 low: card $shown dp, panel ${node("guide_panel")!!.size.height / 1.5f} dp, ways ${node("guide_ways_out")!!.size.height / 1.5f} dp")
         assertTrue("the card has $shown dp", shown >= 95f)
-        for (tag in listOf("guide_later", "guide_skip", "guide_refuse")) assertInView("low screen", tag)
+        for (tag in listOf("guide_later", "guide_skip", "guide_refuse")) assertNotNull(tag, node(tag))
     }
 
     /** A 780 dp phone with its thumb bar gives the panel 264 dp: the ways out are whole, and the panel grows by a part of their line only. */

@@ -1,0 +1,4 @@
+rejoué sur ee5c5c237ba53ed827318809b4c1c51fd8b1d34c (parent de 83bab679ef73c342194a3950050768e413d5c24e) : :app:testDebugUnitTest --tests *.P17NoNotesYetTest
+ROUGE P17NoNotesYetTest#aPartWithA303LineIsNotSaidEmpty : java.lang.AssertionError: [A  ·  pas encore de notes] expected:<[]> but was:<[A  ·  pas encore de notes]>
+vert  P17NoNotesYetTest#aPartWithNotesSaysTheyGaveTheChords
+vert  P17NoNotesYetTest#anEmptyPartSaysItHasNoNotesYet

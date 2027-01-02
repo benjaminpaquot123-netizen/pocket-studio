@@ -1,0 +1,4 @@
+parent: b3ab5823c4c88860ec846e4719d08df4bc9a87d7
+test: P23WorkshopTest#theSongThatOpensAfterADeletionIsInSight
+rejoué : 2027-01-01, sur le commit b3ab5823c4c88860ec846e4719d08df4bc9a87d7 lui-même, gradle-file.sh, les classes P23 entières : 3 tests 1 red
+P23WorkshopTest#theSongThatOpensAfterADeletionIsInSight : « java.lang.AssertionError: Assert failed: The component with TestTag = 'workshop_song_s14' is not displayed! »

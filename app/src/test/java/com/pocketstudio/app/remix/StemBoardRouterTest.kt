@@ -250,7 +250,8 @@ class StemBoardRouterTest {
         assertEquals(2, r.state.value.pick!!.sels.size)
         r.pickPad(0)
         assertEquals(listOf(0), host.pads.last().map { it.lane })
-        assertEquals("1 bout sur le pad 1. À jouer dans Sons › Batterie. Plus de pad libre pour le dernier bout.", r.state.value.message)
+        // Lot P-48, S-t17remix-2 « J'envoie des bouts sur les pads : l'appli nomme les sons qu'ils remplacent. »
+        assertEquals("1 bout sur le pad 1. À la place de : Son 0. À jouer dans Sons › Batterie. Plus de pad libre pour le dernier bout.", r.state.value.message)
     }
 
     @Test
@@ -390,7 +391,8 @@ class StemBoardRouterTest {
         assertEquals(listOf(48_000, 96_000, 24_000), cuts.map { it.pcm.frames })
         // The second phrase starts 5 s into the song (30 000 × 8 frames).
         assertEquals(((3 * 1_000_000 + 240_000) * 1e-7).toFloat(), cuts[1].pcm.data[0], 1e-6f)
-        assertEquals("3 phrases sur les pads 10, 12 et 13. À jouer dans Sons › Batterie.", r.state.value.message)
+        // Lot P-48, S-t17remix-2 « J'envoie des bouts sur les pads : l'appli nomme les sons qu'ils remplacent. »
+        assertEquals("3 phrases sur les pads 10, 12 et 13. À la place de : Tom aigu, Cowbell, Cymbale. À jouer dans Sons › Batterie.", r.state.value.message)
         // The energy: mono at 6 kHz, the whole song; the beat grid in its frames (120 BPM, first beat at frame 4000).
         assertEquals("[6000, 1, 180000, 3000, 8, 500]", edits.asked.toString())
     }
@@ -423,7 +425,8 @@ class StemBoardRouterTest {
         assertEquals(listOf(56_000, 32_000), host.pads.single().map { it.pcm.frames })
         // S-42-4 (P-14), « Il n'y a plus de pad libre : le message parle des bouts qui restent vraiment, pas des « dernières ». »:
         // replaces this test's « Plus de pad libre pour la … » ending (the one left is the first of the song, and the shortest).
-        assertEquals("2 phrases sur les pads 12 et 14. À jouer dans Sons › Batterie. 1 phrase plus courte est restée de côté.", r.state.value.message)
+        // Lot P-48, S-t17remix-2 « J'envoie des bouts sur les pads : l'appli nomme les sons qu'ils remplacent. »
+        assertEquals("2 phrases sur les pads 12 et 14. À la place de : Cowbell, Shaker. À jouer dans Sons › Batterie. 1 phrase plus courte est restée de côté.", r.state.value.message)
         // None found: said.
         val none = Host(beat())
         router(none, Edits()).let {

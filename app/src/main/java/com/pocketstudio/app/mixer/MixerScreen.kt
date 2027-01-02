@@ -307,7 +307,9 @@ fun MixerScreen(
         fallback = consoleFaderHeight(maxHeight, lying),
         probe = fitProbe(strips, channels, lanesOn, automation.lanes.movingCount()), entry = entryProbe(automation.lanes.movingCount()),
         under = if (oneColumn) GAIN_PROBE else NOTHING,
-    ) { faderHeight, hint, gainFirst ->
+    ) { faderHeight, hint, noRoom ->
+    // S-16-2: lying down in one column, the page is always too short for the console and the volume: the volume first.
+    val gainFirst = noRoom || (lying && oneColumn)
     // COQUILLE-7, SEA-39: the Guide's panel (or the tutorial's card) opened under the Mix leaves the page shorter: the
     // console's faders (their band at the console's foot: the fader, its dB and effects under it) come back into view.
     val shorter = androidx.compose.runtime.remember { ShorterPage() }

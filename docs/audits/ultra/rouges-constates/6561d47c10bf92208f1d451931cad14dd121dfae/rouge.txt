@@ -1,0 +1,3 @@
+parent: 6c18df62d51c5b39796a5208d3ab8ea6e279a6b8
+test: P24PageVoixTest#aTakeFromPartCSaysWhereItStarts
+rejoué : 2027-01-01, arbre de travail au commit 6c18df62d51c5b39796a5208d3ab8ea6e279a6b8, gradle-file.sh, la classe entière : 13 tests dans la classe, 1 rouge : aTakeFromPartCSaysWhereItStarts : « java.lang.AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'V » ; vert.xml : la même classe rejouée avec la correction de 6561d47c10bf92208f1d451931cad14dd121dfae

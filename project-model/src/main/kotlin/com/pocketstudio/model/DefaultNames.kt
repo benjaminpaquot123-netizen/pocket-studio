@@ -87,13 +87,16 @@ object DefaultNames {
      */
     private const val JOIN = " · "
 
+    /** What a piece of a song's cut is, after its part: « Voix · Phrase 2 » ([shownPiece]). */
+    private val PIECES = listOf("Phrase %d", "Coup %d", "Bout %d")
+
     private const val COPY = "%s (copie)"
 
     /** A copy of the version before the last session (ProjectCatalog.restoreOpening). */
     const val BEFORE_SESSION = "%s (avant la séance)"
 
     /** Every French text these names are made of (each one needs its translations). */
-    val TEXTS: List<String> get() = EXACT.toList() + NUMBERED + TIMED + STEMS + KIT_PADS + KIT_VOICES + COPY + BEFORE_SESSION + com.pocketstudio.model.i18n.I18n.EVERYDAY.values
+    val TEXTS: List<String> get() = EXACT.toList() + NUMBERED + TIMED + STEMS + PIECES + KIT_PADS + KIT_VOICES + COPY + BEFORE_SESSION + com.pocketstudio.model.i18n.I18n.EVERYDAY.values
 
     /** The pad's sound cut from the [stem] part (one of "Batterie", "Basse", "Reste", "Voix") of the separated song [song]. */
     fun stemPad(stem: String, song: String): String = "$stem$JOIN$song".takeWhole(40)
@@ -211,6 +214,29 @@ object DefaultNames {
             }
         }
 
+    /** The parts of a song in every language, back to their French ([shownPiece]). */
+    private val stemWords: Map<String, String> by lazy {
+        val map = STEMS.associateWithTo(HashMap()) { it }
+        Lang.entries.forEach { lang -> STEMS.forEach { fr -> I18n.table(lang)[fr]?.takeIf { it.isNotBlank() }?.let { map.putIfAbsent(it, fr) } } }
+        map
+    }
+
+    /** « Phrase 1 » in every language; a copy's own number behind (« Phrase 1 2 », [MySounds.freeName]). */
+    private val pieces: List<Pair<Regex, String>> by lazy {
+        patterns(PIECES, """(\d{1,4})""").map { (r, fr) -> Regex(r.pattern + """( \d{1,4})?""") to fr }
+    }
+
+    /**
+     * V2-233: the name of a piece of a cut song in the interface's language when the app gave it (« Voix · Phrase 1 »:
+     * a part of the song, then what the piece is and its number, in any language); any other name is the user's, as it is.
+     */
+    fun shownPiece(name: String): String {
+        val first = stemWords[name.substringBefore(JOIN)] ?: return name
+        val rest = name.substringAfter(JOIN, "")
+        val (match, fr) = pieces.firstNotNullOfOrNull { (r, fr) -> r.matchEntire(rest)?.let { it to fr } } ?: return name
+        return tr(first) + JOIN + tr(fr, match.groupValues[1].toInt()) + match.groupValues[2]
+    }
+
     /** « Kick 2 (pad 5) »: a sound put on pad 5 while another pad shows its name (RhythmViewModel.nameOfItsOwn). */
     private val onItsPad = Regex("""^(.+) \(pad (\d{1,2})\)$""")
 
@@ -305,7 +331,7 @@ object DefaultNames {
     fun prepare() {
         if (!prepared.compareAndSet(false, true)) return
         kotlin.concurrent.thread(isDaemon = true, name = "default-names") {
-            listOf(EXACT, fromTranslation, numbered, timed, copies, packs, layerFromTranslation, ROLES)
+            listOf(EXACT, fromTranslation, numbered, timed, copies, packs, layerFromTranslation, ROLES, stemWords, pieces)
         }
     }
 

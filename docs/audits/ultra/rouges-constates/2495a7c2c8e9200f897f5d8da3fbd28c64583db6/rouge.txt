@@ -1,0 +1,3 @@
+parent: 8358868d220e9ecdd1ca095958942430e0098bc9
+test: P24PageVoixTest#theTakeAfterAPassageSaysWhereItStarts
+rejoué : 2027-01-01, arbre de travail au commit 8358868d220e9ecdd1ca095958942430e0098bc9, gradle-file.sh, la classe entière : 21 tests dans la classe, 2 rouges : theTakeAfterAPassageRefusedSaysWhereItStarts, theTakeAfterAPassageSaysWhereItStarts : « java.lang.AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Voix · à partir de C, mesure 9' » ; vert.xml : la même classe rejouée avec la correction de 2495a7c2c8e9200f897f5d8da3fbd28c64583db6

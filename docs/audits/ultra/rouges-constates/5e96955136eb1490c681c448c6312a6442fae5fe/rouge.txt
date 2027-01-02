@@ -1,0 +1,3 @@
+parent: fca536362f375fd2e63afb8e3537bb3877ba7318
+test: P24PackIllisibleTest#aPackThatCouldNotBeReadIsStillSaidAfterASoundPutOnAPad
+rejoué : 2027-01-01, arbre de travail au commit fca536362f375fd2e63afb8e3537bb3877ba7318, gradle-file.sh, la classe entière : 3 tests dans la classe, 1 rouge : aPackThatCouldNotBeReadIsStillSaidAfterASoundPutOnAPad : « java.lang.AssertionError: nothing says the pack failed any more: « » » ; vert.xml : la même classe rejouée avec la correction de 5e96955136eb1490c681c448c6312a6442fae5fe

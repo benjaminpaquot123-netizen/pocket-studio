@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.P24MotDeLaPriseTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T16:46:25.360Z" hostname="vm" time="5.691">
+  <properties/>
+  <testcase name="theTakeAtItsLoudestIsSaid" classname="com.pocketstudio.app.rhythm.P24MotDeLaPriseTest" time="4.915"/>
+  <testcase name="theTakePlayedBackwardsIsSaid" classname="com.pocketstudio.app.rhythm.P24MotDeLaPriseTest" time="0.103"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

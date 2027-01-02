@@ -843,6 +843,9 @@ private fun AddPartButton(i: Int, ui: SessionScreenUi, enabled: Boolean, add: ()
     }
 }
 
+/** The parts an empty song starts with, offered by name (saved in French, as the sections are). */
+private val FIRST_PARTS = listOf("Intro", "Couplet", "Refrain")
+
 /**
  * Audit ultra round 1, n° 24 (seat B b gave up: « je ne trouvais nulle part comment créer une deuxième partie »):
  * « + Nouvelle partie » beside the parts already there: a copy of the part shown to change (the usual way to
@@ -860,6 +863,14 @@ private fun NewPartButtons(ui: SessionScreenUi, enabled: Boolean, onNew: (Boolea
     }
     OutlinedButton(onClick = { onNew(false) }, enabled = enabled && free, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.heightIn(min = 48.dp).testTag("add_part_new_empty")) {
         Text(tr("+ Nouvelle partie vide"))
+    }
+    // V2-238: an empty song's first part, by its name.
+    if (ui.song.isEmpty()) FIRST_PARTS.forEach { name ->
+        OutlinedButton(
+            onClick = { com.pocketstudio.app.rhythm.AskedPartName.ask(name); onNew(false) }, enabled = enabled && free,
+            colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary),
+            modifier = Modifier.heightIn(min = 48.dp).testTag("add_part_new_${name.lowercase()}"),
+        ) { Text("+ " + Scene.sectionName(name)) }
     }
 }
 

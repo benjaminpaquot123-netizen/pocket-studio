@@ -1,0 +1,4 @@
+parent: ebdff51f1bb19a37e8f7ac494a7e8dca472a1113
+test: P26LoopLeftTest#leavingWithTheLoopLitSaysItStops
+rejoué : 2027-01-01, arbre de travail au commit ebdff51f1bb19a37e8f7ac494a7e8dca472a1113, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s)
+- leavingWithTheLoopLitSaysItStops : « java.lang.AssertionError: expected:<La boucle s'arrête quand tu quittes la grande vue : ▶ joue de nouveau tout le morceau.> but was:<null> »

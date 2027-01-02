@@ -1,0 +1,3 @@
+parent: dd4f7d2a795d8dba200c275fc6ec6d5146145ef1
+test: P20ChallengePanelTest#theTempoIsSetFromAMissedResult, P20ChallengePanelTest#theReasonStaysWhileTheTryPlaysAtItsOwnTempo
+rejoué : 2027-01-01, arbre au commit dd4f7d2a795d8dba200c275fc6ec6d5146145ef1, gradle-file.sh, la classe entière : 6 tests, 2 rouges : theTempoIsSetFromAMissedResult : « java.lang.AssertionError: « Plus lent » on the result expected:<1> but was:<0> » ; theReasonStaysWhileTheTryPlaysAtItsOwnTempo : « java.lang.AssertionError: the line while the try plays at 120, the project at 100 expected:<1> but was:<0> »

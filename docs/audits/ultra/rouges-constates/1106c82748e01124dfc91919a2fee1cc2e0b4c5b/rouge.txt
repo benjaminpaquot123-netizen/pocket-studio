@@ -1,0 +1,4 @@
+parent: 6aaf152eda9cc49b995b0e4c27ae4d3e6edcd029
+test: P26WizardGuideTest#myFirstSongSaysTheGuideComesAlong
+rejoué : 2027-01-01, arbre de travail au commit 6aaf152eda9cc49b995b0e4c27ae4d3e6edcd029, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s)
+- myFirstSongSaysTheGuideComesAlong : « java.lang.AssertionError: Assert failed: The component with TestTag = 'wizard_with_guide' is not displayed! »

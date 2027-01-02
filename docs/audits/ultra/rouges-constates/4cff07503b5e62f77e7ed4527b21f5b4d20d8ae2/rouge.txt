@@ -1,0 +1,4 @@
+parent: 5622fbad986cd09003d8da23e3972e0ac023ee41
+test: P26EffectsNameTest#theEffectsWindowNamesTheTrack
+rejoué : 2027-01-01, arbre de travail au contenu du commit 5622fbad986cd09003d8da23e3972e0ac023ee41, gradle-file.sh, la classe entière : 1 test, 1 rouge(s)
+- theEffectsWindowNamesTheTrack : « java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [Pour : Mélodie]) »

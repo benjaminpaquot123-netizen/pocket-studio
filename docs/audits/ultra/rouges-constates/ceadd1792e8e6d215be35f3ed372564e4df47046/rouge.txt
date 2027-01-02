@@ -1,0 +1,4 @@
+parent: a64299c768485edb6af1bf8fc19aa57b67d0678a
+test: P26LessonLeftTest#theExampleStopsAsIGoHome
+rejoué : 2027-01-01, arbre de travail au commit a64299c768485edb6af1bf8fc19aa57b67d0678a, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s)
+- theExampleStopsAsIGoHome : « java.lang.AssertionError: the example still sounds on the home page expected:<false> but was:<true> »

@@ -77,7 +77,17 @@ abstract class P57PadBench {
         opened = null
         val folder = File(app.filesDir, "projects")
         val then = File(app.cacheDir, "p57-then").apply { deleteRecursively() }
-        folder.copyRecursively(then, overwrite = true) { _, _ -> OnErrorAction.SKIP }
+        // A save renames its temporary file under the copy: gone is not a fault, any other failure is.
+        folder.walkTopDown().onFail { f, e -> if (f.exists()) throw e }.forEach { f ->
+            val to = File(then, f.relativeTo(folder).path)
+            if (f.isDirectory) to.mkdirs()
+            else try {
+                to.parentFile?.mkdirs()
+                f.copyTo(to, overwrite = true)
+            } catch (e: java.io.IOException) {
+                if (f.exists()) throw e
+            }
+        }
         settle { kotlinx.coroutines.runBlocking { ClosingSaves.awaitIdle(1) } }
         // What the memory had to say is said to nobody.
         KeptTake.lastWord("nobody", emptySet())

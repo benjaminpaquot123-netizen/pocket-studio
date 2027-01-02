@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.pocketstudio.app.guide.P21SoundBackTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T18:08:56.675Z" hostname="vm" time="15.483">
+  <properties />
+  <testcase name="theFileOfASoundBroughtBackIsReadAgain" classname="com.pocketstudio.app.guide.P21SoundBackTest" time="6.703" />
+  <testcase name="theBankOfASoundBroughtBackIsOpenAgain" classname="com.pocketstudio.app.guide.P21SoundBackTest" time="8.612" />
+  </testsuite>

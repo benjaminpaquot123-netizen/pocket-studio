@@ -1,0 +1,3 @@
+parent: af12266f10084e5b385db4a69de78ae7430d0392
+test: P20PaceTest#aWholeTryALittleFastIsStillSaidTooFast
+rejoué : 2027-01-01, arbre au commit af12266f10084e5b385db4a69de78ae7430d0392, gradle-file.sh, la classe entière : 7 tests, 1 rouge : aWholeTryALittleFastIsStillSaidTooFast : « java.lang.AssertionError: level 5 expected:<-1> but was:<0> »

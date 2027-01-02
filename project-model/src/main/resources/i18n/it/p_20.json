@@ -1,1 +1,5 @@
-{}
+{
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "L'ultima fila non è vuota: svuota i suoi pad per mostrarne meno.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "Non meno di %1$d pad: il pad %2$s ha un suono.",
+  "Joué à %d BPM : cet essai garde son tempo.": "Suonato a %d BPM: questo tentativo mantiene il suo tempo."
+}

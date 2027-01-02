@@ -1,0 +1,3 @@
+parent: e8d4151d2126041567891a4b90b7c3c72dbf63f9
+test: P20TakeBackTest#backBeforeTheLoopIsOnItsPadUndoStillAsks, P20TakeBackTest#aMessageSeenBeforeLeavingIsNotSaidAgainOnTheWayBack, P20TakeBackTest#leftWhileTheLoopGoesToItsPadUndoStillAsks
+rejoué : 2027-01-01, arbre au commit e8d4151d2126041567891a4b90b7c3c72dbf63f9, gradle-file.sh, la classe entière : 4 tests, 3 rouges : backBeforeTheLoopIsOnItsPadUndoStillAsks : « java.lang.AssertionError: « annuler » asks first » ; aMessageSeenBeforeLeavingIsNotSaidAgainOnTheWayBack : « java.lang.AssertionError: an old message: Ta prise est sur le pad A2. » ; leftWhileTheLoopGoesToItsPadUndoStillAsks : « java.lang.AssertionError: « annuler » asks first (pad 2: null) »

@@ -211,7 +211,7 @@ fun PartyScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                             for (col in 0 until PadLive.ROW_SIZE) {
                                 val pad = PadLive.pad(page, row * PadLive.ROW_SIZE + col)
-                                PartyPad(pad, ui, clock, levels.takeIf { readLevels != null }, Modifier.size(width = w, height = h), actions.touch)
+                                PartyPad(pad, ui, clock, levels.takeIf { readLevels != null }, Modifier.size(width = w, height = h), actions.touch, fill = actions.browse)
                             }
                         }
                     }
@@ -294,7 +294,7 @@ internal suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.fi
 
 /** One big pad of « Fête »: its colour, its name in big, its light following its sound. */
 @Composable
-private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels?, modifier: Modifier, touch: (Int, Boolean) -> Unit) {
+private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels?, modifier: Modifier, touch: (Int, Boolean) -> Unit, fill: (Int) -> Unit) {
     val clip = ui.pads.at(pad)
     val state = ui.states.getOrElse(pad) { 0 }
     val haptics = LocalHapticFeedback.current
@@ -319,7 +319,8 @@ private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels
                 level = levels?.let { l -> { l.of(pad) } },
             )
             .then(
-                if (!has) Modifier else Modifier.pointerInput(pad) {
+                // V2-363: an empty pad did nothing, without a word: it opens the choice of its sound, as in Pad Live.
+                if (!has) Modifier.clickable(onClickLabel = tr("Choisir un son"), role = Role.Button) { fill(pad) } else Modifier.pointerInput(pad) {
                     awaitEachGesture {
                         awaitFirstDown()
                         val localPad = pad

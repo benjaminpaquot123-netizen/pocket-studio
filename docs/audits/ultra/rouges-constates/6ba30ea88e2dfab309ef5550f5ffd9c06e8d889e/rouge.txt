@@ -1,0 +1,6 @@
+parent: feb4a124e4ede2a764d85148f5ac983bafb2a502
+test: P23RemixPageTest#aBarThatIsNotHeardIsNotShown
+test: P23SongLoadTest#theStartOfASongWithNoTempoIsRefusedWithWords
+rejoué : 2027-01-01, sur le commit feb4a124e4ede2a764d85148f5ac983bafb2a502 lui-même, gradle-file.sh, les classes P23 entières : 15 tests 2 red
+P23SongLoadTest#theStartOfASongWithNoTempoIsRefusedWithWords : « java.lang.AssertionError: expected:<Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début.> but was:<null> »
+P23RemixPageTest#aBarThatIsNotHeardIsNotShown : « java.lang.AssertionError: « Partir de la mesure 5 » is shown, though the song starts at its beginning »

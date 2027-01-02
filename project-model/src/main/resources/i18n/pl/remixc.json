@@ -1,10 +1,7 @@
 {
   "%1$d bouts choisis · %2$s au total": "Wybrano %1$d kawałków · razem %2$s",
-  "%1$d bouts gardés dans Ma bibliothèque, dans le dossier %2$s.": "Zachowane kawałki: %1$d, w Mojej bibliotece, w folderze %2$s.",
-  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson.": "Kawałki: %1$d, na nowej ścieżce audio \"%2$s\", na swoim miejscu w piosence.",
   "%1$d bouts sur les pads %2$s.": "%1$d kawałków na padach %2$s.",
   "%1$s à %2$s": "%1$s do %2$s",
-  "%d bouts gardés dans Ma bibliothèque.": "Zachowane kawałki w Mojej bibliotece: %d.",
   "%s vers les pads…": "%s na pady…",
   "1 bout choisi · %2$s au total": "1 kawałek wybrany · razem %2$s",
   "1 bout sur le pad %2$s.": "1 kawałek na padzie %2$s.",
@@ -30,6 +27,5 @@
   "sur le temps": "na miarę",
   "« %s » appartient à ses auteurs : garde ce remix pour un usage personnel.": "\"%s\" należy do autorów: zachowaj ten remiks do użytku osobistego.",
   "À la mesure": "Na takt",
-  "%1$d bouts sur la nouvelle piste audio « %2$s », à leur place dans la chanson : le premier à la mesure %3$d, dans « %4$s ».": "Kawałki: %1$d, na nowej ścieżce audio \"%2$s\", na swoim miejscu w piosence: pierwszy od taktu %3$d, w środku \"%4$s\".",
   "Sur un pad": "Na pad"
 }

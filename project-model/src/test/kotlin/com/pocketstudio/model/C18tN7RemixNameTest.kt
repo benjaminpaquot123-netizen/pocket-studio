@@ -8,9 +8,9 @@ import org.junit.Assert.assertTrue
 class C18tN7RemixNameTest {
     @Test
     fun aLongCellNameNeverCutsAnEmoji() {
-        val long = "a".repeat(39) + "\uD83C\uDFB5" + "fin"
+        val long = "a".repeat(PadSample.MAX_NAME - 1) + "\uD83C\uDFB5" + "fin"
         val name = RemixCell(0, "x.wav", long).sanitized()!!.name
-        assertEquals("a".repeat(39), name)
-        assertTrue(RemixCell(0, "x.wav", "\uD83C\uDFB5".repeat(30)).sanitized()!!.name == "\uD83C\uDFB5".repeat(20))
+        assertEquals("a".repeat(PadSample.MAX_NAME - 1), name)
+        assertTrue(RemixCell(0, "x.wav", "\uD83C\uDFB5".repeat(40)).sanitized()!!.name == "\uD83C\uDFB5".repeat(PadSample.MAX_NAME / 2))
     }
 }

@@ -40,9 +40,6 @@
   "Kit « %1$s » sur les pads %2$s : tes pas le jouent déjà.": "「%1$s」キットをパッド %2$s に：ステップがもう鳴らしています。",
   "La basse de %s en notes…": "%s のベースをノートに…",
   "Pas de notes de basse trouvées dans %s.": "%s にベースのノートが見つかりません。",
-  "La basse de %1$s sur l'Acid 303 : %2$d notes.": "%1$s のベースを Acid 303 に：%2$d ノート。",
-  "La basse de %1$s en %2$d notes sur une piste à elle : change son son comme tu veux.": "%1$s のベースを %2$d ノートで専用トラックに：音色は自由に変えてね。",
   "La voix de %s en notes…": "%s のボーカルをノートに…",
-  "Pas de notes de voix trouvées dans %s.": "%s にボーカルのノートが見つかりません。",
-  "La voix de %1$s en %2$d notes sur une piste à elle : change son son comme tu veux.": "%1$s のボーカルを %2$d ノートで専用トラックに：音色は自由に変えてね。"
+  "Pas de notes de voix trouvées dans %s.": "%s にボーカルのノートが見つかりません。"
 }

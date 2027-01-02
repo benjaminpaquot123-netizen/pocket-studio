@@ -330,7 +330,7 @@ data class RemixCell(
     fun sanitized(): RemixCell? {
         if (scene !in 0 until Scene.MAX || !PadSample(file, name).isSafe) return null
         return copy(
-            name = name.takeWhole(40),
+            name = DefaultNames.fitted(name, PadSample.MAX_NAME),
             bars = bars.coerceIn(1, MAX_BARS),
             bpm = bpm.takeIf { it.isFinite() && it in AutoTempo.MIN_BPM..AutoTempo.MAX_BPM } ?: 0.0,
             stem = stem.coerceIn(WHOLE, Remix.STEMS - 1),

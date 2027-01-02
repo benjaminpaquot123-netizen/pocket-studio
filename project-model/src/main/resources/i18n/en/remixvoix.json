@@ -40,9 +40,6 @@
   "Kit « %1$s » sur les pads %2$s : tes pas le jouent déjà.": "“%1$s” kit on pads %2$s: your steps already play it.",
   "La basse de %s en notes…": "The bass of %s as notes…",
   "Pas de notes de basse trouvées dans %s.": "No bass notes found in %s.",
-  "La basse de %1$s sur l'Acid 303 : %2$d notes.": "The bass of %1$s on the Acid 303: %2$d notes.",
-  "La basse de %1$s en %2$d notes sur une piste à elle : change son son comme tu veux.": "The bass of %1$s as %2$d notes on its own track: change its sound as you like.",
   "La voix de %s en notes…": "The vocals of %s as notes…",
-  "Pas de notes de voix trouvées dans %s.": "No vocal notes found in %s.",
-  "La voix de %1$s en %2$d notes sur une piste à elle : change son son comme tu veux.": "The vocals of %1$s as %2$d notes on their own track: change their sound as you like."
+  "Pas de notes de voix trouvées dans %s.": "No vocal notes found in %s."
 }

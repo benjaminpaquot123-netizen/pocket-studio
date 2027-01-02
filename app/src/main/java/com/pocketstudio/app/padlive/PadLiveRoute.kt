@@ -278,12 +278,10 @@ internal fun shownPack(p: com.pocketstudio.model.Project): String {
 }
 
 /**
- * The live pad [pad] the sound library fills, as its title says it: « le pad live 3 » for the Live
- * grid's (Pad Live's page A), « le pad B1 » for Pad Live's pages B to D (fix 2, n° 5: was « 17 »).
+ * The live pad [pad] the sound library fills, as its title says it: « le pad A3 », « le pad B1 »
+ * (fix 2, n° 5: was « 17 »; S-55-3: page A like the others).
  */
-internal fun libraryTarget(pad: Int): String =
-    if (pad >= com.pocketstudio.model.LivePads.MAX) com.pocketstudio.model.i18n.tr("le pad %s", padName(pad))
-    else com.pocketstudio.model.i18n.tr("le pad live %d", pad + 1)
+internal fun libraryTarget(pad: Int): String = com.pocketstudio.model.i18n.tr("le pad %s", padName(pad))
 
 /** The live pads' strip (shared with the remix): the pads' « Effets ». */
 private const val EFFECTS_CHANNEL = 3

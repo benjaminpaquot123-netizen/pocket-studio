@@ -1,0 +1,5 @@
+rejoué sur 53b66c9526b31b72cbcb2f1b68a89b78fd3568f9 (parent de 1dcf1f492b129469f740b107a31eec126360841b) : :app:testDebugUnitTest --tests *.P17NextSaidTest
+ROUGE P17NextSaidTest#aTouchOnALaterBarSaysWhatComesNext : java.lang.AssertionError: expected:<[Ensuite : A]> but was:<[]>
+ROUGE P17NextSaidTest#aPartQueuedOutOfTurnIsSaidToo : java.lang.AssertionError: expected:<[Ensuite : A]> but was:<[]>
+vert  P17NextSaidTest#aSongAtRestSaysNothingOfTheNextPart
+ROUGE P17NextSaidTest#theViewInsideTheSongSaysItToo : java.lang.AssertionError: expected:<[Ensuite : A]> but was:<[]>

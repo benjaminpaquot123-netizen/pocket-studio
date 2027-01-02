@@ -84,6 +84,9 @@ class WelcomeActions(
     val voice: () -> Unit = {},
 )
 
+/** V2-015: the style of the empty song asked for at the welcome; AppRoot makes that song. */
+internal object StyledEmptySong { var asked by mutableStateOf<String?>(null) }
+
 /**
  * The first launch: one welcome line and three big choices (the guided song, a demo to listen
  * to, an empty project) instead of pages of text. Shown while [show]; once a demo is chosen and
@@ -101,6 +104,7 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
     // Owner (2026-10-29): each way to start (but « Plus tard ») asks « Simple ou Pro ? » first; its
     // Retour comes back to the choices. The way touched waits here (kept through a rotation).
     var asking by rememberSaveable(key = "welcome_asking") { mutableStateOf<String?>(null) }
+    var emptyStyle by rememberSaveable(key = "welcome_empty_style") { mutableStateOf<String?>(null) }
     LaunchedEffect(refused) { if (refused > 0) { leaving = false; opening = false; demoReady = false } }
     LaunchedEffect(show) { if (!show) opening = false }
     if (show || leaving) {
@@ -127,18 +131,22 @@ fun FirstLaunch(show: Boolean, actions: WelcomeActions, playDemo: () -> Unit, si
                         "learn" -> actions.learn()
                         // A second quick touch while the first project opens makes no second one.
                         "demo" -> if (!leaving) { demoReady = true; leaving = true; actions.demo() }
-                        "empty" -> if (!leaving) { leaving = true; actions.empty() }
+                        "empty" -> if (!leaving) { leaving = true; emptyStyle?.let { StyledEmptySong.asked = it } ?: actions.empty() }
                         "remix" -> if (!leaving) { leaving = true; actions.remix() }
                     }
                 }
                 val busy = leaving || opening
                 val way = asking
-                if (way != null) {
-                    com.pocketstudio.app.ui.ModeStep(
-                        choose = { v -> asking = null; actions.chooseMode(v); start(way) },
-                        back = { asking = null },
-                        tuto = way == "learn",
-                    )
+                if (way != null) Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f)) {
+                        com.pocketstudio.app.ui.ModeStep(
+                            choose = { v -> asking = null; actions.chooseMode(v); start(way) },
+                            back = { asking = null },
+                            tuto = way == "learn",
+                        )
+                    }
+                    // V2-015: the empty song's style, seen and changed before it is made.
+                    if (way == "empty") com.pocketstudio.app.projects.EmptyStyle(emptyStyle, !busy, Modifier) { emptyStyle = it }
                 } else WelcomeScreen(
                     WelcomeActions(
                         guided = { if (!busy) asking = "guided" },

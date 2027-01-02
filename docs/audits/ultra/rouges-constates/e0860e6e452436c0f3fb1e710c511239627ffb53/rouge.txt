@@ -1,0 +1,3 @@
+parent: 04ee89b64aec467042f642b79c2d3be9ce1ffe05
+test: P24MotDeLaPriseTest#aTakeTurnedDownIsNotSaidLouder
+rejoué : 2027-01-01, arbre de travail au commit 04ee89b64aec467042f642b79c2d3be9ce1ffe05, gradle-file.sh, la classe entière : 4 tests dans la classe, 1 rouge : aTakeTurnedDownIsNotSaidLouder : « org.junit.ComparisonFailure: expected:<Ta prise est [un peu moins forte : elle ne sature plus].> but was:<Ta prise est [maintenant au volume le plus fort].> » ; vert.xml : la même classe rejouée avec la correction de e0860e6e452436c0f3fb1e710c511239627ffb53

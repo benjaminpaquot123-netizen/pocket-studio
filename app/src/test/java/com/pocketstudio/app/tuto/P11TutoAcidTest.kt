@@ -291,6 +291,68 @@ internal class P11TutoAcidTest : P11Tuto() {
         assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
     }
 
+    /** « Montre-moi » too, the same line moved to another base note: its cells read the same, it is not heard the same. */
+    @Test
+    fun theButtonsLineOnMyBaseNoteIsMineForShowMeToo() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        touchWrite()
+        flow.value = flow.value.copy(acid = flow.value.acid.copy(root = flow.value.acid.root + 2))
+        settle()
+        val own = flow.value.acid
+        c.showMe()
+        settle()
+        assertNull("replaced without a word", c.u.demo)
+        assertEquals(own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
+    /** The button's line written round my locked note: that note is still mine, whatever would take it. */
+    private fun roundMyLockedNote(): TutoController {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        touchWrite()
+        flow.value = mine(flow.value).let { p -> p.copy(acid = p.acid.copy(locked = setOf(1))) }
+        settle()
+        val note = flow.value.acid.steps[1]
+        touchWrite()
+        touchWrite()
+        assertEquals("witness: a line is invented", 1, random)
+        assertEquals("witness: round my note", note, flow.value.acid.steps[1])
+        return c
+    }
+
+    @Test
+    fun myLockedNoteIsWarnedOfByShowMe() {
+        val c = roundMyLockedNote()
+        val own = flow.value.acid
+        c.showMe()
+        settle()
+        assertNull("replaced without a word", c.u.demo)
+        assertEquals(own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
+    @Test
+    fun myLockedNoteUnlockedIsWarnedOfByTheButton() {
+        val c = roundMyLockedNote()
+        flow.value = flow.value.copy(acid = flow.value.acid.copy(locked = emptySet()))
+        settle()
+        val own = flow.value.acid
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
+    /** Locked still, the button keeps it: nothing to say, line after line. */
+    @Test
+    fun control_myLockedNoteKeptNeedsNoWord() {
+        val c = roundMyLockedNote()
+        repeat(3) { touchWrite() }
+        assertEquals(4, random)
+        assertFalse("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+    }
+
     /** The course started again later: the line kept is the song's, no longer one just written. */
     @Test
     fun aLineKeptIsMineWhenTheCourseStartsAgain() {

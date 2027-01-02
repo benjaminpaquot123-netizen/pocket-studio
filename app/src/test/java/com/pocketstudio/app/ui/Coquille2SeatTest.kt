@@ -286,16 +286,16 @@ class Coquille2SeatTest : HumanTester("coquille2") {
         val bars = rhythm()!!.project.value.let { p -> p.audioTracks.mapNotNull { it.clip }.first { !it.song && it.scene == p.scene }.loopSteps / p.stepsPerBar }
         assertTrue("a take of one bar only: $bars", bars > 1)
         val v = rhythm()!!
-        // As the message says (« Plus › Briques »): the Live's bricks, played; the counter under the top bar says « mes. x/<bars> ».
+        // As the message says (« Plus › Briques »): the Live's bricks, played; the counter under the top bar says « mes. x.beat/<bars> ».
         runCatching { tap("padlive_more") }
         tap("padlive_live")
         repeat(2) { act("attends 1") }
-        // The counter read where the seat is, on the Live page (« A en boucle mesure x/<bars> »): since LP-33, Retour
+        // The counter read where the seat is, on the Live page (« A en boucle mesure x.beat/<bars> »): since LP-33, Retour
         // from Briques goes back to Pad Live, and a Pad Live project has no studio to go back to.
         assertTrue("the Live page open:\n" + screen(), centerOf("live_screen") != null)
         if (!v.transport.value.playing) tap("live_play")
         repeat(3) { act("attends 1") }
-        val counted = screenLines().firstNotNullOfOrNull { Regex("mes(?:\\.|ure) \\d+/(\\d+)").find(it)?.groupValues?.get(1)?.toInt() }
+        val counted = screenLines().firstNotNullOfOrNull { Regex("mes(?:\\.|ure) \\d+\\.\\d+/(\\d+)").find(it)?.groupValues?.get(1)?.toInt() }
         assertTrue("the brick loops on $bars bars, the transport says ${counted ?: "nothing"}:\n" + screen(), counted == bars)
     }
 

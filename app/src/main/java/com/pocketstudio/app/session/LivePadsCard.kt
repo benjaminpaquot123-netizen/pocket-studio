@@ -4,6 +4,7 @@ package com.pocketstudio.app.session
 
 import com.pocketstudio.ui.shrinkToFit
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import com.pocketstudio.ui.fadingHorizontalScroll
@@ -127,7 +128,8 @@ internal fun whyNotFewer(pads: LivePads): String? =
 
 /** V2-335: the card shows every size at once: the smallest one left, and the pad that keeps the others greyed. */
 private fun whyGreyed(pads: LivePads): String? = whyNotFewer(pads) ?: LivePads.SIZES.filter { it < pads.size }.takeIf { s -> s.any { it < pads.used } }?.let { s ->
-    tr("Pas moins de %1\$d pads : le pad %2\$s a un son.", s.firstOrNull { it >= pads.used } ?: pads.size, com.pocketstudio.app.padlive.padName(pads.used - 1))
+    val least = s.firstOrNull { it >= pads.used } ?: pads.size
+    trCount(least, "Pas moins d'un pad : le pad %2\$s a un son.", "Pas moins de %1\$d pads : le pad %2\$s a un son.", least, com.pocketstudio.app.padlive.padName(pads.used - 1))
 }
 
 /** A pad's length in the project's bars, in Pad Live's words (« 1 mes. », « 3 temps » when it is not whole bars). */

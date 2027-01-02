@@ -1,0 +1,2 @@
+# Décisions du lot REP-PAQUET-57
+- 2027-01-02, étiquettes du « ? » : une place qui couvre plus de 13 % d'un bouton voisin étiqueté coûte 60 dp de plus dans le choix de la place. Change « les étiquettes du « ? » ne changent pas de place » de `docs/decisions/p-20.md`, vrai tant que REC n'était pas couvert. Raison : « Mes projets » couvrait 15 % de REC. C'est un surcoût, pas un interdit, pour qu'un écran plein garde toutes ses étiquettes (T12-75, T17-80). Retour arrière : retirer `CORNER` de `Spotlight.kt`.

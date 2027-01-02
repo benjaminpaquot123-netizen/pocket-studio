@@ -1,0 +1,3 @@
+parent: 6681590f881bfd3426328235d0a13657b2fb9592
+test: RepMuetStarsTest#aStarTakenOffInThePadLiveChooserIsSaidAndCanBeGivenBack
+rejoué : 2027-01-02, sur l'arbre de 6681590f881bfd3426328235d0a13657b2fb9592, avant la correction, gradle-file.sh, les classes entières : RepMuetStarsTest 4 tests, 4 rouges (trois pour ce défaut) : « nothing says it » ; RepMuetBrowserStarTest 2 tests, 2 rouges : « the message expected:<1> but was:<0> »

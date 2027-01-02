@@ -1,0 +1,3 @@
+parent: 6681590f881bfd3426328235d0a13657b2fb9592
+test: RepMuetStarsTest#ofTwoSoundsOfOneNameOnlyTheOneOnThePadIsChecked
+rejoué : 2027-01-02, sur l'arbre de 6681590f881bfd3426328235d0a13657b2fb9592 (ni l'une ni l'autre des deux corrections), gradle-file.sh, la classe entière : 4 tests, 4 rouges : « mine plays, it alone is checked expected:<[1]> but was:<[0]> »

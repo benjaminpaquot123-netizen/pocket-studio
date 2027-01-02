@@ -1,0 +1,3 @@
+parent: adc458d3c683b8124d93ebf532cb001d161439d9
+test: RepMuetGelTest#aFrozenTrackCutInTheMixStaysSilentWhenILaunchAPad
+rejoué : 2027-01-02, sur l'arbre de adc458d3c683b8124d93ebf532cb001d161439d9, avant la correction, gradle-file.sh, la classe entière : 10 tests, 7 rouges : « the cut track sounds in the Live expected:<false> but was:<true> »

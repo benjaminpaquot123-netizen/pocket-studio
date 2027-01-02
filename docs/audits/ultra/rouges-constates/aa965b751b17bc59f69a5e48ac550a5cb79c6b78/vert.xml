@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.tuto.L29TutoGestureSaidTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-02T04:58:39.617Z" hostname="vm" time="0.182">
+  <properties/>
+  <testcase name="everyStepToDoNamesItsGesture" classname="com.pocketstudio.model.tuto.L29TutoGestureSaidTest" time="0.179"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

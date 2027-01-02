@@ -1,0 +1,3 @@
+parent: a849b09b645c01c608d8c092411a4039612323c3
+test: L30TutoPartSaysWhatPlaysTest#detroitMixStepNamesTheTracksAsShown
+rejoué : 2027-01-02, worktree détaché à a849b09b645c01c608d8c092411a4039612323c3, gradle-file.sh :project-model:test, la classe entière : 2 tests, 2 rouge(s) : « java.lang.AssertionError: Repères : la basse seule au centre, le kick devant, les cordes larges juste derrière, la cloche plus bas encore. Compare au morceau d'exemple. » ; vert.xml : la même classe sur 7b864ae11864c4890f6cd22082352781f4ff6231

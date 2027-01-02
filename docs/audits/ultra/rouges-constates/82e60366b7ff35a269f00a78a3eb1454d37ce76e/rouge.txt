@@ -1,0 +1,3 @@
+parent: a4764f51043d52ec53bab81f02d11256e45f39cc
+test: RepTuto3PartsSayWhatPlaysTest#theIntroHeardIsTheIntroSaid
+rejoué : 2027-01-02, worktree détaché à a4764f51043d52ec53bab81f02d11256e45f39cc, gradle-file.sh :project-model:test, la classe entière : 4 tests, 1 rouge(s) : « java.lang.AssertionError: 1 steps: retro_techno map_intro: [does not say perc] « Écoute l'Intro : la 909 seule. » [kick, hat, open_hat, perc] » ; vert.xml : la même classe sur 82e60366b7ff35a269f00a78a3eb1454d37ce76e

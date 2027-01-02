@@ -1,0 +1,4 @@
+parent: ecafd4df4e50646c4142dfbdba554f5d2e54b969
+test: P11BulleTest#threeKnobsPutBackKeepItsVolume
+rejoué : 2027-01-01, arbre de travail au commit ecafd4df4e50646c4142dfbdba554f5d2e54b969, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: knobs 0 1 2 expected:<AcidSound(cutoff=0.35, resonance=0.7, envMod=0.5, decay=0.15, accent=0.4, tuning=0.5, waveform=0.0, drive=0.15, level=0.7)> but was:<AcidSound(cutoff=0.35, resonance=0.7, envMod=0.5, decay=0.15, accent=0.4, tuning=0.5, waveform=0.0, drive=0.15, level=0 »
+vert-*.xml : la même classe rejouée au commit ae031b63d30af047307b2c178e64473ea0c8a513, après ae031b63d30af047307b2c178e64473ea0c8a513

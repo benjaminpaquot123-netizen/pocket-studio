@@ -1,0 +1,3 @@
+parent: 2f890f0e5d9d541116abb716c64737cfbcf52af2
+test: L29TutoGestureSaidTest#everyStepToDoNamesItsGesture
+rejoué : 2027-01-02, worktree détaché à 2f890f0e5d9d541116abb716c64737cfbcf52af2, gradle-file.sh :project-model:test, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: 26: tech_house/crash: no gesture in « À toi : une cymbale sur la toute première case de « Drop B ». » speed_garage/crash: no gesture in « À toi : une cymbale sur la toute première case du Drop. » liquid_d » ; vert.xml : la même classe sur aa965b751b17bc59f69a5e48ac550a5cb79c6b78

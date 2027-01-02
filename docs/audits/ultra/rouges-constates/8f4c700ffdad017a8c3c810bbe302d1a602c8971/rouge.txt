@@ -1,0 +1,3 @@
+parent: 56ba83120da22f210e5c1afc9412c0066015fde9
+test: T11B1StrayNoteTest#aWrongNoteBesideThemIsNotOfferedAsAMotifToCopy
+rejoué : 2027-01-02, worktree détaché à 56ba83120da22f210e5c1afc9412c0066015fde9, gradle-file.sh :project-model:test, la classe entière : 2 tests, 1 rouge(s) : « java.lang.AssertionError: Values should be different. Actual: Copy(role=bass) » ; vert.xml : la même classe sur 8f4c700ffdad017a8c3c810bbe302d1a602c8971

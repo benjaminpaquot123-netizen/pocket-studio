@@ -1,0 +1,4 @@
+parent: 38b0b59a5eb429134c2a0c6584b46d6c9759376f
+test: P11AcidScreenTest#armedWhilePlayingItOnlyAsksForAKnob
+rejoué : 2027-01-01, arbre de travail au commit 38b0b59a5eb429134c2a0c6584b46d6c9759376f, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: it still asks to start the playback »
+vert-*.xml : la même classe rejouée au commit f00e240f4aeff59c284d22ef20e189228bf36906, après e88ca8871691419b41e3fd2aebfa426f0fd236bd

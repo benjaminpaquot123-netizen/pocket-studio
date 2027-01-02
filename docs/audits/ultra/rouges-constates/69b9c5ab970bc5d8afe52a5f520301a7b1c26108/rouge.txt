@@ -1,0 +1,3 @@
+parent: 03ed6ed55ad7e882d95357aa338e26f7a7f48c80
+test: L29Tuto2PlainWordsTest#theHouseShareStepExplainsMinusFourteen
+rejoué : 2027-01-02, worktree détaché à 03ed6ed55ad7e882d95357aa338e26f7a7f48c80, gradle-file.sh :project-model:test, la classe entière : 2 tests, 2 rouge(s) : « java.lang.AssertionError: [] » ; vert.xml : la même classe sur 69b9c5ab970bc5d8afe52a5f520301a7b1c26108

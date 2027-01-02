@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P11PanelWordsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2027-01-01T23:10:20.598Z" hostname="vm" time="12.641">
+  <properties/>
+  <testcase name="listenToMySongIsReadWhole" classname="com.pocketstudio.app.tuto.P11PanelWordsTest" time="11.811"/>
+  <testcase name="theCellToEmptyIsGivenByItsNumber" classname="com.pocketstudio.app.tuto.P11PanelWordsTest" time="0.081"/>
+  <testcase name="theButtonAfterShowMeSaysWhatItDoes" classname="com.pocketstudio.app.tuto.P11PanelWordsTest" time="0.093"/>
+  <testcase name="theWarningNamesTheUndoButton" classname="com.pocketstudio.app.tuto.P11PanelWordsTest" time="0.075"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P11PanelWordsTest.theCellToEmptyIsGivenByItsNumber
+BenchPristine: Compose's state pump revived before P11PanelWordsTest.theButtonAfterShowMeSaysWhatItDoes
+BenchPristine: Compose's state pump revived before P11PanelWordsTest.theWarningNamesTheUndoButton
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

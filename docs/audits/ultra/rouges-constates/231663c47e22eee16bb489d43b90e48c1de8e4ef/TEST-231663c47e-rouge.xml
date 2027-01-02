@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="test_ci_rouge_relances" tests="12" failures="2" errors="0" skipped="0" timestamp="2027-01-02T04:36:32"><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_a_folder_downloaded_by_hand" time="0.095" /><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_a_green_rerun_in_between_does_not_clear_an_older_red" time="0.153"><failure message="AssertionError: 'ROUGE a.One#t' not found in 'INSTABLE a.One#t (0.5 s)\n  message : late\n  relance : rouge puis vert à la relance (dans le même job)\n  lot     : 3 (job « Unit tests (shard 3/…) »)\n  rang    : classe 1/1, partie à 2026-12-20T10:00:00.000Z\n  avant   : (aucune : première classe)\nINSTABLE a.One#u (0.5 s)\n  message : other\n  relance : rouge puis vert à la relance (tentative 3)\n ">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_ci_rouge_relances.py", line 115, in test_a_green_rerun_in_between_does_not_clear_an_older_red
+    self.assertIn(("INSTABLE" if last.get("t") == "" else "ROUGE") + " a.One#t", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 1174, in assertIn
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 732, in fail
+    raise self.failureException(msg)
+AssertionError: 'ROUGE a.One#t' not found in 'INSTABLE a.One#t (0.5 s)\n  message : late\n  relance : rouge puis vert à la relance (dans le même job)\n  lot     : 3 (job « Unit tests (shard 3/…) »)\n  rang    : classe 1/1, partie à 2026-12-20T10:00:00.000Z\n  avant   : (aucune : première classe)\nINSTABLE a.One#u (0.5 s)\n  message : other\n  relance : rouge puis vert à la relance (tentative 3)\n  lot     : 3 (job « Unit tests (shard 3/…) »)\n  rang    : classe 1/1, partie à 2026-12-20T10:00:00.000Z\n  avant   : (aucune : première classe)\n0 test(s) rouge(s), 1 classes lues ; 2 test(s) rouge(s) puis vert(s) à la relance\n'
+</failure></testcase><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_a_green_rerun_in_between_does_not_clear_an_older_red" time="0.307"><failure message="AssertionError: 'ROUGE a.One#t' not found in 'INSTABLE a.One#t (0.5 s)\n  message : late\n  relance : rouge puis vert à la relance (dans le même job)\n  lot     : 3 (job « Unit tests (shard 3/…) »)\n  rang    : classe 1/1, partie à 2026-12-20T10:00:00.000Z\n  avant   : (aucune : première classe)\nINSTABLE a.One#u (0.5 s)\n  message : other\n  relance : rouge puis vert à la relance (tentative 3)\n ">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_ci_rouge_relances.py", line 115, in test_a_green_rerun_in_between_does_not_clear_an_older_red
+    self.assertIn(("INSTABLE" if last.get("t") == "" else "ROUGE") + " a.One#t", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 1174, in assertIn
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 732, in fail
+    raise self.failureException(msg)
+AssertionError: 'ROUGE a.One#t' not found in 'INSTABLE a.One#t (0.5 s)\n  message : late\n  relance : rouge puis vert à la relance (dans le même job)\n  lot     : 3 (job « Unit tests (shard 3/…) »)\n  rang    : classe 1/1, partie à 2026-12-20T10:00:00.000Z\n  avant   : (aucune : première classe)\nINSTABLE a.One#u (0.5 s)\n  message : other\n  relance : rouge puis vert à la relance (tentative 3)\n  lot     : 3 (job « Unit tests (shard 3/…) »)\n  rang    : classe 1/1, partie à 2026-12-20T10:00:00.000Z\n  avant   : (aucune : première classe)\n0 test(s) rouge(s), 1 classes lues ; 2 test(s) rouge(s) puis vert(s) à la relance\n'
+</failure></testcase><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_a_later_attempt_that_cannot_be_read_hides_nothing" time="0.247" /><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_a_red_of_the_class_itself_is_judged_by_its_tests" time="0.144" /><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_a_run_from_before_the_numbered_attempts_says_so" time="0.279" /><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_a_shard_not_played_again_keeps_its_red" time="0.178" /><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_red_at_both_attempts_is_a_true_red_told_once" time="0.193" /><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_red_then_absent_or_skipped_stays_red" time="0.161" /><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_red_then_green_at_the_second_attempt" time="0.159" /><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_red_then_green_inside_its_job" time="0.167" /><testcase classname="test_ci_rouge_relances.RelancesTest" name="test_red_then_skipped_inside_its_job_stays_red" time="0.155" /></testsuite>

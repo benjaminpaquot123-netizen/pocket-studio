@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.tuto.L29Tuto2PlainWordsTest" tests="2" skipped="0" failures="2" errors="0" timestamp="2027-01-02T04:50:34.088Z" hostname="vm" time="0.19">
+  <properties/>
+  <testcase name="everyFacileStepWithATradeWordGetsItsNoteTranslated" classname="com.pocketstudio.model.tuto.L29Tuto2PlainWordsTest" time="0.186">
+    <failure message="java.lang.AssertionError: 119:&#10;techno/loudness: no note for « Un limiteur intégré, toujours en fin de chaîne (absent des « Effets »), empêche le son de dépasser. Pas d'OTT (compresseur très fort) ici : il écraserait l'attaque du kick. À toi : dans « Sortie générale », règle « Volume visé » sur « Club » : −8 LUFS (le volume perçu ; le streaming est à −14). »&#10;techno/share: no note for « À toi : touche « Partager » : l'appli fait un fichier son de ton morceau. « M4A » est léger, pour tes amis ; « WAV » garde la qualité studio. Ensuite, « Volume » dit si ça sonne fort (« −14 » : comme en streaming), et « Tout est prêt » : aucune piste n'est restée en solo (à jouer toute seule) ni coupée. »&#10;detroit/key: no note for « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés. »&#10;detroit/ready: no note for « Avant de commencer : ton kit est déjà celui de Detroit (des sons de boîtes à rythmes 909 et 808), avec ses effets. Tu n'as rien à régler. »&#10;acid_techno/ref: no note for « Écoute un extrait d'acid techno : une ligne qui couine et se tord (la 303) tourne en boucle sur un kick 909 qui cogne. Son filtre s'ouvre et se ferme : c'est toute l'histoire du morceau. »&#10;acid_techno/ready: no note for « Avant de commencer : ton kit est déjà celui de l'acid techno, avec le pad « Kick studio » accordé sur la tonalité, et la piste « Acid 303 » a déjà le son du style. Sa ligne est encore vide : les notes que tu vois dans sa grille sont des guides, tu les écriras plus tard. Tu n'as rien à régler. »&#10;acid_techno/acid_show: no note for « La ligne acide s'écrit dans un écran de producteur, case par case. Touche « Montre-moi » : l'appli l'écrit pour toi sur la piste « Acid 303 ». Écoute-la ensuite avec « Écouter ton résultat ». »&#10;acid_techno/acid_do: no note for « À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures, case par case : les notes en pointillé (La, son octave, Do, Sol, Mi), puis les accents (!) sur 4 cases et les slides (⌒) sur 3. La mesure 2 est la variante : La# à la place du Sol, la dernière case vide. »&#10;acid_techno/groove_hear: no note for « Écoute ta boucle quelques secondes, puis l'exemple. Une 909 qui cogne et une 303 qui couine : c'est l'acid techno. »&#10;acid_techno/map_drop: no note for « Écoute le Drop : la ride arrive, la 303 s'ouvre en grand. »&#10;acid_techno/map_break: no note for « Écoute le Break : sans kick, la 303 seule avec les charleys. »&#10;acid_techno/make_intro2: no note for « À toi : crée l'Intro 2 : le clap, le charley ouvert et la 303 arrivent. »&#10;acid_techno/make_break: no note for « À toi : crée le Break : la 303 et les charleys, sans kick. »&#10;acid_techno/make_montee: no note for « À toi : crée la Montée : sans kick, le clap va de plus en plus vite, la 303 continue, et le dernier temps se tait. »&#10;acid_techno/make_fin: no note for « À toi : crée la Fin : le kick, les charleys et la 303. »&#10;acid_techno/filter_hear: no note for « Écoute le Drop : la 303 s'ouvre petit à petit, crie, puis se referme. »&#10;acid_techno/filter: no note for « À toi : automatise la « Coupure » de la 303 sur le Drop : « Automatiser un réglage », « Acid 303 », « Coupure », « Par partie », et dessine sur la boucle du Drop (1 mesure) une courbe qui monte jusqu'au milieu puis redescend : le filtre s'ouvre et se ferme à chaque mesure. »&#10;acid_techno/filter_intro: no note for « À toi : automatise aussi la « Coupure » de la 303 sur l'Intro 2 : une courbe qui monte du début à la fin. La ligne arrive fermée et s'ouvre. »&#10;acid_techno/levels: no note for « À toi : dans l'onglet « Mix », baisse un peu les curseurs de la 303 et du pad « Clap ». »&#10;acid_techno/buses: no note for « Repères : le kick devant, la 303 juste dessous mais bien présente, la batterie sèche. Compare au morceau d'exemple. »&#10;retro_techno/ref: no note for « Écoute un extrait de rétro techno, les raves belges de 1991 : un énorme synthé qui hurle (le « hoover », comme un aspirateur) tourne en boucle sur une boîte à rythmes 909 sèche. »&#10;retro_techno/ready: no note for « Avant de commencer : ton kit est déjà une 909 complète, avec ses effets. Tu n'as rien à régler. »&#10;retro_techno/drums_hear: no note for « Écoute toute ta 909 quelques secondes, puis celle de l'exemple. »&#10;retro_techno/groove_hear: no note for « Écoute ta boucle quelques secondes, puis l'exemple. Ce synthé qui hurle sur une 909, c'est une rave de 1991. »&#10;retro_techno/map_intro: no note for « Écoute l'Intro : la 909 seule. »&#10;retro_techno/make_fin: no note for « À toi : crée la Fin : la 909 seule. »&#10;acidcore/ref: no note for « Écoute un extrait d'acidcore, le hardcore acide des free parties : la 303 seule au début, puis un kick de gabber à 185 BPM qui la rejoint. C'est ce que tu vas construire. »&#10;acidcore/ready: no note for « Avant de commencer : ton kit est déjà celui de l'acidcore (un kick dur accordé sur Fa♯), et la piste « Acid 303 » a déjà son son « Hurleur ». Tu n'as rien à régler. »&#10;acidcore/acid_show: no note for « La ligne acide s'écrit dans un écran de producteur, case par case. Touche « Montre-moi » : l'appli l'écrit pour toi sur la piste « Acid 303 ». Écoute-la ensuite avec « Écouter ton résultat ». »&#10;acidcore/acid_do: no note for « À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa♯ et son octave, avec Sol, La, Do♯ et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin. »&#10;acidcore/groove_hear: no note for « Écoute ta boucle quelques secondes, puis l'exemple. Une 303 en furie sur un kick de gabber : c'est l'acidcore des teufs. »&#10;acidcore/map_intro: no note for « Écoute l'Intro : la 303 seule, sans batterie. »&#10;acidcore/map_drop: no note for « Écoute le Drop : tout joue, la 303 grande ouverte. »&#10;acidcore/map_break: no note for « Écoute le Break : la 303 seule à nouveau. »&#10;acidcore/make_intro: no note for « À toi : crée l'Intro : la 303 seule. »&#10;acidcore/make_intro2: no note for « À toi : crée l'Intro 2 : le kick et le clap rejoignent la 303. »&#10;acidcore/make_break: no note for « À toi : crée le Break : la 303 seule. »&#10;acidcore/make_montee: no note for « À toi : crée la Montée : sans kick, le clap va de plus en plus vite avec la 303, et le dernier temps se tait. »&#10;acidcore/make_fin: no note for « À toi : crée la Fin : le kick et la 303. »&#10;acidcore/filter_hear: no note for « Écoute l'Intro : la 303 seule, son filtre s'ouvre petit à petit. »" type="java.lang.AssertionError">java.lang.AssertionError: 119:
+techno/loudness: no note for « Un limiteur intégré, toujours en fin de chaîne (absent des « Effets »), empêche le son de dépasser. Pas d'OTT (compresseur très fort) ici : il écraserait l'attaque du kick. À toi : dans « Sortie générale », règle « Volume visé » sur « Club » : −8 LUFS (le volume perçu ; le streaming est à −14). »
+techno/share: no note for « À toi : touche « Partager » : l'appli fait un fichier son de ton morceau. « M4A » est léger, pour tes amis ; « WAV » garde la qualité studio. Ensuite, « Volume » dit si ça sonne fort (« −14 » : comme en streaming), et « Tout est prêt » : aucune piste n'est restée en solo (à jouer toute seule) ni coupée. »
+detroit/key: no note for « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés. »
+detroit/ready: no note for « Avant de commencer : ton kit est déjà celui de Detroit (des sons de boîtes à rythmes 909 et 808), avec ses effets. Tu n'as rien à régler. »
+acid_techno/ref: no note for « Écoute un extrait d'acid techno : une ligne qui couine et se tord (la 303) tourne en boucle sur un kick 909 qui cogne. Son filtre s'ouvre et se ferme : c'est toute l'histoire du morceau. »
+acid_techno/ready: no note for « Avant de commencer : ton kit est déjà celui de l'acid techno, avec le pad « Kick studio » accordé sur la tonalité, et la piste « Acid 303 » a déjà le son du style. Sa ligne est encore vide : les notes que tu vois dans sa grille sont des guides, tu les écriras plus tard. Tu n'as rien à régler. »
+acid_techno/acid_show: no note for « La ligne acide s'écrit dans un écran de producteur, case par case. Touche « Montre-moi » : l'appli l'écrit pour toi sur la piste « Acid 303 ». Écoute-la ensuite avec « Écouter ton résultat ». »
+acid_techno/acid_do: no note for « À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures, case par case : les notes en pointillé (La, son octave, Do, Sol, Mi), puis les accents (!) sur 4 cases et les slides (⌒) sur 3. La mesure 2 est la variante : La# à la place du Sol, la dernière case vide. »
+acid_techno/groove_hear: no note for « Écoute ta boucle quelques secondes, puis l'exemple. Une 909 qui cogne et une 303 qui couine : c'est l'acid techno. »
+acid_techno/map_drop: no note for « Écoute le Drop : la ride arrive, la 303 s'ouvre en grand. »
+acid_techno/map_break: no note for « Écoute le Break : sans kick, la 303 seule avec les charleys. »
+acid_techno/make_intro2: no note for « À toi : crée l'Intro 2 : le clap, le charley ouvert et la 303 arrivent. »
+acid_techno/make_break: no note for « À toi : crée le Break : la 303 et les charleys, sans kick. »
+acid_techno/make_montee: no note for « À toi : crée la Montée : sans kick, le clap va de plus en plus vite, la 303 continue, et le dernier temps se tait. »
+acid_techno/make_fin: no note for « À toi : crée la Fin : le kick, les charleys et la 303. »
+acid_techno/filter_hear: no note for « Écoute le Drop : la 303 s'ouvre petit à petit, crie, puis se referme. »
+acid_techno/filter: no note for « À toi : automatise la « Coupure » de la 303 sur le Drop : « Automatiser un réglage », « Acid 303 », « Coupure », « Par partie », et dessine sur la boucle du Drop (1 mesure) une courbe qui monte jusqu'au milieu puis redescend : le filtre s'ouvre et se ferme à chaque mesure. »
+acid_techno/filter_intro: no note for « À toi : automatise aussi la « Coupure » de la 303 sur l'Intro 2 : une courbe qui monte du début à la fin. La ligne arrive fermée et s'ouvre. »
+acid_techno/levels: no note for « À toi : dans l'onglet « Mix », baisse un peu les curseurs de la 303 et du pad « Clap ». »
+acid_techno/buses: no note for « Repères : le kick devant, la 303 juste dessous mais bien présente, la batterie sèche. Compare au morceau d'exemple. »
+retro_techno/ref: no note for « Écoute un extrait de rétro techno, les raves belges de 1991 : un énorme synthé qui hurle (le « hoover », comme un aspirateur) tourne en boucle sur une boîte à rythmes 909 sèche. »
+retro_techno/ready: no note for « Avant de commencer : ton kit est déjà une 909 complète, avec ses effets. Tu n'as rien à régler. »
+retro_techno/drums_hear: no note for « Écoute toute ta 909 quelques secondes, puis celle de l'exemple. »
+retro_techno/groove_hear: no note for « Écoute ta boucle quelques secondes, puis l'exemple. Ce synthé qui hurle sur une 909, c'est une rave de 1991. »
+retro_techno/map_intro: no note for « Écoute l'Intro : la 909 seule. »
+retro_techno/make_fin: no note for « À toi : crée la Fin : la 909 seule. »
+acidcore/ref: no note for « Écoute un extrait d'acidcore, le hardcore acide des free parties : la 303 seule au début, puis un kick de gabber à 185 BPM qui la rejoint. C'est ce que tu vas construire. »
+acidcore/ready: no note for « Avant de commencer : ton kit est déjà celui de l'acidcore (un kick dur accordé sur Fa♯), et la piste « Acid 303 » a déjà son son « Hurleur ». Tu n'as rien à régler. »
+acidcore/acid_show: no note for « La ligne acide s'écrit dans un écran de producteur, case par case. Touche « Montre-moi » : l'appli l'écrit pour toi sur la piste « Acid 303 ». Écoute-la ensuite avec « Écouter ton résultat ». »
+acidcore/acid_do: no note for « À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures : presque toutes les cases, sur Fa♯ et son octave, avec Sol, La, Do♯ et Mi. Puis les accents (!) et les slides (⌒) en pointillé. La mesure 2 commence comme la 1re et part ailleurs à mi-chemin. »
+acidcore/groove_hear: no note for « Écoute ta boucle quelques secondes, puis l'exemple. Une 303 en furie sur un kick de gabber : c'est l'acidcore des teufs. »
+acidcore/map_intro: no note for « Écoute l'Intro : la 303 seule, sans batterie. »
+acidcore/map_drop: no note for « Écoute le Drop : tout joue, la 303 grande ouverte. »
+acidcore/map_break: no note for « Écoute le Break : la 303 seule à nouveau. »
+acidcore/make_intro: no note for « À toi : crée l'Intro : la 303 seule. »
+acidcore/make_intro2: no note for « À toi : crée l'Intro 2 : le kick et le clap rejoignent la 303. »
+acidcore/make_break: no note for « À toi : crée le Break : la 303 seule. »
+acidcore/make_montee: no note for « À toi : crée la Montée : sans kick, le clap va de plus en plus vite avec la 303, et le dernier temps se tait. »
+acidcore/make_fin: no note for « À toi : crée la Fin : le kick et la 303. »
+acidcore/filter_hear: no note for « Écoute l'Intro : la 303 seule, son filtre s'ouvre petit à petit. »
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.model.tuto.L29Tuto2PlainWordsTest.everyFacileStepWithATradeWordGetsItsNoteTranslated(L29Tuto2PlainWordsTest.kt:35)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <testcase name="theHouseShareStepExplainsMinusFourteen" classname="com.pocketstudio.model.tuto.L29Tuto2PlainWordsTest" time="0.001">
+    <failure message="java.lang.AssertionError: []" type="java.lang.AssertionError">java.lang.AssertionError: []
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.model.tuto.L29Tuto2PlainWordsTest.theHouseShareStepExplainsMinusFourteen(L29Tuto2PlainWordsTest.kt:18)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:174)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

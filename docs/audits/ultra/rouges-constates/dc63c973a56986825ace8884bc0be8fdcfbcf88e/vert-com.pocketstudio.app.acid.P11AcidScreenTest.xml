@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.acid.P11AcidScreenTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2027-01-01T22:31:49.043Z" hostname="vm" time="10.669">
+  <properties/>
+  <testcase name="theDoubleArrowIsExplainedToo" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="7.031"/>
+  <testcase name="theCasesTitleToo" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.302"/>
+  <testcase name="armedWhilePlayingItOnlyAsksForAKnob" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.258"/>
+  <testcase name="theRecordChipsWordsAreWhole" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.331"/>
+  <testcase name="theRecordChipSaysWhatItRecords" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.231"/>
+  <testcase name="aNoteToWriteHasADashedEdge" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.569"/>
+  <testcase name="twoTouchesSayTheFactoryValue" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.361"/>
+  <testcase name="theStepsTitleSaysItsBarAndNumber" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.201"/>
+  <testcase name="theArrowsAreExplainedInTheSimpleMode" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.158"/>
+  <testcase name="aKnobReadsTheSameOnThePanelAndOnTheSliders" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.265"/>
+  <testcase name="theBaseNoteIsNearTheLinesTitle" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.168"/>
+  <testcase name="control_armedWhileStoppedItAsksToPlay" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.196"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P11AcidScreenTest.theCasesTitleToo
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.armedWhilePlayingItOnlyAsksForAKnob
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theRecordChipsWordsAreWhole
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theRecordChipSaysWhatItRecords
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.aNoteToWriteHasADashedEdge
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.twoTouchesSayTheFactoryValue
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theStepsTitleSaysItsBarAndNumber
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theArrowsAreExplainedInTheSimpleMode
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.aKnobReadsTheSameOnThePanelAndOnTheSliders
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theBaseNoteIsNearTheLinesTitle
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.control_armedWhileStoppedItAsksToPlay
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

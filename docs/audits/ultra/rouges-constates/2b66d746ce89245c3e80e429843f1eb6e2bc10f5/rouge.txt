@@ -1,0 +1,3 @@
+parent: df4e34671185ac2c53f641646a9d0fd5bc2efeac
+test: F61TextsTest#japaneseExportTermsAreRight
+rejoué : 2027-01-02, worktree détaché à df4e34671185ac2c53f641646a9d0fd5bc2efeac, gradle-file.sh :project-model:test, la classe entière : 4 tests, 4 rouge(s) : « org.junit.ComparisonFailure: expected:<ビット[深度]> but was:<ビット[]> » ; vert.xml : la même classe sur 2b66d746ce89245c3e80e429843f1eb6e2bc10f5

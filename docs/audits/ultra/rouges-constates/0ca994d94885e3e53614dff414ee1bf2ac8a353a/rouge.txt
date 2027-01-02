@@ -1,0 +1,6 @@
+parent: a2a095ede3ac784f5bcb5d20e6e5275b3bed2468
+test: P11AcidScreenTest#theRecordChipSaysWhatItRecords
+rejoué : 2027-01-01, arbre de travail au commit a2a095ede3ac784f5bcb5d20e6e5275b3bed2468, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: expected:<[Enregistrer les mouvements de réglage]> but was:<[Enregistrer]> »
+test: P11AcidScreenTest#theRecordChipsWordsAreWhole
+rejoué : 2027-01-01, arbre de travail au commit a2a095ede3ac784f5bcb5d20e6e5275b3bed2468, gradle-file.sh, classe entière : rouge : « org.junit.ComparisonFailure: expected:<Enregistrer[ les mouvements de réglage]> but was:<Enregistrer[]> »
+vert-*.xml : la même classe rejouée au commit 81c8089fc08f172bd26add94dc3cdfc666d72c5b, après 0ca994d94885e3e53614dff414ee1bf2ac8a353a

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.acid.P11AcidScreenTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2027-01-01T23:08:49.760Z" hostname="vm" time="11.313">
+  <properties/>
+  <testcase name="theDoubleArrowIsExplainedToo" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="6.717"/>
+  <testcase name="theCasesTitleToo" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.273"/>
+  <testcase name="control_withNothingToEmptyTheHelpIsTheUsualOne" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.257"/>
+  <testcase name="armedWhilePlayingItOnlyAsksForAKnob" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.231"/>
+  <testcase name="theRecordChipsWordsAreWhole" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.328"/>
+  <testcase name="theRecordChipSaysWhatItRecords" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.221"/>
+  <testcase name="aNoteToWriteHasADashedEdge" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.568"/>
+  <testcase name="whileACellIsToEmptyTheHelpSaysSo" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.239"/>
+  <testcase name="twoTouchesSayTheFactoryValue" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.36"/>
+  <testcase name="theStepsTitleSaysItsBarAndNumber" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.19"/>
+  <testcase name="theArrowsAreExplainedInTheSimpleMode" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.184"/>
+  <testcase name="aNoteToWriteIsSaidToWrite" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.172"/>
+  <testcase name="aKnobReadsTheSameOnThePanelAndOnTheSliders" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.241"/>
+  <testcase name="theRingIsOnTheButtonThatWritesTheLine" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.232"/>
+  <testcase name="theBaseNoteIsNearTheLinesTitle" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.162"/>
+  <testcase name="aNoteToWriteThatIsChosenIsDashedToo" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.232"/>
+  <testcase name="control_armedWhileStoppedItAsksToPlay" classname="com.pocketstudio.app.acid.P11AcidScreenTest" time="0.144"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P11AcidScreenTest.theCasesTitleToo
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.control_withNothingToEmptyTheHelpIsTheUsualOne
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.armedWhilePlayingItOnlyAsksForAKnob
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theRecordChipsWordsAreWhole
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theRecordChipSaysWhatItRecords
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.aNoteToWriteHasADashedEdge
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.whileACellIsToEmptyTheHelpSaysSo
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.twoTouchesSayTheFactoryValue
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theStepsTitleSaysItsBarAndNumber
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theArrowsAreExplainedInTheSimpleMode
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.aNoteToWriteIsSaidToWrite
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.aKnobReadsTheSameOnThePanelAndOnTheSliders
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theRingIsOnTheButtonThatWritesTheLine
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.theBaseNoteIsNearTheLinesTitle
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.aNoteToWriteThatIsChosenIsDashedToo
+BenchPristine: Compose's state pump revived before P11AcidScreenTest.control_armedWhileStoppedItAsksToPlay
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

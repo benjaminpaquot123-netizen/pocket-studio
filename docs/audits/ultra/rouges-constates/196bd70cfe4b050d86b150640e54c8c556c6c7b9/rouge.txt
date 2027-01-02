@@ -1,0 +1,3 @@
+parent: f8d55a73f2568e54b3009254e55c744e69f7de1d
+test: GuideAnalyzerTest#theNewProjectAutomaticDuckIsNotTheLearnersSidechain
+rejoué : 2027-01-02, worktree détaché à f8d55a73f2568e54b3009254e55c744e69f7de1d, gradle-file.sh :project-model:test, la classe entière : 12 tests, 1 rouge(s) : « java.lang.AssertionError: the automatic duck validated the sidechain step » ; vert.xml : la même classe sur 196bd70cfe4b050d86b150640e54c8c556c6c7b9

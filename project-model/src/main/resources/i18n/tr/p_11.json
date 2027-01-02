@@ -1,1 +1,16 @@
-{}
+{
+  "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = aynı nota daha tiz (bir oktav), ↑↑ = daha da tiz (iki oktav), ↓ = daha pes.",
+  "↑↑ = deux octaves au-dessus.": "↑↑ = iki oktav yukarı.",
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Bir düğmeyi çevir: hareketi kaydedilir (Mix › Eğriler).",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Çevirmek için yukarı ya da aşağı kaydır; iki dokunuş: fabrika ayarı.",
+  "Deux touchers sur un curseur : réglage d'usine.": "Bir kaydırıcıya iki dokunuş: fabrika ayarı.",
+  "Mesure %1$d · pas %2$d": "Ölçü %1$d · adım %2$d",
+  "Mesure %1$d · case %2$d": "Ölçü %1$d · kutu %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Yeni pattern: eskisinin yerine geçti; 🔒 kutuların aynı kaldı.",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Boşaltmak için üstü çizili bir kutuya, değiştirmek için başka bir kutuya dokun. Dolu renk = daha güçlü, ⌒ = nota bir sonrakine kayar, – = sessizlik.",
+  "Le bouton « %s » écrit la ligne demandée.": "“%s” düğmesi istenen çizgiyi yazar.",
+  "n° %s": "no. %s",
+  "n° %1$s (mesure %2$d)": "no. %1$s (ölçü %2$d)",
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "303 çizgin değiştirilecek. Devam etmek için “%s” düğmesine yeniden dokun (“Geri al” onu geri getirir).",
+  "en pointillé : à écrire": "kesikli: yazılacak"
+}

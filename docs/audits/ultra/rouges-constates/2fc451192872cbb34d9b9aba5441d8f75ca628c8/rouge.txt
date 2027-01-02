@@ -1,0 +1,4 @@
+parent: f00e240f4aeff59c284d22ef20e189228bf36906
+test: P11AcidScreenTest#twoTouchesSayTheFactoryValue
+rejoué : 2027-01-01, arbre de travail au commit f00e240f4aeff59c284d22ef20e189228bf36906, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: the panel does not say « usine »: [Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage de départ.] »
+vert-*.xml : la même classe rejouée au commit a2a095ede3ac784f5bcb5d20e6e5275b3bed2468, après 2fc451192872cbb34d9b9aba5441d8f75ca628c8

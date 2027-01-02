@@ -1,0 +1,3 @@
+parent: 70ed951d2c5b8d84fdd09fe221ec5ae978d8e205
+test: F58HindiSimpleTest#hindiSimpleModeSaysTheseWordsInEverydayHindi
+rejoué : 2027-01-02, worktree détaché à 70ed951d2c5b8d84fdd09fe221ec5ae978d8e205, gradle-file.sh :project-model:test, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: 142 texts: common: « रीडू » in « रीडू » (Rétablir) home: « कैंसल » in « कैंसल » (Annuler) home: « ऑप्शन » in « %s के ऑप्शन » (Options de %s) home: « वॉल्यूम » in « मेट्रोनोम वॉल्यूम: %d%% » (Volume du mét » ; vert.xml : la même classe sur 92cf88c658d56e814e2c4e1b8e4975bd35ddd6a8

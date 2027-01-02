@@ -1,0 +1,3 @@
+parent: fb89117b6f1bfa0e65e6e477e70a3fbf1adea2e8
+test: F06Am7VoicingTest#anAm7TurnedOverCounts
+rejoué : 2027-01-02, worktree détaché à fb89117b6f1bfa0e65e6e477e70a3fbf1adea2e8, gradle-file.sh :project-model:test, la classe entière : 3 tests, 2 rouge(s) : « java.lang.AssertionError: C3 E3 G3 A3 at bar 3 » ; vert.xml : la même classe sur 26fce4b8736abf134a495415ba669ff38384289c

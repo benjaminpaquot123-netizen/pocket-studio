@@ -150,3 +150,17 @@ filtre: p 31 P31TelechargementTest
 correction: 89a75160677422fbd458a8da38913fed118e8376 test only, a file gone during the copy is not a fault (allowed by the package's brief, three green passes)
 correction: 13f3c1dad94a2f26897b0f8d8f1d4d64237b3bee test only, waits for the journal's write (allowed by the package's brief, three green passes)
 correction: 698c50b3527e1c83f6f1dfe9a7040fb5f60d375e pre-flight list only, the two classes found red at the assembly
+zone: p 11 2eaaf757aa91fd3898fa9ad14f0464418a6219ab
+filtre: p 11 C18t53TutoWordsTest
+filtre: p 11 C18tN11MotsTest
+filtre: p 11 P11AcidScreenTest
+filtre: p 11 P11GoThereWordsTest
+filtre: p 11 P11LockedSaidTest
+filtre: p 11 P11PanelWordsTest
+filtre: p 11 P11SecondTouchTest
+filtre: p 11 P11TutoAcidTest
+zone: rep paquet-57 f0c9fd0daa5990e025bf90f636ae209319d301bc
+filtre: rep paquet-57 CountWordsTest
+filtre: rep paquet-57 PieceSheetTest
+filtre: rep paquet-57 Coquille2SeatTest
+filtre: rep paquet-57 P20HelpLabelsTest

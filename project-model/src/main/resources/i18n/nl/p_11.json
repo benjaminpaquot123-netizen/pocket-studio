@@ -1,1 +1,16 @@
-{}
+{
+  "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = dezelfde noot hoger (één octaaf), ↑↑ = nog hoger (twee octaven), ↓ = lager.",
+  "↑↑ = deux octaves au-dessus.": "↑↑ = twee octaven hoger.",
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Draai aan een knop: de beweging wordt opgenomen (Mix › Curven).",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Schuif omhoog of omlaag om te draaien; dubbeltik: fabrieksinstelling.",
+  "Deux touchers sur un curseur : réglage d'usine.": "Dubbeltik op een schuif: fabrieksinstelling.",
+  "Mesure %1$d · pas %2$d": "Maat %1$d · stap %2$d",
+  "Mesure %1$d · case %2$d": "Maat %1$d · vakje %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Nieuw patroon: het vervangt het oude, behalve je 🔒-vakjes, die niet veranderd zijn.",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Tik op een doorgestreept vakje om het leeg te maken, op een ander om het te veranderen. Volle kleur = harder, ⌒ = de noot glijdt naar de volgende, – = rust.",
+  "Le bouton « %s » écrit la ligne demandée.": "De knop “%s” schrijft de gevraagde lijn.",
+  "n° %s": "nr. %s",
+  "n° %1$s (mesure %2$d)": "nr. %1$s (maat %2$d)",
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Je 303-lijn wordt vervangen. Tik nog eens op “%s” om door te gaan (“Ongedaan” zet hem terug).",
+  "en pointillé : à écrire": "gestippeld: nog te schrijven"
+}

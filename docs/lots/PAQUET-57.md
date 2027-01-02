@@ -101,6 +101,7 @@ Un lot à la fois, pré-vol PRÊT pour chacun après ses bases.
 | P-21 | `531d26701b` |
 | P-65 | `8df63786b8` |
 | P-31 | `1a92c7e2d4` |
+| P-11 | `2eaaf757aa` |
 
 P-47 a d'abord été refusé quand trois lots étaient présentés ensemble : ligne gardée dans `registre-echecs.tsv`, puis passé seul. P-48 : la branche distante `eq/p-zones` était signalée ; le chef a dit de la garder, pour elle seule.
 
@@ -109,8 +110,18 @@ P-31, premier pré-vol RECALÉ pour deux raisons de forme, toutes deux de ce paq
 ## Balayages du tuto par lot
 P-55, P-26, P-21 et P-65, chacun sur sa branche relayée : 0 bloqué, 0 grave, 27 finitions. Le balayage de la tête finale reste à jouer.
 
-## P-11
-Relu dans `EN-COURS.md` de l'intégration le 2027-01-02 à 03:35Z (`506b700600`) : « P-11 n'entre pas ». Le paquet part sans lui.
+## P-11, dix-septième lot
+Resté dehors d'abord (`EN-COURS.md` de l'intégration, 2027-01-02 à 03:35Z, `506b700600` : « P-11 n'entre pas »), puis demandé par le chef à 04:31Z, une fois fini et vérifié (`c1a1f88d7c`).
+- Tête reçue : `1a42744df169c0cb5a1a5b1d45440b4f880dc999` ; relais `dc52926c3c`, deux conflits annoncés seulement (`tuto-sweep/rapport.md`, `garde-classes.txt`).
+- Relecture neuve de la fusion : 0 bloquant, 0 grave. À jouer sur la tête : `P20MixFaderTest` (le panneau du tuto passe autrement sur deux rangées).
+- Balayage du tuto sur le relais : 0 bloqué, 0 grave, 27 finitions ; relu, 0 bloquant, 0 grave.
+- Pré-vol PRÊT, portail passé au premier essai.
+- Dettes : trois verts sans preuve, annulés ensuite par le lot (`0dff911291`, `ff396ca12d`, `7a0c4d7bd6`).
+
+## Décisions du chef (2027-01-02, 04:28Z et 04:31Z)
+- Les cinq rouges ci-dessous vont à un lot à part, REP-PAQUET-57 (`eq/rep-paquet-57`, parti de `804451979`) ; il entre ici avant le pré-vol large. Pas de CI avant.
+- Le juge ne monte pas : on rejoue de vraies vieilles dettes, avec preuve.
+- V1-168 (P-31) reste ouvert, pour le lot suivant.
 
 ## Rouges sur la tête à seize lots
 `e160dcaf23`, remèdes compris : 140 tests, 5 rouges, 2 sautés (`drive`). `P44OpeningTest`, `P57*` et les autres classes annoncées sont vertes. Les deux premiers commits et le dernier sont mesurés : vert sur le parent, rouge sur le commit. `CountWordsTest` était déjà rouge avant les siens, pour d'autres phrases (dont `RvmPackImport.kt:113`, réparée depuis) : ce qui est constaté, c'est que chaque phrase fautive y apparaît avec le commit nommé. Le parent de `8cc94bff79` ne compile pas ; sa phrase est absente du commit d'avant par lecture.
@@ -128,9 +139,44 @@ Relu dans `EN-COURS.md` de l'intégration le 2027-01-02 à 03:35Z (`506b700600`)
 
 À seize lots, sur `e160dcaf23` : **1207** = 1175 + 16 fusions sans trace, que le morceau « traces » doit solder, + les mêmes 16 « rouge sans vert ».
 
+À dix-sept lots, sur `a8b8e5b32d` et les preuves suivantes : **1177** mesuré = 1160 + 17 fusions sans trace, que « traces » doit encore solder (attendu, pas constaté). P-11 y ajoute deux « rouge sans vert » (`03192aa1b3`, `b535170d78`) et un vert sans rouge (`f3112227d5`) ; les trois verts annoncés par sa fiche n'y figurent pas sous ces noms.
+
+Dettes payées : 19 vieux verts, rejoués rouges sur leur parent et verts sur eux-mêmes (`rouges-constates/`), 5 en Python, 14 dans le modèle. Essayées et laissées en dette :
+- `53213d060b` et `1ca3fc6903` : le vert change aussi le test nommé, la preuve est refusée par le juge.
+- `cc094f47a1` : encore rouge sur le vert lui-même.
+
+Relecture neuve des 19 : 0 bloquant, 0 grave, cinq réserves mineures (`docs/audits/ultra/paquet-57-preuves-relecture.md`), dont deux décomptes de `rouge.txt` qui comptent des lignes de XML et non des tests (`229b144235`, `231663c47e`), et quatre preuves qui ne couvrent qu'une partie de leur vert.
+
+## Après P-11
+Sur `a467b15bd1` : `P20MixFaderTest` et les sept classes `P11*`, 74 tests, 0 rouge, 0 sauté. Leurs durées sont mesurées, à écrire dans `test-durations.tsv` après l'entrée de REP-PAQUET-57.
+
 ## Remèdes de tests
 Trois passages de 85 tests chacun : `P44OpeningTest` et les classes `P57*` vertes les trois fois ; seul rouge, `P20HelpLabelsTest#structure` ci-dessus.
 
 ## Dettes notées à l'entrée
 - Verts `983ae6a414` et `45b013ccd1` de P-25 : leur parent ne compile pas seul, pas de rouge rejouable.
 - Verts de P-24 sans preuve (`92a21ac60c`, `82dae2756f`, `5e711f73e3`) : annulés et refaits avec preuve (`e0860e6e45`, `5e1dae7da6`, `2495a7c2c8`).
+
+## REP-PAQUET-57, dix-huitième lot
+Entré par le portail : `037f5a0216` (sha vérifié par le chef) fusionné en `f0c9fd0daa`, sans conflit ni relais ; tête `76a448409e`. Rapport : `docs/audits/ultra/rep-paquet-57-rapport.md`.
+
+Deux rouges hérités restent, rendus par le chef au même lot pour une deuxième passe, non réparés ici :
+- `RepT17RetourRougesTest#t17_20_backFromTheLibraryGivesChangeTheSoundBack`
+- `F58HindiSimpleTest#hindiSimpleModeSaysTheseWordsInEverydayHindi`
+
+Pas de CI avant elle. En attendant, sur `76a448409e` : garde-transverse, `:project-model:test` entier, classes de `garde-classes.txt`, puis classes filtrées des lots, pour trouver d'un coup tout autre rouge. Ces passages ne comptent pas comme morceaux de la porte large : la deuxième passe les périmera.
+
+### Résultats (code de `76a448409e`)
+| Passage | Tests | Rouges | Sautés |
+|---|---|---|---|
+| garde-transverse, 48 classes | 757 | 0 | 27 |
+| `:project-model:test` entier | 2780 | 1 (`F58HindiSimpleTest`, connu) | 1 |
+| classes de `garde-classes.txt`, 64 | 991 | **2, neufs** | 8 |
+| classes filtrées des lots, 137 | 611 | 0 | 1 |
+| `*P17*`, `*RepMorceauTimelineTest`, `RepT17RetourRougesTest`, avec les deux L31 | 80 | 3 : `t17_20` (connu) et les deux neufs | 2 |
+
+Deux rouges neufs, constants (rejoués seuls, encore rouges) :
+- `guide.L31GuideMelodyInReachTest#frenchPhoneAt200` : « nothing to touch: wizard_style_techno »
+- `guide.L31PlusTilesSeenTest#hindiSmallPhoneAt200` : « nothing to touch: wizard_style_choose_techno »
+
+Commit fautif mesuré : `1106c82748` (P-26, V2-319), la ligne « Le Guide t'accompagne… » dans l'en-tête de `WizardScreen.kt`. Vert sur son parent `6aaf152eda`, rouge sur lui, vert sur la tête quand cette seule ligne n'est pas montrée (atelier jetable). Dans les deux, à 200 %, le morceau est déjà ouvert sur le Rythme alors que le test cherche encore le style. Lecture, pas mesure : la ligne descend la liste, et le toucher du test tombe sur un autre bouton, sans doute « Créer et écouter ». Reste à trancher par la réparation : le test vise mal, ou la page gêne aussi un vrai doigt à 200 %.

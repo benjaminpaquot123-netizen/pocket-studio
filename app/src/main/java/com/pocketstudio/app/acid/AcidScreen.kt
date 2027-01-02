@@ -155,17 +155,24 @@ fun AcidScreen(
     val setEnglish: (Boolean) -> Unit = { Notation.setEnglish(context, it) }
     // Lot écrans-1214, A1: a new line written, the page goes down to the grid by itself (the notes seen, no scroll).
     val gridBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // P-11, V2-398: where the card is taller than the page, its cells come before its title.
+    val cellsBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val generate: () -> Unit = {
         // C18T-N11: while the tutorial asks for a line, this button writes that one (an invented one was refused).
-        (com.pocketstudio.app.tuto.TutoAcidLine.write?.takeIf { com.pocketstudio.app.tuto.TutoHints.active } ?: actions.generate)()
-        scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
+        val lesson = com.pocketstudio.app.tuto.TutoAcidLine.takeIf { com.pocketstudio.app.tuto.TutoHints.active }
+        // P-11, S-n11-4: the step done, the line it replaces is said first.
+        val again = lesson?.again
+        lesson?.write?.invoke() ?: if (again != null) again(actions.generate) else actions.generate()
+        scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView(); cellsBring.bringIntoView() }
     }
     // C18T-29, V1-119: a 303 step of the tutorial has its cells to write by hand: « Y aller » rings them (not the
     // generator over the page) and brings them in sight.
     val toWrite = com.pocketstudio.app.tuto.TutoHints.active && !com.pocketstudio.app.tuto.TutoHints.acid.isNullOrEmpty()
+    // P-11, S-n11-2: while the button writes the line asked, the lesson's ring is on it; on the cells once it does not.
+    val ringGrid = toWrite && com.pocketstudio.app.tuto.TutoAcidLine.write == null
     androidx.compose.runtime.LaunchedEffect(toWrite, com.pocketstudio.app.tuto.TutoHints.arrivals) {
-        if (toWrite) { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
+        if (toWrite) { kotlinx.coroutines.delay(150); gridBring.bringIntoView(); cellsBring.bringIntoView() }
     }
     // T17-04: the touched step's « Accent », « Slide » and « Note » opened under the screen's edge: the page comes to them.
     // Never while the tutorial waits for steps on the grid (it would move under the finger).
@@ -187,7 +194,7 @@ fun AcidScreen(
     // ▶ is the top bar's (one transport for the whole app): here, the generator alone.
     Button(
         onClick = generate,
-        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp).pressScale().fillMaxWidth().heightIn(min = 56.dp).then(if (toWrite) Modifier else Modifier.spot("acid_generate", tr("Nouvelle ligne"))).testTag("acid_generate"),
+        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp).pressScale().fillMaxWidth().heightIn(min = 56.dp).then(if (ringGrid) Modifier else Modifier.spot("acid_generate", tr("Nouvelle ligne"))).testTag("acid_generate"),
         shape = RoundedCornerShape(10.dp),
     ) {
         Icon(Icons.Filled.AutoAwesome, contentDescription = null)
@@ -208,12 +215,12 @@ fun AcidScreen(
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()),
                 modifier = Modifier.touchedTwice { actions.setDensity(AcidPattern().density) })
         }
-        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, stepsPerBar = stepsPerBar,
-            Modifier.bringIntoViewRequester(gridBring).then(if (toWrite) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
+        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, stepsPerBar = stepsPerBar, rows = Modifier.bringIntoViewRequester(cellsBring), modifier =
+            Modifier.bringIntoViewRequester(gridBring).then(if (ringGrid) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
     }, second = {
-        StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring))
+        StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring), stepsPerBar)
         record?.invoke()
-        SoundCard(acid, actions, browser, recording, automated, focusKnob, onFocused, simple)
+        SoundCard(acid, actions, browser, recording, automated, focusKnob, onFocused, simple, playing)
         effects?.let { com.pocketstudio.app.mixer.EffectsCard(it) }
     })
     }
@@ -231,6 +238,8 @@ private fun StepGrid(
     simple: Boolean = false,
     /** Steps in a bar of the song: 12 in 3/4, 16 in 4/4, 20 in 5/4. */
     stepsPerBar: Int = AcidPattern.STEPS_PER_PAGE,
+    /** On each row of cells (what comes into sight first). */
+    rows: Modifier = Modifier,
     modifier: Modifier = Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val playStep = if (currentStep >= 0) currentStep % acid.length else -1
@@ -286,6 +295,13 @@ private fun StepGrid(
                 }
             }
         }
+        // P-11, V2-398: the whole line's base note, near the line's title (it was under the step's own settings).
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(tr("Note de base"), Modifier.weight(1f))
+            IconButton(enabled = acid.root > AcidPattern.ROOTS.first, onClick = { actions.shiftRoot(-1) }) { Icon(Icons.Filled.Remove, contentDescription = tr("Base plus grave")) }
+            Text(noteName(acid.root, english), Modifier.testTag("acid_root"), style = MonoStyle, color = Neon.Cyan)
+            IconButton(enabled = acid.root < AcidPattern.ROOTS.last, onClick = { actions.shiftRoot(1) }) { Icon(Icons.Filled.Add, contentDescription = tr("Base plus aiguë")) }
+        }
         // mo20: the lengths and the bars wrap to a second line rather than hide past the card's edge.
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(tr("Longueur"), style = MaterialTheme.typography.bodySmall)
@@ -321,7 +337,7 @@ private fun StepGrid(
             }
         }
         for (row in 0 until (stepsPerBar + 7) / 8) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(rows, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 for (col in 0 until 8) {
                     val i = shown * stepsPerBar + row * 8 + col
                     // Past the bar, or past the line: an empty place, the cells keep their width.
@@ -332,11 +348,12 @@ private fun StepGrid(
                     val hint = com.pocketstudio.app.tuto.TutoHints.acid?.get(i)
                     // C18T-N11: a note the tutorial's line leaves silent: crossed out as in Rythme, a touch empties its cell.
                     val crossed = com.pocketstudio.app.tuto.TutoHints.active && i in com.pocketstudio.app.tuto.TutoAcidLine.erase && acid.steps[i].gate
-                    val crossedSaid = tr("barré : à enlever")
+                    // P-11, V2-282: and a note to write is said so.
+                    val marked = if (crossed) tr("barré : à enlever") else if (hint != null && toWriteAt(acid.steps[i], hint)) tr("en pointillé : à écrire") else null
                     AcidStepCell(
                         acid, i, english, selected = i == selected, playing = i == playStep,
                         hint = hint, crossed = crossed,
-                        modifier = Modifier.weight(1f).then(if (crossed) Modifier.semantics { stateDescription = crossedSaid } else Modifier).combinedClickable(
+                        modifier = Modifier.weight(1f).then(if (marked != null) Modifier.semantics { stateDescription = marked } else Modifier).combinedClickable(
                             // Lot C18T-48 (V1-026): the visit's « Appui long sur un pas : plus fort ou plus doux », its note kept.
                             onLongClickLabel = if (simple) tr("Plus fort") else tr("Accent"),
                             onLongClick = {
@@ -355,8 +372,13 @@ private fun StepGrid(
             }
         }
         Text(
-            (if (simple) tr("Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.")
-            else tr("Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur.")) + " " + tr("Appui long : plus fort ou plus doux."),
+            // P-11, S-n11-8: a crossed cell is emptied by a touch, not changed: said while the lesson crosses some.
+            (if (simple && erase.isNotEmpty()) tr("Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.")
+            else if (simple) tr("Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.")
+            else (if (erase.isEmpty()) "" else tr("Touche une case barrée pour la vider.") + " ") + tr("Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur.")) + " " + tr("Appui long : plus fort ou plus doux.") + " " +
+                // P-11, V2-174: « ↑ » and « ↑↑ » stood in the cells without a word.
+                if (simple) tr("↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.")
+                else tr("↑↑ = deux octaves au-dessus."),
             style = MaterialTheme.typography.bodySmall,
             color = Neon.TextSecondary,
         )
@@ -385,6 +407,20 @@ internal fun accentSwitched(step: AcidStep): AcidStep = step.copy(accent = !step
 /** The slide switched, as [accentSwitched]. */
 internal fun slideSwitched(step: AcidStep): AcidStep = step.copy(slide = !step.slide, gate = step.gate || !step.slide)
 
+/** The dashed edge of a cell the tutorial asks (P-11, V2-282), inside its rounded corners. */
+private fun Modifier.dashedEdge(color: Color): Modifier = drawWithContent {
+    drawContent()
+    val wide = 2.dp.toPx()
+    val dash = 4.dp.toPx()
+    drawRoundRect(
+        color,
+        topLeft = androidx.compose.ui.geometry.Offset(wide / 2, wide / 2),
+        size = androidx.compose.ui.geometry.Size(size.width - wide, size.height - wide),
+        cornerRadius = androidx.compose.ui.geometry.CornerRadius(5.dp.toPx()),
+        style = androidx.compose.ui.graphics.drawscope.Stroke(wide, pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(dash, dash))),
+    )
+}
+
 /** Whether step [s] is not yet the one the tutorial asks there ([hint]). */
 private fun toWriteAt(s: AcidStep, hint: AcidStep): Boolean =
     !s.gate || s.note + 12 * s.octave != hint.note + 12 * hint.octave || s.accent != hint.accent || s.slide != hint.slide
@@ -410,15 +446,18 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
             .aspectRatioAtMost(0.7f, 76.dp)
             .clip(RoundedCornerShape(6.dp))
             .background(fill)
-            .border(
-                width = if (selected || playing || todo != null) 2.dp else 1.dp,
-                color = when {
-                    playing -> Neon.TextPrimary
-                    selected -> Neon.Magenta
-                    todo != null -> Neon.Amber
-                    else -> Neon.Outline
-                },
-                shape = RoundedCornerShape(6.dp),
+            .then(
+                // P-11, V2-282: a note to write is dashed, told at a glance from those written (chosen or played, its dashes stay).
+                if (todo != null) Modifier.dashedEdge(if (playing) Neon.TextPrimary else if (selected) Neon.Magenta else Neon.Amber)
+                else Modifier.border(
+                    width = if (selected || playing) 2.dp else 1.dp,
+                    color = when {
+                        playing -> Neon.TextPrimary
+                        selected -> Neon.Magenta
+                        else -> Neon.Outline
+                    },
+                    shape = RoundedCornerShape(6.dp),
+                ),
             )
             .then(modifier),
         contentAlignment = Alignment.Center,
@@ -537,14 +576,16 @@ private fun Modifier.touchedTwice(back: () -> Unit): Modifier = composed {
 }
 
 @Composable
-private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, english: Boolean, simple: Boolean = false, marksModifier: Modifier = Modifier) {
+private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, english: Boolean, simple: Boolean = false, marksModifier: Modifier = Modifier, stepsPerBar: Int = AcidPattern.STEPS_PER_PAGE) {
     val s = acid.steps[index]
     val chipColors = pillColors()
     NeonCard(accent = Neon.Magenta) {
         // T18-12: these buttons wrap: in big text on a small screen « Verrou » and « Slide » broke letter by letter.
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            // P-11, V2-214: « Pas 19 » is nowhere on a grid of sixteen: its bar, and its number there.
+            val (bar, step) = index / stepsPerBar + 1 to index % stepsPerBar + 1
             SectionLabel(
-                if (simple) tr("Case %d", index + 1) else tr("Pas %d", index + 1), Modifier.weight(1f),
+                if (simple) tr("Mesure %1\$d · case %2\$d", bar, step) else tr("Mesure %1\$d · pas %2\$d", bar, step), Modifier.weight(1f),
                 color = Neon.Magenta, help = Glossary.ACID_STEP, foldKey = "Pas de la basse acide",
             )
             FilterChip(
@@ -582,19 +623,13 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
                 Icon(Icons.Filled.Add, contentDescription = tr("Octave plus haut"))
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(tr("Note de base"), Modifier.weight(1f))
-            IconButton(enabled = acid.root > AcidPattern.ROOTS.first, onClick = { actions.shiftRoot(-1) }) { Icon(Icons.Filled.Remove, contentDescription = tr("Base plus grave")) }
-            Text(noteName(acid.root, english), Modifier.testTag("acid_root"), style = MonoStyle, color = Neon.Cyan)
-            IconButton(enabled = acid.root < AcidPattern.ROOTS.last, onClick = { actions.shiftRoot(1) }) { Icon(Icons.Filled.Add, contentDescription = tr("Base plus aiguë")) }
-        }
     }
 }
 
 @Composable
 private fun SoundCard(
     acid: AcidPattern, actions: AcidActions, browser: SoundBrowserUi?, recording: Boolean = false, automated: Set<Int> = emptySet(),
-    focus: Int? = null, onFocused: () -> Unit = {}, simple: Boolean = false,
+    focus: Int? = null, onFocused: () -> Unit = {}, simple: Boolean = false, playing: Boolean = false,
 ) {
     val values = acid.sound.values()
     val context = LocalContext.current
@@ -628,18 +663,23 @@ private fun SoundCard(
         // C18T-75 (C18-rythme-381): a knob turned is no ready-made sound any more: the list keeps its folder, the knobs their place.
         browser?.let { SoundBrowser(com.pocketstudio.app.synth.steadyFamily(it)) }
         // The knobs' moves recorded into automation lanes (the Mixer's Automation card shows them): the full mode's.
-        if (!simple) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // P-11, V2-181: the chip says what it records (the bar's ● records the playing); its words take the whole width.
+        if (!simple) Column {
             FilterChip(
                 selected = recording, onClick = actions.toggleRecord,
-                label = { Text(tr("Enregistrer")) },
+                label = { Text(tr("Enregistrer les mouvements de réglage")) },
                 leadingIcon = { Icon(Icons.Filled.FiberManualRecord, contentDescription = null, tint = if (recording) Neon.Red else Neon.TextSecondary) },
                 colors = com.pocketstudio.ui.pillColors(Neon.Red),
                 modifier = Modifier.testTag("acid_record"),
             )
             Text(
-                if (recording) tr("Lance la lecture et tourne un bouton : son mouvement s'enregistre (Mix › Courbes).")
-                else tr("Enregistre tes mouvements de bouton pendant la lecture."),
-                Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                when {
+                    // P-11, V2-178: it plays already: only the knob is left to turn.
+                    recording && playing -> tr("Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).")
+                    recording -> tr("Lance la lecture et tourne un bouton : son mouvement s'enregistre (Mix › Courbes).")
+                    else -> tr("Enregistre tes mouvements de bouton pendant la lecture.")
+                },
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         }
         if (!sliders) {
@@ -652,16 +692,19 @@ private fun SoundCard(
             @Composable {
                 Row(Modifier.fillMaxWidth().then(if (i == focus) Modifier.focusGlow(glow, amber) else Modifier), verticalAlignment = Alignment.CenterVertically) {
                     Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = if (i == focus) Neon.Amber else Neon.TextPrimary)
-                    Text("${(values[i] * 100).roundToInt()}", style = MonoStyle, color = Neon.Cyan)
+                    // P-11, V2-177: as on the panel (the tuning in semitones, the wave by its name).
+                    Text(knobText(i, values[i]), style = MonoStyle, color = Neon.Cyan)
                 }
                 ProSlider(
                     value = values[i],
                     onValueChange = { actions.setSound(i, it) },
-                    label = label, valueText = "${(values[i] * 100).roundToInt()}",
+                    label = label, valueText = knobText(i, values[i]),
                     modifier = Modifier.holding { actions.holdSound(i, it) }.touchedTwice { actions.setSound(i, AcidSound().values()[i]) }.testTag("acid_sound_$i"),
                 )
             }
         }, minCellWidth = 240.dp)
+        // P-11, V2-179: two touches put the factory's value back, not the sound's: said, as under the panel.
+        Text(tr("Deux touchers sur un curseur : réglage d'usine."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         AutomatedHint(automated)
     }
 }
@@ -750,7 +793,7 @@ internal fun Panel303(values: List<Float>, setSound: (Int, Float) -> Unit, hold:
                 repeat(PANEL_ROWS[0].size - row.size) { Box(Modifier.weight(1f)) }
             }
         }
-        Text(tr("Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage de départ."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        Text(tr("Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
     }
 }
 

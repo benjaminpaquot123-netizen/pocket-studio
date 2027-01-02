@@ -1,0 +1,4 @@
+parent: 9002a9eef654de9933d757741da7e0eec0ed44b5
+test: P11AcidScreenTest#aNoteToWriteHasADashedEdge
+rejoué : 2027-01-01, arbre de travail au commit 9002a9eef654de9933d757741da7e0eec0ed44b5, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: the edge of a note to write is one line: 0 »
+vert-*.xml : la même classe rejouée au commit 7e9d2ea50b1a160378d8d82557b5148264e0cf22, après 97ef87de6ae59328f8f0c86fe570dac1cad75d39

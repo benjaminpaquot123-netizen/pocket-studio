@@ -1,0 +1,4 @@
+parent: 175ba777fc35edac8e6bd36a750da9ba77e73f75
+test: P11TutoAcidTest#aCourseStartedAgainHidesThemAgain
+rejoué : 2027-01-01, arbre de travail au commit 175ba777fc35edac8e6bd36a750da9ba77e73f75, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: shown before « Montre-moi » »
+vert-*.xml : la même classe rejouée au commit a78f286c4071dfe05e2611d5f4c2dd97ceb5edb7, après 172bdae9d4b60c7b30cea17f3c232bf29f2b9938

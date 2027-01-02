@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -792,12 +793,13 @@ private fun RemixStart(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit
                 SeparationBar.fraction(s), actions.cancel,
             )
             is SeparationState.Separating -> {
-                // Lot remix-1214, B3: the four stems appear while the model works.
-                SeparationAnim(s.progress)
                 Progress(
                     tr("Séparation de « %s »… %d %%", s.name, (s.progress * 100).roundToInt()) + " · " + timeLeft(s),
                     SeparationBar.fraction(s), actions.cancel,
-                )
+                ) {
+                    // Lot remix-1214, B3: the four stems appear while the model works.
+                    SeparationAnim(s.progress)
+                }
             }
             is SeparationState.Analysing -> Progress(tr("Tempo et tonalité de « %s »…", s.name), SeparationBar.fraction(s), actions.cancel)
             else -> {
@@ -931,18 +933,20 @@ private fun timeLeft(s: SeparationState.Separating): String {
 }
 
 @Composable
-private fun Progress(text: String, fraction: Float?, cancel: () -> Unit) {
+private fun Progress(text: String, fraction: Float?, cancel: () -> Unit, picture: @Composable () -> Unit = {}) {
+    // V2-267: first of them all: the words, the picture and the bar change from step to step, « Annuler » stays where it is.
+    // Lot F21, DIALOG-53: the service is asked to stop first (it checks the job is still running), then the screen
+    // says « annulé » at once instead of keeping the bar until the model's next checkpoint.
+    OutlinedButton(onClick = { cancel(); SeparationJob.cancelled() }, modifier = Modifier.fillMaxWidth().testTag("remix_cancel")) { Text(tr("Annuler")) }
+    picture()
     // Lot REMIX-BANC-V36 (DIALOG-57): TalkBack says the progress as it changes.
-    Text(text, modifier = Modifier.testTag("remix_progress").semantics { liveRegion = LiveRegionMode.Polite })
+    Text(SeparationProgressLink.whole(text), modifier = Modifier.testTag("remix_progress").semantics { liveRegion = LiveRegionMode.Polite })
     // Remix testers: the part still to go in a plain grey (it was the accent too: 0 % looked full).
     if (fraction == null) {
         LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Cyan, trackColor = Neon.SurfaceHigh)
     } else {
         LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), color = Neon.Cyan, trackColor = Neon.SurfaceHigh)
     }
-    // Lot F21, DIALOG-53: the service is asked to stop first (it checks the job is still running), then the screen
-    // says « annulé » at once instead of keeping the bar until the model's next checkpoint.
-    OutlinedButton(onClick = { cancel(); SeparationJob.cancelled() }, modifier = Modifier.fillMaxWidth().testTag("remix_cancel")) { Text(tr("Annuler")) }
 }
 
 /** The colour of stem [i], beside its name. */
@@ -1043,7 +1047,11 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
                 // Remix testers (Mehdi): the switch had no name until it was on.
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(start = 8.dp)) {
                     Switch(checked = r.followTempo, onCheckedChange = actions.setFollowTempo, modifier = Modifier.testTag("remix_follow_tempo").named(tr("Caler au tempo")))
-                    Text(tr("Caler au tempo"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, modifier = Modifier.testTag("remix_follow_tempo_label"))
+                    // V2-243: the words change the setting too.
+                    Text(
+                        tr("Caler au tempo"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary,
+                        modifier = Modifier.clickable { actions.setFollowTempo(!r.followTempo) }.testTag("remix_follow_tempo_label"),
+                    )
                 }
             }
             if (ui.stretching) {
@@ -1053,7 +1061,8 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         }
         ui.plan?.takeIf { it.parts.isNotEmpty() }?.let { plan -> Placement(plan, r.atStep, ui.songSteps, actions.setAt) }
         // The song's own start (its bar heard first): not where it comes in, said so.
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // C18-remix-191: with no tempo there are no bars to count: no false number, the reason instead.
+        if (r.songBpm > 0) Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 tr("Partir de la mesure %d de la chanson", r.startBar + 1),
                 Modifier.weight(1f).testTag("remix_start_bar"), style = MaterialTheme.typography.bodyMedium,
@@ -1066,7 +1075,10 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
             IconButton(onClick = { actions.setStartBar(r.startBar + 1) }, enabled = r.startBar < last, modifier = Modifier.testTag("remix_bar_next")) {
                 Icon(Icons.Filled.Add, contentDescription = tr("Mesure suivante"))
             }
-        }
+        } else Text(
+            tr("Le tempo de cette chanson est inconnu : impossible de choisir la mesure de départ, elle part de son début."),
+            style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("remix_start_unknown"),
+        )
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(tr("Vers le pad :"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             listOf(1, 2, 4).forEach { b ->
@@ -1085,7 +1097,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
                 StemDot(i)
                 Text(StemStore.label(Demucs.STEMS[i]), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                 TextButton(onClick = { asking = i; actions.stemToPad(i, ui.padBars) }, modifier = Modifier.testTag("stem_pad_$i")) { Text("→ Pad") }
-                TextButton(onClick = { sent = i; asked = true; actions.stemToLive(i, ui.padBars) }, modifier = Modifier.testTag("stem_live_$i")) { Text("→ Live") }
+                TextButton(onClick = { sent = i; asked = true; actions.stemToLive(i, ui.padBars) }, modifier = Modifier.testTag("stem_live_$i")) { Text(tr("→ Live")) }
             }
             if (sent == i) PadAnswer(ui, actions, follow = asked)
             ui.overview?.let { ov ->
@@ -1120,7 +1132,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         // Said where the user just touched: the cut's progress, its pad, or why it failed.
         if (sent == null) PadAnswer(ui, actions, follow = false)
         Text(
-            tr("La chanson part de la mesure choisie (trait vert) : touche une forme d'onde pour partir de là.") + " " +
+            (if (r.songBpm > 0) tr("La chanson part de la mesure choisie (trait vert) : touche une forme d'onde pour partir de là.") + " " else "") +
                 tr("« → Pad » copie les mesures choisies sur un pad libre (jamais sur un son que ton rythme joue), « → Live » sur un pad live libre (Live › Pads) pour lancer et couper chaque partie en rythme."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
@@ -1630,6 +1642,11 @@ fun SongTracksCard(
                     Modifier.size(10.dp).background(stemColor(i), androidx.compose.foundation.shape.CircleShape),
                 )
                 Text(StemStore.label(Demucs.STEMS[i]), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                // V2-218: the slider's value, in writing.
+                Text(
+                    com.pocketstudio.model.i18n.percent((m.volume * 100).roundToInt()), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
+                    modifier = Modifier.testTag("song_stem_value_$i"),
+                )
                 com.pocketstudio.app.ui.MuteToggle(m.mute, StemStore.label(Demucs.STEMS[i]), "song_stem_mute_$i") { toggleMute(i) }
                 com.pocketstudio.app.ui.SoloToggle(m.solo, StemStore.label(Demucs.STEMS[i]), "song_stem_solo_$i", color = Neon.Acid) { toggleSolo(i) }
             }

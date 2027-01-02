@@ -318,7 +318,7 @@ class RepT17RetourRougesTest {
         setup(on("padlive"), "Pad Live ne s'ouvre pas")
         tap("padlive_pad_0")
         setup(on("padlive_pick"), "« Changer le son » ne s'ouvre pas")
-        val pad = shell.textOf("padlive_pick").let { t -> Regex("pad(?: live)? \\d+", RegexOption.IGNORE_CASE).find(t)?.value }
+        val pad = shell.textOf("padlive_pick").let { t -> Regex("pad [A-D]\\d+", RegexOption.IGNORE_CASE).find(t)?.value }
         tap("padlive_pick_more")
         setup(on("library") && !shell.has("padlive_pick"), "la bibliothèque ne s'ouvre pas")
         // The library is a window of its own: the phone gives it Retour, not the studio under it.

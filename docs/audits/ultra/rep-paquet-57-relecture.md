@@ -1,9 +1,9 @@
 # REP-PAQUET-57 : relecture neuve
-relu : d734b27e64e064c64306ad6c053193d9cae52ec6
+relu : e96703634295b624ea1ffc53f5b753f4d6965bd3
 
 ## Deuxième passe
 Suite `037f5a0216..68b59aa9cf` relue en entier : un texte hindi, une expression de test, le rapport, deux preuves.
-Puis `68b59aa9cf..d734b27e64` relue, sans rejeu : cette relecture commitée telle quelle, et la ligne « chemin: » du point 7 retirée du rapport, car `scripts/bench/rapport-zone.py` n'accepte que des tests de `app/src/test` ; le point 7 reste dans « tests: », le tableau et « corrige: ». Aucun code, texte d'appli ni test touché.
+Puis `68b59aa9cf..e967036342` relue, sans rejeu : cette relecture commitée telle quelle, la ligne « chemin: » du point 7 et F58HindiSimpleTest dans « tests: » retirés du rapport, car `scripts/bench/rapport-zone.py` n'y accepte que des tests de `app/src/test` ; le point 7 reste dans le tableau et « corrige: ». Aucun code, texte d'appli ni test touché.
 
 ### Rejeux
 rouge constaté : 61b5741a8ae2018fe5beb58b6e227bc46e3b4681 : rejoué sur 037f5a02168247ac5ed0c0c9b357e12457e7a0e2 : F58HindiSimpleTest, 1 test, 1 rouge ; hindiSimpleModeSaysTheseWordsInEverydayHindi dit « 1 texts: p_25: « वॉल्यूम » in « वॉल्यूम » (le volume) »

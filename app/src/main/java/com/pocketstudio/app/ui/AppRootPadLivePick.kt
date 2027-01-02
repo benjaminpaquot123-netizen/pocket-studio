@@ -54,6 +54,7 @@ internal fun LivePadSoundPick(
     val recents by libraryVm.recents.collectAsStateWithLifecycle()
     val favorites by libraryVm.favorites.collectAsStateWithLifecycle()
     val project by rhythmVm.project.collectAsStateWithLifecycle()
+    val unstarred = com.pocketstudio.app.library.rememberStarUndo()
     LaunchedEffect(Unit) {
         libraryVm.dismissMessage()
         libraryVm.refreshPacks()
@@ -91,6 +92,7 @@ internal fun LivePadSoundPick(
             color = Neon.Background, shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth().padding(12.dp).testTag("padlive_pick"),
         ) {
+            androidx.compose.foundation.layout.Box {
             Column(
                 Modifier.padding(12.dp).heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.8f).dp).verticalScroll(androidx.compose.foundation.rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -149,7 +151,9 @@ internal fun LivePadSoundPick(
                                 }
                             }
                         },
-                        toggleFavorite = { libraryVm.toggleFavorite(it.ref) },
+                        toggleFavorite = { o ->
+                            unstarred.toggle(com.pocketstudio.app.library.starName(o), com.pocketstudio.app.library.keyOf(o.ref) in favorites) { libraryVm.toggleFavorite(o.ref) }
+                        },
                     ),
                 )
                 // A sound that could not be read says so here (« Ce son n'a pas pu être lu. »).
@@ -158,6 +162,9 @@ internal fun LivePadSoundPick(
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 androidx.compose.material3.OutlinedButton(onClick = voice, modifier = Modifier.fillMaxWidth().testTag("padlive_pick_voice")) { Text(tr("Enregistrer ma voix")) }
                 androidx.compose.material3.OutlinedButton(onClick = more, modifier = Modifier.fillMaxWidth().testTag("padlive_pick_more")) { Text(tr("Bibliothèque de sons")) }
+            }
+            // V1-168: over the bottom of the page, as in the library: nothing moves under the finger.
+            com.pocketstudio.app.library.UnstarredNotice(unstarred, "padlive_pick", Modifier.align(Alignment.BottomCenter).padding(12.dp))
             }
         }
     }

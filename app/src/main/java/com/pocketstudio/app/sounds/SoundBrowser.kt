@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.size
@@ -48,6 +49,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.NamedSound
@@ -218,7 +222,8 @@ fun SoundBrowser(ui: SoundBrowserUi) {
     var naming by androidx.compose.runtime.saveable.rememberSaveable(stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
     // Lot REP-ACCUEIL, T17-47: a name typed, then « Retour »: there again when the same window opens (the same sound and favorites).
     var draft by androidx.compose.runtime.saveable.rememberSaveable(ui.tag, ui.current, ui.favorites.map { it.name }, stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag(ui.tag)) {
+    val unstarred = com.pocketstudio.app.library.rememberStarUndo()
+    OverBrowser(unstarred, ui.tag) {
         ShelfBrowser(
             ShelfBrowserUi(
                 shelves = shelves, kind = ui.categories.firstOrNull().orEmpty(), chosen = current, tag = ui.tag, pickOnTap = true,
@@ -230,7 +235,10 @@ fun SoundBrowser(ui: SoundBrowserUi) {
                 starred = stars?.let { { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { it.index in starred } } },
             ),
             ShelfBrowserActions(
-                toggleFavorite = { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { r -> stars?.toggle?.invoke(presetMark(ui.sounds[r.index])) } },
+                toggleFavorite = { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { r ->
+                    val mark = presetMark(ui.sounds[r.index])
+                    unstarred.toggle(com.pocketstudio.app.library.starName(o), r.index in starred) { stars?.toggle?.invoke(mark) }
+                } },
                 choose = ::choose,
                 chooseResult = { o ->
                     (o.ref as? SoundRef.Preset)?.let { r ->
@@ -343,6 +351,26 @@ internal fun KeptNameField(text: String, onText: (String) -> Unit, tag: String) 
 
 /** The kept sounds' folder (« Favoris » here). */
 private const val SAVED = MINE
+
+/**
+ * The browser [tag], and over it a star just taken off (V1-168): at the bottom of what the page shows of it, for the page
+ * around scrolls; it takes no room and moves nothing.
+ */
+@Composable
+private fun OverBrowser(unstarred: com.pocketstudio.app.library.StarUndo, tag: String, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    // How much of the browser's bottom is under the edge of the page.
+    var hidden by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    androidx.compose.foundation.layout.Box(Modifier.onGloballyPositioned { at ->
+        hidden = (at.positionInWindow().y + at.size.height - at.boundsInWindow().bottom).toInt().coerceIn(0, at.size.height)
+    }) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag(tag), content = content)
+        androidx.compose.foundation.layout.Box(Modifier.matchParentSize()) {
+            com.pocketstudio.app.library.UnstarredNotice(
+                unstarred, tag, Modifier.align(Alignment.BottomCenter).offset { androidx.compose.ui.unit.IntOffset(0, -hidden) }.padding(bottom = 8.dp),
+            )
+        }
+    }
+}
 
 /** A ready-made sound as a browser option: its name, and its few words in small. */
 private fun presetOption(ref: SoundRef, s: NamedSound<*>, ui: SoundBrowserUi): SoundOption {

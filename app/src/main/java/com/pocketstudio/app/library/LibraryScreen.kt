@@ -195,11 +195,10 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             // V2-372: « C'est prêt » floats there too: in the list, it pushed down what was under the finger.
             val ready = ui.packs.readyNote
             // V1-168: the star just taken off, said a while with « Annuler ».
-            var unstarred by remember { mutableStateOf<SoundOption?>(null) }
-            LaunchedEffect(unstarred) { if (unstarred != null) { kotlinx.coroutines.delay(TIME_TO_UNDO_MS); unstarred = null } }
+            val unstarred = rememberStarUndo()
             // The list ends above the notice, however many lines it takes.
             var noticeHeight by remember { mutableIntStateOf(0) }
-            val underNow = if (notice != null || ready != null || unstarred != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
+            val underNow = if (notice != null || ready != null || unstarred.taken != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
             // V2-372: a notice that goes takes no room back under the last packs: they would come down under the finger.
             val widestUnder = remember { floatArrayOf(0f) }
             widestUnder[0] = maxOf(widestUnder[0], underNow.value)
@@ -238,15 +237,13 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 val current = androidx.compose.runtime.remember(shelves, mine, ui.current, ui.recents) {
                     ui.current?.let { now ->
                         // S-76-4: of several sounds of that name, the one last put somewhere; else the first.
-                        fun lastUsed(same: List<SoundOption>) =
-                            same.minByOrNull { o -> ui.recents.indexOf(keyOf(o.ref)).let { if (it < 0) Int.MAX_VALUE else it } }?.ref
                         // A sound's name as stored on the pad.
                         val sounds = shelves.flatMap { it.all }
                         lastUsed((sounds + mine.map { SoundOption(SoundRef.Mine(it.id), it.name) }).filter { o ->
                             o.name.substringBefore(" · ") == now || o.name == now
-                        })
+                        }, ui.recents)
                             // C18T-N9, V1-150: a sound of the app's has its mark. S-n9-4: never by its name as shown, which a file of mine may have.
-                            ?: lastUsed(sounds.filter { o -> com.pocketstudio.model.DefaultNames.ofLibrary(o.name.substringBefore(" · ")) == now })
+                            ?: lastUsed(sounds.filter { o -> com.pocketstudio.model.DefaultNames.ofLibrary(o.name.substringBefore(" · ")) == now }, ui.recents)
                     }
                 }
                 val soundsRoom = remember { HeldRoom() }
@@ -294,8 +291,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             preview = { actions.preview(it.ref) },
                             choose = { actions.use(it.asPlaced()) },
                             toggleFavorite = { o ->
-                                unstarred = o.takeIf { keyOf(it.ref) in ui.favorites }
-                                actions.toggleFavorite(o.ref)
+                                unstarred.toggle(starName(o), keyOf(o.ref) in ui.favorites) { actions.toggleFavorite(o.ref) }
                             },
                         ),
                     )
@@ -327,7 +323,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 })
                 }
             }
-            if (notice != null || ready != null || unstarred != null) {
+            if (notice != null || ready != null || unstarred.taken != null) {
                 Column(
                     Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { noticeHeight = it.height }.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -339,19 +335,53 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                             modifier = Modifier.floatingNotice(Neon.Amber).padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_message"),
                         )
                     }
-                    unstarred?.let { option ->
-                        Row(Modifier.floatingNotice(Neon.TextSecondary).padding(start = 12.dp, end = 4.dp).testTag("library_unstarred").semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                tr("« %s » retiré des favoris.", tr(option.name.substringBefore(" · "))),
-                                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).padding(vertical = 8.dp),
-                            )
-                            TextButton(onClick = { unstarred = null; actions.toggleFavorite(option.ref) }, modifier = Modifier.testTag("library_unstarred_undo")) { Text(tr("Annuler")) }
-                        }
-                    }
+                    UnstarredNotice(unstarred, "library")
                 }
             }
             }
         }
+    }
+}
+
+/** S-76-4: of several sounds of one name, the one last put somewhere ([recents], the latest first); else the first. */
+internal fun lastUsed(same: List<SoundOption>, recents: List<String>): SoundRef? =
+    same.minByOrNull { o -> recents.indexOf(keyOf(o.ref)).let { if (it < 0) Int.MAX_VALUE else it } }?.ref
+
+/** V1-168: the star just taken off, wherever sounds wear one, and how to give it back ([rememberStarUndo], [UnstarredNotice]). */
+@androidx.compose.runtime.Stable
+internal class StarUndo {
+    class Taken(val name: String, val giveBack: () -> Unit)
+
+    var taken by mutableStateOf<Taken?>(null)
+
+    /** The star of the sound shown as [name] touched: [toggle] gives it or, when it [was] there, takes it off (said). */
+    fun toggle(name: String, was: Boolean, toggle: () -> Unit) {
+        taken = if (was) Taken(name, toggle) else null
+        toggle()
+    }
+}
+
+/** A star taken off is said a while, then no more. */
+@Composable
+internal fun rememberStarUndo(): StarUndo {
+    val undo = remember { StarUndo() }
+    LaunchedEffect(undo.taken) { if (undo.taken != null) { kotlinx.coroutines.delay(TIME_TO_UNDO_MS); undo.taken = null } }
+    return undo
+}
+
+/** A sound's name as its tile shows it. */
+internal fun starName(option: SoundOption): String = tr(option.name.substringBefore(" · "))
+
+/** « … » retiré des favoris, and « Annuler »: floats over the page whose tags start with [tag]. */
+@Composable
+internal fun UnstarredNotice(undo: StarUndo, tag: String, modifier: Modifier = Modifier) {
+    val star = undo.taken ?: return
+    Row(
+        modifier.floatingNotice(Neon.TextSecondary).padding(start = 12.dp, end = 4.dp).testTag("${tag}_unstarred").semantics { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(tr("« %s » retiré des favoris.", star.name), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+        TextButton(onClick = { undo.taken = null; star.giveBack() }, modifier = Modifier.testTag("${tag}_unstarred_undo")) { Text(tr("Annuler")) }
     }
 }
 

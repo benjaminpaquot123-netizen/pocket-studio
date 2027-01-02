@@ -1,6 +1,7 @@
 package com.pocketstudio.app.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.NonRestartableComposable
@@ -9,11 +10,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pocketstudio.app.library.toGuidePages
 import com.pocketstudio.app.library.toSongGuide
 import com.pocketstudio.app.settings.GuideDialog
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledDialog
@@ -118,9 +121,7 @@ internal fun WizardPages(shell: Shell) {
             val wizardRecents by libraryVm.recents.collectAsStateWithLifecycle()
             val wizardFavorites by libraryVm.favorites.collectAsStateWithLifecycle()
             androidx.compose.material3.Surface(color = Neon.Background, modifier = Modifier.fillMaxSize()) {
-              androidx.compose.runtime.CompositionLocalProvider(
-                com.pocketstudio.app.library.LocalSoundMarks provides com.pocketstudio.app.library.SoundMarksUi(wizardRecents, wizardFavorites, libraryVm::toggleFavorite),
-              ) {
+              WizardStars(libraryVm, wizardRecents, wizardFavorites, wizardUi, packsUi.installed) {
                 com.pocketstudio.app.library.WizardScreen(
                     wizardUi, packsUi, previewing,
                     com.pocketstudio.app.library.WizardActions(
@@ -169,4 +170,58 @@ internal fun WizardPages(shell: Shell) {
             }
         }
     }
+}
+
+/**
+ * The stars of the assistant's sounds; one taken off is said above the page's buttons, « Annuler » gives it back (V1-168,
+ * as in the library).
+ */
+@Composable
+private fun WizardStars(
+    vm: com.pocketstudio.app.library.SoundLibraryViewModel,
+    recents: List<String>,
+    favorites: List<String>,
+    ui: com.pocketstudio.app.library.WizardUi,
+    installed: List<com.pocketstudio.model.PackManifest>,
+    page: @Composable () -> Unit,
+) {
+    val unstarred = com.pocketstudio.app.library.rememberStarUndo()
+    val marks = com.pocketstudio.app.library.SoundMarksUi(recents, favorites) { ref ->
+        val name = wizardSoundName(ref, ui, installed)
+        // A sound the assistant no longer knows by name: its star goes all the same.
+        unstarred.toggle(name.orEmpty(), name != null && com.pocketstudio.app.library.keyOf(ref) in favorites) { vm.toggleFavorite(ref) }
+    }
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+        androidx.compose.runtime.CompositionLocalProvider(com.pocketstudio.app.library.LocalSoundMarks provides marks, content = page)
+        // « Retour » and « Suivant », as tall as the letters make them.
+        val buttons = 28.dp + 48.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        com.pocketstudio.app.library.UnstarredNotice(
+            unstarred, "wizard", Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(start = 12.dp, end = 12.dp, bottom = buttons),
+        )
+    }
+}
+
+/** The name the page open in the assistant shows [ref] by: a part's sound, or a drum line's. */
+internal fun wizardSoundName(
+    ref: com.pocketstudio.app.library.SoundRef,
+    ui: com.pocketstudio.app.library.WizardUi,
+    installed: List<com.pocketstudio.model.PackManifest>,
+): String? {
+    val style = ui.styleId?.let(StarterWizard::style)
+    val part = (ui.current as? StarterWizard.Step.Melodic)?.part
+    if (style != null && part != null) {
+        val ready = (com.pocketstudio.model.SoundLibrary.SYNTH + com.pocketstudio.model.SoundLibrary.PLAITS)
+            .filter { com.pocketstudio.app.sounds.presetMark(it) == ref }
+        return StarterWizard.soundsFor(part, style, installed).firstOrNull { s ->
+            when (ref) {
+                is com.pocketstudio.app.library.SoundRef.Kit -> s.kitVoice == ref.voice
+                is com.pocketstudio.app.library.SoundRef.Pack -> s.packFile == ref.packId to ref.sound.file
+                else -> s.sampled == null && s.multi == null && ready.any { r -> r.name == s.name.removeSuffix(" (Plaits)") && (r.sound is com.pocketstudio.model.PlaitsPatch) == (s.plaits != null) }
+            }
+        }?.let { StarterWizard.shownLabel(it.name) }
+    }
+    val key = com.pocketstudio.app.library.keyOf(ref)
+    return StarterWizard.Role.entries.firstNotNullOfOrNull { role ->
+        com.pocketstudio.app.library.libraryChoices(role.id, installed, ui.styleId).flatMap { it.options }.firstOrNull { com.pocketstudio.app.library.keyOf(it.ref) == key }
+    }?.let { com.pocketstudio.app.library.starName(it) }
 }

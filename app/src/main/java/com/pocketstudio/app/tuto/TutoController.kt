@@ -357,7 +357,7 @@ class TutoController(
     private var acidWarned: Pair<String, com.pocketstudio.model.AcidPattern>? = null
     private var acidWarning: String? = null
     /** P-11, S-n11-4: the notes a button of the lesson has just written, not the user's own: [writeAgain] replaces them without a word. */
-    private var acidWritten: Pair<Int, List<com.pocketstudio.model.AcidStep>>? = null
+    private var acidWritten: AcidWritten? = null
     /** P-11, S-56-9: the 303 step whose « Montre-moi » was launched, even stopped on the way ([acidHints]). */
     private var acidShown: String? = null
 
@@ -1257,39 +1257,52 @@ class TutoController(
         look()
     }
 
-    /** The 303 line played now: its base note and its cells. */
-    private fun acidNotes(): Pair<Int, List<com.pocketstudio.model.AcidStep>> = project.value.acid.let { it.root to it.steps.take(it.length) }
+    /** [line] as heard when a button of the 303 wrote it, and the cells of it that play the user's own notes all the same ([kept]: locked). */
+    private class AcidWritten(val line: List<Triple<Int, Boolean, Boolean>?>, val kept: Set<Int>)
+
+    /** A 303 line as heard, a cell each: its pitch, its accent and its slide; null when silent. */
+    private fun heard(a: com.pocketstudio.model.AcidPattern): List<Triple<Int, Boolean, Boolean>?> =
+        a.steps.take(a.length).map { st -> if (st.gate) Triple(TutoTarget.acidPitch(a.root, st), st.accent, st.slide) else null }
+
+    /** The cells of the 303 line played now whose note is the user's: all of them, but in a line a button has written. */
+    private fun acidMine(): Set<Int> = heard(project.value.acid).let { line ->
+        line.indices.filterTo(mutableSetOf()) { line[it] != null && acidWritten.let { w -> w == null || w.line != line || it in w.kept } }
+    }
 
     /** P-11, S-n11-4: the step done, [invent] writes a line of the 303's own, once the user's is said lost. */
     private fun writeAgain(invent: () -> Unit) {
         val u = _ui.value ?: return invent()
         val t = target ?: return invent()
         endDemoNow()
-        // Any note of the user's is lost there, the very line asked as well: another one is invented over it.
-        val lost = acidNotes().let { own -> own.second.any { it.gate } && own != acidWritten }
-        if (warnsAcid(u.current, t, u.progress.level, acidButton(), lost)) return
+        if (warnsAcid(u.current, t, u.progress.level, acidButton(), invents = true)) return
         writingAcid(invent)
     }
 
-    /** [write] the 303's line: what it changed is the button's own; a line it left as it was (every cell locked) stays the user's. */
+    /** [write] the 303's line: what it changed is the button's own; a line it left as it was, a locked note it kept stay the user's. */
     private fun writingAcid(write: () -> Unit) {
-        val before = acidNotes()
+        val before = heard(project.value.acid)
+        val mine = acidMine()
         write()
-        acidNotes().let { if (it != before) acidWritten = it }
+        val a = project.value.acid
+        val after = heard(a)
+        if (after != before) acidWritten = AcidWritten(after, mine.filterTo(mutableSetOf()) { it in a.locked && after.getOrNull(it) == before[it] })
     }
 
     /**
      * P-11, S-n11-4: whether the line written by the user would lose notes to the one asked: said once, naming the
      * button touched ([button]); the next touch, the line the same and the words still there, goes on. False when nothing is lost
-     * ([losing]: the caller knows, it writes another line than the one asked).
+     * ([invents]: the button writes another line than the one asked, round the locked notes).
      */
-    private fun warnsAcid(step: TutoStep, t: TutoTarget, level: TutoLevel, button: String, losing: Boolean? = null): Boolean {
+    private fun warnsAcid(step: TutoStep, t: TutoTarget, level: TutoLevel, button: String, invents: Boolean = false): Boolean {
         if (step.check != "notes:acid") return false
         val own = project.value.acid
-        // The line a button has just written is no one's work. The line asked there already, [TutoChecks.show] has nothing to write.
-        val lost = acidNotes() != acidWritten && (losing ?: TutoChecks.show(step, project.value, t, level)?.acid?.let { asked ->
-            (0 until own.length).any { own.steps[it].gate && (it >= asked.length || asked.steps[it] != own.steps[it]) }
-        } ?: false)
+        val mine = acidMine()
+        val lost = if (invents) mine.any { it !in own.locked } || (mine.isNotEmpty() && acidWritten?.line != heard(own))
+        // The line asked there already, [TutoChecks.show] has nothing to write.
+        else TutoChecks.show(step, project.value, t, level)?.acid?.let { asked ->
+            val (now, then) = heard(own) to heard(asked)
+            mine.any { then.getOrNull(it) != now[it] }
+        } ?: false
         val warned = acidWarned
         if (!lost || (warned == step.id to own && _ui.value?.made == acidWarning)) {
             acidWarned = null

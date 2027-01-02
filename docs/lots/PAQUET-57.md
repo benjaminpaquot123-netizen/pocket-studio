@@ -145,6 +145,11 @@ Dettes payées : 19 vieux verts, rejoués rouges sur leur parent et verts sur eu
 - `53213d060b` et `1ca3fc6903` : le vert change aussi le test nommé, la preuve est refusée par le juge.
 - `cc094f47a1` : encore rouge sur le vert lui-même.
 
+Relecture neuve des 19 : 0 bloquant, 0 grave, cinq réserves mineures (`docs/audits/ultra/paquet-57-preuves-relecture.md`), dont deux décomptes de `rouge.txt` qui comptent des lignes de XML et non des tests (`229b144235`, `231663c47e`), et quatre preuves qui ne couvrent qu'une partie de leur vert.
+
+## Après P-11
+Sur `a467b15bd1` : `P20MixFaderTest` et les sept classes `P11*`, 74 tests, 0 rouge, 0 sauté. Leurs durées sont mesurées, à écrire dans `test-durations.tsv` après l'entrée de REP-PAQUET-57.
+
 ## Remèdes de tests
 Trois passages de 85 tests chacun : `P44OpeningTest` et les classes `P57*` vertes les trois fois ; seul rouge, `P20HelpLabelsTest#structure` ci-dessus.
 

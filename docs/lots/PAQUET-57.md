@@ -180,3 +180,8 @@ Deux rouges neufs, constants (rejoués seuls, encore rouges) :
 - `guide.L31PlusTilesSeenTest#hindiSmallPhoneAt200` : « nothing to touch: wizard_style_choose_techno »
 
 Commit fautif mesuré : `1106c82748` (P-26, V2-319), la ligne « Le Guide t'accompagne… » dans l'en-tête de `WizardScreen.kt`. Vert sur son parent `6aaf152eda`, rouge sur lui, vert sur la tête quand cette seule ligne n'est pas montrée (atelier jetable). Dans les deux, à 200 %, le morceau est déjà ouvert sur le Rythme alors que le test cherche encore le style. Lecture, pas mesure : la ligne descend la liste, et le toucher du test tombe sur un autre bouton, sans doute « Créer et écouter ». Reste à trancher par la réparation : le test vise mal, ou la page gêne aussi un vrai doigt à 200 %.
+
+## REP-PAQUET-57, deuxième passe
+Entrée par le portail : `7c9cd2c3ad` (sha vérifié par le chef) fusionné en `d143b3643a`, sans conflit ; tête `5414a2cdb0`. Sur cette tête : `RepT17RetourRougesTest`, `F58HindiSimpleTest` et les autres tests de langue du modèle, `CountWordsTest`, `P20HelpLabelsTest`, `PieceSheetTest`, `Coquille2SeatTest` : 235 tests, 0 rouge, 1 sauté. `shards.py selftest` : OK.
+
+Restent les deux rouges L31 (V2-319, `1106c82748`). Pas de CI tant qu'ils sont là (consigne du chef : « Un autre rouge : entre quand même ce sha, et envoie-moi la liste, sans CI »).

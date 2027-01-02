@@ -1,0 +1,3 @@
+parent: 0aeb230d71392e74c2efce376b99851a637fe310
+test: P31BibliothequeTest#aStarTakenOffIsSaidAndCanBeGivenBack
+rejoué : 2027-01-01, worktree jetable détaché à 0aeb230d71, gradle-file.sh : « java.lang.AssertionError: Failed: assertExists. » ; vert.xml : le même test sur b2492a1223

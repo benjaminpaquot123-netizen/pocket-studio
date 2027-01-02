@@ -1,0 +1,3 @@
+parent: 36bdd5835c92959848c8a01c4f39f7b74adbeac1
+test: P31TelechargementTest#whatIsLeftOfTheQueuesFailureStaysOnItsPage
+rejoué : 2027-01-01, worktree jetable détaché à 36bdd5835c, gradle-file.sh : « org.junit.ComparisonFailure: nothing old on this page expected:<[]> but was:<[0 pack installé ; 1 n'a pas pu venir (Pack b) : touche « Tout compléter » pour réessayer.]> » ; vert.xml : le même test sur 1e9730fbbd

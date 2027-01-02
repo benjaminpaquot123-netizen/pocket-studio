@@ -1,0 +1,3 @@
+parent: 83a3a96bd4308aa41ad82e291d25c5563117011b
+test: P31BibliothequeTest#aDownloadEndsAndThePacksDoNotMove
+rejoué : 2027-01-01, worktree jetable détaché à 83a3a96bd4, gradle-file.sh : « java.lang.AssertionError: expected:<{a=1360.0, b=1472.0, c=1584.0, d=1696.0, e=1808.0, f=1920.0}> but was:<{a=1556.0, b=1668.0, c=2132.0, d=2244.0, e=2356.0, f=2468.0}> » ; vert.xml : le même test sur 0820dfd2a6

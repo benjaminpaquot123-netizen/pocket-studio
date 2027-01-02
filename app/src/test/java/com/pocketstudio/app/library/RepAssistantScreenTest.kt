@@ -86,13 +86,16 @@ class RepAssistantScreenTest {
         assertTrue("under the sounds", top("library_news") > sounds && top("library_style_packs") > sounds)
     }
 
-    /** T15-Hb1: known when the screen opens, they stay at the top, as before. */
+    /**
+     * Was « known when the screen opens, they stay at the top ». Replaced by V2-350: « Je rouvre la bibliothèque : la tuile
+     * des favoris est à la même place qu'avant. »: known or late, they are at the same place, under the sounds.
+     */
     @Test
-    fun theNewSoundsKnownAtOpeningStayAtTheTop() {
+    fun theNewSoundsKnownAtOpeningAreUnderTheSoundsToo() {
         val style = StarterWizard.STYLES.first { it.packs.isNotEmpty() }
         compose.setContent { PocketStudioTheme { LibraryScreen(LibraryUi(PacksUi(IndexState.Ready(packIndex(style))), target = "le pad 1 (Kick)", startKind = "kick", styleId = style.id), LibraryActions()) } }
         compose.waitForIdle()
-        assertTrue(top("library_news") < top("library_sounds") && top("library_style_packs") < top("library_sounds"))
+        assertTrue(top("library_news") > top("library_sounds") && top("library_style_packs") > top("library_sounds"))
     }
 
     /** The texts under [root] with a word cut over two lines (« mesur / es »), read on Compose's own layout. */

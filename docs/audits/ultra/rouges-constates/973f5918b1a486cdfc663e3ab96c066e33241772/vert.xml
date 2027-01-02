@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.library.P31TelechargementTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2027-01-01T21:57:10.609Z" hostname="vm" time="36.141">
+  <properties/>
+  <testcase name="aPackAlreadyThereIsNeverFetchedAgainWithAllTheOthers" classname="com.pocketstudio.app.library.P31TelechargementTest" time="4.109"/>
+  <testcase name="closingTheProjectsMessageKeepsTheNewsOfTheLibrary" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.067"/>
+  <testcase name="theFailureIsThereAfterNextThenBack" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.329"/>
+  <testcase name="completingWithoutTheFailedPackKeepsItsFailureSaid" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.122"/>
+  <testcase name="aFailureIsStillSaidWhenAnotherDownloadStarts" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.108"/>
+  <testcase name="aSoundPutElsewhereKeepsTheNewsOfTheLibrary" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.046"/>
+  <testcase name="whatIsLeftOfTheQueuesFailureStaysOnItsPage" classname="com.pocketstudio.app.library.P31TelechargementTest" time="20.118"/>
+  <testcase name="everythingAskedAgainTakesTheOldFailureAway" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.104"/>
+  <testcase name="aFailureGoesWhenTheSamePackComes" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.106"/>
+  <testcase name="whatTheQueueCouldNotBringIsStillSaidWhenAnotherDownloadStarts" classname="com.pocketstudio.app.library.P31TelechargementTest" time="10.168"/>
+  <testcase name="aPackAlreadyThereIsNeverFetchedAgainOneByOne" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.045"/>
+  <testcase name="control_aPackNoLongerThereIsFetched" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.093"/>
+  <testcase name="aFailureRetriedByTheQueueGoesEvenWhileAnotherComes" classname="com.pocketstudio.app.library.P31TelechargementTest" time="0.161"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

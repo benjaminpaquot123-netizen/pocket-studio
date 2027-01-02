@@ -30,7 +30,7 @@ object SoundMarks {
     }
 
     /** No room for one more star: only the sounds [here] (on the phone) count, a deleted pack's take no room. */
-    fun isFull(list: List<String>, here: (String) -> Boolean = { true }): Boolean = list.count(here) >= MAX_FAVORITES
+    fun isFull(list: List<String>, here: (String) -> Boolean = { true }): Boolean = list.size >= MAX_FAVORITES && list.count(here) >= MAX_FAVORITES
 
     /** One key per line. */
     fun write(list: List<String>): String = list.filter(::isKey).joinToString("\n")

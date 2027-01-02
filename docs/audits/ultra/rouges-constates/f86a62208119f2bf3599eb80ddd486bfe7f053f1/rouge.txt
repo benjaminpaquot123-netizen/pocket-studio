@@ -1,0 +1,3 @@
+parent: d1612ab6bfe81de39678a76876fe74a87c229604
+test: P31TelechargementTest#completingWithoutTheFailedPackKeepsItsFailureSaid
+rejoué : 2027-01-01, worktree jetable détaché à d1612ab6bf, gradle-file.sh : « java.lang.AssertionError: while the others come:  » ; vert.xml : le même test sur f86a622081

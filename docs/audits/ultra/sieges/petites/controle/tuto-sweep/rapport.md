@@ -9,6 +9,6 @@ Tant que les sièges sont suspendus, ce balayage tient lieu de siège de contrô
 - finitions : 27 (8 « déjà fait » à tort, 5 noms cités absents, 14 textes coupés à l'écran).
 - étendue : 1927 étapes validées, 6761 textes, 15 langues, 32 cas à l'écran ; 34 tests joués, 0 rouge. Les 32 sautés sont les cas `drive` hérités du siège, qui demandent `-Phuman.dir`.
 
-Comparé au balayage de P-26 (27 finitions), joué la même nuit : validation, textes et écran identiques à l'octet près. P-21 touche la zone du tuto par les fichiers `guide/` (`GuidePanel.kt`, `TrackSheet.kt`, `GuideActions.kt`).
+Comparé au balayage de P-26 (27 finitions), joué la même nuit : validation, textes et écran identiques à l'octet près. P-21 touche la zone du tuto par `guide/TrackSheet.kt`, fichier partagé avec le tuto.
 
 Pas mesuré : le parcours d'une vraie personne ; à l'écran, seule l'étape de la grille techno est dessinée.

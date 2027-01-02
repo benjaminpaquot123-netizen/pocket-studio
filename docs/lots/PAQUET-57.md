@@ -156,3 +156,12 @@ Trois passages de 85 tests chacun : `P44OpeningTest` et les classes `P57*` verte
 ## Dettes notées à l'entrée
 - Verts `983ae6a414` et `45b013ccd1` de P-25 : leur parent ne compile pas seul, pas de rouge rejouable.
 - Verts de P-24 sans preuve (`92a21ac60c`, `82dae2756f`, `5e711f73e3`) : annulés et refaits avec preuve (`e0860e6e45`, `5e1dae7da6`, `2495a7c2c8`).
+
+## REP-PAQUET-57, dix-huitième lot
+Entré par le portail : `037f5a0216` (sha vérifié par le chef) fusionné en `f0c9fd0daa`, sans conflit ni relais ; tête `76a448409e`. Rapport : `docs/audits/ultra/rep-paquet-57-rapport.md`.
+
+Deux rouges hérités restent, rendus par le chef au même lot pour une deuxième passe, non réparés ici :
+- `RepT17RetourRougesTest#t17_20_backFromTheLibraryGivesChangeTheSoundBack`
+- `F58HindiSimpleTest#hindiSimpleModeSaysTheseWordsInEverydayHindi`
+
+Pas de CI avant elle. En attendant, sur `76a448409e` : garde-transverse, `:project-model:test` entier, classes de `garde-classes.txt`, puis classes filtrées des lots, pour trouver d'un coup tout autre rouge. Ces passages ne comptent pas comme morceaux de la porte large : la deuxième passe les périmera.

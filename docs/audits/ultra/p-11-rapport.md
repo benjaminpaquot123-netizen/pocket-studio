@@ -155,7 +155,7 @@ Chemin du son « Bulle », projet rouvert : tenu par `P11BulleTest`, test de `pr
 
 Preuves : `docs/audits/ultra/rouges-constates/`, un dossier par vert : la classe rejouée en entier sur le commit parent (rouge), puis sur le vert.
 
-controle: tuto-sweep | code testé: a595e2fd9aaaac099c7b9ad694f1c63d6ded83fe | bloqués: 0 | graves neufs: 0
+controle: tuto-sweep | code testé: dc52926c3c794f4f831f524a24320e6d978c998c | bloqués: 0 | graves neufs: 0
 
 ## Ancien test changé
 - `C18tN11MotsTest` et `C18t53TutoWordsTest` : le morceau « changé » de l'avertissement change de tempo, plus de nom. Phrase qui le remplace : S-n11-7, « Je renomme mon morceau : « Suivant » ne me redonne pas un avertissement déjà lu. »
@@ -185,7 +185,7 @@ Sur `a595e2fd9aaaac099c7b9ad694f1c63d6ded83fe` (le code de `33e406d2`, plus sa p
 - `:app:testDebugUnitTest`, P11*, P65*, tout le tuto, l'Acide et `CountWordsTest` : 1125 tests, 3 rouges, 86 sautés par leur propre condition (sièges et balayages). `CountWordsTest` est rouge aussi sur la base. Les deux autres, `RepTuto2ControllerTest#theAdvisedLengthsAreSaidOnceLaid` et `TutoJourneyPart1Test#theWholeCourse[uk_garage Facile]`, sont instables : leurs deux classes rejouées seules deux fois, sans cache, sur le même commit, 29 tests verts sur 29 à chaque fois. Cause inconnue ; `TutoJourneyPart1Test` est déjà dans `INSTABLES.md` (une autre leçon).
 - `:project-model:test` en entier : 2757 tests, 1 rouge, 1 sauté par sa propre condition. Le rouge : `I18nCatalogTest#noTranslationIsLeftUnused`, connu.
 - `garde-transverse.sh` : 48 classes, 757 tests, vertes ; sa partie « langues » est rouge pour ce même `I18nCatalogTest`.
-- `tuto-sweep.sh` : 0 bloqué, 0 grave neuf, 27 finitions (8, 5 et 14), les mêmes nombres qu'au balayage précédent.
+- `tuto-sweep.sh` : 0 bloqué, 0 grave neuf, 27 finitions (8, 5 et 14), les mêmes nombres qu'au balayage précédent. **Mise à jour, paquet 57, 2027-01-02 :** rejoué sur la branche relayée, `dc52926c3c` (ligne « controle: »), mêmes nombres ; les autres vérifications de cette liste valent pour `a595e2fd` seulement.
 - `selftest.sh` : 401 verts, 0 rouge, 168 sautés par leurs propres conditions. Son juge du chantier compte 373 écarts de suivi ; aucun ne nomme P-11.
 - Place du mot, français et 14 traductions, 320 et 360 dp, texte de 1 à 2 : le bouton se lit en entier et les mots de l'étape à côté gardent au moins la place que leur laisse l'allemand, à 2 px près (`P11GoThereWordsTest`). Panneau plié regardé aussi en captures (non rangées) dans les 15 langues, 360 dp texte 1 et 320 dp texte 2 : bouton entier partout. À 320 dp texte 2, il ne reste que quelques lettres des mots de l'étape à côté (allemand, qui n'a pas changé, néerlandais, indonésien surtout) ; c'est moins qu'avant dans plusieurs langues (arabe : de 171 à 100 dp, hindi : de 152 à 83) ; le panneau ouvert, lui, n'a pas été regardé.
 

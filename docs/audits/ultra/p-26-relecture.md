@@ -1,0 +1,39 @@
+# P-26 : relecture neuve
+
+relu : e9050779f09647051876ff25494c64a3978e8605
+Faite par des lecteurs neufs, en lecture seule, l'un après l'autre : le lot entier à `591f79463`, ses corrections `591f79463..cb8438d483`, puis `cb8438d483..53cfc9309a`, le rapport à `2dbc06adeb`, le nom dans la fenêtre des effets `2dbc06adeb..adc315e043`, celui de la carte `adc315e043..a35f7ed453` (dernier code du lot, `861378368b`), et enfin le rapport et les décisions à `c95a833556`. Après ce dernier passage, seuls des mots du rapport et des décisions ont changé, à sa demande ; vérifiés par l'auteur, par aucun lecteur neuf.
+
+## Trouvailles
+1. Premier passage : 9 mineurs. « + Intro » après le morceau au lieu d'avant, deux parties du même nom, texte de la tuile 303, capture du morceau sur l'autre pad, ligne Remix absente sans morceau, temps de la ligne de prise qui court sous la grande vue, extrait de leçon qui sonne sur « Mes projets » : corrigés, chacun par un rouge puis un vert.
+2. V2-202 : boucle éteinte pendant que la grande vue est ouverte, rien n'est dit ; la boucle de la ligne du temps de Structure n'est pas concernée par la phrase. Laissés, dits dans le rapport.
+3. Tests faibles : pas de test d'échec de création d'un morceau ; `P26TakeLineTest` joue surtout en français. Laissés.
+4. Deuxième passage : 5 mineurs. Une seconde intro passait devant la première, la ligne de prise perdait son temps sous « Mes projets » : corrigés, rouge puis vert. Le Remix sans aucun morceau : test ajouté, vert d'emblée.
+5. `ProjectsActions.remix` n'a plus de lecteur : fichiers hors de la fiche, dit dans le rapport. Le dialogue de capture relit le pad choisi au moment d'agir : aucun chemin trouvé pour le changer pendant qu'il est ouvert, laissé.
+6. Troisième passage : 6 mineurs. Deux phrases des décisions fausses ou imprécises : corrigées. Sous la bibliothèque, les 12 secondes de la ligne courent encore : laissé, dit dans le rapport. Commentaire de `RvmSongParts.kt` (« a second one follows the first ») imprécis, elle va à la fin : laissé. Deux tests partiels (le retour de « Mes projets », la page Remix ouverte) : laissés.
+7. Rapport à `2dbc06adeb` : 6 mineurs. V2-280 était dit « non pris » à tort : réparé, rouge puis vert. Les autres : mots précisés dans le rapport.
+8. Fenêtre des effets : 1 grave, 5 mineurs. Le grave : la carte « Effets » sous le son disait encore « Pour : Lead » ; corrigé, rouge puis vert. Un pad seul et Pad Live gardent la famille de leur son ; aucun test sur eux : laissé, dit.
+9. Carte de la page Sons : 2 mineurs de mots, corrigés. Rapport et décisions à `c95a833556` : 5 mineurs de mots, corrigés. La « carte de la 303 sans nom » n'est pas un défaut : son nom est fixe, « Acid 303 ».
+10. Non vérifié par les lecteurs : le rendu sur un téléphone, les traductions par quelqu'un dont c'est la langue, une double touche très rapide sur la ligne Remix.
+
+## Rouges constatés
+rouge constaté : 1a25e9b71aefb9aa83cba2e4b680e21ac7db4051 : rejoué sur bbbdabc2886f2a42f846097ab6ae7aeb946aee03 : 3 tests, 3 rouges, java.lang.AssertionError: expected:<[[import_sample on 0], [record_sample on 0], [import_zip on 0], [import_folder on 0], [open_slicer on 0], [open_library on 0], [pad_keep_library on 0], [pad_to_keyboard on 0], [pad_eff
+rouge constaté : d44c0b0e7392b81302871472ae20fb06fedd0d89 : rejoué sur 721414505d05c6a5a02da76fabfdb33ee433cc0e : 4 tests, 4 rouges, java.lang.AssertionError: Action performScrollTo() failed. Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'add_part_new_intro')
+rouge constaté : 0e55913a4e7dc6f4acaee0b0663ccdea26d9a198 : rejoué sur 16678b41295a467ab2becdf0c01ed122f3d46161 : 1 test, 1 rouge, java.lang.AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Écris des cases : la piste apparaît, et « Annuler »
+rouge constaté : 4ca1a38b800bee8e84677b74308436bb77d0a88c : rejoué sur c13c5dbb808021da08c4cefa5115546b24f7ab32 : 3 tests, 3 rouges, java.lang.AssertionError: text × 2.0: the line (DpRect(left=12.0.dp, top=247.0.dp, right=356.0.dp, bottom=535.0.dp)) lies over « Arrêter » (DpRect(left=267.0.dp, top=387.0.dp, right=340.0.dp, bottom=531.0.dp))
+rouge constaté : 4a36c29f74760cf4db96be4ec60654977b174188 : rejoué sur ebdff51f1bb19a37e8f7ac494a7e8dca472a1113 : 2 tests, 1 rouge, java.lang.AssertionError: expected:<La boucle s'arrête quand tu quittes la grande vue : ▶ joue de nouveau tout le morceau.> but was:<null>
+rouge constaté : ceadd1792e8e6d215be35f3ed372564e4df47046 : rejoué sur a64299c768485edb6af1bf8fc19aa57b67d0678a : 1 test, 1 rouge, java.lang.AssertionError: the example still sounds on the home page expected:<false> but was:<true>
+rouge constaté : 1106c82748e01124dfc91919a2fee1cc2e0b4c5b : rejoué sur 6aaf152eda9cc49b995b0e4c27ae4d3e6edcd029 : 2 tests, 1 rouge, java.lang.AssertionError: Assert failed: The component with TestTag = 'wizard_with_guide' is not displayed!
+rouge constaté : e177cdccb4aca4a48bce9f6a089b1c27535732de : rejoué sur cf3cc8cfaefeb8a046da83da036fd521a4a42967 : 1 test, 1 rouge, java.lang.AssertionError: still in the song that was open
+rouge constaté : 4177e3fea13fc47d281b05d9625d2a329574e78f : rejoué sur 5dad8707554c33677f603b0b0c1be26378fc77a5 : 1 test, 1 rouge, java.lang.AssertionError: Assert failed: The component with TestTag = 'start_empty_style' is not displayed!
+rouge constaté : f121930fa1151494f21af20728d815b8b0a8958e : rejoué sur f66fa827ad4d65e7423bf9b84c23b7926e5ec0fb : 5 tests, 2 rouges, java.lang.AssertionError: expected:<[Couplet, Couplet 2]> but was:<[Couplet, Couplet]>
+rouge constaté : faf1d3948a0386dc2635100863465ee4f2ba0ee8 : rejoué sur 59000f325f13c60256188a95213c10b719ac0005 : 1 tests, 1 rouge, java.lang.AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Écris une première case : la pi
+rouge constaté : 2ae85a1d5290ac8d0b789d58cb9146fe91d2fad4 : rejoué sur b043f71892384033e94925aabe2ef6a7d8731a79 : 4 tests, 1 rouge, org.junit.ComparisonFailure: expected:<[resample 2 on [0]]> but was:<[resample 2 on [3]]>
+rouge constaté : 6a2e93562d70bdab336f7e10df2d79b2864f96f9 : rejoué sur 0a106d921b184aaa3075defd02fc2fefcb7eff58 : 2 tests, 1 rouge, java.lang.AssertionError: Action performScrollTo() failed. Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'starter_remix')
+rouge constaté : b90c186f6736dd04b8191d3b5d2d0cc7d2e5104f : rejoué sur fff3cb6c74c9dc76eb8e9f0d1698e42d184801f1 : 4 tests, 1 rouge, java.lang.AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'take_loop_grown')
+rouge constaté : cb8438d4834fed771d86da5f09b4ec2610bd5869 : rejoué sur d5fdebda7eb7638a14e750fac614a4fc9285acbe : 2 tests, 1 rouge, java.lang.AssertionError: the example still sounds on « Mes projets » expected:<false> but was:<true>
+rouge constaté : 7eb45d44bd331f38d0c65f8a65d7be6a7f52b6ba : rejoué sur af40f0d38e068b319fe49482943aaa04432e2dbb : 6 tests, 1 rouge, java.lang.AssertionError: expected:<[Intro, Intro 2]> but was:<[Intro 2, Intro]>
+rouge constaté : 0bb68ab1a3a1ea550112a666a228dfa066fcdf6e : rejoué sur b2190a96c97c8eab94b14b8cf26d73558bcd251b : 5 tests, 1 rouge, java.lang.AssertionError: the line went unread
+rouge constaté : 4cff07503b5e62f77e7ed4527b21f5b4d20d8ae2 : rejoué sur 5622fbad986cd09003d8da23e3972e0ac023ee41 : 1 test, 1 rouge, java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [Pour : Mélodie])
+rouge constaté : 861378368b450c47787161336fe4508c333ad236 : rejoué sur e27cceab21ea4e2e7548a912284218e824eb765c : 2 tests, 1 rouge, java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [Pour : Mélodie])
+
+Verdict : 0 bloquant, 0 grave

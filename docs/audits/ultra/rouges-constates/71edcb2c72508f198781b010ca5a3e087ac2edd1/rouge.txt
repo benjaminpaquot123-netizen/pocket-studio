@@ -1,0 +1,4 @@
+parent: e3d76948585ffbb12f9a876eef68142c0e1a67e6
+test: P65CopyNameTest#theBarIsStillReadBesideTheButton
+test: P65CopyNameTest#theNameIsWholeAndTheLineKeepsItsHeight
+rejoué : 2027-01-01, arbre de travail au commit e3d76948585ffbb12f9a876eef68142c0e1a67e6, gradle-file.sh, la classe entière : 4 tests, 2 rouge(s) : theBarIsStillReadBesideTheButton, theNameIsWholeAndTheLineKeepsItsHeight : « java.lang.AssertionError: FR at 1.0: « Basse · mesure 1/1 » is cut FR at 1.15: « Basse · mesure 1/1 » is cut FR at 1.29: « Basse · mesure 1/1 » is cut » ; vert.xml : la même classe rejouée après 71edcb2c72508f198781b010ca5a3e087ac2edd1

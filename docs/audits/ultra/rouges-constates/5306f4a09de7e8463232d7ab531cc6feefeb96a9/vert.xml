@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.P65CoursesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2027-01-01T18:03:17.386Z" hostname="vm" time="1.73">
+  <properties/>
+  <testcase name="theIntroPlaysTheBricksItAnnounces" classname="com.pocketstudio.model.P65CoursesTest" time="1.387"/>
+  <testcase name="theMonteeHeardHasTheBricksTheUserKeeps" classname="com.pocketstudio.model.P65CoursesTest" time="0.203"/>
+  <testcase name="technoHasTheDrop2AndTheFinToHear" classname="com.pocketstudio.model.P65CoursesTest" time="0.001"/>
+  <testcase name="acidHousesTempoKeepsItsExplanationInPro" classname="com.pocketstudio.model.P65CoursesTest" time="0.0"/>
+  <testcase name="theDrop2HeardHasTheBricksTheUserKeeps" classname="com.pocketstudio.model.P65CoursesTest" time="0.11"/>
+  <testcase name="dubstepsFinNamesAllThatIsLeft" classname="com.pocketstudio.model.P65CoursesTest" time="0.023"/>
+  <testcase name="technosDrop2SaysWhatChanges" classname="com.pocketstudio.model.P65CoursesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

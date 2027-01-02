@@ -1,0 +1,3 @@
+parent: 86b1c7341bbc44fc852b8950c5d1228a74ad0a60
+test: P65ListenMapTest#theBlockOfThePartHeardIsLit
+rejoué : 2027-01-01, arbre de travail au commit 86b1c7341bbc44fc852b8950c5d1228a74ad0a60, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : theBlockOfThePartHeardIsLit : « java.lang.AssertionError: 154 of 448 techno Facile map_intro2: « Intro 2 » heard, lit [] techno Facile map_montee: « Montée » heard, lit [] techno Fac » ; vert.xml : la même classe rejouée après 5e27f96a34d4e0a995afaabffc7f00d3247e9508

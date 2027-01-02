@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.remix.T1815RemixTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2027-01-01T03:11:24.819Z" hostname="vm" time="14.25">
+  <properties/>
+  <testcase name="aTrackSentToTheLiveIsAnsweredBesideItsButton" classname="com.pocketstudio.app.remix.T1815RemixTest" time="6.699"/>
+  <testcase name="inVeryLargeTypeThePageScrollsToItsLastSettings" classname="com.pocketstudio.app.remix.T1815RemixTest" time="4.178"/>
+  <testcase name="inVeryLargeTypeAShortPageScrollsToItsLastSettingsToo" classname="com.pocketstudio.app.remix.T1815RemixTest" time="2.007"/>
+  <testcase name="theSongPlayingInTheProjectIsStoppedFromItsCard" classname="com.pocketstudio.app.remix.T1815RemixTest" time="0.191"/>
+  <testcase name="thePadsMyBeatPlaysAreMarkedInTheChoice" classname="com.pocketstudio.app.remix.T1815RemixTest" time="0.404"/>
+  <testcase name="theSoundReplacedIsSaidBesideTheButton" classname="com.pocketstudio.app.remix.T1815RemixTest" time="0.152"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before T1815RemixTest.inVeryLargeTypeThePageScrollsToItsLastSettings
+T1815 page 489.33334 dp, 3576.0 dp to scroll
+BenchPristine: Compose's state pump revived before T1815RemixTest.inVeryLargeTypeAShortPageScrollsToItsLastSettingsToo
+T1815 page 287.33334 dp, 3778.0 dp to scroll
+BenchPristine: Compose's state pump revived before T1815RemixTest.theSongPlayingInTheProjectIsStoppedFromItsCard
+BenchPristine: Compose's state pump revived before T1815RemixTest.thePadsMyBeatPlaysAreMarkedInTheChoice
+BenchPristine: Compose's state pump revived before T1815RemixTest.theSoundReplacedIsSaidBesideTheButton
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

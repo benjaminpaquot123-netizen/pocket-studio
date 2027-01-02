@@ -45,6 +45,8 @@ import com.pocketstudio.model.Remix
 import com.pocketstudio.model.Scale
 import com.pocketstudio.model.StemMix
 import com.pocketstudio.model.withRemixPlaced
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.ltrNumber
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
@@ -297,6 +299,12 @@ fun RemixHomePage(
  * the Remix page (as the notification does). Nothing when no separation runs.
  */
 object SeparationProgressLink {
+    private val PERCENT = Regex("""\p{Nd}+[ \u00a0]?[%٪]""")
+
+    /** V2-235: in a right-to-left sentence « 1 % » keeps its order and its one line: isolated, its space never a line's end. */
+    internal fun whole(text: String): String =
+        if (I18n.lang.rtl) PERCENT.replace(text) { ltrNumber(it.value.replace(' ', '\u00a0')) } else text
+
     /** What the link says and its bar's fraction for [state]; null: nothing to show. */
     fun line(state: SeparationState): Pair<String, Float>? {
         fun pct(f: Float) = (f.coerceIn(0f, 1f) * 100).roundToInt()
@@ -342,7 +350,7 @@ object SeparationProgressLink {
     fun Show(modifier: Modifier = Modifier) {
         val state by SeparationJob.state.collectAsStateWithLifecycle()
         val (text, fraction) = line(state) ?: return
-        Link(text, fraction, "separation_running", modifier, SeparationJob::requestOpen)
+        Link(whole(text), fraction, "separation_running", modifier, SeparationJob::requestOpen)
     }
 
     @Composable

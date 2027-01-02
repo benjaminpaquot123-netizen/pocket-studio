@@ -178,8 +178,22 @@ internal fun ExportOptionsPanel(export: com.pocketstudio.app.rhythm.ExportUi, ha
         androidx.compose.material3.Text(tr("Plage exportée"), style = title)
         row {
             chip(!o.ranged, tr("Tout le morceau"), "export_range_all") { set(o.copy(part = null, fromBar = null, toBar = null)) }
-            chip(o.part != null, if (o.part != null) tr("Partie %d", o.part + 1) else tr("Une partie"), "export_range_part") {
-                set(o.copy(part = ((o.part ?: -1) + 1).takeIf { it < export.parts } ?: 0, fromBar = null, toBar = null))
+            // V2-412: the parts by their names, in a list; one after the other only where they have none to show.
+            val listed = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+            androidx.compose.foundation.layout.Box {
+                val named = o.part?.let { export.partNames.getOrNull(it) ?: tr("Partie %d", it + 1) }
+                chip(o.part != null, named ?: tr("Une partie"), "export_range_part") {
+                    if (export.partNames.isNotEmpty()) listed.value = true
+                    else set(o.copy(part = ((o.part ?: -1) + 1).takeIf { it < export.parts } ?: 0, fromBar = null, toBar = null))
+                }
+                com.pocketstudio.ui.ScaledDropdownMenu(expanded = listed.value, onDismissRequest = { listed.value = false }, modifier = Modifier.testTag("export_part_menu")) {
+                    export.partNames.forEachIndexed { i, name ->
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { androidx.compose.material3.Text(name) }, modifier = Modifier.testTag("export_part_$i"),
+                            onClick = { listed.value = false; set(o.copy(part = i, fromBar = null, toBar = null)) },
+                        )
+                    }
+                }
             }
             chip(o.fromBar != null, if (o.fromBar != null) tr("Mesures %1\$d à %2\$d", from, to) else tr("Une sélection"), "export_range_bars") {
                 set(o.copy(part = null, fromBar = o.fromBar ?: 1, toBar = o.toBar ?: minOf(8, export.songBars.coerceAtLeast(1))))

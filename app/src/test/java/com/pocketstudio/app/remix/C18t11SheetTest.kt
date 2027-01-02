@@ -176,8 +176,13 @@ class C18t11SheetTest {
     @Test
     fun control_backFromTheMiddleTheStartsAreTheSame() = assertEquals(9, firstBar(more = 3, less = 1))
 
-    /** What the project becomes with the passage the sheet asked for, as RhythmViewModel.useSong makes it: its song's bars, the steps of the song heard. */
-    private fun placed(set: StemSet, beatsPerBar: Int, ask: SongImport): Pair<Int, Int> {
+    /**
+     * What the project becomes with the passage the sheet asked for, as RhythmViewModel.useSong makes it: its song's bars, the steps of the song heard.
+     * P-23, C18-remix-187 « En 3/4, quand je prends 8 mesures d'une chanson, mon morceau fait 8 mesures et la chanson les remplit. »:
+     * the sheet asks in the project's bars, and useSong alone turns them into the song's.
+     */
+    private fun placed(set: StemSet, beatsPerBar: Int, asked: SongImport): Pair<Int, Int> {
+        val ask = asked.inSongBars(beatsPerBar)
         val song = Remix(set.id, set.name, set.info.bpm, set.info.firstBeat, seconds = set.seconds, stems = Remix.stemsHeard(null))
         val p = Project(tempoBpm = 120.0, beatsPerBar = beatsPerBar, remix = song.onlyPassage(ask.fromBar, ask.bars)).withRemixPlaced()
         assertEquals("the song fills its part", p.partSteps(p.song.single()), p.remixSteps())

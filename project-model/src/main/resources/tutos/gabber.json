@@ -236,10 +236,10 @@
         },
         {
           "id": "map_montee",
-          "text": "Écoute la Montée : sans kick, la caisse claire va de plus en plus vite et le hoover s'ouvre, puis tout se tait un temps.",
+          "text": "Écoute la Montée : sans kick, la caisse claire et le hoover.",
           "why": "On retire le kick pour créer un manque : quand il retombe, la salle explose.",
           "check": "listen",
-          "listen": "part:Montée"
+          "listen": "parts:snare,pad"
         },
         {
           "id": "map_drop",
@@ -255,10 +255,10 @@
         },
         {
           "id": "map_drop2",
-          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, sans le clap.",
           "why": "Après le calme du Break, le même Drop paraît plus fort.",
           "check": "listen",
-          "listen": "part:Drop 2"
+          "listen": "parts:kick,open_hat,hat,snare,pad,lead"
         },
         {
           "id": "map_fin",

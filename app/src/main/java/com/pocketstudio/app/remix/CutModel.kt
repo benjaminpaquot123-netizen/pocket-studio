@@ -20,6 +20,9 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToLong
 import kotlin.math.sqrt
+import kotlinx.serialization.json.Json
+import org.json.JSONArray
+import org.json.JSONObject
 
 /*
  * Lot C (n° 24): what « Découper la chanson » holds while it is open, apart from Compose so that it
@@ -192,11 +195,11 @@ class CutModel(
     /**
      * The cut screen sent [those] somewhere (a pad, the Live, a track, « Garder »): what was sent is in the workshop
      * now. « Un bout » waits for [arrived]: a send refused (no pad free, too long) keeps it the piece it is. A passage
-     * that only followed on this track, or bars the screen placed there by itself (S-coupe-2), is put nowhere until
-     * then: refused, nothing has moved (COUPE-ENVOI).
+     * that only followed on this track, or bars the screen placed by itself on a track only looked at ([lookedFrom],
+     * S-coupe-2), is put nowhere until then: refused, nothing has moved (COUPE-ENVOI).
      */
     fun sent(those: List<StemSelection>) {
-        if (single && (following() != null || span?.placed() == true)) {
+        if (single && onlyLooked()) {
             waiting = those.singleOrNull()?.let { Waiting(it, null, cuts.of(stem)?.span) }
             shelf?.expect(waiting?.sel, title, frames)
             return
@@ -406,6 +409,12 @@ class CutModel(
 
     private fun following(): Follow? = follow?.takeIf { it.stem == stem }
 
+    /** S-coupe-2: the stems shown by [switchStem] from another one, and that other one: the stem worked on. */
+    private val lookedFrom = HashMap<Int, Int>()
+
+    /** Whether the stem shown is only looked at: « Un bout » there is another stem's, or the screen's own bars. */
+    private fun onlyLooked(): Boolean = following() != null || (stem in lookedFrom && span?.placed() == true)
+
     /** The stems whose « Un bout » is the user's: the song had it when the screen opened, or a bar was moved here. */
     private var placedOn by mutableStateOf(cuts.stems.filter { s -> s.span?.placed() == false }.map { it.stem }.toSet())
 
@@ -415,13 +424,17 @@ class CutModel(
     /**
      * T15-R12: shows stem [to]. In « Un bout » the passage chosen stays the one on screen: same start, same end on the
      * new stem. Looking writes nothing: a piece [to] already had stays as it is under it, until a gesture ([settle]).
+     * Back on the stem worked on, with no bars there yet: it gets its own, not those the screen placed on another.
      */
     fun switchStem(to: Int) {
         val from = following()?.from ?: stem
         val piece = span.takeIf { single }
+        // With no bars yet, the screen places its own on [to]: only looked at too.
+        val worked = lookedFrom[stem]?.takeIf { span == null || onlyLooked() } ?: from
+        if (worked != to) lookedFrom[to] = worked else lookedFrom.remove(to)
         stem = to
         val own = cuts.of(to)?.span
-        follow = piece?.takeIf { own == null || own.start != it.start || own.end != it.end }?.let { Follow(to, from, CutPiece(it.start, it.end)) }
+        follow = piece?.takeIf { if (own == null) to != worked else own.start != it.start || own.end != it.end }?.let { Follow(to, from, CutPiece(it.start, it.end)) }
     }
 
     /**
@@ -468,12 +481,12 @@ class CutModel(
      * nor of the board, is kept with it.
      */
     internal class Past private constructor(
-        private val steps: List<Step>, private val later: List<Step>, private val aside: Set<String>, private val sent: Set<Triple<Int, Long, Long>>, private val on: List<Any?>,
+        private val steps: List<Step>, private val later: List<Step>, private val aside: Set<String>, private val sent: Set<Triple<Int, Long, Long>>, private val on: String,
     ) {
-        internal constructor(m: CutModel) : this(m.history.toList(), m.future.toList(), m.setAside.toSet(), m.sentOnce.toSet(), m.shape())
+        internal constructor(m: CutModel) : this(m.history.toList(), m.future.toList(), m.setAside.toSet(), m.sentOnce.toSet(), m.shape().toString())
 
         internal fun into(m: CutModel) {
-            if (m.shape() != on) return
+            if (m.shape().toString() != on) return
             m.history.clear()
             m.history.addAll(steps)
             m.setAside.addAll(aside)
@@ -482,6 +495,33 @@ class CutModel(
             m.future.clear()
             m.future.addAll(later)
             m.redoCount = m.future.size
+        }
+
+        /** S-39-8: the last [KEPT_STEPS] steps as [CutMemory] writes them; « Rétablir » is not kept once the app is closed. */
+        internal fun toJson(): JSONObject = JSONObject().put("on", on).put("aside", JSONArray(aside.toList()))
+            .put("sent", JSONArray(sent.map { JSONArray(listOf(it.first, it.second, it.third)) }))
+            .put("steps", JSONArray(steps.takeLast(KEPT_STEPS).map { s ->
+                JSONObject().put("cuts", Json.encodeToString(SongCuts.serializer(), s.cuts)).put("stem", s.stem).put("mode", s.mode.name).put("aside", s.aside)
+                    .put("from", s.follow?.let { JSONArray(listOf(it.stem, it.from)) })
+                    .put("piece", s.follow?.let { Json.encodeToString(CutPiece.serializer(), it.piece) })
+            }))
+
+        internal companion object {
+            /** What [toJson] wrote; [top]: the project's step on top now (its steps of before are gone with the app). */
+            fun of(o: JSONObject, top: Any?): Past = Past(
+                o.getJSONArray("steps").let { a -> List(a.length(), a::getJSONObject) }.map { s ->
+                    val from = s.optJSONArray("from")
+                    Step(
+                        Json.decodeFromString(SongCuts.serializer(), s.getString("cuts")),
+                        from?.let { Follow(it.getInt(0), it.getInt(1), Json.decodeFromString(CutPiece.serializer(), s.getString("piece"))) },
+                        s.getInt("stem"), AutoCut.valueOf(s.getString("mode")), if (s.has("aside")) s.getString("aside") else null, CutMark(top, false),
+                    )
+                },
+                emptyList(),
+                o.getJSONArray("aside").let { a -> List(a.length(), a::getString) }.toSet(),
+                o.getJSONArray("sent").let { a -> List(a.length(), a::getJSONArray) }.map { Triple(it.getInt(0), it.getLong(1), it.getLong(2)) }.toSet(),
+                o.getString("on"),
+            )
         }
     }
 
@@ -704,6 +744,9 @@ class CutModel(
             s.copy(pieces = pieces, chosen = keepChoice(s, pieces).filter { pieces[it].end <= from || pieces[it].start >= to }, auto = mode.name)
         }
     }
+
+    /** S-09-4: how many pieces start at [stop] or after it: « Mesures » that stops there leaves them no room. */
+    fun piecesAfter(stop: Long): Int = if (pieces == Cuts.whole(frames)) 0 else pieces.count { it.start >= stop }
 
     /** V1-035: the pieces shown were chosen in the « Coupes » menu: asked for from then on, though they are where the screen had put them. One undo step, back to where the choice was made. */
     fun askForPieces() {
@@ -989,6 +1032,9 @@ class CutModel(
 
     companion object {
         const val MAX_UNDO = 50
+
+        /** S-39-8: the steps of ↶ kept on the phone for after the app is closed. */
+        const val KEPT_STEPS = 10
 
         /** The identity of a piece the screen placed starts so ([placed]). */
         private const val PLACED = "auto:"

@@ -1,0 +1,4 @@
+parent: bf97e9f9897398e9b8f23ce11985a173942d114a
+test: P65ArabicTempoTest#theChooserSaysEachTempoInOrder
+test: P65ArabicTempoTest#theStepsSayEachTempoInOrder
+rejoué : 2027-01-01, arbre de travail au commit bf97e9f9897398e9b8f23ce11985a173942d114a, gradle-file.sh, la classe entière : 2 tests, 2 rouge(s) : theChooserSaysEachTempoInOrder, theStepsSayEachTempoInOrder : « java.lang.AssertionError: expected:<[]> but was:<[AR chooser: « 132 BPM » reads « BPM 132 », AR chooser: « 126 BPM » reads « BPM 126 », AR chooser: «  » ; vert.xml : la même classe rejouée après 7269a028becc7517da3f2726291bbc97a6a5a77b

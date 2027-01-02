@@ -410,7 +410,7 @@ fun RhythmScreen(
     }
     val stepsPane: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         steps(cellMax, lying)
-        PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
+        PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = sheetOf)
     }
     if (smallLying) SmallLyingPanes(padsPane, stepsPane)
     else com.pocketstudio.ui.AdaptivePanes(
@@ -428,7 +428,7 @@ fun RhythmScreen(
             }
             if (!recordBesideKit) record?.invoke()
             steps(cellMax, lowCells != null)
-            PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = { sheetOf(transport.selectedPad) })
+            PadSoundCard(project, transport.selectedPad, padSound, actions, simple, settings = sheetOf)
             GrooveCard(project, transport, actions, simple)
         },
     )
@@ -1821,13 +1821,42 @@ private fun BackToKitSound(project: Project, lane: Int, actions: RhythmActions) 
     }
 }
 
+/**
+ * C18-rythme-444: these actions act on the pad selected. From a card that shows pad [lane], they choose it first when another
+ * one was played meanwhile ([selected]), so nothing ever lands on the pad that is not shown.
+ */
+private fun RhythmActions.onPad(lane: Int, selected: () -> Int): RhythmActions {
+    val all = this
+    val own = { if (selected() != lane) all.selectPad(lane) }
+    return copy(
+        openPadEffects = { own(); all.openPadEffects() },
+        toKeyboard = { own(); all.toKeyboard() },
+        keepInLibrary = { own(); all.keepInLibrary() },
+        openLibrary = { own(); all.openLibrary() },
+        importSample = { own(); all.importSample() },
+        startRecording = { own(); all.startRecording() },
+        removeSample = { own(); all.removeSample() },
+        editSample = { key, change -> own(); all.editSample(key, change) },
+        openSlicer = { own(); all.openSlicer() },
+        setSliceMode = { own(); all.setSliceMode(it) },
+        setSliceSensitivity = { own(); all.setSliceSensitivity(it) },
+        setSliceGrid = { own(); all.setSliceGrid(it) },
+        toggleSliceMarker = { at, width -> own(); all.toggleSliceMarker(at, width) },
+        applySlices = { own(); all.applySlices() },
+        resampleSong = { own(); all.resampleSong(it) },
+        importFolder = { own(); all.importFolder() },
+        importZip = { own(); all.importZip() },
+    )
+}
+
 @Composable
-internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actions: RhythmActions, simple: Boolean = false, settings: (() -> Unit)? = null) {
+internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actions: RhythmActions, simple: Boolean = false, settings: ((Int) -> Unit)? = null) {
     // C18-rythme-444: while a finger is on the card it stays on its pad: another pad played meanwhile (it becomes the
     // selected one) neither takes the slider held nor its values.
     val selectedNow by rememberUpdatedState(selected)
     var held by remember { mutableStateOf<Int?>(null) }
     val lane = held ?: selected
+    val actions = remember(actions, lane) { actions.onPad(lane) { selectedNow } }
     val color = DrumKitInfo.colors[lane]
     val sample = project.drums.lanes[lane].sample
     val holdPad = Modifier.pointerInput(Unit) {
@@ -1868,7 +1897,7 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
         }
         // The pad's sheet (listen alone, quick sounds, volume, pan, cut, layers): no longer the long press's.
         if (settings != null) {
-            OutlinedButton(onClick = settings, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pad_settings")) {
+            OutlinedButton(onClick = { settings(lane) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pad_settings")) {
                 Icon(Icons.Filled.Tune, contentDescription = null)
                 Text(" " + tr("Réglages du pad"))
             }
@@ -1943,8 +1972,7 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
                     style = MaterialTheme.typography.bodySmall,
                     color = Neon.TextSecondary,
                 )
-                // These act on the selected pad: nothing while it is not the card's (C18-rythme-444).
-                PadSampleControls(sample, info.seconds, project.tempoBpm, { key, change -> if (selectedNow == lane) actions.editSample(key, change) })
+                PadSampleControls(sample, info.seconds, project.tempoBpm, actions.editSample)
                 OutlinedButton(onClick = { actions.dismissSampleError(); actions.openSlicer() }, modifier = Modifier.fillMaxWidth().testTag("open_slicer")) {
                     Icon(Icons.Filled.ContentCut, contentDescription = null); Text(tr(" Découper en tranches"))
                 }
@@ -1983,7 +2011,7 @@ internal fun PadSoundCard(project: Project, selected: Int, ui: PadSoundUi, actio
                 ) {
                     Text(tr("Capturer tout le morceau :"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     listOf(1, 2, 4).forEach { bars ->
-                        TextButton(onClick = { capture = bars }, modifier = Modifier.testTag("resample_$bars")) {
+                        TextButton(onClick = { if (selectedNow != lane) actions.selectPad(lane); capture = bars }, modifier = Modifier.testTag("resample_$bars")) {
                             Text(trCount(bars, "1 mesure", "%d mes."), maxLines = 1, softWrap = false)
                         }
                     }

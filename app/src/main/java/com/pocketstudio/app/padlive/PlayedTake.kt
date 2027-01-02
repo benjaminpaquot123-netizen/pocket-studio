@@ -584,7 +584,9 @@ class PlayedTake(private val vm: RhythmViewModel) {
                 return@launch
             }
             vm.padSamples.register(prepared)
-            vm.session.edit { q -> q.copy(live = q.live.withAt(on, LiveClip(sample.file, name, beats, oneShot = false, bpm = bpm).sanitized())) }
+            val clip = LiveClip(sample.file, name, beats, oneShot = false, bpm = bpm).sanitized()
+            TakePut.clip = clip
+            vm.session.edit { q -> q.copy(live = q.live.withAt(on, clip)) }
             placed(k)
             vm.pushLive()
             val said = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(on)], on % PadLive.PAGE_SIZE + 1)
@@ -863,3 +865,10 @@ internal class KeptTake(
 
 /** C18-live-75: the phone could not write the take. */
 internal fun unwrittenWords(): String = tr("Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.")
+
+/** P-20: the last take put on a pad, as it was put: Pad Live opened again knows it from another change. Main thread only. */
+internal object TakePut {
+    var clip: LiveClip? = null
+
+    fun on(pads: LivePads): Boolean = clip.let { c -> c != null && (0 until LivePads.ALL).any { pads.at(it) == c } }
+}

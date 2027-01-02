@@ -650,7 +650,10 @@ fun ShareSheetContent(
                     val figure = String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", lufs).replace('-', '−')
                     val words = shareLevelWords(lufs, ui.exportLufs?.let { ui.target?.choice })
                     Text(
-                        shareSigned(if (ui.exportLufs != null) tr("Volume visé : %1\$s, %2\$s", figure, words) else tr("Volume : %s, %s", figure, words)),
+                        // R-56-lufs: a target met on the loudest passage leaves the whole file a little under it: said where it is measured.
+                        shareSigned(if (ui.exportLufs != null && ui.parts > 0 && ui.target?.choice.let { it == com.pocketstudio.model.TargetChoice.CLUB || it == com.pocketstudio.model.TargetChoice.AUTO })
+                            tr("Volume visé : %1\$s sur le passage le plus fort, %2\$s. Le fichier entier mesure un peu moins.", figure, words)
+                        else if (ui.exportLufs != null) tr("Volume visé : %1\$s, %2\$s", figure, words) else tr("Volume : %s, %s", figure, words)),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.fillMaxWidth().testTag("share_loudness"),
                     )
                     // T17-82: without a volume aimed at, the figure is what was heard since ▶, not the file's: it says so.

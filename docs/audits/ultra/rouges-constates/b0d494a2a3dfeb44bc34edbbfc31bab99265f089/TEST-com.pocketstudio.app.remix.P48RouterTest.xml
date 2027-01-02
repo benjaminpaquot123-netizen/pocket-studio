@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.remix.P48RouterTest" tests="6" skipped="0" failures="6" errors="0" timestamp="2027-01-01T21:05:28.091Z" hostname="vm" time="6.501">
+  <properties/>
+  <testcase name="aPieceTakenOffItsLastPadIsStillSaidOnTheFirst" classname="com.pocketstudio.app.remix.P48RouterTest" time="5.165">
+    <failure message="java.lang.AssertionError: still on drum pad 3" type="java.lang.AssertionError">java.lang.AssertionError: still on drum pad 3
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.app.remix.P48RouterTest.aPieceTakenOffItsLastPadIsStillSaidOnTheFirst(P48RouterTest.kt:160)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="theSamePadOfAnotherSongDoesNotHideThisOne" classname="com.pocketstudio.app.remix.P48RouterTest" time="0.139">
+    <failure message="java.lang.AssertionError: « Voix · Phrase 1 2 » est sur le pad A2." type="java.lang.AssertionError">java.lang.AssertionError: « Voix · Phrase 1 2 » est sur le pad A2.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.pocketstudio.app.remix.P48RouterTest.theSamePadOfAnotherSongDoesNotHideThisOne(P48RouterTest.kt:109)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="theCountedPiecesAgreeInEveryLanguage" classname="com.pocketstudio.app.remix.P48RouterTest" time="0.401">
+    <failure message="java.lang.AssertionError: NL at its part, 2: « 2 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer: het eerste in maat 2, midden in &quot;Intro&quot;. » does not hold « 2 stukjes »&#10;NL past the song, 2: « 2 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer. » does not hold « 2 stukjes »&#10;NL at its part, 3: « 3 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer: het eerste in maat 2, midden in &quot;Intro&quot;. » does not hold « 3 stukjes »&#10;NL past the song, 3: « 3 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer. » does not hold « 3 stukjes »&#10;NL at its part, 5: « 5 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer: het eerste in maat 2, midden in &quot;Intro&quot;. » does not hold « 5 stukjes »&#10;NL past the song, 5: « 5 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer. » does not hold « 5 stukjes »&#10;NL at its part, 11: « 11 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer: het eerste in maat 2, midden in &quot;Intro&quot;. » does not hold « 11 stukjes »&#10;NL past the song, 11: « 11 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer. » does not hold « 11 stukjes »&#10;PT_BR at its part, 1: « 1 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 1 pedaço »&#10;PT_BR past the song, 1: « 1 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 1 pedaço »&#10;PT_BR at its part, 2: « 2 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 2 pedaços »&#10;PT_BR past the song, 2: « 2 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 2 pedaços »&#10;PT_BR at its part, 3: « 3 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 3 pedaços »&#10;PT_BR past the song, 3: « 3 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 3 pedaços »&#10;PT_BR at its part, 5: « 5 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 5 pedaços »&#10;PT_BR past the song, 5: « 5 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 5 pedaços »&#10;PT_BR at its part, 11: « 11 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 11 pedaços »&#10;PT_BR past the song, 11: « 11 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 11 pedaços »&#10;IT at its part, 1: « 1 pezzi sulla nuova traccia audio &quot;Voix&quot;, al loro posto nel brano: il primo alla battuta 2, dentro &quot;Intro&quot;. » does not hold « 1 pezzo »&#10;IT past the song, 1: « 1 pezzi sulla nuova traccia audio &quot;Voix&quot;, al loro posto nel brano. » does not hold « 1 pezzo »&#10;PL at its part, 1: « Kawałki: 1, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 1 kawałek »&#10;PL past the song, 1: « Kawałki: 1, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 1 kawałek »&#10;PL at its part, 2: « Kawałki: 2, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 2 kawałki »&#10;PL past the song, 2: « Kawałki: 2, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 2 kawałki »&#10;PL at its part, 3: « Kawałki: 3, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 3 kawałki »&#10;PL past the song, 3: « Kawałki: 3, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 3 kawałki »&#10;PL at its part, 5: « Kawałki: 5, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 5 kawałków »&#10;PL past the song, 5: « Kawałki: 5, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 5 kawałków »&#10;PL at its part, 11: « Kawałki: 11, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 11 kawałków »&#10;PL past the song, 11: « Kawałki: 11, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 11 kawałków »&#10;ID at its part, 2: « 2 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu: yang pertama di birama 2, di dalam &quot;Intro&quot;. » does not hold « 2 bagian »&#10;ID past the song, 2: « 2 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu. » does not hold « 2 bagian »&#10;ID at its part, 3: « 3 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu: yang pertama di birama 2, di dalam &quot;Intro&quot;. » does not hold « 3 bagian »&#10;ID past the song, 3: « 3 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu. » does not hold « 3 bagian »&#10;ID at its part, 5: « 5 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu: yang pertama di birama 2, di dalam &quot;Intro&quot;. » does not hold « 5 bagian »&#10;ID past the song, 5: « 5 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu. » does not hold « 5 bagian »&#10;ID at its part, 11: « 11 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu: yang pertama di birama 2, di dalam &quot;Intro&quot;. » does not hold « 11 bagian »&#10;ID past the song, 11: « 11 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu. » does not hold « 11 bagian »&#10;HI at its part, 1: « 1 टुकड़े नए ऑडियो ट्रैक &quot;Voix&quot; पर, गाने में अपनी जगह पर: पहला बार 2 पर, “इंट्रो” के बीच में। » does not hold « 1 टुकड़ा »&#10;HI past the song, 1: « 1 टुकड़े नए ऑडियो ट्रैक &quot;Voix&quot; पर, गाने में अपनी जगह पर। » does not hold « 1 टुकड़ा »&#10;AR at its part, 1: « عدد القطع على المسار الصوتي الجديد « Voix »: 1، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « قطعة واحدة »&#10;AR past the song, 1: « عدد القطع على المسار الصوتي الجديد « Voix »: 1، في مكانها من الأغنية. » does not hold « قطعة واحدة »&#10;AR at its part, 2: « عدد القطع على المسار الصوتي الجديد « Voix »: 2، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « قطعتان »&#10;AR past the song, 2: « عدد القطع على المسار الصوتي الجديد « Voix »: 2، في مكانها من الأغنية. » does not hold « قطعتان »&#10;AR at its part, 3: « عدد القطع على المسار الصوتي الجديد « Voix »: 3، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « 3 قطع »&#10;AR past the song, 3: « عدد القطع على المسار الصوتي الجديد « Voix »: 3، في مكانها من الأغنية. » does not hold « 3 قطع »&#10;AR at its part, 5: « عدد القطع على المسار الصوتي الجديد « Voix »: 5، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « 5 قطع »&#10;AR past the song, 5: « عدد القطع على المسار الصوتي الجديد « Voix »: 5، في مكانها من الأغنية. » does not hold « 5 قطع »&#10;AR at its part, 11: « عدد القطع على المسار الصوتي الجديد « Voix »: 11، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « 11 قطعة »&#10;AR past the song, 11: « عدد القطع على المسار الصوتي الجديد « Voix »: 11، في مكانها من الأغنية. » does not hold « 11 قطعة »&#10;JA at its part, 1: « 1 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 1 個のパーツ »&#10;JA past the song, 1: « 1 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 1 個のパーツ »&#10;JA at its part, 2: « 2 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 2個のかけら »&#10;JA past the song, 2: « 2 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 2個のかけら »&#10;JA at its part, 3: « 3 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 3個のかけら »&#10;JA past the song, 3: « 3 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 3個のかけら »&#10;JA at its part, 5: « 5 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 5個のかけら »&#10;JA past the song, 5: « 5 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 5個のかけら »&#10;JA at its part, 11: « 11 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 11個のかけら »&#10;JA past the song, 11: « 11 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 11個のかけら »&#10;KO at its part, 1: « 1개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 조각 1개 »&#10;KO past the song, 1: « 1개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 조각 1개 »&#10;KO at its part, 2: « 2개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 2조각 »&#10;KO past the song, 2: « 2개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 2조각 »&#10;KO at its part, 3: « 3개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 3조각 »&#10;KO past the song, 3: « 3개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 3조각 »&#10;KO at its part, 5: « 5개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 5조각 »&#10;KO past the song, 5: « 5개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 5조각 »&#10;KO at its part, 11: « 11개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 11조각 »&#10;KO past the song, 11: « 11개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 11조각 »&#10;ZH_CN at its part, 1: « 1 段已放到新音频轨“Voix”，位于歌曲中的原位置：第一段在第 2 小节，在“前奏”中间。 » does not hold « 1 个片段 »&#10;ZH_CN past the song, 1: « 1 段已放到新音频轨“Voix”，位于歌曲中的原位置。 » does not hold « 1 个片段 »&#10;FR undone, 3: « Annulé, bouts retirés : 3. » does not hold « 3 bouts »&#10;EN undone, 3: « Undone, pieces taken out: 3. » does not hold « 3 pieces »&#10;NL in the library, 3: « 3 stukken bewaard in Mijn bibliotheek. » does not hold « 3 stukjes »&#10;NL undone, 3: « Ongedaan, stukken weggehaald: 3. » does not hold « 3 stukjes »&#10;ES undone, 3: « Deshecho, trozos quitados: 3. » does not hold « 3 trozos »&#10;PT_BR in the library, 3: « 3 trechos guardados na Minha biblioteca. » does not hold « 3 pedaços »&#10;PT_BR undone, 3: « Desfeito, pedaços retirados: 3. » does not hold « 3 pedaços »&#10;DE undone, 3: « Rückgängig, Stücke entfernt: 3. » does not hold « 3 Stücke »&#10;IT undone, 3: « Annullato, pezzi tolti: 3. » does not hold « 3 pezzi »&#10;PL in the library, 3: « Zachowane kawałki w Mojej bibliotece: 3. » does not hold « 3 kawałki »&#10;PL undone, 3: « Cofnięto: zabrane kawałki: 3. » does not hold « 3 kawałki »&#10;TR undone, 3: « Geri alındı, çıkarılan parça: 3. » does not hold « 3 parça »&#10;ID in the library, 3: « 3 potongan disimpan di Pustakaku. » does not hold « 3 bagian »&#10;ID undone, 3: « Dibatalkan, potongan dikeluarkan: 3. » does not hold « 3 bagian »&#10;HI undone, 3: « रद्द, हटाए गए टुकड़े: 3। » does not hold « 3 टुकड़े »&#10;AR in the library, 3: « عدد القطع المحفوظة في مكتبتي: 3. » does not hold « 3 قطع »&#10;AR undone, 3: « أُلغي: أُزيلت القطع، وعددها 3. » does not hold « 3 قطع »&#10;JA in the library, 3: « 3 個をマイライブラリに保存しました。 » does not hold « 3個のかけら »&#10;JA undone, 3: « 取り消しました。外したパーツ：3個。 » does not hold « 3個のかけら »&#10;KO in the library, 3: « 3개를 내 라이브러리에 보관했어요. » does not hold « 3조각 »&#10;KO undone, 3: « 취소됨, 뺀 조각: 3개. » does not hold « 3조각 »&#10;ZH_CN undone, 3: « 已撤销，拿掉的片段：3 个。 » does not hold « 3 段 » expected:&lt;0&gt; but was:&lt;94&gt;" type="java.lang.AssertionError">java.lang.AssertionError: NL at its part, 2: « 2 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer: het eerste in maat 2, midden in &quot;Intro&quot;. » does not hold « 2 stukjes »
+NL past the song, 2: « 2 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer. » does not hold « 2 stukjes »
+NL at its part, 3: « 3 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer: het eerste in maat 2, midden in &quot;Intro&quot;. » does not hold « 3 stukjes »
+NL past the song, 3: « 3 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer. » does not hold « 3 stukjes »
+NL at its part, 5: « 5 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer: het eerste in maat 2, midden in &quot;Intro&quot;. » does not hold « 5 stukjes »
+NL past the song, 5: « 5 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer. » does not hold « 5 stukjes »
+NL at its part, 11: « 11 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer: het eerste in maat 2, midden in &quot;Intro&quot;. » does not hold « 11 stukjes »
+NL past the song, 11: « 11 stukken op de nieuwe audiotrack &quot;Voix&quot;, op hun plek in het nummer. » does not hold « 11 stukjes »
+PT_BR at its part, 1: « 1 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 1 pedaço »
+PT_BR past the song, 1: « 1 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 1 pedaço »
+PT_BR at its part, 2: « 2 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 2 pedaços »
+PT_BR past the song, 2: « 2 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 2 pedaços »
+PT_BR at its part, 3: « 3 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 3 pedaços »
+PT_BR past the song, 3: « 3 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 3 pedaços »
+PT_BR at its part, 5: « 5 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 5 pedaços »
+PT_BR past the song, 5: « 5 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 5 pedaços »
+PT_BR at its part, 11: « 11 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música: o primeiro no compasso 2, dentro de &quot;Intro&quot;. » does not hold « 11 pedaços »
+PT_BR past the song, 11: « 11 trechos na nova faixa de áudio &quot;Voix&quot;, no lugar deles na música. » does not hold « 11 pedaços »
+IT at its part, 1: « 1 pezzi sulla nuova traccia audio &quot;Voix&quot;, al loro posto nel brano: il primo alla battuta 2, dentro &quot;Intro&quot;. » does not hold « 1 pezzo »
+IT past the song, 1: « 1 pezzi sulla nuova traccia audio &quot;Voix&quot;, al loro posto nel brano. » does not hold « 1 pezzo »
+PL at its part, 1: « Kawałki: 1, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 1 kawałek »
+PL past the song, 1: « Kawałki: 1, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 1 kawałek »
+PL at its part, 2: « Kawałki: 2, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 2 kawałki »
+PL past the song, 2: « Kawałki: 2, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 2 kawałki »
+PL at its part, 3: « Kawałki: 3, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 3 kawałki »
+PL past the song, 3: « Kawałki: 3, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 3 kawałki »
+PL at its part, 5: « Kawałki: 5, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 5 kawałków »
+PL past the song, 5: « Kawałki: 5, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 5 kawałków »
+PL at its part, 11: « Kawałki: 11, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence: pierwszy od taktu 2, w środku &quot;Intro&quot;. » does not hold « 11 kawałków »
+PL past the song, 11: « Kawałki: 11, na nowej ścieżce audio &quot;Voix&quot;, na swoim miejscu w piosence. » does not hold « 11 kawałków »
+ID at its part, 2: « 2 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu: yang pertama di birama 2, di dalam &quot;Intro&quot;. » does not hold « 2 bagian »
+ID past the song, 2: « 2 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu. » does not hold « 2 bagian »
+ID at its part, 3: « 3 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu: yang pertama di birama 2, di dalam &quot;Intro&quot;. » does not hold « 3 bagian »
+ID past the song, 3: « 3 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu. » does not hold « 3 bagian »
+ID at its part, 5: « 5 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu: yang pertama di birama 2, di dalam &quot;Intro&quot;. » does not hold « 5 bagian »
+ID past the song, 5: « 5 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu. » does not hold « 5 bagian »
+ID at its part, 11: « 11 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu: yang pertama di birama 2, di dalam &quot;Intro&quot;. » does not hold « 11 bagian »
+ID past the song, 11: « 11 potongan di trek audio baru &quot;Voix&quot;, di tempatnya dalam lagu. » does not hold « 11 bagian »
+HI at its part, 1: « 1 टुकड़े नए ऑडियो ट्रैक &quot;Voix&quot; पर, गाने में अपनी जगह पर: पहला बार 2 पर, “इंट्रो” के बीच में। » does not hold « 1 टुकड़ा »
+HI past the song, 1: « 1 टुकड़े नए ऑडियो ट्रैक &quot;Voix&quot; पर, गाने में अपनी जगह पर। » does not hold « 1 टुकड़ा »
+AR at its part, 1: « عدد القطع على المسار الصوتي الجديد « Voix »: 1، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « قطعة واحدة »
+AR past the song, 1: « عدد القطع على المسار الصوتي الجديد « Voix »: 1، في مكانها من الأغنية. » does not hold « قطعة واحدة »
+AR at its part, 2: « عدد القطع على المسار الصوتي الجديد « Voix »: 2، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « قطعتان »
+AR past the song, 2: « عدد القطع على المسار الصوتي الجديد « Voix »: 2، في مكانها من الأغنية. » does not hold « قطعتان »
+AR at its part, 3: « عدد القطع على المسار الصوتي الجديد « Voix »: 3، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « 3 قطع »
+AR past the song, 3: « عدد القطع على المسار الصوتي الجديد « Voix »: 3، في مكانها من الأغنية. » does not hold « 3 قطع »
+AR at its part, 5: « عدد القطع على المسار الصوتي الجديد « Voix »: 5، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « 5 قطع »
+AR past the song, 5: « عدد القطع على المسار الصوتي الجديد « Voix »: 5، في مكانها من الأغنية. » does not hold « 5 قطع »
+AR at its part, 11: « عدد القطع على المسار الصوتي الجديد « Voix »: 11، في مكانها من الأغنية: الأولى في المازورة 2، داخل «مقدمة». » does not hold « 11 قطعة »
+AR past the song, 11: « عدد القطع على المسار الصوتي الجديد « Voix »: 11، في مكانها من الأغنية. » does not hold « 11 قطعة »
+JA at its part, 1: « 1 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 1 個のパーツ »
+JA past the song, 1: « 1 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 1 個のパーツ »
+JA at its part, 2: « 2 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 2個のかけら »
+JA past the song, 2: « 2 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 2個のかけら »
+JA at its part, 3: « 3 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 3個のかけら »
+JA past the song, 3: « 3 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 3個のかけら »
+JA at its part, 5: « 5 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 5個のかけら »
+JA past the song, 5: « 5 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 5個のかけら »
+JA at its part, 11: « 11 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。最初の1個は2小節目、「イントロ」の途中です。 » does not hold « 11個のかけら »
+JA past the song, 11: « 11 個を新しいオーディオトラック「Voix」の曲中の元の位置に置きました。 » does not hold « 11個のかけら »
+KO at its part, 1: « 1개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 조각 1개 »
+KO past the song, 1: « 1개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 조각 1개 »
+KO at its part, 2: « 2개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 2조각 »
+KO past the song, 2: « 2개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 2조각 »
+KO at its part, 3: « 3개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 3조각 »
+KO past the song, 3: « 3개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 3조각 »
+KO at its part, 5: « 5개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 5조각 »
+KO past the song, 5: « 5개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 5조각 »
+KO at its part, 11: « 11개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. 첫 번째는 2마디, &quot;인트로&quot; 중간이에요. » does not hold « 11조각 »
+KO past the song, 11: « 11개를 새 오디오 트랙 &quot;Voix&quot;에 곡 속 원래 자리에 놓았어요. » does not hold « 11조각 »
+ZH_CN at its part, 1: « 1 段已放到新音频轨“Voix”，位于歌曲中的原位置：第一段在第 2 小节，在“前奏”中间。 » does not hold « 1 个片段 »
+ZH_CN past the song, 1: « 1 段已放到新音频轨“Voix”，位于歌曲中的原位置。 » does not hold « 1 个片段 »
+FR undone, 3: « Annulé, bouts retirés : 3. » does not hold « 3 bouts »
+EN undone, 3: « Undone, pieces taken out: 3. » does not hold « 3 pieces »
+NL in the library, 3: « 3 stukken bewaard in Mijn bibliotheek. » does not hold « 3 stukjes »
+NL undone, 3: « Ongedaan, stukken weggehaald: 3. » does not hold « 3 stukjes »
+ES undone, 3: « Deshecho, trozos quitados: 3. » does not hold « 3 trozos »
+PT_BR in the library, 3: « 3 trechos guardados na Minha biblioteca. » does not hold « 3 pedaços »
+PT_BR undone, 3: « Desfeito, pedaços retirados: 3. » does not hold « 3 pedaços »
+DE undone, 3: « Rückgängig, Stücke entfernt: 3. » does not hold « 3 Stücke »
+IT undone, 3: « Annullato, pezzi tolti: 3. » does not hold « 3 pezzi »
+PL in the library, 3: « Zachowane kawałki w Mojej bibliotece: 3. » does not hold « 3 kawałki »
+PL undone, 3: « Cofnięto: zabrane kawałki: 3. » does not hold « 3 kawałki »
+TR undone, 3: « Geri alındı, çıkarılan parça: 3. » does not hold « 3 parça »
+ID in the library, 3: « 3 potongan disimpan di Pustakaku. » does not hold « 3 bagian »
+ID undone, 3: « Dibatalkan, potongan dikeluarkan: 3. » does not hold « 3 bagian »
+HI undone, 3: « रद्द, हटाए गए टुकड़े: 3। » does not hold « 3 टुकड़े »
+AR in the library, 3: « عدد القطع المحفوظة في مكتبتي: 3. » does not hold « 3 قطع »
+AR undone, 3: « أُلغي: أُزيلت القطع، وعددها 3. » does not hold « 3 قطع »
+JA in the library, 3: « 3 個をマイライブラリに保存しました。 » does not hold « 3個のかけら »
+JA undone, 3: « 取り消しました。外したパーツ：3個。 » does not hold « 3個のかけら »
+KO in the library, 3: « 3개를 내 라이브러리에 보관했어요. » does not hold « 3조각 »
+KO undone, 3: « 취소됨, 뺀 조각: 3개. » does not hold « 3조각 »
+ZH_CN undone, 3: « 已撤销，拿掉的片段：3 个。 » does not hold « 3 段 » expected:&lt;0&gt; but was:&lt;94&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.remix.P48RouterTest.theCountedPiecesAgreeInEveryLanguage(P48RouterTest.kt:200)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="theSoundsReplacedOnThePadsAreNamed" classname="com.pocketstudio.app.remix.P48RouterTest" time="0.072">
+    <failure message="org.junit.ComparisonFailure: expected:&lt;... les pads 9 à 10. À [la place de : Tom médium, Tom aigu. À ]jouer dans Sons › Ba...&gt; but was:&lt;... les pads 9 à 10. À []jouer dans Sons › Ba...&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: expected:&lt;... les pads 9 à 10. À [la place de : Tom médium, Tom aigu. À ]jouer dans Sons › Ba...&gt; but was:&lt;... les pads 9 à 10. À []jouer dans Sons › Ba...&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.remix.P48RouterTest.theSoundsReplacedOnThePadsAreNamed(P48RouterTest.kt:131)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="aPassageOfATrackOnlyLookedAtLandsUnderItsWorkshopName" classname="com.pocketstudio.app.remix.P48RouterTest" time="0.045">
+    <failure message="org.junit.ComparisonFailure: expected:&lt;Basse [· Bout ]1&gt; but was:&lt;Basse []1&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: expected:&lt;Basse [· Bout ]1&gt; but was:&lt;Basse []1&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.remix.P48RouterTest.aPassageOfATrackOnlyLookedAtLandsUnderItsWorkshopName(P48RouterTest.kt:148)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="aSilentPieceAmongOthersIsNotMarkedInTheSong" classname="com.pocketstudio.app.remix.P48RouterTest" time="0.065">
+    <failure message="java.lang.AssertionError: expected:&lt;[1, 0, 1]&gt; but was:&lt;[1, 1, 1]&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected:&lt;[1, 0, 1]&gt; but was:&lt;[1, 1, 1]&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.pocketstudio.app.remix.P48RouterTest.aSilentPieceAmongOthersIsNotMarkedInTheSong(P48RouterTest.kt:121)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

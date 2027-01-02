@@ -6,6 +6,7 @@ import com.pocketstudio.model.Buses
 import com.pocketstudio.model.Channel
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Insert
+import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LoudnessTarget
 import com.pocketstudio.model.MidiMapping
 import com.pocketstudio.model.LoudnessTargets
@@ -226,7 +227,9 @@ object GuideActions {
         var q = p
         val gone = tr("Cette piste n'est plus là : rien à ramener.")
         fun structural(c: GuideChange) = c.field.startsWith(PARTS) || c.field.startsWith(SCENE)
-        for (c in group.asReversed()) if (c.kind != GuideChange.LANE && !structural(c)) q = withField(q, c.track, c.field, c.before) ?: return GuideOutcome(p, gone)
+        // V2-391: a track renamed since its sound was chosen keeps the name given.
+        fun renamed(c: GuideChange) = c.field == NAME && fieldValue(p, c.track, NAME) != c.after
+        for (c in group.asReversed()) if (c.kind != GuideChange.LANE && !structural(c) && !renamed(c)) q = withField(q, c.track, c.field, c.before) ?: return GuideOutcome(p, gone)
         // G4: the parts first (their curves follow them back), then the scenes made for them.
         for (c in group.filter { it.field.startsWith(PARTS) }.asReversed()) q = partsBack(q, c) ?: return GuideOutcome(p, gone)
         for (c in group.filter { it.field.startsWith(SCENE) }) q = sceneBack(q, c.field.removePrefix(SCENE).toInt()) ?: return GuideOutcome(p, gone)
@@ -562,12 +565,13 @@ object GuideActions {
      * origin [GuideChange.USER], card [SHEET], one group: « Ramener » brings it back. [merge]: a drag
      * of a slider (one undo step per drag in the app), folded into the last line when that line is
      * the same track's layers settled the same way (no layer added or removed) and still what it left.
-     * [after] unchanged when nothing the history keeps changed.
+     * [after] unchanged when nothing the history keeps changed. [track]: the track whose sheet a part was touched in
+     * (V2-391: lit or silent there, the line is that track's).
      */
-    fun withTrackEdit(before: Project, after: Project, at: Long, merge: Boolean = false): Project {
+    fun withTrackEdit(before: Project, after: Project, at: Long, merge: Boolean = false, track: String? = null): Project {
         val state = after.guide
         val id = "c${state.nextChange}"
-        val changes = changesBetween(before, after, SHEET, "", at, id, GuideChange.USER)
+        val changes = changesBetween(before, after, SHEET, "", at, id, GuideChange.USER, track)
         if (changes.isEmpty()) return after
         val last = state.history.lastOrNull()
         val c = changes.singleOrNull()
@@ -578,6 +582,34 @@ object GuideActions {
             return after.copy(guide = state.copy(history = state.history.dropLast(1) + last.copy(after = c.after, at = at)))
         }
         return after.copy(guide = state.withChanges(changes).copy(nextChange = state.nextChange + 1))
+    }
+
+    /**
+     * V2-391: the sound track [track] ("inst:3") took by hand between [before] and [after], in its history: the sound
+     * before ([SOUND_SET]) and the name the track followed it with ([NAME]), one group, « Ramener » puts both back.
+     * Sounds tried within [SOUND_TRIES] ms of each other are one line: from the first one's before to the last. [after]
+     * unchanged when the sound is the same.
+     */
+    fun withSoundEdit(before: Project, after: Project, track: String, at: Long): Project {
+        if (sameSound(before, after, track)) return after
+        val state = after.guide
+        val last = state.history.lastOrNull()?.let { l -> state.history.filter { it.id == l.id } }.orEmpty()
+        val sound = last.firstOrNull { it.track == track && it.field == SOUND_SET }
+        val goesOn = sound != null && !sound.reverted && at - sound.at in 0..SOUND_TRIES && sound.after == fieldValue(before, track, SOUND_SET)
+        val id = if (goesOn) sound!!.id else "c${state.nextChange}"
+        fun was(field: String) = last.takeIf { goesOn }?.firstOrNull { it.field == field }?.before ?: fieldValue(before, track, field)
+        val changes = listOf(SOUND_SET, NAME).mapNotNull { f ->
+            GuideChange(track, GuideChange.SOUND, f, was(f), fieldValue(after, track, f), at, GuideChange.USER, SHEET, id = id).takeIf { it.before != it.after }
+        }
+        val kept = if (goesOn) state.copy(history = state.history.filter { it.id != id }) else state.copy(nextChange = state.nextChange + 1)
+        return after.copy(guide = if (changes.any { it.field == SOUND_SET }) kept.withChanges(changes) else kept)
+    }
+
+    /** Track [track] has the same sound of its own (layers and name aside) in [a] and [b]; true when it is not in both. */
+    fun sameSound(a: Project, b: Project, track: String): Boolean {
+        val x = a.soundAt(track) ?: return true
+        val y = b.soundAt(track) ?: return true
+        return x == y
     }
 
     /** Two layer lists (as JSON) with the same sounds in the same order: one was only set, not added to or taken from. */
@@ -619,18 +651,28 @@ object GuideActions {
     /** An effect slot's value of the history ([SLOT]) as its effect, or null. */
     fun insertOf(value: JsonElement?): Insert? = value?.let { runCatching { json.decodeFromJsonElement(Insert.serializer(), it) }.getOrNull() }
 
-    /** The layers of instrument track [key] ("inst:3"), or null when there is no such track. */
-    private fun Project.layersAt(key: String): List<TrackLayer>? {
+    /** Instrument track [key] ("inst:3"), or null when there is no such track. */
+    private fun Project.instrumentAt(key: String): InstrumentTrack? {
         val id = key.takeIf { it.startsWith("inst:") }?.removePrefix("inst:")?.toIntOrNull() ?: return null
         if (id != 0 && tracks.none { it.id == id }) return null
-        return track(id).layers
+        return track(id)
     }
+
+    private fun Project.layersAt(key: String): List<TrackLayer>? = instrumentAt(key)?.layers
+
+    /** The sound of track [key] alone: a track with nothing but it (no name, no notes, no layers). */
+    private fun Project.soundAt(key: String): InstrumentTrack? = instrumentAt(key)?.withSoundOn(InstrumentTrack(0, ""))
+
+    /** This track's own sound put on [t]. */
+    private fun InstrumentTrack.withSoundOn(t: InstrumentTrack): InstrumentTrack =
+        t.copy(engine = engine, synth = synth, plaits = plaits, instrument = instrument, sampled = sampled, multi = multi, voice808 = voice808)
 
     // --- the history: one entry per setting touched -------------------------------------------------
 
     /** What [card] changed between [before] and [after], setting by setting, with both values: group [id]. */
     private fun changesBetween(
         before: Project, after: Project, cardId: String, target: String, at: Long, id: String, origin: String = GuideChange.GUIDE,
+        sheet: String? = null,
     ): List<GuideChange> {
         val out = ArrayList<GuideChange>()
         fun add(track: String, kind: String, field: String) {
@@ -662,7 +704,7 @@ object GuideActions {
         }
         val onlyMutes = before.song.size == after.song.size && before.song.indices.all { before.song[it].copy(muted = emptySet()) == after.song[it].copy(muted = emptySet()) }
         if (before.song != after.song && onlyMutes) {
-            val track = tracksOf(before, target).firstOrNull()?.key ?: GuideTrack.MASTER
+            val track = sheet ?: tracksOf(before, target).firstOrNull()?.key ?: GuideTrack.MASTER
             for (i in before.song.indices) if (before.song[i].muted != after.song[i].muted) add(track, GuideChange.PART, "$MUTED$i:${before.song[i].scene}")
         }
         // G4: parts added or cut (a Break made from the Drop, a fill): the parts that changed, as one setting.
@@ -726,6 +768,7 @@ object GuideActions {
     /** Change [c]'s setting is still what the Guide left there (nothing changed it since). */
     private fun stillAfter(p: Project, c: GuideChange): Boolean = runCatching {
         when (c.field) {
+            NAME -> true  // see [tryRevert]
             LANE_TARGET -> p.automation.any { it.target == lane(c.after!!) }
             LANE -> json.decodeFromJsonElement(AutomationLane.serializer(), c.before!!).target.let { t -> p.automation.none { it.target == t } }
             LANE_SET -> json.decodeFromJsonElement(AutomationLane.serializer(), c.after!!).let { l -> p.automation.firstOrNull { it.target == l.target } == l }
@@ -757,6 +800,8 @@ object GuideActions {
             }
             field == LANE_TARGET || field == LANE -> return null  // the curves: see [stillAfter]
             field == PAD_PAN -> return p.drums.lanes.getOrNull(track.removePrefix("pad:").toInt())?.pan?.let(::JsonPrimitive)
+            field == SOUND_SET -> return p.soundAt(track)?.let { compact.encodeToJsonElement(InstrumentTrack.serializer(), it) }
+            field == NAME -> return p.instrumentAt(track)?.let { JsonPrimitive(it.name) }
             field == LAYERS -> return p.layersAt(track)?.let { compact.encodeToJsonElement(layerList, it) }
         }
         if (track.startsWith("inst:") && p.guideTracks().none { it.key == track }) return null
@@ -794,6 +839,11 @@ object GuideActions {
                 p.copy(song = p.song.mapIndexed { j, part -> if (j == i) part.copy(muted = muted) else part })
             }
             field == PAD_PAN -> p.copy(drums = p.drums.withPadPan(track.removePrefix("pad:").toInt(), float()))
+            field == SOUND_SET -> {
+                val t = p.instrumentAt(track) ?: return null
+                p.withTrack(compact.decodeFromJsonElement(InstrumentTrack.serializer(), value!!).withSoundOn(t))
+            }
+            field == NAME -> p.withTrack((p.instrumentAt(track) ?: return null).copy(name = (value as JsonPrimitive).content))
             field == LAYERS -> {
                 p.layersAt(track) ?: return null
                 val t = p.track(track.removePrefix("inst:").toInt())
@@ -842,6 +892,12 @@ object GuideActions {
     const val MONO_BASS = "monoBass"
     /** G3: an instrument track's layers ([com.pocketstudio.model.InstrumentTrack.layers]), as one setting. */
     const val LAYERS = "layers"
+    /** V2-391: an instrument track's own sound, as one setting ([withSoundEdit]). */
+    const val SOUND_SET = "sound"
+    /** V2-391: the name a track followed its new sound with. */
+    const val NAME = "name"
+    /** Sounds tried one after the other this close (ms) are one line of the history. */
+    const val SOUND_TRIES = 1_000L
     /** The « card » of the changes made by hand from a track's sheet ([withTrackEdit]): no card of the parcours. */
     const val SHEET = "sheet"
 }

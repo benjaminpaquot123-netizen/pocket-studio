@@ -1,1 +1,5 @@
-{}
+{
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "De laatste rij is niet leeg: maak de pads leeg om er minder te tonen.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "Niet minder dan %1$d pads: op pad %2$s staat een geluid.",
+  "Joué à %d BPM : cet essai garde son tempo.": "Gespeeld op %d BPM: deze poging houdt zijn tempo."
+}

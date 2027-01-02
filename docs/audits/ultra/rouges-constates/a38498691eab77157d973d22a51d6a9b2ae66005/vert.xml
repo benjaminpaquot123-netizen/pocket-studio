@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65PlainWordsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T17:37:53.271Z" hostname="vm" time="12.681">
+  <properties/>
+  <testcase name="theLevelUnderStreamingIsSaidAgainstIt" classname="com.pocketstudio.app.tuto.P65PlainWordsTest" time="7.136"/>
+  <testcase name="theMachinesAreExplainedOnceInACourse" classname="com.pocketstudio.app.tuto.P65PlainWordsTest" time="4.152"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -39,8 +39,8 @@ class C18tN8NamesTest {
     @Test
     fun aFrozenTracksNames() {
         val p = Project(song = listOf(SongPart()))
-        val clip = Freeze.frozen(p, 0, "f.wav", 2.0, long(40))!!
-        assertEquals(letters(40), Freeze.audioOf(clip, 0)!!.clip!!.name)
+        val clip = Freeze.frozen(p, 0, "f.wav", 2.0, long(PadSample.MAX_NAME))!!
+        assertEquals(letters(PadSample.MAX_NAME), Freeze.audioOf(clip, 0)!!.clip!!.name)
         val named = Freeze.frozen(p, 0, "f.wav", 2.0, long(track))!!
         assertEquals(letters(track), Freeze.audioOf(named, 0)!!.name)
     }

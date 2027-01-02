@@ -1,0 +1,79 @@
+# Paquet 57
+
+Branche `eq/paquet-57`, départ ce41f8d425f4c864aaaebeb8f88fcd93cf7cdf68 (code du paquet 56, CI 1255 verte). Tenu au fil de l'eau.
+
+## Départ
+- Les 16 têtes de la fiche sont celles des branches distantes (vérifié une par une).
+- Juge sur la base, sans résumé de self-test : **1175 écarts** (le résumé absent en compte un).
+
+| Lot | Tête reçue |
+|---|---|
+| P-55 | `f794d8c7cee4c54b0adc46b648ef40fe3ca6e0a1` |
+| P-47 | `0d5abb492a592e220abb249ec6e60092e3972fe8` |
+| P-44 | `c9d7cb613453f79c805df867be5529ade65857cd` |
+| P-58 | `731fa005c24812084d938644a1f0c4355fca087d` |
+| REP-GEL | `7532a51fc00bac5adec343ef11dfbbf95f9881fd` |
+| P-24 | `0381c0354ddcf932742b7eeb46a930e512559380` |
+| REP-GEL-2 | `6b6303a8c63d68112bb5ecf61ef209b74b69aecc` |
+| P-17 | `a95b3558246c40dee705dd2c50073ea97b96d3df` |
+| P-48 | `98e35f1341a702c847b6bc9d22d468f614a05034` |
+| P-25 | `1e1498897606a7e4022c1caa2c74edf33d43cbfd` |
+| P-23 | `74e4d41be205d3cecff2cb0d5eb7e0aa9b7193b8` |
+| P-20 | `db2024531fc9ba941cf4736e3dfacc8c6a984dac` |
+| P-26 | `3bd50bbd8a6292b4b5460c124da04adda0cb3e45` |
+| P-21 | `e2b3f5cb70b81e1d79717228e35f38773f37e551` |
+| P-65 | `3fe67fa722912432ea6fda821d7853e23231cc15` |
+| P-31 | `df640056a7120eb11df2fb68c4649452b5bd00a1` |
+
+## Ascendance constatée
+P-55 est dans P-47, lui dans P-44, lui dans P-58, lui dans REP-GEL. P-26, P-24, P-20, P-21 et P-65 partent de P-58 ; REP-GEL-2, P-17, P-48, P-25, P-31 et P-23 partent de REP-GEL. Aucun de ces onze n'en contient un autre.
+
+## Pré-vol de chaque lot seul sur la base de départ
+Les 16 sont refusés. Un refus n'est dit « dû aux bases » que s'il disparaît une fois les bases entrées.
+
+## Ordre
+Changé par rapport à la proposition de la fiche :
+1. P-55, P-47, P-44, P-58, REP-GEL : l'ordre de leur ascendance.
+2. P-24, REP-GEL-2, P-17, P-48, P-25, P-23 : hors de la zone du tuto.
+3. P-20, P-26, P-21, P-65 : le tuto et ses voisins, groupés.
+4. P-31 en queue, pour pouvoir le décrocher sans défaire les autres.
+
+## Relais
+Chaque lot reçoit la tête du relais d'avant, le premier celle du paquet. Conflits : seulement les quatre fichiers annoncés (`tuto-sweep/` pris du côté du paquet, union pour `garde-classes.txt`).
+
+Erreur à moi, réparée avant tout push : les seize premiers commits de relais, restés locaux, nommaient un modèle dans leur message, ce que la fiche interdit. Je les ai recréés avec les mêmes parents d'origine, le même contenu (arbre git identique, vérifié un par un) et un message propre. Les premiers tests et les premières relectures ont été lancés sur les anciens sha ; ils valent pour les nouveaux, à arbre identique :
+
+| Lot | Ancien sha local, jamais poussé | Relais |
+|---|---|---|
+| P-55 | `f544a4b192` | `c62f115a16` |
+| P-47 | `6a5dc2fff4` | `65a8ce4bbe` |
+| P-44 | `41bcbb62ff` | `7c057bbb47` |
+| P-58 | `7b17e9ec9f` | `ac164bb83a` |
+| REP-GEL | `c6739276d6` | `1cee32a3c8` |
+| P-24 | `5d13e48384` | `8142ed010a` |
+| REP-GEL-2 | `8717a8039a` | `a66269450c` |
+| P-17 | `cfe2738232` | `2367bf5667` |
+| P-48 | `41eb997c1a` | `a480c0068f` |
+| P-25 | `c8f8a874ed` | `92c2d079ad` |
+| P-23 | `19879eebaa` | `f455b39889` |
+| P-20 | `405f1908e6` | `50875b55ca` |
+| P-26 | `d6caa14750` | `57b2d115ba` |
+| P-21 | `8d922aa033` | `c8383a1c83` |
+| P-65 | `cd16e4e535` | `28f75f003e` |
+| P-31 | `d0a6054ed3` | `5f54083094` |
+
+Seize relectures neuves de fusion : 0 bloquant, 0 grave pour chacune. Leur texte est dans la relecture de chaque lot, section « Relais du paquet 57 ». Mineurs à reprendre un jour : deux façons de nommer un pad (« pad live 1 » et « pad A1 ») ; ↶ sans mot pour la chanson Remix retirée ; un bout nommé en français brut dans la bibliothèque ; `LivePadsActions.cut` non branché (P-20, dit partiel) ; `clipPreviewInSteps` sans appelant ; un commentaire périmé de `C18t85GelTest`.
+
+## P-31
+Relu en entier par un relecteur neuf, sans la conclusion attendue ni l'ancienne relecture : 0 bloquant, 0 grave, six mineurs, dont S-76-4 tenu en partie seulement (le son coché suit les « récents », communs à tous les pads) et un rapport imprécis sur la lecture des `pack.json` à partir de 200 étoiles.
+
+## Rouges annoncés, premier passage
+Joué une fois sur l'arbre de `5f54083094` (les seize lots) : `I18nCatalogTest` 13 sur 13 verts ; 74 tests de l'appli, 5 rouges, 2 sautés (les deux `drive`, qui demandent un tour de sièges). Les autres classes annoncées sont vertes. Origine cherchée dans l'historique, pas par un rejeu sur le commit et son parent :
+
+| Rouge | Cause | Commit, lot |
+|---|---|---|
+| `P44OpeningTest#aPadTooBigForTheMemoryIsNotSaidUnreadable` | le mot attendu manque ; remède de la fiche à essayer | P-44 |
+| `Coquille2SeatTest#p6_aTakeInABrickIsCountedAtTheLengthHeard` | la barre dit « mesure 4.1/4 » (le temps en plus), le test ne lit que « 4/4 » | `28ef308ebc`, REP-GEL |
+| `PieceSheetTest#deletingAPieceASongUsesTakesNothingOutOfTheSong` | l'écran dit « Pad A5 du Live », le test attend « Pad 5 » | `294391375a`, REP-GEL |
+| `CountWordsTest#everyCountHasItsFormsInEveryLanguage` | dix pluriels absents en polonais et en arabe | `f38aa9f7f0` et `8cc94bff79`, P-44 |
+| `CountWordsTest#aCountedWordGoesThroughThePluralRule` | `LivePadsCard.kt:130`, « Pas moins de %1$d pads » | `997dc4b268`, P-20 |

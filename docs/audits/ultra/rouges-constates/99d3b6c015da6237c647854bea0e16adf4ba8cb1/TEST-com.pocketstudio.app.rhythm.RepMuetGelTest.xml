@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.rhythm.RepMuetGelTest" tests="18" skipped="0" failures="6" errors="0" timestamp="2027-01-02T08:35:43.009Z" hostname="vm" time="68.02">
+  <properties/>
+  <testcase name="control_aFrozenTrackNotCutIsHeardInTheLive" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="4.966"/>
+  <testcase name="aFrozenTrackCutStaysSilentInATakeAndAfterIt" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.159"/>
+  <testcase name="aCutTrackThawedStaysSilentThenObeysItsOwnSwitch" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.25"/>
+  <testcase name="aFrozenTrackAloneIsNeverShownCutInTheLive" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="10.068">
+    <failure message="java.lang.AssertionError: frozen, alone, shown as heard expected:&lt;(true, false)&gt; but was:&lt;(false, false)&gt;" type="java.lang.AssertionError">java.lang.AssertionError: frozen, alone, shown as heard expected:&lt;(true, false)&gt; but was:&lt;(false, false)&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.assertShownAsHeard(RepMuetGelTest.kt:267)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.aFrozenTrackAloneIsNeverShownCutInTheLive(RepMuetGelTest.kt:293)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.AssertionError: RepMuetGelTest.aFrozenTrackAloneIsNeverShownCutInTheLive leaves the app's work running to the test after it (10 s given; the main looper's stopped): main: RvmLiveLaunchKt$watchLaunches$1.invokeSuspend:246
+		at com.pocketstudio.app.human.BenchPristine.afterAnOrdinaryTest(BenchPristine.kt:173)
+		at com.pocketstudio.app.StrictTestApplication.afterTest(StrictTestApplication.kt:44)
+		at org.robolectric.DefaultTestLifecycle.afterTest(DefaultTestLifecycle.java:41)
+		at org.robolectric.RobolectricTestRunner.afterTest(RobolectricTestRunner.java:350)
+		at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:461)
+		... 14 more
+</failure>
+  </testcase>
+  <testcase name="theLiveColumnOfACutFrozenTrackGivesItsSoundBack" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="10.078">
+    <failure message="java.lang.AssertionError: M on the cut column, heard (frozen, other) expected:&lt;(true, true)&gt; but was:&lt;(false, true)&gt;" type="java.lang.AssertionError">java.lang.AssertionError: M on the cut column, heard (frozen, other) expected:&lt;(true, true)&gt; but was:&lt;(false, true)&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.assertShownAsHeard(RepMuetGelTest.kt:266)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.theLiveColumnOfACutFrozenTrackGivesItsSoundBack(RepMuetGelTest.kt:324)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.AssertionError: RepMuetGelTest.theLiveColumnOfACutFrozenTrackGivesItsSoundBack leaves the app's work running to the test after it (10 s given; the main looper's stopped): main: RvmLiveLaunchKt$watchLaunches$1.invokeSuspend:246
+		at com.pocketstudio.app.human.BenchPristine.afterAnOrdinaryTest(BenchPristine.kt:173)
+		at com.pocketstudio.app.StrictTestApplication.afterTest(StrictTestApplication.kt:44)
+		at org.robolectric.DefaultTestLifecycle.afterTest(DefaultTestLifecycle.java:41)
+		at org.robolectric.RobolectricTestRunner.afterTest(RobolectricTestRunner.java:350)
+		at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:461)
+		... 14 more
+</failure>
+  </testcase>
+  <testcase name="aFrozenTrackGivenItsSoundBackIsHeardAtOnceInTheLive" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.237"/>
+  <testcase name="theLiveColumnGivenBackNeverLetsTheCutTrackOut" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="10.062">
+    <failure message="java.lang.AssertionError: heard for a moment expected:&lt;false&gt; but was:&lt;true&gt;" type="java.lang.AssertionError">java.lang.AssertionError: heard for a moment expected:&lt;false&gt; but was:&lt;true&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.theLiveColumnGivenBackNeverLetsTheCutTrackOut(RepMuetGelTest.kt:388)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: org.robolectric.android.internal.AndroidTestEnvironment$UnExecutedRunnablesException: Main looper has queued unexecuted runnables. This might be the cause of the test failure. You might need a shadowOf(Looper.getMainLooper()).idle() call.
+	Suppressed: java.lang.AssertionError: RepMuetGelTest.theLiveColumnGivenBackNeverLetsTheCutTrackOut leaves the app's work running to the test after it (10 s given; the main looper's stopped): main: RvmLiveLaunchKt$watchLaunches$1.invokeSuspend:246
+		at com.pocketstudio.app.human.BenchPristine.afterAnOrdinaryTest(BenchPristine.kt:173)
+		at com.pocketstudio.app.StrictTestApplication.afterTest(StrictTestApplication.kt:44)
+		at org.robolectric.DefaultTestLifecycle.afterTest(DefaultTestLifecycle.java:41)
+		at org.robolectric.RobolectricTestRunner.afterTest(RobolectricTestRunner.java:350)
+		at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:461)
+		... 14 more
+</failure>
+  </testcase>
+  <testcase name="anotherTrackAloneSilencesTheFrozenOneInTheLive" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.238"/>
+  <testcase name="theLiveColumnOfAFrozenTrackAloneCutsIt" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="10.053">
+    <failure message="java.lang.AssertionError: M on the column alone, heard (frozen, other) expected:&lt;(false, false)&gt; but was:&lt;(true, true)&gt;" type="java.lang.AssertionError">java.lang.AssertionError: M on the column alone, heard (frozen, other) expected:&lt;(false, false)&gt; but was:&lt;(true, true)&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.assertShownAsHeard(RepMuetGelTest.kt:266)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.theLiveColumnOfAFrozenTrackAloneCutsIt(RepMuetGelTest.kt:343)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.AssertionError: RepMuetGelTest.theLiveColumnOfAFrozenTrackAloneCutsIt leaves the app's work running to the test after it (10 s given; the main looper's stopped): main: RvmLiveLaunchKt$watchLaunches$1.invokeSuspend:246
+		at com.pocketstudio.app.human.BenchPristine.afterAnOrdinaryTest(BenchPristine.kt:173)
+		at com.pocketstudio.app.StrictTestApplication.afterTest(StrictTestApplication.kt:44)
+		at org.robolectric.DefaultTestLifecycle.afterTest(DefaultTestLifecycle.java:41)
+		at org.robolectric.RobolectricTestRunner.afterTest(RobolectricTestRunner.java:350)
+		at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:461)
+		... 14 more
+</failure>
+  </testcase>
+  <testcase name="aFrozenTrackSavedCutStaysSilentWhenILaunchAPad" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.047"/>
+  <testcase name="theLiveColumnGivenBackDoesNotUndoTheCut" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.053"/>
+  <testcase name="aTrackCutBeforeItsFreezeThenGivenBackIsNotShownCutInTheLive" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="10.055">
+    <failure message="java.lang.AssertionError: given back, shown as heard expected:&lt;(true, true)&gt; but was:&lt;(false, true)&gt;" type="java.lang.AssertionError">java.lang.AssertionError: given back, shown as heard expected:&lt;(true, true)&gt; but was:&lt;(false, true)&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.assertShownAsHeard(RepMuetGelTest.kt:267)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.aTrackCutBeforeItsFreezeThenGivenBackIsNotShownCutInTheLive(RepMuetGelTest.kt:310)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.AssertionError: RepMuetGelTest.aTrackCutBeforeItsFreezeThenGivenBackIsNotShownCutInTheLive leaves the app's work running to the test after it (10 s given; the main looper's stopped): main: RvmLiveLaunchKt$watchLaunches$1.invokeSuspend:246
+		at com.pocketstudio.app.human.BenchPristine.afterAnOrdinaryTest(BenchPristine.kt:173)
+		at com.pocketstudio.app.StrictTestApplication.afterTest(StrictTestApplication.kt:44)
+		at org.robolectric.DefaultTestLifecycle.afterTest(DefaultTestLifecycle.java:41)
+		at org.robolectric.RobolectricTestRunner.afterTest(RobolectricTestRunner.java:350)
+		at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:461)
+		... 14 more
+</failure>
+  </testcase>
+  <testcase name="aTrackFrozenCutByAnOlderVersionIsGivenBackByItsLiveColumn" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.225"/>
+  <testcase name="aTrackCutBeforeItsFreezeIsHeardOnceItsSoundIsGivenBack" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.208"/>
+  <testcase name="theLiveColumnOfAThawedTrackSaysWhatIsHeard" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.212"/>
+  <testcase name="aFrozenTrackCutInTheMixStaysSilentWhenILaunchAPad" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.22"/>
+  <testcase name="theLiveColumnOfAFrozenTrackSaysWhatIsHeard" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="10.047">
+    <failure message="java.lang.AssertionError: frozen, cut, shown as heard expected:&lt;(false, true)&gt; but was:&lt;(true, true)&gt;" type="java.lang.AssertionError">java.lang.AssertionError: frozen, cut, shown as heard expected:&lt;(false, true)&gt; but was:&lt;(true, true)&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.assertShownAsHeard(RepMuetGelTest.kt:267)
+	at com.pocketstudio.app.rhythm.RepMuetGelTest.theLiveColumnOfAFrozenTrackSaysWhatIsHeard(RepMuetGelTest.kt:279)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.AssertionError: RepMuetGelTest.theLiveColumnOfAFrozenTrackSaysWhatIsHeard leaves the app's work running to the test after it (10 s given; the main looper's stopped): main: RvmLiveLaunchKt$watchLaunches$1.invokeSuspend:246
+		at com.pocketstudio.app.human.BenchPristine.afterAnOrdinaryTest(BenchPristine.kt:173)
+		at com.pocketstudio.app.StrictTestApplication.afterTest(StrictTestApplication.kt:44)
+		at org.robolectric.DefaultTestLifecycle.afterTest(DefaultTestLifecycle.java:41)
+		at org.robolectric.RobolectricTestRunner.afterTest(RobolectricTestRunner.java:350)
+		at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:461)
+		... 14 more
+</failure>
+  </testcase>
+  <testcase name="theFrozenTrackAloneIsTheOnlyOneHeardInTheLive" classname="com.pocketstudio.app.rhythm.RepMuetGelTest" time="0.229"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

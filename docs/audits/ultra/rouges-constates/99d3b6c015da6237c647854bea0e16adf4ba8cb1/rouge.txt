@@ -1,0 +1,3 @@
+parent: 78b0da198759dc48938e54dffa983a0c35068212
+test: RepMuetGelTest#theLiveColumnOfAFrozenTrackSaysWhatIsHeard
+rejoué : 2027-01-02, gradle-file.sh, la classe entière : 18 tests, 6 rouges, tous neufs : « frozen, cut, shown as heard expected:<(false, true)> but was:<(true, true)> »

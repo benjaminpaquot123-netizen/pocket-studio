@@ -37,7 +37,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.AlertDialog
@@ -228,6 +230,15 @@ private fun TitleWithButton(title: @Composable (Modifier) -> Unit, button: @Comp
 /** V2-319: whether the song being made is « Mon premier morceau », made with the Guide (kept by AppRoot). */
 internal object WizardWithGuide { var on by mutableStateOf(false) }
 
+/** V2-319: « Mon premier morceau » was chosen with the Guide. */
+@Composable
+private fun WithGuideWords() {
+    if (WizardWithGuide.on) Text(
+        tr("Le Guide t'accompagne : il t'attend dès que ton morceau est prêt."),
+        style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("wizard_with_guide"),
+    )
+}
+
 @Composable
 private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions: WizardActions) {
     val style = ui.style
@@ -249,11 +260,7 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                         if (style == null) tr("Étape 1 : choisis un style") else tr("Étape %d sur %d", ui.step + 1, total) + " · ${tr(style.name)}",
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("wizard_step"),
                     )
-                    // V2-319: « Mon premier morceau » was chosen with the Guide.
-                    if (WizardWithGuide.on) Text(
-                        tr("Le Guide t'accompagne : il t'attend dès que ton morceau est prêt."),
-                        style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("wizard_with_guide"),
-                    )
+                    if (!searchAtTop) WithGuideWords()
                 }
                 if (searchAtTop && ui.current == StarterWizard.Step.Style) {
                     IconButton(
@@ -321,6 +328,9 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                     .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                // REP-PAQUET-57: in larger text they scroll with the page, on its whole width: in the header that stays,
+                // they pushed the styles off the screen.
+                if (searchAtTop) WithGuideWords()
                 // The details are for whoever wants them: the advised choices are already made.
                 // Lot 2: a real button (a thin orange link was missed by every beginner). Benjamin
                 // (2026-11-04): at the top of the step, far from « Suivant » (once just above it, one
@@ -439,6 +449,23 @@ private fun StepProgress(step: Int, total: Int) {
     }
 }
 
+/** Brings [content] whole on the screen once the fold it stands in has finished opening (it slides until then). */
+@Composable
+private fun RevealOnceOpen(content: @Composable () -> Unit) {
+    val whole = remember { BringIntoViewRequester() }
+    var top by remember { mutableStateOf(0f) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        var last = Float.NaN
+        var since = 0L
+        var still = false
+        while (!still) androidx.compose.runtime.withFrameNanos { now ->
+            if (top != last) { last = top; since = now } else still = now - since > 100_000_000
+        }
+        whole.bringIntoView()
+    }
+    Box(Modifier.bringIntoViewRequester(whole).onGloballyPositioned { top = it.positionInRoot().y }) { content() }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StyleStep(
@@ -504,7 +531,15 @@ private fun StyleStep(
     if (query.isBlank()) {
         val style = chosen?.let { StarterWizard.style(it) }
         val family = style?.let { s -> chosenIn?.takeIf { f -> stylesIn(f).any { it.id == s.id } } ?: s.family }
-        StyleFamiliesIn("wizard", card, open = setOfNotNull(family), calm = com.pocketstudio.app.settings.observedSettings().simpleMode) { gone ->
+        // REP-PAQUET-57: in larger text, a family opened by a touch shows its first style whole (it opened under the screen's
+        // edge). Not the one already open when the page comes.
+        var here by remember { mutableStateOf(false) }
+        androidx.compose.runtime.LaunchedEffect(Unit) { androidx.compose.runtime.withFrameNanos {}; here = true }
+        val shownCard: @Composable (StarterWizard.Style, String) -> Unit = { s, f ->
+            val reveal = remember { searchAtTop && here && s.id == stylesIn(f).first().id }
+            if (reveal) RevealOnceOpen { card(s, f) } else card(s, f)
+        }
+        StyleFamiliesIn("wizard", shownCard, open = setOfNotNull(family), calm = com.pocketstudio.app.settings.observedSettings().simpleMode) { gone ->
             // V2-122: the excerpt of a style folded away stops, its ■ is out of sight. Asked again, it stops, and what
             // was playing or being prepared beside it too: one call only, a second would start the other one.
             listOfNotNull(listening.playing, listening.preparing)

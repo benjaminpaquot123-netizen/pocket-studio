@@ -1,0 +1,17 @@
+rejoué sur 8181abb099169988321132a73bb5a9fc4b5a65a3
+ name="com.pocketstudio.app.remix.P48CutScreenTest" tests="11" failures="2" errors="0"
+<testcase name="attacksNotFoundAreStillSaidOnComingBack"
+<failure message="java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains 'Aucune coupe trouvée' (ignoreCase: false) as substring)&#10;Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'cut_message')&#10;
+<testcase name="firstCutsFoundOnceTheStemWasLeftAreThereOnComingBack"
+<failure message="java.lang.AssertionError: looked for again expected:&lt;1&gt; but was:&lt;2&gt;
+ name="com.pocketstudio.app.remix.P48UpdateTest" tests="9" failures="2" errors="0"
+<testcase name="severalPiecesCutShortAreSaidTogether"
+<failure message="org.junit.ComparisonFailure: expected:&lt;L'[envoi a été interrompu] : tes bouts ne sont...&gt; but was:&lt;L'[appli s'est fermée pendant l'envoi] : tes bouts ne sont...&gt;
+--
+<testcase name="aSendCutShortByTheAppClosingIsSaidOnOpeningAgain"
+<failure message="org.junit.ComparisonFailure: expected:&lt;L'[envoi a été interrompu] : le son n'est pas ...&gt; but was:&lt;L'[appli s'est fermée pendant l'envoi] : le son n'est pas ...&gt;
+ name="com.pocketstudio.app.ui.P48RemixPageTest" tests="2" failures="2" errors="0"
+<testcase name="theRemixPageSaysTheSendCutShort"
+<failure message="java.lang.AssertionError: expected:&lt;L'envoi a été interrompu : le son n'est pas posé. Envoie-le à nouveau.&gt; but was:&lt;null&gt;
+<testcase name="aSendFromTheWorkshopLeavesItsMarkUntilItLands"
+<failure message="java.lang.AssertionError: nothing will tell the send was cut short

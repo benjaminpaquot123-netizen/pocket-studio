@@ -76,12 +76,9 @@ import kotlinx.coroutines.launch
  * (the tutorial's step) matched no library sound: the tab fell to the engine's name (« Melodi Synth », « Mélodie
  * Plaits »). The library sound it still is but for at most [TURNED_KNOBS] settings names it; a fresh track's is as before.
  */
-internal fun trackSoundName(t: com.pocketstudio.model.InstrumentTrack): String {
-    val exact = com.pocketstudio.model.guide.GuideSheets.soundName(t)
-    if (exact != t.soundLabel || t.instrument != null) return exact
-    val near = nearLibrarySound(t)?.takeIf { it.second <= TURNED_KNOBS }?.first
-    return near?.let { tr(it) } ?: exact
-}
+internal fun trackSoundName(t: com.pocketstudio.model.InstrumentTrack): String =
+    // V2-396: one rule, the Guide's own sheets use it too.
+    com.pocketstudio.model.guide.GuideSheets.tabSoundName(t)
 
 /** How many settings differ between two sounds. */
 internal fun turnedKnobs(a: List<Float>, b: List<Float>): Int = a.zip(b).count { (x, y) -> kotlin.math.abs(x - y) > 1e-4f }

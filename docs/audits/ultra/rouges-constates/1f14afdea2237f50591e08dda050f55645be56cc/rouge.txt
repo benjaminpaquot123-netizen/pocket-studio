@@ -1,0 +1,4 @@
+parent: 990a5bd1a2d21e04a14a380ae2dbfde3efc80998
+test: P23WorkshopTest#aPieceIsFoundByItsNameInTheHalfSheet
+rejoué : 2027-01-01, sur le commit 990a5bd1a2d21e04a14a380ae2dbfde3efc80998 lui-même, gradle-file.sh, les classes P23 entières : 4 tests 1 red
+P23WorkshopTest#aPieceIsFoundByItsNameInTheHalfSheet : « java.lang.AssertionError: no search in « Mes bouts » »

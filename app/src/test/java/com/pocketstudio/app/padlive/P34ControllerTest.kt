@@ -55,7 +55,7 @@ class P34ControllerTest {
     @Test
     fun aPadOfAControllerCutsTheOthersOfItsGroup() {
         val vm = vm(setOf(0, 2, 3))
-        assertEquals("Pad live 2", rhythmKnobHost(vm).act(ControllerAction.LivePad(1, 0.8f)))
+        assertEquals("Pad A2", rhythmKnobHost(vm).act(ControllerAction.LivePad(1, 0.8f)))
         assertEquals("the loop and the hit of its group cut, then itself", listOf(0, 3, 1), touched)
     }
 

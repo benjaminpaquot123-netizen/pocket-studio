@@ -1,0 +1,3 @@
+parent: 51c7e9006cfc451387618e9a74b689ed10975195
+test: RepGelAcidTest#theLastNotesOfAPartTakenAwayAreNotTransposed, RepGelAcidTest#undoneAsACellStartsLeavesItsOwnLine
+rejoué : 2027-01-01, arbre propre à 51c7e9006cfc451387618e9a74b689ed10975195 (le commit « rouge: »), gradle-file.sh, la classe entière : 3 tests, 2 rouges, java.lang.AssertionError: the base under the last notes expected:<36> but was:<37>

@@ -35,23 +35,38 @@ internal fun RhythmViewModel.liveNoteOffBody(id: Int, pitch: Int) {
 
 /**
  * A key down (on the Live page's keys or a MIDI keyboard, already sounding) into what records
- * it: the cell recording of its track, the performance take.
+ * it: the cell recording of its track, the performance take. S-80-2: another key already holds
+ * the same note: that one is written up to here, this one goes on until the last of them is let go.
  */
 internal fun RhythmViewModel.liveNoteTaken(id: Int, pitch: Int, velocity: Float) {
-    if (_cellRecording.value?.key == com.pocketstudio.model.SongPart.inst(id)) cellHeld[liveKey(id, pitch)] = LiveHeld(playedClock(), velocity)
+    if (_cellRecording.value?.key == com.pocketstudio.model.SongPart.inst(id)) holdInCell(id, pitch, velocity)
     // C18T-80: the take's first beat may be there before the 100 ms watch saw it.
     if (_take.value is com.pocketstudio.app.live.TakeUi.Armed) tickPerformance()
     val t = performance ?: return
     val at = takePosition()
     when (_take.value) {
-        is com.pocketstudio.app.live.TakeUi.Recording -> liveKeysHeld[liveKey(id, pitch)] = LiveHeld(at, velocity)
+        is com.pocketstudio.app.live.TakeUi.Recording -> {
+            liveKeysHeld.remove(liveKey(id, pitch))?.let { endLiveNote(id, pitch, it, at) }
+            liveKeysHeld[liveKey(id, pitch)] = LiveHeld(at, velocity)
+        }
         is com.pocketstudio.app.live.TakeUi.Armed -> if (at >= t.start - LIVE_EARLY_STEPS) liveKeysHeld[liveKey(id, pitch)] = LiveHeld(at, velocity, early = true)
         else -> Unit
     }
 }
 
+/** A note pressed into the cell recording; the same one still held there is written up to now (S-80-2). */
+private fun RhythmViewModel.holdInCell(id: Int, pitch: Int, velocity: Float) {
+    val now = playedClock()
+    cellHeld.put(liveKey(id, pitch), LiveHeld(now, velocity))?.let { cellNoteEnded(id, pitch, it, now) }
+}
+
+/** S-80-2: another key of the track played still holds this note: the memory of what is played knows it. */
+private fun RhythmViewModel.twinKeyDown(id: Int, pitch: Int): Boolean =
+    id == track && played.notesSince(id, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY).any { it.pitch == pitch && it.length.isInfinite() }
+
 internal fun RhythmViewModel.liveNoteReleased(id: Int, pitch: Int) {
     if (liveKey(id, pitch) in played.pedalled) return  // C18-remix-106: the pedal holds it, up to [pedalUp]
+    if ((cellHeld.containsKey(liveKey(id, pitch)) || liveKeysHeld.containsKey(liveKey(id, pitch))) && twinKeyDown(id, pitch)) return
     cellHeld.remove(liveKey(id, pitch))?.let { h -> cellNoteEnded(id, pitch, h, playedClock()) }
     val held = liveKeysHeld.remove(liveKey(id, pitch)) ?: return
     endLiveNote(id, pitch, held, takePosition())
@@ -68,14 +83,15 @@ internal fun RhythmViewModel.endLiveNote(id: Int, pitch: Int, held: LiveHeld, to
 
 /** Step 7b: a key of Live › Notes while a 303 cell records: it sounds on the 303 and goes into the cell. */
 internal fun RhythmViewModel.acidKeyOn(pitch: Int, velocity: Float) {
-    acidKeys.remove(pitch); acidKeys += pitch
+    acidKeys += pitch
     if (NativeEngine.isAvailable) NativeEngine.acidLiveNote(pitch, velocity)
-    cellHeld[liveKey(LiveCells.ACID_TRACK, pitch)] = LiveHeld(playedClock(), velocity)
+    holdInCell(LiveCells.ACID_TRACK, pitch, velocity)
 }
 
 /** A key let go on the 303 (false: not one of its keys): the one still held under it sounds again, sliding. */
 internal fun RhythmViewModel.acidKeyOff(pitch: Int): Boolean {
     if (!acidKeys.remove(pitch)) return false
+    if (pitch in acidKeys) return true  // S-80-2: another key still holds the same note
     if (NativeEngine.isAvailable) NativeEngine.acidLiveNote(acidKeys.lastOrNull() ?: -1)
     cellHeld.remove(liveKey(LiveCells.ACID_TRACK, pitch))?.let { h -> cellNoteEnded(LiveCells.ACID_TRACK, pitch, h, playedClock()) }
     return true

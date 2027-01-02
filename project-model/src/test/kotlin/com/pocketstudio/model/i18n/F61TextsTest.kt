@@ -25,7 +25,7 @@ class F61TextsTest {
         assertTrue(sentence, sentence.contains("sul pad 3"))
         val bad = Regex("""(?i)\b(su|di|a|da|in|per) (il|lo|la|i|gli|le)\b""")
         val shown = listOf(
-            target, tr("le pad live %d", 3), tr("le pad %s", "B1"), tr("la piste « %s »", "Basse"), tr("la brique %s", "A"),
+            target, tr("le pad %s", "B1"), tr("la piste « %s »", "Basse"), tr("la brique %s", "A"),
         ).flatMap { listOf(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", it), tr("Pour %s", it)) }
         shown.forEach { assertFalse(it, bad.containsMatchIn(it)) }
         assertEquals("Sposta l'effetto in su", tr("Monter l'effet"))

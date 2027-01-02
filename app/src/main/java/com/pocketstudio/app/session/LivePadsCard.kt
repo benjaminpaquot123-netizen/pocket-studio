@@ -117,7 +117,18 @@ class LivePadsActions(
     /** « Enregistrer »: the microphone onto this pad until [stopRecord] (null: not offered). */
     val record: ((Int) -> Unit)? = null,
     val stopRecord: () -> Unit = {},
+    /** V1-140: silences a hit that left with the finger, when the same touch opens the pad's settings (null: only one still waiting is taken back). */
+    val cut: ((Int) -> Unit)? = null,
 )
+
+/** V2-335: why the pads cannot be fewer: the next smaller size would hide a sound (null: nothing to explain). */
+internal fun whyNotFewer(pads: LivePads): String? =
+    if (pads.size > LivePads.SIZES.first() && pads.stepped(-1) == pads.size) tr("La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.") else null
+
+/** V2-335: the card shows every size at once: the smallest one left, and the pad that keeps the others greyed. */
+private fun whyGreyed(pads: LivePads): String? = whyNotFewer(pads) ?: LivePads.SIZES.filter { it < pads.size }.takeIf { s -> s.any { it < pads.used } }?.let { s ->
+    tr("Pas moins de %1\$d pads : le pad %2\$s a un son.", s.firstOrNull { it >= pads.used } ?: pads.size, com.pocketstudio.app.padlive.padName(pads.used - 1))
+}
 
 /** A pad's length in the project's bars, in Pad Live's words (« 1 mes. », « 3 temps » when it is not whole bars). */
 private fun beatsLabel(beats: Int, beatsPerBar: Int): String {
@@ -179,6 +190,9 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
                     modifier = Modifier.testTag("live_size_$size"),
                 )
             }
+        }
+        whyGreyed(ui.pads)?.let {
+            Text(it, Modifier.testTag("live_pads_why"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
         (0 until ui.pads.size step 4).forEach { start ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -364,8 +378,15 @@ private val EDITOR_BUTTON = androidx.compose.foundation.layout.PaddingValues(hor
 internal fun ClearPadButton(pad: Int, modifier: Modifier, clear: () -> Unit) {
     var asked by androidx.compose.runtime.remember(pad) { androidx.compose.runtime.mutableStateOf(false) }
     val tint = if (asked) Neon.RedText else androidx.compose.ui.graphics.Color.Unspecified
-    OutlinedButton(onClick = { if (asked) { asked = false; clear() } else asked = true }, modifier = modifier) {
-        Icon(Icons.Filled.Delete, contentDescription = null, tint = if (asked) Neon.RedText else androidx.compose.material3.LocalContentColor.current)
-        com.pocketstudio.ui.FitText(" " + if (asked) tr("Vider ?") else tr("Vider"), style = MaterialTheme.typography.labelLarge, color = tint)
+    OutlinedButton(onClick = { if (asked) { asked = false; clear() } else asked = true }, modifier = modifier, contentPadding = SHEET_BUTTON_PADDING) {
+        Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(18.dp), tint = if (asked) Neon.RedText else androidx.compose.material3.LocalContentColor.current)
+        SheetButtonWord(if (asked) tr("Vider ?") else tr("Vider"), tint)
     }
 }
+
+/** The word of a button beside its icon in a pad's sheet: three buttons a row, whole (« Régler » was left out, its icon alone). */
+@Composable
+internal fun SheetButtonWord(word: String, tint: androidx.compose.ui.graphics.Color = androidx.compose.ui.graphics.Color.Unspecified) =
+    com.pocketstudio.ui.FitText(word, Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelLarge, color = tint)
+
+internal val SHEET_BUTTON_PADDING = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 8.dp)

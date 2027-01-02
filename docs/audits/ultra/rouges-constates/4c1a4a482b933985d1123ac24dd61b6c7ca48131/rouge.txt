@@ -1,0 +1,3 @@
+parent: 9aeee8caccfcd1d1c629e809e7b65736a9c7f12e
+test: P20BigPadsEmptyTest#anEmptyBigPadOpensTheChoiceOfASound
+rejoué : 2027-01-01, arbre au commit 9aeee8caccfcd1d1c629e809e7b65736a9c7f12e, gradle-file.sh, la classe entière : 2 tests, 1 rouge : anEmptyBigPadOpensTheChoiceOfASound : « java.lang.AssertionError: expected:<[5]> but was:<[]> »

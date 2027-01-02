@@ -1,0 +1,3 @@
+rejoué sur 2b2006bb361bcfa83631ad577e0ef762860bc929 (parent de 5007bcc6f4f8de1d8479a5381767d48b7b74500a) : :app:testDebugUnitTest --tests *.P17NoNotesYetTest
+vert  P17NoNotesYetTest#aPartWithNotesSaysTheyGaveTheChords
+ROUGE P17NoNotesYetTest#anEmptyPartSaysItHasNoNotesYet : java.lang.AssertionError: [A  ·  trouvés dans tes notes]

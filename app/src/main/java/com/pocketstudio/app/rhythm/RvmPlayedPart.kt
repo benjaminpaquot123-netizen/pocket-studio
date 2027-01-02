@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import kotlinx.coroutines.flow.MutableStateFlow
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
@@ -105,20 +106,30 @@ internal fun RhythmViewModel.playFromNow(): Int = _playFrom.value.takeIf { it in
 internal suspend fun RhythmViewModel.pollPositionBody() {
     if (!NativeEngine.isAvailable) return
     while (true) {
-        _playBar.value = barNow()
+        val step = heardStep()
+        val spb = project.value.stepsPerBar.coerceAtLeast(1)
+        playedBeat.value = if (step < 0) -1 else step % spb / 4
+        _playBar.value = if (step < 0) -1 else step / spb
         awaitMovingStep(every = 4)
     }
 }
 
-internal fun RhythmViewModel.barNow(): Int {
+/** S-n7-5: the beat of [RhythmViewModel.playBar] (from 0, -1: not known), kept up to date with it. */
+internal val RhythmViewModel.playedBeat: MutableStateFlow<Int>
+    get() = synchronized(playedBeats) { playedBeats.getOrPut(this) { MutableStateFlow(-1) } }
+private val playedBeats = java.util.WeakHashMap<RhythmViewModel, MutableStateFlow<Int>>()
+
+internal fun RhythmViewModel.barNow(): Int = heardStep().let { if (it < 0) -1 else it / project.value.stepsPerBar.coerceAtLeast(1) }
+
+/** The step heard now, in the song or in the part that loops; -1: stopped, or not known yet. */
+private fun RhythmViewModel.heardStep(): Int {
     if (!_transport.value.playing) return -1
     val p = project.value
-    val spb = p.stepsPerBar.coerceAtLeast(1)
-    if (_sessionUi.value.songIndex >= 0) return NativeEngine.songStep().let { if (it < 0) -1 else it / spb }
+    if (_sessionUi.value.songIndex >= 0) return NativeEngine.songStep().coerceAtLeast(-1)
     val steps = NativeEngine.absoluteStep()
     if (steps < 0) return -1
     // Tour 6, P6: the bar in what is heard, the scene's audio bricks included ([heardSceneSteps]).
-    return steps % p.heardSceneSteps(heardScene ?: p.scene).coerceAtLeast(1) / spb
+    return steps % p.heardSceneSteps(heardScene ?: p.scene).coerceAtLeast(1)
 }
 
 /**

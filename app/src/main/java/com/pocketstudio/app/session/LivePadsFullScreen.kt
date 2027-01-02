@@ -58,6 +58,7 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -93,6 +94,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -299,17 +302,19 @@ private fun PadChooser(
                         androidx.compose.material3.OutlinedButton(
                             onClick = { close(); leave(); actions.edit(pad) },
                             modifier = Modifier.weight(1f).testTag("live_chooser_settings"),
+                            contentPadding = SHEET_BUTTON_PADDING,
                         ) {
-                            Icon(Icons.Filled.Tune, contentDescription = null)
-                            Text(" " + tr("Régler"), maxLines = 1)
+                            Icon(Icons.Filled.Tune, contentDescription = null, modifier = Modifier.size(18.dp))
+                            SheetButtonWord(tr("Régler"))
                         }
                         // Step 7e: the pad's sound for every project.
                         androidx.compose.material3.OutlinedButton(
                             onClick = { actions.keep(pad); close() },
                             modifier = Modifier.weight(1f).testTag("live_chooser_keep"),
+                            contentPadding = SHEET_BUTTON_PADDING,
                         ) {
-                            Icon(Icons.Filled.BookmarkAdd, contentDescription = null)
-                            Text(" " + tr("Garder"), maxLines = 1)
+                            Icon(Icons.Filled.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+                            SheetButtonWord(tr("Garder"))
                         }
                         ClearPadButton(pad, Modifier.weight(1f).testTag("live_chooser_clear")) { actions.clear(pad); close() }
                     }
@@ -347,10 +352,15 @@ private fun PadsHeader(ui: LivePadsUi, actions: LivePadsActions) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // C18T-36 (C18-langues-08): whole down to « changer », at 130 % too.
+        // V2-335: « − » that cannot go lower says why, in the same place, until the pads change.
+        val why = whyNotFewer(ui.pads)
+        var asked by remember(ui.pads) { mutableStateOf(false) }
+        val reason = why?.takeIf { asked && ui.busy == null }
         WholeWordsText(
-            ui.busy ?: tr("Touche : jouer · appui long : changer"),
-            Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium,
-            color = if (ui.busy != null) Neon.Amber else Neon.TextSecondary, maxLines = 3,
+            ui.busy ?: reason ?: tr("Touche : jouer · appui long : changer"),
+            Modifier.weight(1f).then(if (reason != null) Modifier.testTag("live_pads_why").semantics { liveRegion = LiveRegionMode.Polite } else Modifier),
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (ui.busy != null || reason != null) Neon.Amber else Neon.TextSecondary, maxLines = if (reason != null) 5 else 3,
         )
         val shape = RoundedCornerShape(14.dp)
         Row(
@@ -360,8 +370,11 @@ private fun PadsHeader(ui: LivePadsUi, actions: LivePadsActions) {
             Text(tr("Pads"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, maxLines = 1)
             val less = ui.pads.stepped(-1)
             val more = ui.pads.stepped(+1)
-            IconButton(onClick = { actions.setSize(less) }, enabled = less != ui.pads.size, modifier = Modifier.testTag("live_pads_less")) {
-                Icon(Icons.Filled.Remove, contentDescription = tr("Moins de pads"))
+            IconButton(
+                onClick = { if (why != null) asked = true else actions.setSize(less) },
+                enabled = less != ui.pads.size || why != null, modifier = Modifier.testTag("live_pads_less"),
+            ) {
+                Icon(Icons.Filled.Remove, contentDescription = tr("Moins de pads"), tint = if (why != null) Neon.TextSecondary.copy(alpha = 0.5f) else LocalContentColor.current)
             }
             Text("${ui.pads.size}", style = MonoStyle.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold), color = Neon.TextPrimary, maxLines = 1,
                 modifier = Modifier.testTag("live_pads_count"))
@@ -589,6 +602,7 @@ private fun PadGrid(
                         // An empty pad asks what goes on it; a long press changes a pad's sound.
                         onTap = { if (clip == null) choose(i) else actions.tap(i) },
                         onLong = { choose(i) },
+                        onCut = actions.cut?.let { cut -> { cut(i) } },
                     )
                 }
             }
@@ -616,10 +630,13 @@ private fun StagePad(
     modifier: Modifier,
     onTap: () -> Unit,
     onLong: () -> Unit,
+    onCut: (() -> Unit)? = null,
 ) {
     val haptics = LocalHapticFeedback.current
     val tap by rememberUpdatedState(onTap)
     val long by rememberUpdatedState(onLong)
+    val cut by rememberUpdatedState(onCut)
+    val stateNow by rememberUpdatedState(state)
     val early by rememberUpdatedState(clip?.oneShot == true)
     val lit = animateFloatAsState(if (state == 2) 1f else 0f, tween(200), label = "stage-lit")
     val light = rememberPadLight()
@@ -672,6 +689,9 @@ private fun StagePad(
                     }
                     if (held) {
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        // V1-140: the hit left with the finger, to play on time; this touch was for the settings:
+                        // it is silenced, or taken back while it still waits for its beat (ClipLauncher.toggle).
+                        if (fired) cut?.invoke() ?: run { if (stateNow == 1) tap() }
                         long()
                         // The rest of this touch is the long press's: nothing else fires until the finger lifts.
                         do {
@@ -715,27 +735,38 @@ private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean, bea
         else -> Neon.TextPrimary
     }
     val name = DefaultNames.shownSample(clip.name)
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
-        Icon(
-            looksOf(PadLooks.nameFor(clip)).icon, contentDescription = null,
-            tint = if (state == 2) ink.copy(alpha = 0.8f) else color,
-            modifier = Modifier.size(if (big) 30.dp else 22.dp),
-        )
-        WholeWordsText(
-            // The line under it takes its room first (C18T-36, C18-langues-09).
-            name, Modifier.weight(1f, fill = false).padding(top = 4.dp), color = ink, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleMedium.copy(fontSize = if (big) 22.sp else 16.sp, lineHeight = if (big) 25.sp else 18.sp), maxLines = 2,
-        )
-        com.pocketstudio.ui.FitText(
-            when {
-                state == 1 -> tr("en attente")
-                clip.oneShot -> tr("une fois")
-                else -> loopLabel(clip.beats, beatsPerBar)
-            },
-            color = ink.copy(alpha = 0.72f), style = MaterialTheme.typography.labelMedium, maxLines = 1,
-        )
+    val lineHeight = if (big) 25.sp else 18.sp
+    val iconSize = if (big) 30.dp else 22.dp
+    val lengthStyle = MaterialTheme.typography.labelMedium
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.padding(horizontal = 3.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+        // A low pad (16 of them on a small phone): the name's line comes before the icon, it was sliced in two under it.
+        val iconFits = with(androidx.compose.ui.platform.LocalDensity.current) { maxHeight >= iconSize + NAME_TOP + (lineHeight.toPx() + lengthStyle.lineHeight.toPx()).toDp() }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            if (iconFits) Icon(
+                looksOf(PadLooks.nameFor(clip)).icon, contentDescription = null,
+                tint = if (state == 2) ink.copy(alpha = 0.8f) else color,
+                modifier = Modifier.size(iconSize),
+            )
+            WholeWordsText(
+                // The line under it takes its room first (C18T-36, C18-langues-09).
+                name, Modifier.weight(1f, fill = false).padding(start = 7.dp, end = 7.dp, top = NAME_TOP), color = ink, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleMedium.copy(fontSize = if (big) 22.sp else 16.sp, lineHeight = lineHeight), maxLines = 2,
+            )
+            // V2-270: nearer the pad's edges than its name: « 6 Schläge » was cut in large letters.
+            com.pocketstudio.ui.FitText(
+                when {
+                    state == 1 -> tr("en attente")
+                    clip.oneShot -> tr("une fois")
+                    else -> loopLabel(clip.beats, beatsPerBar)
+                },
+                color = ink.copy(alpha = 0.72f), style = lengthStyle, maxLines = 1,
+            )
+        }
     }
 }
+
+/** Over a pad's name. */
+private val NAME_TOP = 4.dp
 
 /** AIL-39: in bars of the song's own measure (three beats are a bar in 3/4). */
 private fun loopLabel(beats: Int, beatsPerBar: Int) = when {

@@ -218,7 +218,7 @@ private fun NewProjectVisit(
                     com.pocketstudio.ui.Hidden(tr("Tous les styles")),
                     com.pocketstudio.ui.Hidden(tr("Rythme de départ")),
                     com.pocketstudio.ui.Hidden(tr("Démos")).takeIf { !demosFirst },
-                    actions.remix?.let { com.pocketstudio.ui.Hidden(tr("Remix")) },
+                    com.pocketstudio.ui.Hidden(tr("Remix")),
                     com.pocketstudio.ui.Hidden(tr("Importer un morceau")),
                 ),
                 open = open,
@@ -320,6 +320,10 @@ private const val START_STARTER = "starter:"
 private const val START_QUICK = "quick:"
 private const val START_CUSTOM = "custom:"
 private const val START_EMPTY = "empty:"
+private const val START_REMIX = "remix"
+
+/** V1-086: a new song asked for the Remix; AppRoot makes it and opens its Remix. */
+internal object NewRemix { var asked by mutableStateOf(false) }
 
 /** V1-083: how long the name written in follows the list of songs being read (its clean-up waits up to 2 x 10 s), and how often. */
 private const val LIST_READ_MS = 30_000
@@ -368,6 +372,7 @@ private fun NameField(name: String, untouched: Boolean, enabled: Boolean, modifi
 private fun startOf(key: String, starters: List<ProjectStarter>, actions: ProjectsActions, leave: () -> Unit) {
     when {
         key == START_WIZARD -> { leave(); actions.wizard() }
+        key == START_REMIX -> { leave(); NewRemix.asked = true }
         key.startsWith(START_STARTER) -> key.removePrefix(START_STARTER).toIntOrNull()?.takeIf { it in starters.indices }?.let { leave(); actions.create(it) }
         key.startsWith(START_QUICK) -> actions.quickStyle(key.removePrefix(START_QUICK))
         key.startsWith(START_CUSTOM) -> actions.customStyle(key.removePrefix(START_CUSTOM))
@@ -380,7 +385,7 @@ private fun startOf(key: String, starters: List<ProjectStarter>, actions: Projec
  * its tempo and its level target ([com.pocketstudio.model.Project.style]).
  */
 @Composable
-private fun EmptyStyle(style: String?, enabled: Boolean, modifier: Modifier, pick: (String?) -> Unit) {
+internal fun EmptyStyle(style: String?, enabled: Boolean, modifier: Modifier, pick: (String?) -> Unit) {
     var open by androidx.compose.runtime.remember { mutableStateOf(false) }
     val name = style?.let(com.pocketstudio.model.StarterWizard::style)?.let { s -> tr(s.name) } ?: tr("Sans style")
     Box(modifier.fillMaxWidth().padding(start = 12.dp)) {
@@ -529,11 +534,9 @@ private fun OtherStarts(starters: List<ProjectStarter>, quick: QuickUi, actions:
         if (group != StarterGroup.Style) SectionLabel(group.title, Modifier.padding(top = 12.dp))
         inGroup.forEach { (i, s) -> StarterRow(s, Icons.Filled.GraphicEq, !busy) { ask(START_STARTER + i) } }
     }
-    actions.remix?.let { remix ->
-        StarterRow(tr("Extraire la voix d'une chanson"), tr("L'appli sépare une chanson en batterie, basse, voix et le reste : rejoue-la à ta façon."), "remix",
-            // The Remix opens on the project already open: no new project, no mode to choose.
-            Icons.Filled.Album, !busy) { leave(); remix() }
-    }
+    StarterRow(tr("Extraire la voix d'une chanson"), tr("L'appli sépare une chanson en batterie, basse, voix et le reste : rejoue-la à ta façon."), "remix",
+        // V1-086 (docs/decisions/p-26.md): a song of its own, as every way of this page; the open one is kept.
+        Icons.Filled.Album, !busy) { ask(START_REMIX) }
     StarterRow(tr("Importer un morceau (.zip)"), tr("Un morceau envoyé depuis un autre téléphone."), "import", Icons.Filled.FolderOpen, !busy) { actions.importZip() }
 }
 

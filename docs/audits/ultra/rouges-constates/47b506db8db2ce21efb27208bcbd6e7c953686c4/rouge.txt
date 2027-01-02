@@ -1,0 +1,4 @@
+parent: d51b2a55ac0e387df719d04ada3eb28edd2c8527
+test: P23RemixPageTest#theLiveButtonSaysTheWordOfTheHelp
+rejoué : 2027-01-01, sur le commit d51b2a55ac0e387df719d04ada3eb28edd2c8527 lui-même, gradle-file.sh, les classes P23 entières : 13 tests 1 red
+P23RemixPageTest#theLiveButtonSaysTheWordOfTheHelp : « java.lang.AssertionError: AR: « → Live » is not in the help »

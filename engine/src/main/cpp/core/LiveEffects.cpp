@@ -165,6 +165,7 @@ void PerformanceFx::recover() {
     std::fill(ringR_.begin(), ringR_.end(), 0.0f);
     std::fill(loopL_.begin(), loopL_.end(), 0.0f);
     std::fill(loopR_.begin(), loopR_.end(), 0.0f);
+    lastTapeL_ = lastTapeR_ = settleL_ = settleR_ = settleMix_ = 0.0f;
     echo_.reset();
     echoAlive_ = 0;
     isolator_.reset();
@@ -310,9 +311,12 @@ void PerformanceFx::startRepeat(double steps) {
     repeating_ = true;
 }
 
-// The tape playing goes on by itself while it fades out. Two within 10 ms: the louder of the two.
+// The tape playing goes on by itself while it fades out. Two within 10 ms: the louder of the two, and no jump
+// for the other one (settle_).
 void PerformanceFx::fadeTape() {
-    if (brakeMix_ > 0.0f && oldTapeMix_ < 0.5f) {
+    if (brakeMix_ <= 0.0f) return;
+    settle_ = true;
+    if (oldTapeMix_ < 0.5f) {
         oldTape_ = tape_;
         oldTapeMix_ = 1.0f;
     }
@@ -676,15 +680,31 @@ void PerformanceFx::process(float* l, float* r, int n) {
                 sr += oldTapeMix_ * (oldR - sr);
                 oldTapeMix_ = std::max(0.0f, oldTapeMix_ - fade_);
             }
+            if (settle_) {
+                settleL_ = lastTapeL_ - sl;
+                settleR_ = lastTapeR_ - sr;
+                settleMix_ = 1.0f;
+            }
+            if (settleMix_ > 0.0f) {
+                sl += settleMix_ * settleL_;
+                sr += settleMix_ * settleR_;
+                settleMix_ = std::max(0.0f, settleMix_ - fade_);
+            }
+            lastTapeL_ = sl;
+            lastTapeR_ = sr;
             xl += brakeMix_ * (sl - xl);
             xr += brakeMix_ * (sr - xr);
             if (restarting && tape_.restartT >= tape_.restartLen + 1.0) {
                 tape_.restarting = false;
                 brakeRunning_ = false;
-                brakeMix_ = 0.0f;  // the head is on the live frame: no fade needed
+                // The head is on the live frame and stays there while it fades back: the music may go through
+                // another effect by now (« reverse » pressed as the tape catches up).
+                tape_.pos = static_cast<double>(frame_ + 1);
+                tape_.t = 0.0;
             }
         }
-        if (brakeMix_ <= 0.0f) oldTapeMix_ = 0.0f;
+        settle_ = false;
+        if (brakeMix_ <= 0.0f) oldTapeMix_ = settleMix_ = 0.0f;
 
         // --- Chopper: on for the first half of each division, in time with the steps.
         if (chop_.on || chopGain_ < 1.0f) {

@@ -121,7 +121,7 @@ internal fun ProjectLeaving(shell: Shell) {
             switching = true
             showProjects = deleteAfter != null  // remembered across the rebuild
             projectsNewOnly = false
-            launch.settled()  // the project opened is the choice: its screens never go back to « Que veux-tu faire ? »
+            launch.settledOn(id, context)  // the project opened is the choice: its screens never go back to « Que veux-tu faire ? »
             CurrentProject.set(context, id)
             deleteAfter?.let { CurrentProject.deleteLater(context, it) }
             AppLog.add("Ouverture d'un autre projet")

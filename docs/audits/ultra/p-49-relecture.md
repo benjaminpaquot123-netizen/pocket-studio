@@ -1,5 +1,5 @@
 # Relecture P-49
-relu : cb97b6f21ab48d71686b70ab2e6d8ee9aafa7aac
+relu : 7e4b07d0f0b40fd3dd61f6d5be2c06836952fdc7
 
 ## Méthode
 Un relecteur neuf, en lecture seule, qui n'a écrit ni le code ni les tests et n'a lancé aucun test.
@@ -49,5 +49,12 @@ rouge constaté : 466d31d47be07e7f8b08181cb8cadb04952ca60e : rejoué sur f788589
 - Le relecteur n'a rejoué aucun test : il a lu les preuves.
 - Rien n'a été essayé sur un vrai téléphone (gestes repris par le système, lecture vocale du bouton).
 - Les doutes 4 (oscillation) et 5 (doublon).
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Deux relecteurs neufs, en lecture seule, sans rejouer de test.
+1. La fusion `5baec2c375` (paquet 56 repris dans la branche) : 0 bloquant, 0 grave ; les deux comportements sont gardés. La fusion `a4d78b364b` n'apporte que des textes (vérifié).
+2. Le geste changé de `P49CutAskTest` (`800faecd68`) : 0 bloquant, 0 grave. Les deux tests tomberaient sans la correction (établi par lecture) ; couper le bout en deux est nécessaire au premier, ne pas le couper est nécessaire au second. Mineurs, laissés : rien ne dit dans le second test pourquoi il ne coupe pas ; les commentaires `RemixScreen.kt:354` et `CutModel.kt` (vers 291 et 742) parlent encore de coches posées par la tête de lecture, ce que P-10 a retiré ; comportement ancien : un bout coché puis coupé reste coché à l'écran sans que le projet le garde.
+3. La section « Relais du paquet 56 » du rapport, écrite ensuite, n'a pas été relue.
 
 Verdict : 0 bloquant, 0 grave

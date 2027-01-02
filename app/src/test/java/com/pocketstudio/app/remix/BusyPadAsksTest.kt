@@ -28,6 +28,7 @@ import org.robolectric.annotation.GraphicsMode
  * suivant libre ». Si je ne vise rien, il va sur le premier pad libre. »
  * The workshop could only play its pieces: nothing put them anywhere, and no pad could be aimed at.
  */
+// S-55-3 (REP-GEL): a Live pad is said by its page and number (« pad A1 »), no more « pad live 1 ».
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")
@@ -113,7 +114,7 @@ class BusyPadAsksTest {
         // Aimed at pad 1, taken: « Remplacer » puts it there.
         r.send(sel, StemDestination.LivePad(0))
         assertEquals(0, host.livePuts.single().first)
-        assertEquals("« Voix 1 » est sur le pad live 1.", r.state.value.message)
+        assertEquals("« Voix 1 » est sur le pad A1.", r.state.value.message)
         assertEquals(Landing(sel, Landing.Kind.PAD, pad = 0), r.state.value.landed)
         assertEquals("Voix 1", r.livePads()[0])
         // Nothing aimed: the first free pad (pad 2).

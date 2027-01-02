@@ -299,9 +299,9 @@ class C18t49AllerVoirTest {
         tap("pad_to_live")
         assertTrue("not on a live pad, it says « ${said()} »", shell.reached(10_000) { h.vm.project.value.live.at(0) != null })
         settle()
-        assertTrue("it says « ${said()} »", "est sur le pad live 1" in said())
+        assertTrue("it says « ${said()} »", "est sur le pad A1" in said())
         tap("pad_to_live")
-        assertTrue("it says « ${said()} »", shell.reached(10_000) { "est déjà sur le pad live 1" in said() })
+        assertTrue("it says « ${said()} »", shell.reached(10_000) { "est déjà sur le pad A1" in said() })
         assertEquals("a second copy", 0, livePadWithThePiece())
     }
 

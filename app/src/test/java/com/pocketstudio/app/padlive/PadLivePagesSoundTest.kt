@@ -79,10 +79,10 @@ class PadLivePagesSoundTest {
         assertNull(vm.project.value.live.at(0))
     }
 
-    /** Fix 2, n° 5: the library's title names a page B to D pad as Pad Live does. */
+    /** Fix 2, n° 5: the library's title names a page B to D pad as Pad Live does, page A too (S-55-3). */
     @Test
     fun theLibraryNamesThePadAsPadLiveDoes() {
-        assertEquals("le pad live 3", libraryTarget(2))
+        assertEquals("le pad A3", libraryTarget(2))
         assertEquals("le pad B1", libraryTarget(16))
         assertEquals("le pad D16", libraryTarget(63))
     }

@@ -1,0 +1,3 @@
+parent: d0be96e0fd4519604d26e619033f755514de0356
+test: RepGelBeatTest#inTheSimpleModeTheBarIsSaidWhole, RepGelBeatTest#everyLanguageSaysTheBeat, RepGelBeatTest#movedToTheMiddleOfABarTheTopSaysTheBeatToo
+rejoué : 2027-01-01, arbre propre à d0be96e0fd4519604d26e619033f755514de0356 (le commit « rouge: »), gradle-file.sh, la classe entière : 5 tests, 3 rouges, org.junit.ComparisonFailure: expected:<mesure 3[.3]/8> but was:<mesure 3[]/8>

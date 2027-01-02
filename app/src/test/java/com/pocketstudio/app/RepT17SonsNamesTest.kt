@@ -108,7 +108,8 @@ class RepT17SonsNamesTest {
         }
         assertEquals("Caisse claire (snare) +", name())
         eachLanguage {
-            val said = name()
+            // S-t17sons-3: the name is saved in French; the pad shows it in the language.
+            val said = com.pocketstudio.model.DefaultNames.shownSample(name())
             assertTrue("$it: $said", said.startsWith(tr(role.title).take(30)) && said.endsWith(" +"))
         }
     }

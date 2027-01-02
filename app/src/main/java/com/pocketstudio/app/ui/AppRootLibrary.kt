@@ -194,7 +194,7 @@ internal fun LibraryDialogs(shell: Shell) {
                         current = when {
                             forTrack || cell != null -> null
                             live >= 0 -> libProject.live.at(live)?.name
-                            else -> com.pocketstudio.app.rhythm.padName(libProject, lane)
+                            else -> padSoundSaved(libProject, lane)
                         },
                         pieces = libraryPieces,
                     ),
@@ -266,4 +266,16 @@ private fun libraryKit(
         withTimeoutOrNull(5_000) { rhythmVm.packsOnPhone.first(here) }
         rhythmVm.chooseKit("pack:$id")
     }
+}
+
+/**
+ * S-n9-4: the sound of pad [lane] by the name saved with it, the library's own sounds with their mark: as the pad shows
+ * it, a file of mine called « Low tom » is the kit's low tom. A kit's sound (« Studio · Tom grave ») goes by its pad's word.
+ */
+internal fun padSoundSaved(p: com.pocketstudio.model.Project, lane: Int): String {
+    val names = com.pocketstudio.model.DefaultNames
+    val saved = p.drums.lanes.getOrNull(lane)?.sample?.name?.takeIf { it.isNotBlank() }
+        ?: return names.ofLibrary(p.padVoices[lane]?.let { com.pocketstudio.model.PadVoice.NAMES.getOrNull(it.kind) }?.takeIf { it.isNotBlank() } ?: names.KIT_VOICES[lane])
+    val word = saved.substringAfterLast(" · ", "")
+    return if (word in names.KIT_PADS) names.ofLibrary(if (word == "Crash") "Cymbale" else word) else saved
 }

@@ -35,6 +35,7 @@ import org.robolectric.annotation.Config
  * Lot C18T-55: V1-213 (a message about a pad says « du Live » or « de Batterie »; the Live's own page is in
  * [LivePadsFullScreenTest]) and C18-langues-27 (the engine's chip has the catalogue's name).
  */
+// S-55-3 (REP-GEL): a Live pad is said by its page and number (« pad A1 »), no more « pad live 1 ».
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w392dp-h852dp")
 class C18t55PadNamesTest {
@@ -47,7 +48,7 @@ class C18t55PadNamesTest {
     @Test
     fun aWorkshopPieceSaysWhichPad() {
         compose.setContent { Text(PieceUse(PieceUse.PAD, pad = 4).label()) }
-        compose.onNodeWithText("Pad 5 du Live").assertIsDisplayed()
+        compose.onNodeWithText("Pad A5 du Live").assertIsDisplayed()
     }
 
     @Test

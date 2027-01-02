@@ -1,0 +1,3 @@
+parent: f0cf3ab1bf7f42f539d44bfe6a21fea8d3589ccb
+test: P20ChallengePanelTest#theTrysOwnTempoIsReadWhole
+rejoué : 2027-01-01, arbre au commit f0cf3ab1bf7f42f539d44bfe6a21fea8d3589ccb, gradle-file.sh, la classe entière : 9 tests, 1 rouge : theTrysOwnTempoIsReadWhole : « java.lang.AssertionError: expected:<[]> but was:<[1.0 ar: عُزف بسرعة 120 BPM: هذه المحاولة تحتفظ بسرعتها. (1 lines, over true, dots true, 624 x 51 of 624.0, 13.0.sp)]> »

@@ -113,3 +113,15 @@ filtre: p 20 P20HelpLabelsTest
 filtre: p 20 P20MixFaderTest
 filtre: p 20 P20TakeBackTest
 filtre: p 20 P20TakeKeptTest
+zone: p 26 17a64f4949d746efa90df26c6e02c56d3a1da58c
+filtre: p 26 P26AcidTileTest
+filtre: p 26 P26AlreadyDoneTest
+filtre: p 26 P26EffectsNameTest
+filtre: p 26 P26EmptyStyleTest
+filtre: p 26 P26LessonLeftTest
+filtre: p 26 P26LoopLeftTest
+filtre: p 26 P26NewPartNamesTest
+filtre: p 26 P26NewRemixTest
+filtre: p 26 P26PadSoundCardTest
+filtre: p 26 P26TakeLineTest
+filtre: p 26 P26WizardGuideTest

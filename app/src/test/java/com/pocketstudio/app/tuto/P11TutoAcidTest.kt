@@ -257,6 +257,54 @@ internal class P11TutoAcidTest : P11Tuto() {
         assertEquals("the second touch invents", 1, random)
     }
 
+    /** The button's line taken back, then written again by hand: it is the user's. */
+    @Test
+    fun theButtonsLineWrittenAgainByHandIsMine() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        val empty = flow.value.acid
+        val line = asked(c)
+        touchWrite(); settle()
+        assertTrue("witness: the button wrote the line asked", c.ticked)
+        // « Annuler », then the same notes, one after the other.
+        flow.value = flow.value.copy(acid = empty)
+        settle()
+        line.steps.indices.filter { line.steps[it].gate }.forEach { i ->
+            flow.value = flow.value.let { p -> p.copy(acid = line.copy(steps = line.steps.mapIndexed { j, s -> if (j <= i) s else s.copy(gate = false) })) }
+            settle()
+        }
+        val own = flow.value.acid
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+        touchWrite()
+        assertEquals("the second touch invents", 1, random)
+    }
+
+    /** The same after « Montre-moi », whose dotted cells are the ones followed in « Facile ». */
+    @Test
+    fun theLineShownWrittenAgainByHandIsMine() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        val empty = flow.value.acid
+        val line = asked(c)
+        c.showMe(); idle(10_000); settle()
+        assertTrue("witness: the button wrote the line asked", c.ticked)
+        // « Annuler », then the same notes, one after the other.
+        flow.value = flow.value.copy(acid = empty)
+        settle()
+        line.steps.indices.filter { line.steps[it].gate }.forEach { i ->
+            flow.value = flow.value.let { p -> p.copy(acid = line.copy(steps = line.steps.mapIndexed { j, s -> if (j <= i) s else s.copy(gate = false) })) }
+            settle()
+        }
+        val own = flow.value.acid
+        touchWrite()
+        assertEquals("replaced without a word", own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+        touchWrite()
+        assertEquals("the second touch invents", 1, random)
+    }
+
     /** All its cells locked, the button changed nothing: the line is still the user's, unlocked later. */
     @Test
     fun aLineTheButtonCouldNotChangeIsStillMine() {

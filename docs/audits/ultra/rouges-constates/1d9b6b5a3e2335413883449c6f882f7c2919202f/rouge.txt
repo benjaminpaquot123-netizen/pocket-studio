@@ -1,0 +1,3 @@
+parent: f39719d8ac00840e423dd63d56beb699777c1d16
+test: ClubTransitionsTest#theRumbleIsTheKicksTailThroughItsPreset
+rejoué : 2027-01-01, worktree jetable détaché à f39719d8ac00840e423dd63d56beb699777c1d16, gradle-file.sh, la classe entière : 4 tests, 1 rouge(s) : « java.lang.AssertionError: techno expected:<51.913086> but was:<43.65353> » ; vert.xml : la même classe sur 1d9b6b5a3e2335413883449c6f882f7c2919202f, 2027-01-01, 4 tests, 0 rouge.

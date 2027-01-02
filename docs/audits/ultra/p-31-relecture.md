@@ -1,8 +1,10 @@
 # P-31 : relecture neuve
 
-relu : 5f54083094736dbbb63f7c2b7cca1e720eb5b01c
+relu : 7bc16acae536e74163da889bfb9ccb188515a535
 
-Seconde relecture, demandée par la fiche du paquet 57 : la porte refusait la forme de la première (trois puces « Grave » sans « corrigé », V1-168 dit partiel). La première est gardée entière, sans retouche, dans `docs/audits/ultra/p-31-relecture-1.md`. Celle-ci vient d'un relecteur neuf, en lecture seule, à qui l'on n'a donné ni la première ni la conclusion attendue. La fusion du relais est relue en fin de fichier. Son texte, tel quel :
+Le code a été relu jusqu'à `5f54083094736dbbb63f7c2b7cca1e720eb5b01c` ; l'ajout des deux textes de relecture, seul changement ensuite, est relu en fin de fichier.
+
+Seconde relecture, demandée par la fiche du paquet 57 : la porte refusait la forme de la première (trois puces « Grave » : deux disent « Corrigé » sous une forme que la porte ne lit pas, la troisième, V1-168, n'est que partielle). V1-168 était classé « Grave, laissé » dans la première ; le nouveau relecteur l'a dit partiel, sans gravité ; il reste **ouvert**, et le chef en est averti. La première est gardée entière, sans retouche, dans `docs/audits/ultra/p-31-relecture-1.md`. Celle-ci vient d'un relecteur neuf, en lecture seule, à qui l'on n'a donné ni la première ni la conclusion attendue. La fusion du relais est relue en fin de fichier. Son texte, tel quel :
 
 Relu : df640056a7120eb11df2fb68c4649452b5bd00a1
 Tout par lecture ; aucun test lancé par moi. « Tenu » = le code et son test tiennent la phrase, à la lecture.
@@ -87,5 +89,39 @@ Ce qu'il dit de commun à tous les relais de son lot de lecture :
 > - **Non vérifié, pour les cinq :** ni compilation ni test joué (Gradle interdit), rendu à l'écran non vu. Tests contre code : par recherche de textes et d'étiquettes, pas test par test.
 >
 > Les fichiers de code sont sous `/home/user/pocket-studio/app/src/main/java/com/pocketstudio/app/`.
+
+Verdict : 0 bloquant, 0 grave
+
+## Ajout des deux relectures (relecture neuve)
+
+Relecteur neuf, en lecture seule. Son texte, tel quel :
+
+> **Relu :** `git diff 5f54083094 7bc16acae5` en entier (un seul commit), l'ancienne et la neuve relecture, et le code de la bibliothèque à la tête. Lecture seule, aucun test joué.
+>
+> **Contrôles**
+> - Deux fichiers bougent, tous deux des textes : `p-31-relecture-1.md` (nouveau) et `p-31-relecture.md`. Ni code, ni test, ni script.
+> - L'ancienne relecture est gardée en entier : `cmp` la dit identique à l'octet près (36 lignes, 5529 octets).
+> - Les 16 lignes « rouge constaté » sont recopiées à l'identique, et les 16 dossiers de preuve existent.
+> - Tous les sha cités existent et sont des ancêtres de la tête, sauf `d0a6054ed3`. C'est la fusion d'avant la réfection des messages ; elle a exactement le même arbre que `5f54083094`, comme annoncé.
+> - Les parents cités pour la fusion sont les bons.
+>
+> **Les trois « grave » de l'ancienne relecture, vus dans le code**
+> 1. V2-372 (trou sous un pack) : **réglé** pour le cas décrit. `LibraryScreen.kt`, `PackList` : la place retenue retombe à 0 quand le pack n'est plus attendu et n'est pas installé, ou quand sa mise à jour n'est pas venue. Le cas rare n° 8 de l'ancienne (mise à jour qui échoue pendant « Tout télécharger ») y est dit laissé ; je ne l'ai pas retracé.
+> 2. S-n10-2 (échec effacé par « Tout compléter ») : **réglé**. `SoundLibraryViewModel.kt:477-479` et `:552-553` : seuls les packs redemandés perdent leur échec.
+> 3. V1-168 (favori ôté sans message) : **partiel, encore ouvert**. Message et « Annuler » existent dans la bibliothèque (`LibraryScreen.kt:297` et `:343-348`). Rien dans le choix de son du Pad Live (`AppRootPadLivePick.kt:152`), l'assistant (`AppRootWizard.kt:122`) ni le navigateur de sons (`SoundBrowser.kt:74`).
+>
+> **Bloquant :** aucun. **Grave :** aucun à mon avis, mais lire le premier mineur.
+>
+> **Mineur**
+> - `p-31-relecture.md`, V1-168 : l'ancienne le classait « Grave, laissé » ; la neuve écrit « partiel » et « Grave : aucun vu », sans dire pourquoi la gravité baisse. Ce n'est pas caché (l'en-tête le signale, l'ancienne est à côté), mais la porte ne voit plus ce point. Je le juge mineur : rien n'est perdu pour de bon, on retouche l'étoile ; `p-31-rapport.md:35` dit aussi « mineur ». Le chef devrait noter ce déclassement et garder V1-168 ouvert.
+> - `p-31-relecture.md`, en-tête : « trois puces « Grave » sans « corrigé » » est inexact. Deux disent « Corrigé », mais pas sous la forme que la porte attend ; seule V1-168 n'est pas corrigée.
+> - `p-31-relecture.md`, partie relais : elle renvoie à `docs/lots/PAQUET-57.md`, absent de cette branche ; il est sur `eq/paquet-57`.
+> - `LibraryScreen.kt:238-253` (S-76-4) : constat de la neuve confirmé. Le son coché suit les « récents » communs à tous les pads, donc un homonyme posé sur un autre pad peut être coché à tort.
+> - `SoundLibraryViewModel.kt:957-988` : constats confirmés. La place d'une étoile ôtée n'expire pas ; à 200 étoiles ou plus, les packs et mes sons peuvent être relus à chaque appui.
+> - `SoundLibraryViewModel.kt:610` (`queueBrought`) : confirmé. Le compte n'est pas remis à jour après une file arrêtée sans échec.
+>
+> **Non vérifié :** les tests et la CI, le rendu sur téléphone, le lien de chaque rouge avec son commit, que les textes cités « tels quels » le soient vraiment (originaux des relecteurs non vus), et le pré-vol (non lancé).
+>
+> Verdict : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

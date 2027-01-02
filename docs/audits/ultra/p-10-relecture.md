@@ -1,5 +1,5 @@
 # Relecture P-10
-relu : 14c50959f4d3edd777a293cdec0a8d3f1ef6bd52
+relu : 5d88b116ad7798f8ad9c520a9947bd94cb6048bb
 
 Méthode : lu, non joué, par un relecteur neuf qui n'a pas écrit le lot. Diff complet contre 76ee92958cb1c6f826325857e40f105a3df76a7c, fiche, tests, décisions, preuves, rapport ; catalogues lus en en, pl, de, es, ar, hi, tr, ja et zh-CN, les autres survolés. Cinq passages : tout le lot sur 9608831b784bc3cc981cbc6d75d54f3add62c265 ; puis ab0cf12bf5cee42fc594a6f22d0a070127a3cdcc, où un **grave** a été trouvé (S-11-1 dit « déjà fait » à tort) ; puis sa réparation sur da2083b6be1588a033bdf13657d1a7df89cd392c ; les papiers sur 63eebb372cbde2d7dc3638c80b7002084b62e5a6 ; enfin le balayage du tuto et le rapport remis en forme sur 284e9b47080b5c8715a827b66b6efd463d64e25e, où un mineur a été trouvé (le hindi oublié dans le rapport du balayage) et corrigé. Depuis ce dernier passage, deux corrections de papiers, écrites par le lot et non relues par le relecteur : ce mot, et au rapport la section « Pré-vol » (quatre rouges des bases).
 
@@ -46,5 +46,9 @@ rouge constaté : b8afa38536746dfb51c2b872ebad21d052dc1215 : rejoué sur 85d8561
 rouge constaté : de3fc7f3f01297f56b2842a1fe17c8f2b83d2a05 : rejoué sur 51b44ce5edfba55688e46c5d42f2e82c07e565aa : P10SliderRtlTest#inArabicTheColourRunsFromTheRightEdge « java.lang.AssertionError: left 274, right 0 »
 rouge constaté : fcf1570f33c433e2745906e344e23c40440ab0f1 : rejoué sur 00d66c0690810c463313da70f87403ffa97fc3a9 : P10StretchTest#aTempoNearlyTheSongsDoesNotDrift « java.lang.AssertionError: the song is 0.10000000000002274 s off after five minutes » ; RemixTempoTest#stretchOnlyWhenFollowingAnotherTempo « java.lang.AssertionError: expected:<0.9998333611064822> but was:<1.0> »
 rouge constaté : 83b89701823c8d847231624119fe1dd610a43d3b : rejoué sur dc370cda83fa8e491ac29bc3eedf567a1e0cca8f : P10PassageBarsTest, 2 tests sur 3 rouges (« 4908 wrong », « expected:<128> but was:<129> »), et C18t49HuitMesuresTest#eightBarsFromBar33At110MakeASongOfEightBars « expected:<8> but was:<9> »
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Un sous-agent neuf, en lecture seule, a relu la fusion 5d88b116ad (`eq/paquet-56` dans ce lot) : aucun fichier de code modifié des deux côtés, `garde-classes.txt` garde toutes les lignes, aucun appel cassé vu. 0 bloquant, 0 grave. Compilation et tests : non joués par le relecteur.
 
 Verdict : 0 bloquant, 0 grave

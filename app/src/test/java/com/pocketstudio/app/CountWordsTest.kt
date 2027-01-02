@@ -52,6 +52,7 @@ class CountWordsTest {
         "Trop long pour une piste : %d minutes au plus. Choisis un morceau plus court." to "a track's limit",
         "Morceau trop long pour geler une piste (%d minutes au plus)." to "the freeze's limit",
         "Ce fichier dure plus de %d minutes : seul le début est gardé." to "a file's limit",
+        "Plus de %1\$d minutes : seul le début est gardé (%2\$s)." to "a file's limit",
         "Plus de place pour d'autres réglages (16 au plus) : %d n'ont pas été écrits." to "said only for 2 or more",
         "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours." to "the Mode simple's five tabs",
         "Simple : %d onglets" to "the Mode simple's five tabs",

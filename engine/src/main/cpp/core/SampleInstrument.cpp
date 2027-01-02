@@ -159,6 +159,7 @@ void SampleInstrument::start(Voice& v, int note, float velocity) {
     v.note = note;
     v.gate = true;
     v.semis = v.target = static_cast<float>(note);
+    v.root = p.root;
     v.velocity = velocity;
     v.age = ++clock_;
     if (p.attack > 0.0f) {
@@ -182,7 +183,7 @@ void SampleInstrument::apply(const Event& e) {
     const float glideFrames = std::max(1.0f, params_.glide * static_cast<float>(sampleRate_));
     auto slideTo = [&](Voice& v, int note) {
         v.note = note;
-        v.target = static_cast<float>(note);
+        v.target = static_cast<float>(note) - params_.root + v.root;  // the root may have moved since it began
         v.glideStep = (v.target - v.semis) / glideFrames;
         if (v.glideStep == 0.0f) v.semis = v.target;
     };
@@ -291,7 +292,7 @@ float SampleInstrument::renderVoice(Voice& v, double lo, double hi, float* right
             v.glideStep = 0.0f;
         }
     }
-    const float pitch = v.semis + bend_ - p.root;
+    const float pitch = v.semis + bend_ - v.root;
     if (pitch != v.ratePitch) {
         v.ratePitch = pitch;
         v.rate = std::exp2(std::clamp(static_cast<double>(pitch), -48.0, 48.0) / 12.0);

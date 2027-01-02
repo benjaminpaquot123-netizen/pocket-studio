@@ -8,3 +8,4 @@ eq/bentest-v374 2026-12-31 version delivered to Benjamin, only its number, chang
 eq/bentest-v375 2026-12-31 version delivered to Benjamin, only its number, changelog and test pins remain (chief's decision)
 eq/bentest-v376 2026-12-31 version delivered to Benjamin, only its number, changelog and test pins remain (chief's decision)
 eq/bentest-v377 2026-12-31 version delivered to Benjamin, only its number, changelog and test pins remain (chief's decision)
+eq/p-zones 2027-01-02 empty text catalogs already on the integration (chief's decision)

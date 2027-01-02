@@ -151,6 +151,8 @@
   "Il manque %d pads dans ta prise : pas assez de mémoire pour les charger.|many": "W twoim nagraniu brakuje %d padów: za mało pamięci, żeby je wczytać.",
   "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.|few": "Brakuje %d dźwięków: nie ma ich już w telefonie. Wybierz je ponownie.",
   "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.|many": "Brakuje %d dźwięków: nie ma ich już w telefonie. Wybierz je ponownie.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.|few": "Nie mniej niż %1$d pady: na padzie %2$s jest dźwięk.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.|many": "Nie mniej niż %1$d padów: na padzie %2$s jest dźwięk.",
   "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|few": "Brakuje %d starszych nagrań: ich plików nie ma już w telefonie.",
   "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.|many": "Brakuje %d starszych nagrań: ich plików nie ma już w telefonie.",
   "Tes changements valent pour les %1$d passages de %2$s.|few": "Twoje zmiany dotyczą wszystkich %1$d przejść: %2$s.",

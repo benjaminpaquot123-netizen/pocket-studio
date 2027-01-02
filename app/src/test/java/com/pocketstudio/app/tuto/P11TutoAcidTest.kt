@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -254,6 +255,22 @@ internal class P11TutoAcidTest : P11Tuto() {
         assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
         touchWrite()
         assertEquals("the second touch invents", 1, random)
+    }
+
+    /** Nothing of the user's is lost when the line replaced is the one the 303's button has just written: no word, whatever wrote it. */
+    @Test
+    fun aLineTheButtonWroteIsShownOverWithoutAWord() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        touchWrite()
+        settle()
+        touchWrite()
+        assertEquals("witness: the second touch invents a line", 1, random)
+        assertNotEquals("witness: it is not the one asked", asked(c).steps, flow.value.acid.steps)
+        c.showMe()
+        settle()
+        assertFalse("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+        await("the line asked is shown") { c.u.demo == null && flow.value.acid.steps == asked(c).steps }
     }
 
     /** S-n11-3: a cell to empty of the second bar is said as its card is titled (« Mesure 2 · case 3 »), never « n° 19 ». */

@@ -162,6 +162,7 @@ controle: tuto-sweep | code testé: a595e2fd9aaaac099c7b9ad694f1c63d6ded83fe | b
 
 ## Points laissés, avec la ligne voulue
 - **« Y aller » en néerlandais** (`i18n/nl/tuto.json`, et les cours) : « Neem me mee » dit « emmène-moi » sans dire le lieu. « Breng me erheen » serait plus exact, mais, texte au plus grand sur un écran de 320 dp, il ne laisse que 26 dp aux mots de l'étape à côté (60 en allemand). Voulu, si la ligne repliée (`TutoPanel.kt`) change un jour : le mot le plus exact.
+- **Ce que `P11GoThereWordsTest` ne garde pas** : il fige les mots sans prouver leur sens, ne compare « Y aller » qu'à « Je le fais moi-même » (ni « Regarde, je le fais… », ni « Montre-moi »), et ne vérifie pas que l'ancien mot a disparu des cours. Vérifié une fois par la relecture, juste aujourd'hui, mais rien ne le garde.
 - **Les guillemets arabes** (`i18n/ar/p_11.json`) : des espaces dans les guillemets, que les cours arabes n'ont pas. Cosmétique.
 - **S-n11-1, presque toutes les cases 🔒** (`project-model/…/tuto/TutoChecks.kt`, `acidIsAnother`, hors de la fiche ; lu par la relecture, pas joué) : si moins de trois cases changent, la ligne neuve peut passer pour la ligne demandée mal écrite, et l'étape se décoche. Voulu : ne pas décocher quand la ligne vient d'être écrite par le bouton.
 - **Le ● rouge sur fond rouge** du bouton d'enregistrement armé (`acid/AcidScreen.kt`) : ancien, hors des phrases.
@@ -186,7 +187,7 @@ Sur `a595e2fd9aaaac099c7b9ad694f1c63d6ded83fe` (le code de `33e406d2`, plus sa p
 - `garde-transverse.sh` : 48 classes, 757 tests, vertes ; sa partie « langues » est rouge pour ce même `I18nCatalogTest`.
 - `tuto-sweep.sh` : 0 bloqué, 0 grave neuf, 27 finitions (8, 5 et 14), les mêmes nombres qu'au balayage précédent.
 - `selftest.sh` : 401 verts, 0 rouge, 168 sautés par leurs propres conditions. Son juge du chantier compte 373 écarts de suivi ; aucun ne nomme P-11.
-- Place du mot, français et 14 traductions, 320 et 360 dp, texte de 1 à 2 : le bouton se lit en entier et les mots de l'étape à côté gardent au moins la place que leur laisse l'allemand, à 2 px près (`P11GoThereWordsTest`). Panneau plié regardé aussi en captures (non rangées) dans les 15 langues, 360 dp texte 1 et 320 dp texte 2 : bouton entier partout. À 320 dp texte 2, il ne reste que quelques lettres des mots de l'étape à côté (allemand, qui n'a pas changé, néerlandais, indonésien surtout) ; le panneau ouvert, lui, n'a pas été regardé.
+- Place du mot, français et 14 traductions, 320 et 360 dp, texte de 1 à 2 : le bouton se lit en entier et les mots de l'étape à côté gardent au moins la place que leur laisse l'allemand, à 2 px près (`P11GoThereWordsTest`). Panneau plié regardé aussi en captures (non rangées) dans les 15 langues, 360 dp texte 1 et 320 dp texte 2 : bouton entier partout. À 320 dp texte 2, il ne reste que quelques lettres des mots de l'étape à côté (allemand, qui n'a pas changé, néerlandais, indonésien surtout) ; c'est moins qu'avant dans plusieurs langues (arabe : de 171 à 100 dp, hindi : de 152 à 83) ; le panneau ouvert, lui, n'a pas été regardé.
 
 ## Ce qui n'est pas vert
 - `I18nCatalogTest#noTranslationIsLeftUnused` (et donc « langues » de la garde) : trois vieux textes de `board.json`, `c18t_03.json` et `c18t_55.json`. Rouge connu de la base.

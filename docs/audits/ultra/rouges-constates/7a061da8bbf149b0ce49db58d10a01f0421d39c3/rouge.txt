@@ -1,0 +1,3 @@
+parent: e59c48af4af794f401b72dbbde1a11688712f5dd
+test: P58TracksTest#theCopyKeepsNoCurveOfAnEffectReplacedSince
+rejoué : 2027-01-01, arbre de travail au commit e59c48af4af794f401b72dbbde1a11688712f5dd, gradle-file.sh, toutes les classes P58 du module : 6 tests dans la classe, 1 rouge : theCopyKeepsNoCurveOfAnEffectReplacedSince : « java.lang.AssertionError: expected:<[]> but was:<[AutomationLane(target=AutoTarget(kind=3, ch=6, slot=0, param=0), values=[null, null, null, null, null, null, n » ; vert.xml : la même classe rejouée avec la correction de 7a061da8bbf149b0ce49db58d10a01f0421d39c3

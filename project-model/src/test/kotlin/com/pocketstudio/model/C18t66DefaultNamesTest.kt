@@ -33,11 +33,14 @@ class C18t66DefaultNamesTest {
         }
     }
 
-    /** « Autres sons du kit » saves the French name, the kit's own shelf the name in the language of the moment. */
+    /**
+     * « Autres sons du kit » saves the French name. « Snare (pad 9) » and « 클랩 (pad 9) » left this list for S-66-5: « Un son
+     * que j'ai nommé moi-même « Snare (pad 9) » garde son nom dans toutes les langues. »
+     */
     @Test
     fun aKitSoundWithItsPadsNumberFollowsTheLanguage() {
-        listOf("Clap (pad 9)", "Caisse (pad 9)", "Shaker (pad 9)", "Snare (pad 9)", "클랩 (pad 9)").forEach { saved ->
-            val fr = when { saved.startsWith("Snare") -> "Caisse"; saved.startsWith("클랩") -> "Clap"; else -> saved.substringBefore(" (") }
+        listOf("Clap (pad 9)", "Caisse (pad 9)", "Shaker (pad 9)").forEach { saved ->
+            val fr = saved.substringBefore(" (")
             everyLanguage { l -> assertEquals("${l.code}: $saved", "${tr(fr)} (${tr("pad %s", "9")})", DefaultNames.shownOnPad(saved)) }
         }
     }
@@ -51,10 +54,13 @@ class C18t66DefaultNamesTest {
         assertEquals("❄ Bass 2", DefaultNames.shown("❄ Basse 2"))
     }
 
-    /** What the user typed, or a file's name, is never translated. */
+    /**
+     * What the user typed, or a file's name, is never translated. « Reste 1 » left this list for S-66-4: « Les noms donnés
+     * par l'appli (« Sélection Reggaeton », « Reste 1 ») s'affichent dans ma langue. »
+     */
     @Test
     fun namesTheUserTypedAreNeverTranslated() = everyLanguage { l ->
-        listOf("Reste", "Reste 1", "Reste calme", "❄ Tu viens ?", "❄ Ma basse", "Basse gelée", "Rim").forEach { assertEquals("${l.code}: track $it", it, DefaultNames.shown(it)) }
+        listOf("Reste", "Reste calme", "❄ Tu viens ?", "❄ Ma basse", "Basse gelée", "Rim").forEach { assertEquals("${l.code}: track $it", it, DefaultNames.shown(it)) }
         listOf("Reste", "Reste calme", "Mon truc (pad 9)", "Clap de fin (pad 9)", "Clap (pad)", "Clap (pad 9) bis", "Rim", "Ma caisse · prise 2").forEach {
             assertEquals("${l.code}: pad $it", it, DefaultNames.shownOnPad(it))
         }

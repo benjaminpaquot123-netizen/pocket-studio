@@ -1,0 +1,3 @@
+parent: 6a34a5a075d0a50ebc0fccfde6516b410e5ba283
+test: P58NamesTest#aSoundTheUserNamedKeepsItsNameInEveryLanguage
+rejoué : 2027-01-01, arbre de travail au commit 6a34a5a075d0a50ebc0fccfde6516b410e5ba283, gradle-file.sh, la classe entière : 4 tests, 1 rouge(s) : aSoundTheUserNamedKeepsItsNameInEveryLanguage : « org.junit.ComparisonFailure: fr expected:<[Snar]e> but was:<[Caiss]e> » ; vert.xml : la même classe rejouée après 519eccbcd78cd720cf97fc8cb64536cda6849d41

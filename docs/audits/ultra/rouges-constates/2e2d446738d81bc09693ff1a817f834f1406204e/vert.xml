@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.ui.P58WordsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:22:56.001Z" hostname="vm" time="1.563">
+  <properties/>
+  <testcase name="control_elsewhereTheSongsStartIsNamed" classname="com.pocketstudio.app.ui.P58WordsTest" time="0.898"/>
+  <testcase name="theLivePageNamesThePartItsButtonPlays" classname="com.pocketstudio.app.ui.P58WordsTest" time="0.535"/>
+  <testcase name="theGuideWritesThePathOfTheMode" classname="com.pocketstudio.app.ui.P58WordsTest" time="0.064"/>
+  <testcase name="theWayBackNamesItsScreen" classname="com.pocketstudio.app.ui.P58WordsTest" time="0.055"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P58WordsTest.control_elsewhereTheSongsStartIsNamed
+BenchPristine: Compose's state pump revived before P58WordsTest.theWayBackNamesItsScreen
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

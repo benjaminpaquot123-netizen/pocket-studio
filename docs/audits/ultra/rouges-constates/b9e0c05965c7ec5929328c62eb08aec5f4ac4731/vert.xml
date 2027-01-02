@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.sounds.P58SoundBrowserTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:36:57.778Z" hostname="vm" time="1.91">
+  <properties/>
+  <testcase name="control_twoSoundsAreTwoInFavoris" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.828"/>
+  <testcase name="aStarredSoundThenKeptIsOnceInFavoris" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.307"/>
+  <testcase name="aStarredSoundKeptWithEffectsStaysInFavoris" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.292"/>
+  <testcase name="anOldSoundsButtonSaysWhatItDoes" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.171"/>
+  <testcase name="control_aSoundKeptWithItsEffectsIsThereAlready" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.157"/>
+  <testcase name="control_aSoundKeptWithOrWithoutItsEffectsIsThereAlready" classname="com.pocketstudio.app.sounds.P58SoundBrowserTest" time="0.149"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P58SoundBrowserTest.control_twoSoundsAreTwoInFavoris
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.aStarredSoundThenKeptIsOnceInFavoris
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.aStarredSoundKeptWithEffectsStaysInFavoris
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.anOldSoundsButtonSaysWhatItDoes
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.control_aSoundKeptWithItsEffectsIsThereAlready
+BenchPristine: Compose's state pump revived before P58SoundBrowserTest.control_aSoundKeptWithOrWithoutItsEffectsIsThereAlready
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

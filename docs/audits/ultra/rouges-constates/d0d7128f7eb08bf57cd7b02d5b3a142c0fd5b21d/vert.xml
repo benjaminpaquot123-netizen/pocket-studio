@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.ui.P58FoldTitleTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:23:36.122Z" hostname="vm" time="6.191">
+  <properties/>
+  <testcase name="theStepsTitleIsWholeInTheSimpleMode" classname="com.pocketstudio.app.ui.P58FoldTitleTest" time="3.105"/>
+  <testcase name="theStepsTitleIsWholeWithTheAppsLargeSize" classname="com.pocketstudio.app.ui.P58FoldTitleTest" time="1.696"/>
+  <testcase name="theStepsTitleIsWholeWithThePhonesLargeFont" classname="com.pocketstudio.app.ui.P58FoldTitleTest" time="1.384"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P58FoldTitleTest.theStepsTitleIsWholeInTheSimpleMode
+BenchPristine: Compose's state pump revived before P58FoldTitleTest.theStepsTitleIsWholeWithTheAppsLargeSize
+BenchPristine: Compose's state pump revived before P58FoldTitleTest.theStepsTitleIsWholeWithThePhonesLargeFont
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

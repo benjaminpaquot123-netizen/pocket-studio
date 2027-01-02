@@ -276,7 +276,11 @@ internal data class Place(
             projects -> tr("Mes projets")
             tab == AppTab.Morceau && !timeline -> tr("Mon morceau")
             tab == AppTab.Outils -> tool?.label ?: tr("Plus")
-            else -> tr("Retour au morceau")
+            // S-retour-1: the screen's own name, as the bar at the bottom writes it in this mode.
+            timeline -> tr("Ligne du temps")
+            tab == AppTab.Mixeur -> Space.Mix.label
+            simple -> SimpleTab.entries.firstOrNull { it.tab == tab }?.label ?: tab.label
+            else -> tab.label
         }
 
     fun save(): String = listOf(tab.name, tool?.name.orEmpty(), audioPage, listOf(timeline, simple, projects, take).joinToString("") { if (it) "1" else "0" }).joinToString("|")

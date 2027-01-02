@@ -57,9 +57,10 @@ object DefaultNames {
     /**
      * The parts of a separated song, at the start of a pad cut from it ("Batterie · Da Funk", "Voix 2").
      * Lot C18T-66 (C18-rythme-299): the third is « Reste » today, « Autres » in older versions. « Reste » is no whole
-     * name of [EXACT]: a track the user called so is never translated; only a pad's « Reste 2 » is ([shownSample]).
+     * name of [EXACT]: a track the user called so is never translated; a numbered « Reste 2 » is, on a pad or a track.
      */
     private val STEMS = listOf("Batterie", "Basse", "Reste", "Autres", "Voix")
+    private const val REST = "Reste"
 
     /** The stems as the versions before the dot named them ([oldStemPad]): never « Reste », a name of the user's then. */
     private val OLD_STEMS = STEMS - "Reste"
@@ -117,14 +118,21 @@ object DefaultNames {
         return stemPad(stem, song)
     }
 
-    /** A pad's sound keeps 40 characters: what the longest pad name leaves to its kit's, the same for the 16 pads. */
-    private val KIT_ROOM = 40 - JOIN.length - KIT_PADS.maxOf { it.length }
+    /** What the longest pad name leaves to its kit's, the same for the 16 pads (S-n9-2: more than a pack's name can hold). */
+    private val KIT_ROOM = PadSample.MAX_NAME - JOIN.length - KIT_PADS.maxOf { it.length }
 
     /**
      * The sound of pad [pad] (0..15) loaded from the drum kit [kit] (its preset name, as `tr` knows it). Lot C18T-66
      * (C18-rythme-253): a name too long ends with « … » after a whole word, never cut in the middle of one.
      */
     fun kitPad(kit: String, pad: Int): String = "${wholeWords(kit, KIT_ROOM)}$JOIN${KIT_PADS[pad]}"
+
+    /** [name] in [max] characters: of a kit's sound, the kit's name is cut, never the pad's. */
+    internal fun fitted(name: String, max: Int): String {
+        val pad = name.substringAfterLast(JOIN, "")
+        if (name.length <= max || pad !in KIT_PADS) return name.takeWhole(max)
+        return wholeWords(name.removeSuffix(JOIN + pad), max - JOIN.length - pad.length) + JOIN + pad
+    }
 
     /**
      * C18T-N9, V1-150: ends the saved name of a sound of the app's put somewhere from the library. It shows nothing (a
@@ -173,12 +181,19 @@ object DefaultNames {
     /** « Nuit (copie 2) », the only form [ProjectCatalog.copyName] saves for a second copy. */
     private val numberedCopy = Regex("""^(.+) \(copie (\d{1,6})\)$""")
 
+    /**
+     * S-assistant-1: names no version ever saved but in French: « Loop » and « Double » are words the user types, never
+     * read back as « Boucle » and « Doublure ».
+     */
+    private val FRENCH_ONLY = setOf(StarterWizard.DOUBLE_TRACK, StarterWizard.TEXTURE_TRACK, StarterWizard.LOOP_TRACK)
+
     /** The translations (in every language) of the whole names, back to their French. */
     private val fromTranslation: Map<String, String> by lazy {
         val map = HashMap<String, String>()
         Lang.entries.filter { it != Lang.FR }.forEach { lang ->
             val table = I18n.table(lang)
-            EXACT.forEach { fr -> table[fr]?.takeIf { it.isNotBlank() && it !in EXACT }?.let { map.putIfAbsent(it, fr) } }
+            // S-90-4: in Arabic « Mélodie » and « Lead » are one word: the track the app adds wins.
+            (TrackKind.entries.map { it.trackName } + (EXACT - FRENCH_ONLY)).forEach { fr -> table[fr]?.takeIf { it.isNotBlank() && it !in EXACT }?.let { map.putIfAbsent(it, fr) } }
         }
         map
     }
@@ -195,17 +210,6 @@ object DefaultNames {
                 Regex(t.split(Regex("""%(\d\$)?[sd]""")).joinToString(arg) { Regex.escape(it) }) to fr
             }
         }
-
-    /** The translations (in every language) of the kit's own voices, back to their French; read before « (pad 9) » only. */
-    private val kitFromTranslation: Map<String, String> by lazy {
-        val map = HashMap<String, String>()
-        val words = (KIT_VOICES + KIT_PADS).distinct()
-        Lang.entries.filter { it != Lang.FR }.forEach { lang ->
-            val table = I18n.table(lang)
-            words.forEach { fr -> table[fr]?.takeIf { it.isNotBlank() && it !in words }?.let { map.putIfAbsent(it, fr) } }
-        }
-        map
-    }
 
     /** « Kick 2 (pad 5) »: a sound put on pad 5 while another pad shows its name (RhythmViewModel.nameOfItsOwn). */
     private val onItsPad = Regex("""^(.+) \(pad (\d{1,2})\)$""")
@@ -227,6 +231,13 @@ object DefaultNames {
             val first = fr.substringBefore(JOIN)
             return if (first in STEMS && first != fr) tr(first) + fr.removePrefix(first) else tr(fr)
         }
+        // S-76-5: « Tom grave · Sélection House », a pack's sound as « Poser » hands it over, its mark before the pack.
+        val marked = name.indexOf(FROM_LIBRARY + JOIN)
+        if (marked > 0) {
+            val first = name.substring(0, marked)
+            val rest = name.substring(marked + FROM_LIBRARY.length + JOIN.length)
+            return tr(first) + JOIN + tr(rest)
+        }
         if (name in EXACT) return I18n.named(name)
         RENAMED[name]?.let { return I18n.named(it) }
         fromTranslation[name]?.let { return I18n.named(it) }
@@ -240,6 +251,8 @@ object DefaultNames {
             val base = name.removePrefix(FROZEN)
             return if (isDefault(base) || shown(base) != base) FROZEN + shown(base) else name
         }
+        // S-66-4: the track of what a separated song has left, its number always there (« Reste » alone is the user's).
+        stemCut.matchEntire(name)?.destructured?.let { (base, n) -> if (base == REST) return "${tr("Reste")} $n" }
         // A copy of a default name ("Basse 2"), or "Mon projet 3".
         trailingNumber.matchEntire(name)?.let { m ->
             val (base, n) = m.destructured
@@ -247,6 +260,53 @@ object DefaultNames {
             if (shownBase != base || isDefault(base)) return "$shownBase $n"
         }
         return name
+    }
+
+    /** The app's packs (« Sélection House »), as the catalogues name them. */
+    private val packs: List<String> by lazy { I18n.table(Lang.EN).keys.filter { it.startsWith(PACK) } }
+    private const val PACK = "Sélection "
+
+    /**
+     * A kit's name as shown. S-66-4: a pack's that an older version cut when it saved it (« Sélection Reggaeton… », or its
+     * first [OLD_KIT_ROOM] letters) is found again when only one pack begins so.
+     */
+    private fun packShown(kit: String): String {
+        val start = kit.removeSuffix("…")
+        val cut = start != kit || kit.length == OLD_KIT_ROOM
+        val first = (if (cut && start.startsWith(PACK)) packs.singleOrNull { it.startsWith(start) } else null) ?: kit
+        return tr(first)
+    }
+
+    /** What the versions before « … » kept of a kit's name. */
+    private const val OLD_KIT_ROOM = 18
+
+    /** After the name of the pad that doubles one of the assistant's sounds (« Caisse claire (snare) + »). */
+    private const val LAYER = " +"
+
+    /** What a layer's pad keeps of that name. */
+    private const val LAYER_ROOM = 38
+
+    /** The translations of the assistant's sounds of more than one word (« Clap + » could be a file's), back to their French. */
+    private val layerFromTranslation: Map<String, String> by lazy {
+        val titles = StarterWizard.Role.entries.map { it.title }
+        Lang.entries.flatMap { l -> titles.mapNotNull { fr -> I18n.table(l)[fr]?.takeIf { ' ' in it || '（' in it }?.let { it.takeWhole(LAYER_ROOM) to fr } } }.toMap()
+    }
+
+    /** S-t17sons-3 (T17-112): the French of the sound a layer's pad doubles, saved in French or as an older version showed it. */
+    private fun layerTitle(name: String): String? {
+        if (!name.endsWith(LAYER)) return null
+        val said = name.removeSuffix(LAYER)
+        return StarterWizard.Role.entries.firstOrNull { it.title.takeWhole(LAYER_ROOM) == said }?.title ?: layerFromTranslation[said]
+    }
+
+    private val prepared = java.util.concurrent.atomic.AtomicBoolean()
+
+    /** S-82-6: reads, once and aside, the names of every language: on the screen's thread, the library's first opening froze. */
+    fun prepare() {
+        if (!prepared.compareAndSet(false, true)) return
+        kotlin.concurrent.thread(isDaemon = true, name = "default-names") {
+            listOf(EXACT, fromTranslation, numbered, timed, copies, packs, layerFromTranslation, ROLES)
+        }
     }
 
     /** One of [KIT_PADS] as shown: the cymbal, saved « Crash » in a kit's sounds, has the pad's own name, the one the courses say (V1-265). */
@@ -268,9 +328,10 @@ object DefaultNames {
             val first = name.substring(0, cut)
             val rest = name.substring(cut + JOIN.length)
             if (first in STEMS && rest.isNotEmpty()) return tr(first) + JOIN + rest
-            if (rest in KIT_PADS) return tr(first) + JOIN + kitWord(rest)
+            if (rest in KIT_PADS) return packShown(first) + JOIN + kitWord(rest)
             if (first in KIT_PADS && rest.isNotEmpty()) return kitWord(first) + JOIN + rest
         }
+        layerTitle(name)?.let { return tr(it) + LAYER }
         // The cymbal the assistant shapes for its pad.
         if (name == StarterWizard.RIDE_NAME) return tr(name)
         return name
@@ -284,9 +345,11 @@ object DefaultNames {
         val (base, n) = onItsPad.matchEntire(name)?.destructured ?: return null
         val shown = show(base)
         val said = when {
+            base !in EXACT && base in fromTranslation -> return null
             shown != base || isDefault(base) -> shown
             base in KIT_VOICES || base in KIT_PADS -> kitWord(base)
-            else -> kitFromTranslation[base]?.let(::kitWord) ?: return null
+            // S-66-5: « Snare (pad 9) » may be a file of the user's: only the French words, the ones the app saves, are its own.
+            else -> return null
         }
         return "$said (${tr("pad %s", n)})"
     }

@@ -1,0 +1,5 @@
+parent: d9c0dd16430a947751b291626ade6a05d01eeff7
+test: P58SoundBrowserTest#anOldSoundsButtonSaysWhatItDoes
+rejoué : 2027-01-01, arbre de travail au commit d9c0dd16430a947751b291626ade6a05d01eeff7, gradle-file.sh, la classe entière : 5 tests, 1 rouge(s) : anOldSoundsButtonSaysWhatItDoes : « java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [Le garder sans effets])
+Semantics of the node:
+Node #1382 at (l=612.0, t=2526. » ; vert.xml : la même classe rejouée après 686dd314a7502a4a532bdd2ab5e564d1a5b99f5b

@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.NamedSound
 import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.SoundCategories
+import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.TrackRoles
 import com.pocketstudio.ui.FamilyChip
 import com.pocketstudio.ui.Neon
@@ -86,6 +87,19 @@ internal fun presetMark(s: NamedSound<*>): SoundRef {
     }
     return SoundRef.Mine("preset_${engine}_" + java.util.UUID.nameUUIDFromBytes(s.name.toByteArray()))
 }
+
+/** Whether [a] and [b] are one sound, its volume aside: a ready-made one keeps the volume set on its track. */
+private fun sameSound(a: NamedSound<*>, b: NamedSound<*>): Boolean {
+    val x = a.sound
+    val y = b.sound
+    return when {
+        x is SynthPatch && y is SynthPatch -> x.withoutVolume() == y.withoutVolume()
+        x is PlaitsPatch && y is PlaitsPatch -> x.sanitized() == y.sanitized()
+        else -> x == y
+    }
+}
+
+private fun SynthPatch.withoutVolume() = sanitized().with(SynthPatch.LEVEL, 0.5f).with(SynthPatch.GAIN, 0.5f).values
 
 /** What a sound browser shows: built-in sounds by family, the user's favourites, and the current sound. */
 class SoundBrowserUi(
@@ -165,8 +179,8 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         ui.sounds.indices.mapNotNull { i -> keys[keyOf(presetMark(ui.sounds[i]))]?.let { it to i } }.sortedBy { it.first }.map { it.second }
     }
     val kept = remember(ui.favorites) { ui.favorites.mapIndexed { i, s -> presetOption(SoundRef.Preset(i, saved = true), s, ui) } }
-    // T12-35: one « Favoris »: the sounds kept, then the ready-made ones starred.
-    val mine = remember(kept, starred, com.pocketstudio.model.i18n.I18n.everyday) { kept + starred.map { i -> presetOption(SoundRef.Preset(i), ui.sounds[i], ui) } }
+    // T12-35: one « Favoris »: the sounds kept, then the ready-made ones starred (N-approot-2: not those kept already, unless with effects).
+    val mine = remember(kept, ui.favorites, ui.sounds, starred, com.pocketstudio.model.i18n.I18n.everyday) { kept + starred.filter { i -> ui.favorites.none { it.fx == null && sameSound(it, ui.sounds[i]) } }.map { i -> presetOption(SoundRef.Preset(i), ui.sounds[i], ui) } }
     val current = ui.sounds.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it) }
         ?: ui.favorites.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it, saved = true) }
     // Opened on the family of the sound playing now, whenever it changes (another track shown, a
@@ -238,6 +252,8 @@ fun SoundBrowser(ui: SoundBrowserUi) {
                 Icon(Icons.Filled.Casino, contentDescription = null)
                 com.pocketstudio.ui.WholeWordsText(tr("Au hasard"), Modifier.padding(start = 6.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
+            // S-89-3: a synth sound kept before its effects were written down with it: the touch writes that it has none.
+            val unmarked = ui.favorites.any { it.name == ui.keptAs && it.fx == null && !it.dry && it.sound !is com.pocketstudio.model.AcidSound }
             OutlinedButton(
                 // Kept already: said (the save says so), never a second « Mon son 2 » the same.
                 onClick = { if (ui.saveNamed != null && ui.keptAs == null) naming = NameAsk(-1, ui.nextName) else ui.save() },
@@ -245,7 +261,11 @@ fun SoundBrowser(ui: SoundBrowserUi) {
             ) {
                 Icon(Icons.Filled.Star, contentDescription = null)
                 com.pocketstudio.ui.WholeWordsText(
-                    if (ui.keptAs != null) tr("Déjà dans tes favoris") else tr("Garder ce son"), Modifier.padding(start = 6.dp),
+                    when {
+                        unmarked -> tr("Le garder sans effets")
+                        ui.keptAs != null -> tr("Déjà dans tes favoris")
+                        else -> tr("Garder ce son")
+                    }, Modifier.padding(start = 6.dp),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 )
             }

@@ -31,6 +31,9 @@ object VerifiedDownload {
         return spec.sizeBytes - came(spec, partOf(target))
     }
 
+    /** One lock a file: two downloads of the same one (the Remix's and the Découpe's model) share its `.part`. */
+    private val turns = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.locks.ReentrantLock>()
+
     private fun partOf(target: File) = File(target.parentFile, target.name + ".part")
 
     private fun came(spec: VerifiedFile, part: File) = if (part.isFile && part.length() in 1 until spec.sizeBytes) part.length() else 0L
@@ -46,10 +49,31 @@ object VerifiedDownload {
      * [resume]: what a cut connection already brought stays in `<target>.part` and the next call
      * asks the server for the rest only (HTTP Range); a cancel or a wrong file still starts over.
      * [keepWhenStopped]: true when the stop is not the user's (Android's daily limit): what came is kept too.
+     * The same [target] asked for twice at once: the second waits for the first, then takes its file (S-30-2).
      */
     fun fetch(
         spec: VerifiedFile, target: File, onProgress: (Float) -> Unit, isCancelled: () -> Boolean = { false }, resume: Boolean = false,
         keepWhenStopped: () -> Boolean = { false },
+    ): File {
+        val turn = turns.getOrPut(target.absolutePath) { java.util.concurrent.locks.ReentrantLock() }
+        var waited = false
+        while (!turn.tryLock(if (waited) 200L else 0L, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+            waited = true
+            if (isCancelled()) throw CancelledException()
+        }
+        try {
+            if (waited && verify(spec, target)) {
+                onProgress(1f)
+                return target
+            }
+            return fetchAlone(spec, target, onProgress, isCancelled, resume, keepWhenStopped)
+        } finally {
+            turn.unlock()
+        }
+    }
+
+    private fun fetchAlone(
+        spec: VerifiedFile, target: File, onProgress: (Float) -> Unit, isCancelled: () -> Boolean, resume: Boolean, keepWhenStopped: () -> Boolean,
     ): File {
         target.parentFile!!.mkdirs()
         val part = partOf(target)

@@ -1,0 +1,3 @@
+parent: d9deccc40621e1e1899a3ce65327ad7d5f4608e6
+test: P58DownloadTest#theOneThatWaitsIsCancelled
+rejoué : 2027-01-01, arbre de travail au commit d9deccc40621e1e1899a3ce65327ad7d5f4608e6, gradle-file.sh, la classe entière : 2 tests, 2 rouge(s) : theOneThatWaitsIsCancelled : « java.util.concurrent.ExecutionException: java.io.IOException: écriture impossible » ; twoDownloadsOfOneFileBothEndWithTheRightFile : « java.lang.AssertionError: expected:<[]> but was:<[first: java.io.IOException: écriture impossible]> » ; vert.xml : la même classe rejouée après 8585ad5efe17debc9b074cc63b27f12f4967dde6

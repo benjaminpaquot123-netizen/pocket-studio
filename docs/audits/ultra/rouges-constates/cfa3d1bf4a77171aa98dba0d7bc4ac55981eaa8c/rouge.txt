@@ -1,0 +1,3 @@
+parent: f8e4de4ece4287aa1b1d10814b7cb8800501b587
+test: P58NamesTest#aTrackTheUserCallsLoopStaysLoop
+rejoué : 2027-01-01, arbre de travail au commit f8e4de4ece4287aa1b1d10814b7cb8800501b587, gradle-file.sh, la classe entière : 9 tests, 1 rouge(s) : aTrackTheUserCallsLoopStaysLoop : « org.junit.ComparisonFailure: fr expected:<[Loop]> but was:<[Boucle]> » ; vert.xml : la même classe rejouée après cfa3d1bf4a77171aa98dba0d7bc4ac55981eaa8c

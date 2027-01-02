@@ -1,0 +1,3 @@
+parent: 2231a7491166d5787b5b7823207f1501a607097b
+test: P58TracksTest#theFirstTrackAddedIsAsLongAsThePart
+rejoué : 2027-01-01, arbre de travail au commit 2231a7491166d5787b5b7823207f1501a607097b, gradle-file.sh, la classe entière : 4 tests, 1 rouge(s) : theFirstTrackAddedIsAsLongAsThePart : « java.lang.AssertionError: 3/4, 2 bar(s), first track gone: false expected:<24> but was:<16> » ; vert.xml : la même classe rejouée après fe64aa01234497366dd14209ee5c45e0a508d7b7

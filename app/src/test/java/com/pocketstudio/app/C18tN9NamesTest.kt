@@ -147,9 +147,12 @@ class C18tN9NamesTest {
     fun aKitNameOfEighteenLettersReadsAsAnOlderSongs() =
         assertEquals("Superpercussionnis…", kitName(on(DefaultNames.kitPad("Superpercussionnis", 0))))
 
+    /** S-n9-2: « Le nom de mon kit se lit en entier sur sa puce et sur ses pads. » (« Un kit au nom vraiment… » before). */
     @Test
-    fun aKitNameTooLongEndsOnceAfterAWord() =
-        assertEquals("Un kit au nom vraiment…", kitName(on(DefaultNames.kitPad("Un kit au nom vraiment long", 0))))
+    fun aKitNameTooLongEndsOnceAfterAWord() {
+        assertEquals("Un kit au nom vraiment long", kitName(on(DefaultNames.kitPad("Un kit au nom vraiment long", 0))))
+        assertEquals("Un kit au nom vraiment très très très long…", kitName(on(DefaultNames.kitPad("Un kit au nom vraiment très très très long sans fin", 0))))
+    }
 
     private val two = arrayOf(KitChoice("a", "Un kit au nom vraiment long", KitChoice.PACK), KitChoice("b", "Studio", KitChoice.BUILT_IN))
 

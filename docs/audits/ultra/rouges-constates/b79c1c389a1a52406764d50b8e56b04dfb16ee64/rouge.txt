@@ -1,0 +1,5 @@
+parent: 8234be183e0352ead1f965532fe4666e3453aa3c
+test: P58SoundBrowserTest#aStarredSoundThenKeptIsOnceInFavoris
+rejoué : 2027-01-01, arbre de travail au commit 8234be183e0352ead1f965532fe4666e3453aa3c, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s) : aStarredSoundThenKeptIsOnceInFavoris : « java.lang.AssertionError: Failed to assert count of nodes.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'synth_sounds_0')
+Node  » ; vert.xml : la même classe rejouée après b79c1c389a1a52406764d50b8e56b04dfb16ee64

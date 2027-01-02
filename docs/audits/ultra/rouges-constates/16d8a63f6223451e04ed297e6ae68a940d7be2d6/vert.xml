@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.onboarding.P58HomeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:34:14.605Z" hostname="vm" time="8.474">
+  <properties/>
+  <testcase name="backAfterTheAppWasEndedTheHomeIsWhereItWasLeft" classname="com.pocketstudio.app.onboarding.P58HomeTest" time="7.057"/>
+  <testcase name="control_aSongOpenedLeavesNoHeight" classname="com.pocketstudio.app.onboarding.P58HomeTest" time="0.291"/>
+  <testcase name="aSongOpenedFromMyProjectsLeavesNoHeight" classname="com.pocketstudio.app.onboarding.P58HomeTest" time="0.256"/>
+  <testcase name="backFromPadLiveTheHomeIsWhereItWasLeft" classname="com.pocketstudio.app.onboarding.P58HomeTest" time="0.28"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P58HomeTest.control_aSongOpenedLeavesNoHeight
+BenchPristine: Compose's state pump revived before P58HomeTest.aSongOpenedFromMyProjectsLeavesNoHeight
+BenchPristine: Compose's state pump revived before P58HomeTest.backFromPadLiveTheHomeIsWhereItWasLeft
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

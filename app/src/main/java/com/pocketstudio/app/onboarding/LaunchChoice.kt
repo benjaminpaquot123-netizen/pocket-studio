@@ -103,9 +103,15 @@ class LaunchPrefs(context: Context) {
         get() = prefs.getLong(LEFT_AT, 0L)
         set(value) = prefs.edit().putLong(LEFT_AT, value).apply()
 
+    /** S-accueil-2: the height the home was left at, for its return in a new process; 0: its top. */
+    internal var homeHeight: Int
+        get() = prefs.getInt(HOME_HEIGHT, 0)
+        set(value) { if (value != homeHeight) prefs.edit().putInt(HOME_HEIGHT, value).apply() }
+
     companion object {
         const val PREFS = "launch"
         private const val LEFT_AT = "left_at"
+        private const val HOME_HEIGHT = "home_height"
     }
 }
 
@@ -115,6 +121,9 @@ class LaunchPrefs(context: Context) {
  */
 @Stable
 class LaunchGate(open: Boolean, back: Boolean = false) {
+    // S-82-6: the names of the library's sounds are read here, aside, not on the screen's thread when it first opens.
+    init { DefaultNames.prepare() }
+
     /** « Que veux-tu faire ? » is on screen. */
     var open by mutableStateOf(open)
         private set
@@ -143,11 +152,12 @@ class LaunchGate(open: Boolean, back: Boolean = false) {
     fun ask() {
         open = true
         back = false
-        HomeHeight.leaving(false)
+        HomeHeight.asked()
     }
 
     /** Something done in the project itself (another project opened, the song shared): no way back here. */
     fun settled() {
+        HomeHeight.settled(page = back)
         back = false
     }
 
@@ -340,23 +350,57 @@ fun LaunchChoice(show: Boolean, ui: LaunchUi, actions: LaunchActions, inline: Bo
 
 /**
  * Lot REP-ACCUEIL, T17-23: the height the home was left at, for « Retour » from the page it opened (Remix, Pad Live, a
- * new song). Asked for again any other way, the home opens at its top.
+ * new song). Asked for again any other way, the home opens at its top. S-accueil-2: Pad Live opens its own project, so
+ * its way back is a home asked for again: the height is kept for it; written down too ([LaunchPrefs.homeHeight]), for
+ * Android may end the app meanwhile.
  */
 internal object HomeHeight {
     private var height = 0
     private var leaving = false
     private var wanted = false
 
+    /** The home closed for a page that changes project (Pad Live): asked for again, it is this return. */
+    private var kept = false
+
+    /** Whether the home was left in this process: [height] says it; else only what was written down does. */
+    private var known = false
+
     /** The home closes: [comeBack] when « Retour » leads back to it. */
-    fun leaving(comeBack: Boolean) { height = 0; leaving = comeBack; wanted = false }
+    fun leaving(comeBack: Boolean) { height = 0; leaving = comeBack; wanted = false; kept = false; known = true }
+
+    /** Where the height was written down, to forget it there too. */
+    private var written: LaunchPrefs? = null
+
+    /**
+     * Settled while the home still shows: the page it opens changes project ([LaunchGate.settled] right after
+     * [LaunchGate.choose]). Settled from the [page] it opened (a song of « Mes projets »): no return, no height left.
+     */
+    fun settled(page: Boolean) {
+        if (leaving) { kept = true; return }
+        if (!page) return
+        leaving(false)
+        written?.homeHeight = 0
+    }
 
     /** The home left the screen, scrolled to [at]. */
-    fun left(at: Int) { if (leaving) height = at }
+    fun left(at: Int, prefs: LaunchPrefs) {
+        if (leaving) height = at
+        leaving = false
+        written = prefs
+        if (known) prefs.homeHeight = height
+    }
 
     fun returned() { leaving = false; wanted = true }
 
+    /** Asked for again: a return from Pad Live only, or from what was open when Android ended the app. */
+    fun asked() { if (kept || !known) returned() else leaving(false) }
+
     /** The height to open at, once. */
-    fun take(): Int = (if (wanted) height else 0).also { wanted = false }
+    fun take(prefs: LaunchPrefs): Int = when {
+        !wanted -> 0
+        known -> height
+        else -> prefs.homeHeight
+    }.also { wanted = false; kept = false }
 }
 
 /** Whether [name] says [word] already, as a whole word. */
@@ -377,8 +421,10 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
         val screenHeight = maxHeight
         // Rule 17 (hands-on audit G9; Benjamin, 2026-11-06: « la carte suivante est coupée en bas mais rien ne le signale »).
         // T17-23: « Retour » from a page opened here shows the home where it was left.
-        val scroll = androidx.compose.foundation.rememberScrollState(androidx.compose.runtime.remember { HomeHeight.take() })
-        androidx.compose.runtime.DisposableEffect(scroll) { onDispose { HomeHeight.left(scroll.value) } }
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val prefs = androidx.compose.runtime.remember { LaunchPrefs(context) }
+        val scroll = androidx.compose.foundation.rememberScrollState(androidx.compose.runtime.remember { HomeHeight.take(prefs) })
+        androidx.compose.runtime.DisposableEffect(scroll) { onDispose { HomeHeight.left(scroll.value, prefs) } }
         val hint = com.pocketstudio.ui.rememberScrollHint(scroll)
         com.pocketstudio.ui.ReadingWidth(maxWidth = if (wide) 960.dp else 600.dp) {
           com.pocketstudio.ui.ScrollHintBox(hint, Modifier.fillMaxSize()) {

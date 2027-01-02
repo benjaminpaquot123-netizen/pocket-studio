@@ -1,0 +1,3 @@
+parent: 5913cbc15843dd1c5cef48de69714a76e44c683f
+test: P58NamesTest#aKitsNameIsWholeOnEveryPad
+rejoué : 2027-01-01, arbre de travail au commit 5913cbc15843dd1c5cef48de69714a76e44c683f, gradle-file.sh, la classe entière : 12 tests, 1 rouge(s) : aKitsNameIsWholeOnEveryPad : « org.junit.ComparisonFailure: expected:<... kit au nom vraiment[ très très long !!] · Kick> but was:<... kit au nom vraiment[…] · Kick> » ; vert.xml : la même classe rejouée après f126466dc7550e684b3c6b8f89bfaedc727d5670

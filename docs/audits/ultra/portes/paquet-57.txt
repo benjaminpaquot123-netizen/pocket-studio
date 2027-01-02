@@ -159,3 +159,8 @@ filtre: p 11 P11LockedSaidTest
 filtre: p 11 P11PanelWordsTest
 filtre: p 11 P11SecondTouchTest
 filtre: p 11 P11TutoAcidTest
+zone: rep paquet-57 f0c9fd0daa5990e025bf90f636ae209319d301bc
+filtre: rep paquet-57 CountWordsTest
+filtre: rep paquet-57 PieceSheetTest
+filtre: rep paquet-57 Coquille2SeatTest
+filtre: rep paquet-57 P20HelpLabelsTest

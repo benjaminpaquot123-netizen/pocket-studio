@@ -6,7 +6,6 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.ViewModelProvider
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.human.BenchEngine
@@ -154,39 +153,43 @@ class RepMuetStarsTest {
         error("no such step")
     }
 
-    /** What the search « Kick » shows: each sound's own name and whether it is checked. */
-    private fun found(): Map<Int, String> {
-        compose.onNodeWithTag("padlive_pick_search").performScrollTo().performTextReplacement("Kick")
-        assertTrue("sounds found", shell.reached(10_000) { shell.has("padlive_pick_result_1") })
-        return (0..20).filter { shell.has("padlive_pick_result_$it") }.associateWith { shell.textOf("padlive_pick_result_$it") }
+    /** The chooser's « Favoris »: the tile of the app's Kick, then mine. */
+    private fun twoKicks(): Pair<Int, Int> {
+        assertTrue("the chooser opens", shell.reached(10_000) { shell.has("padlive_pick") })
+        shell.tap("padlive_pick_kind_kick")
+        if (shell.has("padlive_pick_back")) shell.tap("padlive_pick_back")
+        shell.tap("padlive_pick_favorites")
+        assertTrue("both", shell.reached(10_000) { shell.has("padlive_pick_sound_use_1") })
+        // Starred last, shown first.
+        return if (lib.favorites.value.first() == keyOf(SoundRef.Kit(0))) 0 to 1 else 1 to 0
     }
 
-    private fun put(use: String) {
-        shell.tap(use)
+    private fun put(tile: Int) {
+        shell.tap("padlive_pick_sound_use_$tile")
         assertTrue("on the pad", shell.reached(20_000) { h.vm.project.value.live.at(PAD) != null && !shell.has("padlive_pick") })
         shell.idle(600)
         shell.tap("padlive_mode_$PAD")
         assertTrue("the pad's settings", shell.reached(5_000) { shell.has("padlive_settings") })
         shell.tap("padlive_change_sound")
-        myKicks()
     }
+
+    private fun checked() = (0..1).filter { "✓" in shell.textOf("padlive_pick_sound_$it") }
 
     /** S-76-4: my sound has the name of one of the app's; the one on the pad is checked, whichever it is, and it alone. */
     @Test
     fun ofTwoSoundsOfOneNameOnlyTheOneOnThePadIsChecked() {
         keep("Kick", "Coup deux")
         openPadPick()
-        val mine = (0..1).first { "Coup deux" !in shell.textOf("padlive_pick_sound_$it") }
-        put("padlive_pick_sound_use_$mine")
-        assertTrue("mine plays, and is checked", "✓" in shell.textOf("padlive_pick_sound_$mine"))
-        val results = found()
-        assertTrue("control: the app's and mine: $results", results.size >= 2)
-        assertEquals("one only: $results", 1, results.values.count { "✓" in it })
-        // The app's own, put instead.
-        val app = results.keys.first { "✓" !in results.getValue(it) && "Kick 2" !in results.getValue(it) }
-        put("padlive_pick_result_use_$app")
-        assertTrue("mine no longer plays", "✓" !in shell.textOf("padlive_pick_sound_$mine"))
-        assertEquals("the app's alone", listOf(app), found().filterValues { "✓" in it }.keys.toList())
+        star(SoundRef.Mine(lib.mySounds.value.first { it.name == "Kick" }.id))
+        star(SoundRef.Kit(0))
+        val (app, mine) = twoKicks()
+        listOf(app, mine).forEach { assertTrue("control: both are « Kick »", shell.textOf("padlive_pick_sound_$it").startsWith("Kick")) }
+        put(mine)
+        twoKicks()
+        assertEquals("mine plays, it alone is checked", listOf(mine), checked())
+        put(app)
+        twoKicks()
+        assertEquals("the app's plays, it alone is checked", listOf(app), checked())
     }
 
     private companion object {

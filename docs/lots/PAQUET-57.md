@@ -139,6 +139,12 @@ Resté dehors d'abord (`EN-COURS.md` de l'intégration, 2027-01-02 à 03:35Z, `5
 
 À seize lots, sur `e160dcaf23` : **1207** = 1175 + 16 fusions sans trace, que le morceau « traces » doit solder, + les mêmes 16 « rouge sans vert ».
 
+À dix-sept lots, sur `a8b8e5b32d` et les preuves suivantes : **1177** mesuré = 1160 + 17 fusions sans trace, que « traces » doit encore solder (attendu, pas constaté). P-11 y ajoute deux « rouge sans vert » (`03192aa1b3`, `b535170d78`) et un vert sans rouge (`f3112227d5`) ; les trois verts annoncés par sa fiche n'y figurent pas sous ces noms.
+
+Dettes payées : 19 vieux verts, rejoués rouges sur leur parent et verts sur eux-mêmes (`rouges-constates/`), 5 en Python, 14 dans le modèle. Essayées et laissées en dette :
+- `53213d060b` et `1ca3fc6903` : le vert change aussi le test nommé, la preuve est refusée par le juge.
+- `cc094f47a1` : encore rouge sur le vert lui-même.
+
 ## Remèdes de tests
 Trois passages de 85 tests chacun : `P44OpeningTest` et les classes `P57*` vertes les trois fois ; seul rouge, `P20HelpLabelsTest#structure` ci-dessus.
 

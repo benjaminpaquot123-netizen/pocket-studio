@@ -74,6 +74,7 @@ private:
         double pos = 0.0;
         float semis = 0.0f;       // current pitch (MIDI note), moves towards target while gliding
         float target = 0.0f;
+        float root = 60.0f;       // the sample's own note when this one began (P-36: a held note keeps it)
         float glideStep = 0.0f;   // semitones per frame, 0 = not gliding
         float velocity = 0.0f;
         float env = 0.0f;

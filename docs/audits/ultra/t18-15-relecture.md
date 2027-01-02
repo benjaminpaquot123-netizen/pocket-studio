@@ -1,6 +1,6 @@
 # T18-15 : relecture neuve
 
-relu : 4ded90f2d2
+relu : 30c2e93cacb77115f06e5e5197f5002b9b3b9de4
 
 Code relu jusqu'à b1d634a3db ; depuis, seuls le rapport, les décisions et cette relecture ont changé. Textes relus jusqu'à b5d2840e3b ; 4ded90f2d2 y ajoute une seule ligne au rapport, mot pour mot celle du relecteur, et le compte des passages.
 Méthode : un sous-agent qui n'a pas écrit le lot, par lecture seule du code et des tests, sans rien lancer. Trois passages : le lot (6552290d0b à 88af8f7793), les retouches (jusqu'à 503fbd672d), la dernière retouche (jusqu'à b1d634a3db).
@@ -28,5 +28,11 @@ Variante levée, aucune régression trouvée. Le test imite la lecture en cours 
 Sept retouches de texte demandées (base de la branche, limites dites en entier), toutes faites ; aucune phrase fausse trouvée ensuite.
 
 Pas vérifié : aucun test lancé par le relecteur, ni écran réel, ni clavier MIDI, ni « Nouveau morceau » de bout en bout.
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Un sous-agent neuf, en lecture seule, a relu les deux fusions 74a1f8a648 (T18-12 et `eq/paquet-56` dans ce lot) et c47b1e1e93 (T18-18) : rien de perdu. Dans `AppRootMidi.kt`, seul conflit résolu à la main, les deux blocs sont gardés entiers. La fusion 0724507299 n'apporte ensuite qu'une ligne du rapport de T18-18, relue par le même. Compilation et tests : non joués par le relecteur.
+
+Depuis le code relu et testé (0724507299, 150 tests, 0 rouge), les deux dernières fusions n'apportent que les papiers de T18-12 et de T18-18, relus chacun dans leur lot : aucun fichier hors de `docs/` ne change.
 
 Verdict : 0 bloquant, 0 grave

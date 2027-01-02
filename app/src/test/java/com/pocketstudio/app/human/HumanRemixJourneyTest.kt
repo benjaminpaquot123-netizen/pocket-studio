@@ -8,6 +8,7 @@ import com.pocketstudio.app.remix.SeparationState
 import com.pocketstudio.app.remix.StemStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -238,6 +239,25 @@ class HumanRemixJourneyTest : HumanTester("remix-journey") {
             centerOf("sons_Remix")?.let { tap(it, "the song's chip") }
             if (centerOf("board") == null) tap(reach("remix_open_board"), "Ouvrir le tableau des pistes")
         }
+        /**
+         * Lots P-49 and REP-PAQUET-56, S-46-5: « Un message s'affiche sur la planche : je peux encore toucher toutes les
+         * actions de la carte. » The answer of before may lie over [tag]: the page slid by a finger, the answer still
+         * there, until [tag] is whole and clear of it.
+         */
+        fun clearOfTheAnswer(tag: String): Pair<Float, Float> {
+            fun node(t: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()
+            reach(tag)
+            repeat(8) {
+                val answer = node("board_answer")?.boundsInWindow ?: error("the answer of before is gone")
+                val n = node(tag) ?: error("no $tag")
+                if (n.boundsInWindow.height >= n.size.height - 1f && !n.boundsInWindow.overlaps(answer)) return centerOf(tag)!!
+                // On the card's own margin, above the answer: not on a button.
+                val x = node("board_actions")!!.boundsInWindow.left + 12f
+                act("glisse $x ${answer.top - 20f} $x ${answer.top - 120f}")
+                act("attends 1")
+            }
+            error("$tag stays under the board's answer")
+        }
         val padsBefore = project()!!.drums.lanes.count { it.sample != null }
         val livePadsBefore = project()!!.live.clips.count { it != null }
         pickVoice()
@@ -248,7 +268,7 @@ class HumanRemixJourneyTest : HumanTester("remix-journey") {
         assertTrue("${vm.stemBoard.state.value.message}", project()!!.live.clips.count { it != null } == livePadsBefore + 1)
         assertEquals(padsBefore, project()!!.drums.lanes.count { it.sample != null })
         backToBoard()
-        tap(reach("board_chop"), "Découper la voix en phrases")
+        tap(clearOfTheAnswer("board_chop"), "Découper la voix en phrases")
         tap(centerOf("tab_Mix"), "Mix, at once")
         boardDone("the phrases")
         assertTrue("${vm.stemBoard.state.value.message}", project()!!.drums.lanes.count { it.sample != null } > padsBefore)
@@ -264,6 +284,7 @@ class HumanRemixJourneyTest : HumanTester("remix-journey") {
         tap(centerOf("tab_Sons"), "Sons")
         centerOf("sons_Remix")?.let { tap(it, "the song's chip") }
         centerOf("board_close")?.let { tap(it, "close the board") }
+        assertNull("the board stays open", centerOf("board"))
         tap(reach("remix_play"), "Jouer")
         tap(centerOf("tab_Mix"), "Mix")
 

@@ -1,6 +1,6 @@
 # Relecture neuve du lot P-35
 
-relu : 50c3b92c62784fd32cf08aae4099674f1bab3edc
+relu : 46baceae80ae9478913146874b9908baa358bd25
 
 Trois relectures en lecture seule, chacune par un sous-agent neuf, aucun test lancé. La dernière a lu le code de 1d7e03a8b1, identique à celui du sha ci-dessus : seuls le rapport et les décisions ont changé entre les deux, et elle ne les a pas relus.
 
@@ -25,5 +25,9 @@ Trois relectures en lecture seule, chacune par un sous-agent neuf, aucun test la
 - Affinage du tempo hors du verrou de `pin` ; aucun code du thread audio touché dans les fichiers lus.
 
 Non ouverts par la dernière relecture : l'écriture des notes d'une prise, annuler et rétablir des pistes, VerifiedDownload, les tests P35 Tuner, LivePads, Slicer, SongWords, Waveform et RemixLength, une partie des traductions.
+
+## Relais du paquet 56 (relecture neuve de la fusion)
+
+Un sous-agent neuf, en lecture seule, a relu la fusion 841855d5b0 (`eq/paquet-56` dans ce lot) et la liste de fichiers du rapport (46baceae80). `RvmSlicer.kt`, seul fichier résolu à la main, garde les deux comportements : la distance fine selon la durée du son, et la coupe retirée pendant la recherche. Rien de perdu ailleurs. Trois mineurs laissés : `SAME_CUT` double la valeur de `Slicer.SAME` ; aucun test ne joue un son long avec une coupe retirée pendant la recherche ; les papiers du lot ne sont pas dans « fichiers: ». Compilation et tests : non joués par le relecteur.
 
 Verdict : 0 bloquant, 0 grave

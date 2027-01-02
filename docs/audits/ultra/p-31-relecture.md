@@ -1,21 +1,52 @@
 # P-31 : relecture neuve
 
-relu : 68304d23ec6ddd207a230127950e2c2a84e0286d
-Faite par trois lecteurs neufs, en lecture seule : un premier sur le lot entier (`7532a51f..883c049338`), un deuxième sur le tout jusqu'à `973f5918b1`, un troisième sur les deux derniers verts, l'ensemble (`..6a2b2a170f`), puis le rapport (`68304d23ec`) ; les deux phrases que ce dernier a fait corriger sont dans le commit suivant, seul changement depuis. Dernier code : `cee2cdcbef`.
+relu : 5f54083094736dbbb63f7c2b7cca1e720eb5b01c
 
-## Trouvailles
-1. Grave, V2-372 : un téléchargement qui n'apporte rien laissait un trou sous son pack. Corrigé, `d1612ab6bf`.
-2. Grave, S-n10-2 : « Tout compléter » effaçait l'échec d'un pack qu'il ne reprenait pas. Corrigé, `f86a622081`, puis le reste de la phrase sur sa page, `1e9730fbbd`.
-3. Grave, V1-168 : tenu dans la bibliothèque seulement, les autres écrans sont hors de la fiche. Laissé, dit partiel dans le rapport avec les lignes voulues.
-4. S-57-5, un son posé sur un pad du Pad Live effaçait la nouvelle. Corrigé, `973f5918b1`, et après un message fermé, `cee2cdcbef`.
-5. V2-372, une nouvelle version qui ne vient pas laissait un trou. Corrigé, `4661ab2a5a`.
-6. S-76-4, le choix d'un son du Pad Live cherche encore par le nom (fichier interdit). Laissé, dit partiel dans le rapport.
-7. S-57-5, le choix d'un son du Pad Live, ouvert puis fermé, compte la nouvelle comme lue (fichier interdit). Laissé, dit dans le rapport.
-8. V2-372, « Mettre à jour » un pack puis « Tout télécharger », la mise à jour échoue pendant la file : un vide reste jusqu'à la prochaine ouverture. Laissé, cas rare, dit dans le rapport.
-9. S-57-5, une nouvelle lue dans l'assistant peut être redite une fois dans la bibliothèque. Laissé, rien n'est perdu, dit dans le rapport.
-10. Vide gardé entre sons et packs, conseil « Tout compléter », étoiles relues à partir de 200, message parti quand on tourne le téléphone. Laissés, dits dans le rapport.
+Seconde relecture, demandée par la fiche du paquet 57 : la porte refusait la forme de la première (trois puces « Grave » sans « corrigé », V1-168 dit partiel). La première est gardée entière, sans retouche, dans `docs/audits/ultra/p-31-relecture-1.md`. Celle-ci vient d'un relecteur neuf, en lecture seule, à qui l'on n'a donné ni la première ni la conclusion attendue. La fusion du relais est relue en fin de fichier. Son texte, tel quel :
+
+Relu : df640056a7120eb11df2fb68c4649452b5bd00a1
+Tout par lecture ; aucun test lancé par moi. « Tenu » = le code et son test tiennent la phrase, à la lecture.
+
+Par défaut :
+- AIL-46 : tenu. « Garder » existe dans les 14 langues (nl « Houden », plus « Opnemen »). Les autres « Enregistrer » que j'ai vus sont de vrais enregistrements. Rapport vrai.
+- V2-295 : tenu (tri dans l'alphabet de la langue, sur le nom affiché). Rapport vrai.
+- V2-350 : tenu pour la cause traitée : nouveautés et packs du style toujours sous les sons. « Récents » et les sons de chansons séparées, au-dessus, peuvent encore décaler une tuile : ancien, non aggravé.
+- V2-372 : tenu, avec les trous que le rapport avoue.
+- V1-168 : partiel, comme dit. L'étoile revient à sa place. Le test d'écran passe par un `toggleFavorite` factice ; la place exacte est prouvée par P31FavorisTest.
+- R-32-16 : tenu. L'installé est relu avant chaque téléchargement ; une vraie mise à jour reste offerte. Le test simule la liste périmée par réflexion, il ne joue pas la vraie course.
+- S-57-5 : tenu pour « Mes projets » et pour un son posé bibliothèque fermée. Le choix Pad Live perd encore la nouvelle : avoué, ancien.
+- S-76-4 : tenu en partie seulement ; le rapport est incomplet (premier constat mineur).
+- S-n10-2 : tenu. Le texte nomme parfois « Tout compléter » là où ce bouton n'est pas affiché : avoué.
+- S-n10-4 : tenu. Bonne limite annoncée (200 ou 5000), sons disparus non comptés.
+- V1-055 : partiel, conforme au rapport.
+
+Bloquant : aucun vu.
+Grave : aucun vu. Pas de perte de données, de favoris ou de téléchargement trouvée.
+
+Mineur :
+- S-76-4, `LibraryScreen.kt:238-253` : le coché suit les « récents », communs à tous les pads. Deux sons « Boum » : A sur le pad 1, puis B sur le pad 2 ; en rouvrant le pad 1, B est coché alors que A y joue. Avant le lot, c'était toujours le premier de la liste, donc juste si A venait en premier. Le lot répare des cas et en casse d'autres. Le rapport n'avoue que « jamais choisis » ; le test ne couvre qu'un pad.
+- Même défaut, `AppRootLibrary.kt:206` et `AppRootPadLivePick.kt:140` : `markUsed` est appelé avant que la pose réussisse. Une pose refusée peut donc changer le son coché. L'ordre des appels est ancien ; l'effet sur le coché vient du lot.
+- `LibraryScreen.kt:345` : dans le message de retrait des favoris, le nom est coupé à « · » puis traduit. Un son à moi « Voix · Essai » est annoncé « « Voix » retiré des favoris. ». Ajouté par le lot ; texte seulement, sons à moi étoilés seulement.
+- `SoundLibraryViewModel.kt:968-969` : à partir de 200 étoiles, chaque appui sur ☆, même un retrait, lit et analyse tous les `pack.json` et la liste de mes sons sur le fil principal. Le rapport dit « déjà le cas pour les packs avant le lot » : imprécis, seule leur présence était testée. Aggravé à partir de 200, réduit en dessous. Durée non mesurée.
+- `SoundLibraryViewModel.kt` (`unstarred`) : la place retenue n'expire pas. Un son retiré puis remis bien plus tard par ☆ reprend son ancienne place, pas la tête. Ajouté par le lot, détail.
+- `SoundLibraryViewModel.kt:612-622` (`queueBrought`) : après une file arrêtée, le compte annoncé peut venir d'une file plus ancienne. Ajouté par le lot, détail.
+
+Textes : la clé « « %s » retiré des favoris. » est dans les 14 langues, avec son `%s`.
+
+Preuves des rouges : 16 dossiers lus en survol (comptes et messages d'échec). Les échecs visibles correspondent aux défauts visés (« Opnemen », pack repris deux fois, nouvelle perdue, tuiles déplacées), et la dernière série verte de chaque classe a 0 échec. Je n'ai pas relié chaque test rouge à son commit.
+
+Non vérifié :
+- les résultats de tests annoncés à la tête, la CI, le rendu et la fluidité sur téléphone ;
+- la qualité des traductions, au-delà de la présence des clés et du `%s` ;
+- la course réelle « rouvrir la bibliothèque pendant un téléchargement ».
+`p-31-relecture.md` n'a pas été ouvert.
+
+Verdict : 0 bloquant, 0 grave
 
 ## Rouges constatés
+
+Recopiés de la première relecture, sans changement ; non rejoués ici.
+
 rouge constaté : 71fbc2c972e819f700b271adbf3fb7588511138a : rejoué sur 29170e25d5610b90df6a63a6dc97455efc1af9d6 : 23 tests, 18 rouges, java.lang.AssertionError: « Opnemen » is the microphone's expected:<0> but was:<1>
 rouge constaté : b4efe72e078b8a58137d18ad50170d44d8a54803 : rejoué sur 71fbc2c972e819f700b271adbf3fb7588511138a : 23 tests, 17 rouges, java.lang.AssertionError: expected:<[e, f, z]> but was:<[f, z, e]>
 rouge constaté : 83a3a96bd4308aa41ad82e291d25c5563117011b : rejoué sur b4efe72e078b8a58137d18ad50170d44d8a54803 : 23 tests, 16 rouges, java.lang.AssertionError: expected:<240.0> but was:<928.0>
@@ -32,5 +63,29 @@ rouge constaté : 1e9730fbbd3ce9d11cc7196bad4ebed6fc8021a7 : rejoué sur 36bdd58
 rouge constaté : 973f5918b1a486cdfc663e3ab96c066e33241772 : rejoué sur 1e9730fbbd3ce9d11cc7196bad4ebed6fc8021a7 : 29 tests, 1 rouge, java.lang.AssertionError: still to be read
 rouge constaté : 4661ab2a5a5d49c16c1822cd3db43ac6bfc4de74 : rejoué sur 0cfe177830bca79484cb0dc0bfaa2ba4b387541c : 31 tests, 2 rouges, java.lang.AssertionError: stopped expected:<200.0> but was:<504.0>
 rouge constaté : cee2cdcbef6d2cbf20ebb7614584fe98f1ba05fd : rejoué sur 4661ab2a5a5d49c16c1822cd3db43ac6bfc4de74 : 31 tests, 1 rouge, java.lang.AssertionError: still to be read
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `5f54083094736dbbb63f7c2b7cca1e720eb5b01c`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **P-31**
+> Parents : df640056a7120eb11df2fb68c4649452b5bd00a1 (lot) et 28f75f003e3195bae848bc356edc48742b07f53d (p-65). Fusion : 5f54083094736dbbb63f7c2b7cca1e720eb5b01c (d0a6054ed3).
+> Vérifié : ce lot part d'une autre base (7532a51fc0, rep-gel) que les quatre autres (731fa005c2, p-58) ; aucun fichier touché des deux côtés. Les signatures de `LibraryScreen`, `LibraryUi` et `LibraryActions` ne changent pas. `RepT17SonsScreenTest.kt:271/274` s'accorde avec les nouveautés placées sous les sons.
+> Bloquant : aucun. Grave : aucun. Mineur : aucun dû à la fusion.
+> À relayer (rapport du lot, non vérifié par moi) : V1-055, V1-168, S-76-4 et S-57-5 gardent une « ligne voulue » dans des fichiers hors de sa fiche (`AppRootPadLivePick.kt`, `AppRootWizard.kt`, `RvmUseInstrument.kt`, `SoundBrowser.kt`).
+> Non vérifié : les appelants de `PhoneLibrary` et `AppRootLibrary`, non relus un par un.
+> Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Commun aux cinq**
+> - Le premier parent est bien la tête `origin/eq/<lot>`, et l'ordre de la pile est bon.
+> - `--remerge-diff` est vide : aucune fusion ne montre de conflit ni de retouche à la main.
+> - `scripts/bench/garde-classes.txt` est identique à celui de ce41f8d425 (68 lignes), aucune ligne perdue.
+> - i18n, 14 langues : aucune clé neuve en double ou contradictoire, aucune clé anglaise absente d'une autre langue, aucun texte retiré encore cité par le code ou les tutos.
+> - Noms entre « » dans les tutos : aucun nom sans clé i18n qui ne soit déjà dans ce41f8d425. Ce contrôle ne prouve pas que chaque bouton cité est encore à la même place.
+> - **Non vérifié, pour les cinq :** ni compilation ni test joué (Gradle interdit), rendu à l'écran non vu. Tests contre code : par recherche de textes et d'étiquettes, pas test par test.
+>
+> Les fichiers de code sont sous `/home/user/pocket-studio/app/src/main/java/com/pocketstudio/app/`.
 
 Verdict : 0 bloquant, 0 grave

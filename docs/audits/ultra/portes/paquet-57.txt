@@ -143,3 +143,7 @@ filtre: p 65 P65KeySheetTest
 filtre: p 65 P65ListenMapTest
 filtre: p 65 P65PlainWordsTest
 filtre: p 65 P65WholeWordsTest
+zone: p 31 d1b9c121a5910549dc03c0af61cbd332e7abcb33
+filtre: p 31 P31BibliothequeTest
+filtre: p 31 P31FavorisTest
+filtre: p 31 P31TelechargementTest

@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.onceOnLivePad
 import com.pocketstudio.app.sounds.SoundLooks
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
@@ -69,7 +70,9 @@ internal fun LivePadSoundPick(
     }
     // V1-038, V1-039, V1-212: every sound of mine, those of the family first, as the library does.
     val mine = mySounds.sortedBy { it.kind != kind }
-    val now = project.live.at(pad)?.name
+    val clip = project.live.at(pad)
+    val now = clip?.name
+    val context = androidx.compose.ui.platform.LocalContext.current
     // Remix audit 1215, X2: the workshop's pieces first, straight onto this live pad.
     val board = rhythmVm.stemBoard
     val pieces = com.pocketstudio.app.remix.rememberPiecesFolder(board, "padlive_pick") { sel, piece ->
@@ -80,11 +83,14 @@ internal fun LivePadSoundPick(
             } else libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
         }, failed = libraryVm::notice)
     }
-    val current = remember(kind, packsUi.installed, styleId, mine, now, recents) {
+    val current = remember(kind, packsUi.installed, styleId, mine, clip?.file, now, recents) {
         now?.let { n ->
             // S-76-4: as in the library, of several sounds of that name the one last put somewhere; a file of mine only by its own name.
             val sounds = com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId).flatMap { it.options }
             val own = mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) }
+            // The sound this very pad was given, when it is known: two pads may play two sounds of one name.
+            val given = PadSoundOrigins.of(context, clip.file)
+            if (given != null) return@let (sounds + own).firstOrNull { com.pocketstudio.app.library.keyOf(it.ref) == given }?.ref
             com.pocketstudio.app.library.lastUsed((sounds + own).filter { o -> o.name.substringBefore(" · ") == n || o.name == n }, recents)
                 ?: com.pocketstudio.app.library.lastUsed(sounds.filter { o -> libraryName(o) == n }, recents)
         }
@@ -141,7 +147,6 @@ internal fun LivePadSoundPick(
                         choose = { option ->
                             // A second touch while one loads: placeOnLivePad's own guard says no.
                             run {
-                                libraryVm.markUsed(option.ref)
                                 libraryVm.use(option.ref) { pcm ->
                                     val own = (option.ref as? com.pocketstudio.app.library.SoundRef.Mine)?.let { r -> mySounds.firstOrNull { it.id == r.id } }
                                     val name = own?.name ?: libraryName(option)
@@ -149,7 +154,11 @@ internal fun LivePadSoundPick(
                                         option.ref is com.pocketstudio.app.library.SoundRef.Kit || option.ref is com.pocketstudio.app.library.SoundRef.Party,
                                         own?.kind ?: (option.ref as? com.pocketstudio.app.library.SoundRef.Pack)?.sound?.kind,
                                     )
-                                    if (rhythmVm.placeOnLivePad(pad, pcm, name, own?.bpm ?: 0.0, hit)) close()
+                                    if (rhythmVm.placeOnLivePad(pad, pcm, name, own?.bpm ?: 0.0, hit)) {
+                                        libraryVm.markUsed(option.ref)
+                                        PadSoundOrigins.noteOnPad(context, rhythmVm, pad, option.ref, clip?.file)
+                                        close()
+                                    }
                                 }
                             }
                         },
@@ -168,6 +177,29 @@ internal fun LivePadSoundPick(
             // V1-168: over the bottom of the page, as in the library: nothing moves under the finger.
             com.pocketstudio.app.library.UnstarredNotice(unstarred, "padlive_pick", Modifier.align(Alignment.BottomCenter).padding(12.dp))
             }
+        }
+    }
+}
+
+/**
+ * S-76-4: which sound of the library each pad's file was made from. Every sound put on a pad gets a file of its own, but the
+ * project keeps only its name, and two sounds may have the same. Kept on the phone, the last [MAX]; a pad it does not know
+ * (an older project, another phone) goes by the name.
+ */
+internal object PadSoundOrigins {
+    private const val MAX = 500
+    private const val KEY = "pad_sounds"
+
+    private fun prefs(context: android.content.Context) = context.applicationContext.getSharedPreferences("pad_sounds", android.content.Context.MODE_PRIVATE)
+    private fun lines(context: android.content.Context): List<String> = runCatching { prefs(context).getString(KEY, null)?.lines() }.getOrNull().orEmpty()
+
+    fun of(context: android.content.Context, file: String): String? = lines(context).firstOrNull { it.substringBefore('\t') == file }?.substringAfter('\t')
+
+    /** [ref] is being put on live pad [pad], which played the file [before]: noted once it is there. */
+    fun noteOnPad(context: android.content.Context, rhythmVm: RhythmViewModel, pad: Int, ref: com.pocketstudio.app.library.SoundRef, before: String?) {
+        val key = com.pocketstudio.app.library.keyOf(ref) ?: return
+        rhythmVm.onceOnLivePad(pad) { clip ->
+            if (clip.file != before) runCatching { prefs(context).edit().putString(KEY, (listOf("${clip.file}\t$key") + lines(context)).take(MAX).joinToString("\n")).apply() }
         }
     }
 }

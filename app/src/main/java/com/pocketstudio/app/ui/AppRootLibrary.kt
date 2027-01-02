@@ -203,6 +203,7 @@ internal fun LibraryDialogs(shell: Shell) {
                         togglePlay = rhythmVm::togglePlay,
                         preview = libraryVm::preview,
                         use = { option ->
+                            val playedBefore = if (live >= 0) rhythmVm.project.value.live.at(live)?.file else null
                             libraryVm.markUsed(option.ref)
                             libraryVm.use(option.ref) { pcm ->
                                 // A kept sound keeps its whole name (« Voix · Ma chanson ») and its length.
@@ -218,6 +219,7 @@ internal fun LibraryDialogs(shell: Shell) {
                                     live >= 0 -> rhythmVm.placeOnLivePad(live, pcm, name, known, hit)
                                     else -> rhythmVm.placeOnPad(pcm, name, oneShot = mine == null)
                                 }
+                                if (placed && live >= 0 && cell == null && !forTrack) PadSoundOrigins.noteOnPad(context, rhythmVm, live, option.ref, playedBefore)
                                 if (placed) close()
                                 else libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
                             }

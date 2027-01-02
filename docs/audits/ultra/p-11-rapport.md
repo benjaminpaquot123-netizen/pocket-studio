@@ -62,7 +62,7 @@ chemin: Tuto, étape de la 303, cadre jaune | test: P11AcidScreenTest#theRingIsO
 chemin: Tuto, panneau après « Montre-moi » et « Écouter mon morceau » | test: P11PanelWordsTest#theButtonAfterShowMeSaysWhatItDoes
 chemin: Tuto, étape de la 303, avertissement | test: P11TutoAcidTest#writeMeALineWarnsBeforeReplacingMine
 chemin: Tuto, « Suivant » après un renommage | test: P11TutoAcidTest#aSongRenamedIsNotWarnedOfAgain
-chemin: 303, son « Bulle », projet rouvert | test: P11BulleTest#aKnobTurnedOnBulleKeepsItsVolumeWhenReopened
+Chemin du son « Bulle », projet rouvert : tenu par `P11BulleTest`, test de `project-model` (le portail ne lit que ceux de l'appli).
 
 ## Rouge puis vert
 -` `9747b942d5 test: a second touch on the 303 button keeps the chapter done (S-n11-1, already so, P11SecondTouchTest)
@@ -142,6 +142,8 @@ chemin: 303, son « Bulle », projet rouvert | test: P11BulleTest#aKnobTurnedOnB
 -` `eaaa86e784 rouge: the 303 notes written while « Montre-moi » plays are written over without a word when it ends (S-n11-4, P11TutoAcidTest#theNotesWrittenDuringShowMeAreWarnedOf)
 -` `c3786d0ee6 vert: the 303 notes written while « Montre-moi » plays are written over without a word when it ends (S-n11-4, P11TutoAcidTest#theNotesWrittenDuringShowMeAreWarnedOf)
 -` `cc2850b719 docs: proof and decision of the notes written during the demonstration (lot P-11)
+-` `c672072e2f docs: report and full tutorial sweep (lot P-11)
+-` `d4c1549d83 docs: fresh review (lot P-11)
 
 Preuves : `docs/audits/ultra/rouges-constates/`, un dossier par vert : la classe rejouée en entier sur le commit parent (rouge), puis sur le vert.
 

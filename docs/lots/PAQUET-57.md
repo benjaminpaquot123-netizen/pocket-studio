@@ -99,8 +99,14 @@ Un lot à la fois, pré-vol PRÊT pour chacun après ses bases.
 | P-20 | `7c6e82b32d` |
 | P-26 | `3eed1967ec` |
 | P-21 | `531d26701b` |
+| P-65 | `8df63786b8` |
 
 P-47 a d'abord été refusé quand trois lots étaient présentés ensemble : ligne gardée dans `registre-echecs.tsv`, puis passé seul. P-48 : la branche distante `eq/p-zones` était signalée ; le chef a dit de la garder, pour elle seule.
+
+P-31, premier pré-vol RECALÉ pour deux raisons de forme, toutes deux de ce paquet et non du lot : des changements de tests non commités dans son arbre, et l'ancienne relecture rangée à part (`p-31-relecture-1.md`) après le commit relu. L'ajout est relu à son tour.
+
+## Balayages du tuto par lot
+P-55, P-26, P-21 et P-65, chacun sur sa branche relayée : 0 bloqué, 0 grave, 27 finitions. Le balayage de la tête finale reste à jouer.
 
 ## Juge
 1175 au départ ; 1191 mesuré sur la pile entière des relais (`5f54083094`) : 16 « rouge sans vert ». Quatorze viennent de REP-GEL et P-55, deux de P-48 (`6f8486b385`, `9e2f68dea0`). Treize des quatorze sont un même test rouge réécrit plusieurs fois : le vert existe, il n'en ferme qu'un. Impayables tels quels, rien n'a été fabriqué.

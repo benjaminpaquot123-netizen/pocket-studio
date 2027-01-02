@@ -32,7 +32,6 @@ chemin: Pad Live, « Plus », « Briques », prise dans une brique, compteur | t
 chemin: Live, carte « Pads live », « Pads : 4 6 8 12 16 », taille grisée | test: CountWordsTest#aCountedWordGoesThroughThePluralRule
 chemin: Structure, « ? », étiquettes | test: P20HelpLabelsTest#structure
 chemin: Pad Live, un pad, « Changer le son », « Bibliothèque de sons », Retour | test: RepT17RetourRougesTest#t17_20_backFromTheLibraryGivesChangeTheSoundBack
-chemin: En hindi, annuler un volume du mixeur, « Annulé : le volume » | test: F58HindiSimpleTest#hindiSimpleModeSaysTheseWordsInEverydayHindi
 
 ## Rouge puis vert
 Les tests rouges existaient déjà : pas de commit « rouge: ». Preuves des points 3, 4 et 5 dans `docs/audits/ultra/rouges-constates/`, rejouées avant chaque correction ; 1 et 2 (tests seuls) vus rouges sur la base, sans pièce jointe.

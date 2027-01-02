@@ -77,3 +77,9 @@ zone: p 17 2ae9b19e9535f13d1e4f95560cd39c468569a8b2
 filtre: p 17 *P17*
 filtre: p 17 *RepMorceauTimelineTest
 correction: 867bab8534c049eb726f1d8d158dc29cf62f0ec6 eq/p-zones listed as abandoned, on the chief's decision, so that P-48 can enter
+zone: p 48 408ae8fb405a2a59ad19dd6db1b7f72c8360e11d
+filtre: p 48 P48CutScreenTest
+filtre: p 48 P48RemixPageTest
+filtre: p 48 P48RouterTest
+filtre: p 48 P48SongPlaceTest
+filtre: p 48 P48UpdateTest

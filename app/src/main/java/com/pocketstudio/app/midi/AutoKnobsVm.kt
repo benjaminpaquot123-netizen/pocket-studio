@@ -352,12 +352,13 @@ fun rhythmKnobHost(vm: RhythmViewModel): KnobHost = object : KnobHost {
                 tr("Piste : %s", com.pocketstudio.model.DefaultNames.shown(next.name))
             }
             is ControllerAction.LaunchRow -> {
-                if (a.row !in p.allScenes.indices) return null
+                // C18-live-114: a letter without a part is not silent: launchRow starts nothing and says it is empty.
                 vm.launchRow(a.row)
+                if (a.row !in p.allScenes.indices) return null
                 tr("Ligne %s", ('A' + a.row).toString())
             }
             is ControllerAction.LaunchCell -> {
-                if (a.row !in p.allScenes.indices) return null
+                if (a.row !in p.allScenes.indices) { vm.launchRow(a.row); return null }
                 vm.launchPad(a.column, a.row)
                 tr("Ligne %s", ('A' + a.row).toString())
             }
@@ -371,7 +372,7 @@ fun rhythmKnobHost(vm: RhythmViewModel): KnobHost = object : KnobHost {
                 // N-20-1: a pad starting stops the others of its group, as on Pad Live.
                 com.pocketstudio.model.PadLive.choked(p.live, a.pad, vm.padsSoundingNow()).forEach { vm.cutLive(it) }
                 vm.toggleLive(a.pad, a.velocity)
-                tr("Pad live %d", a.pad + 1)
+                tr("Pad %s", com.pocketstudio.app.padlive.padName(a.pad))
             }
         }
     }

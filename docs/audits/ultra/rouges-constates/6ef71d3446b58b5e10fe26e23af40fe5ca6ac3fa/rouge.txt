@@ -1,0 +1,6 @@
+rejoué sur 76467cc8efdd4f428c32e92e190c8668412f9b9d (parent de 6ef71d3446b58b5e10fe26e23af40fe5ca6ac3fa) : :app:testDebugUnitTest --tests *.P17NextSaidTest
+vert  P17NextSaidTest#aTouchOnALaterBarSaysWhatComesNext
+vert  P17NextSaidTest#aPartQueuedOutOfTurnIsSaidToo
+vert  P17NextSaidTest#aSongAtRestSaysNothingOfTheNextPart
+ROUGE P17NextSaidTest#thePartLoopedAloneDropsTheWordOnceItPlays : java.lang.AssertionError: it plays: the word goes expected:<[]> but was:<[Ensuite : A]>
+vert  P17NextSaidTest#theViewInsideTheSongSaysItToo

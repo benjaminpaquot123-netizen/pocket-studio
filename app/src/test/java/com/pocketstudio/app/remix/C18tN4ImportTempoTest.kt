@@ -33,8 +33,11 @@ class C18tN4ImportTempoTest {
 
     private fun notes(bpm: Double, takeTempo: Boolean, song: List<SongPart> = emptyList()): List<String> {
         val p = Project(tempoBpm = bpm, song = song)
-        return importNotes(set, p, SongImport.defaults(p).copy(takeTempo = takeTempo))
+        return importNotes(set, p, SongImport.defaults(p).copy(takeTempo = takeTempo)).aboutTheSong()
     }
+
+    /** Without the line of P-23, V1-225 « Je touche « Mettre dans mon projet » : un message dit combien de pistes vides sont retirées. » */
+    private fun List<String>.aboutTheSong() = filterNot { "vides seront masquées" in it || "vide sera masquée" in it }
 
     @Test
     fun aSongTooFarFromMyTempoIsNotSaidToFollowIt() {
@@ -67,7 +70,7 @@ class C18tN4ImportTempoTest {
     fun aPartMadeTooLongIsNotSaidAsLongAsTheSong() {
         val p = Project(tempoBpm = 80.0)
         val fast = StemSet(File("fast"), "Fast", 120.0, 0L, SongInfo(bpm = 170.0, firstBeat = 0.0, root = 9, minor = true))
-        val said = importNotes(fast, p, SongImport.defaults(p).copy(takeTempo = false))
+        val said = importNotes(fast, p, SongImport.defaults(p).copy(takeTempo = false)).aboutTheSong()
         assertEquals("$said", listOf(tooFar, "Ton morceau va s'allonger pour durer autant que la chanson (2:00)."), said)
     }
 

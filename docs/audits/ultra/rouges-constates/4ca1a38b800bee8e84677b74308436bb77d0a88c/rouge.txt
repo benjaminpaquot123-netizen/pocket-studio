@@ -1,0 +1,6 @@
+parent: c13c5dbb808021da08c4cefa5115546b24f7ab32
+test: P26TakeLineTest#theTakesBarShowsUnderTheLineAtTwoHundredPercent, P26TakeLineTest#theLineGoesByItselfDuringTheTake, P26TakeLineTest#theTakesBarShowsUnderTheLineAtOneHundredAndThirtyPercent
+rejoué : 2027-01-01, arbre de travail au commit c13c5dbb808021da08c4cefa5115546b24f7ab32, gradle-file.sh, la classe entière : 3 tests, 3 rouge(s)
+- theTakesBarShowsUnderTheLineAtTwoHundredPercent : « java.lang.AssertionError: text × 2.0: the line (DpRect(left=12.0.dp, top=247.0.dp, right=356.0.dp, bottom=535.0.dp)) lies over « Arrêter » (DpRect(left=267.0.dp, top=387.0.dp, right=340.0.dp, bottom=531.0.dp)) »
+- theLineGoesByItselfDuringTheTake : « java.lang.AssertionError: Failed: assertDoesNotExist. Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'take_loop_grown') Node found: Node #1086 at (l=12.0, t=96.0, r=356.0, b=194.0)px, Tag: 'take_loop_grown' Shape = 'RectangleShape' Has 3 children, 1 sibling »
+- theTakesBarShowsUnderTheLineAtOneHundredAndThirtyPercent : « java.lang.AssertionError: text × 1.3: the line (DpRect(left=12.0.dp, top=160.0.dp, right=356.0.dp, bottom=336.0.dp)) lies over « Arrêter » (DpRect(left=270.0.dp, top=278.0.dp, right=340.0.dp, bottom=344.0.dp)) »

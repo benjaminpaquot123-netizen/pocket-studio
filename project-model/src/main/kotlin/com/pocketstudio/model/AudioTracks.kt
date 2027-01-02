@@ -174,7 +174,7 @@ data class AudioClip(
     fun manualOffsetFrames(sampleRate: Int): Int = Math.round(manualOffsetMs / 1000.0 * sampleRate).toInt()
 
     fun sanitized(): AudioClip = copy(
-        name = name.takeWhole(40),
+        name = DefaultNames.fitted(name, PadSample.MAX_NAME),
         seconds = seconds.takeIf { it.isFinite() }?.coerceIn(0.0, 600.0) ?: 0.0,
         start = start.coerceIn(0, if (song) MAX_SONG_START else MAX_START),
         loopSteps = ((loopSteps.coerceIn(8, MAX_LOOP) + 3) / 4) * 4,

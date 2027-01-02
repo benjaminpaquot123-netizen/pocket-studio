@@ -1,0 +1,4 @@
+parent: e450ec0c6c4e3b9fa768f5a6d2a99f24219d1d0f
+test: P23WorkshopTest#theCardUnderTheFingerSaysTheArabicName
+rejoué : 2027-01-02, sur le commit e450ec0c6c4e3b9fa768f5a6d2a99f24219d1d0f lui-même, gradle-file.sh, la classe P23WorkshopTest entière : 6 tests 1 red
+P23WorkshopTest#theCardUnderTheFingerSaysTheArabicName : « java.lang.AssertionError: « Voix · Phrase 1 » »

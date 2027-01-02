@@ -1,0 +1,3 @@
+parent: 136de6084ccf28241b09e4ae91a5ffaa7b8b3521
+test: RepGelPadsSaidTest#theTrackOfMyPadsIsSaidAfterTheWordsOnScreen
+rejoué : 2027-01-01, arbre propre à 136de6084ccf28241b09e4ae91a5ffaa7b8b3521 (le commit « rouge: »), gradle-file.sh, la classe entière : 2 tests, 1 rouge, org.junit.ComparisonFailure: expected:<Un geste est perdu.[ Les pads live de ta prise sont sur la piste audio « Pads live ».]> but was:<Un geste est perdu.[]>

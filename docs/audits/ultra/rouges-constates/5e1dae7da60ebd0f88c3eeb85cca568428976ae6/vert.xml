@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.record.P24DernierCoupTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-01T17:29:39.330Z" hostname="vm" time="12.915">
+  <properties/>
+  <testcase name="theArrowIsReadAloudWithWhatItTakesAway" classname="com.pocketstudio.app.record.P24DernierCoupTest" time="9.192"/>
+  <testcase name="theArrowSaysWhatItTakesAway" classname="com.pocketstudio.app.record.P24DernierCoupTest" time="0.961"/>
+  <testcase name="control_aTouchTakesTheLastOneAway" classname="com.pocketstudio.app.record.P24DernierCoupTest" time="0.171"/>
+  <testcase name="theArrowSaysWhatItTakesAwayInHugeText" classname="com.pocketstudio.app.record.P24DernierCoupTest" time="1.089"/>
+  <testcase name="theArrowSaysWhatItTakesAwayInBigText" classname="com.pocketstudio.app.record.P24DernierCoupTest" time="0.79"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P24DernierCoupTest.theArrowSaysWhatItTakesAway
+BenchPristine: Compose's state pump revived before P24DernierCoupTest.control_aTouchTakesTheLastOneAway
+BenchPristine: Compose's state pump revived before P24DernierCoupTest.theArrowSaysWhatItTakesAwayInHugeText
+BenchPristine: Compose's state pump revived before P24DernierCoupTest.theArrowSaysWhatItTakesAwayInBigText
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

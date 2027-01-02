@@ -16,6 +16,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 /** Lot C18T-42: « Annuler » takes only the last put back: the piece says of its places what it said before it. */
+// S-55-3 (REP-GEL): a Live pad is said by its page and number (« pad A1 »), no more « pad live 1 ».
 @RunWith(RobolectricTestRunner::class)
 class C18t42AnnulerTest {
     @get:Rule val tmp = TemporaryFolder()
@@ -116,7 +117,7 @@ class C18t42AnnulerTest {
         assertEquals(1, router.livePads().count { it != null })
         router.send(sel, StemDestination.Pad())
         assertEquals("pads taken", 1, router.livePads().count { it != null })
-        assertEquals(" est déjà sur le pad live 1 : pas de copie.", router.state.value.message.orEmpty().substringAfter("»"))
+        assertEquals(" est déjà sur le pad A1 : pas de copie.", router.state.value.message.orEmpty().substringAfter("»"))
     }
 
     @Test

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.audiotracks.P24PageVoixTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2027-01-01T16:57:56.871Z" hostname="vm" time="12.734">
+  <properties/>
+  <testcase name="control_aTakePlayedOnceShowsNoLoop" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="7.901"/>
+  <testcase name="aTakeFromPartCSaysWhereItStarts" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.26"/>
+  <testcase name="aLoopOfHalfABarIsLit" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.304"/>
+  <testcase name="control_aTakeWrittenAtOnceIsSaidKept" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.409"/>
+  <testcase name="theChoiceInPlaceIsInSightInArabic" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.704"/>
+  <testcase name="control_aPassageSungAgainDoesNotSayThePartOfTheNextTake" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.418"/>
+  <testcase name="control_aTakeThrownAwayIsNeverSaidKept" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.268"/>
+  <testcase name="aTakeWrittenLateIsSaidKept" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.296"/>
+  <testcase name="myTakeTouchedShowsItsActionsInBigLetters" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.284"/>
+  <testcase name="myTakeTouchedShowsItsActions" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.266"/>
+  <testcase name="aLoopOfThreeBarsIsLit" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.146"/>
+  <testcase name="theChoiceInPlaceIsInSight" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.221"/>
+  <testcase name="aStartInsideABarIsLit" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.136"/>
+  <testcase name="control_aChoiceOfferedIsLitAlone" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.149"/>
+  <testcase name="control_aTakeFromTheTopIsOnTheWholeSong" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.106"/>
+  <testcase name="aStartOnBarElevenIsLit" classname="com.pocketstudio.app.audiotracks.P24PageVoixTest" time="0.147"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P24PageVoixTest.aTakeFromPartCSaysWhereItStarts
+BenchPristine: Compose's state pump revived before P24PageVoixTest.aLoopOfHalfABarIsLit
+BenchPristine: Compose's state pump revived before P24PageVoixTest.control_aTakeWrittenAtOnceIsSaidKept
+BenchPristine: Compose's state pump revived before P24PageVoixTest.theChoiceInPlaceIsInSightInArabic
+BenchPristine: Compose's state pump revived before P24PageVoixTest.control_aPassageSungAgainDoesNotSayThePartOfTheNextTake
+BenchPristine: Compose's state pump revived before P24PageVoixTest.control_aTakeThrownAwayIsNeverSaidKept
+BenchPristine: Compose's state pump revived before P24PageVoixTest.aTakeWrittenLateIsSaidKept
+BenchPristine: Compose's state pump revived before P24PageVoixTest.myTakeTouchedShowsItsActionsInBigLetters
+BenchPristine: Compose's state pump revived before P24PageVoixTest.myTakeTouchedShowsItsActions
+BenchPristine: Compose's state pump revived before P24PageVoixTest.aLoopOfThreeBarsIsLit
+BenchPristine: Compose's state pump revived before P24PageVoixTest.theChoiceInPlaceIsInSight
+BenchPristine: Compose's state pump revived before P24PageVoixTest.aStartInsideABarIsLit
+BenchPristine: Compose's state pump revived before P24PageVoixTest.control_aChoiceOfferedIsLitAlone
+BenchPristine: Compose's state pump revived before P24PageVoixTest.control_aTakeFromTheTopIsOnTheWholeSong
+BenchPristine: Compose's state pump revived before P24PageVoixTest.aStartOnBarElevenIsLit
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

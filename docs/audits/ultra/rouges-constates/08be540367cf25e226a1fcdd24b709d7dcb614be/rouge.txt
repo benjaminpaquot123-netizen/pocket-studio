@@ -1,0 +1,3 @@
+parent: 62effdadce12080535b03b030dfb9557e2eaae67
+test: RepGelKeptDryTest#anOldSoundIsSaidKeptWithoutEffects, RepGelKeptDryTest#anOldPlaitsSoundToo
+rejoué : 2027-01-01, arbre propre à 62effdadce12080535b03b030dfb9557e2eaae67 (le commit « rouge: »), gradle-file.sh, la classe entière : 2 tests, 2 rouges, org.junit.ComparisonFailure: expected:<[Son gardé dans tes favoris sans effet]s : « Ma basse ».> but was:<[Ce son est déjà dans tes favori]s : « Ma basse ».>

@@ -225,11 +225,11 @@ class C18tN9NamesTest {
         assertEquals(1, marks(DefaultNames.ofLibrary("Tom grave")))
     }
 
-    /** A pad gives its sound's name as shown. */
+    /** S-n9-4: a pad too gives its sound's name as saved. */
     @Test
     fun theKitSoundOnAPadIsMarkedInTheLibrary() {
         I18n.lang = Lang.EN
-        assertEquals(1, marks(DefaultNames.shownOnPad(DefaultNames.ofLibrary("Tom grave"))))
+        assertEquals(1, marks(com.pocketstudio.app.ui.padSoundSaved(on(DefaultNames.ofLibrary("Tom grave")), 0)))
     }
 
     @Test

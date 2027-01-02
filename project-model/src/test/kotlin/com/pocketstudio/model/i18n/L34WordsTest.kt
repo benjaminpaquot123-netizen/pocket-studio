@@ -16,12 +16,9 @@ class L34WordsTest {
     /** LOT-C-2, REV-212: a count shown by a plain key reads right whatever the number (« Kawałki: 5 », not « 5 kawałki »). */
     @Test
     fun boutsCountsReadRightForEveryNumber() {
-        val keys = listOf(
-            "%d bouts",
-            "%1\$d bouts gardés dans Ma bibliothèque, dans le dossier %2\$s.",
-            "%1\$d bouts sur la nouvelle piste audio « %2\$s », à leur place dans la chanson.",
-            "%d bouts gardés dans Ma bibliothèque.",
-        )
+        // Lot P-48, S-42-9 « Les phrases qui comptent des bouts ou des briques s'accordent au singulier et au pluriel dans toutes les
+        // langues. »: the sentences now take « 1 bout » or « %d bouts » whole; only the count itself is a plain key.
+        val keys = listOf("%d bouts")
         val faults = mutableListOf<String>()
         for (lang in listOf(Lang.AR, Lang.PL)) for (k in keys) {
             val v = I18n.table(lang)[k] ?: continue.also { faults += "$lang: no value for $k" }

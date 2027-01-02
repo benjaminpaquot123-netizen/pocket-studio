@@ -4,6 +4,7 @@ import com.pocketstudio.app.audio.MicRecorder
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
 import androidx.lifecycle.viewModelScope
+import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -26,7 +27,7 @@ internal fun RhythmViewModel.recordOntoLivePad(pad: Int): Boolean = countIn {
     startLiveRecording(pad)
     viewModelScope.launch {
         val end = sampleTask.first { it == SampleTask.Idle || it is SampleTask.Failed }
-        if (end == SampleTask.Idle && project.value.live.at(pad) != before) saidDone(tr("Ta prise est sur le pad %d.", pad + 1))
+        if (end == SampleTask.Idle && project.value.live.at(pad) != before) saidDone(tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(pad)], pad % PadLive.PAGE_SIZE + 1))
     }
 }
 

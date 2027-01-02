@@ -15,6 +15,8 @@ import com.pocketstudio.model.i18n.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
+import java.lang.ref.WeakReference
 
 // Background job of the pads. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -29,6 +31,7 @@ internal fun RhythmViewModel.sampleJob(
     place: ((Project, PadSample) -> Project)? = null,
     work: suspend () -> Pair<PadSample, PadSamples.Prepared>,
 ) {
+    val unread = if (busy != null) _sampleTask.value as? SampleTask.Failed else null
     if (busy != null) _sampleTask.value = SampleTask.Busy(busy, cancellable)
     // The one that can be cancelled is the song recorded onto the pad ([cancelResample]).
     val job = viewModelScope.launch {
@@ -50,7 +53,7 @@ internal fun RhythmViewModel.sampleJob(
                 session.edit { p -> (lead?.let { com.pocketstudio.model.AutoTempo.led(p, it) } ?: p).let { q -> q.copy(live = q.live.withAt(live, clip.onPadOf(q.live.at(live)))) } }
                 if (lead != null) tempoLed(lead, before.tempoBpm)
                 pushLive()
-                _sampleTask.value = SampleTask.Idle
+                soundPlaced(unread)
                 return@launch
             }
             session.edit { p ->
@@ -60,7 +63,7 @@ internal fun RhythmViewModel.sampleJob(
                 )
             }
             pushPads()
-            _sampleTask.value = SampleTask.Idle
+            soundPlaced(unread)
             if (NativeEngine.isAvailable) NativeEngine.triggerPad(lane, if (place != null) 1f else 0.9f)
             done()
         } catch (e: kotlinx.coroutines.CancellationException) {
@@ -69,16 +72,42 @@ internal fun RhythmViewModel.sampleJob(
             recorder = null
             AppLog.add("Son du pad : mémoire insuffisante")
             failedPlacing(tr("Pas assez de mémoire pour ce son : essaie plus court."), live)
+            padFailure = WeakReference(_sampleTask.value)
         } catch (e: Throwable) {
             // Audit ultra round 2, zone 1, n° 1: any failure (an engine that cannot take the sound too) is said and
             // ends here: the coroutine never dies with the pad left « busy » for good and nothing said.
             recorder = null
             AppLog.add("Son du pad : échec (${e.message ?: e.javaClass.simpleName})")
             failedPlacing(failedWords(e), live)
+            padFailure = WeakReference(_sampleTask.value)
         }
     }
     if (cancellable) resampleJob = job
 }
+
+/** The last failure said by [sampleJob] itself: a sound that arrives on a pad after it ends it. */
+private var padFailure: WeakReference<SampleTask>? = null
+
+/**
+ * The sound is in place. C18-rythme-310: a failure of something else (a pack that could not be read), said before the
+ * sound was asked for ([unread]) or meanwhile, is not over: once the pads are seen free, its message comes back.
+ */
+private suspend fun RhythmViewModel.soundPlaced(unread: SampleTask.Failed?) {
+    val kept = (_sampleTask.value as? SampleTask.Failed ?: unread)?.takeUnless { ofThePads(it) }
+    _sampleTask.value = SampleTask.Idle
+    if (kept == null) return
+    yield()
+    _sampleTask.compareAndSet(SampleTask.Idle, kept)
+}
+
+/** Whether [failed] is about putting a sound on a pad: the next sound that gets there makes it old news. */
+private fun RhythmViewModel.ofThePads(failed: SampleTask.Failed): Boolean =
+    failed === padFailure?.get() || failed === liveStarterFailure || failed.message in listOf(
+        tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."),
+        tr("Trop long à ce tempo : choisis moins de mesures."),
+        tr("Trop long pour un pad : choisis moins de mesures."),
+        tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau."),
+    )
 
 /** The file's name as the phone shows it; for plain file links, the last part of the path. */
 internal fun RhythmViewModel.displayName(app: Application, uri: Uri): String? = runCatching {

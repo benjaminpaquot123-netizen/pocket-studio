@@ -88,6 +88,8 @@ data class PlayPosition(
     val name: String, val bar: Int, val bars: Int, val loop: Boolean = false,
     /** Tour 6 lot 7 (U1): the part queued to come next (« Jouer depuis… » while the song plays), null: none. */
     val next: String? = null,
+    /** S-n7-5: the beat of [bar] (from 1) while it plays, null: not said (stopped, a start is a bar's first beat). */
+    val beat: Int? = null,
 ) {
     /**
      * REP-TUTO-4, T17-30 and TUTOB-35: stopped, [name] is where the song starts and not the part shown (« départ » is
@@ -317,9 +319,10 @@ private fun TempoButton(bpm: Double, open: () -> Unit, stacked: Boolean = false)
  * room left (a narrow phone, a big text size, a long script); the figures alone at worst.
  * Tour 11, mo26 and MISC-20: the Mode simple never says « mes. »; « mesure 9/84 » gets smaller (down to 9 sp, 7 sp at a big text size) before
  * the figures go alone.
+ * S-n7-5: with a [beat], « mes. 9.2/84 »; where no choice holds it, the bar alone as before.
  */
 @Composable
-internal fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints {
+internal fun BarsFitting(bar: Int, bars: Int, color: Color, beat: Int? = null) = BoxWithConstraints {
     val base = MonoStyle.copy(fontSize = 14.sp, lineHeight = 16.sp)
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val everyday = com.pocketstudio.model.i18n.I18n.everyday
@@ -329,7 +332,8 @@ internal fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints
     val lang = com.pocketstudio.model.i18n.I18n.lang
     // Lot L17 (FIX-TE2 left): the pick reads only the widest figures, never the bar played: it is measured once per
     // room, language and length, not again at each bar (~100 measures a bar when nothing fits).
-    val pick = remember(widest, bars, everyday, least, lang, constraints, base, measurer) {
+    val widestBeat = beat?.toString()?.replace(Regex("\\d"), "8")?.toInt()
+    val pick = remember(widest, bars, widestBeat, everyday, least, lang, constraints, base, measurer) {
         // (text measured, its style), from the most said to the least; the index says the words.
         val choices = buildList {
             if (everyday) {
@@ -340,7 +344,8 @@ internal fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints
             }
             add(2 to base)
         }
-        fun probe(kind: Int) = barWords(kind, widest, bars)
+        var said = widestBeat
+        fun probe(kind: Int) = barWords(kind, widest, bars, said)
         // Lot FIX-TE: a tall script (Arabic) at 200 % draws its line taller than its font says (44 dp for 14 sp): under the
         // part's name only ~31 dp are left in the strip, and « المازورة 1/3 » was cut at its foot. Each choice must fit in
         // height too; when none does, the same choices a size smaller (never under 7 sp), tried only then.
@@ -355,23 +360,26 @@ internal fun BarsFitting(bar: Int, bars: Int, color: Color) = BoxWithConstraints
         // at the least size, cut as little as it can be (a tall script).
         fun fitsWidth(kind: Int, style: androidx.compose.ui.text.TextStyle) =
             measurer.measure(probe(kind), style, maxLines = 1, softWrap = false).also { barsMeasured++ }.size.width <= constraints.maxWidth
-        choices.firstOrNull { (kind, style) -> fits(kind, style) }
+        fun whole() = choices.firstOrNull { (kind, style) -> fits(kind, style) }
             ?: smaller.firstOrNull { (kind, style) -> fits(kind, style) }
             ?: choices.asSequence().map { (kind, style) -> kind to style.copy(fontSize = BAR_LEAST_SP.sp) }
                 .firstOrNull { (kind, style) -> fitsWidth(kind, style) }
-            ?: choices.last()
+        val withBeat = if (said != null) whole() else null
+        if (withBeat == null) said = null
+        (withBeat ?: whole() ?: choices.last()) to (withBeat != null)
     }
-    val (kind, style) = pick
-    val text = barWords(kind, bar, bars)
+    val (choice, saysBeat) = pick
+    val (kind, style) = choice
+    val text = barWords(kind, bar, bars, beat.takeIf { saysBeat })
     RollingText(text, style = style, color = color, maxLines = 1, softWrap = false, modifier = Modifier.testTag("top_position_bar"))
 }
 
-/** The bar's words: « mesure 9/84 » (0), « mes. 9/84 » (1), « 9/84 » (2). */
-private fun barWords(kind: Int, bar: Int, bars: Int): String = when (kind) {
+/** The bar's words: « mesure 9/84 » (0), « mes. 9/84 » (1), « 9/84 » (2); with its [beat], « mes. 9.2/84 » (every language writes « 9/84 »). */
+private fun barWords(kind: Int, bar: Int, bars: Int, beat: Int? = null): String = when (kind) {
     0 -> tr("mesure %1\$d/%2\$d", bar, bars)
     1 -> tr("mes. %1\$d/%2\$d", bar, bars)
     else -> "$bar/$bars"
-}
+}.let { if (beat == null) it else it.replace("$bar/$bars", "$bar.$beat/$bars") }
 
 /**
  * T18-11, V2-137: the word under the name (« en boucle », « départ »). No line height of its own: a fixed one stays as tall
@@ -412,7 +420,7 @@ private fun LoopsOverPosition(loops: String, pos: PlayPosition?, playing: Boolea
             autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
             modifier = Modifier.weight(1f, fill = false).padding(end = 4.dp),
         )
-        Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color) }
+        Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color, pos.beat) }
     }
 }
 
@@ -473,7 +481,7 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                                 autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
                                 modifier = Modifier.padding(end = 4.dp).testTag("top_position_loop_word"),
                             )
-                            Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color) }
+                            Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color, pos.beat) }
                         }
                     } else if (pos.start) {
                         // REP-TUTO-4, T17-30: the name above is the song's start, not the part shown. Half the room each, so
@@ -484,9 +492,9 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                                 autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
                                 modifier = Modifier.weight(1f, fill = false).padding(end = 4.dp).testTag("top_position_start_word"),
                             )
-                            Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color) }
+                            Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color, pos.beat) }
                         }
-                    } else BarsFitting(pos.bar, pos.bars, color)
+                    } else BarsFitting(pos.bar, pos.bars, color, pos.beat)
                 }
                 if (pickable && arrow) Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
             }

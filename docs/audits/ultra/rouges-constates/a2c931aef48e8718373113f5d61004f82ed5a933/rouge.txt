@@ -1,0 +1,3 @@
+parent: 9c40bbd7b98adfbd88a2524427d0370f826e9a12
+test: RepGelCopiesTest#aCrashSharedByTwoPartsFollowsInBoth, RepGelCopiesTest#aFillSharedByTwoPartsFollowsInBoth, RepGelCopiesTest#theOtherPartLeftAloneKeepsItsCrash
+rejoué : 2027-01-01, arbre propre à 9c40bbd7b98adfbd88a2524427d0370f826e9a12 (le commit « rouge: »), gradle-file.sh, la classe entière : 4 tests, 3 rouges, java.lang.AssertionError: the other part expected:<{0=-5, 8=-5}> but was:<{0=5, 8=5}>

@@ -1,0 +1,50 @@
+parent: 33aa036e1dec679263303c176f0365f8fc60c0af
+test: RepPaquet56BoardTest
+rejoué : sur 33aa036e1dec679263303c176f0365f8fc60c0af (parent du vert) : 10 tests, 7 rouges. Le commit « rouge: » eb42e2e1c portait déjà 4 rouges sur 8 ; son critère a été précisé dans 33aa036e1dec679263303c176f0365f8fc60c0af (page entière glissée, ligne du message entière).
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#everyActionIsReachableUnderAMessageWithNoStretchInProLargestText : ROUGE
+java.lang.AssertionError: under the message wherever the page is slid, until « OK » expected:<[]> but was:<[board_chop, board_cut]>
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable(RepPaquet56BoardTest.kt:127)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable$default(RepPaquet56BoardTest.kt:101)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.everyActionIsReachableUnderAMessageWithNoStretchInProLargestText(RepPaquet56BoardTest.kt:57)
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#everyActionIsReachableUnderAMessageWithSeeOnAShortPage : ROUGE
+java.lang.AssertionError: a line of the message is cut with the page slid by (px) expected:<[]> but was:<[588, 600, 612, 804, 816, 828, 972, 984, 996, 1176, 1188, 1200]>
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable(RepPaquet56BoardTest.kt:128)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable$default(RepPaquet56BoardTest.kt:101)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.everyActionIsReachableUnderAMessageWithSeeOnAShortPage(RepPaquet56BoardTest.kt:59)
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#everyActionIsReachableUnderAMessageWithSeeInProLargestText : ROUGE
+java.lang.AssertionError: under the message wherever the page is slid, until « OK » expected:<[]> but was:<[board_play, board_fade_small, board_fade_medium, board_fade_none, board_to_pad, board_to_track, board_to_live, board_to_pad_pick, board_to_instrument, board_chop, board_cut]>
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable(RepPaquet56BoardTest.kt:127)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable$default(RepPaquet56BoardTest.kt:101)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.everyActionIsReachableUnderAMessageWithSeeInProLargestText(RepPaquet56BoardTest.kt:54)
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#everyActionIsReachableUnderAMessageWithSeeInPro : ROUGE
+java.lang.AssertionError: under the message wherever the page is slid, until « OK » expected:<[]> but was:<[board_play]>
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable(RepPaquet56BoardTest.kt:127)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable$default(RepPaquet56BoardTest.kt:101)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.everyActionIsReachableUnderAMessageWithSeeInPro(RepPaquet56BoardTest.kt:50)
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#theMessageIsReadInProLargestText : ROUGE
+java.lang.AssertionError: the message is squeezed with the page slid by (px) expected:<[]> but was:<[0, 48, 96, 144, 192, 240, 288, 336, 384, 432, 480, 528, 576, 624, 672, 720, 768, 816, 864, 912, 960, 1008, 1056, 1104, 1152, 1200, 1248, 1296, 1344, 1392, 1440, 1488, 1536, 1584, 1632, 1680, 1728, 1776, 1824, 1872, 1920, 1968, 2016, 2064, 2112, 2160, 2208, 2256, 2304, 2352, 2400, 2448, 2496, 2544, 2592, 2640, 2688, 2736, 2784, 2832, 2880, 2928, 2976, 3024, 3072, 3120, 3168, 3171]>
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.backIsClear(RepPaquet56BoardTest.kt:152)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.theMessageIsReadInProLargestText(RepPaquet56BoardTest.kt:48)
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#everyActionIsReachableUnderAMessageWithSeeOnAShortPageLargestText : ROUGE
+java.lang.AssertionError: under the message wherever the page is slid, until « OK » expected:<[]> but was:<[board_chop, board_cut]>
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable(RepPaquet56BoardTest.kt:127)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable$default(RepPaquet56BoardTest.kt:101)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.everyActionIsReachableUnderAMessageWithSeeOnAShortPageLargestText(RepPaquet56BoardTest.kt:61)
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#backStaysClearOfAMessageInProLargeText : VERT
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#everyActionIsReachableUnderAMessageWithSeeInProLargeText : ROUGE
+java.lang.AssertionError: under the message wherever the page is slid, until « OK » expected:<[]> but was:<[board_play, board_fade_small, board_fade_medium, board_fade_none, board_to_pad, board_to_track, board_to_live, board_to_pad_pick, board_to_instrument, board_chop, board_cut]>
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable(RepPaquet56BoardTest.kt:127)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.reachable$default(RepPaquet56BoardTest.kt:101)
+	at com.pocketstudio.app.remix.RepPaquet56BoardTest.everyActionIsReachableUnderAMessageWithSeeInProLargeText(RepPaquet56BoardTest.kt:52)
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#backStaysClearOfAMessageOnATallPage : VERT
+
+com.pocketstudio.app.remix.RepPaquet56BoardTest#backStaysClearOfAMessageInPro : VERT

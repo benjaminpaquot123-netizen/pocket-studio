@@ -24,7 +24,7 @@ object AudioEdits {
     fun normalizedPeak(gain: Float): Float = if (gain <= 1f) NORMAL_PEAK else minOf(NORMAL_PEAK, VOICE_PEAK / gain)
 
     /** Whether a voice whose loudest point is [peak], at the volume [gain], stands right where « Normaliser » leaves one. */
-    fun looksNormalized(peak: Float, gain: Float): Boolean = abs(peak - NORMAL_PEAK) < 0.001f || abs(peak - normalizedPeak(gain)) < 0.001f
+    fun looksNormalized(peak: Float, gain: Float): Boolean = abs(peak - NORMAL_PEAK) < SAME_PEAK || abs(peak - normalizedPeak(gain)) < SAME_PEAK
 
     /**
      * How much louder [voice] was made than the microphone gives it, when nothing noted it (the app was opened again
@@ -58,6 +58,9 @@ object AudioEdits {
 
     /** Where « Normaliser » brings the loudest point: -1 dBFS. */
     const val NORMAL_PEAK = 0.89f
+
+    /** How near its peak a normalised voice stands, its file kept in 32-bit float: a take the app set the volume of often peaks a hair away (C18-rythme-378). */
+    private const val SAME_PEAK = 1e-5f
     /** Where the louder phrases of a voice take are brought (about -14 dBFS RMS over 50 ms). */
     const val VOICE_LEVEL = 0.2f
     /** …as long as its loudest point stays under this (+3 dBFS: the strip's compressor and the master take it). */

@@ -1,0 +1,3 @@
+parent: 97ea20f22f36166eade5c172655babe32a670644
+test: RepGelLayerNameTest#theDoubledSoundsNameIsKeptInFrenchWhateverTheLanguage
+rejoué : 2027-01-01, arbre propre à 97ea20f22f36166eade5c172655babe32a670644 (le commit « rouge: »), gradle-file.sh, la classe entière : 2 tests, 1 rouge, org.junit.ComparisonFailure: EN expected:<[Caisse claire (snare)] +> but was:<[Snare drum] +>

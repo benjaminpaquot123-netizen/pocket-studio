@@ -433,7 +433,8 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
             }
             // Cleaned first: only plain file names count (a path like ../x is dropped here).
             val read = (project ?: throw IOException(tr("ce .zip n'est pas un projet BenStudio"))).sanitized()
-            val missing = read.sampleFiles.filterNot { File(dir, "$SAMPLES/$it").isFile }.toSet() + read.takesNotIn(dir)
+            // S-n4-3: those a kept version alone names are missing too.
+            val missing = (read.sampleFiles + read.versionSampleFiles).filterNot { File(dir, "$SAMPLES/$it").isFile }.toSet() + read.takesNotIn(dir)
             // A name as long as the file allows (a crafted .zip) is cut as a rename would.
             val p = (if (missing.isEmpty()) read else read.withoutSounds(missing))
                 // C18-parcours-08: and never the name of a song already in the list.

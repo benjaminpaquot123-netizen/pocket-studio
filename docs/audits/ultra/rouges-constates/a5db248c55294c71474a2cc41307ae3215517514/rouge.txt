@@ -1,0 +1,3 @@
+parent: 088733e14bfa40fd75b6aebacd637265fd862f83
+test: RepGel2DeadTextsTest#theTextsTheBoardNoLongerSaysAreGone
+rejoué : 2027-01-01, arbre propre à 088733e14bfa40fd75b6aebacd637265fd862f83 (le commit « rouge: »), gradle-file.sh, la classe entière : 1 test, 1 rouge, java.lang.AssertionError: expected:<[]> but was:<[en: Mis à jour : pad live %d., …]>, les trois textes dans les 14 langues

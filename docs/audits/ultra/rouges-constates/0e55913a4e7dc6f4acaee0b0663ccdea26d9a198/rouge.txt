@@ -1,0 +1,4 @@
+parent: 16678b41295a467ab2becdf0c01ed122f3d46161
+test: P26AcidTileTest#theTileSaysWhenTheTrackComesAndHowItGoes
+rejoué : 2027-01-01, arbre de travail au commit 16678b41295a467ab2becdf0c01ed122f3d46161, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s)
+- theTileSaysWhenTheTrackComesAndHowItGoes : « java.lang.AssertionError: Failed: assertExists. Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Écris des cases : la piste apparaît, et « Annuler » la retire.' (ignoreCase: false)) »

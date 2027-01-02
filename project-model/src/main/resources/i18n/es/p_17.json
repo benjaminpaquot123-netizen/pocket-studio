@@ -1,1 +1,15 @@
-{}
+{
+  "Boucler une partie du morceau": "Repetir una parte de la canción",
+  "Boucle sur %s": "Bucle en %s",
+  "Boucle de %1$s à %2$s": "Bucle de %1$s a %2$s",
+  "Toucher la règle : jouer depuis le début de cette partie.": "Tocar la regla: reproducir desde el principio de esa parte.",
+  "Règle des mesures : touche pour jouer depuis le début d'une partie": "Regla de compases: toca para tocar desde el principio de una parte",
+  "La lecture part du début de la partie.": "La reproducción empieza al principio de la parte.",
+  "%s : piste coupée dans tout le morceau.": "%s: pista silenciada en toda la canción.",
+  "%s : piste remise dans tout le morceau.": "%s: pista activada de nuevo en toda la canción.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Tocar la bandera de una parte: se abre su ficha (Fill, Break, Subida…).",
+  "Jouer depuis %s": "Tocar desde %s",
+  "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: encender o apagar",
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: abrir",
+  "pas encore de notes": "aún sin notas"
+}

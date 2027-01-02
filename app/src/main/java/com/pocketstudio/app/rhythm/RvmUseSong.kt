@@ -56,7 +56,7 @@ internal fun RhythmViewModel.useSongBody(
         var remix = if (!same) Remix(set.id, set.name, info.bpm, info.firstBeat, seconds = set.seconds, stems = stems, cells = p.remix.cells)
         else if (place == com.pocketstudio.model.SongPlace.VoiceOnly) p.remix.copy(stems = p.remix.stems.zip(stems) { mine, asked -> mine.copy(mute = asked.mute) })
         else p.remix
-        if (place == com.pocketstudio.model.SongPlace.Passage && choice != null) remix = remix.onlyPassage(choice.fromBar, choice.bars)
+        if (place == com.pocketstudio.model.SongPlace.Passage && choice != null) remix = choice.inSongBars(p.beatsPerBar).let { remix.onlyPassage(it.fromBar, it.bars) }
         val keyed = if (setKey) info.root?.let { inKey(p, Harmony(it, if (info.minor) Scale.Minor else Scale.Major)) } ?: p else p
         val put = if (!adopts) keyed.copy(remix = remix.copy(followTempo = info.bpm > 0))
         else (lead?.let { com.pocketstudio.model.AutoTempo.led(keyed, it) } ?: keyed).copy(

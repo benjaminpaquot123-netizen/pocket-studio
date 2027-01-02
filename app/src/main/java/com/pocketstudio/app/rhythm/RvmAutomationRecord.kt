@@ -11,6 +11,7 @@ import com.pocketstudio.model.partAtStep
 import com.pocketstudio.model.partSpans
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.settingOf
+import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.i18n.tr
 
 // Automation curves: recorded gestures. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -23,10 +24,55 @@ internal class CurveMemory {
     var was: Project? = null
     /** Each setting's last move written along the song (its step): the next one soon after goes on with the same gesture. */
     val lastMoves = HashMap<AutoTarget, Int>()
+    /** S-61-3: the gestures that wrote a curve, oldest first: « Annuler » and « Rétablir » go through each in one touch. */
+    private val gestures = ArrayDeque<Gesture>()
+    /** An undo or a redo is under way: it changes the project, and ends no gesture. */
+    var stepping = false
 
-    /** [p] is about to change. */
-    fun seen(p: Project) {
+    /** [p] is about to change, [depth] undo steps behind it. */
+    fun seen(p: Project, depth: Int) {
         before = p
+        // A gesture undone, then another edit: it cannot be redone any more.
+        if (!stepping) gestures.removeAll { it.depth >= depth }
+    }
+
+    /** A move of [target] wrote a curve: from [before] ([depth] undo steps) to [after] ([depthAfter]), [was] the project just before the move. */
+    fun moved(target: AutoTarget, was: Project?, before: Project, depth: Int, after: Project, depthAfter: Int) {
+        val at = android.os.SystemClock.uptimeMillis()
+        val last = gestures.lastOrNull()?.takeIf { was != null && same(it.after, was) && at - it.at <= GESTURE_MS }
+        // One finger on the XY pad moves two settings in one change: the second curve starts from the same project, its points already after the first's.
+        val pad = gestures.lastOrNull()?.takeIf { was != null && it.was === was }
+        val one = pad ?: last?.takeIf { target in it.targets || target in it.beside }
+        if (one != null) {
+            one.targets += target
+            one.was = was
+            one.after = after
+            one.depthAfter = depthAfter
+            one.at = at
+            return
+        }
+        // Another knob turned with it: its own touch, the two turned together stay two at most.
+        gestures += Gesture(before, depth, after, depthAfter, at, mutableSetOf(target), last?.let { it.targets + it.beside }.orEmpty(), was)
+        if (gestures.size > GESTURES) gestures.removeFirst()
+    }
+
+    /** The gesture [p] ends, [depth] undo steps behind it. */
+    fun endedAt(p: Project, depth: Int): Gesture? = gestures.lastOrNull { it.depthAfter == depth && same(it.after, p) }
+
+    /** The gesture undone that starts from [p]. */
+    fun startedAt(p: Project, depth: Int): Gesture? = gestures.firstOrNull { it.depth == depth && same(it.before, p) }
+
+    /** The same project, whichever scene is shown: the song going on to its next part changes the one on screen, and no step. */
+    fun same(kept: Project, p: Project): Boolean =
+        kept === p || kept == p || kept.scene != p.scene && p.switchScene(kept.scene) == kept
+
+    /** One gesture: the project [before] it ([depth] undo steps) and [after] it; [beside]: the settings moved along with it; [was]: the project just before its last move. */
+    class Gesture(val before: Project, val depth: Int, var after: Project, var depthAfter: Int, var at: Long, val targets: MutableSet<AutoTarget>, val beside: Set<AutoTarget>, var was: Project?)
+
+    private companion object {
+        /** As long without a move, the next one is a new gesture (as the undo steps of one knob). */
+        const val GESTURE_MS = 600L
+        const val GESTURES = 32
     }
 }
 
@@ -61,12 +107,18 @@ internal fun RhythmViewModel.recordAutomation(target: AutoTarget, value: Float, 
     if (curvesHidden(target)) return
     gestureOn = true
     curveMemory.was = was
+    val now = project.value
+    val depth = session.undoDepth
+    // The move itself is a step of its own already, or went into the one before it.
+    val own = was != null && was !== now && (session.undoTop as? Pair<*, *>)?.first === was
     try {
         recordGesture(target, value, drumLoopStep(target), NativeEngine.songStep())
     } finally {
         gestureOn = false
         curveMemory.was = null
     }
+    if (!_recording.value && project.value !== now)
+        curveMemory.moved(target, was, if (own && was != null) was else now, if (own) depth - 1 else depth, project.value, session.undoDepth)
 }
 
 /** The Mode simple shows neither the curves nor their « Enregistrer », left on in the Mode Pro: only the 303's own take writes some (C18-rythme-297). */
@@ -131,6 +183,21 @@ private fun RhythmViewModel.gestureLoopSteps(songStep: Int): Int {
 }
 
 /**
+ * C18-remix-103, M-06-4: where a gesture goes in a curve of the part that loops over [own] steps (0: the drums' loop, at [step]),
+ * the part heard longer than what a curve holds; null past its end: written at the curve's start, it would replay elsewhere.
+ */
+private fun RhythmViewModel.placeInPart(target: AutoTarget, own: Int, step: Int, songStep: Int): Int? {
+    if (own <= 0) return step.takeIf { it < AutomationLane.STEPS }
+    val at = partCurveStep(target)
+    val part = partHeardSteps(songStep)
+    if (own == AutomationLane.STEPS && part > own) return Math.floorMod(at, part).takeIf { it < own }
+    return Math.floorMod(at, own)
+}
+
+/** The length of the part heard: the song's at [songStep], else the one on screen. */
+private fun RhythmViewModel.partHeardSteps(songStep: Int): Int = project.value.let { p -> p.sceneSteps(p.song.getOrNull(p.partAtStep(songStep))?.scene ?: p.scene) }
+
+/**
  * A gesture on [target] recorded at pattern [step] (song lanes: on the bar of [songStep], the
  * engine's song position): into its lane, made when there is none yet.
  */
@@ -142,7 +209,16 @@ internal fun RhythmViewModel.recordGestureBody(target: AutoTarget, value: Float,
             sayOnce(tr("%d réglages bougent déjà : retires-en un dans Mix pour en automatiser un autre.", AutomationLane.MAX_LANES))
             return
         }
-        addAutomationBody(target, gestureLoopSteps(songStep))
+        val loop = gestureLoopSteps(songStep)
+        // M-06-4: a part longer than a curve of the part holds, heard in the song: a point a beat on the song's line, where the gesture is.
+        if (songStep >= 0 && songPlaying() && partHeardSteps(songStep) > AutomationLane.STEPS) {
+            addAutomationBody(target)
+            session.edit { p -> p.copy(automation = p.automation.map { if (it.target == target && it.mode != AutomationLane.SONG) AutomationLane(target, mode = AutomationLane.SONG, songPerBeat = true) else it }) }
+            pushAutomation()
+        } else {
+            if (placeInPart(target, loop, step, songStep) == null) return sayPastTheCurve()
+            addAutomationBody(target, loop)
+        }
         index = project.value.automation.indexOfFirst { it.target == target }
     }
     // A song curve records on the bar the song is at.
@@ -159,12 +235,15 @@ internal fun RhythmViewModel.recordGestureBody(target: AutoTarget, value: Float,
         }
     } else {
         // A curve over the whole part: on its step from its track's start (audit 06).
-        val own = project.value.automation[index].loopSteps
-        val at = if (own > 0) Math.floorMod(partCurveStep(target), own) else step
-        // Past the curves' 128 steps of a longer drum loop, the engine reads nothing: nothing to write.
-        if (at in 0 until AutomationLane.STEPS) setAutomationPoint(index, at, value)
+        // Past the curves' 128 steps of a longer part, the engine has no point of its own to read: nothing to write, and it is said.
+        val at = placeInPart(target, project.value.automation[index].loopSteps, step, songStep) ?: return sayPastTheCurve()
+        if (at >= 0) setAutomationPoint(index, at, value)
     }
 }
+
+/** C18-remix-103: why the gesture just made is not kept. */
+private fun RhythmViewModel.sayPastTheCurve() =
+    sayOnce(tr("Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.", AutomationLane.STEPS / project.value.stepsPerBar))
 
 /** After a stop, settings left where the automation put them go back to the project's values. */
 internal fun RhythmViewModel.restoreAfterAutomation() {

@@ -36,3 +36,10 @@ filtre: p 44 P44LibraryWordsTest
 filtre: p 44 P44NotKeptTest
 filtre: p 44 P44OpeningTest
 filtre: p 44 P44PadSoundTest
+zone: p 58 cb14db62219cf4d4cedcee1dc1797ac2a7f729d4
+filtre: p 58 P58DownloadTest
+filtre: p 58 P58FirstOpeningTest
+filtre: p 58 P58FoldTitleTest
+filtre: p 58 P58HomeTest
+filtre: p 58 P58SoundBrowserTest
+filtre: p 58 P58WordsTest

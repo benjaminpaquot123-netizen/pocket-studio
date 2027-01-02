@@ -1,12 +1,12 @@
 # P-11 : relecture neuve
 
-relu : c672072e2fbfc605a1384b35fd943faeb53783a5
+relu : 1d24eeeb5d24d841cba392c4b23497bc77abb126
 
 Huit lecteurs neufs, en lecture seule, l'un après l'autre, chacun sur le lot entier ou sur le morceau écrit depuis le précédent. Ils n'ont joué aucun test ni vu aucun écran ; les mesures viennent des tests de l'équipe. Le dernier a lu le lot entier jusqu'à c3786d0ee, le dernier code ; depuis, seuls des textes de suivi ont changé, vérifiés par l'équipe.
 
 ## Trouvailles
 1. Grave (première, 7f60de46c) : une étape déjà faite se remplaçait sans avertir. **corrigé** (83dd9933b).
-2. Grave (première) : « Y aller » se lit « je le fais » en 11 langues. **laissé, S-n11-3 rendu partiel** : ces textes sont hors de la fiche, ligne voulue au rapport.
+2. Grave (première) : « Y aller » se lit « je le fais » en 11 langues. **laissé, S-n11-3 rendu partiel** : le texte est plus ancien que le lot, et le changer seul le ferait diverger des cours, interdits ici, qui le citent. Ligne voulue au rapport. C'est le seul grave encore ouvert ; le chef tranche.
 3. Mineurs (première) : égalité entre deux sons (ae031b63d), notes remontrées après un cours recommencé (172bdae9d), case choisie ou en lecture et TalkBack (1ef873d8c), nom d'« Annuler » en trois langues (83dd9933b), virgules du français (1c858eb7d). Corrigés. Petit écran soupçonné : pas reproduit à 400 et 280 dp.
 4. Grave (deuxième, ae031b63d) : la ligne demandée, écrite à la main, se remplaçait sans avertir. **corrigé** (d7ecdea85, puis 34f5dfbf6).
 5. Mineurs (deuxième) : numéro d'une case de la deuxième mesure, corrigé (da50d67d2) ; défilement sans gêne et ligne commencée à la main, laissés, dits au rapport.
@@ -51,4 +51,4 @@ rouge constaté : a3c51028a71c40ed5a867fdfada7916c8c21e76c : rejoué sur d204971
 rouge constaté : f3112227d5e4d1328dd680d00570b5e980fa5b13 : rejoué sur 64cb887804a21b3557788bacfe6ce938fd355bab : 2 tests, 2 rouges, java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=fals
 rouge constaté : c3786d0ee67e61e9c369a95c1033c4fbaf8c988d : rejoué sur eaaa86e784c86d5ebd73a64bc8bcfec60844220e : 1 tests, 1 rouge, java.lang.AssertionError: written over without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=0, accent=false, slide=
 
-Verdict : 0 bloquant, 0 grave
+Verdict : 0 bloquant, 1 grave

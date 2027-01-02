@@ -2,6 +2,7 @@ package com.pocketstudio.app.remix
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsNode
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.LayoutDirection
 import com.pocketstudio.ui.PocketStudioTheme
 import com.pocketstudio.model.i18n.I18n
@@ -132,6 +134,18 @@ class P23WorkshopTest {
         compose.onNodeWithTag("workshop_search").performTextReplacement("الجملة 1")
         compose.waitForIdle()
         assertTrue("not found by the name it shows", there("workshop_tile_$id"))
+    }
+
+    /** V2-233: the card lifted under the finger says the same name as the one on the shelf. */
+    @Test
+    fun theCardUnderTheFingerSaysTheArabicName() {
+        val id = arabic()
+        show(listOf(WorkshopTestKit.song(tmp.root, "a", "Une chanson")))
+        compose.onNodeWithTag("workshop_tile_$id").performScrollTo()
+            .performTouchInput { down(center); advanceEventTime(800); moveBy(Offset(2f, 0f)) }
+        compose.waitForIdle()
+        assertTrue("« ${words("workshop_lifted")} »", "الغناء · الجملة 1" in words("workshop_lifted"))
+        compose.onNodeWithTag("workshop_tile_$id").performTouchInput { cancel() }
     }
 
     /** The card is green while its piece plays (beside its colour, clear of the outline and of the words). */

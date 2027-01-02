@@ -76,3 +76,8 @@ Les tests rouges existaient déjà : pas de commit « rouge: ». Preuves des poi
 - Aucun test rouge connu dans ce que le lot a joué ; les deux rouges hérités de la première passe sont les points 6 et 7.
 - Vu sur les captures, déjà là avant : à 130 %, « Volumes », « Tes pistes » et « Projets, aide » sont loin de leur bouton, reliées par un trait.
 - Point 8 : en français à 200 %, à l'ouverture, « Calme » est entière mais « Techno » ne montre que son haut : la phrase et les explications tiennent la place ; il faut faire défiler pour les autres familles. Non mesuré : les douze autres langues à 200 %.
+
+## En pause (2027-01-02, demandée par Benjamin) : inachevé
+- Fait et poussé : tout le code et les tests de la troisième passe (dernier vert `6f421528a6`), 36 classes et garde transverse vertes, zone et corrections contrôlées sur `291436bd15`.
+- Manque : la relecture neuve du code corrigé, arrêtée en route sans rien rendre ; le pré-vol. `rep-paquet-57-relecture.md` est encore celle de la deuxième passe. La première relecture de cette passe (tête `dd536f58ec`, 1 grave, réparé depuis) n'est pas commitée.
+- Prochaine étape exacte, au mot « reprise » du chef : retirer cette section et commiter ; lancer un relecteur neuf sur cette tête (diff depuis `09c8e36925`), qui rejoue les deux paires `13602b4218` → `8babbcf15a` et `0a383bb224` → `6f421528a6` ; écrire sa relecture (« relu : <sha> », les cinq lignes « rouge constaté » d'avant gardées plus ces deux-là, verdict en dernière ligne), seule dans son commit ; `scripts/bench/pre-vol.sh rep paquet-57` ; puis le seul message au chef.

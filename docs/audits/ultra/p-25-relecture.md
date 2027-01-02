@@ -42,3 +42,26 @@ rouge constaté : fabceaa937486ecf79d38d207990e036cdb0a726 : rejoué sur 61da78d
 Deux verts n'ont pas de preuve sur leur parent, et aucune ligne ici : `983ae6a41445c4b944d5a661d6b21422a02707dc` (C18-remix-103, M-06-4) et `45b013ccd1f0e8622d47a38d1fa1d251ed7148c9` (C18-remix-66). Leurs parents ne compilent pas seuls : `c64a146fb9` appelle `followTake`, livré seulement dans `45b013ccd1`. Leurs tests ont été joués à la place sur `d9519547e7`, qui compile et ne contient aucune des deux corrections : ils y échouent (« nothing said » ; « expected:<2> but was:<0> » ; « expected:<[Note(start=192, length=17…)]> but was:<[]> »).
 
 Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `92c2d079ade9d2f4e54e87cd8c984a7051eb1b3d`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **p-25** : lot 1e14988976 + relais 41eb997c1a → c8f8a874ed
+> - Vérifié : diff entier. Intégration déjà fusionnée (b8fb00178c), rien de perdu dans garde-classes.txt. `CountWordsTest.kt` réunit les retraits de p-48 et de p-25 sans reste ni doublon.
+> - `curveMemory.seen` et `followTake` : appelants cohérents. Les attentes de `C04UndoSaysWhatTest` et `T1804UndoSaysAllTest` ne semblent pas contredire le nouveau `undoneWhat` (par lecture).
+> - Constats : aucun.
+> - Non vérifié : compilation, tests, enregistrement d'automation en lecture.
+> - Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Commun aux six**
+> - `git show --remerge-diff` est vide partout : chaque relais est exactement la fusion automatique, sans conflit ni retouche à la main.
+> - Fichiers de chaque lot comparés entre sa tête et eq/p-23 (hors i18n) : seuls `CountWordsTest.kt` (p-48, p-25) et `CutModel.kt` (p-25) diffèrent. Les deux s'expliquent par l'autre lot ; rien n'est perdu.
+> - garde-classes.txt : 68 lignes, aucun doublon, identique de eq/rep-gel à eq/p-23 et à eq/paquet-57.
+> - i18n, 14 langues : aucun doublon de clé ajouté par les relais. Je n'ai vu aucune clé retirée encore employée par le code ou attendue par un test.
+> - Aucune déclaration publique ou interne de premier niveau en double dans un même paquet Kotlin (4057 fichiers, script maison).
+> - Textes cités par les consignes de BenStudio Test : aucun texte ne devient introuvable dans l'appli entre eq/rep-gel et eq/p-23 (contrôle approché de `PaquetsTest`).
+
+Verdict : 0 bloquant, 0 grave

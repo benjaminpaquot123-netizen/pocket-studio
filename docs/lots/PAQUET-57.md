@@ -101,6 +101,7 @@ Un lot à la fois, pré-vol PRÊT pour chacun après ses bases.
 | P-21 | `531d26701b` |
 | P-65 | `8df63786b8` |
 | P-31 | `1a92c7e2d4` |
+| P-11 | `2eaaf757aa` |
 
 P-47 a d'abord été refusé quand trois lots étaient présentés ensemble : ligne gardée dans `registre-echecs.tsv`, puis passé seul. P-48 : la branche distante `eq/p-zones` était signalée ; le chef a dit de la garder, pour elle seule.
 
@@ -109,8 +110,18 @@ P-31, premier pré-vol RECALÉ pour deux raisons de forme, toutes deux de ce paq
 ## Balayages du tuto par lot
 P-55, P-26, P-21 et P-65, chacun sur sa branche relayée : 0 bloqué, 0 grave, 27 finitions. Le balayage de la tête finale reste à jouer.
 
-## P-11
-Relu dans `EN-COURS.md` de l'intégration le 2027-01-02 à 03:35Z (`506b700600`) : « P-11 n'entre pas ». Le paquet part sans lui.
+## P-11, dix-septième lot
+Resté dehors d'abord (`EN-COURS.md` de l'intégration, 2027-01-02 à 03:35Z, `506b700600` : « P-11 n'entre pas »), puis demandé par le chef à 04:31Z, une fois fini et vérifié (`c1a1f88d7c`).
+- Tête reçue : `1a42744df169c0cb5a1a5b1d45440b4f880dc999` ; relais `dc52926c3c`, deux conflits annoncés seulement (`tuto-sweep/rapport.md`, `garde-classes.txt`).
+- Relecture neuve de la fusion : 0 bloquant, 0 grave. À jouer sur la tête : `P20MixFaderTest` (le panneau du tuto passe autrement sur deux rangées).
+- Balayage du tuto sur le relais : 0 bloqué, 0 grave, 27 finitions ; relu, 0 bloquant, 0 grave.
+- Pré-vol PRÊT, portail passé au premier essai.
+- Dettes : trois verts sans preuve, annulés ensuite par le lot (`0dff911291`, `ff396ca12d`, `7a0c4d7bd6`).
+
+## Décisions du chef (2027-01-02, 04:28Z et 04:31Z)
+- Les cinq rouges ci-dessous vont à un lot à part, REP-PAQUET-57 (`eq/rep-paquet-57`, parti de `804451979`) ; il entre ici avant le pré-vol large. Pas de CI avant.
+- Le juge ne monte pas : on rejoue de vraies vieilles dettes, avec preuve.
+- V1-168 (P-31) reste ouvert, pour le lot suivant.
 
 ## Rouges sur la tête à seize lots
 `e160dcaf23`, remèdes compris : 140 tests, 5 rouges, 2 sautés (`drive`). `P44OpeningTest`, `P57*` et les autres classes annoncées sont vertes. Les deux premiers commits et le dernier sont mesurés : vert sur le parent, rouge sur le commit. `CountWordsTest` était déjà rouge avant les siens, pour d'autres phrases (dont `RvmPackImport.kt:113`, réparée depuis) : ce qui est constaté, c'est que chaque phrase fautive y apparaît avec le commit nommé. Le parent de `8cc94bff79` ne compile pas ; sa phrase est absente du commit d'avant par lecture.

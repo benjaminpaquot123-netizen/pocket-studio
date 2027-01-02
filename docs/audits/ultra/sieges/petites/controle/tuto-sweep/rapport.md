@@ -1,14 +1,14 @@
-code testé : 2604cc3eb697fc80eae267825176ffdfafb020a5
+code testé : 57b2d115ba1cafd0634793a767c2ac731b867b37
 
-# Balayage complet du tuto (robot du banc, lot P-10), 2026-12-31
+# Balayage complet du tuto (robot du banc, lot P-26), 2027-01-02
 
-Tant que les sièges sont suspendus, ce balayage tient lieu de siège de contrôle (CLAUDE.md, « Le tuto est une seule zone »). Joué par la discussion du lot, avec `scripts/bench/tuto-sweep.sh`.
+Tant que les sièges sont suspendus, ce balayage tient lieu de siège de contrôle (CLAUDE.md, « Le tuto est une seule zone »). Joué par la discussion du paquet 57, sur la branche du lot relayée, avec `scripts/bench/tuto-sweep.sh`.
 
 - bloqués : 0
 - graves neufs : 0
-- finitions : 31 (8 « déjà fait » à tort, 5 noms cités absents, 18 textes coupés à l'écran), les mêmes que celles de `sieges/c18t/controle/tuto-sweep/` : validation et texte identiques ligne à ligne ; à l'écran, les 18 mêmes textes, quatre dessinés 36 points plus bas (cause non cherchée).
+- finitions : 27 (8 « déjà fait » à tort, 5 noms cités absents, 14 textes coupés à l'écran).
 - étendue : 1927 étapes validées, 6761 textes, 15 langues, 32 cas à l'écran ; 34 tests joués, 0 rouge. Les 32 sautés sont les cas `drive` hérités du siège, qui demandent `-Phuman.dir`.
 
-Le lot touche le tuto par une seule phrase, celle du kit posé sur les pads, rangée dans `p_10.json` et corrigée en polonais et en hindi.
+Comparé au balayage de P-55 (27 finitions), joué la même nuit : validation, textes et écran identiques à l'octet près. P-26 touche la zone du tuto par `rhythm/RhythmScreen.kt`.
 
 Pas mesuré : le parcours d'une vraie personne ; à l'écran, seule l'étape de la grille techno est dessinée.

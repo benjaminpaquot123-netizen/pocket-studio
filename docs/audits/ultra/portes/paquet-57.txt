@@ -30,3 +30,9 @@ filtre: p 47 P47PartieSeuleTest
 filtre: p 47 P47PoseDeuxSonsTest
 filtre: p 47 P47ReglagesTest
 filtre: p 47 P47VieilleCaseTest
+zone: p 44 d6dca22ddf0f3c19b773bd897cc9fd6cb74592ec
+filtre: p 44 P44KitNameTest
+filtre: p 44 P44LibraryWordsTest
+filtre: p 44 P44NotKeptTest
+filtre: p 44 P44OpeningTest
+filtre: p 44 P44PadSoundTest

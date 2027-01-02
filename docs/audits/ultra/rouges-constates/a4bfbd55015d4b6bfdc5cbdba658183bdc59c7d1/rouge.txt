@@ -1,0 +1,3 @@
+parent: da8678f0ded548409d85d75ce84d0d1594ffb03e
+test: P24FeuilleMicroTest#theMicrophonesLinesStartTogether
+rejoué : 2027-01-01, arbre de travail au commit da8678f0ded548409d85d75ce84d0d1594ffb03e, gradle-file.sh, la classe entière : 2 tests dans la classe, 2 rouges : theMicrophonesLinesStartTogether, theMicrophonesLinesStartTogetherInBigLetters : « java.lang.AssertionError: the lines start at [14.299999, 0.0] expected:<14.299999> but was:<0.0> » ; vert.xml : la même classe rejouée avec la correction de a4bfbd55015d4b6bfdc5cbdba658183bdc59c7d1

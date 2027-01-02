@@ -1,6 +1,5 @@
 {
   "%1$s : %2$s": "%1$s: %2$s",
-  "%1$s vers le pad live %2$d…": "%1$s naar live-pad %2$d…",
   "%d fichier(s) illisible(s) ignoré(s).": "%d onleesbare bestand(en) overgeslagen.",
   "%d temps": "%d tellen",
   "%s temps": "%s tel",
@@ -214,7 +213,6 @@
   "Plus que %d parties possibles : la prise s'arrêtera ensuite.": "Nog maar %d delen mogelijk: daarna stopt de opname.",
   "Pont": "Brug",
   "Pose du son sur le pad %d…": "Geluid op pad %d zetten…",
-  "Pose du son sur le pad live %d…": "Geluid op live-pad %d zetten…",
   "Pose du son…": "Geluid plaatsen…",
   "Prise %s": "Opname %s",
   "Prise trop courte : rien n'a été écrit.": "Opname te kort: er is niets geschreven.",
@@ -300,7 +298,6 @@
   "joue": "speelt",
   "la piste « %s »": "het spoor ‘%s’",
   "le pad %1$d (%2$s)": "pad %1$d (%2$s)",
-  "le pad live %d": "live-pad %d",
   "les effets restent après le doigt": "effecten blijven als je loslaat",
   "les effets s'arrêtent quand le doigt part": "effecten stoppen als je loslaat",
   "mélange": "mix",

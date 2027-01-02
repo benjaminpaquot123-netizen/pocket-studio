@@ -1,6 +1,5 @@
 {
   "%1$s : %2$s": "%1$s: %2$s",
-  "%1$s vers le pad live %2$d…": "%1$s na pad live %2$d…",
   "%d fichier(s) illisible(s) ignoré(s).": "Pominięte nieczytelne pliki: %d.",
   "%d temps": "%d ćwierćnut",
   "%s temps": "%s ćw.",
@@ -214,7 +213,6 @@
   "Plus que %d parties possibles : la prise s'arrêtera ensuite.": "Możliwe jeszcze tylko części: %d. Potem nagranie się zatrzyma.",
   "Pont": "Bridge",
   "Pose du son sur le pad %d…": "Kładę dźwięk na pad %d…",
-  "Pose du son sur le pad live %d…": "Kładę dźwięk na pad live %d…",
   "Pose du son…": "Kładę dźwięk…",
   "Prise %s": "Nagranie %s",
   "Prise trop courte : rien n'a été écrit.": "Za krótkie nagranie: nic nie zostało zapisane.",
@@ -300,7 +298,6 @@
   "joue": "gra",
   "la piste « %s »": "ścieżki „%s”",
   "le pad %1$d (%2$s)": "pada %1$d (%2$s)",
-  "le pad live %d": "pada live %d",
   "les effets restent après le doigt": "efekty zostają po zdjęciu palca",
   "les effets s'arrêtent quand le doigt part": "efekty kończą się po zdjęciu palca",
   "mélange": "miks",

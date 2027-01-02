@@ -1,6 +1,5 @@
 {
   "%1$s : %2$s": "%1$s: %2$s",
-  "%1$s vers le pad live %2$d…": "%1$s ke pad live %2$d…",
   "%d fichier(s) illisible(s) ignoré(s).": "%d file tidak terbaca dilewati.",
   "%d temps": "%d ketukan",
   "%s temps": "%s ketukan",
@@ -214,7 +213,6 @@
   "Plus que %d parties possibles : la prise s'arrêtera ensuite.": "Hanya %d bagian lagi: rekaman akan berhenti setelah itu.",
   "Pont": "Bridge",
   "Pose du son sur le pad %d…": "Menaruh suara di pad %d…",
-  "Pose du son sur le pad live %d…": "Menaruh suara di pad live %d…",
   "Pose du son…": "Menaruh suara…",
   "Prise %s": "Rekaman %s",
   "Prise trop courte : rien n'a été écrit.": "Rekaman terlalu pendek: tidak ada yang ditulis.",
@@ -300,7 +298,6 @@
   "joue": "main",
   "la piste « %s »": "trek “%s”",
   "le pad %1$d (%2$s)": "pad %1$d (%2$s)",
-  "le pad live %d": "pad live %d",
   "les effets restent après le doigt": "efek tetap jalan setelah jari diangkat",
   "les effets s'arrêtent quand le doigt part": "efek berhenti saat jari diangkat",
   "mélange": "campur",

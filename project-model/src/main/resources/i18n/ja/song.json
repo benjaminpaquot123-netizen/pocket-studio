@@ -1,6 +1,5 @@
 {
   "%1$s : %2$s": "%1$s：%2$s",
-  "%1$s vers le pad live %2$d…": "%1$s をライブパッド %2$d へ…",
   "%d fichier(s) illisible(s) ignoré(s).": "読めないファイル %d 件をスキップしました。",
   "%d temps": "%d 拍",
   "%s temps": "%s 拍",
@@ -214,7 +213,6 @@
   "Plus que %d parties possibles : la prise s'arrêtera ensuite.": "あと %d パートまで。そのあとテイクは止まります。",
   "Pont": "ブリッジ",
   "Pose du son sur le pad %d…": "パッド %d に音を配置中…",
-  "Pose du son sur le pad live %d…": "ライブパッド %d に音を配置中…",
   "Pose du son…": "音を配置中…",
   "Prise %s": "テイク %s",
   "Prise trop courte : rien n'a été écrit.": "テイクが短すぎます：何も書き込まれませんでした。",
@@ -300,7 +298,6 @@
   "joue": "再生中",
   "la piste « %s »": "トラック「%s」",
   "le pad %1$d (%2$s)": "パッド %1$d（%2$s）",
-  "le pad live %d": "ライブパッド %d",
   "les effets restent après le doigt": "指を離してもエフェクトは残る",
   "les effets s'arrêtent quand le doigt part": "指を離すとエフェクトが止まる",
   "mélange": "ミックス",

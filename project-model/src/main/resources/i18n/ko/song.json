@@ -1,6 +1,5 @@
 {
   "%1$s : %2$s": "%1$s: %2$s",
-  "%1$s vers le pad live %2$d…": "%1$s: 라이브 패드 %2$d로…",
   "%d fichier(s) illisible(s) ignoré(s).": "읽을 수 없는 파일 %d개를 건너뛰었어요.",
   "%d temps": "%d박",
   "%s temps": "%s박",
@@ -214,7 +213,6 @@
   "Plus que %d parties possibles : la prise s'arrêtera ensuite.": "파트는 %d개만 더 넣을 수 있어요. 그다음 테이크가 멈춰요.",
   "Pont": "브리지",
   "Pose du son sur le pad %d…": "패드 %d에 사운드 넣는 중…",
-  "Pose du son sur le pad live %d…": "라이브 패드 %d에 사운드 넣는 중…",
   "Pose du son…": "사운드 넣는 중…",
   "Prise %s": "테이크 %s",
   "Prise trop courte : rien n'a été écrit.": "테이크가 너무 짧아요: 기록된 게 없어요.",
@@ -300,7 +298,6 @@
   "joue": "재생 중",
   "la piste « %s »": "“%s” 트랙",
   "le pad %1$d (%2$s)": "패드 %1$d (%2$s)",
-  "le pad live %d": "라이브 패드 %d",
   "les effets restent après le doigt": "손가락을 떼도 이펙트가 남아요",
   "les effets s'arrêtent quand le doigt part": "손가락을 떼면 이펙트가 멈춰요",
   "mélange": "믹스",

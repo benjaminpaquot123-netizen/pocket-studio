@@ -1,0 +1,31 @@
+commit: dc166a8e104030f21b56cbf1eeeb938eaaecaaf4
+rejoué : 2026-12-30, le même test sur dc166a8e10 : sa sortie, telle quelle
+
+engine_tests (scripts/host-tests.sh), commit dc166a8e104030f21b56cbf1eeeb938eaaecaaf4
+$ engine_tests p36_swung_step_that_waits_moves_with_the_tempo_and_the_note_ending_on_it
+  120 BPM: the second note starts 0.0 ms off, the first one ends 0.0 ms off
+  120 to 60 BPM: the second note starts 0.0 ms off, the first one ends 1.1 ms off
+  120 to 240 BPM: the second note starts 0.0 ms off, the first one ends 0.4 ms off
+  120 to 60 and back BPM: the second note starts 0.0 ms off, the first one ends 0.0 ms off
+[ OK ] p36_swung_step_that_waits_moves_with_the_tempo_and_the_note_ending_on_it
+ALL PASSED (0 failures)
+exit code 0
+$ engine_tests p36_touching_notes_stay_together_when_a_swung_tempo_moves
+  120 to 140 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 140 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 140 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 240 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 240 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 240 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  140 to 120 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  140 to 120 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  140 to 120 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 60 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 60 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 60 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  60 to 240 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  60 to 240 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  60 to 240 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+[ OK ] p36_touching_notes_stay_together_when_a_swung_tempo_moves
+ALL PASSED (0 failures)
+exit code 0

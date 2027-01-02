@@ -1,0 +1,4 @@
+parent: eaaa86e784c86d5ebd73a64bc8bcfec60844220e
+test: P11TutoAcidTest#theNotesWrittenDuringShowMeAreWarnedOf
+rejoué : 2027-01-02, arbre de travail au commit eaaa86e784c86d5ebd73a64bc8bcfec60844220e, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: written over without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=0, accent=false, slide=false, gate=false), AcidStep(note=11, octave=0, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=false, slide=false, gate=fals »
+vert-*.xml : la même classe rejouée au commit c3786d0ee67e61e9c369a95c1033c4fbaf8c988d

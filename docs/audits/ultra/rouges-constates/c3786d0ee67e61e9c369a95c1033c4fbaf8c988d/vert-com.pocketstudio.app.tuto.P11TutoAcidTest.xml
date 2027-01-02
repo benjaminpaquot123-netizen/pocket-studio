@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P11TutoAcidTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2027-01-02T01:11:20.065Z" hostname="vm" time="25.787">
+  <properties/>
+  <testcase name="theButtonsLineOnMyBaseNoteIsMineForShowMeToo" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="8.075"/>
+  <testcase name="theNotesWrittenDuringShowMeAreWarnedOf" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.795"/>
+  <testcase name="theButtonsLineWrittenAgainByHandIsMine" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="2.717"/>
+  <testcase name="aStepComeBackToWarnsAgain" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.689"/>
+  <testcase name="aCourseStartedAgainHidesThemAgain" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.288"/>
+  <testcase name="aLineTheButtonCouldNotChangeIsStillMine" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="1.117"/>
+  <testcase name="control_theProLevelKeepsThem" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.06"/>
+  <testcase name="control_aNoteWrittenSinceIsWarnedOfAgain" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.171"/>
+  <testcase name="aSongRenamedIsNotWarnedOfAgain" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.173"/>
+  <testcase name="writeMeALineWarnsOnAStepDoneToo" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.915"/>
+  <testcase name="writeMeALineWarnsBeforeReplacingMine" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.537"/>
+  <testcase name="anotherLineIsWarnedOfAgain" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.541"/>
+  <testcase name="showMeWarnsBeforeReplacingMine" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.172"/>
+  <testcase name="theCellToEmptyOfTheSecondBarIsNamedByItsBar" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.101"/>
+  <testcase name="showMeWarnsOnAStepDoneToo" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.576"/>
+  <testcase name="myLockedNoteIsWarnedOfByShowMe" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.807"/>
+  <testcase name="aLineKeptIsMineWhenTheCourseStartsAgain" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.643"/>
+  <testcase name="aLineTheButtonWroteIsShownOverWithoutAWord" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.772"/>
+  <testcase name="theLessonNamesTheButton" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.488"/>
+  <testcase name="control_aLineBegunShowsWhatIsToFix" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.157"/>
+  <testcase name="theButtonsLineOnMyBaseNoteIsMine" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.488"/>
+  <testcase name="theNotesToWriteAppearAfterShowMe" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.333"/>
+  <testcase name="theLineAskedWrittenByHandIsWarnedOfToo" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.481"/>
+  <testcase name="theLineShownWrittenAgainByHandIsMine" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="2.056"/>
+  <testcase name="myLockedNoteUnlockedIsWarnedOfByTheButton" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.808"/>
+  <testcase name="control_myLockedNoteKeptNeedsNoWord" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="1.003"/>
+  <testcase name="control_aLineBegunAsAskedIsCompletedAtOnce" classname="com.pocketstudio.app.tuto.P11TutoAcidTest" time="0.241"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P11TutoAcidTest.theNotesWrittenDuringShowMeAreWarnedOf
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.theButtonsLineWrittenAgainByHandIsMine
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.aStepComeBackToWarnsAgain
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.aCourseStartedAgainHidesThemAgain
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.aLineTheButtonCouldNotChangeIsStillMine
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.control_theProLevelKeepsThem
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.control_aNoteWrittenSinceIsWarnedOfAgain
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.aSongRenamedIsNotWarnedOfAgain
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.writeMeALineWarnsOnAStepDoneToo
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.writeMeALineWarnsBeforeReplacingMine
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.anotherLineIsWarnedOfAgain
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.showMeWarnsBeforeReplacingMine
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.theCellToEmptyOfTheSecondBarIsNamedByItsBar
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.showMeWarnsOnAStepDoneToo
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.myLockedNoteIsWarnedOfByShowMe
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.aLineKeptIsMineWhenTheCourseStartsAgain
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.aLineTheButtonWroteIsShownOverWithoutAWord
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.theLessonNamesTheButton
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.control_aLineBegunShowsWhatIsToFix
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.theButtonsLineOnMyBaseNoteIsMine
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.theNotesToWriteAppearAfterShowMe
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.theLineAskedWrittenByHandIsWarnedOfToo
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.theLineShownWrittenAgainByHandIsMine
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.myLockedNoteUnlockedIsWarnedOfByTheButton
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.control_myLockedNoteKeptNeedsNoWord
+BenchPristine: Compose's state pump revived before P11TutoAcidTest.control_aLineBegunAsAskedIsCompletedAtOnce
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -154,6 +154,41 @@ class RepMuetStarsTest {
         error("no such step")
     }
 
+    /** What the search « Kick » shows: each sound's own name and whether it is checked. */
+    private fun found(): Map<Int, String> {
+        compose.onNodeWithTag("padlive_pick_search").performScrollTo().performTextReplacement("Kick")
+        assertTrue("sounds found", shell.reached(10_000) { shell.has("padlive_pick_result_1") })
+        return (0..20).filter { shell.has("padlive_pick_result_$it") }.associateWith { shell.textOf("padlive_pick_result_$it") }
+    }
+
+    private fun put(use: String) {
+        shell.tap(use)
+        assertTrue("on the pad", shell.reached(20_000) { h.vm.project.value.live.at(PAD) != null && !shell.has("padlive_pick") })
+        shell.idle(600)
+        shell.tap("padlive_mode_$PAD")
+        assertTrue("the pad's settings", shell.reached(5_000) { shell.has("padlive_settings") })
+        shell.tap("padlive_change_sound")
+        myKicks()
+    }
+
+    /** S-76-4: my sound has the name of one of the app's; the one on the pad is checked, whichever it is, and it alone. */
+    @Test
+    fun ofTwoSoundsOfOneNameOnlyTheOneOnThePadIsChecked() {
+        keep("Kick", "Coup deux")
+        openPadPick()
+        val mine = (0..1).first { "Coup deux" !in shell.textOf("padlive_pick_sound_$it") }
+        put("padlive_pick_sound_use_$mine")
+        assertTrue("mine plays, and is checked", "✓" in shell.textOf("padlive_pick_sound_$mine"))
+        val results = found()
+        assertTrue("control: the app's and mine: $results", results.size >= 2)
+        assertEquals("one only: $results", 1, results.values.count { "✓" in it })
+        // The app's own, put instead.
+        val app = results.keys.first { "✓" !in results.getValue(it) && "Kick 2" !in results.getValue(it) }
+        put("padlive_pick_result_use_$app")
+        assertTrue("mine no longer plays", "✓" !in shell.textOf("padlive_pick_sound_$mine"))
+        assertEquals("the app's alone", listOf(app), found().filterValues { "✓" in it }.keys.toList())
+    }
+
     private companion object {
         const val PAD = 1
     }

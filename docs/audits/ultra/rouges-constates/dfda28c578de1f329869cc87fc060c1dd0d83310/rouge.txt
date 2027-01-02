@@ -1,0 +1,5 @@
+parent: 91a4fd2b5f38896d2684ee67d39d9a34040ca69c
+test: P47LoopBarsTest#aTakeOfWholeBarsKeepsItsLength
+rejoué : 2027-01-01, sur 91a4fd2b5f38896d2684ee67d39d9a34040ca69c (arbre de travail à part), gradle-file.sh, la classe entière : 3 tests, 2 rouges :
+- aTakeAHairOffKeepsItsBarsToo : « java.lang.AssertionError: expected:<[3, 5]> but was:<[4, 4]> »
+- aTakeOfWholeBarsKeepsItsLength : « java.lang.AssertionError: expected:<[1, 2, 3, 4, 5, 6, 7, 12]> but was:<[1, 2, 4, 4, 4, 8, 8, 16]> »

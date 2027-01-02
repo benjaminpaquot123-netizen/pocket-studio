@@ -71,9 +71,9 @@ internal fun RhythmViewModel.recordCellBody(key: String, scene: Int) {
 internal fun RhythmViewModel.recordAudioCell(rec: com.pocketstudio.app.live.CellRecording) {
     val p = project.value
     val perSecond = p.tempoBpm / 15.0  // sixteenths a second
-    val longest = LiveCells.maxBars(rec.key, p.stepsPerBar) * p.stepsPerBar / perSecond
     if (cellMicForTest != null) return  // placed when the cell is touched again (stopCellRecording)
-    val mic = CellMicrophone(keepSeconds = (longest + 8).toInt().coerceIn(10, MAX_AUDIO_SECONDS)).also { cellMic = it }
+    // S-67-1: the longest take there is, not the loop's length: what was sung stays there while nothing is sung after it.
+    val mic = CellMicrophone(keepSeconds = MAX_AUDIO_SECONDS).also { cellMic = it }
     val inputMs = Metrics.roundTripMs.value?.let { (it - Metrics.streamInfo.value.outputLatencyMs.coerceAtLeast(0.0)).coerceAtLeast(0.0) } ?: 0.0
     viewModelScope.launch {
         var startStep = Double.NaN
@@ -111,7 +111,7 @@ internal fun RhythmViewModel.recordAudioCell(rec: com.pocketstudio.app.live.Cell
 internal fun RhythmViewModel.placeMicTake(key: String, scene: Int, take: Pcm, startStep: Double, firstSound: Int? = null, launch: Boolean = true) {
     val q = project.value
     val onset = if (PadSamples.isSilent(take)) -1 else firstSound ?: take.data.indexOfFirst { kotlin.math.abs(it) > MIC_ONSET }
-    val cut = LiveCells.micCut(key, startStep, take.frames, onset, take.sampleRate * 15.0 / q.tempoBpm, q.stepsPerBar)
+    val cut = LiveCells.micCut(key, startStep, take.frames, onset, take.sampleRate * 15.0 / q.tempoBpm, q.stepsPerBar, lastSoundOf(take))
     if (cut == null) {
         _notice.value = tr("Rien n'a été entendu : rapproche-toi du micro et réessaie.")
         return
@@ -134,6 +134,16 @@ internal fun RhythmViewModel.placeMicTake(key: String, scene: Int, take: Pcm, st
         if (launch && _transport.value.playing && _audioRecording.value == null) launchPad(landed, scene)
     }
 }
+
+/** The frame of the last sound of [take], the tap that ended it left out ([TAP_SECONDS]); its last frame when that is all there is. */
+private fun lastSoundOf(take: Pcm): Int {
+    var i = take.frames - 1 - (take.sampleRate * TAP_SECONDS).toInt()
+    while (i >= 0 && kotlin.math.abs(take.data[i * take.channels]) <= MIC_ONSET) i--
+    return if (i >= 0) i else take.frames - 1
+}
+
+/** The end of a cell's take where the finger on the screen may be heard. */
+private const val TAP_SECONDS = 0.25
 
 /** V2-011: a sound that could not stay in cell ([key]) says in which column it is ([landed], see [audioLandedIn]). */
 private fun RhythmViewModel.sayWhereItLanded(key: String, landed: String) {
@@ -196,6 +206,7 @@ internal fun RhythmViewModel.endCellRecording(launch: Boolean) {
     val id = if (rec.key == com.pocketstudio.model.SongPart.ACID) LiveCells.ACID_TRACK else rec.key.removePrefix("inst:").toIntOrNull()
     cellHeld.toList().forEach { (k, h) -> if (id != null) cellNoteEnded(id, (k and 0xFF).toInt(), h, now) }
     cellHeld.clear()
+    if (id != null && id != LiveCells.ACID_TRACK) twinKeysFromMemory(id, now)
     val first = (cellNotes.map { it.start } + cellHits.map { it.at }).minOrNull()
     val p = project.value
     val bar = p.stepsPerBar.coerceAtLeast(1).toDouble()
@@ -211,6 +222,22 @@ internal fun RhythmViewModel.endCellRecording(launch: Boolean) {
     AppLog.add("Live : case ${rec.key} enregistrée (${com.pocketstudio.model.LiveCells.bars(origin, now, p.stepsPerBar)} mesures jouées)")
     cellChanged(rec.key, rec.scene)
     if (launch) launchPad(rec.key, rec.scene)
+}
+
+/**
+ * S-80-2: two keys of a controller that give the same note: the cell counts one key a note, and lost the first
+ * press; on a MIDI keyboard it kept both, the second cut by the first key let go. The memory of what is played has
+ * both whole: where it knows at least as much of a note played more than once, its notes are the cell's.
+ */
+private fun RhythmViewModel.twinKeysFromMemory(id: Int, now: Double) {
+    val known = played.notesSince(id, cellArmedAt, now).groupBy { it.pitch }
+    val taken = cellNotes.groupBy { it.pitch }
+    known.forEach { (pitch, notes) ->
+        val own = taken[pitch] ?: return@forEach
+        if (notes.size < maxOf(own.size, 2)) return@forEach
+        cellNotes.removeAll { it.pitch == pitch }
+        cellNotes += notes
+    }
 }
 
 /** « Annuler » while a cell records: nothing written. */
@@ -293,13 +320,15 @@ internal fun RhythmViewModel.placeInCellBody(key: String, scene: Int, pcm: Pcm, 
             val loops = whole != null && !oneShot
             AudioClip(sample.file, sample.name, seconds = (fitted ?: pcm).seconds, loopSteps = (if (loops) whole!! else 1) * p.stepsPerBar, bpm = p.tempoBpm, fit = loops)
         }
-        if (p.withAudioInCell(key, scene, clip) == null) throw UserMessage(tr("Les huit pistes audio sont prises : vide-en une pour poser ce son."))
+        // S-13-3: another sound may have landed while this one was being fitted: the project as it is now.
+        val before = project.value
+        if (before.withAudioInCell(key, scene, clip) == null) throw UserMessage(tr("Les huit pistes audio sont prises : vide-en une pour poser ce son."))
         session.edit { q -> (lead?.let { com.pocketstudio.model.AutoTempo.led(q, it) } ?: q).withAudioInCell(key, scene, clip) ?: q }
         AppLog.add("Live : « $name » dans la brique ${Scene.NAMES.getOrElse(scene) { "?" }} (${clip.loopSteps / p.stepsPerBar.coerceAtLeast(1)} mesures, ${"%.1f".format(clip.bpm)} BPM)")
         if (lead != null) tempoLed(lead, p.tempoBpm)
         pushMixer()
         pushAudio()
-        val landed = audioLandedIn(p, key, scene)
+        val landed = audioLandedIn(before, key, scene)
         restageCell(landed, scene)
         sayWhereItLanded(key, landed)
         pruneSounds()

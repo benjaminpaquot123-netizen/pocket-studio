@@ -1,0 +1,5 @@
+parent: 5c40131cf1a78aa7fc77ef55e3b106bc0ce06176
+test: P47DeuxTouchesTest#inACellBeingRecordedEachKeyIsWritten
+rejoué : 2027-01-01, sur 5c40131cf1a78aa7fc77ef55e3b106bc0ce06176 (arbre de travail à part), gradle-file.sh, la classe entière : 2 tests, 2 rouges :
+- inACellBeingRecordedEachKeyIsWritten : « java.lang.AssertionError: expected:<[48, 144]> but was:<[48]> »
+- inWhatIsKeptAfterwardsEachKeyIsWritten : « java.lang.AssertionError: expected:<[48, 144]> but was:<[192, 48]> »

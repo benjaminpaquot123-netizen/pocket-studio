@@ -245,6 +245,10 @@ class C18t17LiveTest {
         choose("live_lock")
         choose("live_fx_acid")
         compose.onNodeWithTag("live_track_chop_acid").performScrollTo().performTouchInput { down(center) }
+        // P-47, S-17-2: « Je fais défiler les effets du Live en partant d'un bouton : l'effet ne s'allume pas » : on a page
+        // that scrolls, a finger is a press once it has stayed a moment.
+        compose.mainClock.advanceTimeBy(100)
+        compose.waitForIdle()
         assertEquals("held", 1, vm.liveChops.value.size)
         choose("live_fx_drums")
         compose.onNodeWithTag("live_track_chop_drums").performTouchInput { up() }

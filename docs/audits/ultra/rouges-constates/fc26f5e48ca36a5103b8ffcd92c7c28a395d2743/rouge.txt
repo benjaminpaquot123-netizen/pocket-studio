@@ -1,0 +1,8 @@
+parent: d4b13a398291196a7b4cbb6a04bcf5cd05ba3eb6
+test: P47EffetsTest#aScrollFromAnEffectOfATrackDoesNotTurnItOn
+rejoué : 2027-01-01, sur d4b13a398291196a7b4cbb6a04bcf5cd05ba3eb6 (arbre de travail à part), gradle-file.sh, la classe entière : 6 tests, 5 rouges :
+- aScrollFromAnEffectOfATrackDoesNotTurnItOn : « java.lang.AssertionError »
+- aScrollFromTheLockedRepeatLeavesItLocked : « java.lang.AssertionError: still locked »
+- aScrollFromALockedEffectOfTheMixLeavesItLocked : « java.lang.AssertionError: still locked »
+- aScrollFromAnEffectOfTheMixDoesNotTurnItOn : « java.lang.AssertionError »
+- aScrollFromALockedEffectOfATrackLeavesItLocked : « java.lang.AssertionError: still locked expected:<[0]> but was:<null> »

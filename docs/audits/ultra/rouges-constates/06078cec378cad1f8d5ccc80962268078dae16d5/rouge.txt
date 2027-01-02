@@ -1,0 +1,4 @@
+parent: 51b77469ee2c5b6b78c2e91e14f481d6b6c4a6a0
+test: P47VieilleCaseTest#aCellCutInThreeTurnsOnSixBeats
+rejoué : 2027-01-01, sur 51b77469ee2c5b6b78c2e91e14f481d6b6c4a6a0 (arbre de travail à part), gradle-file.sh, la classe entière : 2 tests, 1 rouge :
+- aCellCutInThreeTurnsOnSixBeats : « java.lang.AssertionError: expected:<24> but was:<32> »

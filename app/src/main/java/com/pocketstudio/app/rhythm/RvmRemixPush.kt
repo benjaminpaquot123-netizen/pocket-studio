@@ -67,6 +67,7 @@ internal fun RhythmViewModel.pushRemix(p: Project = project.value) {
     if (NativeEngine.isCapturing) NativeEngine.setRemixCell(p.remixCellOf(p.scene)) else {
         liveRemixPushed()
         pushCellsOnceRead()
+        learnCellBeats()
     }
 }
 
@@ -93,7 +94,24 @@ private fun RhythmViewModel.pushCellsOnceRead() {
             if (!NativeEngine.isAvailable || NativeEngine.isCapturing) continue
             liveRemix.push(project.value)
             liveRemixPushed()
+            learnCellBeats()
         }
+    }
+}
+
+/**
+ * S-03-1: a cell kept before its beats were written, once its sound is read: as many beats a bar as it holds, in every
+ * undo step too, so its ring, and a recording's length, follow what is heard (C18-live-110 taught it to the sound alone).
+ * Four beats, the usual bar, stay unwritten ([com.pocketstudio.model.RemixCell.beats]).
+ */
+private fun RhythmViewModel.learnCellBeats() {
+    fun Project.learnt() = copy(remix = remix.copy(cells = remix.cells.map { c ->
+        if (c.beats > 0) c else padSamples.native(c.file)?.let { c.withBeatsOf(it.frames.toLong(), OfflineExport.SAMPLE_RATE) }?.takeIf { it.loopSteps(0) != c.loopSteps(0) } ?: c
+    }))
+    if (project.value.learnt() == project.value) return
+    viewModelScope.launch {
+        kotlinx.coroutines.yield()  // not inside the push of an edit
+        session.editEverywhere { it.learnt() }
     }
 }
 

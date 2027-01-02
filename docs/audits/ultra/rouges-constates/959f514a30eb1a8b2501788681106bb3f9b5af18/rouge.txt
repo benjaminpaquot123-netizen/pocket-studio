@@ -1,0 +1,4 @@
+parent: 79840fde0b56bb321cfc7659b226512ce6d8b214
+test: P47EffetsTest#aScrollFromTheRepeatDoesNotTurnItOn
+rejoué : 2027-01-01, sur 79840fde0b56bb321cfc7659b226512ce6d8b214 (arbre de travail à part), gradle-file.sh, la classe entière : 8 tests, 1 rouge :
+- aScrollFromTheRepeatDoesNotTurnItOn : « java.lang.AssertionError »

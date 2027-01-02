@@ -30,11 +30,14 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,7 +48,9 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChangedIgnoreConsumed
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -79,6 +84,11 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ProSlider
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.ui.fadingVerticalEdges
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /** The pads' height on the Live page (their ends are written above and under, about 34 dp). */
@@ -167,7 +177,121 @@ private val SHORT_PANEL = 300.dp
 @Composable
 private fun Scrolled(content: @Composable () -> Unit) {
     val scroll = rememberScrollState()
-    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        CompositionLocalProvider(LocalPageScrolls provides { scroll.maxValue > 0 }) { content() }
+    }
+}
+
+/** Whether the page the buttons are on has somewhere to scroll to. */
+private val LocalPageScrolls = compositionLocalOf<() -> Boolean> { { false } }
+
+/** How long a finger stays on a held button of a page that scrolls before it is a press: a scroll leaves it sooner. */
+private const val PRESS_MS = 90L
+
+/** S-17-2: a touch already let go is heard a moment, as on and off at once would be silent: its end comes [PRESS_MS] later. */
+private class ShortTouch(private val scope: CoroutineScope) {
+    private var job: Job? = null
+    private var end: (() -> Unit)? = null
+
+    /** The end waiting, now: another finger lands. */
+    fun endNow() {
+        job?.cancel()
+        end?.also { end = null }?.invoke()
+    }
+
+    fun endSoon(letGo: () -> Unit) {
+        endNow()
+        end = letGo
+        // Begun at once, so that it ends also when the page goes meanwhile, or is gone.
+        job = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            try {
+                delay(PRESS_MS)
+            } finally {
+                if (end === letGo) {
+                    end = null
+                    letGo()
+                }
+            }
+        }
+    }
+}
+
+/**
+ * S-17-2: a held button on a page that scrolls: the finger that scrolls the page from it neither turns it on nor lets its
+ * lock go. Its press waits [PRESS_MS] there (at once on a page that does not scroll), or the finger lifting, if sooner.
+ */
+private class ScrollGuard(private val scope: CoroutineScope) {
+    var pageScrolls: () -> Boolean = { false }
+
+    /** The page took the finger. */
+    private var scrolled = false
+    private var waiting: Job? = null
+    private var press: (() -> Unit)? = null
+
+    private val touch = ShortTouch(scope)
+
+    /** The scroll came before the press: nothing is on, nothing to let go. */
+    private var neverOn = false
+
+    fun down() {
+        touch.endNow()
+        scrolled = false
+        neverOn = false
+    }
+
+    fun scroll() {
+        scrolled = true
+        waiting?.cancel()
+        if (press != null) neverOn = true
+        press = null
+    }
+
+    /** The press waiting, now. */
+    fun pressNow() {
+        waiting?.cancel()
+        press?.also { press = null }?.invoke()
+    }
+
+    fun hold(on: Boolean, send: (Boolean) -> Unit) {
+        when {
+            on && pageScrolls() -> {
+                press = { send(true) }
+                waiting = scope.launch {
+                    delay(PRESS_MS)
+                    pressNow()
+                }
+            }
+            on -> send(true)
+            else -> {
+                val short = press != null
+                pressNow()
+                if (short) touch.endSoon { send(false) } else if (!neverOn) send(false)
+            }
+        }
+    }
+
+    fun unlatch(send: () -> Unit) {
+        if (!scrolled) send()
+    }
+}
+
+@Composable
+private fun rememberScrollGuard(): ScrollGuard {
+    val scope = rememberCoroutineScope()
+    val scrolls = LocalPageScrolls.current
+    return remember { ScrollGuard(scope) }.also { it.pageScrolls = scrolls }
+}
+
+/** Tells [guard] when the page takes the finger put on this button: before the button hears of it. */
+private fun Modifier.guarded(guard: ScrollGuard): Modifier = pointerInput(guard) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        guard.down()
+        do {
+            val e = awaitPointerEvent(PointerEventPass.Final)
+            if (e.changes.any { it.pressed && it.isConsumed && it.positionChangedIgnoreConsumed() }) guard.scroll()
+        } while (e.changes.any { it.pressed })
+    }
 }
 
 /**
@@ -180,7 +304,9 @@ private fun ScrolledIfNeeded(fade: Dp = 24.dp, content: @Composable (room: Dp) -
     val room = maxHeight
     val scroll = rememberScrollState()
     val taller by remember { derivedStateOf { scroll.maxValue > 0 } }
-    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll, fade).verticalScroll(scroll, enabled = taller)) { content(room) }
+    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll, fade).verticalScroll(scroll, enabled = taller)) {
+        CompositionLocalProvider(LocalPageScrolls provides { taller }) { content(room) }
+    }
 }
 
 /** A section's title (« L'EFFET », « COMMENT IL JOUE »): a small accent bar, the words in capitals. [close]: beside buttons, closer letters and margin. */
@@ -423,12 +549,16 @@ private fun ScopeLine(text: String, dot: Color? = null) {
 @Composable
 private fun FxHold(label: String, param: Int, tag: String, ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int, modifier: Modifier, height: Dp = HOLD_HEIGHT) {
     val wait = remember { StartWait(clock) }
+    val guard = rememberScrollGuard()
     LatchButton(
-        label, modifier, tag, locking = state.locked, latched = param in ui.fx.locks, active = ui.fx.on(param),
+        label, modifier.guarded(guard), tag, locking = state.locked, latched = param in ui.fx.locks, active = ui.fx.on(param),
         height = height, wait = wait, waitSteps = ui.project.liveFx.gridSteps,
-        hold = { on -> actions.hold(param, on) },
-        latch = { actions.setLock(param, true) },
-        unlatch = { actions.setLock(param, false) },
+        hold = { on -> guard.hold(on) { actions.hold(param, it) } },
+        latch = {
+            guard.pressNow()
+            actions.setLock(param, true)
+        },
+        unlatch = { guard.unlatch { actions.setLock(param, false) } },
     )
 }
 
@@ -482,10 +612,13 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
     val locking by rememberUpdatedState(state.locked)
     val act by rememberUpdatedState(actions)
     val isRolling by rememberUpdatedState(rolling != null)
+    val pageScrolls by rememberUpdatedState(LocalPageScrolls.current)
     // A finger rolls it, and the roll was seen on since.
     val touching = remember { booleanArrayOf(false) }
     val heard = remember { booleanArrayOf(false) }
     SideEffect { if (touching[0] && rolling != null) heard[0] = true }
+    val scope = rememberCoroutineScope()
+    val touch = remember { ShortTouch(scope) }
     val gap = 8.dp
     // In Arabic the pads are laid out from the right: the finger's place is read the same way.
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -494,6 +627,7 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
             Modifier.fillMaxWidth().testTag("live_rolls").pointerInput(rtl) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
+                    touch.endNow()
                     val gapPx = gap.toPx()
                     fun at(o: Offset): LiveDivision? {
                         if (o.x < 0 || o.y < 0 || o.x > size.width || o.y > size.height) return null
@@ -502,20 +636,39 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                         return rolls[row * 3 + if (rtl) 2 - col else col]
                     }
                     if (isLatched) {
-                        // Kept rolling: this touch lets it go.
+                        // Kept rolling: this touch lets it go, unless it scrolls the page (S-17-2).
+                        var scrolled = false
                         do {
-                            val e = awaitPointerEvent()
+                            val e = awaitPointerEvent(PointerEventPass.Final)
+                            if (e.changes.any { it.pressed && it.isConsumed && it.positionChangedIgnoreConsumed() }) scrolled = true
                         } while (e.changes.any { it.pressed })
-                        act.setLock(AutoTarget.LIVE_REPEAT, false)
+                        if (!scrolled) act.setLock(AutoTarget.LIVE_REPEAT, false)
                         return@awaitEachGesture
                     }
                     var current = at(down.position)
                     heard[0] = false
                     touching[0] = true
                     var released = false
+                    // S-17-2: on a page that scrolls, the finger stays a moment before it rolls: a scroll leaves it sooner.
+                    var short = false
+                    if (pageScrolls()) {
+                        var scrolled = false
+                        withTimeoutOrNull(PRESS_MS) {
+                            while (!short && !scrolled) {
+                                val change = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == down.id }
+                                if (change == null || change.isConsumed) scrolled = true else if (!change.pressed) short = true
+                            }
+                        }
+                        if (scrolled) {
+                            touching[0] = false
+                            return@awaitEachGesture
+                        }
+                    }
                     current?.let { act.roll(it) }
                     try {
-                        while (true) {
+                        // A short touch is still one: let go already.
+                        released = short
+                        while (!short) {
                             val e = awaitPointerEvent()
                             val change = e.changes.firstOrNull { it.id == down.id }
                             if (change == null || !change.pressed) {
@@ -535,7 +688,9 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                         // Kept only when let go here while it rolls: not put back at rest meanwhile, nor the page left.
                         val putBack = heard[0] && !isRolling
                         if (current != null) {
-                            if (locking && released && !putBack) act.setLock(AutoTarget.LIVE_REPEAT, true) else act.roll(null)
+                            if (locking && released && !putBack) act.setLock(AutoTarget.LIVE_REPEAT, true)
+                            // The gesture ends here all the same: the next finger is not missed.
+                            else if (short) touch.endSoon { act.roll(null) } else act.roll(null)
                         }
                     }
                 }
@@ -815,7 +970,9 @@ private fun Choices(title: String, key: String, chosen: Int, labels: List<String
         val oneLine = remember(title, room, style) { measurer.measure(title, style.copy(fontSize = 10.sp), maxLines = 1, softWrap = false).size.width <= room }
         Layout({
             // The title says what its choices set: no « ? » to add (ScreenScanTest census, HELP).
-            com.pocketstudio.ui.FitText(title, Modifier.semantics { set(com.pocketstudio.ui.HelpAbout, listOf("live_set_${key}_#")) }, style, color = Neon.TextPrimary, maxLines = if (oneLine) 1 else 2, min = 10.sp)
+            com.pocketstudio.ui.FitText(title, Modifier.semantics { set(com.pocketstudio.ui.HelpAbout, listOf("live_set_${key}_#")) }
+                // S-51-4: over the empty top of the first choices: a finger on the words chooses none of them.
+                .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false) } }, style, color = Neon.TextPrimary, maxLines = if (oneLine) 1 else 2, min = 10.sp)
             Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 labels.forEachIndexed { i, label ->
                     val on = i == chosen
@@ -976,10 +1133,14 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
 private fun TrackLatch(label: String, tag: String, active: Boolean, state: LiveFxState, ch: Int, band: Int, modifier: Modifier, hold: (Boolean) -> Unit) {
     val kept = state.isLatched(tag)
     if (kept && !active) SideEffect { state.forget(tag) }
+    val guard = rememberScrollGuard()
     LatchButton(
-        label, modifier, tag, locking = state.locked, latched = kept && active, active = active,
-        hold = hold,
-        latch = { state.latch(tag, ch, band) },
-        unlatch = { if (state.unlatch(tag) != null) hold(false) },
+        label, modifier.guarded(guard), tag, locking = state.locked, latched = kept && active, active = active,
+        hold = { on -> guard.hold(on, hold) },
+        latch = {
+            guard.pressNow()
+            state.latch(tag, ch, band)
+        },
+        unlatch = { guard.unlatch { if (state.unlatch(tag) != null) hold(false) } },
     )
 }

@@ -1,0 +1,4 @@
+parent: 39cd1410ef8004853d0a73e188a489cd24b7e793
+test: P47PartieSeuleTest#theSongStartsOnItsPlaceWhenAPartHeardAloneGoesIntoTheSong
+rejoué : 2027-01-01, sur 39cd1410ef8004853d0a73e188a489cd24b7e793 (arbre de travail à part), gradle-file.sh, la classe entière : 2 tests, 1 rouge :
+- theSongStartsOnItsPlaceWhenAPartHeardAloneGoesIntoTheSong : « java.lang.AssertionError: the Drop is where the song starts expected:<0> but was:<null> »

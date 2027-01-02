@@ -1,0 +1,4 @@
+parent: 959f514a30eb1a8b2501788681106bb3f9b5af18
+test: P47VieilleCaseTest#aCellCutInFourIsLeftAsItWas
+rejoué : 2027-01-01, sur 959f514a30eb1a8b2501788681106bb3f9b5af18 (arbre de travail à part), gradle-file.sh, la classe entière : 3 tests, 1 rouge :
+- aCellCutInFourIsLeftAsItWas : « java.lang.AssertionError: expected:<0> but was:<4> »

@@ -1,0 +1,4 @@
+parent: a84c4476382581a770bcf37593eef6a8665348b6
+test: P47EffetsTest#aFingerRightAfterAQuickTouchStillRepeats
+rejoué : 2027-01-01, sur a84c4476382581a770bcf37593eef6a8665348b6 (arbre de travail à part), gradle-file.sh, la classe entière : 12 tests, 1 rouge :
+- aFingerRightAfterAQuickTouchStillRepeats : « java.lang.AssertionError: the second finger repeats »

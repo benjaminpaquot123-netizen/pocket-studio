@@ -1,0 +1,4 @@
+parent: 296c92881655bd7a18112264c2839486a907a2fd
+test: P47LettreVideTest#aLetterWithoutAPartSaysItIsEmpty
+rejoué : 2027-01-01, sur 296c92881655bd7a18112264c2839486a907a2fd (arbre de travail à part), gradle-file.sh, la classe entière : 1 tests, 1 rouge :
+- aLetterWithoutAPartSaysItIsEmpty : « java.lang.AssertionError: expected:<La brique B est vide : touche une de ses cases pour la remplir.> but was:<null> »

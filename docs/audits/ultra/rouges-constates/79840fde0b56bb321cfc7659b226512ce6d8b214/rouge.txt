@@ -1,0 +1,5 @@
+parent: 63c7333090c3b5fd2e4363f6875d9279823f4088
+test: P47DeuxTouchesTest#inACellBeingRecordedTwoMidiKeysAreWritten
+rejoué : 2027-01-01, sur 63c7333090c3b5fd2e4363f6875d9279823f4088 (arbre de travail à part), gradle-file.sh, la classe entière : 4 tests, 2 rouges :
+- underThePedalBothKeysEndWithIt : « java.lang.AssertionError: expected:<[48, 192, 24]> but was:<[48, 240, 72]> »
+- inACellBeingRecordedTwoMidiKeysAreWritten : « java.lang.AssertionError: expected:<[48, 144]> but was:<[48, 48]> »

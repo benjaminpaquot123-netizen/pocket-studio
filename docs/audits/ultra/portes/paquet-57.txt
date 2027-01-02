@@ -1,0 +1,19 @@
+# Porte large : fiche écrite par porte-paquet.sh --large, lue par entree-paquet.sh.
+paquet: eq/paquet-57
+depart: 7fa111dea8fc5e553dfcf2839c97610c2befc44d
+zone: p 55 9af0e52dd037a4d66982254b4ca1c5b0282c4aca
+filtre: p 55 P55BasculeTest
+filtre: p 55 P55CouleursTest
+filtre: p 55 P55CoupureDiteTest
+filtre: p 55 P55DejaLaTest
+filtre: p 55 P55DoigtPoseTest
+filtre: p 55 P55FeuillesTest
+filtre: p 55 P55GestesTest
+filtre: p 55 P55LimiteTest
+filtre: p 55 P55MixTest
+filtre: p 55 P55OngletPadsTest
+filtre: p 55 P55PackTest
+filtre: p 55 P55PadPrisTest
+filtre: p 55 P55PadsTest
+filtre: p 55 P55RecalerTest
+filtre: p 55 P55SceneTest

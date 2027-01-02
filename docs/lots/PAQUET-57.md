@@ -100,6 +100,7 @@ Un lot à la fois, pré-vol PRÊT pour chacun après ses bases.
 | P-26 | `3eed1967ec` |
 | P-21 | `531d26701b` |
 | P-65 | `8df63786b8` |
+| P-31 | `1a92c7e2d4` |
 
 P-47 a d'abord été refusé quand trois lots étaient présentés ensemble : ligne gardée dans `registre-echecs.tsv`, puis passé seul. P-48 : la branche distante `eq/p-zones` était signalée ; le chef a dit de la garder, pour elle seule.
 

@@ -12,11 +12,12 @@ class C18tN8NamesTest {
     private fun long(max: Int) = letters(max) + emoji + " piano"
     private val track = InstrumentTrack.MAX_NAME
 
+    /** S-n9-2 (REP-GEL): as long as a pad's, for a kit's name to be whole (40 letters before); the take's below too. */
     @Test
-    fun aLivePadsName() = assertEquals(letters(40), LiveClip("a.wav", long(40)).sanitized().name)
+    fun aLivePadsName() = assertEquals(letters(PadSample.MAX_NAME), LiveClip("a.wav", long(PadSample.MAX_NAME)).sanitized().name)
 
     @Test
-    fun aTakesName() = assertEquals(letters(40), AudioClip("a.wav", long(40), 1.0).sanitized().name)
+    fun aTakesName() = assertEquals(letters(PadSample.MAX_NAME), AudioClip("a.wav", long(PadSample.MAX_NAME), 1.0).sanitized().name)
 
     @Test
     fun anAudioTracksName() = assertEquals(letters(track), AudioTrack(id = 0, name = long(track)).sanitized().name)

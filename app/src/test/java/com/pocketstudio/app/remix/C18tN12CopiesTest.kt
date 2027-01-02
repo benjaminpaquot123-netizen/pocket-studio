@@ -22,6 +22,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /** C18T-N12, V2-001: « Envoyer encore » puts a copy on another pad and says which; with no pad free, it promises nothing. */
+// S-55-3 (REP-GEL): a Live pad is said by its page and number (« pad A1 »), no more « pad live 1 ».
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h914dp-xxhdpi")
@@ -85,7 +86,7 @@ class C18tN12CopiesTest {
         touch("cut_pads_again_yes")
         assertEquals("« Envoyer encore » : a copy on the next pad (said: ${router.state.value.message})", listOf(0, 1), pads())
         val said = router.state.value.message.orEmpty()
-        assertTrue("the pad is said: $said", said.contains("pad live 2") && !said.contains("pas de copie"))
+        assertTrue("the pad is said: $said", said.contains("pad A2") && !said.contains("pas de copie"))
     }
 
     @Test
@@ -99,7 +100,7 @@ class C18tN12CopiesTest {
         touch("cut_pads_again_yes")
         assertEquals(listOf(0, 1, 2, 3), pads())
         val said = router.state.value.message.orEmpty()
-        assertTrue("both pads are said: $said", said.contains("pad live 3") && said.contains("pad live 4"))
+        assertTrue("both pads are said: $said", said.contains("pad A3") && said.contains("pad A4"))
     }
 
     @Test
@@ -129,7 +130,7 @@ class C18tN12CopiesTest {
         touch("cut_pads_again_yes")
         assertEquals(listOf(0, 1, 9), pads())
         val said = router.state.value.message.orEmpty()
-        assertTrue(said, said.contains("pad live 10") && said.contains("Les 16 pads live sont pris"))
+        assertTrue(said, said.contains("pad A10") && said.contains("Les 16 pads live sont pris"))
     }
 
     /** Witness: two quick touches (no question answered) still make no copy. */

@@ -12,6 +12,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** Lot C18T-42: AIL-20, a pad of page B is called by the name its screen gives. */
+// S-55-3 (REP-GEL): a Live pad is said by its page and number (« pad A1 »), no more « pad live 1 ».
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-xhdpi")
 class C18t42NomDuPadTest {
@@ -26,11 +27,11 @@ class C18t42NomDuPadTest {
     }
 
     @Test
-    fun controlAPadOfPageAIsNamed() = assertEquals("Pad 5 du Live", label(PieceUse(PieceUse.PAD, pad = 4)))
+    fun controlAPadOfPageAIsNamed() = assertEquals("Pad A5 du Live", label(PieceUse(PieceUse.PAD, pad = 4)))
 
     @Test
     fun aPadOfPageBIsCalledByTheNameItsScreenGives() {
         assertEquals("B2", padName(17))
-        assertEquals("Pad B2", label(PieceUse(PieceUse.PAD, pad = 17)))
+        assertEquals("Pad B2 du Live", label(PieceUse(PieceUse.PAD, pad = 17)))
     }
 }

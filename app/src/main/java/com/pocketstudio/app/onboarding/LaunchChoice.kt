@@ -161,6 +161,18 @@ class LaunchGate(open: Boolean, back: Boolean = false) {
         back = false
     }
 
+    /** Pad Live opened from it on [song], its own project: the only one whose way back finds the home's height. */
+    fun settledOnPadLive(song: String) {
+        settled()
+        HomeHeight.song = song
+    }
+
+    /** [song] opens (the screens rebuilt on it): [settled]; any other than Pad Live's own, the home is at its top again. */
+    fun settledOn(song: String, context: Context) {
+        HomeHeight.opened(song, LaunchPrefs(context))
+        settled()
+    }
+
     companion object {
         val Saver = listSaver<LaunchGate, Boolean>(save = { listOf(it.open, it.back) }, restore = { LaunchGate(it[0], it[1]) })
     }
@@ -366,7 +378,32 @@ internal object HomeHeight {
     private var known = false
 
     /** The home closes: [comeBack] when « Retour » leads back to it. */
-    fun leaving(comeBack: Boolean) { height = 0; leaving = comeBack; wanted = false; kept = false; known = true }
+    fun leaving(comeBack: Boolean) { height = 0; leaving = comeBack; wanted = false; kept = false; known = true; song = null; shown = false }
+
+    /** Pad Live's own project, the height being kept for the return from it; null: none (a new process does not know it). */
+    var song: String? = null
+
+    /** The home is on screen, no choice made yet. */
+    private var shown = false
+
+    /**
+     * The home's scroll, kept in the screen's saved state only while it is the screen shown: a choice made, the project it
+     * opens may rebuild the screens before the home has left them, and its old height came back at a later home.
+     */
+    val Scroll = androidx.compose.runtime.saveable.Saver<androidx.compose.foundation.ScrollState, Int>(
+        save = { if (shown) it.value else null }, restore = { shown = true; androidx.compose.foundation.ScrollState(it) },
+    )
+
+    /**
+     * S-accueil-2: another project than Pad Live's opens, wherever it was asked: no height left, here nor
+     * written down. Kept when the home was asked for again ([wanted]) or shows already, no choice made
+     * there ([shown]): it is the song of before, opened again under it.
+     */
+    fun opened(id: String, prefs: LaunchPrefs) {
+        if (id == song || wanted || shown) return
+        leaving(false)
+        prefs.homeHeight = 0
+    }
 
     /** Where the height was written down, to forget it there too. */
     private var written: LaunchPrefs? = null
@@ -384,6 +421,7 @@ internal object HomeHeight {
 
     /** The home left the screen, scrolled to [at]. */
     fun left(at: Int, prefs: LaunchPrefs) {
+        shown = false
         if (leaving) height = at
         leaving = false
         written = prefs
@@ -400,7 +438,7 @@ internal object HomeHeight {
         !wanted -> 0
         known -> height
         else -> prefs.homeHeight
-    }.also { wanted = false; kept = false }
+    }.also { wanted = false; kept = false; shown = true }
 }
 
 /** Whether [name] says [word] already, as a whole word. */
@@ -423,7 +461,7 @@ fun LaunchScreen(ui: LaunchUi, actions: LaunchActions) {
         // T17-23: « Retour » from a page opened here shows the home where it was left.
         val context = androidx.compose.ui.platform.LocalContext.current
         val prefs = androidx.compose.runtime.remember { LaunchPrefs(context) }
-        val scroll = androidx.compose.foundation.rememberScrollState(androidx.compose.runtime.remember { HomeHeight.take(prefs) })
+        val scroll = rememberSaveable(saver = HomeHeight.Scroll) { androidx.compose.foundation.ScrollState(HomeHeight.take(prefs)) }
         androidx.compose.runtime.DisposableEffect(scroll) { onDispose { HomeHeight.left(scroll.value, prefs) } }
         val hint = com.pocketstudio.ui.rememberScrollHint(scroll)
         com.pocketstudio.ui.ReadingWidth(maxWidth = if (wide) 960.dp else 600.dp) {

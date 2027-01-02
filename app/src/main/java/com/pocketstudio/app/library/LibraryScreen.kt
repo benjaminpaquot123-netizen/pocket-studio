@@ -229,15 +229,13 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 // Audit ultra round 2, zone 1, n° 6: the sound on the pad now, marked where it is in the list.
                 val current = androidx.compose.runtime.remember(shelves, mine, ui.current) {
                     ui.current?.let { now ->
-                        // A sound's name as stored on the pad (the kit's are already in the language shown).
+                        // A sound's name as stored on the pad.
                         val sounds = shelves.flatMap { it.all }
                         (sounds + mine.map { SoundOption(SoundRef.Mine(it.id), it.name) }).firstOrNull { o ->
                             o.name.substringBefore(" · ") == now || o.name == now
                         }?.ref
-                            // C18T-N9, V1-150: a sound of the app's says its name in the interface's language on the pad.
-                            ?: com.pocketstudio.model.DefaultNames.shownSample(now).let { said ->
-                                sounds.firstOrNull { o -> soundShown(o.name.substringBefore(" · ")) == said }?.ref
-                            }
+                            // C18T-N9, V1-150: a sound of the app's has its mark. S-n9-4: never by its name as shown, which a file of mine may have.
+                            ?: sounds.firstOrNull { o -> com.pocketstudio.model.DefaultNames.ofLibrary(o.name.substringBefore(" · ")) == now }?.ref
                     }
                 }
                 val elsewhere = remember(shelves, ui.mine, ui.favorites, ui.packs.installed) { favoriteFamiliesElsewhere(kind, ui.mine, ui.favorites, ui.packs.installed, shelves) }

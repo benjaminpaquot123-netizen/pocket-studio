@@ -1,0 +1,36 @@
+parent: b0fc1a780fb249afba8e7ca457cf1f7805424262
+test: p36_swung_step_that_waits_moves_with_the_tempo_and_the_note_ending_on_it, p36_touching_notes_stay_together_when_a_swung_tempo_moves
+rejoué : 2026-12-30, worktree jetable détaché à b0fc1a780f, test du moteur (C++) : sa sortie, telle quelle
+
+engine_tests (scripts/host-tests.sh), commit b0fc1a780fb249afba8e7ca457cf1f7805424262
+$ engine_tests p36_swung_step_that_waits_moves_with_the_tempo_and_the_note_ending_on_it
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:304: std::abs(start - due - startLate) < 48
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:305: std::abs(end - due - endLate) < 120
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:304: std::abs(start - due - startLate) < 48
+  FAILED /tmp/claude-0/s/092123487162/scratchpad/wt/engine/host-tests/p36_tests.inc:305: std::abs(end - due - endLate) < 120
+  120 BPM: the second note starts 0.0 ms off, the first one ends 0.0 ms off
+  120 to 60 BPM: the second note starts -37.5 ms off, the first one ends -37.5 ms off
+  120 to 240 BPM: the second note starts 18.8 ms off, the first one ends 18.8 ms off
+  120 to 60 and back BPM: the second note starts 0.0 ms off, the first one ends 0.0 ms off
+[FAIL] p36_swung_step_that_waits_moves_with_the_tempo_and_the_note_ending_on_it
+FAILURES (4 failures)
+exit code 1
+$ engine_tests p36_touching_notes_stay_together_when_a_swung_tempo_moves
+  120 to 140 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 140 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 140 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 240 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 240 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 240 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  140 to 120 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  140 to 120 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  140 to 120 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 60 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 60 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  120 to 60 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  60 to 240 BPM, swing 0.30: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  60 to 240 BPM, swing 0.60: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+  60 to 240 BPM, swing 0.75: overlap 0.0 ms, hole 0.0 ms, 0 places of 1350
+[ OK ] p36_touching_notes_stay_together_when_a_swung_tempo_moves
+ALL PASSED (0 failures)
+exit code 0

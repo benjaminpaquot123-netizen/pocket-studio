@@ -55,9 +55,9 @@ internal fun drumPadToLive(
     val sample = p.drums.lanes.getOrNull(lane)?.sample
     val name = com.pocketstudio.app.rhythm.padName(p, lane)
     val pads = 0 until com.pocketstudio.model.LivePads.MAX
-    fun already(pad: Int) = say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", name, pad + 1))
+    fun already(pad: Int) = say(tr("« %1\$s » est déjà sur le pad %2\$s : pas de copie.", name, com.pocketstudio.app.padlive.padName(pad)))
     fun full() = say(tr("Les 16 pads live sont pris : vides-en un dans Live › Pads."))
-    fun done(pad: Int) = say(tr("« %1\$s » est sur le pad live %2\$d.", name, pad + 1))
+    fun done(pad: Int) = say(tr("« %1\$s » est sur le pad %2\$s.", name, com.pocketstudio.app.padlive.padName(pad)))
     val free = pads.firstOrNull { p.live.at(it) == null }
     if (sample != null) {
         pads.firstOrNull { p.live.at(it)?.file == sample.file }?.let { return already(it) }
@@ -70,7 +70,7 @@ internal fun drumPadToLive(
     val named = pads.filter { p.live.at(it)?.name == stored }
     if (free == null && named.isEmpty()) return full()
     if (!com.pocketstudio.engine.NativeEngine.isAvailable) return say(tr("Ce son n'a pas pu être lu."))
-    if (free != null) say(tr("%1\$s vers le pad live %2\$d…", name, free + 1))
+    if (free != null) say(tr("%1\$s vers le pad %2\$s…", name, com.pocketstudio.app.padlive.padName(free)))
     var read = false
     var unread: kotlinx.coroutines.Job? = null
     library.use(com.pocketstudio.app.library.SoundRef.Kit(lane)) { pcm ->

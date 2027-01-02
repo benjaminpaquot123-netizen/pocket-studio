@@ -1,0 +1,2 @@
+rejoué sur 3255fd463989b95add6a95345f9066c367e24642 (parent de fb483e5ebb2c7230ceb9f976bf502d3258b60bb7) : :app:testDebugUnitTest --tests *.P17SpeakerSaidTest
+ROUGE P17SpeakerSaidTest#theSpeakerSaysTheTrackIsCutInTheWholeSong : java.lang.AssertionError: expected:<[Batterie : piste coupée dans tout le morceau.]> but was:<[]>

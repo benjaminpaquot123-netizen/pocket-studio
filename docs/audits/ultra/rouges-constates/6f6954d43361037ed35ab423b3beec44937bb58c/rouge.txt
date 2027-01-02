@@ -1,0 +1,2 @@
+rejoué sur 9ed87f98bacf6810f6afa4e4c3017e0c6e50bd2a (parent de 6f6954d43361037ed35ab423b3beec44937bb58c) : :app:testDebugUnitTest --tests *.P17ClockTest
+ROUGE P17ClockTest#theLengthIsRoundedAsEverywhereElse : java.lang.AssertionError: [0:00 / 0:01, 1 mesure]

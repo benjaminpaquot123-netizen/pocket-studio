@@ -1,0 +1,22 @@
+rejoué sur 9e2f68dea036e0aa6720c931cf4a77ebfc05e57e
+ name="com.pocketstudio.app.remix.P48CutScreenTest" tests="9" failures="6" errors="0"
+<testcase name="attacksAskedWaitOnTheirStem"
+<failure message="java.lang.AssertionError: the attacks asked for wait on their stem expected:&lt;[(0, 48000), (48000, 96000), (96000, 144000), (144000, 192000), (192000, 240000), (240000, 288000)]&gt; but was:&lt;[(0, 192000), (192000, 384000), (384000, 576000), (576000, 768000)]&gt;
+<testcase name="theFirstCutsOfAStemNeverTouchedAreThereOnComingBack"
+<failure message="java.lang.AssertionError: looked for again expected:&lt;1&gt; but was:&lt;2&gt;
+--
+<testcase name="barsThatStopEarlySayThePiecesAfterAreGone"
+<failure message="java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains 'Les bouts placés après sont enlevés' (ignoreCase: false) as substring)&#10;Semantics of the node:&#10;Node #1389 at (l=72.0, t=264.0, r=1011.0, b=420.0)px, Tag: 'cut_message'&#10;IsTraversalGroup 
+--
+<testcase name="theLoopTakenBackGoesRoundNoMore"
+<failure message="java.lang.AssertionError: the piece loops no more, its sound still goes round expected null, but was:&lt;StemSelection(setId=song, stem=3, startFrame=0, endFrame=192000, fadeInMs=4, fadeOutMs=12, piece=)&gt;
+<testcase name="attacksAskedGoOnWhileAnotherStemIsShown"
+<failure message="java.lang.AssertionError: expected:&lt;[(0, 48000), (48000, 96000), (96000, 144000), (144000, 192000), (192000, 240000), (240000, 288000)]&gt; but was:&lt;[(0, 2880000)]&gt;
+--
+<testcase name="aZoomedCutThatStopsAtTheLimitSaysBoth"
+<failure message="java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains 'Seule la partie montrée est coupée' (ignoreCase: false) as substring)&#10;Semantics of the node:&#10;Node #3317 at (l=72.0, t=264.0, r=1011.0, b=420.0)px, Tag: 'cut_message'&#10;IsTraversalGroup = 
+ name="com.pocketstudio.app.remix.P48SongPlaceTest" tests="4" failures="2" errors="0"
+<testcase name="severalPiecesAreAskedForInThePlural"
+<failure message="java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Où les poser ?' (ignoreCase: false) is not displayed!
+<testcase name="whereTheSongPlaysIsReadAtTheTouch"
+<failure message="java.lang.AssertionError: the piece lands where the song was when the question opened expected:&lt;[64]&gt; but was:&lt;[16]&gt;

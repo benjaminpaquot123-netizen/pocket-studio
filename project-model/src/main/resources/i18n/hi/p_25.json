@@ -1,1 +1,10 @@
-{}
+{
+  "La basse de %1$s sur l'Acid 303 : %2$s.": "%1$s का बेस Acid 303 पर: %2$s।",
+  "La voix de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "%1$s के वोकल्स %2$s में, अपने ट्रैक पर: इसकी आवाज़ जैसी चाहो बदलो।",
+  "La basse de %1$s en %2$s sur une piste à elle : change son son comme tu veux.": "%1$s का बेस %2$s में, अपने ट्रैक पर: इसकी आवाज़ जैसी चाहो बदलो।",
+  "Tu écoutes depuis la mesure %1$d, un peu avant « %2$s ».": "बार %1$d से सुन रहे हो, “%2$s” से थोड़ा पहले।",
+  "le volume": "वॉल्यूम",
+  "le rythme": "रिदम",
+  "Geste non gardé : après la mesure %d, une courbe de cette partie n'a plus de place.": "मूव सेव नहीं हुआ: बार %d के बाद इस हिस्से के कर्व में जगह नहीं बचती।",
+  "Volume visé : %1$s sur le passage le plus fort, %2$s. Le fichier entier mesure un peu moins.": "टारगेट लाउडनेस: सबसे तेज़ हिस्से पर %1$s, %2$s। पूरी फ़ाइल थोड़ी कम मापती है।"
+}

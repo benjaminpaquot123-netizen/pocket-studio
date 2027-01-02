@@ -531,7 +531,10 @@ void TapeStop::process(float* l, float* r, int n) {
             const auto i0 = static_cast<size_t>(readPos_) % size;
             const auto i1 = (i0 + 1) % size;
             const float t = static_cast<float>(readPos_ - std::floor(readPos_));
-            const float level = static_cast<float>(std::sqrt(speed_)) * (stopping_ ? back_ : 1.0f);
+            // P-36: under the live sound coming back, never more than the room it leaves (both in phase
+            // would add up louder than the sound was).
+            const float braked = static_cast<float>(std::sqrt(speed_));
+            const float level = stopping_ ? braked * back_ : std::min(braked, 1.0f - back_);
             const float tl = (bufL_[i0] + t * (bufL_[i1] - bufL_[i0])) * level;
             const float tr = (bufR_[i0] + t * (bufR_[i1] - bufR_[i0])) * level;
             if (stopping_) {

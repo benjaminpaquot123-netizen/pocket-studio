@@ -53,6 +53,7 @@ internal fun RhythmViewModel.toggleRecordBody(notes: Boolean) {
     recordBefore = project.value
     recordDepth = session.undoDepth
     heldNotes.clear()
+    frozenSaid.clear()
     heldKeys.clear()
     if (!_transport.value.playing) beforeSwap = null
     val countIn = com.pocketstudio.app.settings.SettingsStore.state.value.recordCountIn

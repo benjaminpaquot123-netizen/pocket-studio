@@ -223,7 +223,7 @@ fun SoundBrowser(ui: SoundBrowserUi) {
     // Lot REP-ACCUEIL, T17-47: a name typed, then « Retour »: there again when the same window opens (the same sound and favorites).
     var draft by androidx.compose.runtime.saveable.rememberSaveable(ui.tag, ui.current, ui.favorites.map { it.name }, stateSaver = NameAsk.Saver) { mutableStateOf<NameAsk?>(null) }
     val unstarred = com.pocketstudio.app.library.rememberStarUndo()
-    OverBrowser(unstarred, ui.tag) {
+    WithUnstarredNotice(unstarred, ui.tag) {
         ShelfBrowser(
             ShelfBrowserUi(
                 shelves = shelves, kind = ui.categories.firstOrNull().orEmpty(), chosen = current, tag = ui.tag, pickOnTap = true,
@@ -357,7 +357,7 @@ private const val SAVED = MINE
  * around scrolls; it takes no room and moves nothing.
  */
 @Composable
-private fun OverBrowser(unstarred: com.pocketstudio.app.library.StarUndo, tag: String, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+private fun WithUnstarredNotice(unstarred: com.pocketstudio.app.library.StarUndo, tag: String, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     // How much of the browser's bottom is under the edge of the page.
     var hidden by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     androidx.compose.foundation.layout.Box(Modifier.onGloballyPositioned { at ->

@@ -1,4 +1,3 @@
-vert: 3e98e19f711bd70b8b3f15b9ec8380b95812c59d
-rouge rejoué sur: 724950075b925b7640526009834812a6459c9577
-5 tests, 1 rouge
-RepMuetStarsTest#withANamesakeOnEachOfTwoPadsEachChecksItsOwn: java.lang.AssertionError: mine still plays on the first pad, it alone is checked expected:<[1]> but was:<[0]>
+parent: 724950075b925b7640526009834812a6459c9577
+test: RepMuetStarsTest#withANamesakeOnEachOfTwoPadsEachChecksItsOwn
+rejoué : 2027-01-02, gradle-file.sh, la classe entière : 5 tests, 1 rouge : « mine still plays on the first pad, it alone is checked expected:<[1]> but was:<[0]> »

@@ -4,6 +4,7 @@ Branche `eq/p-21`, base `731fa005c24812084d938644a1f0c4355fca087d` (tête finie 
 État : 20 points : 16 tentés (V2-403, doublon, compris), 4 déjà faits (S-41-1, V1-148, V1-180, V2-392), 0 laissé en entier.
 
 tests: P21GuidePanelTest, P21TrackSheetTest, P21SoundBackTest, P21SceneVoiceTest, C18t08GuidePanelTest
+controle: tuto-sweep | code testé: c8383a1c8327924b85b9e5367cebfbf77fae25f4 | bloqués: 0 | graves neufs: 0
 fichiers: app/src/main/java/com/pocketstudio/app/guide/GuidePanel.kt, app/src/main/java/com/pocketstudio/app/guide/TrackSheet.kt, app/src/main/java/com/pocketstudio/app/synth/TrackBar.kt, app/src/test/java/com/pocketstudio/app/guide/C18t08GuidePanelTest.kt, app/src/test/java/com/pocketstudio/app/guide/P21GuidePanelTest.kt, app/src/test/java/com/pocketstudio/app/guide/P21SoundBackTest.kt, app/src/test/java/com/pocketstudio/app/guide/P21TrackSheetTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/P21SceneVoiceTest.kt, project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideActions.kt, project-model/src/main/resources/i18n/ar/p_21.json, project-model/src/main/resources/i18n/de/p_21.json, project-model/src/main/resources/i18n/en/p_21.json, project-model/src/main/resources/i18n/es/p_21.json, project-model/src/main/resources/i18n/hi/p_21.json, project-model/src/main/resources/i18n/id/p_21.json, project-model/src/main/resources/i18n/it/p_21.json, project-model/src/main/resources/i18n/ja/p_21.json, project-model/src/main/resources/i18n/ko/p_21.json, project-model/src/main/resources/i18n/nl/p_21.json, project-model/src/main/resources/i18n/pl/p_21.json, project-model/src/main/resources/i18n/pt-BR/p_21.json, project-model/src/main/resources/i18n/tr/p_21.json, project-model/src/main/resources/i18n/zh-CN/p_21.json, project-model/src/test/kotlin/com/pocketstudio/model/guide/P21GuideActionsTest.kt
 
 Aussi : `P21GuideActionsTest` dans `project-model` (6 tests) ; textes `p_21.json` des 14 langues. `RvmScenes.kt` et `GuideSheets.kt`, permis, n'ont pas eu à changer.
@@ -103,7 +104,7 @@ Panneau du Guide et fiche de piste, 360 dp, texte à 100 % et 200 %. Seule gêne
 
 ## À savoir
 - Historique de la fiche : des sons essayés à moins d'une seconde d'écart ne font qu'une ligne (`SOUND_TRIES`) ; au-delà, une ligne par son.
-- `TrackSheet.kt` est dans la zone du tuto : le pré-vol réclame un siège de contrôle. Ni ce siège ni le balayage du tuto ne sont joués : la consigne d'ouverture exclut tout siège et ne demande pas le balayage. Ce refus du pré-vol vient donc de ce lot, pas des bases ; proposition : le balayage au paquet. Rien n'a été essayé sur un vrai téléphone.
+- `TrackSheet.kt` est dans la zone du tuto : le pré-vol réclame un siège de contrôle. Ni ce siège ni le balayage du tuto ne sont joués : la consigne d'ouverture exclut tout siège et ne demande pas le balayage. Ce refus du pré-vol vient donc de ce lot, pas des bases ; proposition : le balayage au paquet. Rien n'a été essayé sur un vrai téléphone. **Mise à jour, paquet 57, 2027-01-02 :** le balayage a été joué sur la branche relayée (ligne « controle: » en tête) ; « aucune fusion » (l. 3) décrit le lot à sa livraison, avant le relais.
 
 ## Vérifications de fin
 Sur le dernier code, `36dc1d6f2b` :

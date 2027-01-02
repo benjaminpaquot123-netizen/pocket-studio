@@ -149,3 +149,4 @@ filtre: p 31 P31FavorisTest
 filtre: p 31 P31TelechargementTest
 correction: 89a75160677422fbd458a8da38913fed118e8376 test only, a file gone during the copy is not a fault (allowed by the package's brief, three green passes)
 correction: 13f3c1dad94a2f26897b0f8d8f1d4d64237b3bee test only, waits for the journal's write (allowed by the package's brief, three green passes)
+correction: 698c50b3527e1c83f6f1dfe9a7040fb5f60d375e pre-flight list only, the two classes found red at the assembly

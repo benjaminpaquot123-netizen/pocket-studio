@@ -32,3 +32,26 @@ rouge constaté : e0860e6e452436c0f3fb1e710c511239627ffb53 : rejoué sur 04ee89b
 rouge constaté : e04dcb3c3de2ec9f6d7479f26606f7bfaec6b5d0 : rejoué sur c671ba7c591ef24d37d4ffca0737e483807de633 : 5 tests, 1 rouge, « org.junit.ComparisonFailure: expected:<Ta prise est [moins forte : elle ne sature pa]s.> but was:<Ta prise est [un peu moins forte : elle ne sature plu]s.> »
 
 Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `8142ed010a10cd972aa5de29374b515327ab4449`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **p-24** : lot 0381c0354d + relais c6739276d6 → 5d13e48384
+> - Vérifié : diff entier ; aucun fichier commun avec l'autre côté. `normalizeAudioBody` (supprimée) n'a plus d'appelant ; les appels de `putEdited` et `editClipAudio` suivent les nouvelles signatures.
+> - `RvmSampleJob` reconnaît un échec en comparant son texte ; le texte « Les 16 pads live sont pris… » existe toujours après rep-gel-2.
+> - Constats : aucun.
+> - Non vérifié : compilation, tests, rendu à l'écran.
+> - Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Commun aux six**
+> - `git show --remerge-diff` est vide partout : chaque relais est exactement la fusion automatique, sans conflit ni retouche à la main.
+> - Fichiers de chaque lot comparés entre sa tête et eq/p-23 (hors i18n) : seuls `CountWordsTest.kt` (p-48, p-25) et `CutModel.kt` (p-25) diffèrent. Les deux s'expliquent par l'autre lot ; rien n'est perdu.
+> - garde-classes.txt : 68 lignes, aucun doublon, identique de eq/rep-gel à eq/p-23 et à eq/paquet-57.
+> - i18n, 14 langues : aucun doublon de clé ajouté par les relais. Je n'ai vu aucune clé retirée encore employée par le code ou attendue par un test.
+> - Aucune déclaration publique ou interne de premier niveau en double dans un même paquet Kotlin (4057 fichiers, script maison).
+> - Textes cités par les consignes de BenStudio Test : aucun texte ne devient introuvable dans l'appli entre eq/rep-gel et eq/p-23 (contrôle approché de `PaquetsTest`).
+
+Verdict : 0 bloquant, 0 grave

@@ -165,3 +165,18 @@ Deux rouges hérités restent, rendus par le chef au même lot pour une deuxièm
 - `F58HindiSimpleTest#hindiSimpleModeSaysTheseWordsInEverydayHindi`
 
 Pas de CI avant elle. En attendant, sur `76a448409e` : garde-transverse, `:project-model:test` entier, classes de `garde-classes.txt`, puis classes filtrées des lots, pour trouver d'un coup tout autre rouge. Ces passages ne comptent pas comme morceaux de la porte large : la deuxième passe les périmera.
+
+### Résultats (code de `76a448409e`)
+| Passage | Tests | Rouges | Sautés |
+|---|---|---|---|
+| garde-transverse, 48 classes | 757 | 0 | 27 |
+| `:project-model:test` entier | 2780 | 1 (`F58HindiSimpleTest`, connu) | 1 |
+| classes de `garde-classes.txt`, 64 | 991 | **2, neufs** | 8 |
+| classes filtrées des lots, 137 | 611 | 0 | 1 |
+| `*P17*`, `*RepMorceauTimelineTest`, `RepT17RetourRougesTest`, avec les deux L31 | 80 | 3 : `t17_20` (connu) et les deux neufs | 2 |
+
+Deux rouges neufs, constants (rejoués seuls, encore rouges) :
+- `guide.L31GuideMelodyInReachTest#frenchPhoneAt200` : « nothing to touch: wizard_style_techno »
+- `guide.L31PlusTilesSeenTest#hindiSmallPhoneAt200` : « nothing to touch: wizard_style_choose_techno »
+
+Commit fautif mesuré : `1106c82748` (P-26, V2-319), la ligne « Le Guide t'accompagne… » dans l'en-tête de `WizardScreen.kt`. Vert sur son parent `6aaf152eda`, rouge sur lui, vert sur la tête quand cette seule ligne n'est pas montrée (atelier jetable). Dans les deux, à 200 %, le morceau est déjà ouvert sur le Rythme alors que le test cherche encore le style. Lecture, pas mesure : la ligne descend la liste, et le toucher du test tombe sur un autre bouton, sans doute « Créer et écouter ». Reste à trancher par la réparation : le test vise mal, ou la page gêne aussi un vrai doigt à 200 %.

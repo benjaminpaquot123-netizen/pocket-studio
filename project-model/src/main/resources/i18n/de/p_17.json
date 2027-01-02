@@ -1,1 +1,15 @@
-{}
+{
+  "Boucler une partie du morceau": "Einen Teil des Songs loopen",
+  "Boucle sur %s": "Loop auf %s",
+  "Boucle de %1$s à %2$s": "Loop von %1$s bis %2$s",
+  "Toucher la règle : jouer depuis le début de cette partie.": "Aufs Lineal tippen: vom Anfang dieses Teils spielen.",
+  "Règle des mesures : touche pour jouer depuis le début d'une partie": "Taktlineal: Tippen, um vom Anfang eines Teils zu spielen",
+  "La lecture part du début de la partie.": "Die Wiedergabe beginnt am Anfang des Teils.",
+  "%s : piste coupée dans tout le morceau.": "%s: Spur im ganzen Song stumm.",
+  "%s : piste remise dans tout le morceau.": "%s: Spur im ganzen Song wieder an.",
+  "Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…).": "Auf die Fahne eines Teils tippen: Sein Blatt geht auf (Fill, Break, Build-up…).",
+  "Jouer depuis %s": "Ab %s spielen",
+  "%1$s, %2$s : allumer ou éteindre": "%1$s, %2$s: ein- oder ausschalten",
+  "%1$s, %2$s : ouvrir": "%1$s, %2$s: öffnen",
+  "pas encore de notes": "noch keine Noten"
+}

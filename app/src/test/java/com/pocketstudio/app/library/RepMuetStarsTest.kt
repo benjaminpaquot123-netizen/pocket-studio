@@ -173,6 +173,20 @@ class RepMuetStarsTest {
         shell.tap("padlive_change_sound")
     }
 
+    /** The app's Kick on [pad], emptied first, its chooser opened from its square. */
+    private fun putOnAnotherPad(pad: Int) {
+        if (shell.has("padlive_pick_close")) shell.tap("padlive_pick_close")
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        assertTrue("the pad's settings close", shell.reached(5_000) { !shell.has("padlive_settings") })
+        compose.runOnIdle { h.vm.clearLive(pad) }
+        assertTrue("emptied", shell.reached(5_000) { h.vm.project.value.live.at(pad) == null })
+        shell.tap("padlive_pad_$pad")
+        val (app, _) = twoKicks()
+        shell.tap("padlive_pick_sound_use_$app")
+        assertTrue("on the other pad", shell.reached(20_000) { h.vm.project.value.live.at(pad) != null && !shell.has("padlive_pick") })
+        shell.idle(600)
+    }
+
     private fun checked() = (0..1).filter { "✓" in shell.textOf("padlive_pick_sound_$it") }
 
     /** S-76-4: my sound has the name of one of the app's; the one on the pad is checked, whichever it is, and it alone. */
@@ -190,6 +204,23 @@ class RepMuetStarsTest {
         put(app)
         twoKicks()
         assertEquals("the app's plays, it alone is checked", listOf(app), checked())
+    }
+
+    /** S-76-4: each pad checks the one it plays, not the one last put anywhere. */
+    @Test
+    fun withANamesakeOnEachOfTwoPadsEachChecksItsOwn() {
+        keep("Kick", "Coup deux")
+        openPadPick()
+        star(SoundRef.Mine(lib.mySounds.value.first { it.name == "Kick" }.id))
+        star(SoundRef.Kit(0))
+        val (_, mine) = twoKicks()
+        put(mine)
+        putOnAnotherPad(PAD + 1)
+        shell.tap("padlive_mode_$PAD")
+        assertTrue("the pad's settings", shell.reached(5_000) { shell.has("padlive_settings") })
+        shell.tap("padlive_change_sound")
+        twoKicks()
+        assertEquals("mine still plays on the first pad, it alone is checked", listOf(mine), checked())
     }
 
     private companion object {

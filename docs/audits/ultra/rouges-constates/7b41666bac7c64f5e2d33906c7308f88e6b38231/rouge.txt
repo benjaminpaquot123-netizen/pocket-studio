@@ -1,0 +1,3 @@
+parent: cb8708ac6aa6524baacdac1249288b609bebaedc
+test: L29Tuto1SwingWordsTest#swingSaysItsValueExactly
+rejoué : 2027-01-02, worktree détaché à cb8708ac6aa6524baacdac1249288b609bebaedc, gradle-file.sh :project-model:test, la classe entière : 1 tests, 1 rouge(s) : « java.lang.AssertionError: 9: afrobeats fr: « À toi : du swing, environ 20 % : les doubles croches paires arrivent un peu en retard. Tout sur la grille, c'est l'erreur n° 1 qui rend un afrobeats raide. » detroit fr: « À toi : mets  » ; vert.xml : la même classe sur 7b41666bac7c64f5e2d33906c7308f88e6b38231

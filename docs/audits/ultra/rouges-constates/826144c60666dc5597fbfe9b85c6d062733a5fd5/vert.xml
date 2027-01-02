@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.tuto.L29TutoNotesCountTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-02T04:56:33.713Z" hostname="vm" time="3.159">
+  <properties/>
+  <testcase name="theNotesCountedAreTheNotesLeft" classname="com.pocketstudio.model.tuto.L29TutoNotesCountTest" time="3.155"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

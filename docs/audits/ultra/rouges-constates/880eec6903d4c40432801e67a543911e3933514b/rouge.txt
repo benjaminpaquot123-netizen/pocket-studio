@@ -1,0 +1,3 @@
+parent: 003cc92a3063eac814c3d2178a2e8b2bf1babdb6
+test: L29Tuto2TwoBarsTest#aStepNamingPasserADeuxMesuresOffersTheButtonAndWantsBothBars
+rejoué : 2027-01-02, worktree détaché à 003cc92a3063eac814c3d2178a2e8b2bf1babdb6, gradle-file.sh :project-model:test, la classe entière : 2 tests, 1 rouge(s) : « java.lang.AssertionError: house/Facile/clap_do: the answer holds 1 bar(s), the words say 2 house/Facile/clap_do: ticks with only the first bar played house/Facile/clap_do: ticks on a one-bar loop jump_up/Facile/hat_do: the answer  » ; vert.xml : la même classe sur 880eec6903d4c40432801e67a543911e3933514b

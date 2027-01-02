@@ -69,3 +69,7 @@ filtre: p 24 P24PackIllisibleTest
 filtre: p 24 P24PageVoixTest
 filtre: p 24 P24RecalerEnJouantTest
 filtre: p 24 P24VolumeApresNormaliserTest
+zone: rep gel-2 fda8bc0a824cc52cb8db4f4c524177437230b5f3
+filtre: rep gel-2 RepGel2FrozenTest
+filtre: rep gel-2 RepGel2PadWordsTest
+filtre: rep gel-2 RepGel2TakeNameTest

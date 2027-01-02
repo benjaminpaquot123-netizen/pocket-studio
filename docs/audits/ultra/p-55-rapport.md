@@ -136,6 +136,7 @@ Preuves des rouges : `docs/audits/ultra/rouges-constates/<vert>/`, une par vert 
 - Intégration (`5958990f6a`) : `scripts/bench/garde-classes.txt`, union.
 - P-10 (`5208c53318`) : `garde-classes.txt`, union sans doublon ; `docs/audits/ultra/sieges/petites/controle/tuto-sweep/` (`comptes.txt`, `rapport.md`, `screen.tsv`), ceux de la base gardés.
 - P-42 (`3b929ab925`) : `p_41.json`, `p_49.json`, `p_57.json` (base gardée) et `p_42.json` (P-42 gardé), 14 langues.
+- Relais du paquet 57, intégration `ce41f8d425` (`c62f115a16`) : `garde-classes.txt` (celui de l'intégration, qui contient toutes les lignes du lot) ; `tuto-sweep/` (`comptes.txt`, `rapport.md`, `screen.tsv`), ceux de l'intégration, remplacés depuis par un nouveau balayage.
 Aucun conflit de code.
 
 ## Ancien test changé
@@ -161,7 +162,7 @@ Live à 360 dp avec sa barre du bas (texte à 100 %, 130 % et 200 %), scène « 
 - S-live-1 : s'il n'y a pas la place pour tous les mots, la barre du bas montre les icônes seules, comme avant.
 - N-20-3 : un pad dont un réglage a changé pendant la préparation du pack garde son son et son réglage ; le pack ne le recouvre pas.
 - S-55-3 : la carte et la scène du Live ne montrent que la page A ; deux tests de `P55PadsTest` leur donnent un pad de la page B pour juger le mot, pas un chemin d'aujourd'hui.
-- Le balayage du tuto n'était pas demandé : non joué. Aucun siège de testeur IA.
+- Le balayage du tuto n'était pas demandé au lot : il ne l'a pas joué ; la discussion du paquet 57 l'a joué ensuite sur `c62f115a16` (ligne « controle: » en tête). Aucun siège de testeur IA.
 
 ## Vérifications de fin
 Toutes sur `eef3a01e448c8cf6093018a8a79959240572d94c`, le dernier code compris.

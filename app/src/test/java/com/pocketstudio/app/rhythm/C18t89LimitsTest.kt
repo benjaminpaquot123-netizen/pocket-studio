@@ -62,6 +62,16 @@ class C18t89LimitsTest {
 
     private fun idle(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
 
+    /** Lots P-41 and REP-PAQUET-56, S-21-5: « gardé » is said once the sound is written, on another thread: waited for, never skipped. */
+    private fun waitUntil(what: String, done: () -> Boolean) {
+        val until = System.currentTimeMillis() + 40_000
+        while (!done()) {
+            assertTrue(what, System.currentTimeMillis() < until)
+            idle(20)
+            Thread.sleep(5)
+        }
+    }
+
     private fun strip() = vm.project.value.mixer.channels[InstrumentTrack.mixerChannel(0)]
 
     /** A compressor and a send on the first track's strip, or nothing at all. */
@@ -124,7 +134,7 @@ class C18t89LimitsTest {
         vm.savePlaitsFavorite("Mien")
         vm.resolveKeptNameClash("Mien")
         assertNotEquals(plaits, vm.favorites.value.plaits.single().sound)
-        assertTrue(vm.favoritesBackWith(vm.notice.value))
+        waitUntil("« Annuler » is offered with « gardé »") { vm.favoritesBackWith(vm.notice.value) }
         vm.undoFavoriteDelete()
         assertEquals(plaits, vm.favorites.value.plaits.single().sound)
 
@@ -173,9 +183,16 @@ class C18t89LimitsTest {
         vm.setSynthParam(SynthPatch.RESONANCE, 0.77f)
         vm.saveSynthFavorite("A")
         vm.resolveKeptNameClash("A")
-        assertTrue(vm.favoritesBackWith(vm.notice.value))
+        waitUntil("« Annuler » is offered with « gardé »") { vm.favoritesBackWith(vm.notice.value) }
+        val said = vm.notice.value
         vm.saveAcidFavorite("A")
         assertEquals("A", vm.favorites.value.acid.single().name)
+        assertFalse(vm.favoritesBackWith(vm.notice.value))
+        // Once the 303 sound is written, its own word is said: the same words, and still not its « Annuler ».
+        waitUntil("the 303 sound is written") { vm.favoritesFile.load().favorites.acid.any { it.name == "A" } }
+        idle(200)
+        assertEquals("the same words", said, vm.notice.value)
+        assertTrue("« Annuler » still exists, of the sound replaced", vm.canUndoFavoriteDelete)
         assertFalse(vm.favoritesBackWith(vm.notice.value))
     }
 

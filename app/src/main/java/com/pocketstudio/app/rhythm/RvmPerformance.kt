@@ -107,7 +107,11 @@ internal fun RhythmViewModel.armPerformance() {
         0
     } else {
         leaveSongForLive()
-        if (NativeEngine.isAvailable) NativeEngine.markSong(q, base)
+        if (NativeEngine.isAvailable) {
+            // REP-GEL-2: back on the song from the mark, a frozen sound would play on top of its instrument, heard since the song was left.
+            p.audioTracks.filter { it.frozenFrom != null }.forEach { NativeEngine.setAudioOn(it.id, false) }
+            NativeEngine.markSong(q, base)
+        }
         nextLaunchStep(takeClock(), q)
     }
     performance = com.pocketstudio.model.PerformanceTake(start, liveNow(), p.liveColumnsMask, id = java.util.UUID.randomUUID().toString())

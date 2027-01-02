@@ -378,7 +378,7 @@ class TutoController(
         own.launch { project.debounce(debounceMs).collect { look() } }
         // P-11, S-n11-4: a button's line changed or taken back is forgotten at once: written again by hand, it is the user's
         // (« Montre-moi »'s pictures do not count, the line comes back after them).
-        own.launch { project.collect { if (_ui.value?.demo == null && acidWritten?.line != heard(project.value.acid)) acidWritten = null } }
+        own.launch { project.collect { if (acidWritten != null && _ui.value?.demo == null && acidWritten?.line != heard(project.value.acid)) acidWritten = null } }
         // The dotted cells are the part's: read again when another part is shown (the screen reads them when the step
         // changes, and a part of the same length left the cells of the one before on its grid).
         own.launch {
@@ -1079,6 +1079,8 @@ class TutoController(
                     demoShow(null)
                     restored = true
                     kept = true
+                    // P-11, S-n11-4: notes written while it played are the user's: said first, the next « Montre-moi » goes on.
+                    if (heard(project.value.acid) != heard(before.acid) && warnsAcid(step, t, u.progress.level, com.pocketstudio.model.i18n.tr("Montre-moi"))) return@launch
                     writingAcid { edit { TutoChecks.show(step, this, t, u.progress.level) ?: this } }
                     return@launch
                 }

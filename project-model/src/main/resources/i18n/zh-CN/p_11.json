@@ -1,1 +1,16 @@
-{}
+{
+  "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = 同一个音更高（一个八度），↑↑ = 再高一些（两个八度），↓ = 更低。",
+  "↑↑ = deux octaves au-dessus.": "↑↑ = 高两个八度。",
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "转动一个旋钮：它的动作会被录下（混音 › 曲线）。",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "上下滑动来转动；点两下：出厂设置。",
+  "Deux touchers sur un curseur : réglage d'usine.": "点两下滑块：出厂设置。",
+  "Mesure %1$d · pas %2$d": "第 %1$d 小节 · 第 %2$d 步",
+  "Mesure %1$d · case %2$d": "第 %1$d 小节 · 第 %2$d 格",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "新 Pattern：已替换旧的，你的 🔒 格子没有变。",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "点一下划掉的格子即可清空，点其他格子可以更改。实心颜色 = 更响，⌒ = 这个音滑向下一个，– = 休止。",
+  "Le bouton « %s » écrit la ligne demandée.": "“%s”按钮会写入所需的旋律线。",
+  "n° %s": "%s 号",
+  "n° %1$s (mesure %2$d)": "%1$s 号（第 %2$d 小节）",
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "你的 303 旋律线将被替换。再点一次“%s”继续（“撤销”可恢复）。",
+  "en pointillé : à écrire": "虚线：待写入"
+}

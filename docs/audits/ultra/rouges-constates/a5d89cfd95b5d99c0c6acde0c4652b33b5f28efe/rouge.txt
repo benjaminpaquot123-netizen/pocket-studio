@@ -1,0 +1,6 @@
+parent: 194195e1be7acbdccb521c4b9850e88b36395049
+test: P11BulleTest#aKnobTurnedOnBulleKeepsItsVolumeWhenReopened
+rejoué : 2027-01-01, arbre de travail au commit 194195e1be7acbdccb521c4b9850e88b36395049, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: knob 0 at 0.0 expected:<AcidSound(cutoff=0.0, resonance=0.6, envMod=0.35, decay=0.15, accent=0.4, tuning=0.5, waveform=0.0, drive=0.15, level=0.7)> but was:<AcidSound(cutoff=0.0, resonance=0.6, envMod=0.35, decay=0.15, accent=0.4, tuning=0.5, waveform=0.0, drive=0.15, level »
+test: P11BulleTest#inAnotherPartAndReopenedTwice
+rejoué : 2027-01-01, arbre de travail au commit 194195e1be7acbdccb521c4b9850e88b36395049, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: expected:<AcidSound(cutoff=0.5, resonance=0.6, envMod=0.35, decay=0.15, accent=0.4, tuning=0.5, waveform=0.0, drive=0.15, level=0.7)> but was:<AcidSound(cutoff=0.5, resonance=0.6, envMod=0.35, decay=0.15, accent=0.4, tuning=0.5, waveform=0.0, drive=0.15, level=0.48)> »
+vert-*.xml : la même classe rejouée au commit a5d89cfd95b5d99c0c6acde0c4652b33b5f28efe, après a5d89cfd95b5d99c0c6acde0c4652b33b5f28efe

@@ -1,0 +1,8 @@
+parent: a45fe0812102f3a0210c4bc915733b9e1d336e8f
+test: P11TutoAcidTest#writeMeALineWarnsOnAStepDoneToo
+rejoué : 2027-01-01, arbre de travail au commit a45fe0812102f3a0210c4bc915733b9e1d336e8f, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=false, gate=false), AcidStep(note=11, octave=0, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=true, slide=true, gate=false), Ac »
+test: P11TutoAcidTest#aStepComeBackToWarnsAgain
+rejoué : 2027-01-01, arbre de travail au commit a45fe0812102f3a0210c4bc915733b9e1d336e8f, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=0, accent=false, slide=false, gate=false), AcidStep(note=11, octave=0, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=false, slide=false, gate=false),  »
+test: P11PanelWordsTest#theWarningNamesTheUndoButton
+rejoué : 2027-01-01, arbre de travail au commit a45fe0812102f3a0210c4bc915733b9e1d336e8f, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: nl: « Ongedaan » is not in « Je 303-lijn wordt vervangen. Tik nog eens op “%s” om door te gaan (“Ongedaan maken” zet hem terug). » de: « Rückgängig » is not in « Deine 303-Linie wird ersetzt. Tippe noch einmal auf „%s“, um weiterzumachen („Abbrechen“ holt sie zurück). » it: »
+vert-*.xml : la même classe rejouée au commit 175ba777fc35edac8e6bd36a750da9ba77e73f75, après 83dd9933b23982dd20ef65570f02d0a70e1d3314

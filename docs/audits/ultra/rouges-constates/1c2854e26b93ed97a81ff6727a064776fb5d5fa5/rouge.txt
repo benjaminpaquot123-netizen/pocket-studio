@@ -1,0 +1,10 @@
+parent: 9da041a5d18d0c2f4edad7da2d02974321eb3cec
+test: P11TutoAcidTest#writeMeALineWarnsBeforeReplacingMine
+rejoué : 2027-01-01, arbre de travail au commit 9da041a5d18d0c2f4edad7da2d02974321eb3cec, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=0, accent=false, slide=false, gate=false), AcidStep(note=11, octave=0, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=false, slide=false, gate=false),  »
+test: P11TutoAcidTest#showMeWarnsBeforeReplacingMine
+rejoué : 2027-01-01, arbre de travail au commit 9da041a5d18d0c2f4edad7da2d02974321eb3cec, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: the demonstration began without a word expected null, but was:<SHOWING> »
+test: P11TutoAcidTest#showMeWarnsOnAStepDoneToo
+rejoué : 2027-01-01, arbre de travail au commit 9da041a5d18d0c2f4edad7da2d02974321eb3cec, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=false, gate=false), AcidStep(note=11, octave=0, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=true, slide=true, gate=false), AcidStep(note=0, octave=-1 »
+test: P11TutoAcidTest#anotherLineIsWarnedOfAgain
+rejoué : 2027-01-01, arbre de travail au commit 9da041a5d18d0c2f4edad7da2d02974321eb3cec, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=false, gate=true), AcidStep(note=0, octave=-1, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=true, slide=true, gate=true), AcidStep(note=0, octave=-1,  »
+vert-*.xml : la même classe rejouée au commit fb9d356b7ad6c8e8936ddb66d51f2cc9a16f45b8, après 1c2854e26b93ed97a81ff6727a064776fb5d5fa5

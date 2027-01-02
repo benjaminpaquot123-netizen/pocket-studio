@@ -1,0 +1,6 @@
+parent: 0756cb304c98495488c0cba2d55ebc1d5a1875f2
+test: P11AcidScreenTest#theArrowsAreExplainedInTheSimpleMode
+rejoué : 2027-01-01, arbre de travail au commit 0756cb304c98495488c0cba2d55ebc1d5a1875f2, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: « ↑ » and « ↑↑ » are not explained: [La basse qui couine de l'acid house. Touche « Écris-moi une ligne », puis touche une case pour changer sa note., Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence. Appui long :  »
+test: P11AcidScreenTest#theDoubleArrowIsExplainedToo
+rejoué : 2027-01-01, arbre de travail au commit 0756cb304c98495488c0cba2d55ebc1d5a1875f2, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: « ↑↑ » is not explained »
+vert-*.xml : la même classe rejouée au commit 2fcc1b72fa5c7a8cc502e15e7296de5f6c31f0db, après 5e7c0ade343c1239f42f5a9879842fb66c71f4ba

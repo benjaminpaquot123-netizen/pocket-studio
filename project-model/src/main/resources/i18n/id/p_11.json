@@ -1,1 +1,16 @@
-{}
+{
+  "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = not yang sama lebih tinggi (satu oktaf), ↑↑ = lebih tinggi lagi (dua oktaf), ↓ = lebih rendah.",
+  "↑↑ = deux octaves au-dessus.": "↑↑ = dua oktaf di atas.",
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "Putar knob: gerakannya direkam (Mix › Kurva).",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "Geser ke atas atau bawah untuk memutar; ketuk dua kali: setelan pabrik.",
+  "Deux touchers sur un curseur : réglage d'usine.": "Ketuk slider dua kali: setelan pabrik.",
+  "Mesure %1$d · pas %2$d": "Birama %1$d · step %2$d",
+  "Mesure %1$d · case %2$d": "Birama %1$d · kotak %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "Pola baru: menggantikan yang lama, kecuali kotak 🔒 milikmu yang tidak berubah.",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "Ketuk kotak yang dicoret untuk mengosongkannya, kotak lain untuk mengubahnya. Warna penuh = lebih keras, ⌒ = not meluncur ke not berikutnya, – = jeda.",
+  "Le bouton « %s » écrit la ligne demandée.": "Tombol “%s” menulis baris yang diminta.",
+  "n° %s": "no. %s",
+  "n° %1$s (mesure %2$d)": "no. %1$s (birama %2$d)",
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "Baris 303-mu akan diganti. Ketuk “%s” lagi untuk lanjut (“Urungkan” mengembalikannya).",
+  "en pointillé : à écrire": "putus-putus: untuk ditulis"
+}

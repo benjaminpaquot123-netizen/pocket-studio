@@ -1,1 +1,16 @@
-{}
+{
+  "↑ = la même note plus aiguë (une octave), ↑↑ = encore plus aiguë (deux octaves), ↓ = plus grave.": "↑ = वही नोट ऊँचा (एक ऑक्टेव), ↑↑ = और भी ऊँचा (दो ऑक्टेव), ↓ = नीचा।",
+  "↑↑ = deux octaves au-dessus.": "↑↑ = दो ऑक्टेव ऊपर।",
+  "Tourne un bouton : son mouvement s'enregistre (Mix › Courbes).": "कोई नॉब घुमाओ: उसका मूवमेंट रिकॉर्ड होता है (मिक्स › कर्व्स)।",
+  "Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage d'usine.": "घुमाने के लिए ऊपर या नीचे स्लाइड करो; डबल टैप: फ़ैक्टरी सेटिंग।",
+  "Deux touchers sur un curseur : réglage d'usine.": "स्लाइडर पर डबल टैप: फ़ैक्टरी सेटिंग।",
+  "Mesure %1$d · pas %2$d": "बार %1$d · स्टेप %2$d",
+  "Mesure %1$d · case %2$d": "बार %1$d · खाना %2$d",
+  "Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.": "नया पैटर्न: यह पुराने की जगह आ गया, बस तुम्हारे 🔒 वाले खाने वैसे ही हैं।",
+  "Touche une case barrée pour la vider, une autre pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.": "कटे हुए खाने को दबाओ तो वह खाली होगा, किसी और को दबाओ तो वह बदलेगा। भरा रंग = ज़्यादा ज़ोर से, ⌒ = नोट अगले नोट तक फिसलता है, – = चुप।",
+  "Le bouton « %s » écrit la ligne demandée.": "“%s” बटन माँगी गई लाइन लिख देता है।",
+  "n° %s": "नं. %s",
+  "n° %1$s (mesure %2$d)": "नं. %1$s (बार %2$d)",
+  "Ta ligne 303 va être remplacée. Touche encore « %s » pour continuer (« Annuler » la remet).": "तुम्हारी 303 लाइन बदल दी जाएगी। आगे बढ़ने के लिए फिर “%s” दबाओ (↶ बटन उसे वापस लाता है)।",
+  "en pointillé : à écrire": "बिंदीदार: लिखना है"
+}

@@ -41,7 +41,13 @@ internal fun RhythmViewModel.generateAcidBody() {
     session.edit { com.pocketstudio.model.WizardAcid.generatedIn(it) }
     pushAcid(project.value.acid)
     // T17-42: a line was written there: said replaced, with « Annuler ».
-    if (before.steps.take(before.length).any { it.gate } && project.value.acid != before) saidDone(tr("Nouveau pattern : il remplace l'ancien."))
+    if (before.steps.take(before.length).any { it.gate } && project.value.acid != before) {
+        // P-11, V2-399: the cells kept (🔒) are said kept.
+        saidDone(
+            if (before.locked.any { it < before.length }) tr("Nouveau pattern : il remplace l'ancien, sauf tes cases 🔒, qui n'ont pas bougé.")
+            else tr("Nouveau pattern : il remplace l'ancien."),
+        )
+    }
 }
 
 /** The step set under the grid, always one of the line shown (C18-rythme-240): a shorter line come meanwhile puts it back on the first. */

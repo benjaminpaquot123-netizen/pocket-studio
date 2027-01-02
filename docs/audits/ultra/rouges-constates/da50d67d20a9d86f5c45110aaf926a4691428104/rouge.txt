@@ -1,0 +1,4 @@
+parent: 03192aa1b3bcc7848523ed7af54203709a080eaf
+test: P11TutoAcidTest#theCellToEmptyOfTheSecondBarIsNamedByItsBar
+rejoué : 2027-01-01, arbre de travail au commit 03192aa1b3bcc7848523ed7af54203709a080eaf, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: said: Ta ligne 303 n'est pas encore celle demandée. À revoir : case à vider : n° 20. Touche une case barrée pour la vider. »
+vert-*.xml : la même classe rejouée au commit da50d67d20a9d86f5c45110aaf926a4691428104

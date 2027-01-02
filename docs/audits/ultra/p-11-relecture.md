@@ -1,12 +1,12 @@
 # P-11 : relecture neuve
 
-relu : 1d24eeeb5d24d841cba392c4b23497bc77abb126
+relu : 22418193d04e910e129e9bee359c202f1cc34cd1
 
-Huit lecteurs neufs, en lecture seule, l'un après l'autre, chacun sur le lot entier ou sur le morceau écrit depuis le précédent. Ils n'ont joué aucun test ni vu aucun écran ; les mesures viennent des tests de l'équipe. Le dernier a lu le lot entier jusqu'à c3786d0ee, le dernier code ; depuis, seuls des textes de suivi ont changé, vérifiés par l'équipe.
+Neuf lecteurs neufs, en lecture seule, l'un après l'autre, chacun sur le lot entier ou sur le morceau écrit depuis le précédent. Ils n'ont joué aucun test ; les mesures viennent des tests de l'équipe. Le huitième a lu le lot entier jusqu'à c3786d0ee. Le neuvième, un sous-agent qui n'a rien écrit du lot, a lu le code du lot entier à a595e2fd (le dernier code, 33e406d2, et sa preuve), avec les manques dits au point 20, puis les papiers à 8b29dd25 et à 22418193, et a regardé les captures du panneau plié.
 
 ## Trouvailles
 1. Grave (première, 7f60de46c) : une étape déjà faite se remplaçait sans avertir. **corrigé** (83dd9933b).
-2. Grave (première) : « Y aller » se lit « je le fais » en 11 langues. **laissé, S-n11-3 rendu partiel** : le texte est plus ancien que le lot, et le changer seul le ferait diverger des cours, interdits ici, qui le citent. Ligne voulue au rapport. C'est le seul grave encore ouvert ; le chef tranche.
+2. Grave (première) : « Y aller » se lit « je le fais » en 11 langues. **corrigé** (33e406d2) : d'abord laissé, interdit dans la première fiche, et rendu « 1 grave » ; une seconde fiche l'a ouvert, bouton et cours ensemble.
 3. Mineurs (première) : égalité entre deux sons (ae031b63d), notes remontrées après un cours recommencé (172bdae9d), case choisie ou en lecture et TalkBack (1ef873d8c), nom d'« Annuler » en trois langues (83dd9933b), virgules du français (1c858eb7d). Corrigés. Petit écran soupçonné : pas reproduit à 400 et 280 dp.
 4. Grave (deuxième, ae031b63d) : la ligne demandée, écrite à la main, se remplaçait sans avertir. **corrigé** (d7ecdea85, puis 34f5dfbf6).
 5. Mineurs (deuxième) : numéro d'une case de la deuxième mesure, corrigé (da50d67d2) ; défilement sans gêne et ligne commencée à la main, laissés, dits au rapport.
@@ -19,6 +19,12 @@ Huit lecteurs neufs, en lecture seule, l'un après l'autre, chacun sur le lot en
 12. Grave (septième, f3112227d ; plus ancien que le morceau relu) : notes posées pendant « Montre-moi » écrasées à sa fin. **corrigé** (c3786d0ee).
 13. Mineurs (septième) : coût d'un observateur, corrigé (c3786d0ee) ; case de la ligne du bouton changée pendant la démonstration puis remise à l'identique, laissé.
 14. Mineurs (huitième, le lot entier, c3786d0ee : 0 bloquant, 0 grave, 3 mineurs) : « Montre-moi » arrêté dans sa première seconde ne montre pas encore les notes ; nom du bouton dans la note en retard après un changement de mode ; le cas du point 13, revu. Laissés, sans perte, dits au rapport.
+15. Mineur (neuvième) : « Neem me mee », en néerlandais, dit « emmène-moi » sans dire le lieu ; « Breng me erheen » serait plus exact mais ne laisse que 26 dp aux mots voisins. Laissé, dit au rapport.
+16. Mineur (neuvième) : `P11GoThereWordsTest` fige les mots sans prouver leur sens, ne les compare ni à « Regarde, je le fais… » ni à « Montre-moi », et ne vérifie pas que l'ancien mot a disparu. Son propre script a couvert ces trous une fois, sauf le sens, jugé à la lecture. Laissé, dit au rapport.
+17. Mineur (neuvième) : espaces dans les guillemets arabes de `p_11.json`. Laissé, dit au rapport.
+18. Mineur (neuvième) : à 320 dp et texte 2, le nouveau mot réduit la place des mots de l'étape à côté (arabe : de 171 à 100 dp, hindi : de 152 à 83). Laissé ; le rapport le dit maintenant.
+19. Mineur pour l'utilisateur, à régler avant l'entrée (neuvième, 8b29dd25) : le dossier du balayage nommait encore c3786d0ee. Corrigé (22418193) ; il a vérifié que les quatre fichiers du rejeu sont identiques.
+20. Pas lu ni vérifié par le neuvième : le contenu des tests du lot autres que `P11GoThereWordsTest` ; les traductions antérieures au dernier morceau pour id, ko, nl, pt-BR, tr et zh-CN, sauf `p_11.json` ; la trace du rouge de `CountWordsTest` sur la base ; le panneau ouvert en image, un vrai téléphone, TalkBack, des lecteurs natifs.
 
 ## Rouges constatés
 rouge constaté : 5e7c0ade343c1239f42f5a9879842fb66c71f4ba : rejoué sur 0756cb304c98495488c0cba2d55ebc1d5a1875f2 : 2 tests, 2 rouges, java.lang.AssertionError: « ↑ » and « ↑↑ » are not explained: [La basse qui couine de l'acid house. Touche « Écris-moi une ligne », puis touche une ca
@@ -50,5 +56,6 @@ rouge constaté : 2b852549011fb61499fde87a081c20a9279f399a : rejoué sur 47f9d91
 rouge constaté : a3c51028a71c40ed5a867fdfada7916c8c21e76c : rejoué sur d204971edc6f542b5f13ed3eff049db2a7731d9e : 3 tests, 3 rouges, java.lang.AssertionError: expected:<AcidPattern(length=16, root=47, steps=[AcidStep(note=0, octave=-1, accent=true, slide=false, gate=true), AcidStep(
 rouge constaté : f3112227d5e4d1328dd680d00570b5e980fa5b13 : rejoué sur 64cb887804a21b3557788bacfe6ce938fd355bab : 2 tests, 2 rouges, java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=fals
 rouge constaté : c3786d0ee67e61e9c369a95c1033c4fbaf8c988d : rejoué sur eaaa86e784c86d5ebd73a64bc8bcfec60844220e : 1 tests, 1 rouge, java.lang.AssertionError: written over without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=0, accent=false, slide=
+rouge constaté : 33e406d27923e9341747cd75f4daeae31e038408 : rejoué sur e301bf5effbb05c47e773d51d2d6b5b071cdac4f : 1 tests, 1 rouge, java.lang.AssertionError: 11: nl: « Ik doe het » does not say « Neem me mee » pt-BR: « Eu faço » does not say « Leve-me lá »
 
-Verdict : 0 bloquant, 1 grave
+Verdict : 0 bloquant, 0 grave

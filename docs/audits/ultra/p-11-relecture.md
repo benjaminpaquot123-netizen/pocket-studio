@@ -1,6 +1,8 @@
 # P-11 : relecture neuve
 
-relu : 22418193d04e910e129e9bee359c202f1cc34cd1
+relu : 2d0de99c2e749516694758fff6a09ace3b26fd30
+
+Le lot lui-même a été relu sur `22418193d04e910e129e9bee359c202f1cc34cd1` (texte d'origine ci-dessous) ; ce qui a suivi (fusion du relais, balayage du tuto) est relu en fin de fichier.
 
 Neuf lecteurs neufs, en lecture seule, l'un après l'autre, chacun sur le lot entier ou sur le morceau écrit depuis le précédent. Ils n'ont joué aucun test ; les mesures viennent des tests de l'équipe. Le huitième a lu le lot entier jusqu'à c3786d0ee. Le neuvième, un sous-agent qui n'a rien écrit du lot, a lu le code du lot entier à a595e2fd (le dernier code, 33e406d2, et sa preuve), avec les manques dits au point 20, puis les papiers à 8b29dd25 et à 22418193, et a regardé les captures du panneau plié.
 
@@ -57,5 +59,51 @@ rouge constaté : a3c51028a71c40ed5a867fdfada7916c8c21e76c : rejoué sur d204971
 rouge constaté : f3112227d5e4d1328dd680d00570b5e980fa5b13 : rejoué sur 64cb887804a21b3557788bacfe6ce938fd355bab : 2 tests, 2 rouges, java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=fals
 rouge constaté : c3786d0ee67e61e9c369a95c1033c4fbaf8c988d : rejoué sur eaaa86e784c86d5ebd73a64bc8bcfec60844220e : 1 tests, 1 rouge, java.lang.AssertionError: written over without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=0, accent=false, slide=
 rouge constaté : 33e406d27923e9341747cd75f4daeae31e038408 : rejoué sur e301bf5effbb05c47e773d51d2d6b5b071cdac4f : 1 tests, 1 rouge, java.lang.AssertionError: 11: nl: « Ik doe het » does not say « Neem me mee » pt-BR: « Eu faço » does not say « Leve-me lá »
+
+Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `dc52926c3c794f4f831f524a24320e6d978c998c`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel :
+
+> Fusion dc52926c3c794f4f831f524a24320e6d978c998c ; parent 1 (P-11) 1a42744df169c0cb5a1a5b1d45440b4f880dc999 ; parent 2 (paquet 57) 804451979531b6f71fbe21fdf537d43ebb83a0fd. Lecture seule, dépôt resté propre.
+> Point de départ réel de P-11 : 4d8dc8800a (P-65 fusionné dans eq/p-11). `git diff 3fe67fa722 1a42744df1` montre donc aussi des fichiers venus de l'intégration ; j'ai comparé chaque côté à 4d8dc8800a.
+> **Vérifié**
+> - Retouches à la main (remerge-diff) : 2 fichiers, garde-classes.txt et tuto-sweep/rapport.md (côté paquet, exprès).
+> - Fichiers changés des deux côtés : comptes.txt, rapport.md et screen.tsv du tuto-sweep. Aucun fichier de code, de test ou d'i18n.
+> - RvmAcid.kt : changé par P-11 seul. RvmPlayedPart.kt, RvmLiveNotes.kt, engine/src/main/cpp/core/ : changés par aucun des deux depuis ce départ. learn/ : Spotlight.kt changé par le paquet seul (curseurs du Mix) ; l'anneau `acid_generate` de P-11 (AcidScreen.kt) ne passe pas par ce code.
+> - Appelants et appelés : acidFixText, skipText, TutoSoon, quietUnusedAcid, PadSoundCard, CurveMemory.seen, stopListening (appelé par AppRoot.kt, présent TutoController.kt:1395) ; signatures et appels concordent à la lecture.
+> - garde-classes.txt : 68 lignes (P-11), 70 (paquet), 70 (fusion) ; aucune perdue, aucun doublon.
+> - i18n : aucune clé en double dans un fichier, aucun doublon ajouté par la fusion ni par p_11.json ; mêmes clés dans les 14 langues, hors formes plurielles propres à chaque langue et quelques entrées anciennes. Aucune clé littérale de tr/trCount sans anglais (les clés construites à l'exécution échappent à ce contrôle). Les 25 clés retirées par un côté ne sont plus demandées par le code.
+> - Tuto : aucun texte d'étape ne cite un libellé que le paquet a retiré (« pad live », « bouts gardés », « drapeau de partie »). Aucun test ne contredit, à la lecture, le code de l'autre côté.
+> **Constats** : bloquant : aucun. Grave : aucun.
+> - Mineur : scripts/ci/test-durations.tsv ne contient aucune des 7 classes P11*Test, alors que P20MixFaderTest et P26AcidTileTest (paquet) y sont ; elles comptent 3 s par défaut (scripts/ci/shards.py:38), donc partage des lots moins juste, aucun test perdu.
+> - Mineur : aucune classe P11* dans scripts/bench/garde-classes.txt ; P-11 n'en avait pas ajouté, ce n'est pas une perte de la fusion.
+> **À surveiller, non prouvé** : P20MixFaderTest (paquet) mesure le curseur au-dessus du panneau du tuto, et P-11 change quand les boutons de ce panneau passent sur deux rangées (TutoPanel.kt, besideFits). À jouer sur la tête fusionnée, surtout en grandes lettres et en arabe.
+> **Non vérifié** : compilation, tests, captures, balayage du tuto (Gradle interdit) ; qualité des traductions ; les fichiers du paquet sans lien avec le tuto ou la 303 n'ont pas été relus en détail.
+> Verdict : 0 bloquant, 0 grave
+
+Verdict : 0 bloquant, 0 grave
+
+## Balayage du tuto du paquet 57 (relecture neuve)
+
+Relecteur neuf, en lecture seule. Son texte, tel quel :
+
+> Relecture neuve, lecture seule : commit `2d0de99c2e` posé sur la fusion `dc52926c3c` (lot P-11, balayage complet du tuto).
+>
+> 1. Écart : deux fichiers seulement, `docs/audits/ultra/p-11-rapport.md` et `docs/audits/ultra/sieges/petites/controle/tuto-sweep/rapport.md`. Rien dans app, project-model, engine ni scripts.
+> 2. Chiffres de `rapport.md`, tous retrouvés dans les sorties brutes : 1927 étapes, 6761 textes, 15 langues ; 27 finitions (8 + 5 + 14) ; 66 cas dans les XML, dont 32 sautés (tous `drive`, « only with -Phuman.dir »), donc 34 joués, 0 échec, 0 erreur ; 32 cas à l'écran.
+>    `comptes.txt`, `validation.tsv`, `text.tsv` et `screen.tsv` commités sont identiques à l'octet près aux sorties brutes. Le commit ne les modifie pas : ils étaient déjà les mêmes au balayage de P-65.
+>    Comparaison avec `sweep-p-65/` exacte : ces quatre fichiers identiques ; diffèrent seulement `text-long200.tsv` et 16 fichiers d'écran (4 arabes, 4 hindis, 8 japonais).
+> 3. Rien de tu : les 27 lignes des trois tableaux sont toutes « finition ». Les seuls « grave » des sorties sont le bouton « Tom grave ». Le journal ne montre ni bloqué, ni échec (BUILD SUCCESSFUL).
+> 4. `rapport.md` l. 1 et la ligne « controle: » (`p-11-rapport.md` l. 158) nomment bien `dc52926c3c`, en entier. Aucun fichier du tuto n'a changé depuis. La phrase ajoutée l. 188 est vraie pour le balayage et ses nombres. Les heures concordent : fusion 04:32:43, tests 04:34 à 04:36, commit 04:38:15 (UTC).
+>
+> Constats :
+> - Mineur, `tuto-sweep/rapport.md` l. 12 : « seize journaux d'écran » ; ce sont les relevés `*-screen.txt`, les fichiers `*-journal.txt` sont identiques. Le mot est impropre, le nombre est juste.
+> - Mineur, `tuto-sweep/rapport.md` l. 10 : « 15 langues, 32 cas à l'écran » peut faire croire que l'écran couvre 15 langues ; il n'en couvre que 5 (français, allemand, japonais, arabe, hindi). Les 15 valent pour les textes.
+>
+> Pas pu vérifier : que l'arbre était propre et sur `dc52926c3c` pendant le balayage (aucune sortie brute n'écrit le sha ; seules les heures et l'historique local de git l'appuient) ; que les autres vérifications de la liste n'ont pas été rejouées sur la branche relayée (l. 188 le dit, je n'ai rien cherché là-dessus). Je n'ai pas rejoué le balayage ni relu la fusion.
+>
+> Verdict : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

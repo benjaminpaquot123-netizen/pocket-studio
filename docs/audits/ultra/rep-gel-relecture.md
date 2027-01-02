@@ -41,3 +41,25 @@ rouge constaté : 91bc7a9a4e8ee4cb37bde0d9b656b745d4ebb360 : rejoué sur a76db5b
 rouge constaté : bdd068b91835893bfac2462c9dacfad239ad399a : rejoué sur 17b9c7c3223612ea1c430fba1bc4143ab7708aef : 4 tests, 1 rouge, java.lang.AssertionError: expected:<300.0> but was:<0.0>
 
 Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `1cee32a3c8a784903dc7b2d1cd40c97eaa35fffe`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **REP-GEL**
+> - Parents 7532a51fc0 (= origin/eq/rep-gel) et ac164bb83a ; fusion 1cee32a3c8.
+> - Vérifié : aucun fichier touché des deux côtés, identique à la fusion automatique, aucun marqueur de conflit. `garde-classes.txt` et i18n intacts. Aucune contradiction à la lecture avec les tests de l'intégration (`C18t85GelTest`, `C18t89LimitsTest`, `P38MidiImportTest`, `RepPaquet56*`, `P49CutAskTest`, `HumanRemixJourneyTest`).
+> - Mineur (croisement) : le commentaire de C18t85GelTest.kt (« after the beat alone nothing sends the frozen instrument its notes back ») devient faux, car RvmListenChoice.kt:76-78 (`endSongFollow`) les renvoie maintenant. Le test attend toujours 2 notes, ce qui va dans le même sens.
+> - Mineur (vient du lot, pas de la fusion) : deux façons de nommer un pad. « pad live N » reste dans RvmStemToLive.kt:38,51, RvmPlaceOnLive.kt:28,36, RvmPlaceOnLivePad.kt:41,54, AppRootLivePage.kt:88, AppRootPadLive.kt:58,60,73 et PadLiveRoute.kt:286 ; StemBoardRouter.kt:324,657,665 dit « pad A1 ». C18t49AllerVoirTest.kt:302,304 attend l'ancien texte et passe par AppRootPadLive.kt:58,60, qui le dit encore : cohérent.
+> - Non vérifié : voir la fin.
+> - Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Non vérifié, pour les cinq**
+> - Ni compilation ni test : les accords entre code et tests viennent de la lecture seule.
+> - Les diffs C++ du moteur ne sont lus qu'en partie : fin de NoteTrack, Sequencer, SampleInstrument, PlaitsSynth, SoundFontPlayer et StemPlayer non lus en entier. Aucun lot ne touche au moteur ni au JNI.
+> - i18n : langues comparées entre elles et à l'intégration, pas chaque `tr(...)` du code aux tables.
+> - Fichiers de docs : je n'ai regardé que le côté retenu, pas le contenu.
+
+Verdict : 0 bloquant, 0 grave

@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.offset
@@ -127,8 +128,10 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
@@ -158,7 +161,7 @@ import com.pocketstudio.model.pieceAt
 import com.pocketstudio.model.remixSecondsPerStep
 import com.pocketstudio.model.remixStepAtTime
 import com.pocketstudio.model.remixTimeAtStep
-import com.pocketstudio.model.clipPreviewInSteps
+import com.pocketstudio.model.clipPreview
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.partAtStep
@@ -269,6 +272,20 @@ internal fun editAllOf(ui: TimelineUi, i: Int, actions: TimelineActions, key: St
 /** V2-147: a block of the grid was slid: where a part is moved is said over the grid. */
 internal val LocalTimelineSlid = androidx.compose.runtime.staticCompositionLocalOf<() -> Unit> { {} }
 
+/** V2-422: the way the app's language reads: the time runs from left to right, the sheets over it do not. */
+private val LocalTimelineDirection = androidx.compose.runtime.staticCompositionLocalOf { androidx.compose.ui.unit.LayoutDirection.Ltr }
+
+/** What opens over the grid (a sheet, a menu, a question), read the way the app's language reads. */
+@Composable
+private fun InReadingDirection(content: @Composable () -> Unit) =
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides LocalTimelineDirection.current, content = content)
+
+/** A short word over the grid, said for a while (V2-421, V2-439). */
+internal val LocalTimelineSay = androidx.compose.runtime.staticCompositionLocalOf<(String) -> Unit> { {} }
+
+/** V2-201: the part asked for by a touch on the bars while the song plays. */
+internal val LocalTimelineAsked = androidx.compose.runtime.staticCompositionLocalOf<(Int) -> Unit> { {} }
+
 /** V2-147: sliding a block of a long song scrolls it, as it should: where to move a part is said the first time only. */
 internal var timelineScrollSaid = false
 
@@ -303,6 +320,9 @@ private val RULER_H = BAND_H + BARS_H
 internal val ROW_MIN = 56.dp
 /** The floating zoom, lying along the grid's bottom, with its margins. */
 private val ZOOM_ROOM = 74.dp
+
+/** The width the floating zoom takes, its margins included. */
+private val ZOOM_WIDTH = 180.dp
 internal val ROW_MAX = 132.dp
 internal val ROW_TALL_MIN = 96.dp
 internal val ROW_TALL_MAX = 200.dp
@@ -583,15 +603,29 @@ internal class TimelineScroller(private val view: TimelineView, private val scop
 
 /** Where a touch on the grid landed: part [part], on a track ([key]) or a curve ([lane]), [bar] bars into the part. */
 /** For TalkBack, every clip of the grid: turn it on or off, open it (the touches the grid takes). */
-internal fun timelineActions(rows: List<TimelineRow>, parts: Int, actions: TimelineActions): List<androidx.compose.ui.semantics.CustomAccessibilityAction> =
-    rows.flatMap { r ->
-        (0 until parts).flatMap { part ->
+internal fun timelineActions(rows: List<TimelineRow>, p: Project, actions: TimelineActions): List<androidx.compose.ui.semantics.CustomAccessibilityAction> {
+    val numbers = soleNumbers(p)
+    return rows.flatMap { r ->
+        p.song.indices.flatMap { part ->
+            val n = numbers[part]
+            val toggle = if (n != null) tr("%1\$s, partie %2\$d : allumer ou éteindre", r.name, n) else tr("%1\$s, %2\$s : allumer ou éteindre", r.name, partSaid(p, part))
+            val open = if (n != null) tr("%1\$s, partie %2\$d : ouvrir", r.name, n) else tr("%1\$s, %2\$s : ouvrir", r.name, partSaid(p, part))
             listOf(
-                androidx.compose.ui.semantics.CustomAccessibilityAction(tr("%1\$s, partie %2\$d : allumer ou éteindre", r.name, part + 1)) { actions.togglePartTrack(part, r.key); true },
-                androidx.compose.ui.semantics.CustomAccessibilityAction(tr("%1\$s, partie %2\$d : ouvrir", r.name, part + 1)) { actions.openEditor(part, r.key); true },
+                androidx.compose.ui.semantics.CustomAccessibilityAction(toggle) { actions.togglePartTrack(part, r.key); true },
+                androidx.compose.ui.semantics.CustomAccessibilityAction(open) { actions.openEditor(part, r.key); true },
             )
         }
     }
+}
+
+/**
+ * S-n7-3: the number each part's sheet says, or null where it says none or where another part of the song bears the same
+ * (an unnamed part laid twice): [partSaid] then tells them apart.
+ */
+private fun soleNumbers(p: Project): List<Int?> {
+    val all = p.song.indices.map { partNumber(it, p.song, p::sceneLabel) }
+    return all.map { n -> n.takeIf { all.count { it == n } == 1 } }
+}
 
 internal data class TimelineHit(val part: Int, val key: String?, val lane: Int?, val bar: Int)
 
@@ -667,13 +701,29 @@ fun TimelineScreen(
     // V2-031, V2-147: how the bars to loop are chosen and how a part is moved, said over the grid for a while.
     var gestureSaid by remember { mutableStateOf(0) }
     LaunchedEffect(gestureSaid) { if (gestureSaid > 0) { kotlinx.coroutines.delay(GESTURE_SAID_MS); gestureSaid = 0 } }
-    androidx.compose.runtime.CompositionLocalProvider(LocalTimelineCopied provides copied, LocalTimelineSlid provides { gestureSaid++ }) {
+    // V2-201, V2-420: the part asked for while the song plays, named until it starts, as in the plain view.
+    var asked by remember { mutableStateOf(-1) }
+    LaunchedEffect(ui.playing, ui.upcoming) { if (!ui.playing || ui.upcoming != asked) asked = -1 }
+    // Looped alone, it is still the one that comes next once it plays: its start drops the word all the same.
+    LaunchedEffect(ui.songIndex) { if (ui.songIndex == asked) asked = -1 }
+    // The part playing asked again may be all the song: the word then goes by itself.
+    LaunchedEffect(asked) { if (asked >= 0 && asked == ui.songIndex) { kotlinx.coroutines.delay(GESTURE_SAID_MS); asked = -1 } }
+    // The word said after a touch, with its turn: the same word said again stays as long as a new one.
+    var said by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    LaunchedEffect(said) { if (said != null) { kotlinx.coroutines.delay(GESTURE_SAID_MS); said = null } }
+    val say: (String) -> Unit = remember { { w -> gestureSaid = 0; said = ((said?.first ?: 0) + 1) to w } }
+    val ask: (Int) -> Unit = remember { { i -> gestureSaid = 0; said = null; asked = i } }
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalTimelineCopied provides copied, LocalTimelineSlid provides { gestureSaid++ }, LocalTimelineAsked provides ask, LocalTimelineSay provides say,
+        LocalTimelineDirection provides androidx.compose.ui.platform.LocalLayoutDirection.current,
+    ) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Neon.Background).testTag("timeline_screen")) {
         val density = LocalDensity.current
         val landscape = maxWidth > maxHeight && maxWidth >= 600.dp
         val headerW = if (maxWidth >= 600.dp) 188.dp else 116.dp
         // L-M1: an unfolded phone, told once for the opening zoom and the rows, so both grow together.
-        val roomy = maxWidth >= 600.dp && maxHeight >= 600.dp
+        // S-morceau-1: from 532 dp high, as its rows always were.
+        val roomy = maxWidth >= 600.dp && maxHeight >= 532.dp
         val gridWidth = maxWidth - headerW
         val bars = p.songBars.coerceAtLeast(1)
         // F41-B (SEA-51): a long song still fits on a phone (« Voir tout le morceau », the zoom out): under 6 dp a bar
@@ -815,6 +865,23 @@ fun TimelineScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) { zoom() }
                 }
+                // Beside the floating zoom, or over the bars far from the speakers: the word moves nothing under the
+                // finger that made it come.
+                val next = if (ui.playing && asked in p.song.indices && ui.upcoming == asked) tr("Ensuite : %s", p.sceneTitle(p.song[asked].scene)) else null
+                (said?.second ?: next)?.let { word ->
+                    Box(
+                        Modifier.align(androidx.compose.ui.AbsoluteAlignment.run { if (zoomFloats) BottomLeft else BottomRight })
+                            .absolutePadding(left = 12.dp, right = if (zoomFloats) ZOOM_WIDTH else 12.dp, bottom = 12.dp + floatingRoom)
+                            .heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp))
+                            .background(Neon.Surface.copy(alpha = 0.92f)).padding(horizontal = 14.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            word, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag(if (said != null) "tl_said" else "tl_next_said"),
+                        )
+                    }
+                }
             }
         }
     }
@@ -876,7 +943,8 @@ private fun TimelineClock(ui: TimelineUi, modifier: Modifier) {
     val p = ui.project
     val beatSeconds = 60.0 / p.tempoBpm
     val totalSteps = p.partSpans.lastOrNull()?.end ?: 0
-    val total = (totalSteps / 4 * beatSeconds).toInt()
+    // V2-272: rounded as on the song's clock and the home, so one song has one length everywhere.
+    val total = com.pocketstudio.model.SongLength.seconds(totalSteps.coerceAtLeast(1).toLong(), p.tempoBpm)
     val songStep by rememberUpdatedState(ui.songStep)
     // V1-228: a part looping past the song's end is heard at its place again: the time never passes the length.
     val beat by remember(totalSteps) { derivedStateOf { stepInSong(songStep(), totalSteps).let { if (it < 0) -1 else it / 4 } } }
@@ -909,6 +977,12 @@ private fun TimelineTools(
         loop.first == loop.last -> tr("Boucle %d", loop.first + 1)
         else -> tr("Boucle %1\$d–%2\$d", loop.first + 1, loop.last + 1)
     }
+    // V2-397: aloud, what it loops, by the names the parts' sheets say.
+    val loopSpoken = when {
+        loop == null -> tr("Boucler une partie du morceau")
+        loop.first == loop.last -> tr("Boucle sur %s", partSaid(p, loop.first))
+        else -> tr("Boucle de %1\$s à %2\$s", partSaid(p, loop.first), partSaid(p, loop.last))
+    }
     // ECRANS-RESTES E2: when the line with its words would run under the fade (« Boucl› »), the two switches show
     // their icon alone (the word stays their spoken name): no word is ever half hidden by the fade.
     val measurer = rememberTextMeasurer()
@@ -930,7 +1004,7 @@ private fun TimelineTools(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             ToolPill(followLabel, follow, "timeline_follow", Icons.Filled.KeyboardDoubleArrowRight, compact) { setFollow(!follow) }
-            ToolPill(loopLabel, loop != null, "timeline_loop", Icons.Filled.Repeat, compact) {
+            ToolPill(loopLabel, loop != null, "timeline_loop", Icons.Filled.Repeat, compact, spoken = loopSpoken) {
                 if (loop != null) {
                     setLoop(null)
                 } else {
@@ -969,13 +1043,13 @@ private fun ZoomIcons(view: TimelineView, scroller: TimelineScroller, songBars: 
 @Composable
 private fun HelpIcon(open: () -> Unit) = ToolIcon(Icons.AutoMirrored.Filled.HelpOutline, tr("Aide de la ligne du temps"), "timeline_help", onClick = open)
 
-/** A switch of the tool line: an icon and a word, lit in the accent when on. */
+/** A switch of the tool line: an icon and a word, lit in the accent when on; [spoken] is its name aloud when the word is too short. */
 @Composable
-private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector, iconOnly: Boolean = false, toggle: () -> Unit) {
+private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector, iconOnly: Boolean = false, spoken: String? = null, toggle: () -> Unit) {
     Row(
         Modifier.heightIn(min = 40.dp).then(if (iconOnly) Modifier.widthIn(min = 44.dp) else Modifier).clip(RoundedCornerShape(20.dp))
             .background(if (on) Neon.Cyan.copy(alpha = 0.22f) else Neon.SurfaceHigh.copy(alpha = 0.55f))
-            .clickable(onClick = toggle).semantics { selected = on; if (iconOnly) contentDescription = label }
+            .clickable(onClick = toggle).semantics { selected = on; if (spoken != null || iconOnly) contentDescription = spoken ?: label }
             .padding(start = if (iconOnly) 0.dp else 8.dp, end = if (iconOnly) 0.dp else 12.dp).testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = if (iconOnly) Arrangement.Center else Arrangement.spacedBy(6.dp),
@@ -1020,10 +1094,9 @@ private fun TimelineHelp(close: () -> Unit) {
                     tr("Toucher une case : couper ou remettre la piste dans cette partie."),
                     tr("Deux touches sur une case : l'ouvrir dans son éditeur, sur cette partie."),
                     tr("Toucher le nom d'une piste : changer son son (le kit pour la batterie)."),
-                    tr("Toucher un drapeau de partie : sa feuille s'ouvre."),
-                    tr("Appui long sur un drapeau de partie : sa feuille (Fill, Break, Montée…)."),
+                    tr("Toucher un drapeau de partie : sa feuille s'ouvre (Fill, Break, Montée…)."),
                     tr("Appui long sur une case : l'ouvrir, changer de partie, répéter, couper, dupliquer."),
-                    tr("Toucher la règle : jouer depuis cette partie."),
+                    tr("Toucher la règle : jouer depuis le début de cette partie."),
                     tr("Appui long puis glisser : sur un drapeau, déplacer la partie ; sur les mesures, boucler."),
                     tr("Deux doigts : zoomer. Un doigt qui fait défiler arrête « Suivre », Lecture le remet."),
                 ).forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
@@ -1130,7 +1203,8 @@ private fun TimelineBody(
                 RulerCorner(headerW, colors)
                 TimelineRuler(ui, actions, view, spans, colors, Modifier.weight(1f).fillMaxHeight().clipToBounds().then(scrolls), pinch)
             }
-            Row(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(bottom = zoomRoom)) {
+            // V2-173: the zoom's place is kept outside what scrolls, so its buttons never lie over a track.
+            Row(Modifier.fillMaxWidth().weight(1f).padding(bottom = zoomRoom).verticalScroll(rememberScrollState())) {
                 Column(Modifier.width(headerW).zIndex(1f).background(colors.header)) {
                     lines.forEach { line ->
                         when {
@@ -1253,16 +1327,18 @@ private fun TrackHeader(
                     .testTag("timeline_name_${row.key}"),
             )
         })
+        // V2-439: this loudspeaker cuts the track in the whole song, a clip's touch in its part only.
+        val say = LocalTimelineSay.current
         val buttons: @Composable () -> Unit = {
             val stemMix = stem?.let { p.remix.stems.getOrNull(it) }
             if (stem != null && stemMix != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MuteSolo(true, stemMix.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { actions.toggleStemMute(stem) }
+                    MuteSolo(true, stemMix.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { say(if (stemMix.mute) tr("%s : piste remise dans tout le morceau.", name) else tr("%s : piste coupée dans tout le morceau.", name)); actions.toggleStemMute(stem) }
                     MuteSolo(false, stemMix.solo, Neon.Cyan, name, "timeline_solo_${row.key}", low) { actions.toggleStemSolo(stem) }
                 }
             } else if (ch != null && channel != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MuteSolo(true, channel.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { actions.toggleMute(ch) }
+                    MuteSolo(true, channel.mute, Neon.Red, name, "timeline_mute_${row.key}", low) { say(if (channel.mute) tr("%s : piste remise dans tout le morceau.", name) else tr("%s : piste coupée dans tout le morceau.", name)); actions.toggleMute(ch) }
                     MuteSolo(false, channel.solo, Neon.Cyan, name, "timeline_solo_${row.key}", low) { actions.toggleSolo(ch) }
                 }
             }
@@ -1328,6 +1404,8 @@ private fun TimelineRuler(
     ui: TimelineUi, actions: TimelineActions, view: TimelineView, spans: List<PartSpan>, colors: TimelinePalette,
     modifier: Modifier, pinch: Modifier,
 ) {
+    val asked = LocalTimelineAsked.current
+    val say = LocalTimelineSay.current
     val p = ui.project
     val measurer = rememberTextMeasurer()
     val flagStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -1375,7 +1453,12 @@ private fun TimelineRuler(
                             val stepPx = view.barPx / view.stepsPerBar
                             val i = latestUi.project.partAtStep(((view.scrollX + down.position.x) / stepPx).toInt())
                             if (i >= 0 && down.position.y < bandPx) sheetFor = i
-                            else if (i >= 0) latestActions.playPart(i)
+                            else if (i >= 0) {
+                                // V2-421: the song starts at the part's first bar (decided on 2026-10-23); a touch further in it says so.
+                                val bar = ((view.scrollX + down.position.x) / view.barPx).toInt()
+                                if (latestUi.playing) asked(i) else if (bar > latestUi.project.partBar(i)) say(tr("La lecture part du début de la partie."))
+                                latestActions.playPart(i)
+                            }
                         }
                         return@awaitEachGesture
                     }
@@ -1404,9 +1487,9 @@ private fun TimelineRuler(
             .spot("timeline_ruler", tr("Jouer · appui long : Fill"))
             .testTag("timeline_ruler")
             .semantics {
-                contentDescription = tr("Règle des mesures : touche pour jouer à partir d'une partie")
-                customActions = (0 until latestUi.project.song.size).map { i ->
-                    androidx.compose.ui.semantics.CustomAccessibilityAction(tr("Jouer depuis la partie %d", i + 1)) { latestActions.playPart(i); true }
+                contentDescription = tr("Règle des mesures : touche pour jouer depuis le début d'une partie")
+                customActions = soleNumbers(p).mapIndexed { i, n ->
+                    androidx.compose.ui.semantics.CustomAccessibilityAction(if (n != null) tr("Jouer depuis la partie %d", n) else tr("Jouer depuis %s", partSaid(p, i))) { if (latestUi.playing) asked(i); latestActions.playPart(i); true }
                 }
             },
     ) {
@@ -1513,34 +1596,36 @@ private fun TimelineRuler(
             drawPath(head, colors.head)
         }
     }
-    sheetFor?.let { i ->
-        val sheet = partSheetUi(p, i)
-        if (sheet == null) {
-            LaunchedEffect(Unit) { sheetFor = null }
-        } else {
-            PartSheet(
-                sheet, onIntent = { val after = it.sheetIndexAfter(p, i); actions.partIntent(i, it); val next = if (partIntentRefused == null) after else i; sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
-                more = timelinePartMore(
-                    p, i, actions, rename = { renaming = p.song.getOrNull(i)?.scene }, copied = LocalTimelineCopied.current,
-                    insertAfter = { sheetFor = null; insertingAfter = i }, moved = { sheetFor = it },
-                ),
-                project = p,
+    InReadingDirection {
+        sheetFor?.let { i ->
+            val sheet = partSheetUi(p, i)
+            if (sheet == null) {
+                LaunchedEffect(Unit) { sheetFor = null }
+            } else {
+                PartSheet(
+                    sheet, onIntent = { val after = it.sheetIndexAfter(p, i); actions.partIntent(i, it); val next = if (partIntentRefused == null) after else i; sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
+                    more = timelinePartMore(
+                        p, i, actions, rename = { renaming = p.song.getOrNull(i)?.scene }, copied = LocalTimelineCopied.current,
+                        insertAfter = { sheetFor = null; insertingAfter = i }, moved = { sheetFor = it },
+                    ),
+                    project = p,
+                )
+            }
+        }
+        insertingAfter?.let { i ->
+            TimelineScenePicker(
+                title = insertTitle(p, i), p = p, current = -1,
+                onPick = { scene -> actions.insertPart(i + 1, scene); insertingAfter = null },
+                onDismiss = { insertingAfter = null },
             )
         }
-    }
-    insertingAfter?.let { i ->
-        TimelineScenePicker(
-            title = insertTitle(p, i), p = p, current = -1,
-            onPick = { scene -> actions.insertPart(i + 1, scene); insertingAfter = null },
-            onDismiss = { insertingAfter = null },
-        )
-    }
-    renaming?.let { scene ->
-        RenameSceneDialog(
-            scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
-            onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null },
-            onDismiss = { renaming = null }, pieceOf = pieceOfPart(p, scene),
-        )
+        renaming?.let { scene ->
+            RenameSceneDialog(
+                scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
+                onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null },
+                onDismiss = { renaming = null }, pieceOf = pieceOfPart(p, scene),
+            )
+        }
     }
 }
 
@@ -1603,20 +1688,33 @@ private fun partFades(p: Project): List<StemFade> {
     val lane = p.automation.firstOrNull { it.target == AutoTarget.masterVolume() && it.mode == AutomationLane.SONG } ?: return emptyList()
     val perBar = lane.pointsPerBar(p.beatsPerBar)
     val step = p.stepsPerBar.toFloat() / perBar
+    // What is heard at each point: one wiped or moved by a finger still leaves the line between the others.
+    val curve = lane.songCurve(p.songBars * perBar)
     return p.song.indices.mapNotNull { i ->
         val start = p.partBar(i)
         val end = start + p.partBars(i)
         val first = start * perBar
         // The point the fade ends on: the part's last bar, or the last beat of a part of one bar.
         val last = if (end - start > 1) (end - 1) * perBar else maxOf(first, end * perBar - 1)
-        val a = lane.songValues.getOrNull(first) ?: return@mapNotNull null
-        val b = lane.songValues.getOrNull(last) ?: return@mapNotNull null
-        val rises = a <= 0.01f && b >= 0.99f
-        if (last == first || !rises && !(a >= 0.99f && b <= PartIntents.FADE_FLOOR + 0.01f)) return@mapNotNull null
+        if (last <= first || last > curve.lastIndex) return@mapNotNull null
+        val a = curve[first]
+        val b = curve[last]
+        val rises = b > a
+        val low = minOf(a, b)
+        val high = maxOf(a, b)
+        // S-n7-6: a fade goes from nearly nothing to the sound (or back), whatever its points became on the way.
+        if (low > high * FADE_LOW || high < FADE_HIGH || (first..last).any { curve[it] < low - FADE_OVER || curve[it] > high + FADE_OVER }) return@mapNotNull null
         val stop = end * p.stepsPerBar.toFloat()
         StemFade(first * step, last * step, rises, within = start * p.stepsPerBar.toFloat()..stop, silentTo = if (rises) last * step else stop)
     }
 }
+
+/** A part's curve is a fade when its quiet end is under this share of its loud one, itself at least [FADE_HIGH]. */
+private const val FADE_LOW = 0.45f
+private const val FADE_HIGH = 0.4f
+
+/** How far past its ends a fade's points may stand once one end alone was moved. */
+private const val FADE_OVER = 0.21f
 
 /** Under this (seconds) a take's fade only keeps it from clicking: nothing to show. */
 private const val SHOWN_FADE = 0.05f
@@ -1630,7 +1728,7 @@ private fun clipFades(p: Project, key: String): List<StemFade> {
     val length = clip.steps(p.tempoBpm) + late.roundToInt()
     fun fades(at: Int, end: Int, whole: Boolean, within: ClosedFloatingPointRange<Float>) = listOfNotNull(
         StemFade(at + late, at + late + steps(clip.fadeIn), true, within).takeIf { clip.fadeIn > SHOWN_FADE },
-        // A take cut by its own loop never comes to its fade out.
+        // A take cut by its own loop before its fade out never comes to it ([whole]: it does).
         StemFade(end - steps(clip.fadeOut), end.toFloat(), false, within).takeIf { clip.fadeOut > SHOWN_FADE && whole },
     )
     if (clip.song) return fades(clip.start, clip.start + length, true, Float.NEGATIVE_INFINITY..Float.POSITIVE_INFINITY)
@@ -1642,7 +1740,8 @@ private fun clipFades(p: Project, key: String): List<StemFade> {
         val loop = clip.loopSteps.coerceAtLeast(1)
         val first = origin + clip.start + ((sp.start - origin - clip.start) / loop).coerceAtLeast(0) * loop
         (first until sp.end step loop).take(256).flatMap { at ->
-            fades(at, at + minOf(length, loop), length <= loop, maxOf(at, sp.start).toFloat()..minOf(at + loop, sp.end).toFloat())
+            // S-n7-6: a take longer than its loop is cut by it, its fade out heard as far as the cut when it has begun.
+            fades(at, at + length, length - steps(clip.fadeOut) < loop, maxOf(at, sp.start).toFloat()..minOf(at + loop, sp.end).toFloat())
         }
     }
 }
@@ -1770,7 +1869,7 @@ private fun TimelineGrid(
                 .semantics {
                     contentDescription = tr("Ligne du temps : %1\$s, %2\$s", songCountWords(p.song), trCount(ui.rows.size, "1 piste", "%d pistes"))
                     // Audit final (22): each clip within TalkBack's reach (the grid is drawn, not made of nodes).
-                    customActions = timelineActions(ui.rows.filter { Remix.stemOfKey(it.key) == null }, p.song.size, latestActions)
+                    customActions = timelineActions(ui.rows.filter { Remix.stemOfKey(it.key) == null }, p, latestActions)
                 },
         ) {
             val stepPx = view.barPx / view.stepsPerBar
@@ -1878,7 +1977,7 @@ private fun TimelineGrid(
                     val bodyTop = top + strip + 3.dp.toPx()
                     val bodyH = (h - strip - 6.dp.toPx()).coerceAtLeast(2f)
                     // T17-97: at any zoom (a long song drew nothing at all), the smallest ones a band.
-                    val preview = previews.getOrPut(scene to row.key) { p.clipPreviewInSteps(scene, row.key) }
+                    val preview = previews.getOrPut(scene to row.key) { p.clipPreview(scene, row.key) }
                     if (!preview.isEmpty) {
                         clipRect(left = cl, top = top, right = cl + cw, bottom = top + h) {
                             drawPreview(preview, part.fromBars(row.key) * view.stepsPerBar, sp.steps, left, stepPx, bodyTop, bodyH, w, ink)
@@ -2017,19 +2116,25 @@ private fun DrawScope.drawPreview(
             for (m in preview.marks) {
                 val s = base + m.start
                 if (s >= partSteps) continue
-                val x = left + s.coerceAtLeast(0) * stepPx
-                val end = left + minOf(s + m.length, partSteps) * stepPx
+                val from = base + m.at
+                val x = left + from.coerceAtLeast(0f) * stepPx
+                // Cut where the next note of its pitch starts: two notes in a row never melt into one (the 303's slides do).
+                val long = if (acid) m.span else minOf(m.span, m.room)
+                val end = left + minOf(from + long, partSteps.toFloat()) * stepPx
                 if (end <= x || end < 0f || x > width) continue
                 val y = top + m.y * height
                 val a = 0.45f + 0.55f * m.strength
                 if (drums) {
-                    drawRoundRect(ink.copy(alpha = a), Offset(x + 0.5f, y - tickH / 2f), Size(tickW, tickH), CornerRadius(tickW / 2f))
+                    // Zoomed out, a tight roll keeps a gap between its hits.
+                    val wide = minOf(tickW, m.room * stepPx * 0.6f)
+                    drawRoundRect(ink.copy(alpha = a), Offset(x + 0.5f, y - tickH / 2f), Size(wide, tickH), CornerRadius(wide / 2f))
                 } else {
+                    val wide = (end - x - minOf(1.dp.toPx(), (end - x) * 0.4f)).coerceAtLeast(minOf(1.5f, m.room * stepPx * 0.6f))
                     if (acid && stepPx >= 2.5.dp.toPx()) {
                         val cx = (x + end) / 2f
                         line = (line ?: Path().apply { moveTo(cx, y) }).apply { lineTo(cx, y) }
                     }
-                    drawRoundRect(ink.copy(alpha = a), Offset(x + 0.5f, y - bar / 2f), Size((end - x - 1f).coerceAtLeast(1.5f), bar), CornerRadius(bar / 2f))
+                    drawRoundRect(ink.copy(alpha = a), Offset(x + 0.5f, y - bar / 2f), Size(wide, bar), CornerRadius(minOf(bar, wide) / 2f))
                 }
             }
             line?.let { drawPath(it, ink.copy(alpha = 0.35f), style = Stroke(1.dp.toPx())) }
@@ -2103,141 +2208,145 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
     // V1-209: the number its sheet and its row say.
     val number = partNumber(m.part, p.song, p::sceneLabel)
     Box(Modifier.offset { IntOffset(m.x.roundToInt(), m.y.roundToInt()) }.size(1.dp)) {
-        ScaledDropdownMenu(expanded = picking == null && !inserting && !sheet && renaming == null, onDismissRequest = close) {
-            val trackName = ui.rows.firstOrNull { it.key == key }?.name?.let(DefaultNames::shown)
-            Text(
-                (number?.let { tr("Partie %d", it) + " · " } ?: "") + p.sceneTitle(part.scene) + (trackName?.let { " · $it" } ?: ""),
-                style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            )
-            val stem = m.key?.let(Remix::stemOfKey)
-            if (stem != null) StemEditItems(p, stem, (p.partSpans.getOrNull(m.part)?.start ?: 0) + m.bar * p.stepsPerBar, actions, close)
-            if (key != null) {
-                DropdownMenuItem(
-                    text = { Text(editorName(key)) }, leadingIcon = { Icon(Icons.Filled.Edit, null) },
-                    onClick = { close(); actions.openEditor(m.part, key) }, modifier = Modifier.testTag("tl_open"),
-                )
-                val on = part.plays(key)
-                DropdownMenuItem(
-                    text = { Text(if (on) tr("Couper la piste dans cette partie") else tr("Remettre la piste dans cette partie")) },
-                    leadingIcon = { Icon(if (on) Icons.Filled.Remove else Icons.Filled.Add, null) },
-                    onClick = { close(); actions.togglePartTrack(m.part, key) }, modifier = Modifier.testTag("tl_toggle"),
-                )
-                if (!key.startsWith("audio:") && key != SongPart.REMIX) {
-                    DropdownMenuItem(
-                        // V1-047: only this track plays the part chosen: said before the choice.
-                        text = {
-                            Column {
-                                Text(tr("Changer de partie…"))
-                                if (trackName != null) MenuNote(tr("%s seulement", trackName), "tl_scene_only")
-                            }
-                        }, leadingIcon = { Icon(Icons.Filled.SwapVert, null) },
-                        onClick = { picking = key }, modifier = Modifier.testTag("tl_scene"),
-                    )
-                }
-                HorizontalDivider()
-            }
-            if (part.bars == null) {
-                DropdownMenuItem(
-                    text = { Text(tr("Une fois de plus (× %d)", part.repeats + 1)) }, leadingIcon = { Icon(Icons.Filled.Add, null) },
-                    enabled = part.repeats < SongPart.MAX_REPEATS,
-                    onClick = { close(); actions.setRepeats(m.part, part.repeats + 1) }, modifier = Modifier.testTag("tl_more"),
-                )
-                DropdownMenuItem(
-                    text = { Text(tr("Une fois de moins (× %d)", (part.repeats - 1).coerceAtLeast(1))) }, leadingIcon = { Icon(Icons.Filled.Remove, null) },
-                    enabled = part.repeats > 1,
-                    onClick = { close(); actions.setRepeats(m.part, part.repeats - 1) }, modifier = Modifier.testTag("tl_less"),
-                )
-            }
-            DropdownMenuItem(
-                text = {
-                    Column {
-                        Text(if (cutAt != null) tr("Couper la partie à la mesure %d", songBar + cutAt + 1) else tr("Couper la partie"))
-                        if (cutAt == null) whyNoCut(part, full)?.let { MenuNote(it, "tl_split_why") }
-                    }
-                },
-                leadingIcon = { Icon(Icons.Filled.ContentCut, null) }, enabled = cutAt != null,
-                onClick = { close(); if (cutAt != null) actions.splitPart(m.part, cutAt) }, modifier = Modifier.testTag("tl_split"),
-            )
-            DropdownMenuItem(
-                text = { Text(tr("Dupliquer la partie")) }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) }, enabled = !full,
-                onClick = { close(); copied(m.part); actions.duplicatePart(m.part) }, modifier = Modifier.testTag("tl_duplicate"),
-            )
-            DropdownMenuItem(
-                text = { Text(tr("Insérer une partie après…")) }, leadingIcon = { Icon(Icons.Filled.Add, null) }, enabled = !full,
-                onClick = { inserting = true }, modifier = Modifier.testTag("tl_insert"),
-            )
-            // The part sheet's intentions, the same list as in the Morceau tab's sheet.
-            if (sheetUi != null) {
-                HorizontalDivider()
+        InReadingDirection {
+            ScaledDropdownMenu(expanded = picking == null && !inserting && !sheet && renaming == null, onDismissRequest = close) {
+                val trackName = ui.rows.firstOrNull { it.key == key }?.name?.let(DefaultNames::shown)
                 Text(
-                    tr("Transformer la partie"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
+                    (number?.let { tr("Partie %d", it) + " · " } ?: "") + p.sceneTitle(part.scene) + (trackName?.let { " · $it" } ?: ""),
+                    style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
-                partChoices(sheetUi).filter { it.inMenu }.forEach { c ->
+                val stem = m.key?.let(Remix::stemOfKey)
+                if (stem != null) StemEditItems(p, stem, (p.partSpans.getOrNull(m.part)?.start ?: 0) + m.bar * p.stepsPerBar, actions, close)
+                if (key != null) {
                     DropdownMenuItem(
-                        text = { Text(c.label) }, leadingIcon = { Icon(c.icon, null) }, enabled = c.enabled,
-                        onClick = { close(); actions.partIntent(m.part, c.intent) }, modifier = Modifier.testTag("tl_${c.tag}"),
+                        text = { Text(editorName(key)) }, leadingIcon = { Icon(Icons.Filled.Edit, null) },
+                        onClick = { close(); actions.openEditor(m.part, key) }, modifier = Modifier.testTag("tl_open"),
+                    )
+                    val on = part.plays(key)
+                    DropdownMenuItem(
+                        text = { Text(if (on) tr("Couper la piste dans cette partie") else tr("Remettre la piste dans cette partie")) },
+                        leadingIcon = { Icon(if (on) Icons.Filled.Remove else Icons.Filled.Add, null) },
+                        onClick = { close(); actions.togglePartTrack(m.part, key) }, modifier = Modifier.testTag("tl_toggle"),
+                    )
+                    if (!key.startsWith("audio:") && key != SongPart.REMIX) {
+                        DropdownMenuItem(
+                            // V1-047: only this track plays the part chosen: said before the choice.
+                            text = {
+                                Column {
+                                    Text(tr("Changer de partie…"))
+                                    if (trackName != null) MenuNote(tr("%s seulement", trackName), "tl_scene_only")
+                                }
+                            }, leadingIcon = { Icon(Icons.Filled.SwapVert, null) },
+                            onClick = { picking = key }, modifier = Modifier.testTag("tl_scene"),
+                        )
+                    }
+                    HorizontalDivider()
+                }
+                if (part.bars == null) {
+                    DropdownMenuItem(
+                        text = { Text(tr("Une fois de plus (× %d)", part.repeats + 1)) }, leadingIcon = { Icon(Icons.Filled.Add, null) },
+                        enabled = part.repeats < SongPart.MAX_REPEATS,
+                        onClick = { close(); actions.setRepeats(m.part, part.repeats + 1) }, modifier = Modifier.testTag("tl_more"),
+                    )
+                    DropdownMenuItem(
+                        text = { Text(tr("Une fois de moins (× %d)", (part.repeats - 1).coerceAtLeast(1))) }, leadingIcon = { Icon(Icons.Filled.Remove, null) },
+                        enabled = part.repeats > 1,
+                        onClick = { close(); actions.setRepeats(m.part, part.repeats - 1) }, modifier = Modifier.testTag("tl_less"),
                     )
                 }
                 DropdownMenuItem(
-                    text = { Text(tr("Énergie, longueur, plus…")) }, leadingIcon = { Icon(Icons.Filled.Tune, null) },
-                    onClick = { sheet = true }, modifier = Modifier.testTag("tl_part_sheet"),
+                    text = {
+                        Column {
+                            Text(if (cutAt != null) tr("Couper la partie à la mesure %d", songBar + cutAt + 1) else tr("Couper la partie"))
+                            if (cutAt == null) whyNoCut(part, full)?.let { MenuNote(it, "tl_split_why") }
+                        }
+                    },
+                    leadingIcon = { Icon(Icons.Filled.ContentCut, null) }, enabled = cutAt != null,
+                    onClick = { close(); if (cutAt != null) actions.splitPart(m.part, cutAt) }, modifier = Modifier.testTag("tl_split"),
                 )
-                HorizontalDivider()
-            }
-            DropdownMenuItem(
-                text = { Text(tr("Boucler sur cette partie")) }, leadingIcon = { Icon(Icons.Filled.Repeat, null) },
-                onClick = { close(); actions.setLoop(m.part..m.part) }, modifier = Modifier.testTag("tl_loop"),
-            )
-            if (m.lane != null) {
                 DropdownMenuItem(
-                    text = { Text(tr("Modifier la courbe dans Mix")) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.ShowChart, null) },
-                    onClick = { close(); actions.openLane(m.lane) }, modifier = Modifier.testTag("tl_lane"),
+                    text = { Text(tr("Dupliquer la partie")) }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) }, enabled = !full,
+                    onClick = { close(); copied(m.part); actions.duplicatePart(m.part) }, modifier = Modifier.testTag("tl_duplicate"),
+                )
+                DropdownMenuItem(
+                    text = { Text(tr("Insérer une partie après…")) }, leadingIcon = { Icon(Icons.Filled.Add, null) }, enabled = !full,
+                    onClick = { inserting = true }, modifier = Modifier.testTag("tl_insert"),
+                )
+                // The part sheet's intentions, the same list as in the Morceau tab's sheet.
+                if (sheetUi != null) {
+                    HorizontalDivider()
+                    Text(
+                        tr("Transformer la partie"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                    partChoices(sheetUi).filter { it.inMenu }.forEach { c ->
+                        DropdownMenuItem(
+                            text = { Text(c.label) }, leadingIcon = { Icon(c.icon, null) }, enabled = c.enabled,
+                            onClick = { close(); actions.partIntent(m.part, c.intent) }, modifier = Modifier.testTag("tl_${c.tag}"),
+                        )
+                    }
+                    DropdownMenuItem(
+                        text = { Text(tr("Énergie, longueur, plus…")) }, leadingIcon = { Icon(Icons.Filled.Tune, null) },
+                        onClick = { sheet = true }, modifier = Modifier.testTag("tl_part_sheet"),
+                    )
+                    HorizontalDivider()
+                }
+                DropdownMenuItem(
+                    text = { Text(tr("Boucler sur cette partie")) }, leadingIcon = { Icon(Icons.Filled.Repeat, null) },
+                    onClick = { close(); actions.setLoop(m.part..m.part) }, modifier = Modifier.testTag("tl_loop"),
+                )
+                if (m.lane != null) {
+                    DropdownMenuItem(
+                        text = { Text(tr("Modifier la courbe dans Mix")) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.ShowChart, null) },
+                        onClick = { close(); actions.openLane(m.lane) }, modifier = Modifier.testTag("tl_lane"),
+                    )
+                }
+                DropdownMenuItem(
+                    text = { Text(tr("Retirer la partie du morceau")) }, leadingIcon = { Icon(Icons.Filled.Delete, null) },
+                    onClick = { close(); actions.removePart(m.part) }, modifier = Modifier.testTag("tl_remove"),
                 )
             }
-            DropdownMenuItem(
-                text = { Text(tr("Retirer la partie du morceau")) }, leadingIcon = { Icon(Icons.Filled.Delete, null) },
-                onClick = { close(); actions.removePart(m.part) }, modifier = Modifier.testTag("tl_remove"),
-            )
         }
     }
-    picking?.let { k ->
-        TimelineScenePicker(
-            title = tr("Partie %1\$d : ce que joue %2\$s", number, ui.rows.firstOrNull { it.key == k }?.name?.let(DefaultNames::shown) ?: k),
-            p = p,
-            current = part.sceneFor(k),
-            onPick = { scene -> actions.setPartScene(m.part, k, scene); close() },
-            onDismiss = close,
-        )
-    }
-    if (sheet && sheetUi != null) {
-        // F41-B (SEA-50): a long press gives the Morceau list's sheet, Renommer and Insérer après included.
-        PartSheet(
-            sheetUi, onIntent = { actions.partIntent(m.part, it); if (it == PartIntent.EditAll) { close(); editAllOf(ui, m.part, actions, key) } },
-            close = { sheet = false; if (renaming == null && !inserting) close() },
-            more = timelinePartMore(
-                p, m.part, actions, rename = { sheet = false; renaming = part.scene }, copied = copied,
-                insertAfter = { sheet = false; inserting = true },
-                // The menu stays on the part it was opened on: a move there would leave the sheet on its neighbour.
-                moves = false,
-            ),
-            project = p,
-        )
-    }
-    renaming?.let { scene ->
-        RenameSceneDialog(
-            scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
-            onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null; close() },
-            onDismiss = { renaming = null; close() }, pieceOf = pieceOfPart(p, scene),
-        )
-    }
-    if (inserting) {
-        TimelineScenePicker(
-            title = insertTitle(p, m.part), p = p, current = -1,
-            onPick = { scene -> actions.insertPart(m.part + 1, scene); close() },
-            onDismiss = close,
-        )
+    InReadingDirection {
+        picking?.let { k ->
+            TimelineScenePicker(
+                title = tr("Partie %1\$d : ce que joue %2\$s", number, ui.rows.firstOrNull { it.key == k }?.name?.let(DefaultNames::shown) ?: k),
+                p = p,
+                current = part.sceneFor(k),
+                onPick = { scene -> actions.setPartScene(m.part, k, scene); close() },
+                onDismiss = close,
+            )
+        }
+        if (sheet && sheetUi != null) {
+            // F41-B (SEA-50): a long press gives the Morceau list's sheet, Renommer and Insérer après included.
+            PartSheet(
+                sheetUi, onIntent = { actions.partIntent(m.part, it); if (it == PartIntent.EditAll) { close(); editAllOf(ui, m.part, actions, key) } },
+                close = { sheet = false; if (renaming == null && !inserting) close() },
+                more = timelinePartMore(
+                    p, m.part, actions, rename = { sheet = false; renaming = part.scene }, copied = copied,
+                    insertAfter = { sheet = false; inserting = true },
+                    // The menu stays on the part it was opened on: a move there would leave the sheet on its neighbour.
+                    moves = false,
+                ),
+                project = p,
+            )
+        }
+        renaming?.let { scene ->
+            RenameSceneDialog(
+                scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
+                onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null; close() },
+                onDismiss = { renaming = null; close() }, pieceOf = pieceOfPart(p, scene),
+            )
+        }
+        if (inserting) {
+            TimelineScenePicker(
+                title = insertTitle(p, m.part), p = p, current = -1,
+                onPick = { scene -> actions.insertPart(m.part + 1, scene); close() },
+                onDismiss = close,
+            )
+        }
     }
 }
 

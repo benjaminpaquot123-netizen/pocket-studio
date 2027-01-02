@@ -1,6 +1,9 @@
 # REP-MUET-FAVORIS : rapport
 Branche `eq/rep-muet-favoris`, base `1ab1646bd9` + fusion de `7c9cd2c3adb3ae72f27c26d524bbb959fc3d2edc`. Dernier code : `0a4410d9f0b5895e1d377bd297ed636931954038`.
-**BLOQUÉ : un grave reste ouvert, dans un fichier hors de la fiche (`rhythm/RvmLiveMute.kt`). Voir « Ce qui bloque ».**
+**EN PAUSE depuis le 2027-01-02 (demande de Benjamin) : lot inachevé, reprise sur le mot « reprise » du chef.**
+- Le blocage est levé (le chef a autorisé `rhythm/RvmLiveMute.kt`) et corrigé : rouge `78b0da1987`, vert `99d3b6c015`, preuve commitée. La page Live suit maintenant la tranche de la piste audio gelée. Elle n'a pas de témoin « solo » : une piste en solo s'y voit aux autres colonnes, montrées coupées, comme pour une piste non gelée.
+- Vérifié sur cette correction : `RepMuetGelTest` (18), `C18t41LiveSoloTest`, `Tour3Zone1Test`, `Tour5AppProof4Test` : 31 tests, 0 rouge. Ensuite, `liveCutElsewhereBody` a été remise en forme sans changer la logique : ce code commité n'a PAS été rejoué (essai des voisins arrêté en route, sans résultat).
+- **Prochaine étape exacte** : rejouer `*RepMuet*`, `*Freeze*`, `*Gel*`, `*Live*`, `*ArchitectureRulesTest`, `*Tour3Zone1Test` ; puis garde-transverse, self-test du banc, capture de la page Live (piste gelée coupée, puis en solo) ; mettre ce rapport à jour (tout ce qui suit date d'avant cette correction, « Ce qui bloque » compris ; ajouter `RvmLiveMute.kt` à « fichiers: » et la paire rouge/vert) ; pré-vol avant relecture ; relecture neuve en dernier commit ; pré-vol ; « fini » au chef.
 État : 4 défauts ; 3 tentés ; 1 « déjà fait » pour ce qui s'affiche, partiel pour deux endroits hors de la fiche. Aucun texte neuf : `c18t_19.json` reste vide.
 
 tests: RepMuetGelTest, RepMuetStarsTest, RepMuetBrowserStarTest, RepMuetPieceNamesTest

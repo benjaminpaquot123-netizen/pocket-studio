@@ -125,3 +125,4 @@ filtre: p 26 P26NewRemixTest
 filtre: p 26 P26PadSoundCardTest
 filtre: p 26 P26TakeLineTest
 filtre: p 26 P26WizardGuideTest
+correction: 3ddf059ce04bea7dd6af778e9058e4598fdbaf07 durations of the package's new test classes, unstable tests noted

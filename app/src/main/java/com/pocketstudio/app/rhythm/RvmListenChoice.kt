@@ -1,9 +1,11 @@
 package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.Freeze
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.switchScene
+import com.pocketstudio.model.track
 
 // What is listened to: loop, part or song. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -72,6 +74,8 @@ internal fun RhythmViewModel.endSongFollow() {
     _sessionUi.value = SessionUi()
     // The scene playing goes on by itself: song curves and song clips wait for the song.
     dropAloneEnd(); if (NativeEngine.isAvailable) NativeEngine.leaveSong()
+    // REP-GEL-1: the sound of a frozen instrument goes with the song: the instrument itself plays on, in the loop too.
+    Freeze.frozenIds(project.value).forEach { pushNotes(project.value.track(it).notes, it) }
 }
 
 /** Plays the song from its first part (or stops it); « ⟳ Partie » goes off (the song was asked for). */

@@ -763,7 +763,7 @@ data class PadLayer(
          */
         fun cleaned(layers: List<PadLayer>): List<PadLayer> {
             val out = ArrayList<PadLayer>()
-            for (l in layers.filter { it.isSafe }.map { it.copy(name = it.name.takeWhole(40), from = it.from.coerceIn(FROM_RANGE)) }.sortedBy { it.from }) {
+            for (l in layers.filter { it.isSafe }.map { it.copy(name = DefaultNames.fitted(it.name, PadSample.MAX_NAME), from = it.from.coerceIn(FROM_RANGE)) }.sortedBy { it.from }) {
                 if (out.size >= MAX) break
                 val from = maxOf(l.from, (out.lastOrNull()?.from ?: FROM_RANGE.first - 1) + 1)
                 if (from <= FROM_RANGE.last) out += l.copy(from = from)

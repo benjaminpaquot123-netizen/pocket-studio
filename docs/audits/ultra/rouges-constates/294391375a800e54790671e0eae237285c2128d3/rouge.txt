@@ -1,0 +1,3 @@
+parent: c43bfa26831dd49a592c6a24d1d8b9702d5f7929
+test: RepGelPadWordsTest#aVoiceTakenOnAPadSaysItsPage, RepGelPadWordsTest#aPiecesBadgeSaysThePageOnEveryPage, RepGelPadWordsTest#aPadBroughtUpToDateOrLeftIsSaidByItsPage, RepGelPadWordsTest#aPieceSentToAPadSaysItsPageAndItsNumber
+rejoué : 2027-01-01, arbre propre à c43bfa26831dd49a592c6a24d1d8b9702d5f7929 (le commit « rouge: »), gradle-file.sh, la classe entière : 4 tests, 4 rouges, org.junit.ComparisonFailure: expected:<...rise est sur le pad [A]4.> but was:<...rise est sur le pad []4.>

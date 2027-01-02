@@ -1,0 +1,3 @@
+parent: 8f3791f81176bc9dc12f3d10b3328a9c690bbb12
+test: RepGelTwinKeysTest#inTheAcidsCellEachKeyIsWritten, RepGelTwinKeysTest#inTheLivesTakeEachKeyIsWritten, RepGelTwinKeysTest#inTheAcidsCellEachMidiKeyIsWritten, RepGelTwinKeysTest#inTheLivesTakeEachMidiKeyIsWritten
+rejoué : 2027-01-01, arbre propre à 8f3791f81176bc9dc12f3d10b3328a9c690bbb12 (le commit « rouge: »), gradle-file.sh, la classe entière : 5 tests, 4 rouges, java.lang.AssertionError: expected:<[0, 2]> but was:<[2]>

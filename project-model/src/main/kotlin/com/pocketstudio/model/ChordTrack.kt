@@ -7,7 +7,8 @@ import kotlinx.serialization.Serializable
 /**
  * What one line of a scene played before its chords were changed ([Scene.chordStarts]): the [chords] it was on, and its
  * [notes] (a track), its [acid] steps (the 303, up to the last one written) or its [hits] (the 808's pad); the 303 and
- * the pad loop over [length] steps.
+ * the pad loop over [length] steps. A track left out of the chords since keeps in [left] the ones it was on then
+ * ([ChordTrack.withFollow]).
  */
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
@@ -18,6 +19,7 @@ data class ChordStart(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val acid: List<AcidStep> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val locked: Set<Int> = emptySet(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val hits: Map<Int, Hit> = emptyMap(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val left: List<Int> = emptyList(),
 )
 
 /**
@@ -114,12 +116,30 @@ object ChordTrack {
 
     /** [starts] without those of tracks gone (the others: [trackIds]) or that say no chord; itself when all are good. */
     internal fun startsOf(starts: Map<Int, ChordStart>, trackIds: Set<Int>): Map<Int, ChordStart> {
-        fun good(id: Int, s: ChordStart) = (id in trackIds || id in PAD_808..0) && s.chords.isNotEmpty() && clean(s.chords) === s.chords
+        fun good(id: Int, s: ChordStart) = (id in trackIds || id in PAD_808..0) && s.chords.isNotEmpty() && clean(s.chords) === s.chords && clean(s.left) === s.left
         return if (starts.all { (id, s) -> good(id, s) }) starts else starts.filter { (id, s) -> good(id, s) }
     }
 
     /** Whether the 303's steps follow the chords: the project's choice, else the assistant's songs do. */
     fun acidFollows(p: Project): Boolean = p.acidFollowChords ?: (p.style != null)
+
+    /**
+     * The lines of [p] that play in a part [chords] really changes and keep their notes there: a track that does not
+     * follow (the frozen ones and the risers apart), the 303 ([ACID]), the 808's pad when it says a line ([PAD_808]).
+     */
+    fun unmoved(p: Project, chords: Map<Int, List<Int>>): List<Int> {
+        val synced = p.syncScenes()
+        val changed = chords.filter { (i, wanted) ->
+            i in synced.allScenes.indices && wanted.isNotEmpty() && chordsOf(synced, i).withIndex().any { (bar, c) -> Math.floorMod(wanted[bar % wanted.size], 7) != c }
+        }.keys.map { synced.allScenes[it] }
+        if (changed.isEmpty()) return emptyList()
+        val tracks = synced.instrumentTracks.filter { t ->
+            !follows(synced, t) && !TrackRoles.isRiserName(t.name) && !Freeze.isFrozen(synced, t.id) && changed.any { clipOf(it, t.id)?.notes?.isNotEmpty() == true }
+        }.map { it.id }
+        val acid = !acidFollows(synced) && changed.any { s -> s.acid.steps.take(s.acid.length.coerceAtLeast(0)).any { it.gate } }
+        val bass = !follows808(synced) && changed.any { clip808(synced, it) != null }
+        return tracks + listOfNotNull(ACID.takeIf { acid }, PAD_808.takeIf { bass })
+    }
 
     /** The ids of the tracks that follow the chords ([ACID]: the 303). */
     fun followers(p: Project): Set<Int> =
@@ -128,12 +148,68 @@ object ChordTrack {
     /**
      * Track [id] ([ACID]: the 303) follows the chords ([on]) or keeps its notes as written. One that
      * starts to follow where chords are already written joins them, from the chords it plays
-     * ([joined]): the next change then moves it from where it really is.
+     * ([joined]): the next change then moves it from where it really is. A track unticked remembers the chords it was
+     * on, so that ticked again it takes up from there, as it was left ([back]).
      */
     fun withFollow(p: Project, id: Int, on: Boolean): Project {
         val was = if (id == ACID) acidFollows(p) else follows(p, p.track(id))
         val q = if (id == ACID) p.copy(acidFollowChords = on) else p.withTrack(p.track(id).copy(followChords = on))
-        return if (on && !was && (id == ACID || !Freeze.isFrozen(p, id))) joined(p, q, id) else q
+        return when {
+            on == was -> q
+            !on -> leftOut(p, q, id)
+            id == ACID || !Freeze.isFrozen(p, id) -> back(q, id) ?: joined(p, q, id)
+            else -> q
+        }
+    }
+
+    /** [q] with the chords instrument track [id] of [p] is on kept in each scene where it plays ([ChordStart.left]). */
+    private fun leftOut(p: Project, q: Project, id: Int): Project {
+        if (id == ACID) return q
+        val synced = q.syncScenes()
+        return synced.showing(synced.allScenes.mapIndexed { i, s ->
+            val clip = clipOf(s, id)?.takeIf { it.notes.isNotEmpty() } ?: return@mapIndexed s
+            val on = clean(compact(chordsOf(p, i)))
+            val start = s.chordStarts[id] ?: ChordStart(on, notes = clip.copy(performance = NoteClip().performance))
+            s.copy(chordStarts = s.chordStarts + (id to start.copy(left = on)))
+        }, synced.scene)
+    }
+
+    /**
+     * [p] with track [id], ticked again, moved from the chords it was left on to the ones written now: a harmony, a bar
+     * changed by hand, an octave put there stay (S-59-2), and nothing moves when the chords are the same. One that
+     * doubled its bass then ([LinkedNotes]) doubles it again. Null when a scene it plays does not say what it was on.
+     */
+    private fun back(p: Project, id: Int): Project? {
+        if (id == ACID) return null
+        val synced = p.syncScenes()
+        val scenes = synced.allScenes
+        fun plays(s: Scene, track: Int) = clipOf(s, track)?.notes?.isNotEmpty() == true
+        fun left(i: Int, track: Int) = scenes[i].chordStarts[track]?.left.orEmpty().let { l -> if (l.isEmpty()) null else List(bars(synced, i)) { l[it % l.size] } }
+        if (scenes.indices.any { plays(scenes[it], id) && left(it, id) == null }) return null
+        val now = scenes.indices.map { chordsOf(synced, it) }
+        // The bass it doubled when it was left out, that bass put back on the same chords; and where that bass is, or would be, now.
+        val bass = synced.bassTrackIds().filter { it != id }.firstNotNullOfOrNull { b ->
+            val on = scenes.indices.map { i -> if (follows(synced, synced.track(b)) || !plays(scenes[i], b)) now[i] else left(i, b) ?: return@firstNotNullOfOrNull null }
+            fun at(chords: (Int) -> List<Int>) = scenes.mapIndexed { i, s -> movedFromStart(synced, s, setOf(b), on[i], chords(i)) }
+            val then = synced.showing(at { left(it, id) ?: on[it] }, synced.scene)
+            at { now[it] }.takeIf { LinkedNotes.followers(then, b).any { it.id == id } }?.map { clipOf(it, b) }
+        }
+        val sub = (DefaultNames.french(synced.track(id).name) ?: synced.track(id).name) == StarterWizard.SUB_TRACK
+        return synced.showing(scenes.mapIndexed { i, s ->
+            val from = left(i, id) ?: return@mapIndexed s
+            val moved = if (from == now[i] || s.chords.isEmpty()) s else movedFromStart(synced, s, setOf(id), from, now[i]).let { m ->
+                val own = clipOf(m, id) ?: return@let m
+                val lead = bass?.get(i) ?: return@let m
+                withClip(m, id, (if (sub) lead.copy(notes = StarterWizard.subNotes(lead.notes), hidden = StarterWizard.subNotes(lead.hidden)) else lead)
+                    .copy(performance = own.performance).sanitized())
+            }
+            moved.copy(chordStarts = moved.chordStarts.mapNotNull { (track, st) ->
+                if (track != id) track to st
+                // Put there when it was left out, and nothing moved since: it says nothing.
+                else if (from == now[i] && st.notes?.copy(performance = NoteClip().performance) == clipOf(moved, id)?.copy(performance = NoteClip().performance)) null
+                else track to st.copy(left = emptyList())
+            }.toMap())
+        }, synced.scene)
     }
 
     /**
@@ -493,7 +569,6 @@ object ChordTrack {
     fun withChordsOf(p: Project, chords: Map<Int, List<Int>>, followers: Set<Int> = followers(p)): Project {
         val synced = p.syncScenes()
         val list = synced.allScenes.toMutableList()
-        val copies = HashSet<Int>()
         for ((scene, wanted) in chords) {
             if (scene !in list.indices || wanted.isEmpty()) continue
             val bars = bars(synced, scene)
@@ -502,12 +577,40 @@ object ChordTrack {
             val before = list[scene]
             val s = movedFromStart(synced, before, followers, old, new)
             list[scene] = (if (follows808(synced)) moved808FromStart(synced, s, s.stepsFor(synced.stepsPerBar), old, new) else s).copy(chords = clean(compact(new)))
-            if (follows808(synced)) barCopies(synced, scene).filter { (copy, _) -> copy !in chords && copies.add(copy) }.forEach { (copy, bar) ->
-                val at = listOf(Math.floorMod(bar, bars))
-                list[copy] = moved808FromStart(synced, list[copy], synced.stepsPerBar, at.map { old[it] }, at.map { new[it] })
+        }
+        return withCopiesMoved(synced, synced.showing(relinked(synced, list, followers), synced.scene), chords)
+    }
+
+    /**
+     * [after] ([before] on [chords]) with the 808 of the crashes and the fills on the chord their part now plays at their
+     * bar. Parts that share one and now want different notes get one each (S-59-1): the first keeps the scene, each
+     * other result goes in a new one, as long as there is room for a scene ([Scene.MAX]).
+     */
+    private fun withCopiesMoved(before: Project, after: Project, chords: Map<Int, List<Int>>): Project {
+        if (!follows808(before)) return after
+        var out = after
+        for ((copy, parts) in barCopies(before).filterKeys { it !in chords }) {
+            if (parts.none { !chords[before.song[it].scene].isNullOrEmpty() }) continue
+            val moves = parts.groupBy { i ->
+                val part = before.song[i]
+                val old = chordsOf(before, part.scene)
+                val bar = Math.floorMod(hostBar(part, SongPart.DRUMS), old.size)
+                val new = chords[part.scene].orEmpty().let { if (it.isEmpty()) old[bar] else Math.floorMod(it[bar % it.size], 7) }
+                moved808FromStart(before, before.allScenes[copy], before.stepsPerBar, listOf(old[bar]), listOf(new))
+            }.entries.groupBy { it.key.drums }.values
+            moves.forEachIndexed { n, same ->
+                val moved = same.first().key
+                val slot = if (n == 0) copy else out.allScenes.size
+                if (slot >= Scene.MAX) return@forEachIndexed
+                if (n > 0) {
+                    val users = same.flatMap { it.value }.toSet()
+                    out = out.copyScene(copy, slot, moved.label)
+                    out = out.copy(song = out.song.mapIndexed { i, part -> if (i in users) part.copy(play = part.play + (SongPart.DRUMS to slot)) else part })
+                }
+                out = out.editScene(slot) { it.copy(drums = moved.drums, chordStarts = moved.chordStarts) }
             }
         }
-        return synced.showing(relinked(synced, list, followers), synced.scene)
+        return out
     }
 
     /** The notes of the tracks [ids] of scene [s] moved from chords [old] to [new]. */
@@ -603,10 +706,10 @@ object ChordTrack {
         return out
     }
 
-    /** The crashes and fills played for one bar of scene [scene]: their scene, and the bar of [scene] each stands for. */
-    private fun barCopies(p: Project, scene: Int): List<Pair<Int, Int>> = p.song.filter { it.scene == scene }.mapNotNull { part ->
-        part.play[SongPart.DRUMS]?.takeIf { p.allScenes.getOrNull(it)?.let(::isBarCopy) == true }?.let { it to hostBar(part, SongPart.DRUMS) }
-    }
+    /** The crashes and fills the song plays: their scene, and the parts of the song that play it. */
+    private fun barCopies(p: Project): Map<Int, List<Int>> = p.song.indices.groupBy { i ->
+        p.song[i].play[SongPart.DRUMS]?.takeIf { p.allScenes.getOrNull(it)?.let(::isBarCopy) == true } ?: -1
+    }.filterKeys { it >= 0 }
 
     /**
      * [scenes] ([before]'s, moved to new chords) with the Sub and the second bass that doubled a bass

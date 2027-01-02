@@ -1779,7 +1779,8 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         for ((role, spec, lane) in StarterWizard.layerLanes(style)) {
             if (role !in sounds) continue
             val pcm = read(com.pocketstudio.model.PackRefs.layer(spec, role, installed)) ?: continue
-            layers[lane] = keep(pcm, "${soundShown(role.title).takeWhole(38)} +")
+            // S-t17sons-3: saved in French, as every name of the app's: the pad says it in the language of the day.
+            layers[lane] = keep(pcm, "${role.title.takeWhole(38)} +")
         }
         val loop = style.loop?.let { spec ->
             val found = com.pocketstudio.model.PackRefs.resolve("${spec.pack}:${spec.sound}", installed) ?: return@let null

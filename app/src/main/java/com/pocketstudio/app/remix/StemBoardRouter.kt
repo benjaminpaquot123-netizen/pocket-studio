@@ -321,7 +321,7 @@ class StemBoardRouter(
                 if (!copy) alreadyOnLivePad(sel, p)?.let { (pad, name) ->
                     // T12-51: a second tap keeps « Voir » (and « Annuler ») of the piece the first one put there.
                     val landed = _state.value.landed?.takeIf { it.sel == sel && it.kind == Landing.Kind.PAD }
-                    say(tr("« %1\$s » est déjà sur le pad live %2\$d : pas de copie.", DefaultNames.shownSample(name), pad + 1))
+                    say(tr("« %1\$s » est déjà sur le pad %2\$s : pas de copie.", DefaultNames.shownSample(name), padSaid(pad)))
                     _state.update { it.copy(landed = landed) }
                     toSee = pad
                     return
@@ -443,8 +443,7 @@ class StemBoardRouter(
                     1 -> {
                         val pad = others.single()
                         val holds = DefaultNames.shownSample(p.live.at(pad)?.name.orEmpty())
-                        if (pad < LivePads.MAX) tr("Le pad live %1\$d : il tient maintenant « %2\$s », il n'est pas remplacé.", pad + 1, holds)
-                        else tr("Le pad %1\$s tient maintenant « %2\$s » : il n'est pas remplacé.", padSaid(pad), holds)
+                        tr("Le pad %1\$s tient maintenant « %2\$s » : il n'est pas remplacé.", padSaid(pad), holds)
                     }
                     else -> tr("Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.", others.joinToString(", ", transform = ::padSaid))
                 }
@@ -469,7 +468,6 @@ class StemBoardRouter(
                     val said = when {
                         done.isEmpty() -> null
                         done.size > 1 -> tr("Les pads live %s sont à jour.", done.joinToString(", ", transform = ::padSaid))
-                        done.single() < LivePads.MAX -> tr("Mis à jour : pad live %d.", done.single() + 1)
                         else -> tr("Mis à jour : pad %s.", padSaid(done.single()))
                     }
                     val old = (own - done.toSet()).takeIf { it.isNotEmpty() }
@@ -560,8 +558,8 @@ class StemBoardRouter(
         onLivePads[pad] = sel to host.project().live.at(pad)?.file.orEmpty()
     }
 
-    /** AIL-20: a live pad as its own screen calls it: « 5 » on page A, « B2 » on the pages after it. */
-    private fun padSaid(pad: Int): String = if (pad < LivePads.MAX) "${pad + 1}" else com.pocketstudio.app.padlive.padName(pad)
+    /** AIL-20, S-55-3: a live pad as its own screen calls it, page A included: « A5 », « B2 ». */
+    private fun padSaid(pad: Int): String = com.pocketstudio.app.padlive.padName(pad)
 
     /**
      * AIL-20: [pcm] over the sound of live pad [pad], of any page. False: this host has no way to a pad past page A (it
@@ -656,7 +654,7 @@ class StemBoardRouter(
         val label = StemRouting.stemLabel(sel.stem)
         val names = p.live.clips.mapNotNull { it?.name }
         val name = pieceName(sel, names) ?: StemRouting.nextName(names, french)
-        launchWork(tr("%1\$s vers le pad live %2\$d…", label, pad + 1), fits = sel.setId) {
+        launchWork(tr("%1\$s vers le pad %2\$s…", label, padSaid(pad)), fits = sel.setId) {
             var bpm = 0.0
             val pcm = cut(sel, fitted = true) { bpm = it } ?: return@launchWork null
             host.putOnLivePad(pcm, name, pad, bpm, colorOf(sel))
@@ -664,7 +662,7 @@ class StemBoardRouter(
             putOn(sel, pad)
             landed(sel, Landing(sel, kind, pad = if (kind == Landing.Kind.PAD) pad else -1), known)
             toSee = pad
-            tr("« %1\$s » est sur le pad live %2\$d.", DefaultNames.shownSample(name), pad + 1) + cutOnItsPad(pcm, bpm)
+            tr("« %1\$s » est sur le pad %2\$s.", DefaultNames.shownSample(name), padSaid(pad)) + cutOnItsPad(pcm, bpm)
         }
     }
 

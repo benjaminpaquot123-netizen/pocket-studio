@@ -136,10 +136,12 @@ internal fun RhythmViewModel.writePads(
         // S-20-3: said only of the pads heard there; those of a take replaced since wait in « Prises ».
         val on = project.value.takeIf { writing.replacedIn(it.liveTake) == false }
             ?.audioTracks?.firstOrNull { it.clip?.file == made.clip.file }?.name
-        val said = on?.takeIf { lost == null }?.let { tr("Les pads live de ta prise sont sur la piste audio « %s ».", it) }
+        // S-81-6: with the take's loss on screen too, next to it.
+        val said = on?.let { tr("Les pads live de ta prise sont sur la piste audio « %s ».", it) }
         // S-91-11: an old take pushed out by the ninth is said by its name, as everywhere else.
         val gone = takeForgotten(before, project.value)
-        if (gone != null) lose(listOfNotNull(said, gone).joinToString(" ")) else if (said != null) _notice.value = said
+        if (gone != null) lose(listOfNotNull(said, gone).joinToString(" "))
+        else if (said != null) { if (lost != null) lose(said) else _notice.value = said }
     }
 
 /** What to say of an old take on [before]'s audio tracks that [now]'s hold no more (S-91-11); null: all are kept. */

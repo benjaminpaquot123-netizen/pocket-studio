@@ -1,0 +1,22 @@
+fusion: 7a598d4daf3a1122a5d1fa3f1491d7dc363c9764
+branche: eq/p-41
+tete: b95ae6f9e02a67e56e95b155aca0a7ba42483da4
+relecture: docs/audits/ultra/p-41-relecture.md
+relu: 3a3f8b038f4213346492009c86ac1c7f5980ebdf
+filtres: *P41* *KeptSoundTest *T1804PageNamedTest *C18t07CopiePendantPriseTest *C18t02PassageFermeTest *TakeVaultTest
+paquet: 40 36 42 35 08 41 10 68 49 14 57
+selftest commun: docs/audits/ultra/portail/2027-01-01-p-40
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

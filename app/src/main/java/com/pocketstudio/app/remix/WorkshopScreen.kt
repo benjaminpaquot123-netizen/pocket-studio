@@ -71,7 +71,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.DefaultNames
-import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.PieceSong
 import com.pocketstudio.model.PieceUse
 import com.pocketstudio.model.SaveRefusal
@@ -324,17 +323,17 @@ private fun WorkshopFilter.label(): String = when (this) {
     else -> StemStore.label(Demucs.STEMS[stem!!])
 }
 
-/** W9: where a piece serves, in a word: « Pad 5 du Live » (« Pad B2 » past page A: the name Pad Live gives it, AIL-20), the song's part (« Morceau » without one), « Live ». */
+/** W9: where a piece serves, in a word: « Pad A5 du Live » (the name Pad Live gives it, AIL-20, S-55-3), the song's part (« Morceau » without one), « Live ». */
 @Composable
 internal fun PieceUse.label(): String = when (kind) {
-    PieceUse.PAD -> if (pad < LivePads.MAX) tr("Pad %d du Live", pad + 1) else tr("Pad %s", com.pocketstudio.app.padlive.padName(pad))
+    PieceUse.PAD -> tr("Pad %s du Live", com.pocketstudio.app.padlive.padName(pad))
     PieceUse.TRACK -> part.ifBlank { tr("Morceau") }
     else -> tr("Live")
 }
 
 /**
  * V2-124: everywhere [this] piece serves, the latest first; a place in another song than [open] says its name
- * (« Pad 5 du Live (Matin) »). [open] null: no song is open, each says its own. A song not known is not said.
+ * (« Pad A5 du Live (Matin) »). [open] null: no song is open, each says its own. A song not known is not said.
  */
 @Composable
 internal fun ShelfPiece.usesSaid(open: PieceSong?): String = uses.reversed().map { use ->

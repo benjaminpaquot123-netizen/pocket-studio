@@ -36,6 +36,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /** Lot T18-15, the workshop: V2-124 (whose song a piece serves in), V2-008 (the pads in sight), V2-048 (hold to carry). */
+// S-55-3 (REP-GEL): a Live pad is said by its page and number (« pad A1 »), no more « pad live 1 ».
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")
@@ -67,7 +68,7 @@ class T1815WorkshopTest {
         compose.setContent { PocketStudioTheme { WorkshopScreen(router, listOf(set), onClose = {}) } }
         // The open song needs no name; the others say theirs.
         compose.onNodeWithTag("workshop_badge_${piece.id}", useUnmergedTree = true).performScrollTo()
-            .assertTextEquals("Pad 2 du Live · Refrain (Matin) · Pad 5 du Live (Matin)")
+            .assertTextEquals("Pad A2 du Live · Refrain (Matin) · Pad A5 du Live (Matin)")
     }
 
     /** The app gives the workshop the board behind [beforePlay]. */
@@ -88,7 +89,7 @@ class T1815WorkshopTest {
         compose.setContent { PocketStudioTheme { WorkshopScreen(router.beforePlay {}, listOf(set), onClose = {}) } }
         // The open song needs no name; the others say theirs.
         compose.onNodeWithTag("workshop_badge_${piece.id}", useUnmergedTree = true).performScrollTo()
-            .assertTextEquals("Pad 2 du Live · Refrain (Matin) · Pad 5 du Live (Matin)")
+            .assertTextEquals("Pad A2 du Live · Refrain (Matin) · Pad A5 du Live (Matin)")
     }
 
     // --- V2-008 -----------------------------------------------------------------------------------

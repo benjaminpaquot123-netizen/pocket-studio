@@ -28,6 +28,7 @@ import org.junit.Test
  * step of a new audio track, what is said, what is refused, the phrases on free pads, the
  * listening and its play head. Each stand-in « put » is counted: one call is one undo step.
  */
+// S-55-3 (REP-GEL): a Live pad is said by its page and number (« pad A1 »), no more « pad live 1 ».
 class StemBoardRouterTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
 
@@ -154,7 +155,7 @@ class StemBoardRouterTest {
         assertEquals(((3 * 1_000_000 + 96_000) * 1e-7).toFloat(), pcm.data[0], 1e-6f)
         assertEquals(StemSelection(sel().setId, 3, 0, 24_000), edits.cuts.single())
         assertEquals("3:96000:24000:true", host.source!!.reads.single())
-        assertEquals("« Voix 1 » est sur le pad live 1.", r.state.value.message)
+        assertEquals("« Voix 1 » est sur le pad A1.", r.state.value.message)
         assertNull(r.state.value.busy)
         // The next one is « Voix 2 », on the next empty pad (SONS-08: another piece; the same one is not copied).
         r.send(sel(start = 200_000, end = 210_000), StemDestination.Pad())
@@ -174,7 +175,7 @@ class StemBoardRouterTest {
         r.send(sel(), StemDestination.Pad())
         r.send(sel(), StemDestination.Pad())
         assertEquals("one live pad, not a copy", 1, host.live.size)
-        assertEquals("« Voix 1 » est déjà sur le pad live 1 : pas de copie.", r.state.value.message)
+        assertEquals("« Voix 1 » est déjà sur le pad A1 : pas de copie.", r.state.value.message)
         // Several pieces, one already there: only the new one is placed.
         r.sendPieces(listOf(sel(), sel(start = 200_000, end = 210_000)), StemDestination.Pad())
         assertEquals(listOf(0, 1), host.live.map { it.third })
@@ -262,7 +263,7 @@ class StemBoardRouterTest {
         r.send(sel(), StemDestination.Live)
         assertEquals(2, host.live.single().third)
         assertTrue(host.cells.isEmpty())
-        assertEquals("« Voix 1 » est sur le pad live 3.", r.state.value.message)
+        assertEquals("« Voix 1 » est sur le pad A3.", r.state.value.message)
         // Once: the next piece goes as before.
         r.send(sel(), StemDestination.Live)
         assertEquals(1, host.cells.size)
@@ -300,7 +301,7 @@ class StemBoardRouterTest {
         r.send(sel(stem = 1), StemDestination.Live)
         assertEquals(3, host.live.single().third)
         assertEquals("Basse 3", host.live.single().second)
-        assertEquals("« Basse 3 » est sur le pad live 4.", r.state.value.message)
+        assertEquals("« Basse 3 » est sur le pad A4.", r.state.value.message)
         host.p = host.p.copy(live = LivePads(clips = List(LivePads.MAX) { LiveClip("l$it.wav", "x") }))
         r.send(sel(), StemDestination.Live)
         assertEquals(1, host.live.size)
@@ -524,6 +525,6 @@ class StemBoardRouterTest {
         assertEquals("one piece placed", 1, host.live.size)
         val said = r.state.value.message.orEmpty()
         assertEquals("one message, the placed one: $said", 1, said.lines().size)
-        assertTrue("never « rien n'a été posé » beside a placed piece: $said", "muet" !in said && "est sur le pad live" in said)
+        assertTrue("never « rien n'a été posé » beside a placed piece: $said", "muet" !in said && "est sur le pad A" in said)
     }
 }

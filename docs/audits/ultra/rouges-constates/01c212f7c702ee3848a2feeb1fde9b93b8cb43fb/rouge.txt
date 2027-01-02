@@ -1,0 +1,3 @@
+parent: 5b9a617ebe6a6083da6d116ff3e0c1dd6c732589
+test: RepGelKitNamesTest#aKitsNameIsWholeOnAnAudioTake, RepGelKitNamesTest#aKitsNameIsWholeOnALayer, RepGelKitNamesTest#aNameTooLongKeepsItsPad, RepGelKitNamesTest#aKitsNameIsWholeOnALivePad
+rejoué : 2027-01-01, arbre propre à 5b9a617ebe6a6083da6d116ff3e0c1dd6c732589 (le commit « rouge: »), gradle-file.sh, la classe entière : 5 tests, 4 rouges, org.junit.ComparisonFailure: expected:<...rie du dimanche · Ki[ck]> but was:<...rie du dimanche · Ki[]>

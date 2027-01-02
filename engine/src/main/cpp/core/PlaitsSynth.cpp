@@ -214,6 +214,23 @@ void PlaitsSynth::allNotesOff() {
     impl_->eventCount = 0;
 }
 
+void PlaitsSynth::drop() {
+    auto& im = *impl_;
+    allNotesOff();
+    for (auto& v : im.voices) {
+        if (v.level > 0.0f) {
+            // Plaits' models keep their strings and envelopes ringing inside: from new (its own buffer).
+            v.allocator.Init(v.buffer, sizeof(v.buffer));
+            v.dsp.Init(&v.allocator);
+        }
+        v.level = 0.0f;
+        v.note = -1;
+        v.fastRelease = v.retrigger = false;
+    }
+    std::fill(im.out, im.out + kBlock, 0.0f);
+    im.outPos = kBlock;
+}
+
 static_assert(std::atomic<uint32_t>::is_always_lock_free, "the noise generator's state must be lock-free on the audio thread");
 
 void PlaitsSynth::render(float* mono, int numFrames) {

@@ -1,0 +1,4 @@
+parent: 575e4e61858df2623acbe61fb13cbabe30539054
+test: P55CouleursTest#aPadKeepsItsColourInEveryLanguage
+rejoué : 2027-01-01, dépôt propre à 575e4e61858df2623acbe61fb13cbabe30539054, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) :
+- aPadKeepsItsColourInEveryLanguage : « java.lang.AssertionError: NL: pads whose colour changed expected:<[]> but was:<[Basse = Bas, Voix = Zang]> »

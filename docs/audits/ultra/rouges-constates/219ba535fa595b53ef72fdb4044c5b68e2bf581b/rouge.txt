@@ -1,0 +1,4 @@
+parent: 33a72f824093ec5bb025fcbeb23676795718deee
+test: P55FeuillesTest#aPartWithoutANamePlacedTwiceHasTwoSheetsToldApart
+rejoué : 2027-01-01, dépôt propre à 33a72f824093ec5bb025fcbeb23676795718deee, gradle-file.sh, la classe entière : 2 tests, 1 rouge(s) :
+- aPartWithoutANamePlacedTwiceHasTwoSheetsToldApart : « java.lang.AssertionError: the two sheets read the same. Actual: [Partie 1 · A, 1 mes., Fermer, Revient à plusieurs endroits du morceau (2). Modifier :, Celle-ci seulement, Toutes les 2, Fill à la fin, »

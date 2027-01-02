@@ -55,7 +55,7 @@ internal fun RhythmViewModel.selectSceneBody(index: Int) {
 /** Names scene [index] after a song section ("Refrain"; blank: back to its letter). One undo step. */
 internal fun RhythmViewModel.renameSceneBody(index: Int, label: String) {
     if (index !in project.value.allScenes.indices) return
-    session.edit { it.renameScene(index, label) }
+    session.edit("scene-name-${OneTouch.id(index)}") { it.renameScene(index, label) }
 }
 
 /** REV-73: whether scene [index] can be taken out (empty, not the only one, nothing names it). */
@@ -134,6 +134,8 @@ private fun RhythmViewModel.sayVoiceLeftOut(from: Int, to: Int) {
 
 /** Time signature [beats]/4: the drum loop keeps its number of bars (up to 64 steps). */
 internal fun RhythmViewModel.setBeatsPerBarBody(beats: Int) {
+    // S-78-3: a change of part the watch has not seen yet is followed first, or the edit would go to the part just left.
+    sceneHeard()
     session.edit { it.withBeatsPerBar(beats) }
     syncEngine()
     // C18-rythme-140: what waits for its turn was sent, and its swap armed, in the old metre.
@@ -159,7 +161,8 @@ internal fun RhythmViewModel.togglePartTrackBody(index: Int, key: String) {
     // T17-38: a touch on the song's drawing turns a track off without a sound to tell it: said, with « Annuler ».
     project.value.song.getOrNull(index)?.takeIf { project.value.song != before.song }?.let { part ->
         val name = if (key == SongPart.REMIX) project.value.remix.name.ifBlank { tr("Remix") } else liveColumnName(project.value, key)
-        val where = project.value.sceneTitle(part.scene)
+        // S-annuler-3: a part laid several times says which of its places.
+        val where = com.pocketstudio.app.session.partSaid(project.value, index)
         saidDone(if (part.plays(key)) tr("« %1\$s » rejoue dans « %2\$s ».", name, where) else tr("« %1\$s » ne joue plus dans « %2\$s ».", name, where))
     }
     // Playing the song: the part on now changes at once, the next one is sent again.

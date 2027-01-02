@@ -1,1 +1,9 @@
-{}
+{
+  "Place %1$d sur %2$d du morceau": "الموضع %1$d من %2$d في الأغنية",
+  "Choisis le son du pad %s et sa longueur, puis « Terminé ».": "اختر صوت الباد %s وطوله، ثم «تم».",
+  "Pad %s du Live": "باد حي %s",
+  "Pad %s du Live : qu'est-ce que tu mets dessus ?": "باد حي %s: ماذا تضع عليه؟",
+  "Déjà sur le pad %s : « %s ».": "الباد %s فيه «%s» بالفعل.",
+  "Pad %1$s : %2$s": "باد %1$s: %2$s",
+  "Pads du morceau": "بادات الأغنية"
+}

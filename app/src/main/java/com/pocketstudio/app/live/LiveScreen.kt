@@ -2009,7 +2009,7 @@ private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blin
 @Composable
 private fun tabLabel(t: LivePanelTab, sideBySide: Boolean = false): String = when (t) {
     LivePanelTab.Briques -> tr("Briques")
-    LivePanelTab.Pads -> tr("Pads")
+    LivePanelTab.Pads -> tr("Pads du morceau")
     LivePanelTab.Effets -> if (sideBySide) tr("Effets et 303") else tr("Effets")
     LivePanelTab.Notes -> tr("Notes")
     LivePanelTab.Acide -> tr("Acid 303")
@@ -2043,22 +2043,25 @@ private fun LiveDock(ui: LiveScreenUi, sideBySide: Boolean, choose: (LivePanelTa
         val measurer = androidx.compose.ui.text.rememberTextMeasurer()
         val density = androidx.compose.ui.platform.LocalDensity.current
         val labels = tabs.map { tabLabel(it, sideBySide) }
-        val words = remember(labels, maxWidth, density, labelStyle) {
+        // Null: no room for the words. S-live-1: « Pads du morceau » has a longer word than « Pads »: it takes the room it needs, the others share the rest.
+        val shares = remember(labels, maxWidth, density, labelStyle) {
             // Each tab's share of the dock (its padding, ⛶ and ︿ aside); the floor of WholeWordsAutoSize at this font size.
-            val tabW = with(density) { ((maxWidth - 8.dp - 96.dp) / tabs.size).toPx() }
+            val row = with(density) { (maxWidth - 8.dp - 96.dp).toPx() }
             val smallest = TAB_WORDS_MIN.value / (density.fontScale / 1.3f).coerceAtLeast(1f)
             // Tour 11, mo15: a name of two words (« Acid 303 ») may take two lines, so each word must fit, not the whole name.
-            maxWidth >= 300.dp && labels.all { l ->
-                l.split(' ').all { measurer.measure(it, labelStyle.copy(fontSize = smallest.sp), maxLines = 1, softWrap = false).size.width <= tabW }
+            val needs = labels.map { l ->
+                l.split(' ').maxOf { measurer.measure(it, labelStyle.copy(fontSize = smallest.sp), maxLines = 1, softWrap = false).size.width } + 1f
             }
+            if (maxWidth >= 300.dp) dockShares(needs, row) else null
         }
+        val words = shares != null
         Row(
             Modifier.fillMaxWidth().height(DOCK_HEIGHT).shadow(10.dp, shape).clip(shape).background(Neon.Surface)
                 .border(1.dp, Color.White.copy(alpha = 0.06f), shape).padding(horizontal = 4.dp).testTag("live_dock"),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            liveTabs(sideBySide).forEach { t ->
-                val label = tabLabel(t, sideBySide)
+            tabs.forEachIndexed { i, t ->
+                val label = labels[i]
                 val selected = t == LivePanelTab.Briques
                 // No 303 line in the project: its tab stays (its page says how to get one), greyed.
                 val idle = t == LivePanelTab.Acide && !ui.hasAcid
@@ -2068,8 +2071,10 @@ private fun LiveDock(ui: LiveScreenUi, sideBySide: Boolean, choose: (LivePanelTa
                     else -> Neon.TextPrimary
                 }
                 Column(
-                    Modifier.weight(1f).fillMaxHeight().padding(vertical = 4.dp).clip(RoundedCornerShape(14.dp))
-                        .clickable { choose(t) }.testTag("live_tab_${t.name}")
+                    Modifier.weight(shares?.get(i) ?: 1f).fillMaxHeight().padding(vertical = 4.dp)
+                        // S-live-1: no rounded corners here, they cut the first and last letters of a second line; the touch shows as a disc.
+                        .clickable(interactionSource = null, indication = androidx.compose.material3.ripple(bounded = false, radius = 28.dp)) { choose(t) }
+                        .testTag("live_tab_${t.name}")
                         .semantics(mergeDescendants = true) { this.selected = selected; if (!words) contentDescription = label },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
@@ -2092,6 +2097,18 @@ private fun LiveDock(ui: LiveScreenUi, sideBySide: Boolean, choose: (LivePanelTa
                 Icon(Icons.Filled.ExpandLess, contentDescription = tr("Déplier"))
             }
         }
+    }
+}
+
+/** Each tab's width in a [row] for the width its longest word [needs]: even, a longer word taking just what it needs; null when they do not fit. */
+private fun dockShares(needs: List<Float>, row: Float): List<Float>? {
+    if (needs.sum() > row) return null
+    val own = HashSet<Int>()
+    while (true) {
+        val even = (row - own.sumOf { needs[it].toDouble() }.toFloat()) / (needs.size - own.size).coerceAtLeast(1)
+        val longer = needs.indices.filter { it !in own && needs[it] > even }
+        if (longer.isEmpty()) return needs.indices.map { if (it in own) needs[it] else even }
+        own += longer
     }
 }
 

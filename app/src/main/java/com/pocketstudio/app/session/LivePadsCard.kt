@@ -165,7 +165,7 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
         }
         Text(
             if (ui.editing == null) tr("Touche un pad pour lancer son son, retouche-le pour l'arrêter. Tout reste calé sur le temps.")
-            else tr("Choisis le son du pad %d et sa longueur, puis « Terminé ».", ui.editing + 1),
+            else tr("Choisis le son du pad %s et sa longueur, puis « Terminé ».", com.pocketstudio.app.padlive.padName(ui.editing)),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -195,6 +195,8 @@ fun LivePadsCard(ui: LivePadsUi, actions: LivePadsActions) {
             }
         }
         ui.busy?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        // S-57-6: a pad recorded from this card shows it runs, and stops here, as in the full screen's chooser.
+        ui.recording?.let { RecordingRow(it, actions.stopRecord) }
         if (ui.editing == null) {
             Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { actions.edit(seen ?: 0) }, modifier = Modifier.weight(1f).fillMaxHeight().testTag("live_edit")) {
@@ -259,10 +261,26 @@ private fun LivePad(i: Int, clip: LiveClip?, beatsPerBar: Int, state: Int, selec
     }
 }
 
+/** The microphone records a pad: a red dot, the time, and « Arrêter ». */
+@Composable
+private fun RecordingRow(secs: Float, stop: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Neon.SurfaceHigh).padding(12.dp).testTag("live_card_recording"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(14.dp).clip(RoundedCornerShape(7.dp)).background(Neon.Red))
+        Text(
+            tr("Enregistrement… %s s", "%.1f".format(com.pocketstudio.model.i18n.I18n.lang.locale, secs)),
+            Modifier.padding(start = 10.dp).weight(1f), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary,
+        )
+        androidx.compose.material3.Button(onClick = stop, modifier = Modifier.testTag("live_card_stop")) { Text(tr("Arrêter")) }
+    }
+}
+
 @Composable
 private fun PadEditor(pad: Int, clip: LiveClip?, drumSounds: List<Pair<Int, String>>, actions: LivePadsActions, beatsPerBar: Int) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.testTag("live_editor")) {
-        Text(tr("Pad %1\$d : %2\$s", pad + 1, clip?.name?.let { com.pocketstudio.model.DefaultNames.shownSample(it) } ?: tr("vide")), style = MaterialTheme.typography.titleSmall)
+        Text(tr("Pad %1\$s : %2\$s", com.pocketstudio.app.padlive.padName(pad), clip?.name?.let { com.pocketstudio.model.DefaultNames.shownSample(it) } ?: tr("vide")), style = MaterialTheme.typography.titleSmall)
         Button(onClick = { actions.library(pad) }, modifier = Modifier.pressScale().fillMaxWidth().testTag("live_library")) {
             Icon(Icons.Filled.LibraryMusic, contentDescription = null)
             Text("  " + tr("Bibliothèque de sons"))

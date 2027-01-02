@@ -33,7 +33,13 @@ internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (Audi
     val clip = track.clip ?: return
     audioJob("$label…") {
         val pcm = withContext(Dispatchers.Default) { transform(padSamples.read(clip.file)) }
-        putEdited(track, clip, pcm, change)
+        // S-74-5: made on a recalled sound, the same edit is made on the sound it came from: the next « Recaler » starts there.
+        val made = { new: String ->
+            tempoFits.originOf(clip.file)?.let { o ->
+                tempoFits.madeFrom(new, TempoFits.Origin(o.bpm, { padSamples.native(new) }, { transform(o.read()) }))
+            } ?: Unit
+        }
+        putEdited(track, clip, pcm, made, change)
     }
 }
 
@@ -42,9 +48,10 @@ internal fun RhythmViewModel.editClipAudio(id: Int, label: String, change: (Audi
  * track as it is now: what was set meanwhile stays, a take chosen or sung meanwhile stays in
  * « Prises », a track emptied stays empty (C18-remix-129).
  */
-internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, change: (AudioClip) -> AudioClip) {
+internal suspend fun RhythmViewModel.putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, made: (String) -> Unit = {}, change: (AudioClip) -> AudioClip) {
     val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, source.name) }
     padSamples.register(prepared)
+    made(sample.file)
     val known = touched.otherTakes.map { it.file }.toSet()
     session.edit { p ->
         val t = p.audioTracks.firstOrNull { it.id == touched.id } ?: return@edit p
@@ -79,16 +86,23 @@ internal fun RhythmViewModel.realignTakeBody(id: Int) {
     // The stretch is the native library's (a test's command sink has none).
     if (!clip.offTempo(bpm) || !NativeEngine.isNative || _audioRecording.value != null) return
     val ratio = clip.bpm / bpm
+    // S-74-5: a take recalled before is stretched again from the sound it came from, never from the stretched one.
+    val origin = tempoFits.originOf(clip.file)
     // The offset of a stretched loop is already in the time heard ([AudioClip.afterCutStart]).
     val offsetRatio = if (clip.stretchedTo(bpm)) 1.0 else ratio
     // Never rounded up: part of a sample past its bars, a loop would count one step more ([AudioClip.steps]).
-    fun fitted(frames: Int): Long = kotlin.math.floor(frames * ratio + 1e-6).toLong()
+    fun fitted(frames: Int, from: Double): Long = kotlin.math.floor(frames * (from / bpm) + 1e-6).toLong()
     audioJob(tr("Recalage sur le tempo…")) {
-        val pcm = withContext(Dispatchers.Default) { padSamples.read(clip.file) }
-        val out = withContext(Dispatchers.Default) { NativeEngine.stretchPcm(pcm.data, pcm.channels, fitted(pcm.frames), pcm.sampleRate) }
+        // The origin's file may be gone (its undo steps left the history): the clip's own sound then.
+        val first = origin?.let { o -> withContext(Dispatchers.Default) { runCatching { o.read() }.getOrNull() } }
+        val pcm = first ?: withContext(Dispatchers.Default) { padSamples.read(clip.file) }
+        val read = if (first != null) origin.read else ({ padSamples.read(clip.file) })
+        val from = if (first != null) origin.bpm else clip.bpm
+        val out = withContext(Dispatchers.Default) { NativeEngine.stretchPcm(pcm.data, pcm.channels, fitted(pcm.frames, from), pcm.sampleRate) }
             ?: throw UserMessage(tr("Cette prise n'a pas pu être recalée (trop courte ou trop longue)."))
         AppLog.add("Piste audio ${id + 1} : recalée de ${clip.bpm.toInt()} à ${bpm.toInt()} BPM")
-        putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate)) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }
+        val made = { new: String -> tempoFits.madeFrom(new, TempoFits.Origin(from, { padSamples.native(new) }, read)) }
+        putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate), made) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }
     }
 }
 

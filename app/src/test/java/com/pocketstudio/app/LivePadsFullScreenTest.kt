@@ -113,7 +113,8 @@ class LivePadsFullScreenTest {
         compose.onNodeWithTag("live_full_pad_5").performClick()
         compose.onNodeWithTag("live_pads_full").assertIsDisplayed()
         // V1-213, acceptance: « Je lis un message sur un pad : il précise « pad du Live » ou « pad de Batterie ». » (was « Pad 6 : … »)
-        compose.onNodeWithText("Pad 6 du Live : qu'est-ce que tu mets dessus ?").assertIsDisplayed()
+        // S-55-3 (P-55) replaces « Pad 6 »: « Les messages sur un pad du Live me disent sa page et son numéro (« pad B3 ») ».
+        compose.onNodeWithText("Pad A6 du Live : qu'est-ce que tu mets dessus ?").assertIsDisplayed()
         compose.onNodeWithTag("live_chooser_settings").assertDoesNotExist()
         compose.onNodeWithTag("live_chooser_mine").performClick()
         compose.onNodeWithTag("live_pad_chooser").assertDoesNotExist()
@@ -132,7 +133,7 @@ class LivePadsFullScreenTest {
         compose.onNodeWithTag("live_pads_fullscreen").performClick()
         compose.onNodeWithTag("live_full_pad_0").performTouchInput { longClick() }
         // V1-213, acceptance: « Je lis un message sur un pad : il précise « pad du Live » ou « pad de Batterie ». » (was « Pad 1 : … »)
-        compose.onNodeWithText("Pad 1 du Live : qu'est-ce que tu mets dessus ?").assertIsDisplayed()
+        compose.onNodeWithText("Pad A1 du Live : qu'est-ce que tu mets dessus ?").assertIsDisplayed()
         compose.onNodeWithTag("live_chooser_settings").assertIsDisplayed()
         assertEquals(emptyList<String>(), calls)
         compose.onNodeWithTag("live_chooser_settings").performClick()

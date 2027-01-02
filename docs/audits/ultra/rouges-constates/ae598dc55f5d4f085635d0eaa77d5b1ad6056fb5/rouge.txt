@@ -1,0 +1,6 @@
+parent: 7baef57f47936a89601d0cae8bdc9f95037e574b
+test: P55GestesTest#aPartInSeveralPiecesMovedIsOneStep
+test: P55GestesTest#aPartInSeveralPiecesRenamedIsOneStep
+rejoué : 2027-01-01, dépôt propre à 7baef57f47936a89601d0cae8bdc9f95037e574b, gradle-file.sh, la classe entière : 3 tests, 2 rouge(s) :
+- aPartInSeveralPiecesMovedIsOneStep : « java.lang.AssertionError: one ↶ for the whole part expected:<[0, 1, 2, 3]> but was:<[0, 2, 3, 1]> »
+- aPartInSeveralPiecesRenamedIsOneStep : « java.lang.AssertionError: one ↶ for the whole part expected:<[, , ]> but was:<[, Pont 1, ]> »

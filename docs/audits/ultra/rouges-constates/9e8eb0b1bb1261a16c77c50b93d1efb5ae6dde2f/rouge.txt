@@ -1,0 +1,6 @@
+parent: cd41b4f9b90be12a9ca914b74011067b6826b9d8
+test: P55OngletPadsTest#theTabsWordsAreDrawnWholeOnASmallPhone
+test: P55OngletPadsTest#theTabsWordsAreDrawnWholeInBigText
+rejoué : 2027-01-01, code de l'appli identique à cd41b4f9b90be12a9ca914b74011067b6826b9d8 (le test joué puis commité tel quel), gradle-file.sh, la classe entière : 4 tests, 2 rouge(s) :
+- theTabsWordsAreDrawnWholeOnASmallPhone : « java.lang.AssertionError: the foot of the « m » at 149, its middle at 146 »
+- theTabsWordsAreDrawnWholeInBigText : « java.lang.AssertionError: the foot of the « m » at 155, its middle at 145 »

@@ -16,7 +16,6 @@
   "Tu écoutes sans le master : le fichier, lui, passera par le master.": "Słuchasz bez mastera: plik i tak przejdzie przez master.",
   "Pad %d de Batterie": "Pad %d (Perkusja)",
   "Pad %d du Live": "Pad live %d",
-  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "Pad live %d: co na nim położysz?",
   "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "Nagrane przy %1$s BPM, utwór ma %2$s BPM: już nie trafia równo w rytm.",
   "Recaler sur le tempo (%s BPM)": "Dopasuj do tempa (%s BPM)"
 }

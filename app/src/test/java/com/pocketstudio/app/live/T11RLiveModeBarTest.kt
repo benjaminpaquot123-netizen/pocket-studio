@@ -38,7 +38,8 @@ class T11RLiveModeBarTest {
             }
         }
         compose.waitForIdle()
-        val words = listOf("Briques", "Pads", "Effets", "Notes", "Acid 303")
+        // S-live-1 (P-55) replaces « Pads »: « Dans le Live, l'onglet « Pads » dit ce qu'il ouvre (« Pads du morceau »). »
+        val words = listOf("Briques", "Pads du morceau", "Effets", "Notes", "Acid 303")
         // Drawn as words in the dock (an icon with its name only said is not read).
         val dock = androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag("live_dock"))
         val shown = words.filter { compose.onAllNodes(androidx.compose.ui.test.hasText(it) and dock, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }

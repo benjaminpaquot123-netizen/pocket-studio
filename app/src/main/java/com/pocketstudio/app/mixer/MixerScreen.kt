@@ -268,6 +268,11 @@ fun MixerScreen(
                 masterCard.bringIntoView()
                 if (!com.pocketstudio.app.tuto.TutoHints.active && (songTracks == null || master.none { it.effect != com.pocketstudio.model.EffectType.NONE })) gainCard.bringIntoView()
             }
+            // S-16-3: the volume itself: in the master's card (two columns), or in its own card above it.
+            Where.MasterVolume -> {
+                masterCard.bringIntoView()
+                if (!com.pocketstudio.app.tuto.TutoHints.active) gainCard.bringIntoView()
+            }
             Where.Buses -> busesCard.bringIntoView()
             // Tour 9, T35: brought in by its foot, the card left « Avancé » cut in half under the tempo bar.
             Where.Export -> { exportCard.bringIntoView(); exportTitle.reveal() }
@@ -328,7 +333,7 @@ fun MixerScreen(
         // V1-122: the master's volume in sight as the Mix opens: right under the console, before the curves and a remix's
         // long stems; over the console on a page too short for the two.
         val gain: @Composable (Modifier) -> Unit = { m ->
-            if (oneColumn) NeonCard(m.bringIntoViewRequester(gainCard), accent = if (focus == Where.Master) Neon.Amber else Neon.Cyan) { MasterGain(masterDb, actions.setMasterDb) }
+            if (oneColumn) NeonCard(m.bringIntoViewRequester(gainCard), accent = if (focus == Where.Master || focus == Where.MasterVolume) Neon.Amber else Neon.Cyan) { MasterGain(masterDb, actions.setMasterDb) }
         }
         if (gainFirst) gain(Modifier.bringIntoViewRequester(pageTop))
         // Phase 36: the console first, every fader in sight; automation and « Ce qui joue » right under it.
@@ -347,7 +352,7 @@ fun MixerScreen(
     }
     val secondNow = androidx.compose.runtime.rememberUpdatedState<@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit> {
         // V1-122: the output first (right under its volume, or with it on top of the second column), the curves after it.
-        NeonCard(Modifier.bringIntoViewRequester(masterCard).spot("mixer_master"), accent = if (focus == Where.Master) Neon.Amber else Neon.Cyan) {
+        NeonCard(Modifier.bringIntoViewRequester(masterCard).spot("mixer_master"), accent = if (focus == Where.Master || (!oneColumn && focus == Where.MasterVolume)) Neon.Amber else Neon.Cyan) {
             SectionLabel(tr("Sortie générale"), help = Glossary.MASTER)
             if (!oneColumn) MasterGain(masterDb, actions.setMasterDb)
             // How loud it is, in a word and a number; the units are under « Détails » (MasterLoudnessPanel).
@@ -384,7 +389,8 @@ fun MixerScreen(
         )
         androidx.compose.foundation.layout.Box(Modifier.bringIntoViewRequester(busesCard)) { BusesCard(buses, actions) }
         ExportCard(export, actions, hasSong, Modifier.bringIntoViewRequester(exportCard),
-            target = TargetPick(target, styleLufs, freeLufs, styleName), stale = exportStale, stemSkips = stemSkips, title = exportTitle, pageShrinks = pageShrinks)
+            target = TargetPick(target, styleLufs, freeLufs, styleName), stale = exportStale, stemSkips = stemSkips, title = exportTitle, pageShrinks = pageShrinks,
+            returns = returnFiles(channels, automation.lanes, hasSong))
     }
     val firstPane = androidx.compose.runtime.remember {
         androidx.compose.runtime.movableContentWithReceiverOf<androidx.compose.foundation.layout.ColumnScope> { firstNow.value(this) }
@@ -917,6 +923,42 @@ private fun stemsHelp(format: ExportFormat, song: Boolean, bars: String, made: L
 }
 
 /**
+ * S-mix-2: the returns « Piste par piste » writes on their own (« sans les envois »), by name: the reverb and the echo that a
+ * strip's send or « Espace » feeds, or a curve on one of them (the export's rule, RvmReturnStems.kt, but for a layer's own send).
+ */
+private fun returnFiles(channels: List<Channel>, lanes: List<com.pocketstudio.model.AutomationLane>, song: Boolean): List<String> {
+    val target = com.pocketstudio.model.AutoTarget
+    val onSong = com.pocketstudio.model.AutomationLane.SONG
+    val space = 3  // « Espace » among the quick controls
+    // A curve along the song has the last word on its setting.
+    val drawn = lanes.filter { l -> l.mode == onSong && song && l.songValues.any { it != null } }.map { it.target }.toSet()
+    fun fed(bus: Int): Boolean {
+        val above = if (bus == 0) 0f else 0.5f
+        val strips = channels.withIndex().any { (ch, c) ->
+            ((c.sends.getOrNull(bus) ?: 0f) > 0f && com.pocketstudio.model.AutoTarget(target.SEND, ch, bus) !in drawn) ||
+                ((c.macros.getOrNull(space) ?: 0f) > above && target.macro(ch, space) !in drawn)
+        }
+        return strips || lanes.any { lane ->
+            val t = lane.target
+            val floor = when {
+                t.kind == target.SEND && t.slot == bus -> 0f
+                t.kind == target.MACRO && t.param == space -> above
+                t.kind == target.MACRO && t.param == target.MACRO_THROW_REVERB + bus -> 0.5f
+                t.kind == target.LIVE && t.param == target.LIVE_THROW_REVERB + bus -> 0.5f
+                else -> return@any false
+            }
+            val curves = when (lane.mode) {
+                onSong -> listOf(lane.songValues)
+                com.pocketstudio.model.AutomationLane.PER_SCENE -> lane.sceneValues.values.toList()
+                else -> listOf(lane.values)
+            }
+            curves.any { points -> points.any { it != null && it > floor } }
+        }
+    }
+    return listOfNotNull(tr("Réverbe").takeIf { fed(0) }, tr("Écho").takeIf { fed(1) })
+}
+
+/**
  * Lot REP-MIX, T12-43: the file's bits before and after « Piste par piste » was last turned on or off, null when they
  * stayed the same or when another choice was made since (lot REP-T17-MIX: any choice, not only one that changes them).
  */
@@ -958,6 +1000,8 @@ internal fun ExportCard(
     title: WholeTitle = androidx.compose.runtime.remember { WholeTitle() },
     /** SEA-39: how many times the page got shorter (the Guide's panel opened): « Annuler » comes back into view. */
     pageShrinks: Int = 0,
+    /** S-mix-2: the reverb's and the echo's own files, by name, made with « sans les envois ». */
+    returns: List<String> = emptyList(),
 ) {
     val chipColors = pillColors(Neon.Acid)
     NeonCard(modifier, accent = Neon.Acid) {
@@ -1035,7 +1079,10 @@ internal fun ExportCard(
         if (plain == ExportWhat.Loop) loopLength()
         val stemLines = @Composable {
             Text(
-                stemsHelp(export.format, hasSong, bars, (stemSkips as? com.pocketstudio.app.rhythm.StemPlan)?.made, export.pro),
+                stemsHelp(
+                    export.format, hasSong, bars,
+                    (stemSkips as? com.pocketstudio.app.rhythm.StemPlan)?.made?.let { if (it.isNotEmpty() && export.pro.stemsDry) it + returns else it }, export.pro,
+                ),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
             if (stemSkips.isNotEmpty()) Text(

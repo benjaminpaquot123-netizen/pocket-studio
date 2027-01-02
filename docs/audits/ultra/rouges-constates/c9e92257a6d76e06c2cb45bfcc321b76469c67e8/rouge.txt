@@ -1,0 +1,6 @@
+parent: 1cb8130831e1da50ea5c5165e53f3ec6f175dcdf
+test: P55OngletPadsTest#theTabSaysItOpensTheSongsPads
+test: P55OngletPadsTest#theStageBearsTheSameWords
+rejoué : 2027-01-01, dépôt propre à 1cb8130831e1da50ea5c5165e53f3ec6f175dcdf, gradle-file.sh, la classe entière : 2 tests, 2 rouge(s) :
+- theTabSaysItOpensTheSongsPads : « java.lang.AssertionError: the tab's words expected:<1> but was:<0> »
+- theStageBearsTheSameWords : « java.lang.AssertionError: the title expected:<1> but was:<0> »

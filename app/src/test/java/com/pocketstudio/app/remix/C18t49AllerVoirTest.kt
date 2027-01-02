@@ -183,7 +183,8 @@ class C18t49AllerVoirTest {
         val pad = livePadWithThePiece()
         tap("live_edit")
         assertTrue("the settings closed by themselves", shell.has("live_editor"))
-        val title = com.pocketstudio.model.i18n.tr("Pad %1\$d : %2\$s", pad + 1, "").trim()
+        // S-55-3 (P-55): « Les messages sur un pad du Live me disent sa page et son numéro (« pad B3 »), jamais « pad 19 » seul. »
+        val title = com.pocketstudio.model.i18n.tr("Pad %1\$s : %2\$s", com.pocketstudio.app.padlive.padName(pad), "").trim()
         assertTrue("the settings of another pad than ${pad + 1}", compose.onAllNodes(androidx.compose.ui.test.hasText(title, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         tap("live_done")
         val node = compose.onNodeWithTag("live_pad_$pad", useUnmergedTree = true).fetchSemanticsNode()

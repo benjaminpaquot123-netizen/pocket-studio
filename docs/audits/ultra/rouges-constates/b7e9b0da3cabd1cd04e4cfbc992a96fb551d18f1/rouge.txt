@@ -1,0 +1,6 @@
+parent: 8053e4fd26e80b1fee952ae39f4fcf66f661a3b8
+test: P55MixTest#trackByTrackNamesTheReverbAndEchoFiles
+test: P55MixTest#whoPlaysWhereLeavesOutATrackNotHeard
+rejoué : 2027-01-01, dépôt propre à 8053e4fd26e80b1fee952ae39f4fcf66f661a3b8, gradle-file.sh, la classe entière : 4 tests, 2 rouge(s) :
+- trackByTrackNamesTheReverbAndEchoFiles : « java.lang.AssertionError: Tu recevras un fichier WAV par piste, sur 4 mesures : Ma batterie. »
+- whoPlaysWhereLeavesOutATrackNotHeard : « java.lang.AssertionError: the voice is muted expected:<[Batterie]> but was:<[Batterie, Voix]> »

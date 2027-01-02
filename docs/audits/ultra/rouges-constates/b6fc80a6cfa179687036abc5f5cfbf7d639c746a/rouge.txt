@@ -1,0 +1,4 @@
+parent: c538815a8924d73db4b1ab3ce7cdfe1e95de886a
+test: P55RecalerTest#aSecondRecalerStretchesTheSoundAsRecorded
+rejoué : 2027-01-01, dépôt propre à c538815a8924d73db4b1ab3ce7cdfe1e95de886a, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) :
+- aSecondRecalerStretchesTheSoundAsRecorded : « java.lang.AssertionError: the sound given to each « Recaler » expected:<[230400, 230400]> but was:<[230400, 192000]> »

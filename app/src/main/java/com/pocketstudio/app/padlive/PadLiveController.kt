@@ -299,6 +299,7 @@ class PadLiveController(private val vm: RhythmViewModel) {
         val had = typing?.takeIf { it.pad == pad && it.file == clip.file }?.had ?: clip.name
         val kept = name.trim().take(PAD_NAME_MAX).ifEmpty { had }
         if (clip.name == kept) return
+        com.pocketstudio.app.session.PadLooks.renamed(clip, kept)
         vm.editLive(pad, "padlive-name-$pad") { it.copy(name = kept) }
     }
 
@@ -378,7 +379,7 @@ class PadLiveController(private val vm: RhythmViewModel) {
                 }
                 // C18-live-134: a sound put on the page while the pack was made is the user's: it stays.
                 fun mine(q: com.pocketstudio.model.Project, slot: Int): LiveClip? =
-                    q.live.at(PadLive.pad(page, slot))?.takeIf { it.file != p.live.at(PadLive.pad(page, slot))?.file }
+                    q.live.at(PadLive.pad(page, slot))?.takeIf { it != p.live.at(PadLive.pad(page, slot)) }
                 // The page's pads that sound stop: their sounds are being replaced.
                 val sounding = vm.padsSoundingNow()
                 // A « coup » ringing is cut: toggled, it was struck again and its new sound played (C18-live-98).

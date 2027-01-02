@@ -1,0 +1,4 @@
+parent: 3db09cb33e27f22e495c42edc3cf657056ac9c45
+test: P55DoigtPoseTest#aTouchBegunBeforeTheChangeGoesToItsPart
+rejoué : 2027-01-01, dépôt propre à 3db09cb33e27f22e495c42edc3cf657056ac9c45, gradle-file.sh, la classe entière : 3 tests, 1 rouge(s) :
+- aTouchBegunBeforeTheChangeGoesToItsPart : « java.lang.AssertionError: the hit is in the part it was begun on »

@@ -1,0 +1,4 @@
+parent: 35b20cb885dfc90e6767c8b3a6c4806705d75afe
+test: P44OldInstrumentTest#aTrackFrozenBeforeItsSoloIsStillUpToDate
+rejoué : 2027-01-01, sur 35b20cb885dfc90e6767c8b3a6c4806705d75afe (arbre de travail à part), gradle-file.sh, la classe entière : 4 tests, 1 rouge :
+- aTrackFrozenBeforeItsSoloIsStillUpToDate : « java.lang.AssertionError: to freeze again for nothing »

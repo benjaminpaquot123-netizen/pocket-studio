@@ -1,0 +1,4 @@
+parent: 363ccdc79d42d754a1e537513351148c69510921
+test: P44LibraryWordsTest#aNewChangeNotKeptIsNotTakenForTheOneRead
+rejoué : 2027-01-01, sur 363ccdc79d42d754a1e537513351148c69510921 (arbre de travail à part), gradle-file.sh, la classe entière : 4 tests, 1 rouge :
+- aNewChangeNotKeptIsNotTakenForTheOneRead : « java.lang.AssertionError: never said expected:<NOT_WRITTEN> but was:<null> »

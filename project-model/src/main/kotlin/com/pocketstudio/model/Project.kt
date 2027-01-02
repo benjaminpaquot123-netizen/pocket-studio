@@ -216,7 +216,7 @@ data class Project(
         voice808 = voice808.copy(kind = PadVoice.BASS_808).sanitized(),
         guide = guide.sanitized(),
         synthLayers = Layers.sanitize(synthLayers),
-    ).syncScenes().withMetreMemoryFitted().withFittedSampleRoots().withStemPadNames()
+    ).syncScenes().withMetreMemoryFitted().withFittedSampleRoots().withStemPadNames().withHiddenInstrumentsLeft()
 
     /** REV-98: pads cut from the remixed song by an older version (« Batterie Da Funk ») named as today (« Batterie · Da Funk »). */
     private fun withStemPadNames(): Project {
@@ -416,7 +416,7 @@ data class DrumPattern(
         val reach = maxOf(steps, lanes[lane].loopSteps(steps))
         val kept = lanes[lane].hits.filterKeys { it >= reach }
         val last = if (kept.isEmpty()) lanes.maxOf { l -> l.hits.keys.maxOrNull() ?: 0 } else 0
-        val leftOut = metreBefore?.takeIf { it.now == steps && last < it.steps }
+        val leftOut = metreBefore?.takeIf { it.now == steps && it.under.isEmpty() && last < it.steps }
         val end = when {
             last < reach -> reach
             leftOut != null -> leftOut.steps
@@ -1097,4 +1097,27 @@ data class Channel(
     // Without [fxMade], which changes nothing heard: a track frozen before it stays up to date (Freeze.signature reads this text).
     override fun toString(): String =
         "Channel(volume=$volume, pan=$pan, mute=$mute, solo=$solo, inserts=$inserts, sends=$sends, macros=$macros)"
+}
+
+/**
+ * S-82-5: a song saved when an instrument chosen over a sampled one left it underneath: never heard (the instrument wins),
+ * loaded all the same. It is let go, as a choice made today does; what is heard does not change, a frozen track stays up to date.
+ */
+private fun Project.withHiddenInstrumentsLeft(): Project {
+    fun left(engine: Int, instrument: InstrumentChoice?) = if (instrument != null && engine == InstrumentTrack.ENGINE_MULTI) InstrumentTrack.ENGINE_SYNTH else engine
+    fun left(layers: List<TrackLayer>) = layers.map { l -> l.copy(sound = l.sound.copy(engine = left(l.sound.engine, l.sound.instrument))) }
+    fun hides(engine: Int, instrument: InstrumentChoice?, layers: List<TrackLayer>) =
+        left(engine, instrument) != engine || layers.any { left(it.sound.engine, it.sound.instrument) != it.sound.engine }
+    if (!hides(synthEngine, instrument, synthLayers) && tracks.none { hides(it.engine, it.instrument, it.layers) }) return this
+    val done = copy(
+        synthEngine = left(synthEngine, instrument), synthLayers = left(synthLayers),
+        tracks = tracks.map { it.copy(engine = left(it.engine, it.instrument), layers = left(it.layers)) },
+    )
+    return done.copy(audioTracks = audioTracks.map { a ->
+        val from = a.frozenFrom ?: return@map a
+        // « Seule » turned since the freeze left it up to date too ([Freeze.isStale]).
+        val ch = InstrumentTrack.mixerChannel(from)
+        val turned = copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(solo = !c.solo) else c }))
+        if (a.frozenSignature == Freeze.signature(this, from) || a.frozenSignature == Freeze.signature(turned, from)) a.copy(frozenSignature = Freeze.signature(done, from)) else a
+    })
 }

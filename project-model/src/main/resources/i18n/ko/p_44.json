@@ -1,1 +1,7 @@
-{}
+{
+  "Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.": "마지막 테이크가 저장됐어요. 오디오 트랙의 “테이크”에 있어요.",
+  "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.": "소리 1개가 없어요: 더 이상 휴대폰에 없어요. 다시 골라 주세요.",
+  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "소리 %d개가 없어요: 더 이상 휴대폰에 없어요. 다시 골라 주세요.",
+  "Il manque un pad dans ta prise : pas assez de mémoire pour le charger.": "테이크에 패드 1개가 빠졌어요: 메모리가 부족해서 불러올 수 없어요.",
+  "Il manque %d pads dans ta prise : pas assez de mémoire pour les charger.": "테이크에 패드 %d개가 빠졌어요: 메모리가 부족해서 불러올 수 없어요."
+}

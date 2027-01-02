@@ -1,1 +1,7 @@
-{}
+{
+  "Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.": "你上一段录音已保留：它在对应音频轨的“录音”里。",
+  "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.": "少了一个声音：它已不在手机上。请重新选择。",
+  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "少了 %d 个声音：它们已不在手机上。请重新选择。",
+  "Il manque un pad dans ta prise : pas assez de mémoire pour le charger.": "你的录音里少了一个打击垫：内存不足，无法加载。",
+  "Il manque %d pads dans ta prise : pas assez de mémoire pour les charger.": "你的录音里少了 %d 个打击垫：内存不足，无法加载。"
+}

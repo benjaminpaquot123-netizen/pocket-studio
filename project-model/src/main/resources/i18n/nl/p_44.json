@@ -1,1 +1,7 @@
-{}
+{
+  "Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.": "Je laatste opname is bewaard: ze staat in ‘Opnames’ van het audiospoor.",
+  "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.": "Er ontbreekt een geluid: het staat niet meer op de telefoon. Kies het opnieuw.",
+  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "Er ontbreken %d geluiden: ze staan niet meer op de telefoon. Kies ze opnieuw.",
+  "Il manque un pad dans ta prise : pas assez de mémoire pour le charger.": "Er ontbreekt een pad in je opname: niet genoeg geheugen om hem te laden.",
+  "Il manque %d pads dans ta prise : pas assez de mémoire pour les charger.": "Er ontbreken %d pads in je opname: niet genoeg geheugen om ze te laden."
+}

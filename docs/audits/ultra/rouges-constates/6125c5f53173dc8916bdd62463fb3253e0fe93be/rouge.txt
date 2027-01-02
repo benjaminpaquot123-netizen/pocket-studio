@@ -1,0 +1,5 @@
+parent: 2a32181f61202c910d512b1721361da9f22e21ec
+test: P44OpeningTest#theTrackOfTheLivePadsIsSaidBesideTheOtherWords
+rejoué : 2027-01-01, sur 2a32181f61202c910d512b1721361da9f22e21ec (arbre de travail à part), gradle-file.sh, la classe entière : 15 tests, 2 rouges :
+- aPadTooBigForTheMemoryIsNotSaidUnreadable : « java.lang.AssertionError: said unreadable: Ta prise Live a été gardée : elle est dans le morceau (1 partie). Il manque un pad dans ta prise : son fichier est illisible. »
+- theTrackOfTheLivePadsIsSaidBesideTheOtherWords : « java.lang.AssertionError: where the pads are: Ta dernière prise a été gardée : elle est sur sa piste audio. Ta prise Live a été gardée : elle est dans le morceau (1 partie). »

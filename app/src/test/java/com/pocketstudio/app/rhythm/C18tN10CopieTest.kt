@@ -47,9 +47,15 @@ class C18tN10CopieTest {
         assertTrue("said: $said", "prises" in said && "2" in said && "pads" !in said)
     }
 
-    /** Control: the take playing is missing too, the sounds are to choose again. */
+    /**
+     * The take playing is missing too. Changed by P-44 (N-n10-1: « J'ouvre un morceau repris de sa copie où il manque un
+     * son et une ancienne prise : les deux me sont dits. »): it was [ProjectOpening.restoredNotice] alone.
+     */
     @Test
-    fun control_theSoundPlayingMissingIsSaidAsBefore() = assertEquals(ProjectOpening.restoredNotice(1), said("prise1.wav"))
+    fun control_theSoundPlayingMissingIsSaidAsBefore() = assertEquals(
+        "« Voix » était abîmé : il est revenu, repris de sa dernière sauvegarde. ${ProjectOpening.soundsGoneNotice(1)} ${ProjectOpening.takesGoneNotice(1)}",
+        said("prise1.wav"),
+    )
 
     /** Control: everything there, nothing is missing. */
     @Test

@@ -1,0 +1,4 @@
+parent: 6125c5f53173dc8916bdd62463fb3253e0fe93be
+test: P44OpeningTest#aPadTooBigForTheMemoryIsNotSaidUnreadable
+rejoué : 2027-01-01, sur 6125c5f53173dc8916bdd62463fb3253e0fe93be (arbre de travail à part), gradle-file.sh, la classe entière : 15 tests, 1 rouge :
+- aPadTooBigForTheMemoryIsNotSaidUnreadable : « java.lang.AssertionError: said unreadable: Ta prise Live a été gardée : elle est dans le morceau (1 partie). Il manque un pad dans ta prise : son fichier est illisible. Les pads live de ta prise sont sur la piste audio « Pads live ». »

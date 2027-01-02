@@ -1,0 +1,4 @@
+parent: f350a40ba418eb345554bdacfe70836dffdfe073
+test: P44OldInstrumentTest#theInstrumentSeenIsTheOnlyOneThatTakesRoom
+rejoué : 2027-01-01, sur f350a40ba418eb345554bdacfe70836dffdfe073 (arbre de travail à part), gradle-file.sh, la classe entière : 3 tests, 1 rouge :
+- theInstrumentSeenIsTheOnlyOneThatTakesRoom : « java.lang.AssertionError: a hidden instrument is still loaded expected:<[]> but was:<[grand-piano]> »

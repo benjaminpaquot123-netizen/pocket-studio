@@ -1,0 +1,5 @@
+parent: acd785288eaa2e6413bc979af527c29d406fd56f
+test: P44LibraryWordsTest#closedJustAsTheWordsComeTheyAreSaidNextTime
+rejoué : 2027-01-01, sur acd785288eaa2e6413bc979af527c29d406fd56f (arbre de travail à part), gradle-file.sh, la classe entière : 3 tests, 2 rouges :
+- closedJustAsTheWordsComeTheyAreSaidNextTime : « java.lang.AssertionError: never read, and never said again »
+- readThenTheAppKilledTheyAreNotSaidAgain : « java.lang.AssertionError: only the closing notes what was read »

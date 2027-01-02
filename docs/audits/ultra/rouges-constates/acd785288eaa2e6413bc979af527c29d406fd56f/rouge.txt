@@ -1,0 +1,4 @@
+parent: 98943b9aa6da11912fdf1e62f926c64d6b3315de
+test: P44PadSoundTest#myFileNamedLikeTheTranslationTicksNothing
+rejoué : 2027-01-01, sur 98943b9aa6da11912fdf1e62f926c64d6b3315de (arbre de travail à part), gradle-file.sh, la classe entière : 2 tests, 1 rouge :
+- myFileNamedLikeTheTranslationTicksNothing : « java.lang.AssertionError: expected:<-1> but was:<1> »

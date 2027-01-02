@@ -1,1 +1,7 @@
-{}
+{
+  "Ta dernière prise a été gardée : elle est dans « Prises » de sa piste audio.": "Twoje ostatnie nagranie zostało zachowane: jest w „Nagrania” swojej ścieżki audio.",
+  "Un son manque : il n'est plus sur le téléphone. Choisis-le à nouveau.": "Brakuje dźwięku: nie ma go już w telefonie. Wybierz go ponownie.",
+  "%d sons manquent : ils ne sont plus sur le téléphone. Choisis-les à nouveau.": "Brakujące dźwięki: %d. Nie ma ich już w telefonie. Wybierz je ponownie.",
+  "Il manque un pad dans ta prise : pas assez de mémoire pour le charger.": "W twoim nagraniu brakuje pada: za mało pamięci, żeby go wczytać.",
+  "Il manque %d pads dans ta prise : pas assez de mémoire pour les charger.": "Brakujące pady w twoim nagraniu: %d. Za mało pamięci, żeby je wczytać."
+}

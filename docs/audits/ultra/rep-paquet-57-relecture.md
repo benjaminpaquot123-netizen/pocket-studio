@@ -1,5 +1,34 @@
 # REP-PAQUET-57 : relecture neuve
-relu : 4d740805be0d89e20c31f76781552ff8c5f097b7
+relu : e96703634295b624ea1ffc53f5b753f4d6965bd3
+
+## Deuxième passe
+Suite `037f5a0216..68b59aa9cf` relue en entier : un texte hindi, une expression de test, le rapport, deux preuves.
+Puis `68b59aa9cf..e967036342` relue, sans rejeu : cette relecture commitée telle quelle, la ligne « chemin: » du point 7 et F58HindiSimpleTest dans « tests: » retirés du rapport, car `scripts/bench/rapport-zone.py` n'y accepte que des tests de `app/src/test` ; le point 7 reste dans le tableau et « corrige: ». Aucun code, texte d'appli ni test touché.
+
+### Rejeux
+rouge constaté : 61b5741a8ae2018fe5beb58b6e227bc46e3b4681 : rejoué sur 037f5a02168247ac5ed0c0c9b357e12457e7a0e2 : F58HindiSimpleTest, 1 test, 1 rouge ; hindiSimpleModeSaysTheseWordsInEverydayHindi dit « 1 texts: p_25: « वॉल्यूम » in « वॉल्यूम » (le volume) »
+rouge constaté : 1dd63d1bef7aa7e63f2c04352604150d791701a9 : rejoué sur 61b5741a8ae2018fe5beb58b6e227bc46e3b4681 : RepT17RetourRougesTest, 27 tests, 1 rouge ; t17_20_backFromTheLibraryGivesChangeTheSoundBack dit « T17-20 : « Changer le son » n'est plus celui du même pad (null) »
+
+Vert sur la branche (`68b59aa9cf`) : RepT17RetourRougesTest 27 tests, 0 rouge ; F58HindiSimpleTest 1 test, 0 rouge.
+
+### Ce que j'ai vérifié
+- **Point 6, cause** : `f7f2068615` fait dire à `libraryTarget` « le pad A1 » au lieu de « le pad live 1 ». Au rouge, l'assertion d'avant (« Changer le son » est revenu) passe ; seul le nom n'est plus reconnu (`null`). C'est bien le nom, pas un défaut de l'appli.
+- **Point 6, test** : une seule expression change. Elle exige maintenant la page et le numéro, donc plus que l'ancienne. La comparaison au retour n'a pas bougé ; elle refuse A10 pour A1. Dans la feuille, les deux textes de l'appli qui nomment un pad nomment celui qu'elle sert.
+- **Point 7, mot** : « आवाज़ का स्तर » (niveau du son) est du hindi courant, juste après « पूर्ववत: » (« Annulé : »). La clé « le volume » n'est demandée qu'à `RhythmViewModel.kt:3531`. Le mot reste distinct de « le son » (« ध्वनि ») et n'est pas « आवाज़ » seul, écarté par `a8c00fa9b8`. Le test F58 n'a pas été touché.
+- **Rapport** : parents, comptes des rouges et preuves jointes concordent avec mes rejeux. Le chemin du compteur, signalé en première passe, est corrigé. Aucun fichier de `scripts/` n'a changé dans cette passe.
+- **Fichiers** : tous dans la liste permise. Aucun secret ni e-mail dans les lignes ajoutées, aucun nom de modèle dans les fichiers ni les messages de commit.
+
+### Non rejoué
+Lus seulement dans les journaux locaux de l'auteur, qui disent la même chose que le rapport : les trois essais avec l'appli modifiée (pads A2, A10, B1 : rouge chaque fois, « pad A1 » attendu), `:project-model:test` en entier (2775 tests, 0 rouge), la garde transverse (48 classes, 757 tests, verte). Self-test : ni rejoué, ni relu.
+
+### Trouvailles
+| Gravité | Fichier:ligne | Constat |
+|---|---|---|
+| mineur | `project-model/src/main/resources/i18n/hi/p_25.json:6` | Ailleurs en hindi, le volume se dit « आवाज़ » tout court (`mixer.json:186`, « Volume ») ; seul le message d'annulation dit « आवाज़ का स्तर ». Compréhensible, et voulu pour ne pas se lire « le son » : rien à refaire. |
+| mineur | `docs/audits/ultra/rep-paquet-57-rapport.md`, « Deuxième passe » | Les essais A2, A10 et B1, le bilan de 2775 tests et la garde sont affirmés sans pièce jointe. |
+
+## Première passe (relecteur précédent, texte gardé)
+Première passe, lu : 4d740805be0d89e20c31f76781552ff8c5f097b7
 
 Base : `804451979531b6f71fbe21fdf537d43ebb83a0fd`. Deuxième passage : suite `2d7e21e172..4d740805be` relue (deux papiers, aucun code), les trois rouges rejoués, puis les quatre classes du lot sur la branche.
 

@@ -1,0 +1,3 @@
+parent: 61b5741a8ae2018fe5beb58b6e227bc46e3b4681
+test: RepT17RetourRougesTest#t17_20_backFromTheLibraryGivesChangeTheSoundBack
+rejoué : 2027-01-02, sur l'arbre de 61b5741a8ae2018fe5beb58b6e227bc46e3b4681 sans rien d'autre, gradle-file.sh --rerun, la classe entière : 27 tests, 1 rouge : « T17-20 : « Changer le son » n'est plus celui du même pad (null) » ; ce commit ne change que le test, l'appli n'avait pas de défaut

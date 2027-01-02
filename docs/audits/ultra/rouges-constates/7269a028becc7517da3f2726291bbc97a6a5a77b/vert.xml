@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65ArabicTempoTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T17:33:58.267Z" hostname="vm" time="15.287">
+  <properties/>
+  <testcase name="theChooserSaysEachTempoInOrder" classname="com.pocketstudio.app.tuto.P65ArabicTempoTest" time="9.201"/>
+  <testcase name="theStepsSayEachTempoInOrder" classname="com.pocketstudio.app.tuto.P65ArabicTempoTest" time="5.175"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P65ArabicTempoTest.theStepsSayEachTempoInOrder
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

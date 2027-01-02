@@ -1,1 +1,21 @@
-{}
+{
+  "Écoute le Drop 2 : le Drop revient après la pause, sans le « Rim ».": "ドロップ 2 を聴こう：休みのあと、ドロップが「リム」なしで戻る。",
+  "Écoute le Drop 2 : le Drop revient après la pause, sans le « toc ».": "ドロップ 2 を聴こう：休みのあと、ドロップが「コッ」なしで戻る。",
+  "Écoute le Drop 2 : le Drop revient après la pause, sans la ride.": "ドロップ 2 を聴こう：休みのあと、ドロップがライドなしで戻る。",
+  "Écoute le Drop 2 : le Drop revient après la pause, sans la percussion qui tourne.": "ドロップ 2 を聴こう：休みのあと、ドロップが回るパーカッションなしで戻る。",
+  "Écoute le Drop 2 : le Drop revient après la pause, sans le coup de métal de la piste Mélodie.": "ドロップ 2 を聴こう：休みのあと、ドロップがメロディトラックの金属の一撃なしで戻る。",
+  "Écoute le Drop 2 : le Drop revient après la pause, sans le zap.": "ドロップ 2 を聴こう：休みのあと、ドロップがzapなしで戻る。",
+  "Écoute le Drop 2 : le Drop revient après la pause, sans le clap.": "ドロップ 2 を聴こう：休みのあと、ドロップがクラップなしで戻る。",
+  "Écoute le Drop 2 : le Drop revient après la pause, sans le shaker.": "ドロップ 2 を聴こう：休みのあと、ドロップがシェイカーなしで戻る。",
+  "Écoute le Drop 2 : le Drop revient après la pause, sans la cloche.": "ドロップ 2 を聴こう：休みのあと、ドロップがベルなしで戻る。",
+  "Écoute la Montée : sans kick, le clap et les charleys avec la 303.": "ビルドアップを聴こう：キックなしで、303 とクラップとハイハット。",
+  "Écoute la Montée : sans kick, le clap avec la 303.": "ビルドアップを聴こう：キックなしで、303 とクラップ。",
+  "Écoute la Montée : sans kick, le clap, les charleys et le hoover.": "ビルドアップを聴こう：キックなしで、クラップとハイハットとフーバー。",
+  "Écoute la Montée : sans kick, le clap, les charleys et le stab.": "ビルドアップを聴こう：キックなしで、クラップとハイハットとスタブ。",
+  "Écoute la Montée : sans kick, la caisse claire et le hoover.": "ビルドアップを聴こう：キックなしで、スネアとフーバー。",
+  "Écoute la Montée : sans kick, le clap et les accords.": "ビルドアップを聴こう：キックなしで、クラップとコード。",
+  "À toi : règle le tempo sur 130 BPM, un peu plus vite qu'« Acid Tracks » de Phuture, le disque de 1987.": "あなたの番：テンポを 130 BPM にしよう。Phuture の 1987 年のレコード「Acid Tracks」より少し速い。",
+  "Suis la consigne du tuto.": "チュートリアルの指示に従おう。",
+  "plus doux que la musique en streaming": "ストリーミングの音楽より小さめ",
+  "La démo joue encore.": "デモはまだ再生中です。"
+}

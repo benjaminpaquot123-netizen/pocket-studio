@@ -1,0 +1,3 @@
+parent: 7c172a125d7876b0e5457119384578ab57be0bb1
+test: P65WholeWordsTest#noWordIsCutAtTheEndOfALine
+rejoué : 2027-01-01, arbre de travail au commit 7c172a125d7876b0e5457119384578ab57be0bb1, gradle-file.sh, la classe entière : 1 tests, 1 rouge(s) : noWordIsCutAtTheEndOfALine : « java.lang.AssertionError: 90 words cut: ZH_CN key at 1.3: 打|开 ZH_CN rumble_do at 1.3: 虚|线 ZH_CN pad_do at 1.3: 和|弦 ZH_CN lead_do at 1.3: 音|符 ZH_CN lev » ; vert.xml : la même classe rejouée après bf97e9f9897398e9b8f23ce11985a173942d114a

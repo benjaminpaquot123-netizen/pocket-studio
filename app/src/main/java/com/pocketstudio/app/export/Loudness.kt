@@ -29,7 +29,8 @@ object Loudness {
         lufs > -9.0 -> tr("très fort (les plateformes le baisseront)")
         lufs > -12.0 -> tr("fort, comme la musique de club")
         lufs > -16.0 -> tr("comme la musique en streaming (−14)")
-        lufs > -23.0 -> tr("assez doux")
+        // P-65, S-56-8: « assez doux » did not say against what, beside « comme la musique en streaming ».
+        lufs > -23.0 -> tr("plus doux que la musique en streaming")
         else -> tr("très doux : monte un peu le volume")
     }
 

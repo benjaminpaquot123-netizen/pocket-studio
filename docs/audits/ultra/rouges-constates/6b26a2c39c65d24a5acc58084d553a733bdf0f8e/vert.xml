@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.tuto.P65ChooserTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-01T17:44:14.936Z" hostname="vm" time="16.726">
+  <properties/>
+  <testcase name="thePageStaysWhereTheUserPutsIt" classname="com.pocketstudio.app.tuto.P65ChooserTest" time="8.986"/>
+  <testcase name="aFamilyTouchedShowsItsFirstStyle" classname="com.pocketstudio.app.tuto.P65ChooserTest" time="4.481"/>
+  <testcase name="aStyleIsInSightOnArrival" classname="com.pocketstudio.app.tuto.P65ChooserTest" time="1.813"/>
+  <system-out><![CDATA[BenchPristine: Compose's state pump revived before P65ChooserTest.aFamilyTouchedShowsItsFirstStyle
+BenchPristine: Compose's state pump revived before P65ChooserTest.aStyleIsInSightOnArrival
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

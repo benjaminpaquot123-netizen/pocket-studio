@@ -1,0 +1,6 @@
+parent: 47ac37fe748513ce58444c16d30b84ebeeea42fc
+test: P65CoursesTest#theMonteeHeardHasTheBricksTheUserKeeps
+test: P65CoursesTest#acidHousesTempoKeepsItsExplanationInPro
+test: P65CoursesTest#theDrop2HeardHasTheBricksTheUserKeeps
+test: P65CoursesTest#technosDrop2SaysWhatChanges
+rejoué : 2027-01-01, arbre de travail au commit 47ac37fe748513ce58444c16d30b84ebeeea42fc, gradle-file.sh, la classe entière : 7 tests, 4 rouge(s) : theMonteeHeardHasTheBricksTheUserKeeps, acidHousesTempoKeepsItsExplanationInPro, theDrop2HeardHasTheBricksTheUserKeeps, technosDrop2SaysWhatChanges : « java.lang.AssertionError: techno map_montee: heard only [kick, rumble, perc, bass], made only [] acid_techno map_montee: heard only [kick, bass], made » ; vert.xml : la même classe rejouée après 5306f4a09de7e8463232d7ab531cc6feefeb96a9

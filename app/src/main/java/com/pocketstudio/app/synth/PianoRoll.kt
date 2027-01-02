@@ -81,6 +81,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.liveRegion
@@ -2463,55 +2464,98 @@ private fun TutoNotesLeft(
         }
     }
     val where = com.pocketstudio.app.tuto.tutoRollWhere(trackName, bar, bars)
-    Row(
+    Box(
         Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
             .background((if (copy != null) Neon.Acid else Neon.Amber).copy(alpha = 0.12f))
             .then(if (copy == null) Modifier.clickable { com.pocketstudio.app.tuto.TutoHints.focusTouched = ++com.pocketstudio.app.tuto.TutoHints.focus } else Modifier)
             .padding(horizontal = 10.dp).testTag("tuto_notes_left"),
-        verticalAlignment = Alignment.CenterVertically,
+        contentAlignment = Alignment.CenterStart,
     ) {
-        // Tour 9 (D06): at a large font « Touche ici » beside the line cut it to « ↑ Encor… », the count unread. There it
-        // goes up beside the bar, and the count gets the whole width. Tour 9 T2: from 130 % on (it was « > 1.3 », and 130 %
-        // went « Encore 4 notes en p… »), and the count takes a second line when the width is not enough.
         val stacked = LocalDensity.current.fontScale >= 1.3f
-        val go = copy == null && (way != null || also != null) && left.isNotEmpty()
-        // Control seat Da-5 (tour 6): the line pointed away and the seat swiped ten times, never knowing a touch on the line
-        // brings the note into view: said on the line while it points away.
-        val goLabel: @Composable () -> Unit = {
-            Text(
-                tr("Touche ici"), style = MaterialTheme.typography.labelMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                color = Neon.OnAccent, maxLines = 1, softWrap = false,
-                modifier = Modifier.padding(start = 6.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp)).background(Neon.Amber)
-                    .padding(horizontal = 8.dp, vertical = 4.dp).testTag("tuto_notes_left_go"),
-            )
-        }
-        Column(Modifier.weight(1f)) {
+        // P-65, S-48-1: the line never moves under the finger, in any language and at any text size. The room of the count at
+        // its tallest (two lines, an arrow, « Touche ici ») and that of « Motif posé ! » with its button, under the
+        // widest bar of the loop (« 9/16 » may take one line less than « 10/16 »), are always kept, unseen.
+        Column(Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {}) {
             Row(Modifier.then(if (stacked) Modifier.heightIn(min = 34.dp) else Modifier), verticalAlignment = Alignment.CenterVertically) {
-                Text(where, style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("tuto_roll_where"))
-                if (stacked && go) goLabel()
+                Text(com.pocketstudio.app.tuto.tutoMotifDone().take(1), style = MaterialTheme.typography.labelSmall, maxLines = 1, modifier = Modifier.weight(1f))
+                if (stacked) TutoTouchHere(Modifier)
             }
-            Text(
-                if (copy != null) com.pocketstudio.app.tuto.tutoMotifDone()
-                else if (left.isEmpty() && strays > 0) com.pocketstudio.app.tuto.tutoNotesStray(strays)
-                else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(chordsLeft(left), way, also ?: further)
-                else com.pocketstudio.app.tuto.tutoNotesLeft(count, way, also ?: further),
-                style = MaterialTheme.typography.labelLarge,
-                color = if ((left.isEmpty() && strays == 0) || copy != null) Neon.Acid else Neon.Amber, maxLines = 2,
-                // Tour 11 (G2): at 130 % the count took one line, then two (« ↑ Encore 4… »), then one again: the grid moved
-                // under the finger as notes went in. Two lines kept from the start, the line never changes height.
-                minLines = if (stacked) 2 else 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                modifier = Modifier.testTag("tuto_notes_left_text"),
-            )
+            val tall = "↑↓←→ " + com.pocketstudio.app.tuto.tutoMotifDone()
+            // « minLines » as on the count itself: two lines kept that way measure taller than two lines written.
+            Text("$tall\n$tall", style = MaterialTheme.typography.labelLarge, minLines = 2, maxLines = 2)
         }
-        if (!stacked && go) goLabel()
-        if (copy != null) {
-            androidx.compose.material3.Button(
-                onClick = copy, modifier = Modifier.heightIn(min = 40.dp).testTag("tuto_roll_copy").then(com.pocketstudio.app.tuto.copyInSight()),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp),
-            ) {
-                Text(tr("Copier"), maxLines = 1, softWrap = false)
+        val name = com.pocketstudio.app.tuto.tutoRollWhere(trackName, bars, bars).removeSuffix(com.pocketstudio.app.tuto.tutoRollWhere(null, bars, bars))
+        val widest = name + com.pocketstudio.app.tuto.tutoRollWhere(null, bars, bars).replace(Regex("\\d"), "0")
+        TutoMotifDone(widest, null, Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {})
+        if (copy != null) TutoMotifDone(where, copy)
+        else Row(verticalAlignment = Alignment.CenterVertically) {
+            // Tour 9 (D06): at a large font « Touche ici » beside the line cut it to « ↑ Encor… », the count unread. There it
+            // goes up beside the bar, and the count gets the whole width. Tour 9 T2: from 130 % on (it was « > 1.3 », and 130 %
+            // went « Encore 4 notes en p… »), and the count takes a second line when the width is not enough.
+            val go = (way != null || also != null) && left.isNotEmpty()
+            Column(Modifier.weight(1f)) {
+                Row(Modifier.then(if (stacked) Modifier.heightIn(min = 34.dp) else Modifier), verticalAlignment = Alignment.CenterVertically) {
+                    Text(where, style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("tuto_roll_where"))
+                    if (stacked && go) TutoTouchHere(Modifier.testTag("tuto_notes_left_go"))
+                }
+                Text(
+                    if (left.isEmpty() && strays > 0) com.pocketstudio.app.tuto.tutoNotesStray(strays)
+                    else if (chords) com.pocketstudio.app.tuto.tutoChordsLeft(chordsLeft(left), way, also ?: further)
+                    else com.pocketstudio.app.tuto.tutoNotesLeft(count, way, also ?: further),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (left.isEmpty() && strays == 0) Neon.Acid else Neon.Amber, maxLines = 2,
+                    // Tour 11 (G2): at 130 % the count took one line, then two (« ↑ Encore 4… »), then one again: the grid moved
+                    // under the finger as notes went in. Two lines kept from the start, the line never changes height.
+                    minLines = if (stacked) 2 else 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("tuto_notes_left_text"),
+                )
             }
+            if (!stacked && go) TutoTouchHere(Modifier.testTag("tuto_notes_left_go"))
+        }
+    }
+}
+
+/**
+ * Control seat Da-5 (tour 6): the line pointed away and the seat swiped ten times, never knowing a touch on the line brings
+ * the note into view: said on the line while it points away.
+ */
+@Composable
+private fun TutoTouchHere(modifier: Modifier) = Text(
+    tr("Touche ici"), style = MaterialTheme.typography.labelMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+    color = Neon.OnAccent, maxLines = 1, softWrap = false,
+    modifier = Modifier.padding(start = 6.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp)).background(Neon.Amber)
+        .padding(horizontal = 8.dp, vertical = 4.dp).then(modifier),
+)
+
+/**
+ * P-65, S-48-1: the motif is in: where it is, « Motif posé ! », and the button under the name the step and the drum grid
+ * give it. The bar takes up to three lines (« Baixo · compasso 10/16 »
+ * lost its number on two), the words grow up to 130 % only, so the grid keeps its room. Without [copy], it is only
+ * the room it takes at its tallest.
+ */
+@Composable
+private fun TutoMotifDone(where: String, copy: (() -> Unit)?, modifier: Modifier = Modifier) {
+    val size = LocalDensity.current
+    androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides androidx.compose.ui.unit.Density(size.density, minOf(size.fontScale, 1.3f))) {
+        Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(where, style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary, maxLines = 3,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = if (copy != null) Modifier.testTag("tuto_roll_where") else Modifier)
+                Text(com.pocketstudio.app.tuto.tutoMotifDone(), style = MaterialTheme.typography.labelLarge, color = Neon.Acid, maxLines = 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = if (copy != null) Modifier.testTag("tuto_notes_left_text") else Modifier)
+            }
+            val room = Modifier.weight(1.4f, fill = false).padding(start = 6.dp)
+            val inside = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 2.dp)
+            val name: @Composable () -> Unit = {
+                Text(tr("Copier sur les mesures suivantes"), style = MaterialTheme.typography.labelLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
+            // The room alone is no button, not even a greyed one: that would swallow the touch on « Touche ici ».
+            if (copy == null) Box(room.heightIn(min = 48.dp).padding(inside), contentAlignment = Alignment.Center) { name() }
+            else androidx.compose.material3.Button(
+                onClick = copy, modifier = room.heightIn(min = 40.dp).testTag("tuto_roll_copy").then(com.pocketstudio.app.tuto.copyInSight()),
+                contentPadding = inside,
+            ) { name() }
         }
     }
 }

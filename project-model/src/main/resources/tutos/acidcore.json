@@ -197,17 +197,17 @@
         },
         {
           "id": "map_montee",
-          "text": "Écoute la Montée : le clap va de plus en plus vite, puis tout se tait un temps.",
-          "why": "La tension monte parce que tout s'accélère.",
+          "text": "Écoute la Montée : sans kick, le clap avec la 303.",
+          "why": "On retire le kick pour créer un manque.",
           "check": "listen",
-          "listen": "part:Montée"
+          "listen": "parts:clap,acid"
         },
         {
           "id": "map_drop2",
-          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, sans le clap.",
           "why": "Après le calme du Break, le même Drop paraît plus fort.",
           "check": "listen",
-          "listen": "part:Drop 2"
+          "listen": "parts:kick,open_hat,hat,acid"
         },
         {
           "id": "map_fin",

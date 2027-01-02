@@ -1,0 +1,3 @@
+parent: 8278bce13a364f884e04fe125d753cb331d1c16d
+test: P65GridLineTest#theJapaneseLineSaysToFollowTheStep
+rejoué : 2027-01-01, arbre de travail au commit 8278bce13a364f884e04fe125d753cb331d1c16d, gradle-file.sh, la classe entière : 4 tests, 1 rouge(s) : theJapaneseLineSaysToFollowTheStep : « java.lang.AssertionError: チュートリアルの指示に進もう。 » ; vert.xml : la même classe rejouée après 0ab0851bd72e9564e50f475dc2ee88aed48af637

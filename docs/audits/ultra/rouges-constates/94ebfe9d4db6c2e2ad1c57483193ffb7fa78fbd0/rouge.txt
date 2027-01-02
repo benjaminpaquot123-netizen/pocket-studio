@@ -1,0 +1,5 @@
+parent: 7269a028becc7517da3f2726291bbc97a6a5a77b
+test: P65CopyNameTest#theStepNamesTheButtonOfTheRoll
+test: P65CopyNameTest#theRollAndTheGridGiveTheSameName
+test: P65CopyNameTest#theNameIsWholeAndTheLineKeepsItsHeight
+rejoué : 2027-01-01, arbre de travail au commit 7269a028becc7517da3f2726291bbc97a6a5a77b, gradle-file.sh, la classe entière : 3 tests, 3 rouge(s) : theStepNamesTheButtonOfTheRoll, theRollAndTheGridGiveTheSameName, theNameIsWholeAndTheLineKeepsItsHeight : « org.junit.ComparisonFailure: org.junit.ComparisonFailure: the grid's name expected:<Copier[ sur les mesures suivantes]> but was:<Copier[]> » ; vert.xml : la même classe rejouée après 94ebfe9d4db6c2e2ad1c57483193ffb7fa78fbd0

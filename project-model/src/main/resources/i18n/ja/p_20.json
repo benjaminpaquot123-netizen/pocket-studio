@@ -1,1 +1,5 @@
-{}
+{
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "最後の行が空ではありません。減らすには、その行のパッドを空にしてください。",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "パッドは%1$d個より減らせません。パッド%2$sに音があります。",
+  "Joué à %d BPM : cet essai garde son tempo.": "%d BPMで演奏：この挑戦は始めたテンポのままです。"
+}

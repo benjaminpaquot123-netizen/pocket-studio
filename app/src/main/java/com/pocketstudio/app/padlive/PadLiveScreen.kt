@@ -57,6 +57,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -272,6 +273,19 @@ fun PadLiveScreen(
     val keptTake = LocalViewModelStoreOwner.current?.let { viewModel<KeptTakeUndo>(it) }
     val takeUndo = remember(keptTake) { keptTake?.again(ui) ?: TakeUndo() }
     LaunchedEffect(ui.takeDone, ui.played, ui.pads, ui.message, ui.canUndo, ui.tempoBpm, ui.song) { takeUndo.follow(ui) }
+    val atLeaving by androidx.compose.runtime.rememberUpdatedState(ui to actions)
+    DisposableEffect(keptTake) { onDispose { keptTake?.left(atLeaving.first) } }
+    // P-20, V2-260: a word read here is not said again when Pad Live opens later; the phone only turned, it stays.
+    val wordRead = remember { arrayOfNulls<String>(1) }
+    // That word gone, the same one said again is a new one.
+    LaunchedEffect(ui.message) { if (ui.message != wordRead[0]) wordRead[0] = null }
+    val activity = androidx.activity.compose.LocalActivity.current
+    DisposableEffect(Unit) {
+        onDispose {
+            val word = atLeaving.first.message
+            if (word != null && word == wordRead[0] && activity?.isChangingConfigurations != true) atLeaving.second.messageShown()
+        }
+    }
     LaunchedEffect(takeUndo.placing) {
         if (takeUndo.placing) {
             kotlinx.coroutines.delay(TAKE_PLACING_MS)
@@ -405,6 +419,7 @@ fun PadLiveScreen(
             if (!bannerOnly && offerShown) PackUndoLine(packOffer!!, close = if (overControls) packUndo::withdraw else null) { packUndo.drop(); actions.undo() }
             if (!bannerOnly && !offerShown) {
                 val said = if (ui.busy != null) null else ui.message ?: playSaid
+                androidx.compose.runtime.SideEffect { if (said != null) wordRead[0] = said }
                 val saidShown: () -> Unit = if (ui.message != null) actions.messageShown else ({ playSaid = null })
                 // LP-06, LP-54: with a performance just kept, the word is said in its band (two lines were written over the
                 // last row of pads), and the band stays.
@@ -471,7 +486,12 @@ fun PadLiveScreen(
                     more -> PADS_TOUCH_ROW * 4 + 8.dp * 3
                     else -> padsKept(LocalDensity.current.fontScale)
                 },
-                minTop = if (opened) EFFECTS_KEPT else if (ui.challenge != ChallengeUi.Off && more) CHALLENGE_KEPT else 0.dp,
+                minTop = when {
+                    opened -> EFFECTS_KEPT
+                    ui.challenge == ChallengeUi.Off -> 0.dp
+                    more -> CHALLENGE_KEPT
+                    else -> challengeKept(LocalDensity.current.fontScale)
+                },
                 roomy = roomy,
             )
         } else {
@@ -663,6 +683,9 @@ private val PADS_TOUCH_ROW = 48.dp
 
 /** T12-82: what the challenge keeps in sight then, its title and its close button (the rest scrolls). */
 private val CHALLENGE_KEPT = 58.dp
+
+/** S-15-2: « Plus » closed, what the challenge keeps in sight in a large text: the pads took its whole room at 200 %. */
+private fun challengeKept(fontScale: Float): Dp = CHALLENGE_KEPT * fontScale.coerceIn(1f, 2f)
 
 /**
  * Upright: the bar, the pages, the pads, then under them the effects or the challenge ([top]), « Plus » and the big red
@@ -1675,10 +1698,53 @@ internal object KeptPerf {
 internal class KeptTakeUndo : androidx.lifecycle.ViewModel() {
     private var kept = TakeUndo()
 
+    /** P-20: Pad Live as it was left while a take went to its place. */
+    private var left: PadLiveUi? = null
+
+    /** Pad Live is left on [ui]. */
+    fun left(ui: PadLiveUi) {
+        kept.follow(ui)
+        left = ui.takeIf { kept.placing }
+    }
+
     /** The take noted before Pad Live was left, as long as [ui] is still the song it was put in; else a new page. */
     fun again(ui: PadLiveUi): TakeUndo {
-        if (kept.what != null) kept.follow(ui)
-        if (kept.what == null || kept.placing) kept = TakeUndo()
+        if (kept.placing) arrived(ui) else if (kept.what != null) kept.follow(ui)
+        left = null
+        if (kept.what == null && !kept.placing) kept = TakeUndo()
         return kept
+    }
+
+    /**
+     * P-20, R-n12-padlive: the take left on its way is on its pad now, in its brick (its word was said elsewhere), or still
+     * on its way. Anything else changed meanwhile: « annuler » would take that back, not the take.
+     */
+    private fun arrived(ui: PadLiveUi) {
+        val from = left
+        when {
+            from == null || from.tempoBpm != ui.tempoBpm -> kept.stopPlacing()
+            // One pad changed, and not with the take as it was put: another sound, or the take's length since.
+            sameStep(from.song?.undoKey(), ui.song?.undoKey()) ->
+                if (from.pads == ui.pads || TakePut.on(ui.pads)) kept.follow(ui) else kept.stopPlacing()
+            ui.canUndo && from.pads == ui.pads && onlyABrickMore(from.song, ui.song) ->
+                kept.follow(
+                    PadLiveUi(
+                        pads = ui.pads, states = ui.states, page = ui.page, pack = ui.pack, playing = ui.playing, tempoBpm = ui.tempoBpm,
+                        beatsPerBar = ui.beatsPerBar, canUndo = true, played = ui.played, takeDone = ui.takeDone, perfSeconds = ui.perfSeconds,
+                        takeSeconds = ui.takeSeconds, reserved = ui.reserved,
+                        // In the words [TakeUndo.follow] knows a brick by: said on another screen, not here.
+                        message = tr("Ta prise est dans une brique du Live (Plus › Briques)."),
+                    ),
+                )
+            else -> kept.stopPlacing()
+        }
+    }
+
+    private fun onlyABrickMore(from: com.pocketstudio.model.Project?, now: com.pocketstudio.model.Project?): Boolean {
+        if (from == null || now == null) return false
+        fun clips(p: com.pocketstudio.model.Project) = p.audioTracks.mapNotNull { it.clip?.file }
+        // All else as it was (a brick writes its track, its strip and its scene).
+        val was = now.copy(audioTracks = from.audioTracks, mixer = from.mixer, scenes = from.scenes, live = from.live, livePadsPending = from.livePadsPending)
+        return (clips(now) - clips(from).toSet()).size == 1 && sameStep(from.undoKey(), was.undoKey())
     }
 }

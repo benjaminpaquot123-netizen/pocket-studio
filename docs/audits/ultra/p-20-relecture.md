@@ -35,3 +35,29 @@ rouge constaté : a7b56b62ae56315b11db9bbafcedf66f4bb9c0b6 : rejoué sur af12266
 rouge constaté : 35e7f1a240eef1addd67b4e72ede3fcab694e114 : rejoué sur c1e9fc70429e8830c7cb9f5799f6cf12e5f806a9 : 8 tests, 1 rouge, java.lang.AssertionError: 114, 114, 112 ms expected:<-1> but was:<0>
 
 Verdict : 0 bloquant, 0 grave
+
+## Relais du paquet 57 (relecture neuve de la fusion)
+
+Fusion lue : `50875b55ca80aa9c117deb0a6ceebede99d2f380`. Relecteur neuf, en lecture seule, sans rejouer de test. Son texte, tel quel (les sha courts d'avant la réfection des messages sont dans `docs/lots/PAQUET-57.md`, à contenu identique) :
+
+> **P-20**
+> Parents : db2024531fc9ba941cf4736e3dfacc8c6a984dac (lot) et f455b39889b251502d5be0b02eff262f2e1e5ee2 (p-23 ; avant 19879eebaa). Fusion : 50875b55ca80aa9c117deb0a6ceebede99d2f380 (405f1908e6).
+> Vérifié : un seul fichier touché des deux côtés, `padlive/PadLiveScreen.kt`. Les zones sont distinctes (plancher `hyphenStyle` vers l. 1215 ; annulation de la prise gardée) et les deux changements sont présents. Le message « Ta prise est dans une brique du Live… » est identique à ses trois endroits.
+> Bloquant : aucun. Grave : aucun.
+> Mineur (manque du lot, pas de la fusion) : `LivePadsActions.cut` (V1-140) n'est branché nulle part : `ui/AppRootLivePadsPage.kt:34`, `ui/AppRootLivePage.kt:53`, `ui/AppRootTabMorceau.kt:174`. Le rapport du lot le dit « partiel » et donne la ligne : `cut = rhythmVm::cutLive,` (la fonction existe, `rhythm/RhythmViewModel.kt:749`). En attendant, seul un coup encore en attente est repris.
+> Non vérifié : voir « commun ».
+> Verdict : 0 bloquant, 0 grave
+
+Ce qu'il dit de commun à tous les relais de son lot de lecture :
+
+> **Commun aux cinq**
+> - Le premier parent est bien la tête `origin/eq/<lot>`, et l'ordre de la pile est bon.
+> - `--remerge-diff` est vide : aucune fusion ne montre de conflit ni de retouche à la main.
+> - `scripts/bench/garde-classes.txt` est identique à celui de ce41f8d425 (68 lignes), aucune ligne perdue.
+> - i18n, 14 langues : aucune clé neuve en double ou contradictoire, aucune clé anglaise absente d'une autre langue, aucun texte retiré encore cité par le code ou les tutos.
+> - Noms entre « » dans les tutos : aucun nom sans clé i18n qui ne soit déjà dans ce41f8d425. Ce contrôle ne prouve pas que chaque bouton cité est encore à la même place.
+> - **Non vérifié, pour les cinq :** ni compilation ni test joué (Gradle interdit), rendu à l'écran non vu. Tests contre code : par recherche de textes et d'étiquettes, pas test par test.
+>
+> Les fichiers de code sont sous `/home/user/pocket-studio/app/src/main/java/com/pocketstudio/app/`.
+
+Verdict : 0 bloquant, 0 grave

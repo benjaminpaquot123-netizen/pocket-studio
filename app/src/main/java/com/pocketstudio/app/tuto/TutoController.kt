@@ -376,6 +376,9 @@ class TutoController(
             show(it)
         }
         own.launch { project.debounce(debounceMs).collect { look() } }
+        // P-11, S-n11-4: a button's line changed or taken back is forgotten at once: written again by hand, it is the user's
+        // (« Montre-moi »'s pictures do not count, the line comes back after them).
+        own.launch { project.collect { if (_ui.value?.demo == null && acidWritten?.line != heard(project.value.acid)) acidWritten = null } }
         // The dotted cells are the part's: read again when another part is shown (the screen reads them when the step
         // changes, and a part of the same length left the cells of the one before on its grid).
         own.launch {

@@ -80,11 +80,13 @@ internal fun LivePadSoundPick(
             } else libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
         }, failed = libraryVm::notice)
     }
-    val current = remember(kind, packsUi.installed, styleId, mine, now) {
+    val current = remember(kind, packsUi.installed, styleId, mine, now, recents) {
         now?.let { n ->
-            (com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId).flatMap { it.options } +
-                mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) })
-                .firstOrNull { o -> libraryName(o) == n || o.name.substringBefore(" · ") == n || o.name == n }?.ref
+            // S-76-4: as in the library, of several sounds of that name the one last put somewhere; a file of mine only by its own name.
+            val sounds = com.pocketstudio.app.library.libraryChoices(kind, packsUi.installed, styleId).flatMap { it.options }
+            val own = mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) }
+            com.pocketstudio.app.library.lastUsed((sounds + own).filter { o -> o.name.substringBefore(" · ") == n || o.name == n }, recents)
+                ?: com.pocketstudio.app.library.lastUsed(sounds.filter { o -> libraryName(o) == n }, recents)
         }
     }
     ScaledDialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {

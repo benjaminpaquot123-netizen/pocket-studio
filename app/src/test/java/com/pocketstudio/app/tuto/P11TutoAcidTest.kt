@@ -101,6 +101,12 @@ internal abstract class P11Tuto {
         return c
     }
 
+    /** The user writes while « Montre-moi » plays: the song comes back at once, [f] goes on it (as RvmGuide's endTutoDemoShown). */
+    protected fun touchDuringDemo(f: (Project) -> Project) {
+        flow.value = f(checkNotNull(before) { "no demonstration shown" })
+        before = null
+    }
+
     protected var shown: TutoController? = null
 
     protected fun open(c: TutoController?) {
@@ -303,6 +309,25 @@ internal class P11TutoAcidTest : P11Tuto() {
         assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
         touchWrite()
         assertEquals("the second touch invents", 1, random)
+    }
+
+    /** Notes written while « Montre-moi » plays are not written over when it ends: it says so, and goes on at the next touch. */
+    @Test
+    fun theNotesWrittenDuringShowMeAreWarnedOf() {
+        val c = at303("acid_house", TutoLevel.Facile)
+        open(c)
+        val line = asked(c)
+        assertTrue("witness: nothing to lose, it plays at once", c.showMe())
+        await("the demonstration shows") { flow.value.acid.steps.any { it.gate } }
+        touchDuringDemo(::mine)
+        val own = flow.value.acid
+        idle(10_000); settle()
+        assertNull("witness: the demonstration is over", c.u.demo)
+        assertEquals("written over without a word", own, flow.value.acid)
+        assertTrue("said: ${c.u.made}", "remplacée" in c.u.made.orEmpty())
+        c.showMe()
+        idle(10_000); settle()
+        assertEquals("the second touch goes on", line.steps.map { it.gate }, flow.value.acid.steps.map { it.gate })
     }
 
     /** All its cells locked, the button changed nothing: the line is still the user's, unlocked later. */

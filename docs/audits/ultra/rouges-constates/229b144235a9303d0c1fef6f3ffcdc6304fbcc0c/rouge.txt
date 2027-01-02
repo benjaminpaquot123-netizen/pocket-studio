@@ -1,0 +1,3 @@
+parent: d92e77f454f1bec0265478e48ceeca9599eb402e
+test: Bases#test_a_file_that_is_not_the_lot_s_to_write_is_refused
+rejoué : 2027-01-02, worktree détaché à d92e77f454f1bec0265478e48ceeca9599eb402e, fichier unittest joué par python3, la classe entière : 10 tests, 3 rouge(s) : « AssertionError: 'scripts/bench/portail-paquet.txt' not found in "z: decisions written outside docs/decisions/tour-9-z.md (docs/DECISIONS.md or another lot's file): docs/decisions/tour-9-autre.md : not merged." » ; vert.xml : la même classe sur 229b144235a9303d0c1fef6f3ffcdc6304fbcc0c

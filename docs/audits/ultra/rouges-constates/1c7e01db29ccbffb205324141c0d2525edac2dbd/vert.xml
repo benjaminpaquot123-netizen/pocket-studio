@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="test_live_bench_report" tests="2" failures="0" errors="0" skipped="0" timestamp="2027-01-02T04:35:28"><testcase classname="test_live_bench_report.LiveBenchReport" name="test_the_melody_alone_has_its_level_against_the_mix" time="0.029" /><testcase classname="test_live_bench_report.LiveBenchReport" name="test_without_a_lead_the_cell_says_so" time="0.026" /></testsuite>

@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="test_fusion_bases" tests="10" failures="8" errors="0" skipped="0" timestamp="2027-01-02T04:36:00"><testcase classname="test_fusion_bases.Bases" name="test_a_file_that_is_not_the_lot_s_to_write_is_refused" time="11.749"><failure message="AssertionError: 'scripts/bench/portail-paquet.txt' not found in &quot;z: decisions written outside docs/decisions/tour-9-z.md (docs/DECISIONS.md or another lot's file): docs/decisions/tour-9-autre.md : not merged.&quot;">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 212, in test_a_file_that_is_not_the_lot_s_to_write_is_refused
+    self.refused(*self.portal(), rel)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 147, in refused
+    self.assertIn(file, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 1174, in assertIn
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 732, in fail
+    raise self.failureException(msg)
+AssertionError: 'scripts/bench/portail-paquet.txt' not found in "z: decisions written outside docs/decisions/tour-9-z.md (docs/DECISIONS.md or another lot's file): docs/decisions/tour-9-autre.md : not merged."
+</failure></testcase><testcase classname="test_fusion_bases.Bases" name="test_a_file_that_is_not_the_lot_s_to_write_is_refused" time="12.911"><failure message="AssertionError: 'scripts/bench/portail-paquet.txt' not found in &quot;z: decisions written outside docs/decisions/tour-9-z.md (docs/DECISIONS.md or another lot's file): docs/decisions/tour-9-tiers.md : not merged.&quot;">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 212, in test_a_file_that_is_not_the_lot_s_to_write_is_refused
+    self.refused(*self.portal(), rel)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 147, in refused
+    self.assertIn(file, line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 1174, in assertIn
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 732, in fail
+    raise self.failureException(msg)
+AssertionError: 'scripts/bench/portail-paquet.txt' not found in "z: decisions written outside docs/decisions/tour-9-z.md (docs/DECISIONS.md or another lot's file): docs/decisions/tour-9-tiers.md : not merged."
+</failure></testcase><testcase classname="test_fusion_bases.Bases" name="test_a_lot_built_on_a_lot_that_entered_passes" time="0.908"><failure message="AssertionError: 3 != 0 : z: decisions written outside docs/decisions/tour-9-z.md (docs/DECISIONS.md or another lot's file): docs/decisions/tour-9-autre.md : not merged.">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 160, in test_a_lot_built_on_a_lot_that_entered_passes
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 907, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 900, in _baseAssertEqual
+    raise self.failureException(msg)
+AssertionError: 3 != 0 : z: decisions written outside docs/decisions/tour-9-z.md (docs/DECISIONS.md or another lot's file): docs/decisions/tour-9-autre.md : not merged.
+
+</failure></testcase><testcase classname="test_fusion_bases.Bases" name="test_a_lot_built_on_a_lot_that_entered_passes" time="1.797"><failure message="AssertionError: 3 != 0 : z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  commun.txt: not merged.">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 160, in test_a_lot_built_on_a_lot_that_entered_passes
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 907, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 900, in _baseAssertEqual
+    raise self.failureException(msg)
+AssertionError: 3 != 0 : z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  commun.txt: not merged.
+
+</failure></testcase><testcase classname="test_fusion_bases.Bases" name="test_a_plain_lot_passes" time="1.110" /><testcase classname="test_fusion_bases.Bases" name="test_code_changed_after_the_review_is_refused" time="7.473"><failure message="AssertionError: 'commun.txt' unexpectedly found in 'z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  app/mien.kt commun.txt: not merged.'">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 178, in test_code_changed_after_the_review_is_refused
+    self.refused(*self.portal(), rel, "commun.txt")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 149, in refused
+    self.assertNotIn(other, line)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 1181, in assertNotIn
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 732, in fail
+    raise self.failureException(msg)
+AssertionError: 'commun.txt' unexpectedly found in 'z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  app/mien.kt commun.txt: not merged.'
+</failure></testcase><testcase classname="test_fusion_bases.Bases" name="test_code_changed_after_the_review_is_refused" time="8.487"><failure message="AssertionError: 'commun.txt' unexpectedly found in 'z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  app/tiers.kt commun.txt: not merged.'">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 178, in test_code_changed_after_the_review_is_refused
+    self.refused(*self.portal(), rel, "commun.txt")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 149, in refused
+    self.assertNotIn(other, line)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 1181, in assertNotIn
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 732, in fail
+    raise self.failureException(msg)
+AssertionError: 'commun.txt' unexpectedly found in 'z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  app/tiers.kt commun.txt: not merged.'
+</failure></testcase><testcase classname="test_fusion_bases.Bases" name="test_code_changed_after_the_review_is_refused" time="9.544"><failure message="AssertionError: 'commun.txt' unexpectedly found in 'z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  app/neuf.kt commun.txt: not merged.'">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 178, in test_code_changed_after_the_review_is_refused
+    self.refused(*self.portal(), rel, "commun.txt")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 149, in refused
+    self.assertNotIn(other, line)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 1181, in assertNotIn
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 732, in fail
+    raise self.failureException(msg)
+AssertionError: 'commun.txt' unexpectedly found in 'z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  app/neuf.kt commun.txt: not merged.'
+</failure></testcase><testcase classname="test_fusion_bases.Bases" name="test_code_changed_after_the_review_is_refused" time="10.552"><failure message="AssertionError: 'commun.txt' unexpectedly found in 'z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  app/autre.kt commun.txt: not merged.'">Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
+    yield
+  File "/usr/local/lib/python3.13/unittest/case.py", line 556, in subTest
+    yield
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 178, in test_code_changed_after_the_review_is_refused
+    self.refused(*self.portal(), rel, "commun.txt")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/papiers/scripts/bench/test_fusion_bases.py", line 149, in refused
+    self.assertNotIn(other, line)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 1181, in assertNotIn
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/case.py", line 732, in fail
+    raise self.failureException(msg)
+AssertionError: 'commun.txt' unexpectedly found in 'z: changed after the review (a9454ea25b3d41b889e8bf1ab804f66519c44461):  app/autre.kt commun.txt: not merged.'
+</failure></testcase><testcase classname="test_fusion_bases.Bases" name="test_the_shared_file_changed_after_the_review_is_refused" time="2.804" /></testsuite>

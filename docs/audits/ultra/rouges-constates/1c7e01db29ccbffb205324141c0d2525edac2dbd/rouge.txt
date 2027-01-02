@@ -1,0 +1,3 @@
+parent: af214cf155cf8ccbb4a33fb6fb7378b153e338a9
+test: LiveBenchReport#test_the_melody_alone_has_its_level_against_the_mix
+rejoué : 2027-01-02, worktree détaché à af214cf155cf8ccbb4a33fb6fb7378b153e338a9, fichier unittest joué par python3, la classe entière : 2 tests, 1 rouge(s) : « FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp71_a95fa/log/pop.lead.txt' » ; vert.xml : la même classe sur 1c7e01db29ccbffb205324141c0d2525edac2dbd

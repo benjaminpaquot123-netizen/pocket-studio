@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.model.tuto.RepTuto3PartsSayWhatPlaysTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2027-01-02T04:45:40.623Z" hostname="vm" time="2.16">
+  <properties/>
+  <testcase name="theFinHeardIsTheFinSaid" classname="com.pocketstudio.model.tuto.RepTuto3PartsSayWhatPlaysTest" time="1.925"/>
+  <testcase name="theIntroHeardIsTheIntroSaid" classname="com.pocketstudio.model.tuto.RepTuto3PartsSayWhatPlaysTest" time="0.19"/>
+  <testcase name="thePartMadeIsThePartSaid" classname="com.pocketstudio.model.tuto.RepTuto3PartsSayWhatPlaysTest" time="0.034"/>
+  <testcase name="aFinThatTakesTheIntroBackHasItsBricks" classname="com.pocketstudio.model.tuto.RepTuto3PartsSayWhatPlaysTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

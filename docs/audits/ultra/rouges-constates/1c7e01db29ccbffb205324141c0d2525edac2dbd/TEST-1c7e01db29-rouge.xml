@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="test_live_bench_report" tests="2" failures="1" errors="0" skipped="0" timestamp="2027-01-02T04:36:54"><testcase classname="test_live_bench_report.LiveBenchReport" name="test_the_melody_alone_has_its_level_against_the_mix" time="0.047"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp71_a95fa/log/pop.lead.txt'">Traceback (most recent call last):
+  File "/home/user/papiers/scripts/bench/test_live_bench_report.py", line 42, in test_the_melody_alone_has_its_level_against_the_mix
+    md = self.run_report(lead=True)
+  File "/home/user/papiers/scripts/bench/test_live_bench_report.py", line 38, in run_report
+    self.assertEqual(done.returncode, 0, done.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "&lt;string&gt;", line 25, in &lt;module&gt;
+    text = open(path[:-4] + ".txt").read().splitlines()
+           ~~~~^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp71_a95fa/log/pop.lead.txt'
+
+</failure></testcase><testcase classname="test_live_bench_report.LiveBenchReport" name="test_without_a_lead_the_cell_says_so" time="0.025" /></testsuite>

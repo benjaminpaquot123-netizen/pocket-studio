@@ -171,5 +171,8 @@ class P23WorkshopTest {
         compose.waitForIdle()
         assertEquals("the copy is heard at the first touch", listOf(first.id, twin), board.played.map { it.piece })
         assertTrue("the first one stopped before its copy started", board.stops >= 1)
+        assertTrue("the copy heard", lit("workshop_tile_$twin"))
+        compose.onNodeWithTag("workshop_tile_${first.id}").performScrollTo()
+        assertTrue("the first one is still lit", !lit("workshop_tile_${first.id}"))
     }
 }

@@ -1,4 +1,4 @@
 parent: 65373f20f13fdf1afe0c6f1b5e851610f2cc4ec5
 test: P11TutoAcidTest#aLineTheButtonWroteIsShownOverWithoutAWord
-rejoué : 2027-01-01, arbre de travail au commit 65373f20f13fdf1afe0c6f1b5e851610f2cc4ec5, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: said: Ta ligne 303 va être remplacée. Touche encore « Montre-moi » pour continuer (« Annuler » la remet). »
+rejoué : 2027-01-02, arbre de travail au commit 65373f20f13fdf1afe0c6f1b5e851610f2cc4ec5, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: said: Ta ligne 303 va être remplacée. Touche encore « Montre-moi » pour continuer (« Annuler » la remet). »
 vert-*.xml : la même classe rejouée au commit e3da692f5a93821ebb2ff5c035596da9f95173e1

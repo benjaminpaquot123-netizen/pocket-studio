@@ -1,0 +1,7 @@
+parent: e68a71a9bb8e18957b5c22c0db80ee9777f90d18
+test: P11TutoAcidTest#theButtonsLineWrittenAgainByHandIsMine
+rejoué : 2027-01-02, arbre de travail au commit e68a71a9bb8e18957b5c22c0db80ee9777f90d18, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=false, gate=true), AcidStep(note=0, octave=-1, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=true, slide=true, gate=true), Acid »
+test: P11TutoAcidTest#theLineShownWrittenAgainByHandIsMine
+rejoué : 2027-01-02, arbre de travail au commit e68a71a9bb8e18957b5c22c0db80ee9777f90d18, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: replaced without a word expected:<AcidPattern(length=16, root=45, steps=[AcidStep(note=0, octave=-1, accent=true, slide=false, gate=true), AcidStep(note=0, octave=-1, accent=false, slide=false, gate=true), AcidStep(note=0, octave=0, accent=true, slide=true, gate=true), Acid »
+vert-*.xml : la même classe rejouée au commit f3112227d5e4d1328dd680d00570b5e980fa5b13
+Le parent du vert est 64cb887804a21b3557788bacfe6ce938fd355bab (retour arrière du premier essai, 0dff91129, resté rouge) : même arbre, fichier pour fichier, que e68a71a9bb8e18957b5c22c0db80ee9777f90d18, où le rouge a été vu.

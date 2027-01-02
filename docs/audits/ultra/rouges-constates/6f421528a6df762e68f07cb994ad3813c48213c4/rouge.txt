@@ -1,0 +1,3 @@
+parent: 0a383bb224a4de90d69079d80a2d0dfd32689a6b
+test: RepPaquet57WizardFingerTest#aFlickRightAfterTheOpeningKeepsThePageWhereItWent
+rejoué : 2027-01-02, sur l'arbre de 0a383bb224a4de90d69079d80a2d0dfd32689a6b sans rien d'autre, gradle-file.sh --rerun, la classe entière : 2 tests, 1 rouge : « the page came back by itself expected:<-935.0> but was:<88.0> » ; l'autre test (aStyleOpenedRightAfterKeepsItsButtonOnTheScreen) est vert avant et après : un garde-fou, pas une preuve

@@ -296,7 +296,7 @@ fun WorkshopScreen(
                 dock(Modifier.fillMaxWidth().heightIn(max = dockRoom).then(seen).verticalScroll(dockScroll).padding(bottom = 12.dp))
             }
         }
-        drag.piece?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id } } }?.let { WorkshopLifted(it, drag, Modifier.align(AbsoluteAlignment.TopLeft)) }
+        drag.piece?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id } } }?.let { WorkshopLifted(it.copy(name = DefaultNames.shownPiece(it.name)), drag, Modifier.align(AbsoluteAlignment.TopLeft)) }
         val open = sheet?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id }?.let { s.setId to it } } }
         if (store != null && open != null) {
             val (id, p) = open

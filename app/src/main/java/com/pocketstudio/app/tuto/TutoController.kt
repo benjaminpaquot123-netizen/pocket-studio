@@ -357,7 +357,7 @@ class TutoController(
     private var acidWarned: Pair<String, com.pocketstudio.model.AcidPattern>? = null
     private var acidWarning: String? = null
     /** P-11, S-n11-4: the notes a button of the lesson has just written, not the user's own: [writeAgain] replaces them without a word. */
-    private var acidWritten: List<com.pocketstudio.model.AcidStep>? = null
+    private var acidWritten: Pair<Int, List<com.pocketstudio.model.AcidStep>>? = null
     /** P-11, S-56-9: the 303 step whose « Montre-moi » was launched, even stopped on the way ([acidHints]). */
     private var acidShown: String? = null
 
@@ -415,6 +415,7 @@ class TutoController(
         acidShown = null
         acidWarned = null
         acidWarning = null
+        acidWritten = null
         memory = TutoMemory()
         store.save(projectId, remembering(p))
         show(p)
@@ -1075,8 +1076,7 @@ class TutoController(
                     demoShow(null)
                     restored = true
                     kept = true
-                    edit { TutoChecks.show(step, this, t, u.progress.level) ?: this }
-                    acidWritten = acidNotes()
+                    writingAcid { edit { TutoChecks.show(step, this, t, u.progress.level) ?: this } }
                     return@launch
                 }
                 _ui.value = _ui.value?.copy(demo = TutoDemoPhase.HOLDING, gesture = 0, gestureCell = null, gestureDrag = null)
@@ -1253,13 +1253,12 @@ class TutoController(
         if (u.current.check != "notes:acid") return
         endDemoNow()
         if (warnsAcid(u.current, t, u.progress.level, acidButton())) return
-        edit { TutoChecks.show(u.current, this, t, u.progress.level) ?: this }
-        acidWritten = acidNotes()
+        writingAcid { edit { TutoChecks.show(u.current, this, t, u.progress.level) ?: this } }
         look()
     }
 
-    /** The cells of the 303 line played now. */
-    private fun acidNotes(): List<com.pocketstudio.model.AcidStep> = project.value.acid.let { it.steps.take(it.length) }
+    /** The 303 line played now: its base note and its cells. */
+    private fun acidNotes(): Pair<Int, List<com.pocketstudio.model.AcidStep>> = project.value.acid.let { it.root to it.steps.take(it.length) }
 
     /** P-11, S-n11-4: the step done, [invent] writes a line of the 303's own, once the user's is said lost. */
     private fun writeAgain(invent: () -> Unit) {
@@ -1267,10 +1266,16 @@ class TutoController(
         val t = target ?: return invent()
         endDemoNow()
         // Any note of the user's is lost there, the very line asked as well: another one is invented over it.
-        val lost = acidNotes().let { own -> own.any { it.gate } && own != acidWritten }
+        val lost = acidNotes().let { own -> own.second.any { it.gate } && own != acidWritten }
         if (warnsAcid(u.current, t, u.progress.level, acidButton(), lost)) return
-        invent()
-        acidWritten = acidNotes()
+        writingAcid(invent)
+    }
+
+    /** [write] the 303's line: what it changed is the button's own; a line it left as it was (every cell locked) stays the user's. */
+    private fun writingAcid(write: () -> Unit) {
+        val before = acidNotes()
+        write()
+        acidNotes().let { if (it != before) acidWritten = it }
     }
 
     /**

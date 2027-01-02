@@ -1,0 +1,3 @@
+parent: c38513143cb765fea21fcbebf6db3c5e4755e158
+test: RepGelSecondBassTest#aSecondBassInThirdsStaysInThirds, RepGelSecondBassTest#aBarOfTheSecondBassChangedByHandStays, RepGelSecondBassTest#inThirdsItFollowsNewChordsInThirds, RepGelSecondBassTest#anOctaveUpItFollowsNewChordsThere, RepGelSecondBassTest#aBarChangedByHandFollowsNewChordsAsItWas, RepGelSecondBassTest#aBarOfTheSubChangedByHandStays
+rejoué : 2027-01-01, arbre propre à c38513143cb765fea21fcbebf6db3c5e4755e158 (le commit « rouge: »), gradle-file.sh, la classe entière : 7 tests, 6 rouges, java.lang.AssertionError: of 3 expected:<[]> but was:<[jump_up, neurofunk, riddim]>

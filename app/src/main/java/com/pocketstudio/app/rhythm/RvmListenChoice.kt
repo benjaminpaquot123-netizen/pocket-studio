@@ -1,9 +1,12 @@
 package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.songStepOf
+import com.pocketstudio.model.Freeze
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.switchScene
+import com.pocketstudio.model.track
 
 // What is listened to: loop, part or song. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -72,6 +75,8 @@ internal fun RhythmViewModel.endSongFollow() {
     _sessionUi.value = SessionUi()
     // The scene playing goes on by itself: song curves and song clips wait for the song.
     dropAloneEnd(); if (NativeEngine.isAvailable) NativeEngine.leaveSong()
+    // REP-GEL-1: the sound of a frozen instrument goes with the song: the instrument itself plays on, in the loop too.
+    Freeze.frozenIds(project.value).forEach { pushNotes(project.value.track(it).notes, it) }
 }
 
 /** Plays the song from its first part (or stops it); « ⟳ Partie » goes off (the song was asked for). */
@@ -99,7 +104,13 @@ internal fun RhythmViewModel.listenFromDropBody() {
     if (_transport.value.playing) toggleTransport()
     val start = com.pocketstudio.model.FirstListen.startPart(project.value)
     playStartsForTest?.add("listen $start")
-    if (start <= 0) toggleSong() else playSongPart(start)
+    if (start <= 0) toggleSong() else {
+        playSongPart(start)
+        // V1-159: not from bar 1: where from, and why.
+        val p = project.value
+        val main = com.pocketstudio.model.video.VideoPlanner.partLabel(p, p.song[com.pocketstudio.model.FirstListen.firstMain(p)].scene)
+        _notice.value = com.pocketstudio.model.i18n.tr("Tu écoutes depuis la mesure %1\$d, un peu avant « %2\$s ».", p.songStepOf(start) / p.stepsPerBar + 1, main)
+    }
     // The app picked this start, no hand did: « ▶ le morceau » still starts at bar 1 (C18-rythme-372).
     playFromChosen = -1
 }

@@ -1,0 +1,3 @@
+parent: a76db5be1bcdba18ab75d691d677517be888ee62
+test: RepGelHomeTest#aSongOpenedAfterPadLiveAndAnAppEndedLeavesTheHomeAtItsTop, RepGelHomeTest#aSongOpenedAfterPadLiveLeavesTheHomeAtItsTop
+rejoué : 2027-01-01, arbre propre à a76db5be1bcdba18ab75d691d677517be888ee62 (le commit « rouge: »), gradle-file.sh, la classe entière : 3 tests, 2 rouges, java.lang.AssertionError: expected:<0.0> but was:<300.0>

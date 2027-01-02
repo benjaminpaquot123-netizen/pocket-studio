@@ -1,1 +1,12 @@
-{}
+{
+  "Ta prise est maintenant au volume le plus fort.": "테이크가 이제 가장 큰 볼륨이에요.",
+  "Ta prise joue maintenant dans l'autre sens.": "테이크가 이제 반대 방향으로 재생돼요.",
+  "À ce volume, cette prise sature : baisse-le un peu.": "이 볼륨에서는 이 테이크가 찌그러져요: 조금 낮추세요.",
+  "toutes les %s mesures": "%s마디마다",
+  "à partir de %1$s, mesure %2$d": "%1$s부터, %2$d마디",
+  "Cette boucle est étirée pour suivre le tempo du morceau. Recale-la pour pouvoir y refaire un passage.": "이 루프는 곡의 템포를 따라 늘여져 있어요. 구간을 다시 녹음하려면 템포에 맞추세요.",
+  "Dernier coup": "마지막 히트",
+  "Dernière note": "마지막 음",
+  "Annuler le dernier coup joué": "마지막으로 연주한 히트 취소",
+  "Ta prise est moins forte : elle ne sature pas.": "테이크 소리가 작아졌어요. 찌그러지지 않아요."
+}

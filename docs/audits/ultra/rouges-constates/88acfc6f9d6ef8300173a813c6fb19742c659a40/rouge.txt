@@ -1,0 +1,3 @@
+parent: c0083bca51fceb59c0a95ff10edfc980292366e4
+test: RepGelKitTest#aKitOfALongNamePutBeforeStaysTicked
+rejoué : 2027-01-01, arbre propre à c0083bca51fceb59c0a95ff10edfc980292366e4 (le commit « rouge: »), gradle-file.sh, la classe entière : 3 tests, 1 rouge, java.lang.AssertionError: expected:<[Un kit au nom vraiment long]> but was:<[]>

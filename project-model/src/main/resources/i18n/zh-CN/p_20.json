@@ -1,1 +1,5 @@
-{}
+{
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "最后一行不是空的：清空这一行的打击垫才能减少显示。",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "不能少于 %1$d 个打击垫：打击垫 %2$s 上有声音。",
+  "Joué à %d BPM : cet essai garde son tempo.": "以 %d BPM 演奏：本次尝试保持自己的速度。"
+}

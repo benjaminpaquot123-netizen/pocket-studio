@@ -1,0 +1,4 @@
+parent: a76e9765cf7b98d1319c4967d7f5e42307f4cfe9
+test: P23RemixPageTest#theWordsOfTheSwitchChangeIt
+rejoué : 2027-01-01, sur le commit a76e9765cf7b98d1319c4967d7f5e42307f4cfe9 lui-même, gradle-file.sh, les classes P23 entières : 11 tests 1 red
+P23RemixPageTest#theWordsOfTheSwitchChangeIt : « java.lang.AssertionError: expected:<[true]> but was:<[]> »

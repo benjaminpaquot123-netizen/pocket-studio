@@ -12,6 +12,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.playedBeat
 import com.pocketstudio.model.DefaultNames
 
 /**
@@ -51,14 +52,16 @@ fun UnderTopBar(
     val playFrom by vm.playFrom.collectAsStateWithLifecycle()
     // Changes once a bar at most, and is read only by the position's text.
     val bar = vm.playBar.collectAsStateWithLifecycle()
+    // S-n7-5: as the bar, once a beat.
+    val beat = vm.playedBeat.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(transport.playing) {
         if (transport.playing) lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { vm.pollPosition() }
     }
     val playing = transport.playing
     // Tour 6 lot 8 (U1): the part queued by « Jouer depuis… » while the song plays, said by the strip until it comes.
-    val position = remember(project, playing, sessionUi, playFrom, loopPart, bar, playsScene) {
-        { stripPosition(project, playing, sessionUi, bar.value, playFrom, loopPart || (playsScene && !playing)) }
+    val position = remember(project, playing, sessionUi, playFrom, loopPart, bar, beat, playsScene) {
+        { stripPosition(project, playing, sessionUi, bar.value, playFrom, loopPart || (playsScene && !playing), beat.value) }
     }
     val parts = project.song.map { partName(project, it.scene) }
     val soloed = soloedTracks(project)
@@ -133,8 +136,9 @@ fun PositionStrip(
 ) = UnderTopBar(vm, tempoOpen, setTempoOpen, renaming = false, closeRename = {}, controls = false, helpOn = helpOn, toggleHelp = toggleHelp, reportBug = reportBug, tempoSteps = tempoSteps, showTempo = showTempo, playsScene = playsScene)
 
 /** The play strip's position: what [playPosition] says of [p] now. */
-internal fun stripPosition(p: com.pocketstudio.model.Project, playing: Boolean, session: com.pocketstudio.app.rhythm.SessionUi, bar: Int, playFrom: Int, loopPart: Boolean): PlayPosition? =
+internal fun stripPosition(p: com.pocketstudio.model.Project, playing: Boolean, session: com.pocketstudio.app.rhythm.SessionUi, bar: Int, playFrom: Int, loopPart: Boolean, beat: Int = -1): PlayPosition? =
     playPosition(p, playing, session.shownSongIndex, bar, playFrom, loopPart, session.queued)
+        ?.let { if (playing && bar >= 0 && beat >= 0) it.copy(beat = beat + 1) else it }
 
 /** SEA-63: the rename bar at the bottom, over the keyboard when it is up: the field and « OK » at thumb reach. */
 @androidx.compose.runtime.Composable

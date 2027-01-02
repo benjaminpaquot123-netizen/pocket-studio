@@ -32,6 +32,7 @@ import kotlin.math.sin
  * send or chop is one undo step, never covers the kick nor a pad the beat plays, never changes the
  * project's tempo or key, and lands where it says (pads, a new instrument or audio track, a live pad).
  */
+// S-55-3 (REP-GEL): a Live pad is said by its page and number (« pad A1 »), no more « pad live 1 ».
 @RunWith(RobolectricTestRunner::class)
 class StemBoardVmTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
@@ -147,7 +148,8 @@ class StemBoardVmTest {
         val depth = vm.session.undoDepth
         vm.stemBoard.chop(set.id, 3)
         // Audit ultra round 1, n° 2: the kit's first eight are never taken: pads 9 to 11.
-        assertEquals("3 phrases sur les pads 9 à 11. À jouer dans Sons › Batterie.", said(vm))
+        // Lot P-48, S-t17remix-2 « J'envoie des bouts sur les pads : l'appli nomme les sons qu'ils remplacent. »
+        assertEquals("3 phrases sur les pads 9 à 11. À la place de : Tom médium, Tom aigu, Rim. À jouer dans Sons › Batterie.", said(vm))
         val p = vm.project.value
         // The kick and the snare as they were.
         assertNull(p.drums.lanes[0].sample)
@@ -203,7 +205,7 @@ class StemBoardVmTest {
         vm.stemBoard.send(StemSelection(set.id, 3, 96_000, 144_000), StemDestination.Pad())
         // Audit ultra round 3, zone 1, n° 4 (seat E d, back from round 2: Tom médium then Tom aigu replaced): never a drum
         // sound, the first empty pad: a live pad.
-        assertEquals("« Voix 1 » est sur le pad live 1.", said(vm))
+        assertEquals("« Voix 1 » est sur le pad A1.", said(vm))
         val p = vm.project.value
         assertTrue("no drum pad touched", p.drums.lanes.all { it.sample == null })
         assertEquals("Voix 1", p.live.at(0)?.name)

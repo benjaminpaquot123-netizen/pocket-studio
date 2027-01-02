@@ -1,0 +1,3 @@
+parent: 310c6ebb496ac8247b4701d983a879621564900e
+test: P24PageVoixTest#myTakeTouchedShowsItsActions
+rejoué : 2027-01-01, arbre de travail au commit 310c6ebb496ac8247b4701d983a879621564900e, gradle-file.sh, la classe entière : 2 tests dans la classe, 2 rouges : myTakeTouchedShowsItsActionsInBigLetters, myTakeTouchedShowsItsActions : « java.lang.AssertionError: « Normaliser » at DpRect(left=215.0.dp, top=519.0.dp, right=343.0.dp, bottom=559.0.dp) » ; vert.xml : la même classe rejouée avec la correction de a5de8e043076dfda80a0ba735252d53fb5946d85

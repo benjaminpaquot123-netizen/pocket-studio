@@ -1,1 +1,6 @@
-{}
+{
+  "« %1$s » est déjà sur le pad %2$s : pas de copie.": "“%1$s” sudah ada di pad %2$s: tidak disalin.",
+  "%1$s vers le pad %2$s…": "%1$s ke pad %2$s…",
+  "Ces accords ne changent pas les notes de : %s.": "Akor ini tidak mengubah not dari: %s.",
+  "Son gardé dans tes favoris sans effets : « %s ».": "Suara disimpan di favorit tanpa efek: “%s”."
+}

@@ -1,1 +1,5 @@
-{}
+{
+  "La dernière rangée n'est pas vide : vide ses pads pour en montrer moins.": "Son sıra boş değil: daha az göstermek için pad'lerini boşalt.",
+  "Pas moins de %1$d pads : le pad %2$s a un son.": "%1$d pad'den az olamaz: %2$s pad'inde bir ses var.",
+  "Joué à %d BPM : cet essai garde son tempo.": "%d BPM ile çalındı: bu deneme temposunu koruyor."
+}

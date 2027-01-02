@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.lifecycle.viewModelScope
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AcidPattern
 import com.pocketstudio.model.allScenes
@@ -11,6 +12,9 @@ import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.SoundLibrary
 import com.pocketstudio.model.i18n.tr
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 // 303: sound and steps. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -49,6 +53,7 @@ private fun RhythmViewModel.selectedOnLine(): Int {
 internal fun RhythmViewModel.editAcidStepBody(transform: (AcidStep) -> AcidStep) {
     val index = selectedOnLine()
     session.edit { p -> p.copy(acid = p.acid.withStep(index, transform(p.acid.steps[index]))) }
+    if (NativeEngine.isAvailable) readLaunches()
     if (NativeEngine.isAvailable && !waitsFor(LiveSlots.ACID)) NativeEngine.setAcidStep(index, project.value.acid.steps[index].pack())
 }
 
@@ -80,7 +85,38 @@ internal fun RhythmViewModel.holdSettingBody(target: AutoTarget, held: Boolean) 
 
 internal fun RhythmViewModel.shiftAcidRootBody(semitones: Int) {
     session.edit { p -> p.copy(acid = p.acid.copy(root = p.acid.root + semitones)) }
-    if (NativeEngine.isAvailable) NativeEngine.setAcidRoot(project.value.acid.root)
+    if (!NativeEngine.isAvailable) return
+    readLaunches()
+    sendRoot(project.value.acid.root)
+}
+
+/**
+ * S-88-4: a 303 cell can start in the engine just before its line or its base is sent: its launch is read first, or the
+ * notes of the cell that stopped would go over the ones that start. True when it could be read.
+ */
+private fun RhythmViewModel.readLaunches(): Boolean {
+    if (pushingPart || NativeEngine.isCapturing || !_transport.value.playing) return false
+    drainLaunches()
+    return true
+}
+
+/** The 303 plays in the Live the last notes of a part taken away: they are written nowhere any more. */
+private fun RhythmViewModel.playsAPartTakenAway(): Boolean {
+    if (!_transport.value.playing) return false
+    val playing = _liveGrid.value?.slot(LiveSlots.ACID)?.playing ?: return false
+    return playing >= 0 && playing !in project.value.allScenes.indices
+}
+
+/** The base to the engine; under the last notes of a part taken away it waits for them to end (S-88-4): they would sound transposed. */
+private fun RhythmViewModel.sendRoot(root: Int) {
+    if (pushingPart || NativeEngine.isCapturing || !playsAPartTakenAway()) {
+        NativeEngine.setAcidRoot(root)
+        return
+    }
+    viewModelScope.launch {
+        combine(_liveGrid, _transport) { _, _ -> playsAPartTakenAway() }.first { !it }
+        if (NativeEngine.isAvailable && !NativeEngine.isCapturing) NativeEngine.setAcidRoot(project.value.acid.root)
+    }
 }
 
 internal fun RhythmViewModel.setAcidDensityBody(density: Float) {
@@ -120,13 +156,16 @@ private fun RhythmViewModel.restageWaitingLine() {
 }
 
 /** The acid line to the engine: its notes (unless [editsWait]), root and knobs ([keep]: knobs left as they are). */
-internal fun RhythmViewModel.pushAcid(acid: AcidPattern, keep: Set<Int> = emptySet()) {
+internal fun RhythmViewModel.pushAcid(asked: AcidPattern, keep: Set<Int> = emptySet()) {
     selectedOnLine()
     if (!NativeEngine.isAvailable) return
+    val shown = project.value.scene
+    // A launch read now can show another part: its own line goes, not the one of the part left.
+    val acid = if (readLaunches() && project.value.scene != shown) project.value.acid else asked
     // Another scene plays (staying on this one during the song): only the sound goes now.
     val notes = !waitsFor(LiveSlots.ACID)
     if (notes) NativeEngine.setAcidLength(acid.length)
-    NativeEngine.setAcidRoot(acid.root)
+    sendRoot(acid.root)
     if (notes) acid.steps.forEachIndexed { i, s -> NativeEngine.setAcidStep(i, s.pack()) } else sendHeardLine()
     restageWaitingLine()
     // The knobs moved on the Live page stay where the fingers left them (until Stop).

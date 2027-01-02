@@ -1,0 +1,4 @@
+parent: e301bf5effbb05c47e773d51d2d6b5b071cdac4f
+test: P11GoThereWordsTest#theButtonSaysItTakesMeThere
+rejoué : 2027-01-02, arbre de travail au commit e301bf5effbb05c47e773d51d2d6b5b071cdac4f, gradle-file.sh, classe entière : rouge : « java.lang.AssertionError: 11: nl: « Ik doe het » does not say « Neem me mee » pt-BR: « Eu faço » does not say « Leve-me lá » it: « Lo faccio io » is the button « Je le fais moi-même » pl: « Zrobię to » does not say « Prowadź » »
+vert-*.xml : la même classe rejouée au commit 33e406d27923e9341747cd75f4daeae31e038408

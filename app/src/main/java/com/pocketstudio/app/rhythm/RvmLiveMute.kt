@@ -3,6 +3,7 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.Freeze
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Mixer
@@ -18,16 +19,24 @@ import kotlinx.coroutines.flow.map
  * or the remix with all its parts muted (a song put in « muette, pour la découper »). Their blocks said « joue » and
  * the column's speaker « Son », but nothing was heard: the Live page shows them muted.
  */
-internal fun RhythmViewModel.liveCutElsewhereBody(p: Project): Set<String> = (0 until LiveSlots.COUNT).mapNotNullTo(HashSet()) { slot ->
-    val key = LiveSlots.key(slot)
-    val strip = liveChannel(key)?.let { p.mixer.channels.getOrNull(it)?.mute == true || silencedBySolo(p, it) } == true
-    val parts = slot == LiveSlots.REMIX && p.remix.setId != null && p.remix.stems.isNotEmpty() && p.remix.stems.all { it.mute }
-    key.takeIf { strip || parts }
+internal fun RhythmViewModel.liveCutElsewhereBody(p: Project): Set<String> {
+    val heard = heardSwitches(p)
+    return (0 until LiveSlots.COUNT).mapNotNullTo(HashSet()) { slot ->
+        val key = LiveSlots.key(slot)
+        val strip = liveChannel(key)?.let { heard.getOrNull(it)?.mute == true || silencedBySolo(heard, it) } == true
+        val parts = slot == LiveSlots.REMIX && p.remix.setId != null && p.remix.stems.isNotEmpty() && p.remix.stems.all { it.mute }
+        key.takeIf { strip || parts }
+    }
+}
+
+/** MUET-GEL: « Muet » and « Solo » of every strip as the engine gets them: a frozen instrument's are its frozen sound's. */
+private fun heardSwitches(p: Project): List<Switches> {
+    val frozen = frozenSwitches(p)
+    return p.mixer.channels.mapIndexed { i, c -> frozen[i] ?: Switches(c.mute, c.solo) }
 }
 
 /** C18-live-25: strip [ch] silent because others are alone (the engine's rule, Mixer.cpp updateTargets: a soloed pad keeps the drums' strip on). */
-private fun silencedBySolo(p: Project, ch: Int): Boolean {
-    val channels = p.mixer.channels
+private fun silencedBySolo(channels: List<Switches>, ch: Int): Boolean {
     if (channels.getOrNull(ch)?.solo != false) return false
     val pads = channels.indices.any { Mixer.isPad(it) && channels[it].solo }
     if (ch == 0 && pads) return false
@@ -41,24 +50,34 @@ internal fun RhythmViewModel.toggleLiveMuteBody(key: String) {
     val ch = liveChannel(key) ?: return
     val muted = _liveMuted.value.let { if (key in it) it - key else it + key }
     _liveMuted.value = muted
-    if (NativeEngine.isAvailable) NativeEngine.setChannelMute(ch, key in muted || project.value.mixer.channels.getOrNull(ch)?.mute == true)
+    if (NativeEngine.isAvailable) NativeEngine.setChannelMute(ch, key in muted || heardSwitches(project.value).getOrNull(ch)?.mute == true)
+}
+
+/**
+ * The strips whose « Muet » silences strip [ch]: its own, or its frozen sound's for a frozen instrument (and its own too when
+ * an older version froze it, see [frozenSwitches]; otherwise what its own strip keeps is not heard, and stays).
+ */
+private fun mutedStrips(p: Project, ch: Int): List<Int> {
+    val audio = p.instrumentTracks.firstOrNull { InstrumentTrack.mixerChannel(it.id) == ch }?.let { Freeze.audioOf(p, it.id) }
+    val obeyed = if (audio == null) listOf(ch) else listOfNotNull(AudioTrack.mixerChannel(audio.id), ch.takeIf { audio.frozenContext == null })
+    return obeyed.filter { p.mixer.channels.getOrNull(it)?.mute == true }
 }
 
 internal fun RhythmViewModel.soundBackFromMix(key: String) {
     val ch = liveChannel(key) ?: return
     val before = project.value
-    val strip = before.mixer.channels.getOrNull(ch)?.mute == true
+    val strips = mutedStrips(before, ch)
     // Silent because others are alone: those are no longer, as « Solo actif : tout désactiver ».
-    val solos = if (silencedBySolo(before, ch)) before.mixer.channels.indices.filter { before.mixer.channels[it].solo } else emptyList()
+    val solos = if (silencedBySolo(heardSwitches(before), ch)) before.mixer.channels.indices.filter { before.mixer.channels[it].solo } else emptyList()
     val parts = LiveSlots.of(key) == LiveSlots.REMIX && before.remix.stems.all { it.mute }
     session.edit { p ->
         var q = p
-        if (strip) q = q.copy(mixer = q.mixer.copy(channels = q.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(mute = false) else c }))
+        if (strips.isNotEmpty()) q = q.copy(mixer = q.mixer.copy(channels = q.mixer.channels.mapIndexed { i, c -> if (i in strips) c.copy(mute = false) else c }))
         if (solos.isNotEmpty()) q = q.copy(mixer = q.mixer.copy(channels = q.mixer.channels.map { if (it.solo) it.copy(solo = false) else it }))
         if (parts) q = q.copy(remix = q.remix.copy(stems = q.remix.stems.map { it.copy(mute = false) }))
         q
     }
-    if (strip) pushStrip(ch, before.mixer.channels[ch])
+    strips.forEach { pushStrip(it, before.mixer.channels[it]) }
     solos.forEach { pushStrip(it, before.mixer.channels[it]) }
     if (parts) pushRemix()
     val name = if (LiveSlots.of(key) == LiveSlots.REMIX) before.remix.name.ifBlank { tr("Remix") } else liveColumnName(before, key)

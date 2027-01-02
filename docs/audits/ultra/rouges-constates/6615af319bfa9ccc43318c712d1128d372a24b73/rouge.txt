@@ -1,0 +1,3 @@
+parent: d169d25a1bec6edec649736b31e0d3d503944221
+test: CountWordsTest#aCountedWordGoesThroughThePluralRule
+rejoué : 2027-01-02, sur l'arbre de d169d25a1bec6edec649736b31e0d3d503944221 sans rien d'autre, avant la correction, gradle-file.sh --rerun, la classe entière : 2 tests, 1 rouge : « src/main/java/com/pocketstudio/app/session/LivePadsCard.kt:130: tr("Pas moins de %1$d pads : le pad %2$s a un son.") »

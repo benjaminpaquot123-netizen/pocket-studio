@@ -1,0 +1,3 @@
+parent: 6615af319bfa9ccc43318c712d1128d372a24b73
+test: P20HelpLabelsTest#structure
+rejoué : 2027-01-02, sur l'arbre de 6615af319bfa9ccc43318c712d1128d372a24b73 sans rien d'autre, avant la correction, gradle-file.sh --rerun, la classe entière : 13 tests, 1 rouge : « label top_projects covers 15 % of top_record (label Rect.fromLTRB(207.0, 1.0, 264.0, 43.0), top_record Rect.fromLTRB(255.0, 4.0, 303.0, 52.0)) »

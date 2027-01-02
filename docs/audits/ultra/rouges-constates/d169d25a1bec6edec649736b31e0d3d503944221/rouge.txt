@@ -1,0 +1,3 @@
+parent: f075046a1a122868992d9f2f0ea356716522cc74
+test: CountWordsTest#everyCountHasItsFormsInEveryLanguage
+rejoué : 2027-01-02, sur l'arbre de f075046a1a122868992d9f2f0ea356716522cc74 sans rien d'autre, avant la correction, gradle-file.sh --rerun, la classe entière : 2 tests, 2 rouges (l'autre, aCountedWordGoesThroughThePluralRule, est le point 4) : « Counts without all their forms: » dix formes : pl few, many ; ar two, few, many, pour « Il manque %d pads dans ta prise : pas assez de mémoire… » et « %d sons manquent… »
